@@ -2532,7 +2532,7 @@ mod tests {
         ];
         let back = decode(&encode(&t)).unwrap();
         assert_eq!(back, t);
-        assert_eq!(back.version, 16);
+        assert_eq!(back.version, FORMAT_VERSION);
         // Un rumbo fijado no válido.
         t.steering[1] = Steering::Waypoint { radius: Some(0.0) };
         let err = decode(&encode(&t)).unwrap_err();
@@ -2817,7 +2817,7 @@ mod tests {
         ));
         let back = decode(&encode(&t)).unwrap();
         assert_eq!(back, t);
-        assert_eq!(back.version, 16);
+        assert_eq!(back.version, FORMAT_VERSION);
         assert_eq!(back.vehicle.frame_steer(), t.vehicle.frame_steer());
     }
 
