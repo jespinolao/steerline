@@ -14,7 +14,10 @@
 //! also gives a wall-to-wall diameter the rectangular plan would cut inside
 //! (`WALL`) is checked at the outer front corner instead, and its wheel only
 //! for not turning tighter. A sheet that also gives a clearance diameter
-//! (`CLEARANCE`) has the outer front corner on or outside it.
+//! (`CLEARANCE`) has the outer front corner on or outside it. A bus
+//! homologated in the EU whose widest reading of an ambiguous diameter would
+//! put its outer front corner beyond the legal ring (`RING_CAP`) has that
+//! corner on R = 12,50 m, and the diameter is read at the body.
 
 use std::f64::consts::PI;
 
@@ -424,6 +427,18 @@ const CLEARANCE: [(&str, f64, &str); 14] = [
     ),
 ];
 
+/// Radius (m) of the outer circle of the EU legal ring (`eu_ring.rs`).
+const EU_RING: f64 = 12.50;
+
+/// Buses homologated in the EU whose safe-side reading of an ambiguous
+/// published diameter, at the centre of the outer front tyre, would put the
+/// outer front corner beyond the legal ring: their turn is capped so that
+/// corner passes on R = 12,50 m (vehicle id, how a source locator quotes
+/// the ring). The corner passes on 12,50 m, or at most `TOLERANCE` outside
+/// it, and on or outside the published radius, then read at the body; the
+/// wheel is not checked against it.
+const RING_CAP: [(&str, &str); 0] = [];
+
 /// Sheets that only publish their turning radii in coordinated 4-wheel
 /// counter-phase steering mode.
 const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
@@ -587,6 +602,23 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
                     "{id}: the outer front corner passes at {wall:.4} m, inside the published clearance radius {clearance:.3} m"
                 ));
             }
+        }
+        if let Some(&(_, quoted)) = RING_CAP.iter().find(|r| r.0 == id) {
+            assert!(
+                v.sources.iter().any(|s| s.locator.contains(quoted)),
+                "{id}: no source quotes «{quoted}»"
+            );
+            if !(EU_RING..=EU_RING + TOLERANCE).contains(&wall) {
+                failures.push(format!(
+                    "{id}: the outer front corner passes at {wall:.4} m; capped by the ring, it passes on {EU_RING:.2} m"
+                ));
+            }
+            if wall < published {
+                failures.push(format!(
+                    "{id}: the outer front corner passes at {wall:.4} m, inside the published {published:.3} m read at the body"
+                ));
+            }
+            continue;
         }
         if let Some(&(_, between_walls, quoted)) = WALL.iter().find(|w| w.0 == id) {
             assert!(

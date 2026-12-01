@@ -46,6 +46,11 @@ cargo test --workspace
 - **Nothing invented.** Never invent a value.
 - **The safe side.** Never make a footprint or a height smaller than the real one. Between two possible values, take the larger, or the smaller steering angle.
 - **Heights.** A manufacturer's vehicle takes its height from its own sheet: `basis = "published"`, with the sheet's page or table in `locator`.
+- **The EU legal ring.** A maker's bus homologated in the EU turns within an outer radius of 12,50 m and an inner radius of 5,30 m (Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII; UN Regulation No 107, Annex 11, §3.4). The ring caps the safe side:
+  - if the safe-side reading of an ambiguous published diameter puts the outer front corner beyond 12,50 m, read the diameter at the body or cap the turn so the corner passes on 12,50 m, and say which in `derived`;
+  - a value rounded to the safe side, such as an articulation measured on the maker's drawing, never puts a point inside 5,30 m with the corner guided on 12,50 m.
+
+  Such a bus goes in `EU_TYPE_APPROVED` in `tests/eu_ring.rs`, which checks the ring. The design vehicles of the standards are exempt.
 
 To run the library's checks on one file, given by a path from the repository root or a full path:
 
@@ -69,6 +74,7 @@ Paths below are inside `crates/steerline_engine/`, except those that start with 
    - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outer front corner must pass on it or outside it;
    - `AT_TYRE_CENTRE`, when the radius is measured at the centre of the outer front tyre's contact (ISO 7457, SAE J695, the Japanese type test), or the sheet does not say where on the tyre, as most kerb-to-kerb and turning-radius figures. Only a sheet that says it measures at the tyre's outer edge, and the design vehicles of the standards, stay out of it.
    - `AT_STEER_AXLE_CENTRE`, when the document says the radius is measured at the centre of the steering axle, as Spain's *Guía de nudos viarios* does for its design vehicles: the angle is asin(L / R), and the test `the_centre_of_the_steering_axle_turns_on_the_published_radius` puts that centre on R.
+   - `RING_CAP`, for a bus homologated in the EU whose turn the legal ring caps (see «Vehicle data»): its outer front corner passes on R = 12,50 m, and the published diameter, read at the body, passes inside it.
 
    If the radius test fails, check the source and the list first. Change `max_steer` only to correct its own calculation, never to make the test pass.
 4. **The drawings.**

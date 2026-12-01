@@ -1,0 +1,192 @@
+//! The EU legal ring: a bus type-approved in the European Union turns
+//! within a swept circle of outer radius 12,50 m and inner radius 5,30 m
+//! (Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU)
+//! 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation
+//! No 107, Annex 11, paragraph 3.4). The library's maker buses homologated
+//! in the EU pass it: at full lock their outer front corner stays within
+//! 12,50 m, and with that corner guided on 12,50 m no point of the vehicle
+//! comes inside 5,30 m. The ring caps the safe side of their files: a
+//! reading that would turn wider than the law allows is limited to it. The
+//! design vehicles of the standards are design envelopes, not homologated
+//! vehicles, and stay out.
+
+use std::f64::consts::PI;
+
+use steerline_engine::kinematics::{simulate, UnitPose};
+use steerline_engine::library::builtin;
+use steerline_engine::path::{Path, Pose, Segment};
+use steerline_engine::sweep::unit_outline;
+use steerline_engine::Vehicle;
+
+/// Outer and inner radius of the ring (m).
+const OUTER: f64 = 12.50;
+const INNER: f64 = 5.30;
+
+/// Slack, in metres, for the corner of a turn capped on the ring: its
+/// angle is rounded down, so the corner passes at most this much outside
+/// 12,50 m, as the radii of `published_radius.rs` do.
+const TOLERANCE: f64 = 0.001;
+
+/// The EU-homologated maker buses of the library. Each cites the
+/// Implementing Regulation (EU) 2021/535 in a source of its steering.
+const EU_TYPE_APPROVED: [&str; 0] = [];
+
+/// A settled left turn of `v` whose front axle centre runs on `radius`:
+/// the frames after two whole turns. The centre of the turn is (0, radius).
+fn settled(v: &Vehicle, radius: f64) -> Vec<steerline_engine::kinematics::Frame> {
+    let path = Path {
+        start: Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![Segment::Arc {
+            radius,
+            sweep: 3.0 * 2.0 * PI,
+        }],
+    };
+    let frames = simulate(v, &path, 0.01);
+    let from = frames
+        .iter()
+        .position(|f| f.s > 2.0 * 2.0 * PI * radius)
+        .expect("path long enough");
+    frames[from..].to_vec()
+}
+
+/// Distance from `p` to the segment `a`–`b`.
+fn to_segment(p: (f64, f64), a: (f64, f64), b: (f64, f64)) -> f64 {
+    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+    let length = dx * dx + dy * dy;
+    let t = if length == 0.0 {
+        0.0
+    } else {
+        (((p.0 - a.0) * dx + (p.1 - a.1) * dy) / length).clamp(0.0, 1.0)
+    };
+    (p.0 - a.0 - t * dx).hypot(p.1 - a.1 - t * dy)
+}
+
+/// The radius at which the farthest point of the first unit passes, in a
+/// steady left turn whose rear axle centre runs on `rear`: its outer front
+/// corner.
+fn corner_at(v: &Vehicle, rear: f64) -> f64 {
+    let local = UnitPose {
+        axle: (0.0, 0.0),
+        heading: 0.0,
+    };
+    unit_outline(&v.units[0], &local)
+        .into_iter()
+        .map(|(ahead, left)| ahead.hypot(rear - left))
+        .fold(0.0, f64::max)
+}
+
+/// The ring, as the EU type-approval tests it: at full lock the outer
+/// front corner passes within 12,50 m; with that corner guided on 12,50 m,
+/// no point of any unit comes inside 5,30 m.
+fn ring_check(v: &Vehicle) -> Result<(), String> {
+    let lock = v.min_front_axle_radius();
+    let corner = settled(v, lock)
+        .iter()
+        .flat_map(|f| unit_outline(&v.units[0], &f.units[0]))
+        .map(|p| p.0.hypot(p.1 - lock))
+        .fold(0.0, f64::max);
+    if corner > OUTER + TOLERANCE {
+        return Err(format!(
+            "{}: at full lock the outer front corner passes at {corner:.4} m, outside the outer radius of 12.50 m",
+            v.id
+        ));
+    }
+    // The steady turn whose outer front corner runs on 12,50 m: the radius
+    // of the rear axle centre, by bisection (the corner moves out as the
+    // turn opens), and from it that of the front axle centre.
+    let (mut low, mut high) = (0.0, OUTER);
+    for _ in 0..200 {
+        let mid = (low + high) / 2.0;
+        if corner_at(v, mid) < OUTER {
+            low = mid;
+        } else {
+            high = mid;
+        }
+    }
+    let ring = low.hypot(v.wheelbase());
+    let frames = settled(v, ring);
+    let inner = frames
+        .iter()
+        .flat_map(|f| v.units.iter().zip(&f.units))
+        .flat_map(|(unit, pose)| {
+            let outline = unit_outline(unit, pose);
+            let n = outline.len();
+            (0..n)
+                .map(move |i| to_segment((0.0, ring), outline[i], outline[(i + 1) % n]))
+                .collect::<Vec<_>>()
+        })
+        .fold(f64::INFINITY, f64::min);
+    if inner < INNER {
+        return Err(format!(
+            "{}: with the outer front corner guided on 12.50 m, a point passes {inner:.4} m from the centre, inside the inner radius of 5.30 m",
+            v.id
+        ));
+    }
+    Ok(())
+}
+
+/// Every maker bus homologated in the EU passes the ring, and cites it.
+#[test]
+fn every_eu_type_approved_bus_in_the_library_passes_the_ring() {
+    let library = builtin();
+    let mut failures = Vec::new();
+    for id in EU_TYPE_APPROVED {
+        let v = library
+            .iter()
+            .find(|v| v.id == id)
+            .unwrap_or_else(|| panic!("{id} is not in the library"));
+        assert!(
+            v.sources.iter().any(|s| s.document.contains("2021/535")),
+            "{id}: no source cites Implementing Regulation (EU) 2021/535"
+        );
+        if let Err(failure) = ring_check(v) {
+            failures.push(failure);
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+fn vehicle(id: &str) -> Vehicle {
+    builtin()
+        .into_iter()
+        .find(|v| v.id == id)
+        .unwrap_or_else(|| panic!("{id} is not in the library"))
+}
+
+/// A bus within the ring passes; the Yutong E12 turns its corner at
+/// 11,98 m.
+#[test]
+fn a_bus_within_the_ring_passes() {
+    assert_eq!(ring_check(&vehicle("yutong-e12")), Ok(()));
+}
+
+/// Steered only 30°, the E12 would turn its outer front corner beyond
+/// 12,50 m at full lock.
+#[test]
+fn a_bus_whose_corner_leaves_the_ring_at_full_lock_fails() {
+    let mut bus = vehicle("yutong-e12");
+    bus.max_steer = 30f64.to_radians();
+    let failure = ring_check(&bus).unwrap_err();
+    assert!(
+        failure.contains("at full lock the outer front corner passes at 14."),
+        "{failure}"
+    );
+}
+
+/// The REDEVU articulated bus, a design envelope, steered 45° keeps its
+/// corner within 12,50 m at full lock, but with the corner guided on
+/// 12,50 m its rear unit comes inside 5,30 m.
+#[test]
+fn an_articulated_bus_that_sweeps_inside_the_inner_circle_fails() {
+    let mut bus = vehicle("redevu-bus-articulado-clase-c");
+    bus.max_steer = 45f64.to_radians();
+    let failure = ring_check(&bus).unwrap_err();
+    assert!(
+        failure.contains("a point passes 4.7") && failure.contains("inner radius of 5.30 m"),
+        "{failure}"
+    );
+}
