@@ -13,7 +13,7 @@ Steerline is a native swept-path plugin for Open CAD Studio (OCS). It draws the 
   - the 3D models, built from the shape sheets in `models3d/*.toml`.
 - **`crates/steerline_plugin`** holds:
   - the OCS commands, dialogs and ribbon;
-  - the interface text, in four catalogs: `locales/es-ES/steerline.ftl`, the original, and its translations `locales/en-US/steerline.ftl`, `locales/fr-FR/steerline.ftl` and `locales/de-DE/steerline.ftl`.
+  - the interface text, in five catalogs: `locales/es-ES/steerline.ftl`, the original, and its translations `locales/en-US/steerline.ftl`, `locales/fr-FR/steerline.ftl`, `locales/de-DE/steerline.ftl` and `locales/it-IT/steerline.ftl`.
 - **Versions:**
   - the plugin is built for OCS 2026.48, plugin API 33;
   - `plugin.toml` holds the plugin id, `cl.steerline`, and its `api_version`;
@@ -68,7 +68,7 @@ Paths below are inside `crates/steerline_engine/`, except those that start with 
    - `SPECIAL_FILES`, for machinery and other special vehicles.
 
    The arrays have a fixed length: raise it by one.
-2. **The English, French and German names.** Add them to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl` and `de-DE/steerline.ftl`. They translate the file's `name`, which is the Spanish one: the make and model stay as they are, English writes decimals with a point, and French and German with a comma. A market that the `market` message of those files does not have yet needs its name there too.
+2. **The English, French, German and Italian names.** Add them to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl` and `it-IT/steerline.ftl`. They translate the file's `name`, which is the Spanish one: the make and model stay as they are, English writes decimals with a point, and French, German and Italian with a comma. A market that the `market` message of those files does not have yet needs its name there too.
 3. **The published turning radius.** Add it to `PUBLISHED` in `tests/published_radius.rs`, quoted as the vehicle's `locator` quotes it. Then add it to the list that matches how the sheet measures its radius:
    - `WALL`, when the wall-to-wall diameter governs: the angle calculated from it is the smaller one;
    - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outer front corner must pass on it or outside it;
@@ -113,10 +113,10 @@ Development tools, not part of the plugin. The Python renderers need Python 3 wi
 
 ## Interface text
 
-- **The four catalogs.** Every string the user sees lives in the four `.ftl` files (`es-ES`, `en-US`, `fr-FR` and `de-DE`), with the same message ids, attributes and values. The vehicle and market names are only in `en-US`, `fr-FR` and `de-DE`: Spanish reads them from the vehicle files. Tests check the parity, and flag any user text left in the code.
+- **The five catalogs.** Every string the user sees lives in the five `.ftl` files (`es-ES`, `en-US`, `fr-FR`, `de-DE` and `it-IT`), with the same message ids, attributes and values. The vehicle and market names are only in `en-US`, `fr-FR`, `de-DE` and `it-IT`: Spanish reads them from the vehicle files. Tests check the parity, and flag any user text left in the code.
 - **Short text only.** The interface shows short prompts, errors, labels, option names and the commands list (the «Comandos» dialog). It shows no explanatory messages, notes or summaries.
-- **Decimals.** Spanish, French and German text write decimals with a comma; English, with a point.
-- **Terminology.** French follows the Cerema and Sétra guides (épure de giration, empattement, porte-à-faux, rayon de braquage, dévers, frottement transversal). German follows the FGSV glossary BBSV 2020 (Schleppkurve, Hüllkurve, Spurkreis, Hüllkreis, Radstand, Überhang, Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert); Wendekreis is the outer diameter at full lock, never a radius or the circle of a turn (Kurvenkreis).
+- **Decimals.** Spanish, French, German and Italian text write decimals with a comma; English, with a point.
+- **Terminology.** French follows the Cerema and Sétra guides (épure de giration, empattement, porte-à-faux, rayon de braquage, dévers, frottement transversal). German follows the FGSV glossary BBSV 2020 (Schleppkurve, Hüllkurve, Spurkreis, Hüllkreis, Radstand, Überhang, Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert); Wendekreis is the outer diameter at full lock, never a radius or the circle of a turn (Kurvenkreis). Italian follows the Italian decrees (DM 5/11/2001 and DM 19/4/2006, Codice della strada art. 61, DPR 495/1992 art. 217: traiettoria, fascia d'ingombro, raggio esterno and interno, aderenza trasversale, pendenza trasversale, autosnodato, autoarticolato, autotreno, trattore stradale) and the makers' sheets (passo, sbalzo, volta); in the decrees «carreggiata» is the roadway, so a vehicle's track is always «carreggiata dell'asse».
 - **Untranslated.** Command names (`STLN …`), layer names (`STEERLINE-…`) and source citations are not translated.
 
 ## Repository rules

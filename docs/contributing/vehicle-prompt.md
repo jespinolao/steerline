@@ -19,7 +19,7 @@ Never guess. A value that the sheet does not give, and that cannot be calculated
 ### What to give back
 
 1. The vehicle file, `<id>.toml`, in a single TOML block.
-2. The vehicle's names in English, French and German, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl` and `de-DE/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English names write decimals with a point; French and German names, with a comma. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
+2. The vehicle's names in English, French, German and Italian, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl` and `it-IT/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English names write decimals with a point; French, German and Italian names, with a comma. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
 3. **Missing or uncertain**: each value you could not find or calculate, and each value you are unsure of, with the reason.
 4. If the sheet gives the time the steering wheel takes to turn from lock to lock, that time and where the sheet gives it. It is not part of the file.
 
@@ -200,4 +200,10 @@ Its German name, for `de-DE/steerline.ftl`:
 
 ```text
     .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 kurzer Kipper · Radstand 2,525 m (Australien)
+```
+
+Its Italian name, for `it-IT/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 ribaltabile corto · passo 2,525 m (Australia)
 ```
