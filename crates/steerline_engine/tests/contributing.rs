@@ -135,20 +135,28 @@ fn the_vehicle_prompt_example_is_the_library_file_it_names() {
     assert_eq!(body, library.replace("\r\n", "\n"));
 }
 
-/// The English name the prompt shows is the one the catalogue has.
+/// The names the prompt shows for its example, in English, French and
+/// German and in that order, are the ones their catalogues have.
 #[test]
-fn the_vehicle_prompt_english_name_is_the_catalogues() {
+fn the_vehicle_prompt_names_are_the_catalogues() {
     let prompt = fs::read_to_string(repo_root().join(VEHICLE_PROMPT)).unwrap();
-    let catalogue =
-        fs::read_to_string(repo_root().join("crates/steerline_plugin/locales/en-US/steerline.ftl"))
-            .unwrap();
-    let line = prompt
-        .lines()
-        .skip_while(|l| l.trim_end() != "```text")
-        .nth(1)
+    let mut lines = prompt.lines();
+    let mut shown = Vec::new();
+    while lines.any(|l| l.trim_end() == "```text") {
+        shown.push(lines.next().unwrap());
+    }
+    let tags = ["en-US", "fr-FR", "de-DE"];
+    assert_eq!(shown.len(), tags.len(), "{shown:?}");
+    let key = shown[0].split(" = ").next().unwrap();
+    assert!(key.starts_with("    .ficha-"), "{key}");
+    for (line, tag) in shown.iter().zip(tags) {
+        let catalogue = fs::read_to_string(repo_root().join(format!(
+            "crates/steerline_plugin/locales/{tag}/steerline.ftl"
+        )))
         .unwrap();
-    assert!(line.starts_with("    .ficha-"), "{line}");
-    assert!(catalogue.lines().any(|l| l == line), "{line}");
+        assert!(line.starts_with(&format!("{key} = ")), "{tag}: {line}");
+        assert!(catalogue.lines().any(|l| l == *line), "{tag}: {line}");
+    }
 }
 
 #[test]

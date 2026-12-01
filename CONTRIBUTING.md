@@ -65,9 +65,9 @@ A vehicle of the library is more than its file. It also has its 2D and 3D drawin
 
 If you change the code, keep its rules for the interface:
 
-- Every text the user sees lives in both `crates/steerline_plugin/locales/es-ES/steerline.ftl` and `crates/steerline_plugin/locales/en-US/steerline.ftl`.
+- Every text the user sees lives in the four catalogs of `crates/steerline_plugin/locales/`: `es-ES/steerline.ftl`, the original, and `en-US`, `fr-FR` and `de-DE`, with the same message ids.
 - The interface shows short prompts, errors, labels, option names and the commands list, and no explanatory messages.
-- Spanish text writes decimals with a comma.
+- Spanish, French and German text write decimals with a comma; English, with a point.
 
 AI agents working in the repository read [`AGENTS.md`](AGENTS.md).
 

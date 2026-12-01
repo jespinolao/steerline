@@ -2896,8 +2896,8 @@ mod tests {
     }
 
     /// Cada cuadro escribe sus decimales con el separador del idioma: coma
-    /// en castellano y punto en inglés. La casilla numérica de OCS los
-    /// escribe siempre con punto (y lee solo el punto), así que ninguna
+    /// en castellano, francés y alemán, y punto en inglés. La casilla numérica de
+    /// OCS los escribe siempre con punto (y lee solo el punto), así que ninguna
     /// casilla numérica trae un decimal: los números van en casillas de
     /// texto que Steerline escribe y lee.
     #[test]
@@ -3058,7 +3058,7 @@ mod tests {
 
         for language in Language::ALL {
             let (separator, other) = match language {
-                Language::Spanish => (',', '.'),
+                Language::Spanish | Language::French | Language::German => (',', '.'),
                 Language::English => ('.', ','),
             };
             for (name, def) in speaking(language, dialogs) {
@@ -3170,9 +3170,9 @@ mod tests {
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
     /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
     /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés y se vuelve al castellano:
-    /// cada vez, Steerline muestra todo en el idioma nuevo, como en su
-    /// catálogo, la cinta y los cuadros incluidos.
+    /// empieza en castellano, se cambia a inglés, luego a francés y a alemán,
+    /// y se vuelve al castellano: cada vez, Steerline muestra todo en el
+    /// idioma nuevo, como en su catálogo, la cinta y los cuadros incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3180,6 +3180,8 @@ mod tests {
             for (tag, language) in [
                 ("es-ES", Language::Spanish),
                 ("en-US", Language::English),
+                ("fr-FR", Language::French),
+                ("de-DE", Language::German),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3205,11 +3207,7 @@ mod tests {
                 )
             })
         };
-        let other = match language {
-            Language::Spanish => Language::English,
-            Language::English => Language::Spanish,
-        };
-        let (expected, other) = (catalog(language), catalog(other));
+        let expected = catalog(language);
         let tag = language.tag();
         assert_eq!(started.manifest, expected.manifest, "{tag}: el manifiesto");
         assert_eq!(started.ribbon, expected.ribbon, "{tag}: la cinta");
@@ -3220,13 +3218,21 @@ mod tests {
             assert_eq!(dialog.title, expected.title, "{tag}: un cuadro");
             assert!(dialog == expected, "{tag}: el cuadro {}", dialog.title);
         }
-        // Los dos catálogos difieren en cada parte: nada queda en el otro.
-        assert_ne!(started.manifest, other.manifest);
-        assert_ne!(started.ribbon, other.ribbon);
-        assert_ne!(started.errors, other.errors);
-        assert_ne!(started.prompts, other.prompts);
-        for (dialog, other) in started.dialogs.iter().zip(&other.dialogs) {
-            assert_ne!(dialog.title, other.title);
+        // Cada catálogo difiere de los otros en cada parte: nada queda en
+        // otro idioma.
+        for other in Language::ALL {
+            if other == language {
+                continue;
+            }
+            let pair = format!("{tag} / {}", other.tag());
+            let other = catalog(other);
+            assert_ne!(started.manifest, other.manifest, "{pair}");
+            assert_ne!(started.ribbon, other.ribbon, "{pair}");
+            assert_ne!(started.errors, other.errors, "{pair}");
+            assert_ne!(started.prompts, other.prompts, "{pair}");
+            for (dialog, other) in started.dialogs.iter().zip(&other.dialogs) {
+                assert_ne!(dialog.title, other.title, "{pair}");
+            }
         }
         let groups: Vec<_> = module.ribbon_groups().iter().map(|g| g.title).collect();
         let (want, settings) = match language {
@@ -3235,6 +3241,14 @@ mod tests {
                 "Configuración de Steerline",
             ),
             Language::English => (["Vehicle", "Path", "Settings"], "Steerline settings"),
+            Language::French => (
+                ["Véhicule", "Trajectoire", "Paramètres"],
+                "Paramètres de Steerline",
+            ),
+            Language::German => (
+                ["Fahrzeug", "Schleppkurve", "Einstellungen"],
+                "Steerline-Einstellungen",
+            ),
         };
         assert_eq!(groups, want);
         assert_eq!(started.dialogs[0].title, settings);

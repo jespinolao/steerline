@@ -461,7 +461,12 @@ pub fn file_error(error: &FileError) -> String {
         FileProblem::ReadDir(why) => tr!("engine", "folder-unreadable", why = io(why)),
         FileProblem::Read(why) => tr!("engine", "file-unreadable", why = io(why)),
     };
-    format!("{}: {problem}", error.file)
+    tr!(
+        "engine",
+        "prefixed",
+        subject = error.file.to_string(),
+        detail = problem
+    )
 }
 
 /// Por qué no se guardó un vehículo propio.
@@ -469,8 +474,18 @@ pub fn save_error(error: &SaveError) -> String {
     match error {
         SaveError::ReservedId(id) => tr!("engine", "reserved-id", id = id.as_str()),
         SaveError::InvalidId(id) => tr!("engine", "invalid-id", id = id.as_str()),
-        SaveError::Invalid { id, error } => format!("{id}: {}", vehicle_error(error)),
-        SaveError::Serialize { id, message } => format!("{id}: {message}"),
+        SaveError::Invalid { id, error } => tr!(
+            "engine",
+            "prefixed",
+            subject = id.as_str(),
+            detail = vehicle_error(error)
+        ),
+        SaveError::Serialize { id, message } => tr!(
+            "engine",
+            "prefixed",
+            subject = id.as_str(),
+            detail = message.as_str()
+        ),
         SaveError::Exists(path) => tr!("engine", "file-exists", path = path.display().to_string()),
         SaveError::CreateDir { dir, why } => tr!(
             "engine",
@@ -489,6 +504,21 @@ pub fn save_error(error: &SaveError) -> String {
 
 #[cfg(test)]
 mod tests {
+    /// Un archivo y su problema se separan con los dos puntos de cada idioma:
+    /// el francés deja un espacio antes, como en el resto de su catálogo.
+    #[test]
+    fn a_file_and_its_problem_are_separated_as_each_language_writes_it() {
+        let joined = |language| {
+            speaking(language, || {
+                tr!("engine", "prefixed", subject = "propio.toml", detail = "x")
+            })
+        };
+        assert_eq!(joined(Language::Spanish), "propio.toml: x");
+        assert_eq!(joined(Language::English), "propio.toml: x");
+        assert_eq!(joined(Language::German), "propio.toml: x");
+        assert_eq!(joined(Language::French), "propio.toml : x");
+    }
+
     use super::*;
     use crate::i18n::{speaking, Language};
     use steerline_engine::library::builtin;

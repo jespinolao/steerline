@@ -1,6 +1,8 @@
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="docs/readme/README.es.md">Español</a>
+  <a href="docs/readme/README.es.md">Español</a> ·
+  <a href="docs/readme/README.fr.md">Français</a> ·
+  <a href="docs/readme/README.de.md">Deutsch</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -58,7 +60,7 @@ Steerline needs **OCS 2026.48** (plugin API 33) on Windows x86_64, the only plat
 
 ## Languages
 
-Steerline speaks the language chosen in OCS: Spanish or English. Any other language shows English, as OCS does. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide, [docs/guia.md](docs/guia.md), is in Spanish.
+Steerline speaks the language chosen in OCS: Spanish, English, French or German. Any other language shows English, as OCS does. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide, [docs/guia.md](docs/guia.md), is in Spanish.
 
 ## Contributing
 
