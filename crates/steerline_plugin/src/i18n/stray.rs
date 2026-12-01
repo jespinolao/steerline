@@ -1,7 +1,7 @@
 //! Ningún texto para el usuario queda escrito en el código del complemento:
 //! todos están en los catálogos. La prueba lee cada archivo de `src`, sin sus
-//! pruebas, y busca literales que parezcan prosa en castellano, francés o
-//! alemán.
+//! pruebas, y busca literales que parezcan prosa en castellano, francés,
+//! alemán o italiano.
 
 use std::path::Path;
 
@@ -180,13 +180,13 @@ fn context(source: &str, at: usize, body: &str) -> (usize, String, String) {
 }
 
 /// Las letras y los signos que solo usa la prosa de los idiomas de
-/// Steerline: los del castellano, del francés y del alemán.
-const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”";
+/// Steerline: los del castellano, del francés, del alemán y del italiano.
+const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”ìòÌÒ";
 
 /// Si `text` parece prosa para el usuario: letras con tilde, eñe o signos
-/// del castellano, el francés o el alemán, dos palabras seguidas con
-/// minúsculas, o una sola palabra con mayúscula inicial. Las marcas `{…}` de
-/// `format!` no cuentan, ni un texto que es marcado SVG.
+/// del castellano, el francés, el alemán o el italiano, dos palabras
+/// seguidas con minúsculas, o una sola palabra con mayúscula inicial. Las
+/// marcas `{…}` de `format!` no cuentan, ni un texto que es marcado SVG.
 fn is_prose(text: &str) -> bool {
     let mut plain = String::new();
     let mut depth = 0;
@@ -267,11 +267,15 @@ fn the_detector_tells_prose_from_keys() {
         "Sobra «{extra}».",
         "Vehículo",
         "radio mínimo",
-        // También en francés y en alemán, aunque sea una palabra suelta.
+        // También en francés, en alemán y en italiano, aunque sea una
+        // palabra suelta.
         "fenêtre",
         "œuvre",
         "größe",
         "„Pfad“",
+        "così",
+        "però",
+        "COSÌ",
     ] {
         assert!(is_prose(prose), "{prose}");
     }
