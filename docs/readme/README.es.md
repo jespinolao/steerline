@@ -2,7 +2,8 @@
   <a href="../../README.md">English</a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a>
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.it.md">Italiano</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -29,7 +30,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 - **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
 - **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.
 - **Modos de conducción**: libre, arco de radio fijo y recto, hacia adelante o en marcha atrás, además de plantillas de giro y giros en esquina.
-- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de una tabla que se elige en cada dibujo, basada en el Manual de Carreteras del MOP (Chile), en A Policy on Geometric Design of Highways and Streets de AASHTO, 2018 (EE. UU.) o en la Norma 3.1-IC (España).
+- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de una tabla que se elige en cada dibujo, basada en el Manual de Carreteras del MOP (Chile), en A Policy on Geometric Design of Highways and Streets de AASHTO, 2018 (EE. UU.), en la Norma 3.1-IC (España) o en el DM 5 novembre 2001 (Italia).
 - **Planta, vista lateral y 3D**: una ficha del vehículo con su planta, su vista lateral y sus cotas, y modelos 3D a lo largo de la trayectoria.
 - **Unidades por dibujo**: según el dibujo o elegidas para él entre las unidades que ofrece OCS (milímetros, centímetros, metros, kilómetros, pulgadas, pies, millas y yardas).
 
@@ -60,7 +61,7 @@ Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows x86_64, l
 
 ## Idiomas
 
-Steerline habla el idioma elegido en OCS: español, inglés, francés o alemán. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
+Steerline habla el idioma elegido en OCS: español, inglés, francés, alemán o italiano. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
 
 ## Cómo aportar
 

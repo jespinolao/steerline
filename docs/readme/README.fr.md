@@ -2,7 +2,8 @@
   <a href="../../README.md">English</a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a>
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.it.md">Italiano</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -29,7 +30,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.
 - **Modes de conduite** : libre, arc de rayon fixe et tout droit, en marche avant ou arrière, plus des gabarits de giration et des girations en carrefour.
-- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis) ou la Norma 3.1-IC (Espagne).
+- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis), la Norma 3.1-IC (Espagne) ou le DM 5 novembre 2001 (Italie).
 - **Plan, vue de côté et 3D** : une fiche du véhicule avec son plan, sa vue de côté et ses cotes, et des modèles 3D le long de la trajectoire.
 - **Unités par dessin** : celles du dessin, ou choisies pour lui parmi les unités qu'offre OCS (millimètres, centimètres, mètres, kilomètres, pouces, pieds, milles et yards).
 
@@ -60,7 +61,7 @@ Steerline nécessite **OCS 2026.48** (API d'extensions 33) sous Windows x86_64, 
 
 ## Langues
 
-Steerline parle la langue choisie dans OCS : espagnol, anglais, français ou allemand. Toute autre langue affiche l'anglais, comme OCS. Avec OCS 2026.48, un changement de langue atteint Steerline au redémarrage d'OCS. À partir de la version d'OCS qui suit la 2026.48 (PR #3852 d'OCS), un Steerline compilé pour elle suit le changement sans redémarrer OCS : OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation, [docs/guia.md](../guia.md), est en espagnol.
+Steerline parle la langue choisie dans OCS : espagnol, anglais, français, allemand ou italien. Toute autre langue affiche l'anglais, comme OCS. Avec OCS 2026.48, un changement de langue atteint Steerline au redémarrage d'OCS. À partir de la version d'OCS qui suit la 2026.48 (PR #3852 d'OCS), un Steerline compilé pour elle suit le changement sans redémarrer OCS : OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation, [docs/guia.md](../guia.md), est en espagnol.
 
 ## Contribuer
 

@@ -30,6 +30,7 @@ const README: &[&str] = &[
     "docs/readme/README.es.md",
     "docs/readme/README.fr.md",
     "docs/readme/README.de.md",
+    "docs/readme/README.it.md",
 ];
 
 /// Lista corta a propósito: un enlace nuevo se agrega aquí con su razón.
@@ -58,6 +59,7 @@ const PERMITIDOS: &[Permitido] = &[
             "docs/readme/README.es.md",
             "docs/readme/README.fr.md",
             "docs/readme/README.de.md",
+            "docs/readme/README.it.md",
             "docs/guia.md",
         ],
         enlace: "github.com/jespinolao/steerline",
@@ -70,6 +72,7 @@ const PERMITIDOS: &[Permitido] = &[
             "docs/readme/README.es.md",
             "docs/readme/README.fr.md",
             "docs/readme/README.de.md",
+            "docs/readme/README.it.md",
             "docs/guia.md",
             "CONTRIBUTING.md",
             "tools/instalar.ps1",
