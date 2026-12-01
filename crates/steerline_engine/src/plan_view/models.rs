@@ -128,6 +128,9 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
         "ficha-moto-honda-crf250l" => return (0.678, 0.650),
         "ficha-triciclo-honda-gyro-canopy" => return (0.506, 0.386),
         "ficha-bicicleta" => return (0.700, 0.700),
+        // 315/60R22.5 delante y 275/70R22.5 detrás (especificación de
+        // construcción de TfL, apartado 2.1).
+        "ficha-bus-wrightbus-new-routemaster" => return (0.9495, 0.9565),
         _ => {}
     }
     let d = tyre_diameter(vehicle, index);
@@ -189,7 +192,8 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         | "ficha-bus-alexander-dennis-enviro400-115"
         | "ficha-bus-menarini-citymood-10"
         | "ficha-bus-menarini-citymood-12"
-        | "ficha-bus-menarini-citymood-12e" => tyre(275., 70., 22.5),
+        | "ficha-bus-menarini-citymood-12e"
+        | "ficha-bus-wrightbus-streetdeck-106" => tyre(275., 70., 22.5),
         "ficha-bus-alexander-dennis-enviro400ev" => tyre(305., 70., 22.5),
         "ficha-bus-alexander-dennis-enviro200-108" | "ficha-bus-alexander-dennis-enviro200-89" => {
             tyre(265., 70., 19.5)

@@ -1,0 +1,73 @@
+# Wrightbus New Routemaster, bus urbano híbrido de Londres, de 2 pisos y
+# 2 ejes, con tres puertas y dos escaleras, con las cotas de la especificación
+# de construcción de TfL. No hay ficha del fabricante ni otra cifra de giro:
+# por excepción declarada, el círculo de giro sale de la tabla de buses de
+# Londres de TfL, leído en la carrocería, la única lectura con la que el bus
+# cabe en el anillo legal británico de 12,50 m (ver la fuente de max_steer).
+id = "ficha-bus-wrightbus-new-routemaster"
+name = "Wrightbus New Routemaster · 2 pisos 11,2 m, Londres (Reino Unido)"
+class = "Bus"
+# Esquina en 10,9 m: atan(6.0 / (sqrt(10.9² - 8.611²) - 1.26)) = 47.892°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.835879
+silueta = "bus"
+
+[[units]]
+length = 11.232
+width = 2.520
+height = { metres = 4.42, basis = "published", document = "Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013)", locator = "p. 2, apartado 1.1 «Vehicle Dimensions»: «Overall Height» 4,420 mm" }
+front_overhang = 2.611
+rear_overhang = 2.621
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.611
+track = 2.205
+tyre_width = 0.315
+
+[units.rear_axle]
+position = 8.611
+track = 1.880
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013) · Transport for London · «New Routemaster Aesthetic Mid-Life Refurbishment — Technical Requirements Specification»"
+locator = "Build Specification, p. 2, apartado 1.1 «Vehicle Dimensions»: «Overall length» 11,232 mm, «Maximum Overall Width» 2,520 mm, «Front Overhang» 2,611 mm, «Rear Overhang» 2,621 mm y «Wheelbase» 6,000 mm · Refurbishment, p. 3, apartado 2.3: «Width» 2520mm (excluding mirrors) 2970mm (with mirrors) y «Length» 11232mm"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013)"
+locator = "p. 3, apartado 2.1 «Chassis Details»: «Tyres» «Front, 315/60/R22.5»; la especificación no publica la vía"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumático delantero 315/60R22,5: 0,315 m de sección nominal. La especificación no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,52 − 0,315 = 2,205 m"
+
+[[sources]]
+document = "Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Build Specification, p. 3, apartado 2.1 «Chassis Details»: «Tyres» «Rear, 275/70/R22.5»; no publica las vías ni dice si el eje motriz lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La especificación da el neumático trasero, 275/70R22,5, pero no la vía del eje motriz ni si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía trasera = 2,52 − 0,64 = 1,880 m"
+
+[[sources]]
+document = "Transport for London · «Accessible Bus Stop Design Guidance», edición revisada de 2017 · Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "TfL, apéndice A («Bus Measurements»), p. 50, tabla «Vehicle dimensions for a variety of buses in service in London (cont.)», fila «Wrightbus» «New Routemaster» «Double deck»: «Overall length» 11,232, «Front overhang» 2,611, «Wheel base» 6,000, «Rear overhang» 2,621, «Overall height» 4,420, «Overall width» 2,550 y «Turning circle» 21,800 (la tabla no imprime unidades ni dice dónde mide el círculo); fila «Optare Solo pre-2011»: 9,542, 655, 6,225 y 2,562 · Build Specification, p. 2, apartado 1.1 «Vehicle Dimensions»: «Maximum Overall Width» 2,520 mm · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Excepción declarada: no hay ficha del fabricante del New Routemaster ni otra cifra de su giro, y la biblioteca lo toma, solo para este bus y para el StreetDeck, de la tabla de buses de Londres de TfL. La tabla no imprime unidades: sus largos se leen en milímetros, como los de la especificación de construcción, que repiten (11,232 m de largo), y su círculo de giro, 21 800, es un diámetro de 21,8 m: R = 10,9 m. Tampoco dice dónde lo mide: se lee en la carrocería, con la esquina delantera exterior sobre R, la única lectura con la que el bus cabe en el anillo legal que la ley británica le exige. Leída en el centro de la huella, la lectura por defecto de un radio que no dice dónde se mide, la esquina pasaría a 12,68 m con la vía más angosta razonable, la del O 500 U a la misma distancia del costado (2,52 − (2,515 − 2,094) = 2,099 m), y leída en el borde exterior del neumático, a 12,53 m: las dos, fuera del radio exterior de 12,50 m. Las cotas de la fila suman su largo (2,611 + 6 + 2,621 = 11,232 m); en la tabla no suma la fila del Optare Solo anterior a 2011 (0,655 + 6,225 + 2,562 = 9,442 m frente a 9,542 m). La tabla da 2,550 m de ancho y la especificación, 2,520 m: el archivo toma el de la especificación, que da además el ángulo menor (lado seguro). A giro máximo el eje trasero gira con radio √(R² − (L + a)²) − w / 2 = √(10,9² − 8,611²) − 1,26 = 5,4229 m, con L = 6 m, a = 2,611 m (voladizo delantero) y w = 2,52 m, y δ = atan(L / 5,4229) = 47,892°, que el archivo guarda redondeado hacia abajo: la esquina pasa a 10,900 m. Con el ancho de la tabla saldrían 47,971°. Con la vía más angosta razonable, la rueda delantera interior gira 53,9°. La fórmula de pared supone la esquina en ángulo recto de la planta: el frente real es redondeado y pasa algo más adentro, así que el ángulo sale algo mayor que el real"
+
+[[sources]]
+document = "Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), texto revisado · Reglamento (UE) n.º 1230/2012 de la Comisión, versión para Gran Bretaña, modificada por la SI 2022/1273 · Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013)"
+locator = "Construction and Use Regulations, reg. 13(1) y (2): todo bus usado por primera vez desde el 1-04-1982 gira a ambos lados sin que ninguna parte salga de la corona entre círculos de 12.5 m y 5.3 m de radio · Reglamento 1230/2012 (Gran Bretaña), anexo I, parte B (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2: radio exterior de 12,50 m y radio interior de 5,30 m, con el punto extremo delantero guiado por el círculo exterior · Build Specification, p. 2: «Compliance» «Compliant to National Small Series Type Approval»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "El anillo legal británico: todo bus que circula en Gran Bretaña debe poder girar entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, el mismo anillo de la UE, que la homologación británica exige con el punto delantero más exterior guiado sobre el círculo exterior. Con este ángulo, la esquina delantera exterior pasa a 10,900 m, dentro del radio exterior, y con esa esquina guiada sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 6,541 m. Es el anillo el que descarta las lecturas de la tabla en la rueda"
+
+[[sources]]
+document = "Transport for London · «NBfL – Build Specification», anexo 22 («Schedule 22 — Final Vehicle Designs») del contrato del New Bus for London con Wrightbus, revisión D (15-03-2013)"
+locator = "pp. 2 a 8: la especificación no publica esquinas biseladas"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

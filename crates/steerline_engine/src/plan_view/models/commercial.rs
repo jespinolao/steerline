@@ -1606,9 +1606,10 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         ]);
     }
     // Los equipos del techo, donde los pone el modelo 3D de cada bus con
-    // ficha de forma: los de Alexander Dennis, de dos pisos o de un piso, no
-    // llevan ninguno, y la tapa de las baterías del Citymood 12e cubre casi
-    // todo el techo y sus escotillas.
+    // ficha de forma: los de Alexander Dennis, de dos pisos o de un piso, y
+    // el StreetDeck no llevan ninguno, la tapa de las baterías del Citymood
+    // 12e cubre casi todo el techo y sus escotillas, y la cúpula del New
+    // Routemaster cubre sus evaporadores y su escotilla, en el medio.
     let equipment = match id {
         "yutong-e12" => Some((0.45, 0.84)),
         "yutong-e9" => Some((0.39, 0.74)),
@@ -1616,6 +1617,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "ficha-bus-menarini-citymood-12" => Some((0.215, 0.446)),
         "ficha-bus-menarini-citymood-12e" => Some((0.157, 0.901)),
         "ficha-bus-mercedes-benz-citaro-k" => Some((0.282, 0.527)),
+        "ficha-bus-wrightbus-new-routemaster" => Some((0.392, 0.513)),
+        "ficha-bus-wrightbus-streetdeck-106" => None,
         _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
         _ if interurban => Some((0.38, 0.62)),
         _ => Some((0.35, 0.57)),
@@ -1629,7 +1632,10 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
     }
     if is_rosa {
         sketch.rect(0.67, 0.77, -0.32, 0.32);
-    } else if id != "ficha-bus-menarini-citymood-12e" {
+    } else if !matches!(
+        id,
+        "ficha-bus-menarini-citymood-12e" | "ficha-bus-wrightbus-new-routemaster"
+    ) {
         sketch.rect(0.18, 0.22, -0.34, 0.34);
         sketch.rect(0.82, 0.85, -0.34, 0.34);
     }
