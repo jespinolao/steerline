@@ -43,14 +43,14 @@ Un vehículo toma el valor de su clase solo si cabe en ella como la definen las 
 | Camiones rígidos | Camión, camión de 2 ejes, camión de 3 ejes | solo | de 8,300 a 12,600 m | VT0050, VT0051 y VT0052, de 8,3, 11,5 y 12,6 m | 6 s |
 | Camiones con remolque | Camión, camión de 2 ejes, camión de 3 ejes | con remolques | de 22,236 a 23,150 m | VT0061, VT0070, VT0062 y VT0063, de 22,236, 22,35, 23,046 y 23,15 m | 6 s |
 | Camiones con semirremolque | Tractocamión, Tracto con cama baja, semirremolque, T2S1, T3S3 | con remolques: las láminas no traen un tracto solo | de 17,900 a 19,380 m | VT0053, VT0071 y VT0060, de 17,9, 17,93 y 19,38 m | 6 s |
-| Buses rígidos | Bus, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0102, bus de 11,3 m, a VT0109, interurbano de 14,5 m | 6 s |
-| Bus articulado | Bus, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0110 | 6 s |
+| Buses rígidos | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0102, bus de 11,3 m, a VT0109, interurbano de 14,5 m | 6 s |
+| Bus articulado | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0110 | 6 s |
 | Carros de bomberos | Carro escala telescópica, Carro bomba forestal | solo | de 9,050 a 10,700 m | VT0032, VT0030 y VT0031, de 9,05, 9,25 y 10,7 m | 6 s |
 
 Con su clase toman el valor estos vehículos de la biblioteca:
 
 - 4 s: los 7 automóviles Toyota, el Camry, los 4 SUV y el IVECO Daily 42S de batalla 3,52 m (6,118 m);
-- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m) y Mercedes-Benz O 500 U (11,787 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
+- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m) e Irizar ie bus 12 m (12,16 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m) e Irizar ie tram 18 m (18,73 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
 
 Las láminas no traen un doble semirremolque, así que esa clase no tiene valor; en la biblioteca solo la usa el WB-20D de AASHTO, que toma la norma.
 

@@ -1,0 +1,98 @@
+# Irizar ie tram 18 m, bus urbano eléctrico articulado de 3 ejes, de la ficha
+# técnica de Irizar e-mobility. Su único «Diámetro de giro» no dice qué
+# traza: leído en el centro de la huella de la rueda delantera exterior, la
+# esquina delantera pasaría fuera del anillo legal de la UE. El giro se
+# limita a ese anillo: a giro máximo la esquina delantera exterior pasa por
+# R = 12,50 m. La articulación se mide en el plano de butacas de la ficha
+# (ver sus fuentes). La ficha no da el ángulo máximo de articulación: no se
+# fija.
+id = "ficha-bus-irizar-ie-tram-18"
+name = "Irizar ie tram 18 m (Internacional)"
+class = "Bus articulado"
+# Esquina en 12,50 m: atan(5.980 / (sqrt(12.50² - 8.785²) - 1.275)) = 38.134°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.66555
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.635
+width = 2.550
+height = { metres = 3.4, basis = "published", document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)", locator = "p. 1, «Datos generales»: «Altura máxima» 3.400 mm" }
+front_overhang = 2.805
+rear_overhang = 0.850
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.880
+
+[units.steer_axle]
+position = 2.805
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.785
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[units]]
+length = 7.495
+width = 2.550
+height = { metres = 3.4, basis = "published", document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)", locator = "p. 1, «Datos generales»: «Altura máxima» 3.400 mm" }
+front_overhang = -0.570
+rear_overhang = 3.405
+corner_chamfer = 0.0
+towed_from_hitch = 4.660
+
+[units.rear_axle]
+position = 4.090
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)"
+locator = "p. 1, «Datos generales»: «Longitud (ejes)» 18.730 mm (3 ejes), «Anchura» 2.550 mm, «Batalla 1» 5.980 mm, «Batalla 2» 6.540 mm y «Voladizo del. / tras.» 2.805 mm / 3.400 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["width", "wheelbase"]
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano) · Irizar e-mobility · catálogo «Irizar e-mobility» de 2020 (castellano)"
+locator = "ficha, p. 1, «Datos generales»: «Longitud (ejes)» 18.730 mm, «Batalla 1» 5.980 mm, «Batalla 2» 6.540 mm y «Voladizo del. / tras.» 2.805 mm / 3.400 mm; p. 3, «Distribución de butacas»: el primer plano de butacas, con el contorno del bus y la plataforma de la articulación · catálogo de 2020, p. 38, «Distribución y datos técnicos Irizar ie tram 18m»: «Voladizo del. / tras.» 2.805 mm / 3.405 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "El largo de la ficha, 18,730 m, es 5 mm mayor que la suma de sus cotas (2,805 + 5,980 + 6,540 + 3,400 = 18,725 m): se toma el largo, el mayor, con el voladizo trasero 18,730 − 2,805 − 5,980 − 6,540 = 3,405 m, el que imprime el catálogo de 2020. La ficha no publica dónde está la articulación ni dónde terminan las carrocerías: se miden a escala en el primer plano de butacas de la p. 3, un dibujo vectorial con el contorno del bus de 285,96 pt de largo y 38,89 pt de ancho, que a la escala del largo, 18,730 m, da 2,547 m de ancho: el dibujo está a escala (15,268 pt por metro). Desde el frente, la carrocería delantera termina a 9,625 m, 0,840 m detrás del eje medio, y la trasera empieza a 11,254 m, 2,469 m detrás de él; entre las dos, la plataforma de la articulación, con su disco de 0,76 m de radio centrado a 10,667 m del frente: la articulación queda 1,882 m detrás del eje medio. Las carrocerías se toman de 0,85 y 2,45 m, que las alargan (lado seguro), y la articulación de 1,88 m, redondeada hacia el eje medio, que cierra más la unidad trasera hacia el centro del giro (lado seguro). Unidad delantera: 2,805 + 5,980 + 0,850 = 9,635 m. Unidad trasera: su eje queda a 6,540 − 1,880 = 4,660 m de la articulación, su carrocería empieza 2,45 − 1,88 = 0,57 m detrás de ella (voladizo delantero −0,57 m, medido desde el enganche) y su voladizo trasero es 3,405 m: 4,660 − 0,570 + 3,405 = 7,495 m. 9,635 + 1,60 + 7,495 = 18,730 m. El fuelle de 1,60 m queda cubierto por la envolvente de las caras de las dos carrocerías"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)"
+locator = "pp. 1 y 2: la ficha no publica vías ni neumáticos"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en el Yutong E9 de la biblioteca: la ficha no publica vías ni neumáticos, así que el borde exterior de la rueda delantera se pone en el costado de la carrocería, con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m. Así su traza queda igual o por fuera de la real"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "ie tram, pp. 1 y 2: la ficha no publica vías ni neumáticos, ni dice si los ejes 2 y 3 llevan ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Internacional" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica las vías del eje medio y del trasero ni dice si llevan ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). Cada par se toma como el del O 500 U de la biblioteca, el bus urbano cuya ficha acota su par de ruedas dobles: 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía = 2,55 − 0,64 = 1,910 m, en los dos ejes"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)"
+locator = "p. 2, «Otros»: «Diámetro de giro» 23.780 mm, es decir, radio 11,890 m (la ficha no dice qué traza)"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "La ficha da un solo diámetro de giro, 23,780 m, y no dice qué traza (el catálogo de 2020 daba 23,700 m: se toma el mayor). Leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto: R = 11,890 m, L = 5,980 m (del eje delantero al eje medio) y, con la vía del archivo, δ = atan(L / (√(R² − L²) − 2,25 / 2)) = 33,162°. Con ese ángulo, la esquina delantera exterior de la planta pasaría a 13,634 m del centro de giro, fuera del radio exterior de 12,50 m del anillo legal que todo bus homologado en la UE respeta (ver la fuente del anillo); también pasaría fuera leído en el borde exterior del neumático. El anillo limita el lado seguro: el giro se limita a él, con la esquina delantera exterior sobre 12,50 m, el giro más abierto que la ley permite. A giro máximo el eje medio gira con radio √(12,50² − (L + a)²) − w / 2 = √(12,50² − 8,785²) − 1,275 = 7,617 m, con a = 2,805 m (voladizo delantero) y w = 2,55 m, y δ = atan(5,980 / 7,617) = 38,134°, que el archivo guarda redondeado hacia abajo: la esquina pasa a 12,500 m, por fuera del radio publicado leído en la carrocería, 11,890 m, que daría 41,592°"
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, título (disposiciones de aplicación del Reglamento (UE) 2019/2144, de seguridad general), anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · ie tram, p. 2, «Seguridad y reglamento»: «Normativa de seguridad» GSR2"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "El anillo legal: todo autobús homologado en la UE debe poder girar 360° entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, con su punto delantero más exterior guiado sobre el exterior; un articulado, con sus dos secciones. La ficha declara el reglamento de seguridad general (GSR2), cuyas disposiciones de aplicación da el Reglamento de Ejecución (UE) 2021/535. Con el giro limitado, la esquina delantera exterior pasa sobre 12,50 m. Con ella guiada sobre ese radio, a giro estable, el eje medio gira con radio 7,617 m y el trasero con √(7,617² + h² − (6,540 − h)²) = 6,312 m, con h = 1,88 m, la distancia del eje medio a la articulación: el lado interior de la unidad trasera pasa a 6,312 − 1,275 = 5,037 m, dentro del radio interior de 5,30 m. No entra el bus real sino el modelo: un rectángulo de esquinas vivas, mientras que el bus, de frente redondeado, guía sobre 12,50 m un punto más adentro que esa esquina, un giro más abierto. En el Mercedes-Benz eCitaro G, cuya ficha publica el ancho de su corona, el modelo pasa así 0,28 m más adentro que el bus. El anillo no mueve una medida: la articulación queda en la medida, del lado seguro, y la prueba del anillo comprueba en este bus solo el radio exterior"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie tram 18 m (castellano)"
+locator = "pp. 1 a 3: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Internacional" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

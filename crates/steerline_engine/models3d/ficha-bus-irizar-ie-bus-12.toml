@@ -1,0 +1,13 @@
+# Irizar ie bus 12 m: ficha de forma del modelo 3D. La forma del bus urbano
+# eléctrico de piso bajo de la biblioteca (el Yutong E12, de su misma clase:
+# 12 m, dos ejes y hasta tres puertas), a las medidas de su archivo. Cambian
+# los colores.
+base = "yutong-e12"
+vehicles = ["ficha-bus-irizar-ie-bus-12"]
+style = "bus urbano de piso bajo"
+doors = 3
+
+[colors]
+paint = [232, 234, 236]
+paint_note = "color de flota a pedido (la ficha no da colores): blanco con faldón gris azulado, en tonos suaves"
+livery = [184, 198, 214]

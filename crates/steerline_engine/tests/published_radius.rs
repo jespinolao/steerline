@@ -32,7 +32,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 77] = [
+const PUBLISHED: [(&str, f64, &str); 81] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -199,6 +199,36 @@ const PUBLISHED: [(&str, f64, &str); 77] = [
     // hypot(sqrt(R² − L²) − narrow/2 + track/2 + w/2, L), about 4 cm wider.
     ("yutong-e9", 8.1587, "radio < 8 m"),
     ("mercedes-benz-o500u", 10.5, "«Ø 21,0 m»"),
+    // Irizar publishes a single turning diameter without saying what it
+    // traces: read at the body, its corner turns capped by the EU ring
+    // (`RING_CAP`).
+    (
+        "ficha-bus-irizar-ie-bus-12",
+        10.687,
+        "«Diámetro de giro» 21.374 mm",
+    ),
+    (
+        "ficha-bus-irizar-ie-tram-18",
+        11.89,
+        "«Diámetro de giro» 23.780 mm",
+    ),
+    // The eCitaros' sheet does not publish their front track. Their angle
+    // is taken from the track circle at the centre of the outer front tyre
+    // with the narrowest plausible track, the O 500 U's distance from the
+    // side (2,129 m), while the files keep the widest one, flush with the
+    // side (2,23 m), for the wheel traces: the tyre centre then passes at
+    // hypot(sqrt(R² − L²) − narrow / 2 + track / 2, L), 3,7 and 4,0 cm
+    // wider than R = 8,529 and 9,58 m.
+    (
+        "ficha-bus-mercedes-benz-ecitaro",
+        8.5655,
+        "«Track circle minimal [mm]» 17.058",
+    ),
+    (
+        "ficha-bus-mercedes-benz-ecitaro-g",
+        9.6198,
+        "«Track circle minimal [mm]» 19.160",
+    ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -365,7 +395,7 @@ const WALL: [(&str, f64, &str); 2] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outer front corner of the plan
 /// passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 14] = [
+const CLEARANCE: [(&str, f64, &str); 16] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -434,6 +464,18 @@ const CLEARANCE: [(&str, f64, &str); 14] = [
         2.106,
         "radio con cucharón estándar 2,106 m",
     ),
+    // The eCitaros' turning circle (Wendekreis), traced by the body: their
+    // track circle governs and the corner passes outside it.
+    (
+        "ficha-bus-mercedes-benz-ecitaro",
+        10.607,
+        "«Turning circle [mm]» 21.214",
+    ),
+    (
+        "ficha-bus-mercedes-benz-ecitaro-g",
+        11.485,
+        "«Turning circle [mm]» 22.970",
+    ),
 ];
 
 /// Radius (m) of the outer circle of the EU legal ring (`eu_ring.rs`).
@@ -446,7 +488,12 @@ const EU_RING: f64 = 12.50;
 /// the ring). The corner passes on 12,50 m, or at most `TOLERANCE` outside
 /// it, and on or outside the published radius, then read at the body; the
 /// wheel is not checked against it.
-const RING_CAP: [(&str, &str); 0] = [];
+const RING_CAP: [(&str, &str); 2] = [
+    // Read at the centre of the tyre, Irizar's single diameter would put
+    // the corner at 12,577 and 13,634 m.
+    ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
+    ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
+];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
 /// counter-phase steering mode.
@@ -458,7 +505,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// circle that does not say where on the tyre it is measured, read where it
 /// turns widest. With a published radius R, a wheelbase L and a tyre width w
 /// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 40] = [
+const AT_TYRE_CENTRE: [&str; 42] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -516,6 +563,10 @@ const AT_TYRE_CENTRE: [&str; 40] = [
     "yutong-e12",
     // Nor where on the tyre its tyre circle falls.
     "mercedes-benz-o500u",
+    // The track circle (Spurkreis) of the eCitaros: the German definition
+    // puts it at the contact centre of the outer front tyre.
+    "ficha-bus-mercedes-benz-ecitaro",
+    "ficha-bus-mercedes-benz-ecitaro-g",
 ];
 
 /// The fourth reading: a radius measured at the centre of the steering

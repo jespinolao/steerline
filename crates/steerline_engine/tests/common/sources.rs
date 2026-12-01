@@ -266,6 +266,7 @@ pub fn silhouette_of_class(class: &str) -> Option<Silhouette> {
     Some(match class {
         "Automóvil" | "Sedán" | "SUV" | "Pickup" | "Motocicleta" | "Triciclo de reparto" => Auto,
         "Bus" => Bus,
+        "Bus articulado" => BusArticulado,
         "Camión"
         | "Furgón"
         | "Ambulancia"

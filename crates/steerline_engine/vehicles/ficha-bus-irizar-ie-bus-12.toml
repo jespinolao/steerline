@@ -1,0 +1,73 @@
+# Irizar ie bus 12 m, bus urbano eléctrico de 2 ejes, de la ficha técnica de
+# Irizar e-mobility. Su único «Diámetro de giro» no dice qué traza: leído en
+# el centro de la huella de la rueda delantera exterior, la lectura que gira
+# más abierto, la esquina delantera pasaría fuera del anillo legal de la UE.
+# El giro se limita a ese anillo: a giro máximo la esquina delantera exterior
+# pasa por R = 12,50 m (ver la fuente de max_steer).
+id = "ficha-bus-irizar-ie-bus-12"
+name = "Irizar ie bus 12 m (Internacional)"
+class = "Bus"
+# Esquina en 12,50 m: atan(5.955 / (sqrt(12.50² - 8.760²) - 1.275)) = 37.927°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.66195
+silueta = "bus"
+
+[[units]]
+length = 12.160
+width = 2.550
+height = { metres = 3.3, basis = "published", document = "Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano)", locator = "p. 1, «Datos generales»: «Altura máxima» 3.300 mm" }
+front_overhang = 2.805
+rear_overhang = 3.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.805
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.760
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano)"
+locator = "p. 1, «Datos generales»: «Longitud (ejes)» 12.160 mm (2 ejes), «Anchura» 2.550 mm, «Batalla» 5.955 mm y «Voladizo del. / tras.» 2.805 mm / 3.400 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano)"
+locator = "pp. 1 y 2: la ficha no publica vías ni neumáticos"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en el Yutong E9 de la biblioteca: la ficha no publica vías ni neumáticos, así que el borde exterior de la rueda delantera se pone en el costado de la carrocería, con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m. Así su traza queda igual o por fuera de la real"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "ie bus, pp. 1 y 2: la ficha no publica vías ni neumáticos, ni dice si el eje trasero lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Internacional" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía del eje trasero ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, el bus urbano cuya ficha acota su par de ruedas dobles: 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía trasera = 2,55 − 0,64 = 1,910 m. La traza trasera cubre así de 0,635 a 1,275 m del eje del bus"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano)"
+locator = "p. 2, «Otros»: «Diámetro de giro» 21.374 mm, es decir, radio 10,687 m (la ficha no dice qué traza)"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "La ficha da un solo diámetro de giro, 21,374 m, y no dice qué traza. Leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto: R = 10,687 m, L = 5,955 m y, con la vía del archivo, δ = atan(L / (√(R² − L²) − 2,25 / 2)) = 37,541°. Con ese ángulo, la esquina delantera exterior de la planta pasaría a 12,577 m del centro de giro, fuera del radio exterior de 12,50 m del anillo legal que todo bus homologado en la UE respeta (ver la fuente del anillo). El anillo limita el lado seguro: el giro se limita a él, con la esquina delantera exterior sobre 12,50 m, el giro más abierto que la ley permite. A giro máximo el eje trasero gira con radio √(12,50² − (L + a)²) − w / 2 = √(12,50² − 8,760²) − 1,275 = 7,642 m, con a = 2,805 m (voladizo delantero) y w = 2,55 m, y δ = atan(5,955 / 7,642) = 37,927°, que el archivo guarda redondeado hacia abajo: la esquina pasa a 12,500 m. Leer el diámetro en la carrocería, como entre paredes, daría 50,859°, un giro mucho más cerrado. Con el tope, el centro de la huella de la rueda delantera exterior pasa a 10,598 m y su borde exterior a 10,723 m: el radio publicado queda sobre esa rueda"
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, título (disposiciones de aplicación del Reglamento (UE) 2019/2144, de seguridad general), anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · ie bus, p. 2, «Seguridad y reglamento»: «Normativa de seguridad» GSR2"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "El anillo legal: todo autobús homologado en la UE debe poder girar 360° entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, con su punto delantero más exterior guiado sobre el exterior. La ficha declara el reglamento de seguridad general (GSR2), cuyas disposiciones de aplicación da el Reglamento de Ejecución (UE) 2021/535. Con el giro limitado, la esquina delantera exterior pasa sobre 12,50 m, y con ella guiada sobre ese radio ningún punto del bus entra en el de 5,30 m: su lado interior pasa a 6,367 m"
+
+[[sources]]
+document = "Irizar e-mobility · ficha técnica del Irizar ie bus 12 m (castellano)"
+locator = "pp. 1 a 3: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Internacional" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

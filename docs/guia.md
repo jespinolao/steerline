@@ -321,7 +321,7 @@ Las pruebas comprueban, con el paso de cálculo de 5 cm:
 - en un recto, la huella tiene el ancho de la carrocería (5 mm de tolerancia);
 - en un giro estable, el radio de la esquina exterior y el de la rueda interior coinciden con la geometría a menos de 2 cm;
 - en los recorridos de prueba (rectos, círculos al radio mínimo, curvas en S, horquillas y vueltas que se superponen), cada contorno del vehículo, muestreado cada 2 mm, queda dentro de la huella dibujada o a menos de 5 mm de ella;
-- a giro máximo, los perfiles REDEVU, AASHTO y DG-2018 reproducen el radio publicado con el borde exterior de la rueda delantera exterior, con hasta 1 mm por fuera; los de la Norma 3.1-IC española ponen en su radio el centro del eje director, donde lo mide la *Guía de nudos viarios*; los de fabricante (radio de rueda o diámetro entre bordillos), incluidos los buses de la Red, ponen en él el centro de la huella de esa rueda, la lectura que gira más abierto, salvo que su ficha diga que lo mide al borde del neumático; el Yutong E9, cuya vía no se publica, pasa unos 4 cm por fuera;
+- a giro máximo, los perfiles REDEVU, AASHTO y DG-2018 reproducen el radio publicado con el borde exterior de la rueda delantera exterior, con hasta 1 mm por fuera; los de la Norma 3.1-IC española ponen en su radio el centro del eje director, donde lo mide la *Guía de nudos viarios*; los de fabricante (radio de rueda o diámetro entre bordillos), incluidos los buses de la Red, ponen en él el centro de la huella de esa rueda, la lectura que gira más abierto, salvo que su ficha diga que lo mide al borde del neumático; el Yutong E9, cuya vía no se publica, pasa unos 4 cm por fuera, y los Mercedes-Benz eCitaro, 3,7 y 4,0 cm; en los buses homologados en la UE, la esquina delantera exterior queda dentro del radio de 12,50 m del anillo legal, y con ella guiada sobre ese radio ningún punto entra en el de 5,30 m, salvo la unidad trasera del Irizar ie tram, por su articulación medida y la esquina viva del modelo; los dos de Irizar giran con esa esquina sobre los 12,50 m;
 - en el giro mínimo de 180° de cada vehículo de AASHTO y del DG-2018, y en el giro en U del tracto con semirremolque de REDEVU, el radio interior del modelo no queda por fuera del publicado;
 - la transición de dirección se integra con el volante limitado en velocidad, y la cinemática lo sigue a menos de 0,1°;
 - con dirección solo trasera (el portacontenedores y la grúa horquilla), la carrocería va siempre tangente al recorrido del eje delantero, cuyas ruedas van fijas, también en marcha atrás, en las cúspides y al simular: en un Arco a tope tras un recto o en una S, las ruedas traseras van al tope en los arcos y derechas en los rectos; nunca pasan del tope ni zigzaguean, tampoco a 6 000 km del origen, y las posturas son las mismas con pasos de 5 cm, 1 cm y 2 mm;
@@ -395,6 +395,15 @@ Y los siete vehículos patrón de España: sus cotas, de la Tabla A3.1 de la Nor
 | `es31ic-tren-de-carretera` | Tren de carretera (camión y remolque), 18,75 m | tren de carretera |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
+
+Entre los buses están cuatro buses urbanos eléctricos homologados en la UE, con las fichas internacionales de sus fabricantes. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con la esquina delantera sobre los 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ficha-bus-irizar-ie-bus-12` | Irizar ie bus 12 m | Bus |
+| `ficha-bus-irizar-ie-tram-18` | Irizar ie tram 18 m, articulado | Bus articulado |
+| `ficha-bus-mercedes-benz-ecitaro` | Mercedes-Benz eCitaro (12 m) | Bus |
+| `ficha-bus-mercedes-benz-ecitaro-g` | Mercedes-Benz eCitaro G (18 m), articulado | Bus articulado |
 
 Las fuentes de los vehículos de maquinaria, motocicletas y equipos municipales están en las [fichas de dimensiones, neumáticos y giro](fichas-maquinaria/README.md), y las de los vehículos de emergencia y servicios urbanos, ciclos, logística pesada y portuaria, movimiento de tierras y minería, en sus [fichas técnicas](fichas-flota-integral/README.md).
 

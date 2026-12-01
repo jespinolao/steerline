@@ -292,7 +292,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 29] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 33] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -303,7 +303,11 @@ const COMMERCIAL_FILES: [(&str, &str); 29] = vehicle_files![
     "ficha-bicicleta.toml",
     "ficha-bus-fuso-rosa-lwb-standard.toml",
     "ficha-bus-fuso-rosa-swb-22.toml",
+    "ficha-bus-irizar-ie-bus-12.toml",
+    "ficha-bus-irizar-ie-tram-18.toml",
     "ficha-bus-marcopolo-paradiso-1800dd.toml",
+    "ficha-bus-mercedes-benz-ecitaro.toml",
+    "ficha-bus-mercedes-benz-ecitaro-g.toml",
     "ficha-camion-hino-300-616-tolva-2525.toml",
     "ficha-camion-hino-300-717-tolva.toml",
     "ficha-camion-mixer-arocs-3236.toml",

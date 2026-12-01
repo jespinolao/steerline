@@ -22,7 +22,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 
 ## Características destacadas
 
-- **Unos 70 vehículos**: vehículos de diseño de normas publicadas (AASHTO, REDEVU, DG-2018) y vehículos comerciales, buses, camiones y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
+- **Unos 80 vehículos**: vehículos de diseño de normas publicadas (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC española) y vehículos comerciales, buses, camiones y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
 - **Cada medida tiene su fuente**: cada valor dice de qué documento viene.
 - **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
 - **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.

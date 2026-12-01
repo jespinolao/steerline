@@ -81,6 +81,7 @@ The kind word of the `id` and the `class` must be ones the library has:
 |---|---|
 | `auto` | `Automóvil`, `Sedán`, `SUV`, `Pickup`, `Motocicleta`, `Triciclo de reparto` |
 | `bus` | `Bus` |
+| `bus-articulado` | `Bus articulado` |
 | `camion` | `Camión`, `Furgón`, `Ambulancia`, `Carro escala telescópica`, `Carro bomba forestal`, `Camión minero`, `Camión articulado`, `Cargador frontal`, `Cargador subterráneo LHD`, `Motoniveladora`, `Excavadora sobre orugas`, `Retroexcavadora`, `Minicargador`, `Manipulador telescópico`, `Grúa móvil`, `Grúa horquilla`, `Portacontenedores reach stacker`, `Rodillo compactador`, `Barredora compacta` |
 | `semirremolque` | `Tractocamión`, `Tracto con cama baja` |
 
@@ -103,12 +104,12 @@ The first row is where ISO 7457, SAE J695 and the Japanese type test measure the
 
 ### The EU legal ring
 
-A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outer front corner passes within 12,50 m, and with that corner guided on 12,50 m no point of the bus comes inside 5,30 m.
+A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outermost front point passes within 12,50 m, and with that point guided on 12,50 m no point of the bus comes inside 5,30 m.
 
-For such a bus, the ring caps the safe side:
+For such a bus, the ring caps the safe side of its turn:
 
-- If the safe-side reading of an ambiguous published diameter (the first row of the table above) puts the outer front corner beyond 12,50 m, either read the diameter at the body (the third row) or cap the turn so that the corner passes on 12,50 m. Say which in `derived`, and cite the three documents in a source of `max_steer`.
-- A value rounded to the safe side, such as an articulation measured on the maker's drawing, must not put a point of the bus inside 5,30 m with the corner on 12,50 m. If it would, take the nearest value with which no point comes inside, and say so in `derived`.
+- If the safe-side reading of an ambiguous published diameter (the first row of the table above) puts the outer front corner beyond 12,50 m, cap the turn so that the corner passes on 12,50 m: the widest turn the law allows, and a smaller angle than reading the diameter at the body (the third row). Say so in `derived`, and cite the three documents in a source of `max_steer`.
+- The ring never moves a dimension. A value measured on the maker's drawing, such as an articulation, stays at its measurement rounded to the safe side. The model is a rectangle with sharp corners, while the real bus guides its rounded front on 12,50 m, a wider turn; so a model built on such a measurement may come inside 5,30 m with its corner guided on 12,50 m. Then say so in `derived`, and list the bus in `MEASURED_INSIDE` in `tests/eu_ring.rs`, which checks only the outer circle for it.
 - The design vehicles of the standards are design envelopes, not homologated vehicles: the ring does not apply to them.
 
 ### Example

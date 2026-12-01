@@ -187,6 +187,7 @@ const TRACTORS: &[&str] = &[
 ];
 const BUSES: &[&str] = &[
     "Bus",
+    "Bus articulado",
     "bus interurbano",
     "A",
     "A1",

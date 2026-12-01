@@ -182,6 +182,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "ficha-tracto-hino-ss-2848" | "ficha-bus-marcopolo-paradiso-1800dd" => {
             tyre(295., 80., 22.5)
         }
+        "ficha-bus-mercedes-benz-ecitaro" | "ficha-bus-mercedes-benz-ecitaro-g" => {
+            tyre(275., 70., 22.5)
+        }
         "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" => tyre(205., 85., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,

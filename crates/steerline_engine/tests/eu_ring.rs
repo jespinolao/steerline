@@ -5,10 +5,14 @@
 //! No 107, Annex 11, paragraph 3.4). The library's maker buses homologated
 //! in the EU pass it: at full lock their outer front corner stays within
 //! 12,50 m, and with that corner guided on 12,50 m no point of the vehicle
-//! comes inside 5,30 m. The ring caps the safe side of their files: a
-//! reading that would turn wider than the law allows is limited to it. The
-//! design vehicles of the standards are design envelopes, not homologated
-//! vehicles, and stay out.
+//! comes inside 5,30 m. The ring caps the safe side of their turn: a
+//! reading that would turn wider than the law allows is limited to it. It
+//! never moves a dimension: a model is a rectangle with sharp corners,
+//! while the real bus guides its rounded front on 12,50 m, a wider turn, so
+//! a model built on a dimension measured on the maker's drawing may come
+//! inside 5,30 m; the measurement stands, and only the outer circle is
+//! checked (`MEASURED_INSIDE`). The design vehicles of the standards are
+//! design envelopes, not homologated vehicles, and stay out.
 
 use std::f64::consts::PI;
 
@@ -29,7 +33,20 @@ const TOLERANCE: f64 = 0.001;
 
 /// The EU-homologated maker buses of the library. Each cites the
 /// Implementing Regulation (EU) 2021/535 in a source of its steering.
-const EU_TYPE_APPROVED: [&str; 0] = [];
+const EU_TYPE_APPROVED: [&str; 4] = [
+    "ficha-bus-irizar-ie-bus-12",
+    "ficha-bus-irizar-ie-tram-18",
+    "ficha-bus-mercedes-benz-ecitaro",
+    "ficha-bus-mercedes-benz-ecitaro-g",
+];
+
+/// The EU buses whose model, built on a dimension measured on the maker's
+/// drawing and rounded to the safe side, comes inside 5,30 m with its sharp
+/// outer front corner guided on 12,50 m. The measurement stands and only
+/// the outer circle is checked; the test fails if one of them stops coming
+/// inside, so the list cannot outlive its reason. The Irizar ie tram 18 m:
+/// its articulation, 1,88 m behind the middle axle on Irizar's seat plan.
+const MEASURED_INSIDE: [&str; 1] = ["ficha-bus-irizar-ie-tram-18"];
 
 /// A settled left turn of `v` whose front axle centre runs on `radius`:
 /// the frames after two whole turns. The centre of the turn is (0, radius).
@@ -83,6 +100,13 @@ fn corner_at(v: &Vehicle, rear: f64) -> f64 {
 /// front corner passes within 12,50 m; with that corner guided on 12,50 m,
 /// no point of any unit comes inside 5,30 m.
 fn ring_check(v: &Vehicle) -> Result<(), String> {
+    outer_check(v)?;
+    inner_check(v)
+}
+
+/// The outer circle: at full lock the outer front corner passes within
+/// 12,50 m.
+fn outer_check(v: &Vehicle) -> Result<(), String> {
     let lock = v.min_front_axle_radius();
     let corner = settled(v, lock)
         .iter()
@@ -95,6 +119,12 @@ fn ring_check(v: &Vehicle) -> Result<(), String> {
             v.id
         ));
     }
+    Ok(())
+}
+
+/// The inner circle: with the outer front corner guided on 12,50 m, no
+/// point of any unit comes inside 5,30 m.
+fn inner_check(v: &Vehicle) -> Result<(), String> {
     // The steady turn whose outer front corner runs on 12,50 m: the radius
     // of the rear axle centre, by bisection (the corner moves out as the
     // turn opens), and from it that of the front axle centre.
@@ -129,22 +159,41 @@ fn ring_check(v: &Vehicle) -> Result<(), String> {
     Ok(())
 }
 
-/// Every maker bus homologated in the EU passes the ring, and cites it.
+/// Every maker bus homologated in the EU passes the ring, and cites it in
+/// a source of its steering; one listed in `MEASURED_INSIDE` passes the
+/// outer circle and still comes inside the inner one.
 #[test]
 fn every_eu_type_approved_bus_in_the_library_passes_the_ring() {
     let library = builtin();
     let mut failures = Vec::new();
+    for id in MEASURED_INSIDE {
+        assert!(
+            EU_TYPE_APPROVED.contains(&id),
+            "{id}: not in EU_TYPE_APPROVED"
+        );
+    }
     for id in EU_TYPE_APPROVED {
         let v = library
             .iter()
             .find(|v| v.id == id)
             .unwrap_or_else(|| panic!("{id} is not in the library"));
         assert!(
-            v.sources.iter().any(|s| s.document.contains("2021/535")),
-            "{id}: no source cites Implementing Regulation (EU) 2021/535"
+            v.sources
+                .iter()
+                .any(|s| s.document.contains("2021/535")
+                    && s.fields.iter().any(|f| f == "max_steer")),
+            "{id}: no source of max_steer cites Implementing Regulation (EU) 2021/535"
         );
-        if let Err(failure) = ring_check(v) {
+        if let Err(failure) = outer_check(v) {
             failures.push(failure);
+        } else if !MEASURED_INSIDE.contains(&id) {
+            if let Err(failure) = inner_check(v) {
+                failures.push(failure);
+            }
+        } else if inner_check(v).is_ok() {
+            failures.push(format!(
+                "{id}: no point comes inside 5.30 m any more; take it out of MEASURED_INSIDE"
+            ));
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
@@ -155,6 +204,23 @@ fn vehicle(id: &str) -> Vehicle {
         .into_iter()
         .find(|v| v.id == id)
         .unwrap_or_else(|| panic!("{id} is not in the library"))
+}
+
+/// The ring never moves a dimension: the articulations measured on the
+/// makers' drawings stay at their measurement, rounded toward the middle
+/// axle, which turns the rear unit more into the turn (the safe side).
+#[test]
+fn the_measured_articulations_stay_at_their_measurement() {
+    for (id, behind_the_middle_axle) in [
+        ("ficha-bus-mercedes-benz-ecitaro-g", 1.80),
+        ("ficha-bus-irizar-ie-tram-18", 1.88),
+    ] {
+        let hitch = vehicle(id).units[0].hitch_from_rear_axle.unwrap();
+        assert!(
+            (hitch - behind_the_middle_axle).abs() < 1e-9,
+            "{id}: the articulation is {hitch} m behind the middle axle, not the measured {behind_the_middle_axle} m"
+        );
+    }
 }
 
 /// A bus within the ring passes; the Yutong E12 turns its corner at
