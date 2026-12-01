@@ -1,0 +1,81 @@
+# Alexander Dennis Enviro400EV (11,1 m), bus eléctrico de 2 pisos y 2 ejes,
+# de la ficha británica de Alexander Dennis. Su «Turning radius» no dice
+# dónde se mide: leído en el centro de la huella de la rueda delantera
+# exterior, la lectura que gira más abierto, la esquina delantera pasaría
+# fuera del anillo legal británico. El giro se limita a ese anillo: a giro
+# máximo la esquina delantera exterior pasa por R = 12,50 m (ver la fuente de
+# max_steer).
+id = "ficha-bus-alexander-dennis-enviro400ev"
+name = "Alexander Dennis Enviro400EV · 2 pisos 11,1 m (Reino Unido)"
+class = "Bus"
+# Esquina en 12,50 m: atan(5.9 / (sqrt(12.50² - 8.6²) - 1.275)) = 37.117°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.647814
+silueta = "bus"
+
+[[units]]
+length = 11.100
+width = 2.550
+height = { metres = 4.3, basis = "published", document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3)", locator = "p. 2, «Dimensions + weights»: «Height» 4.2m or 4.3m", derived = "La ficha da dos alturas, 4,2 y 4,3 m, según la especificación: se toma la mayor (lado seguro)" }
+front_overhang = 2.700
+rear_overhang = 2.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.700
+track = 2.245
+tyre_width = 0.305
+
+[units.rear_axle]
+position = 8.600
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3)"
+locator = "p. 2, «Dimensions + weights»: «Length» 11.1m, «Width» 2.55m, «Wheelbase» 5.9m y «Overhang» 2.7m front / 2.4m rear"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length", "width", "front_overhang", "wheelbase"]
+
+[[sources]]
+document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3)"
+locator = "p. 2, «Dimensions + weights»: «Length» 11.1m, «Wheelbase» 5.9m y «Overhang» 2.7m front / 2.4m rear"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["rear_overhang"]
+derived = "Las cotas de la ficha suman 2,7 + 5,9 + 2,4 = 11,0 m, 0,1 m menos que el largo publicado, 11,1 m. Se conserva el largo, el mayor (lado seguro), y los 0,1 m que faltan van al voladizo trasero: 11,1 − 2,7 − 5,9 = 2,5 m. Así ni el largo ni ningún voladizo queda menor que el publicado, y el voladizo delantero, el que fija el giro con la esquina sobre el anillo, queda el de la ficha"
+
+[[sources]]
+document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3) · Alexander Dennis · ficha en línea del Enviro400EV (consultada el 1-12-2026)"
+locator = "ficha, p. 2, «Dimensions + weights»: «Tyre size» 275/70R22.5 y «Width» 2.55m; no publica la vía · ficha en línea, «Dimensions»: «Tyre size» 305/70R22.5"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "La ficha da neumáticos 275/70R22,5 y la ficha en línea, 305/70R22,5: se toma el más ancho, 0,305 m de sección nominal, que solo ensancha la huella de las ruedas (lado seguro). La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,55 − 0,305 = 2,245 m"
+
+[[sources]]
+document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Enviro400EV, p. 2: «Tyre size» 275/70R22.5; la ficha no publica las vías ni dice si el eje motriz lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía del eje motriz ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, cuya ficha acota su par de ruedas dobles: 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía trasera = 2,55 − 0,64 = 1,910 m"
+
+[[sources]]
+document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3) · Alexander Dennis · «Enviro400 — Double deck bus», ficha técnica, edición 03/25 · Alexander Dennis · «Enviro500 — Double deck bus — Switzerland», ficha técnica, edición 07/23 · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Enviro400EV, p. 2, «Dimensions + weights»: «Turning radius» 10.8m (la ficha no dice dónde se mide) · Enviro400, p. 2: «Front axle» «Dana NDS80LF, drop centre, 55° lock angle» · Enviro500, p. 2: «Manoeuvrability» «22.3m swept turning circle» · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "La ficha da un radio de giro, 10,8 m, sin decir dónde lo mide. Leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto: R = 10,8 m, L = 5,9 m y, con la vía más angosta razonable de la biblioteca (la del O 500 U a la misma distancia del costado, 2,55 − (2,515 − 2,094) = 2,129 m), δ = atan(L / (√(R² − L²) − 2,129 / 2)) = 36,472°. Con ese ángulo la esquina delantera exterior pasaría a 12,635 m del centro de giro (a 12,593 m con la vía del archivo), fuera del radio exterior de 12,50 m del anillo legal que todo bus que circula en Gran Bretaña respeta (ver la fuente del anillo). El anillo limita el lado seguro: el giro se limita a él, con la esquina delantera exterior sobre 12,50 m, el giro más abierto que la ley permite. A giro máximo el eje trasero gira con radio √(12,50² − (L + a)²) − w / 2 = √(12,50² − 8,6²) − 1,275 = 7,796 m, con a = 2,7 m (voladizo delantero) y w = 2,55 m, y δ = atan(5,9 / 7,796) = 37,117°, que el archivo guarda redondeado hacia abajo: la esquina pasa a 12,500 m. Los indicios dicen que ADL mide su radio en la carrocería: leído así, la rueda delantera interior giraría 54,6° con esa vía, el tope de 55° que ADL publica para el eje del Enviro400 diésel, y ADL llama «swept turning circle», el círculo que barre la carrocería, al del Enviro500. Esa lectura daría 48,293°, un giro mucho más cerrado: el tope del anillo queda entre las dos, y el radio publicado, leído en la carrocería, queda por dentro de la esquina del modelo"
+
+[[sources]]
+document = "Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), texto revisado · Reglamento (UE) n.º 1230/2012 de la Comisión, versión para Gran Bretaña, modificada por la SI 2022/1273 · Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3)"
+locator = "Construction and Use Regulations, reg. 13(1) y (2): todo bus usado por primera vez desde el 1-04-1982 gira a ambos lados sin que ninguna parte salga de la corona entre círculos de 12.5 m y 5.3 m de radio · Reglamento 1230/2012 (Gran Bretaña), anexo I, parte B (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2: radio exterior de 12,50 m y radio interior de 5,30 m, con el punto extremo delantero guiado por el círculo exterior · Enviro400EV, p. 1: «United Kingdom»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "El anillo legal británico: todo bus que circula en Gran Bretaña debe poder girar entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, el mismo anillo de la UE, que la homologación británica exige con el punto delantero más exterior guiado sobre el círculo exterior. Con el giro limitado, la esquina delantera exterior pasa sobre 12,50 m, y con ella guiada sobre ese radio ningún punto del bus entra en el de 5,30 m: su lado interior pasa a 6,521 m"
+
+[[sources]]
+document = "Alexander Dennis · «Enviro400ev — The crowd-shifter — United Kingdom», ficha técnica, edición 06/2026 (v3)"
+locator = "pp. 2 y 3: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

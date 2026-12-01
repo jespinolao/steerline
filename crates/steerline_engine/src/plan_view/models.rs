@@ -182,8 +182,17 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "ficha-tracto-hino-ss-2848" | "ficha-bus-marcopolo-paradiso-1800dd" => {
             tyre(295., 80., 22.5)
         }
-        "ficha-bus-mercedes-benz-ecitaro" | "ficha-bus-mercedes-benz-ecitaro-g" => {
-            tyre(275., 70., 22.5)
+        "ficha-bus-mercedes-benz-ecitaro"
+        | "ficha-bus-mercedes-benz-ecitaro-g"
+        | "ficha-bus-mercedes-benz-citaro-k"
+        | "ficha-bus-alexander-dennis-enviro400ev-londres"
+        | "ficha-bus-alexander-dennis-enviro400-115"
+        | "ficha-bus-menarini-citymood-10"
+        | "ficha-bus-menarini-citymood-12"
+        | "ficha-bus-menarini-citymood-12e" => tyre(275., 70., 22.5),
+        "ficha-bus-alexander-dennis-enviro400ev" => tyre(305., 70., 22.5),
+        "ficha-bus-alexander-dennis-enviro200-108" | "ficha-bus-alexander-dennis-enviro200-89" => {
+            tyre(265., 70., 19.5)
         }
         "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" => tyre(205., 85., 16.),
         "ficha-minero-cat-777-05" => 2.730,

@@ -1,0 +1,72 @@
+# Mercedes-Benz Citaro K (10,6 m), bus urbano diésel de 2 ejes, de la ficha
+# británica de Daimler Buses. Del círculo de la huella publicado («Track
+# circle minimal» 13,138 mm): el centro de la rueda delantera exterior pasa
+# por él, con la vía más angosta razonable (ver la fuente de max_steer); su
+# esquina pasa por fuera del círculo de giro de la carrocería («Turning
+# circle» 17,284 mm) y dentro del anillo legal británico.
+id = "ficha-bus-mercedes-benz-citaro-k"
+name = "Mercedes-Benz Citaro K (Reino Unido)"
+class = "Bus"
+# atan(4.398 / (sqrt(6.569² - 4.398²) - 2.129 / 2)) = 49.060°
+max_steer = 0.856266488567
+silueta = "bus"
+
+[[units]]
+length = 10.633
+width = 2.550
+height = { metres = 3.3, basis = "published", document = "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026)", locator = "p. 3, «Dimensions», Citaro K: «Height [mm]» 3,095, «Height incl. air-conditioning system [mm]» 3.120 / 3.130 y «Height incl. optional equipment» 3,300", derived = "La ficha da tres alturas, sin equipo, con climatizador y con equipo opcional: se toma la mayor, 3,300 m (lado seguro)" }
+front_overhang = 2.805
+rear_overhang = 3.430
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.805
+track = 2.275
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 7.203
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026)"
+locator = "p. 3, «Dimensions», Citaro K: «Length [mm]» 10,633, «Width [mm]» 2,550 («Width incl. mirrors [mm]» 2,950), «Wheelbase front axle-drive axle [mm]» 4,398, «Overhang at front [mm]» 2,805 y «Overhang at rear [mm]» 3,430"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026)"
+locator = "p. 3, Citaro K: «Tyre size» 275/70 R 22,5; la ficha no publica las vías; p. 6: «Front axle, type» «ZF RL 82 EC», «Front axle: independent suspension, anti-roll bar»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumático delantero 275/70 R 22,5: 0,275 m de sección nominal. La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,55 − 0,275 = 2,275 m"
+
+[[sources]]
+document = "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Citaro, p. 3: Citaro K, «Tyre size» 275/70 R 22,5; p. 6: «Driven axle, type» «ZF AV 133»; la ficha no publica las vías ni dice si el eje motriz lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía del eje motriz ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, el bus urbano de Mercedes-Benz cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería, el lado seguro: vía trasera = 2,55 − 0,64 = 1,910 m"
+
+[[sources]]
+document = "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Citaro, p. 4, Citaro K: «Track circle minimal [mm]» 13,138 (círculo de la huella) y «Wheel impact front axle max. [°]» 53°/46°; p. 3: «Turning circle [mm]» 17,284 (círculo de giro de la carrocería) · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "La ficha da dos círculos: el de la huella (Track circle), de 13,138 m, y el de giro de la carrocería (Turning circle), de 17,284 m. El de la huella se lee en el centro de la huella de la rueda delantera exterior, donde lo mide la definición alemana del Spurkreis y la lectura que gira más abierto: R = 6,569 m, L = 4,398 m. La ficha no publica la vía delantera, y el ángulo sale menor con una vía más angosta: se calcula con la más angosta razonable, la del O 500 U de Mercedes-Benz de la biblioteca a la misma distancia del costado, 2,55 − (2,515 − 2,094) = 2,129 m, como en el eCitaro. A giro máximo el eje trasero gira con radio √(R² − L²) − 2,129 / 2 = 3,8150 m y δ = atan(L / 3,8150) = 49,060°. Con la vía del archivo (2,275 m), el centro de esa rueda pasa a 6,623 m, 5,4 cm por fuera del publicado. La esquina delantera exterior de la planta pasa a 8,820 m, por fuera del radio del círculo de la carrocería (8,642 m): manda el círculo de la huella, que da el ángulo menor (de la carrocería saldrían 51,486°). El tope de las ruedas delanteras, 53°/46°, equivale a 49,3° (el ángulo cuya cotangente es la media de las de los dos), apenas más que este ángulo. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), texto revisado · Reglamento (UE) n.º 1230/2012 de la Comisión, versión para Gran Bretaña, modificada por la SI 2022/1273 · Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026)"
+locator = "Construction and Use Regulations, reg. 13(1) y (2): todo bus usado por primera vez desde el 1-04-1982 gira a ambos lados sin que ninguna parte salga de la corona entre círculos de 12.5 m y 5.3 m de radio · Reglamento 1230/2012 (Gran Bretaña), anexo I, parte B (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2: radio exterior de 12,50 m y radio interior de 5,30 m, con el punto extremo delantero guiado por el círculo exterior · Citaro, p. 3, Citaro K: «Turning circle BOKraft [mm]» 25,000, «Ring width BOKraft [mm]» 4,652 y «Ring width max. permissible according to BOKraft [mm]» 7,200"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "El anillo legal británico: todo bus que circula en Gran Bretaña debe poder girar entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, el mismo anillo de la UE, que la homologación británica exige con el punto delantero más exterior guiado sobre el círculo exterior. Con este ángulo, la esquina delantera exterior pasa a 8,820 m, dentro del radio exterior, y con esa esquina guiada sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 7,666 m. El anillo no cambia la lectura de la ficha. La ficha da también el giro según la reglamentación alemana BOKraft, con el mismo anillo: 25 m de diámetro, un ancho de corona de 4,652 m y el máximo permitido de 7,20 m, que es 12,50 − 5,30"
+
+[[sources]]
+document = "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026)"
+locator = "pp. 2 a 4: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

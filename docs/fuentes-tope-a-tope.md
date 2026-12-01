@@ -50,7 +50,7 @@ Un vehículo toma el valor de su clase solo si cabe en ella como la definen las 
 Con su clase toman el valor estos vehículos de la biblioteca:
 
 - 4 s: los 7 automóviles Toyota, el Camry, los 4 SUV y el IVECO Daily 42S de batalla 3,52 m (6,118 m);
-- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m) e Irizar ie bus 12 m (12,16 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m) e Irizar ie tram 18 m (18,73 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
+- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m), Irizar ie bus 12 m (12,16 m), Alexander Dennis Enviro400 de dos pisos (11,5 m) y Menarini Citymood 12 y 12e (12,1 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m) e Irizar ie tram 18 m (18,73 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
 
 Las láminas no traen un doble semirremolque, así que esa clase no tiene valor; en la biblioteca solo la usa el WB-20D de AASHTO, que toma la norma.
 
@@ -69,6 +69,12 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Fuso Rosa SWB Deluxe | Bus | 6,990 m | más corto que el bus más corto (11,3 m) |
 | Fuso Rosa LWB Standard | Bus | 7,730 m | más corto que el bus más corto |
 | Yutong E9 | A1 | 8,940 m | más corto que el bus más corto |
+| Alexander Dennis Enviro400EV de Londres, de dos pisos | Bus | 10,500 m | más corto que el bus más corto |
+| Alexander Dennis Enviro400EV, de dos pisos | Bus | 11,100 m | más corto que el bus más corto |
+| Alexander Dennis Enviro200 de 10,8 m | Bus | 10,900 m | más corto que el bus más corto |
+| Alexander Dennis Enviro200 de 8,9 m | Bus | 9,000 m | más corto que el bus más corto |
+| Mercedes-Benz Citaro K | Bus | 10,633 m | más corto que el bus más corto |
+| Menarini Citymood 10 | Bus | 10,620 m | más corto que el bus más corto |
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
@@ -76,7 +82,7 @@ Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018, 
 
 ### Sin un valor publicado
 
-Además de los 13 de la tabla anterior, estos vehículos de la biblioteca no tienen un tiempo publicado, ni de su fabricante ni de una clase de las láminas, así que en **Simular** su lista trae solo **Norma** y **Otro**:
+Además de los 19 de la tabla anterior, estos vehículos de la biblioteca no tienen un tiempo publicado, ni de su fabricante ni de una clase de las láminas, así que en **Simular** su lista trae solo **Norma** y **Otro**:
 
 - los camiones mineros Cat 777 y Cat 798;
 - el cargador frontal Cat 950 GC, el cargador subterráneo Epiroc ST14, la motoniveladora Cat 140, la grúa Tadano GR-500EXL y el portacontenedores Kalmar DRG450;

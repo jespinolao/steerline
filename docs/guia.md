@@ -321,7 +321,7 @@ Las pruebas comprueban, con el paso de cálculo de 5 cm:
 - en un recto, la huella tiene el ancho de la carrocería (5 mm de tolerancia);
 - en un giro estable, el radio de la esquina exterior y el de la rueda interior coinciden con la geometría a menos de 2 cm;
 - en los recorridos de prueba (rectos, círculos al radio mínimo, curvas en S, horquillas y vueltas que se superponen), cada contorno del vehículo, muestreado cada 2 mm, queda dentro de la huella dibujada o a menos de 5 mm de ella;
-- a giro máximo, los perfiles REDEVU, AASHTO y DG-2018 reproducen el radio publicado con el borde exterior de la rueda delantera exterior, con hasta 1 mm por fuera; los de la Norma 3.1-IC española ponen en su radio el centro del eje director, donde lo mide la *Guía de nudos viarios*; los de fabricante (radio de rueda o diámetro entre bordillos), incluidos los buses de la Red, ponen en él el centro de la huella de esa rueda, la lectura que gira más abierto, salvo que su ficha diga que lo mide al borde del neumático; el Yutong E9, cuya vía no se publica, pasa unos 4 cm por fuera, y los Mercedes-Benz eCitaro, 3,7 y 4,0 cm; en los buses homologados en la UE, la esquina delantera exterior queda dentro del radio de 12,50 m del anillo legal, y con ella guiada sobre ese radio ningún punto entra en el de 5,30 m, salvo la unidad trasera del Irizar ie tram, por su articulación medida y la esquina viva del modelo; los dos de Irizar giran con esa esquina sobre los 12,50 m;
+- a giro máximo, los perfiles REDEVU, AASHTO y DG-2018 reproducen el radio publicado con el borde exterior de la rueda delantera exterior, con hasta 1 mm por fuera; los de la Norma 3.1-IC española ponen en su radio el centro del eje director, donde lo mide la *Guía de nudos viarios*; los de fabricante (radio de rueda o diámetro entre bordillos), incluidos los buses de la Red, ponen en él el centro de la huella de esa rueda, la lectura que gira más abierto, salvo que su ficha diga que lo mide al borde del neumático; el Yutong E9, cuya vía no se publica, pasa unos 4 cm por fuera, los Mercedes-Benz eCitaro, 3,7 y 4,0 cm, el Citaro K, 5,4 cm, y los Alexander Dennis que no limita el anillo, de 6,2 a 6,8 cm; los Menarini Citymood, cuya ficha solo da el diámetro entre paredes, ponen en él la esquina delantera exterior; en los buses homologados en la UE o en Gran Bretaña, la esquina delantera exterior queda dentro del radio de 12,50 m del anillo legal, y con ella guiada sobre ese radio ningún punto entra en el de 5,30 m, salvo la unidad trasera del Irizar ie tram, por su articulación medida y la esquina viva del modelo; los dos de Irizar y dos de Alexander Dennis, el Enviro400EV de 11,1 m y el Enviro400 de 11,5 m, giran con esa esquina sobre los 12,50 m;
 - en el giro mínimo de 180° de cada vehículo de AASHTO y del DG-2018, y en el giro en U del tracto con semirremolque de REDEVU, el radio interior del modelo no queda por fuera del publicado;
 - la transición de dirección se integra con el volante limitado en velocidad, y la cinemática lo sigue a menos de 0,1°;
 - con dirección solo trasera (el portacontenedores y la grúa horquilla), la carrocería va siempre tangente al recorrido del eje delantero, cuyas ruedas van fijas, también en marcha atrás, en las cúspides y al simular: en un Arco a tope tras un recto o en una S, las ruedas traseras van al tope en los arcos y derechas en los rectos; nunca pasan del tope ni zigzaguean, tampoco a 6 000 km del origen, y las posturas son las mismas con pasos de 5 cm, 1 cm y 2 mm;
@@ -404,6 +404,25 @@ Entre los buses están cuatro buses urbanos eléctricos homologados en la UE, co
 | `ficha-bus-irizar-ie-tram-18` | Irizar ie tram 18 m, articulado | Bus articulado |
 | `ficha-bus-mercedes-benz-ecitaro` | Mercedes-Benz eCitaro (12 m) | Bus |
 | `ficha-bus-mercedes-benz-ecitaro-g` | Mercedes-Benz eCitaro G (18 m), articulado | Bus articulado |
+
+Les siguen los primeros buses urbanos del Reino Unido, con las fichas británicas de sus fabricantes: tres Alexander Dennis de dos pisos, dos Enviro200 de un piso y el Mercedes-Benz Citaro K. Gran Bretaña exige a todo bus el mismo anillo de 12,50 y 5,30 m (Construction and Use Regulations 1986, reg. 13, y la versión británica del Reglamento (UE) n.º 1230/2012), que limita igual el lado seguro: el radio de Alexander Dennis no dice dónde se mide, y dos de ellos giran con la esquina delantera sobre los 12,50 m. Sus fuentes y lo que se supuso están en [`docs/fuentes-buses-reino-unido.md`](fuentes-buses-reino-unido.md):
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ficha-bus-alexander-dennis-enviro400ev-londres` | Alexander Dennis Enviro400EV de Londres, de dos pisos (10,5 m) | Bus |
+| `ficha-bus-alexander-dennis-enviro400ev` | Alexander Dennis Enviro400EV, de dos pisos (11,1 m) | Bus |
+| `ficha-bus-alexander-dennis-enviro400-115` | Alexander Dennis Enviro400, de dos pisos (11,5 m) | Bus |
+| `ficha-bus-alexander-dennis-enviro200-108` | Alexander Dennis Enviro200 (10,8 m) | Bus |
+| `ficha-bus-alexander-dennis-enviro200-89` | Alexander Dennis Enviro200 (8,9 m) | Bus |
+| `ficha-bus-mercedes-benz-citaro-k` | Mercedes-Benz Citaro K (10,6 m) | Bus |
+
+Y los primeros de Italia, tres Menarini Citymood con sus fichas italianas, homologados en la UE. Su ficha solo da el diámetro de giro entre paredes, el que barre la carrocería. Sus fuentes están en [`docs/fuentes-buses-italia.md`](fuentes-buses-italia.md):
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ficha-bus-menarini-citymood-10` | Menarini Citymood 10 (10,6 m) | Bus |
+| `ficha-bus-menarini-citymood-12` | Menarini Citymood 12 (12,1 m) | Bus |
+| `ficha-bus-menarini-citymood-12e` | Menarini Citymood 12e, eléctrico (12,1 m) | Bus |
 
 Las fuentes de los vehículos de maquinaria, motocicletas y equipos municipales están en las [fichas de dimensiones, neumáticos y giro](fichas-maquinaria/README.md), y las de los vehículos de emergencia y servicios urbanos, ciclos, logística pesada y portuaria, movimiento de tierras y minería, en sus [fichas técnicas](fichas-flota-integral/README.md).
 

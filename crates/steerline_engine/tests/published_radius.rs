@@ -14,10 +14,13 @@
 //! also gives a wall-to-wall diameter the rectangular plan would cut inside
 //! (`WALL`) is checked at the outer front corner instead, and its wheel only
 //! for not turning tighter. A sheet that also gives a clearance diameter
-//! (`CLEARANCE`) has the outer front corner on or outside it. A bus
-//! homologated in the EU whose widest reading of an ambiguous diameter would
-//! put its outer front corner beyond the legal ring (`RING_CAP`) has that
-//! corner on R = 12,50 m, and the diameter is read at the body.
+//! (`CLEARANCE`) has the outer front corner on or outside it. A sheet whose
+//! only figure is traced by the body, as a wall-to-wall diameter
+//! (`BODY_ONLY`), has the outer front corner on it, and its wheel is not
+//! checked against it. A bus homologated in the EU or type-approved in
+//! Great Britain whose widest reading of an ambiguous diameter would put its
+//! outer front corner beyond the legal ring (`RING_CAP`) has that corner on
+//! R = 12,50 m, and the diameter is read at the body.
 
 use std::f64::consts::PI;
 
@@ -32,7 +35,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 81] = [
+const PUBLISHED: [(&str, f64, &str); 90] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -229,6 +232,66 @@ const PUBLISHED: [(&str, f64, &str); 81] = [
         9.6198,
         "«Track circle minimal [mm]» 19.160",
     ),
+    // The Citaro K's track circle, read as the eCitaros': with the narrowest
+    // plausible track (2,129 m) for the angle and the file's, flush with the
+    // side (2,275 m), its tyre centre passes 5,4 cm wider than R = 6,569 m.
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        6.6234,
+        "«Track circle minimal [mm]» 13,138",
+    ),
+    // Alexander Dennis's «Turning radius» does not say where it is measured.
+    // Read at the centre of the outer front tyre, as the eCitaros' track
+    // circle: the angle with the narrowest plausible track, the O 500 U's
+    // distance from the side (2,129 m on 2,55 m, 2,049 m on 2,47 m), and the
+    // files flush with the side (2,275 and 2,205 m), so the tyre centre
+    // passes at hypot(sqrt(R² − L²) − narrow / 2 + track / 2, L), 6,2 to
+    // 6,8 cm wider than R = 10,1, 10,8 and 8,1 m.
+    (
+        "ficha-bus-alexander-dennis-enviro400ev-londres",
+        10.1617,
+        "«Turning radius» 10.1m",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-108",
+        10.8658,
+        "10.8m (10.8m)",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-89",
+        8.1684,
+        "8.1m (8.9m)",
+    ),
+    // Read the same way, the Enviro400EV of 11,1 m and the Enviro400 of
+    // 11,5 m would put their corner beyond the legal ring: capped there
+    // (`RING_CAP`), the radius is read at the body.
+    (
+        "ficha-bus-alexander-dennis-enviro400ev",
+        10.8,
+        "«Turning radius» 10.8m",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro400-115",
+        11.4,
+        "11.4m (11.5m)",
+    ),
+    // Menarini publishes only the wall-to-wall diameter, traced by the body
+    // (`BODY_ONLY`).
+    (
+        "ficha-bus-menarini-citymood-10",
+        8.578,
+        "«Diametro minimo di volta tra muri (mm)» 17.156",
+    ),
+    (
+        "ficha-bus-menarini-citymood-12",
+        10.488,
+        "«Diametro minimo di volta tra muri (mm)» 20.976",
+    ),
+    (
+        "ficha-bus-menarini-citymood-12e",
+        10.754,
+        "«Diametro minimo di volta tra muri (mm)» 21.508",
+    ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -395,7 +458,7 @@ const WALL: [(&str, f64, &str); 2] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outer front corner of the plan
 /// passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 16] = [
+const CLEARANCE: [(&str, f64, &str); 17] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -476,23 +539,54 @@ const CLEARANCE: [(&str, f64, &str); 16] = [
         11.485,
         "«Turning circle [mm]» 22.970",
     ),
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        8.642,
+        "«Turning circle [mm]» 17,284",
+    ),
 ];
 
-/// Radius (m) of the outer circle of the EU legal ring (`eu_ring.rs`).
+/// Sheets whose only turning figure is traced by the body, as a
+/// wall-to-wall diameter: the outer front corner of the plan passes on half
+/// of it (the `PUBLISHED` radius), or at most `TOLERANCE` outside it. The
+/// angle is atan(L / (sqrt(R² − (L + a)²) − w / 2)), with a the front
+/// overhang and w the width; the plan's sharp corner passes outside the
+/// real bus's rounded front, so this reading turns a little tighter than
+/// the bus, as each file's `derived` says. The wheel passes inside the body
+/// and is not checked against it.
+const BODY_ONLY: [&str; 3] = [
+    "ficha-bus-menarini-citymood-10",
+    "ficha-bus-menarini-citymood-12",
+    "ficha-bus-menarini-citymood-12e",
+];
+
+/// Radius (m) of the outer circle of the legal ring of the EU and of Great
+/// Britain (`eu_ring.rs`).
 const EU_RING: f64 = 12.50;
 
-/// Buses homologated in the EU whose safe-side reading of an ambiguous
-/// published diameter, at the centre of the outer front tyre, would put the
-/// outer front corner beyond the legal ring: their turn is capped so that
-/// corner passes on R = 12,50 m (vehicle id, how a source locator quotes
-/// the ring). The corner passes on 12,50 m, or at most `TOLERANCE` outside
-/// it, and on or outside the published radius, then read at the body; the
-/// wheel is not checked against it.
-const RING_CAP: [(&str, &str); 2] = [
+/// Buses homologated in the EU or type-approved in Great Britain whose
+/// safe-side reading of an ambiguous published diameter, at the centre of
+/// the outer front tyre, would put the outer front corner beyond the legal
+/// ring: their turn is capped so that corner passes on R = 12,50 m (vehicle
+/// id, how a source locator quotes the ring). The corner passes on
+/// 12,50 m, or at most `TOLERANCE` outside it, and on or outside the
+/// published radius, then read at the body; the wheel is not checked
+/// against it.
+const RING_CAP: [(&str, &str); 4] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
     // the corner at 12,577 and 13,634 m.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
+    // Read there, Alexander Dennis's turning radius would put the corner at
+    // 12,635 m (Enviro400EV, 11,1 m) and 13,226 m (Enviro400, 11,5 m).
+    (
+        "ficha-bus-alexander-dennis-enviro400ev",
+        "radio exterior de 12,50 m",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro400-115",
+        "radio exterior de 12,50 m",
+    ),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
@@ -505,7 +599,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// circle that does not say where on the tyre it is measured, read where it
 /// turns widest. With a published radius R, a wheelbase L and a tyre width w
 /// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 42] = [
+const AT_TYRE_CENTRE: [&str; 46] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -563,10 +657,17 @@ const AT_TYRE_CENTRE: [&str; 42] = [
     "yutong-e12",
     // Nor where on the tyre its tyre circle falls.
     "mercedes-benz-o500u",
-    // The track circle (Spurkreis) of the eCitaros: the German definition
-    // puts it at the contact centre of the outer front tyre.
+    // The track circle (Spurkreis) of the eCitaros and the Citaro K: the
+    // German definition puts it at the contact centre of the outer front
+    // tyre.
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
+    "ficha-bus-mercedes-benz-citaro-k",
+    // Alexander Dennis's «Turning radius», which does not say where it is
+    // measured, where it keeps its corner within the legal ring.
+    "ficha-bus-alexander-dennis-enviro400ev-londres",
+    "ficha-bus-alexander-dennis-enviro200-108",
+    "ficha-bus-alexander-dennis-enviro200-89",
 ];
 
 /// The fourth reading: a radius measured at the centre of the steering
@@ -588,6 +689,26 @@ const AT_STEER_AXLE_CENTRE: [&str; 7] = [
     "es31ic-vehiculo-articulado",
     "es31ic-tren-de-carretera",
 ];
+
+/// A figure traced by the body alone is read only there: its vehicle is in
+/// no other list of readings.
+#[test]
+fn a_body_only_figure_has_no_other_reading() {
+    for id in BODY_ONLY {
+        assert!(
+            PUBLISHED.iter().any(|p| p.0 == id),
+            "{id}: not in PUBLISHED"
+        );
+        assert!(
+            !AT_TYRE_CENTRE.contains(&id)
+                && !AT_STEER_AXLE_CENTRE.contains(&id)
+                && !WALL.iter().any(|w| w.0 == id)
+                && !CLEARANCE.iter().any(|c| c.0 == id)
+                && !RING_CAP.iter().any(|r| r.0 == id),
+            "{id}: read at the body alone"
+        );
+    }
+}
 
 #[test]
 fn every_builtin_has_its_published_radius_checked() {
@@ -672,6 +793,14 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
                     "{id}: the outer front corner passes at {wall:.4} m, inside the published clearance radius {clearance:.3} m"
                 ));
             }
+        }
+        if BODY_ONLY.contains(&id) {
+            if wall < published || wall > published + TOLERANCE {
+                failures.push(format!(
+                    "{id}: the outer front corner passes at {wall:.4} m; the published radius traced by the body is {published:.3} m"
+                ));
+            }
+            continue;
         }
         if let Some(&(_, quoted)) = RING_CAP.iter().find(|r| r.0 == id) {
             assert!(

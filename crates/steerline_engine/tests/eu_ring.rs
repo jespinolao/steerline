@@ -1,18 +1,22 @@
-//! The EU legal ring: a bus type-approved in the European Union turns
-//! within a swept circle of outer radius 12,50 m and inner radius 5,30 m
-//! (Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU)
-//! 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation
-//! No 107, Annex 11, paragraph 3.4). The library's maker buses homologated
-//! in the EU pass it: at full lock their outer front corner stays within
+//! The legal ring of the EU and of Great Britain: a bus type-approved in the
+//! European Union turns within a swept circle of outer radius 12,50 m and
+//! inner radius 5,30 m (Directive 96/53/EC, Annex I, point 1.5; Implementing
+//! Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to
+//! 7.3; UN Regulation No 107, Annex 11, paragraph 3.4). Great Britain keeps
+//! the same ring for every bus in use (Road Vehicles (Construction and Use)
+//! Regulations 1986, SI 1986/1078, reg. 13) and in its type approval (the
+//! GB version of Regulation (EU) No 1230/2012, Annex I, Part B, point 7).
+//! The library's maker buses homologated in the EU or type-approved in Great
+//! Britain pass it: at full lock their outer front corner stays within
 //! 12,50 m, and with that corner guided on 12,50 m no point of the vehicle
-//! comes inside 5,30 m. The ring caps the safe side of their turn: a
-//! reading that would turn wider than the law allows is limited to it. It
-//! never moves a dimension: a model is a rectangle with sharp corners,
-//! while the real bus guides its rounded front on 12,50 m, a wider turn, so
-//! a model built on a dimension measured on the maker's drawing may come
-//! inside 5,30 m; the measurement stands, and only the outer circle is
-//! checked (`MEASURED_INSIDE`). The design vehicles of the standards are
-//! design envelopes, not homologated vehicles, and stay out.
+//! comes inside 5,30 m. The ring caps the safe side of their turn: a reading
+//! that would turn wider than the law allows is limited to it. It never
+//! moves a dimension: a model is a rectangle with sharp corners, while the
+//! real bus guides its rounded front on 12,50 m, a wider turn, so a model
+//! built on a dimension measured on the maker's drawing may come inside
+//! 5,30 m; the measurement stands, and only the outer circle is checked
+//! (`MEASURED_INSIDE`). The design vehicles of the standards are design
+//! envelopes, not homologated vehicles, and stay out.
 
 use std::f64::consts::PI;
 
@@ -33,11 +37,28 @@ const TOLERANCE: f64 = 0.001;
 
 /// The EU-homologated maker buses of the library. Each cites the
 /// Implementing Regulation (EU) 2021/535 in a source of its steering.
-const EU_TYPE_APPROVED: [&str; 4] = [
+const EU_TYPE_APPROVED: [&str; 7] = [
     "ficha-bus-irizar-ie-bus-12",
     "ficha-bus-irizar-ie-tram-18",
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
+    "ficha-bus-menarini-citymood-10",
+    "ficha-bus-menarini-citymood-12",
+    "ficha-bus-menarini-citymood-12e",
+];
+
+/// The maker buses of the library type-approved in Great Britain, from
+/// their British sheets. Each cites the Construction and Use Regulations
+/// (SI 1986/1078), whose reg. 13 sets the ring for every bus in use, and
+/// the GB version of Regulation (EU) No 1230/2012, in a source of its
+/// steering.
+const GB_TYPE_APPROVED: [&str; 6] = [
+    "ficha-bus-alexander-dennis-enviro400ev-londres",
+    "ficha-bus-alexander-dennis-enviro400ev",
+    "ficha-bus-alexander-dennis-enviro400-115",
+    "ficha-bus-alexander-dennis-enviro200-108",
+    "ficha-bus-alexander-dennis-enviro200-89",
+    "ficha-bus-mercedes-benz-citaro-k",
 ];
 
 /// The EU buses whose model, built on a dimension measured on the maker's
@@ -159,31 +180,38 @@ fn inner_check(v: &Vehicle) -> Result<(), String> {
     Ok(())
 }
 
-/// Every maker bus homologated in the EU passes the ring, and cites it in
-/// a source of its steering; one listed in `MEASURED_INSIDE` passes the
-/// outer circle and still comes inside the inner one.
+/// Every maker bus homologated in the EU or type-approved in Great Britain
+/// passes the ring, and cites it in a source of its steering; one listed in
+/// `MEASURED_INSIDE` passes the outer circle and still comes inside the
+/// inner one.
 #[test]
-fn every_eu_type_approved_bus_in_the_library_passes_the_ring() {
+fn every_type_approved_bus_in_the_library_passes_the_ring() {
     let library = builtin();
     let mut failures = Vec::new();
     for id in MEASURED_INSIDE {
         assert!(
-            EU_TYPE_APPROVED.contains(&id),
-            "{id}: not in EU_TYPE_APPROVED"
+            EU_TYPE_APPROVED.contains(&id) || GB_TYPE_APPROVED.contains(&id),
+            "{id}: not in EU_TYPE_APPROVED or GB_TYPE_APPROVED"
         );
     }
-    for id in EU_TYPE_APPROVED {
+    const EU: &[&str] = &["2021/535"];
+    const GB: &[&str] = &["SI 1986/1078", "1230/2012"];
+    let eu = EU_TYPE_APPROVED.map(|id| (id, EU));
+    let gb = GB_TYPE_APPROVED.map(|id| (id, GB));
+    for (id, citations) in eu.into_iter().chain(gb) {
         let v = library
             .iter()
             .find(|v| v.id == id)
             .unwrap_or_else(|| panic!("{id} is not in the library"));
-        assert!(
-            v.sources
-                .iter()
-                .any(|s| s.document.contains("2021/535")
-                    && s.fields.iter().any(|f| f == "max_steer")),
-            "{id}: no source of max_steer cites Implementing Regulation (EU) 2021/535"
-        );
+        for citation in citations {
+            assert!(
+                v.sources
+                    .iter()
+                    .any(|s| s.document.contains(citation)
+                        && s.fields.iter().any(|f| f == "max_steer")),
+                "{id}: no source of max_steer cites «{citation}»"
+            );
+        }
         if let Err(failure) = outer_check(v) {
             failures.push(failure);
         } else if !MEASURED_INSIDE.contains(&id) {

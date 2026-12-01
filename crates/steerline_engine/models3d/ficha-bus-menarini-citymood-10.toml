@@ -1,0 +1,195 @@
+# Menarini Citymood 10: ficha de forma del modelo 3D. Bus urbano de piso
+# bajo, de la misma clase que el Yutong E12 de la biblioteca, con sus dos
+# puertas a la derecha y el climatizador en el techo. x en fracciones del
+# largo desde el frente, z en fracciones de la altura total (con el
+# climatizador), t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-bus-menarini-citymood-10"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [234, 150, 96]
+paint_note = "color de catálogo del modelo: la librea naranja con faldón azul de la foto de la ficha de Menarini, en tonos suaves"
+livery = [118, 150, 206]
+trim = [70, 74, 80]
+glass = [92, 100, 110]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.9009], [0.00471, 0.9087], [0.0113, 0.9158], [0.0226, 0.9204], [0.04614, 0.9226],
+    [0.95386, 0.9226], [0.98305, 0.9186], [1.0, 0.9093],
+]
+lower = [[0.0, 0.0991], [0.04614, 0.0929], [0.94256, 0.0929], [1.0, 0.1146]]
+shoulder = [[0.0, 0.3096], [1.0, 0.3096]]
+belt = [[0.0, 0.3529], [1.0, 0.3529]]
+rail = [[0.0, 0.8808], [0.0226, 0.8907], [0.9774, 0.8916], [1.0, 0.8839]]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.99], [1.0, 0.99]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.00235
+z = 0.5511
+length = 0.0113
+height = 0.1486
+color = "trim"
+width = 0.07
+arm = [[0.01789, 0.93, 0.8978], [0.00942, 0.955, 0.904], [0.00659, 0.965, 0.8607], [0.008, 0.968, 0.6997]]
+
+[[pods]]
+name = "climatizador"
+x = [0.226, 0.4614]
+width = 0.8
+top = 1.0
+round = 0.25
+edge = 0.1
+vents = [[0.2825, 0.339], [0.3766, 0.4331]]
+
+# Librea: faldón azul alrededor de todo el bus, naranja arriba.
+[[regions]]
+name = "faldón"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.2477], [-0.1, 0.2477]]
+
+# Banda de ventanas de vidrio oscuro con sus pilares.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.01883, 0.13653, 0.27307, 0.4096, 0.52731, 0.67985, 0.83239]
+side = [[0.01507, 0.3467], [0.98493, 0.3467], [0.98493, 0.8854], [0.01507, 0.8854]]
+
+# Frente: contorno oscuro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.01412]
+sharp = true
+front = [[-0.1, 0.3529], [1.1, 0.3529], [1.1, 0.8808], [-0.1, 0.8808]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.3467], [0.8, 0.3467], [0.84, 0.3777], [0.84, 0.7988], [-0.1, 0.7988]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.8173], [0.66, 0.8173], [0.66, 0.8731], [-0.1, 0.8731]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.01412]
+frame = 0.012
+splits = [0.7, -0.7, 0.78, -0.78]
+front = [
+    [0.6, 0.192], [0.75, 0.1966], [0.9, 0.2043], [1.05, 0.2105], [1.05, 0.2415],
+    [0.9, 0.2384], [0.75, 0.2291], [0.62, 0.226],
+]
+
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.07768]
+side = [[0.01883, 0.096], [0.13653, 0.096], [0.13653, 0.8235], [0.01883, 0.8235]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.07768]
+side = [[0.0226, 0.2322], [0.13277, 0.2322], [0.13277, 0.805], [0.0226, 0.805]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.46846]
+side = [[0.4096, 0.096], [0.52731, 0.096], [0.52731, 0.8235], [0.4096, 0.8235]]
+
+[[regions]]
+name = "vidrios de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.46846]
+side = [[0.41337, 0.2322], [0.52354, 0.2322], [0.52354, 0.805], [0.41337, 0.805]]
+
+# Cola: luneta, tapa del motor con su rejilla y pilotos.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+frame = 0.025
+rear = [[-0.1, 0.5975], [0.7, 0.5975], [0.74, 0.6347], [0.74, 0.8854], [-0.1, 0.8854]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.2632], [0.66, 0.2632], [0.68, 0.2941], [0.68, 0.5511], [-0.1, 0.5511]]
+
+[[regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 2
+rear = [[-0.1, 0.4892], [0.45, 0.4892], [0.45, 0.5294], [-0.1, 0.5294]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.98682, 1.0]
+stripes = 3
+rear = [[0.8, 0.2941], [1.05, 0.2941], [1.05, 0.4489], [0.8, 0.4489]]
