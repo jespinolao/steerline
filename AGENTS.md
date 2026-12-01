@@ -13,7 +13,7 @@ Steerline is a native swept-path plugin for Open CAD Studio (OCS). It draws the 
   - the 3D models, built from the shape sheets in `models3d/*.toml`.
 - **`crates/steerline_plugin`** holds:
   - the OCS commands, dialogs and ribbon;
-  - the interface text, in `locales/es-ES/steerline.ftl` and `locales/en-US/steerline.ftl`.
+  - the interface text, in four catalogs: `locales/es-ES/steerline.ftl`, the original, and its translations `locales/en-US/steerline.ftl`, `locales/fr-FR/steerline.ftl` and `locales/de-DE/steerline.ftl`.
 - **Versions:**
   - the plugin is built for OCS 2026.48, plugin API 33;
   - `plugin.toml` holds the plugin id, `cl.steerline`, and its `api_version`;
@@ -63,7 +63,7 @@ Paths below are inside `crates/steerline_engine/`, except those that start with 
    - `SPECIAL_FILES`, for machinery and other special vehicles.
 
    The arrays have a fixed length: raise it by one.
-2. **The English name.** Add it to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`. The Spanish name is the file's `name`. A market that the `market` message of that file does not have yet needs its English name there too.
+2. **The English, French and German names.** Add them to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl` and `de-DE/steerline.ftl`. They translate the file's `name`, which is the Spanish one: the make and model stay as they are, English writes decimals with a point, and French and German with a comma. A market that the `market` message of those files does not have yet needs its name there too.
 3. **The published turning radius.** Add it to `PUBLISHED` in `tests/published_radius.rs`, quoted as the vehicle's `locator` quotes it. Then add it to the list that matches how the sheet measures its radius:
    - `WALL`, when the wall-to-wall diameter governs: the angle calculated from it is the smaller one;
    - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outer front corner must pass on it or outside it;
@@ -84,7 +84,7 @@ For example, registering a copy of a car under a new id, and changing nothing el
 - in `src/side_view.rs`: `every_library_vehicle_has_drawable_geometry_in_metres`, `the_manufacturer_models_have_their_own_side_view`, `the_single_unit_manufacturer_views_preserve_dimensions_axles_and_vector_detail` and `the_library_side_views_come_from_their_3d_models`;
 - `builtin_ids_are_unique_and_none_is_dropped`, in `tests/library.rs`;
 - `every_builtin_has_its_published_radius_checked`, in `tests/published_radius.rs`;
-- `every_included_vehicle_has_its_english_name`, in `crates/steerline_plugin/src/names.rs`.
+- `every_included_vehicle_has_its_name_in_every_language`, in `crates/steerline_plugin/src/names.rs`.
 
 Each failure names what is missing. Fill it in from the vehicle's sources; never copy a value from a test's output.
 
@@ -106,9 +106,10 @@ Development tools, not part of the plugin. The Python renderers need Python 3 wi
 
 ## Interface text
 
-- **Both languages.** Every string the user sees lives in both `.ftl` files, with the same message ids. Tests check the parity, and flag any user text left in the code.
+- **The four catalogs.** Every string the user sees lives in the four `.ftl` files (`es-ES`, `en-US`, `fr-FR` and `de-DE`), with the same message ids, attributes and values. The vehicle and market names are only in `en-US`, `fr-FR` and `de-DE`: Spanish reads them from the vehicle files. Tests check the parity, and flag any user text left in the code.
 - **Short text only.** The interface shows short prompts, errors, labels, option names and the commands list (the «Comandos» dialog). It shows no explanatory messages, notes or summaries.
-- **Decimals.** Spanish text writes decimals with a comma.
+- **Decimals.** Spanish, French and German text write decimals with a comma; English, with a point.
+- **Terminology.** French follows the Cerema and Sétra guides (épure de giration, empattement, porte-à-faux, rayon de braquage, dévers, frottement transversal). German follows the FGSV glossary BBSV 2020 (Schleppkurve, Hüllkurve, Radstand, Überhang, Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert); Wendekreis names the circle, never a radius.
 - **Untranslated.** Command names (`STLN …`), layer names (`STEERLINE-…`) and source citations are not translated.
 
 ## Repository rules
