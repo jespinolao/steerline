@@ -1,0 +1,204 @@
+# TEMPORARY: a dry run of release.yml on this pull request, removed before
+# merging. It is release.yml with the tag taken from TAG, no write
+# permission, and a check of every asset instead of the publish command.
+name: Release dry run (temporary)
+
+on:
+  pull_request:
+
+# Only the job that publishes can write to the repository.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: v1.0.1
+
+jobs:
+  # OCS's plugin manager compares the version in the installed plugin.toml
+  # with the release tags to offer updates. The tag is read from the
+  # environment, never pasted into the script.
+  tag:
+    # Runs only in the public repository.
+    if: github.repository == 'jespinolao/steerline'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the tag against plugin.toml
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' plugin.toml)
+          if [ "v$version" != "$TAG" ]; then
+            echo "The tag is $TAG, but plugin.toml has version $version." >&2
+            exit 1
+          fi
+
+  # One library per system and architecture, each built and tested on its
+  # own system. OCS's plugin manager installs the one whose name ends in its
+  # platform: <windows|linux|macos>-<x86_64|aarch64>.<dll|so|dylib>.
+  build:
+    needs: tag
+    name: Build ${{ matrix.asset }}
+    strategy:
+      # The dry run shows every leg, also after a failure.
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            library: steerline_plugin.dll
+            asset: cl.steerline-windows-x86_64.dll
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            library: steerline_plugin.dll
+            asset: cl.steerline-windows-aarch64.dll
+          # Ubuntu 22.04, as OCS's own Linux builds: the library needs no
+          # newer glibc than OCS. No system package is needed.
+          - runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            library: libsteerline_plugin.so
+            asset: cl.steerline-linux-x86_64.so
+          - runner: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            library: libsteerline_plugin.so
+            asset: cl.steerline-linux-aarch64.so
+          - runner: macos-15
+            target: aarch64-apple-darwin
+            library: libsteerline_plugin.dylib
+            asset: cl.steerline-macos-aarch64.dylib
+          # Cross-built on the Apple silicon runner, as OCS's Intel build;
+          # its tests run under Rosetta.
+          - runner: macos-15
+            target: x86_64-apple-darwin
+            library: libsteerline_plugin.dylib
+            asset: cl.steerline-macos-x86_64.dylib
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      LIBRARY: ${{ matrix.library }}
+      ASSET: ${{ matrix.asset }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build scripts of dependencies run below; they get no token.
+          persist-credentials: false
+
+      # The toolchain pinned by rust-toolchain.toml, with the target's
+      # standard library.
+      - name: Install Rust
+        run: |
+          rustup toolchain install --no-self-update
+          rustup target add "$TARGET"
+
+      # As in OCS's own Intel build: Rosetta runs the x86_64 code on Apple
+      # silicon, and a runner image may come without it.
+      - name: Install Rosetta
+        if: matrix.target == 'x86_64-apple-darwin'
+        run: softwareupdate --install-rosetta --agree-to-license || true
+
+      # A tag on a commit whose tests fail publishes nothing.
+      - name: Test
+        run: cargo test --workspace --locked --target "$TARGET"
+
+      - name: Build
+        run: cargo build --release -p steerline_plugin --locked --target "$TARGET"
+
+      # The C runtime is linked into the library (.cargo/config.toml), as in
+      # OCS: it must not need the Visual C++ Redistributable.
+      - name: Check the library's dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          # The dumpbin built for the runner's own architecture.
+          $arch = if ($env:RUNNER_ARCH -eq 'ARM64') { 'arm64' } else { 'x64' }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $dumpbin = & $vswhere -latest -products '*' -find "VC\Tools\MSVC\**\bin\Host$arch\$arch\dumpbin.exe" | Select-Object -First 1
+          if (-not $dumpbin) { throw 'dumpbin.exe was not found.' }
+          $dependencies = & $dumpbin /nologo /dependents "target/$env:TARGET/release/$env:LIBRARY"
+          $dependencies
+          if ($dependencies -match 'vcruntime|msvcp') {
+            throw 'The library needs the Visual C++ Redistributable.'
+          }
+
+      - name: Name the library
+        run: |
+          mkdir -p dist
+          cp "target/$TARGET/release/$LIBRARY" "dist/$ASSET"
+
+      # OCS's runner opens the library and reads its API version before
+      # anything else. The test does the same, on the system and the
+      # architecture the library's name says.
+      - name: Load the library
+        run: STEERLINE_LIBRARY="dist/$ASSET" cargo test --workspace --locked --target "$TARGET" --test release_library -- --ignored
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+
+  # One set of notices for every library: avisos_terceros.py takes the crates
+  # linked on Windows, Linux and macOS, on either architecture.
+  notices:
+    needs: tag
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # cargo metadata and the notice of the Rust standard library come from
+      # the toolchain pinned by rust-toolchain.toml.
+      - name: Install Rust
+        run: rustup toolchain install --no-self-update
+
+      - name: Third-party notices
+        run: python3 tools/avisos_terceros.py --source-tag "$TAG"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: third-party-notices
+          path: |
+            target/THIRD-PARTY-NOTICES.md
+            target/THIRD-PARTY-NOTICES-rust-std.html
+          if-no-files-found: error
+
+  # One release with plugin.toml, every library, the licence and the notices.
+  publish:
+    needs: [build, notices]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Each artifact in its own folder, named after it, and every file
+      # below taken by its path: an artifact under another name cannot
+      # replace one of them.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: false
+
+      - name: List the assets
+        run: ls -lR dist
+
+      - name: Check every asset (dry run)
+        run: |
+          set -eu
+          test -s "plugin.toml"
+          test -s "dist/cl.steerline-windows-x86_64.dll/cl.steerline-windows-x86_64.dll"
+          test -s "dist/cl.steerline-windows-aarch64.dll/cl.steerline-windows-aarch64.dll"
+          test -s "dist/cl.steerline-linux-x86_64.so/cl.steerline-linux-x86_64.so"
+          test -s "dist/cl.steerline-linux-aarch64.so/cl.steerline-linux-aarch64.so"
+          test -s "dist/cl.steerline-macos-x86_64.dylib/cl.steerline-macos-x86_64.dylib"
+          test -s "dist/cl.steerline-macos-aarch64.dylib/cl.steerline-macos-aarch64.dylib"
+          test -s "LICENSE"
+          test -s "dist/third-party-notices/THIRD-PARTY-NOTICES.md"
+          test -s "dist/third-party-notices/THIRD-PARTY-NOTICES-rust-std.html"
+          file dist/*/cl.steerline-*
