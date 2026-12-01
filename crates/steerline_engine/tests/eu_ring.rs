@@ -3,19 +3,25 @@
 //! (Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU)
 //! 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation
 //! No 107, Annex 11, paragraph 3.4). The library's maker buses homologated
-//! in the EU pass it: at full lock their outer front corner stays within
-//! 12,50 m, and with that corner guided on 12,50 m no point of the vehicle
-//! comes inside 5,30 m. The ring caps the safe side of their turn: a
+//! in the EU pass it: at full lock their outermost front point stays within
+//! 12,50 m, and with that point guided on 12,50 m no point of the vehicle
+//! comes inside 5,30 m. That point is the arc of the rounded front corners
+//! where the maker's own figures give their radius (`FRONT_CORNERS`), else
+//! the plan's square corner. The ring caps the safe side of their turn: a
 //! reading that would turn wider than the law allows is limited to it. It
-//! never moves a dimension: a model is a rectangle with sharp corners,
-//! while the real bus guides its rounded front on 12,50 m, a wider turn, so
-//! a model built on a dimension measured on the maker's drawing may come
-//! inside 5,30 m; the measurement stands, and only the outer circle is
-//! checked (`MEASURED_INSIDE`). The design vehicles of the standards are
-//! design envelopes, not homologated vehicles, and stay out.
+//! never moves a dimension: where the radius of the front corners is not
+//! known, the model guides a sharp corner on 12,50 m, while the real bus
+//! guides its rounded front there, a wider turn, so a model built on a
+//! dimension measured on the maker's drawing may come inside 5,30 m; the
+//! measurement stands, and only the outer circle is checked
+//! (`MEASURED_INSIDE`). The design vehicles of the standards are design
+//! envelopes, not homologated vehicles, and stay out.
+
+mod common;
 
 use std::f64::consts::PI;
 
+use common::front_corners::{farthest, front_corner};
 use steerline_engine::kinematics::{simulate, UnitPose};
 use steerline_engine::library::builtin;
 use steerline_engine::path::{Path, Pose, Segment};
@@ -47,11 +53,13 @@ const EU_TYPE_APPROVED: [&str; 10] = [
 ];
 
 /// The EU buses whose model, built on a dimension measured on the maker's
-/// drawing and rounded to the safe side, comes inside 5,30 m with its sharp
-/// outer front corner guided on 12,50 m. The measurement stands and only
+/// drawing and rounded to the safe side, comes inside 5,30 m with its
+/// outermost front point guided on 12,50 m. The measurement stands and only
 /// the outer circle is checked; the test fails if one of them stops coming
 /// inside, so the list cannot outlive its reason. The Irizar ie tram 18 m:
-/// its articulation, 1,88 m behind the middle axle on Irizar's seat plan.
+/// its articulation, 1,88 m behind the middle axle on Irizar's seat plan,
+/// with the square corner its sheet leaves it (ρ = 0); front corners of
+/// 0,379 m of radius or more would take it out.
 const MEASURED_INSIDE: [&str; 1] = ["ficha-bus-irizar-ie-tram-18"];
 
 /// A settled left turn of `v` whose front axle centre runs on `radius`:
@@ -89,51 +97,51 @@ fn to_segment(p: (f64, f64), a: (f64, f64), b: (f64, f64)) -> f64 {
 }
 
 /// The radius at which the farthest point of the first unit passes, in a
-/// steady left turn whose rear axle centre runs on `rear`: its outer front
-/// corner.
+/// steady left turn whose rear axle centre runs on `rear`: its outermost
+/// front point, on the arc of a rounded front (`FRONT_CORNERS`) or at the
+/// square corner.
 fn corner_at(v: &Vehicle, rear: f64) -> f64 {
     let local = UnitPose {
         axle: (0.0, 0.0),
         heading: 0.0,
     };
-    unit_outline(&v.units[0], &local)
-        .into_iter()
-        .map(|(ahead, left)| ahead.hypot(rear - left))
-        .fold(0.0, f64::max)
+    farthest(&v.units[0], &local, front_corner(&v.id), (0.0, rear))
 }
 
-/// The ring, as the EU type-approval tests it: at full lock the outer
-/// front corner passes within 12,50 m; with that corner guided on 12,50 m,
+/// The ring, as the EU type-approval tests it: at full lock the outermost
+/// front point passes within 12,50 m; with that point guided on 12,50 m,
 /// no point of any unit comes inside 5,30 m.
 fn ring_check(v: &Vehicle) -> Result<(), String> {
     outer_check(v)?;
     inner_check(v)
 }
 
-/// The outer circle: at full lock the outer front corner passes within
+/// The outer circle: at full lock the outermost front point passes within
 /// 12,50 m.
 fn outer_check(v: &Vehicle) -> Result<(), String> {
     let lock = v.min_front_axle_radius();
+    let rho = front_corner(&v.id);
     let corner = settled(v, lock)
         .iter()
-        .flat_map(|f| unit_outline(&v.units[0], &f.units[0]))
-        .map(|p| p.0.hypot(p.1 - lock))
+        .map(|f| farthest(&v.units[0], &f.units[0], rho, (0.0, lock)))
         .fold(0.0, f64::max);
     if corner > OUTER + TOLERANCE {
         return Err(format!(
-            "{}: at full lock the outer front corner passes at {corner:.4} m, outside the outer radius of 12.50 m",
+            "{}: at full lock the outermost front point passes at {corner:.4} m, outside the outer radius of 12.50 m",
             v.id
         ));
     }
     Ok(())
 }
 
-/// The inner circle: with the outer front corner guided on 12,50 m, no
+/// The inner circle: with the outermost front point guided on 12,50 m, no
 /// point of any unit comes inside 5,30 m.
 fn inner_check(v: &Vehicle) -> Result<(), String> {
-    // The steady turn whose outer front corner runs on 12,50 m: the radius
-    // of the rear axle centre, by bisection (the corner moves out as the
-    // turn opens), and from it that of the front axle centre.
+    // The steady turn whose outermost front point runs on 12,50 m: the
+    // radius of the rear axle centre, by bisection (that point moves out as
+    // the turn opens), and from it that of the front axle centre. The inner
+    // side is measured on the square outline, which a rounded front only
+    // trims at the front.
     let (mut low, mut high) = (0.0, OUTER);
     for _ in 0..200 {
         let mid = (low + high) / 2.0;
@@ -158,7 +166,7 @@ fn inner_check(v: &Vehicle) -> Result<(), String> {
         .fold(f64::INFINITY, f64::min);
     if inner < INNER {
         return Err(format!(
-            "{}: with the outer front corner guided on 12.50 m, a point passes {inner:.4} m from the centre, inside the inner radius of 5.30 m",
+            "{}: with the outermost front point guided on 12.50 m, a point passes {inner:.4} m from the centre, inside the inner radius of 5.30 m",
             v.id
         ));
     }
@@ -249,7 +257,7 @@ fn a_bus_whose_corner_leaves_the_ring_at_full_lock_fails() {
     bus.max_steer = 30f64.to_radians();
     let failure = ring_check(&bus).unwrap_err();
     assert!(
-        failure.contains("at full lock the outer front corner passes at 14."),
+        failure.contains("at full lock the outermost front point passes at 14."),
         "{failure}"
     );
 }
