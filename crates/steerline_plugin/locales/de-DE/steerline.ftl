@@ -188,9 +188,11 @@ standard =
     .mop = MOP (Chile)
     .aashto = AASHTO (USA)
     .es-3-1-ic = Norma 3.1-IC (Spanien)
+    .fr-setra-2006 = Sétra 2006, confort (Frankreich)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
+    .fr-setra-2006-short = Sétra 2006
 
 ## STLN BIBLIOTECA: das Dialogfeld der Fahrzeugbibliothek
 

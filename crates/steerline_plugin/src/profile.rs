@@ -1260,6 +1260,7 @@ mod tests {
             (Standard::Mop, "Fricción: según la tabla MOP"),
             (Standard::Aashto, "Fricción: según la tabla AASHTO"),
             (Standard::Es31Ic, "Fricción: según la tabla 3.1-IC"),
+            (Standard::FrSetra2006, "Fricción: según la tabla Sétra 2006"),
         ] {
             let settings = SpeedSettings {
                 standard,

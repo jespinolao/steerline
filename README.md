@@ -29,7 +29,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 - **Trailers and articulated vehicles** — tractor-semitrailers, doubles and articulated buses, with the poses beyond the articulation limit drawn in red.
 - **Rear-axle and frame steering** — counter-phase rear steering, rear-wheel steering (forklifts, reach stackers), centre-articulated loaders and dumpers, motor graders that steer their front wheels and bend their frame, and skid steering.
 - **Drive modes** — free, fixed-radius arc and straight, forwards or in reverse, plus standard turn templates and corner turns.
-- **Simulation and speed profile** — simulate a path at a speed, a lock-to-lock steering time, superelevation and side friction, and draw the operating speed along it. The side friction comes from a table chosen per drawing, based on the MOP Manual de Carreteras (Chile), AASHTO's A Policy on Geometric Design of Highways and Streets, 2018 (USA) or Norma 3.1-IC (Spain).
+- **Simulation and speed profile** — simulate a path at a speed, a lock-to-lock steering time, superelevation and side friction, and draw the operating speed along it. The side friction comes from a table chosen per drawing, based on the MOP Manual de Carreteras (Chile), AASHTO's A Policy on Geometric Design of Highways and Streets, 2018 (USA), Norma 3.1-IC (Spain) or, derived from its minimum radii, Sétra 2006 (France).
 - **Plan, side view and 3D** — a vehicle sheet with its plan, side view and dimensions, and 3D models placed along the path.
 - **Units per drawing** — taken from the drawing or chosen for it among the units OCS offers (millimetres, centimetres, metres, kilometres, inches, feet, miles and yards).
 

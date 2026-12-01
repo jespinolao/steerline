@@ -4,7 +4,7 @@
 //! por velocidad, R = v² / (127 · (e + f)) con v en km/h. Cada norma la da en
 //! una tabla por velocidad; aquí, pares (km/h, f) con f como fracción. Entre
 //! dos filas se interpola en línea recta; bajo la primera fila rige la
-//! primera y sobre la última, la última. En las tres tablas f baja con la
+//! primera y sobre la última, la última. En todas las tablas f baja con la
 //! velocidad.
 
 use serde::{Deserialize, Serialize};
@@ -27,6 +27,10 @@ pub enum Standard {
     /// Basada en la Norma 3.1-IC Trazado (Orden FOM/273/2016, España).
     #[serde(rename = "3.1-ic")]
     Es31Ic,
+    /// Derivada del Sétra, *Comprendre les principaux paramètres de
+    /// conception géométrique des routes* (2006, Francia), umbral *confort*.
+    #[serde(rename = "setra-2006")]
+    FrSetra2006,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -89,9 +93,31 @@ const ES_3_1_IC: &[(f64, f64)] = &[
     (140.0, 0.069),
 ];
 
+/// Derivada del Sétra, *Comprendre les principaux paramètres de conception
+/// géométrique des routes*, colección «Les rapports», enero de 2006, p. 16:
+/// la tabla de radios mínimos por velocidad y peralte, umbral *confort*.
+/// Francia no publica una tabla de fricción lateral (ni la ARP 2022 ni la
+/// ICTAAL la traen). De cada radio R, con su peralte e, sale
+/// f = v² / (127 · R) − e; por velocidad se toma la menor f de las cinco filas
+/// de peralte (−2,5; 0; 2,5; 5 y 7 %), redondeada hacia abajo a la milésima:
+/// una f menor da una velocidad menor en curva, del lado seguro. No cubre
+/// sobre 130 km/h ni bajo 50 km/h.
+const FR_SETRA_2006: &[(f64, f64)] = &[
+    (50.0, 0.199),
+    (70.0, 0.159),
+    (90.0, 0.134),
+    (110.0, 0.117),
+    (130.0, 0.105),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 3] = [Standard::Mop, Standard::Aashto, Standard::Es31Ic];
+    pub const ALL: [Standard; 4] = [
+        Standard::Mop,
+        Standard::Aashto,
+        Standard::Es31Ic,
+        Standard::FrSetra2006,
+    ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
     pub fn table(self) -> &'static [(f64, f64)] {
@@ -99,6 +125,7 @@ impl Standard {
             Standard::Mop => MOP,
             Standard::Aashto => AASHTO,
             Standard::Es31Ic => ES_3_1_IC,
+            Standard::FrSetra2006 => FR_SETRA_2006,
         }
     }
 
@@ -108,6 +135,7 @@ impl Standard {
             Standard::Mop => "mop",
             Standard::Aashto => "aashto",
             Standard::Es31Ic => "3.1-ic",
+            Standard::FrSetra2006 => "setra-2006",
         }
     }
 
