@@ -1,0 +1,897 @@
+# Steerline auf Deutsch, übersetzt aus dem spanischen Katalog (es-ES), dem
+# Original. Eine Sprache, die Steerline nicht hat, zeigt Englisch, wie
+# Open CAD Studio.
+#
+# Die Schlüssel (links vom „=“) werden nicht übersetzt, ebenso wenig die
+# Befehlsnamen (STLN …), Layernamen (STEERLINE-…) und Datensatznamen. Jedes
+# { $wert } behält seinen Namen. Zahlen kommen bereits geschrieben an, mit
+# Dezimalkomma.
+#
+# Fachbegriffe: die des FGSV-Glossars BBSV 2020 (Schleppkurve, Hüllkurve,
+# Bemessungsfahrzeug, Wendekreis als Durchmesser, Radstand, Überhang,
+# Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert).
+
+## Das Plugin
+
+plugin =
+    .description = Schleppkurven von Fahrzeugen: die Fläche, die Busse und Lkw auf dem Plan überstreichen.
+
+## Allgemeine Texte
+
+common =
+    .ok = OK
+    .close = Schließen
+    .cancel = Abbrechen
+    .apply = Anwenden
+    .point-not-valid = Der Punkt ist ungültig.
+    .pick-an-entity = Wählen Sie ein Objekt einer Schleppkurve.
+    .pick-the-path = Wählen Sie die Schleppkurve:
+
+## Die Multifunktionsleiste: Gruppen und Schaltflächen. Ein Zeilenumbruch
+## teilt eine Beschriftung in zwei Zeilen.
+
+ribbon =
+    .vehicle = Fahrzeug
+    .library = Bibliothek
+    .create-vehicle =
+        Fahrzeug
+        erstellen
+    .path = Schleppkurve
+    .drive = Fahren
+    .continue = Fortsetzen
+    .continue-as-new = Als neue fortsetzen
+    .copy-and-continue = Kopieren und fortsetzen
+    .corner = Ecke
+    .free = Frei
+    .straight = Geradeaus
+    .arc = Bogen
+    .reverse = Rückwärts
+    .edit = Bearbeiten
+    .remove-segment = Abschnitt entfernen
+    .change-vehicle =
+        Fahrzeug
+        wechseln
+    .uncouple = Abkuppeln
+    .sheet = Datenblatt
+    .simulate = Simulieren
+    .profile = Profil
+    .view-3d = 3D-Ansicht
+    .delete = Löschen
+    .settings = Einstellungen
+    .commands = Befehle
+
+## Die Befehlszeile
+
+commands =
+    .extra-word = Unerwartetes „{ $word }“.
+    .unknown = Unbekannter Befehl: { $command }.
+
+## Das Dialogfeld „Steerline-Befehle“ (STLN COMANDOS): was jeder Befehl tut,
+## in einer Zeile. Das Plugin setzt den Befehl unübersetzt davor.
+
+help =
+    .drive = Fährt das aktuelle Fahrzeug über den Plan.
+    .continue = Setzt eine Schleppkurve an ihrem Ende fort.
+    .continue-new = Neue Schleppkurve ab dem Ende einer anderen, die unverändert bleibt.
+    .copy = Dupliziert eine Schleppkurve und setzt die Kopie fort.
+    .edit = Ändert die Klicks einer Schleppkurve.
+    .remove-segment = Entfernt den letzten Abschnitt einer gezeichneten Schleppkurve.
+    .change-vehicle = Erstellt eine Schleppkurve mit diesem oder einem Bibliotheksfahrzeug neu.
+    .uncouple = Erstellt eine Schleppkurve mit Anhänger nur mit dem Zugfahrzeug neu.
+    .free = Standardmodus: Das Fahrzeug folgt dem Cursor.
+    .straight = Beim Fahren behält jeder Punkt die aktuelle Richtung bei.
+    .arc = Bogen mit festem Radius; der Punkt legt seinen Winkel fest.
+    .reverse = Wechselt beim Fahren zwischen Rückwärts- und Vorwärtsfahrt.
+    .steering = Erweiterte Einstellung: Kurvenradius der Modi Frei und Bogen.
+    .sheet = Fahrzeugdatenblatt neben der Schleppkurve.
+    .simulate = Simuliert eine Schleppkurve mit einer Geschwindigkeit und zeichnet sie darüber.
+    .profile = Gefahrene Geschwindigkeit entlang einer Schleppkurve.
+    .view-3d = Blendet die 3D-Fahrzeuge auf der Schleppkurve ein oder aus.
+    .template = Schleppkurvenschablone des Fahrzeugs mit beschrifteten Radien.
+    .corner = Abbiegen mit beliebigem Winkel, mit Ein- und Ausfahrt und Beschriftung.
+    .style = Farbe, Linientyp, Linienstärke und Füllung der Schleppkurven.
+    .delete = Entfernt eine gezeichnete Schleppkurve.
+    .library = Listet die Fahrzeuge auf oder legt das aktuelle fest.
+    .custom = Definiert ein eigenes Fahrzeug auf Basis dieses oder des aktuellen Fahrzeugs.
+    .settings = Zeichnungseinheiten, Norm der Seitenreibung und Stil der Schleppkurven.
+    .commands = Listet diese Befehle auf.
+
+commands-dialog =
+    .title = Steerline-Befehle
+    .prompt = Schließen Sie das Dialogfeld „Steerline-Befehle“:
+
+## Das aktuelle Fahrzeug und die laufende Fahrt
+
+steerline =
+    .no-drive = Es läuft keine Fahrt.
+    .other-drawing = Die Fahrt gehörte zu einer anderen Zeichnung.
+    .not-found-with-rejected = { $error } Abgelehnte eigene Fahrzeuge: { $reasons }
+    .no-such-vehicle = Es gibt kein Fahrzeug mit der ID „{ $id }“.
+    .rejected = Eigenes Fahrzeug abgelehnt: { $reason }
+    .current-vehicle-missing = Das aktuelle Fahrzeug „{ $id }“ wurde nicht gefunden.
+
+## STLN TERMINAR
+
+mailbox =
+    .nothing = Steerline hat nichts abzuschließen.
+    .superseded = Nichts gezeichnet: Ein anderer Befehl hat zuerst begonnen.
+    .other-drawing = Nichts gezeichnet: Die Schleppkurve gehörte zu einer anderen Zeichnung.
+
+## Was zwischen Sitzungen gespeichert bleibt
+
+remember =
+    .not-saved = Das aktuelle Fahrzeug konnte nicht in { $path } gespeichert werden.
+
+## Bibliothek: die Spalten der Liste
+
+columns =
+    .name = Name
+    .source = Norm oder Quelle
+    .category = Kategorie
+    .length = Länge
+    .width = Breite
+    .wheelbase = Radstand
+    .turning-radius = Radius bis zur Außenkante des äußeren Vorderreifens
+    .steer = Lenkeinschlag
+    .units = Fahrzeugteile
+    .not-saved = Die Spalten konnten nicht in { $path } gespeichert werden.
+
+## Zeichnungseinheiten: die Namen von OCS (sein Katalog de-DE)
+
+units =
+    .from-drawing = Aus der Zeichnung
+    .millimeters = Millimeter
+    .centimeters = Zentimeter
+    .meters = Meter
+    .kilometers = Kilometer
+    .inches = Zoll
+    .feet = Fuß
+    .miles = Meilen
+    .yards = Yards
+
+## Warum ein gespeicherter Datensatz nicht gelesen wird (Einstellungen oder
+## Stil)
+
+record =
+    .unknown-format = das Format ist unbekannt
+    .cut-or-invalid = der Text ist abgeschnitten oder ungültig
+    .newer = von einem neueren Steerline gespeichert (Format { $version }; diese Version liest bis { $known })
+    .missing-data = ein Wert fehlt oder hat nicht das erwartete Format
+    .no-version = die Version ist nicht angegeben
+
+## Woher die Höhe eines Fahrzeugteils stammt
+
+height =
+    .published = Hersteller
+    .design = Norm
+    .reference = Referenz
+    .declared = angegeben
+    .no-source = ohne Quelle
+
+## STLN CONFIGURACION und STLN ESTILO: das Dialogfeld mit seinen drei
+## Abschnitten
+
+settings =
+    .title = Steerline-Einstellungen
+    .units = Einheiten
+    .drawing-units = Zeichnungseinheiten:
+    .standard = Norm
+    .side-friction-table = Tabelle der Seitenreibungsbeiwerte:
+    .style = Stil
+    .prompt = Füllen Sie das Dialogfeld „Steerline-Einstellungen“ aus:
+
+## Die Norm der Seitenreibung: ihr Name in der Liste der Einstellungen und
+## ihr Kurzname im Hinweis der Dialogfelder, im Datenblatt und im Profil.
+## Normnamen werden nicht übersetzt.
+
+standard =
+    .mop = MOP (Chile)
+    .aashto = AASHTO (USA)
+    .es-3-1-ic = Norma 3.1-IC (Spanien)
+    .mop-short = MOP
+    .aashto-short = AASHTO
+    .es-3-1-ic-short = 3.1-IC
+
+## STLN BIBLIOTECA: das Dialogfeld der Fahrzeugbibliothek
+
+library =
+    .title = Fahrzeugbibliothek — Aktuelles Fahrzeug wählen
+    .change-title = Fahrzeugbibliothek — Fahrzeug wechseln
+    .select = Fahrzeug wählen
+    .prompt = Wählen Sie im Dialogfeld ein Fahrzeug:
+    .no-vehicles = Keine Fahrzeuge verfügbar.
+    .category = Kategorie / Norm
+    .vehicle = Fahrzeug
+    .columns = Spalten…
+    .view = Ansicht
+    .view-side = Seitenansicht
+    .view-plan = Draufsicht
+    .view-3d = 3D
+    .columns-title = Fahrzeugbibliothek — Spalten der Liste
+    .back = Zurück
+    .position = Position:
+    .dimensions = Abmessungen
+    .turning-and-configuration = Lenkung und Konfiguration
+    .overall-length = Gesamtlänge
+    .width = Breite
+    .max-width = Maximale Breite
+    .wheelbase = Radstand
+    .wheelbase-unit-1 = Radstand · Fahrzeugteil 1
+    .front-overhang = Überhang vorn
+    .front-overhang-unit-1 = Überhang vorn · Fahrzeugteil 1
+    .rear-overhang = Überhang hinten
+    .rear-overhang-unit-1 = Überhang hinten · Fahrzeugteil 1
+    .overall-height = Gesamthöhe
+    .height-of-unit = Höhe · Fahrzeugteil { $unit }
+    .no-data = Keine Angabe
+    .min-front-axle-radius = Min. Radius an der Vorderachse
+    .max-steer = Max. Lenkeinschlag
+    .steering = Lenkung
+    .rear-only = Nur Hinterachse
+    .skid-steer = Rutschlenkung
+    .articulated = Knicklenkung
+    .front-steer-articulated = Vorderräder und Knickgelenk
+    .outer-front-wheel-radius = Radius bis zur Mitte des äußeren Vorderrads
+    .rear-lock = Max. Lenkeinschlag hinten
+    .max-articulation = Max. Knickwinkel
+    .variant = Variante
+    .market = Markt
+
+## Bibliothek: die Kategorien der Liste. „Serienfahrzeuge“: die Fahrzeuge
+## des Handels, mit den Daten des Herstellers.
+
+category =
+    .all = Alle Kategorien
+    .redevu = Chile — REDEVU
+    .red-urban = Chile — RED-Stadtbusse
+    .aashto = AASHTO
+    .dg2018 = DG-2018
+    .car = Serienfahrzeuge — Pkw / Limousine
+    .suv = Serienfahrzeuge — SUV
+    .pickup = Serienfahrzeuge — Pick-up
+    .van = Serienfahrzeuge — Kastenwagen
+    .truck = Serienfahrzeuge — Lkw
+    .tractor = Serienfahrzeuge — Sattelzugmaschine
+    .bus = Serienfahrzeuge — Bus
+    .motorcycle = Serienfahrzeuge — Motorrad
+    .cycles = Serienfahrzeuge — Fahrräder
+    .commercial = Serienfahrzeuge
+    .emergency = Sonderfahrzeuge — Rettungsdienst
+    .fire = Sonderfahrzeuge — Feuerwehr
+    .port = Sonderfahrzeuge — Hafen
+    .heavy-haulage = Sonderfahrzeuge — Schwertransport
+    .mining = Sonderfahrzeuge — Bergbau
+    .mobile-crane = Sonderfahrzeuge — Mobilkran
+    .construction = Sonderfahrzeuge — Baumaschinen
+    .custom = Eigene
+
+## Die Fahrzeugnamen: ein Attribut von `vehicle` pro Fahrzeug-ID (Spanisch
+## liest den Namen jeder Fahrzeugdatei). Ein Fahrzeug ohne seine Anhänger
+## trägt diese Markierung.
+
+names =
+    .uncoupled = { $name } (ohne Anhänger)
+
+## Die enthaltenen Fahrzeuge, nach ID. Norm- und Herstellernamen bleiben;
+## die Variante in Klammern wird übersetzt, und der Markt darin muss der von
+## `market` sein, den die Bibliothek gesondert zeigt. Dezimalzahlen mit
+## Komma.
+
+vehicle =
+    .aashto-bus-12 = Überlandbus BUS-12 12,36 m (AASHTO)
+    .aashto-su-12 = Dreiachs-Lkw SU-12 12,04 m (AASHTO)
+    .aashto-wb-12 = Sattelzug WB-12 13,87 m (AASHTO)
+    .aashto-wb-19 = Sattelzug WB-19 21,03 m (AASHTO)
+    .aashto-wb-20 = Sattelzug WB-20 22,40 m (AASHTO)
+    .aashto-wb-20d = Doppelsattelzug WB-20D 22,04 m (AASHTO)
+    .dg2018-b2 = Omnibus mit zwei Achsen B2 13,20 m (DG-2018)
+    .dg2018-b3-1 = Omnibus mit drei Achsen B3-1 14,00 m (DG-2018)
+    .dg2018-t2s1 = Einfacher Sattelzug T2S1 20,50 m (DG-2018)
+    .dg2018-t3s3 = Einfacher Sattelzug T3S3 20,50 m (DG-2018)
+    .ficha-ambulancia-sprinter-419 = Mercedes-Benz Sprinter 419 CDI · Rettungswagen L3H2 (International)
+    .ficha-automovil-toyota-auris = Toyota Auris T2 · 15-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-automovil-toyota-aygo-x = Toyota Aygo X 1,0 · 17-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-automovil-toyota-corolla-hatch-2023 = Toyota Corolla Hatchback 2023 · 16-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-automovil-toyota-corolla-touring-2023 = Toyota Corolla Touring Sports 2023 · 16-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-automovil-toyota-gt86-2017 = Toyota GT86 2017 · 17-Zoll-Räder (Europa)
+    .ficha-automovil-toyota-prius-2021 = Toyota Prius 2021 · 15-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-automovil-toyota-yaris-2022 = Toyota Yaris Hybrid 2022 · 16-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-barredora-schmidt-swingo-200 = Schmidt Swingo 200+ · 2 Besen (International)
+    .ficha-bicicleta = Fahrrad
+    .ficha-bomberos-rosenbauer-l32a-xs = Rosenbauer L32A-XS · Drehleiter 32 m auf MB Econic 2635 L 6×2/4 ENA (International)
+    .ficha-bomberos-unimog-u5023-varus = Mercedes-Benz Unimog U 5023 · Schlingmann VARUS TLF-W (Überhänge geschätzt)
+    .ficha-bus-fuso-rosa-lwb-standard = Fuso Rosa LWB Standard · Radstand 4,55 m (Australien)
+    .ficha-bus-fuso-rosa-swb-22 = Fuso Rosa SWB Deluxe · 22 Sitzplätze (Australien)
+    .ficha-bus-marcopolo-paradiso-1800dd = Marcopolo Paradiso G8 1800 DD · Doppeldeckerbus 15 m 8×2 (International)
+    .ficha-camabaja-tracto-fontaine-55t = Kenworth T880 6×4 + Tieflader Fontaine Magnitude 55H mit 3 Achsen (USA)
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 kurzer Kipper · Radstand 2,525 m (Australien)
+    .ficha-camion-hino-300-717-tolva = Hino 300 717 breiter Kipper · Radstand 3,43 m (Australien)
+    .ficha-camion-mixer-arocs-3236 = Mercedes-Benz Arocs 3236 B 8×4/4 · Fahrmischer Liebherr HTM 905 (International)
+    .ficha-camion-recolector-econic-faun = Mercedes-Benz Econic 2630 L 6×2/4 ENA · Müllfahrzeug FAUN Variopress 22 m³ (Deutschland)
+    .ficha-cargador-cat-950gc = Caterpillar 950 GC · Knickgelenkter Radlader (International)
+    .ficha-dumper-cat-745 = Caterpillar 745 · Knickgelenkter Dumper 6×6 (International)
+    .ficha-excavadora-cat-320 = Caterpillar 320 · Hydraulischer Kettenbagger (International)
+    .ficha-furgon-iveco-daily-42s-3520-2026 = IVECO Daily 42S Van 2026 · Radstand 3,52 m (Australien)
+    .ficha-furgon-iveco-daily-42s-4100-2026 = IVECO Daily 42S Van 2026 · Radstand 4,10 m (Australien)
+    .ficha-grua-tadano-gr-500exl = Tadano GR-500EXL · Ausleger eingefahren (International)
+    .ficha-horquilla-linde-h25d = Linde H25 D · Baureihe 1202 (International)
+    .ficha-manipulador-manitou-mt-625-h = Manitou MT 625 H · Teleskoplader (International)
+    .ficha-minero-cat-777-05 = Cat 777 (05) · Mulde Dual Slope (Australien)
+    .ficha-minero-cat-798-ac = Cat 798 AC · Standard mit Abweisern (Indonesien)
+    .ficha-minero-epiroc-st14 = Epiroc Scooptram ST14 · Untertage-Fahrlader LHD (International)
+    .ficha-minicargador-bobcat-s650 = Bobcat S650 · Kompaktlader (International)
+    .ficha-moto-honda-crf250l = Honda CRF250L · JBK-MD38 (Japan)
+    .ficha-moto-honda-pcx160 = Honda PCX160 · 8BK-KF47 (Japan)
+    .ficha-moto-yamaha-mt03 = Yamaha New MT-03 (Chile)
+    .ficha-motoniveladora-cat-140 = Caterpillar 140 · Motorgrader (International)
+    .ficha-pickup-ford-f150-xl-2024 = Ford F-150 XL Regular Cab 2024 · 6,5-Fuß-Ladefläche (Vereinigte Staaten)
+    .ficha-pickup-toyota-hilux-hl3 = Toyota Hilux HL3 4×4 Doppelkabine · 15-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-portuario-kalmar-drg450 = Kalmar DRG450-60S5 · Reach Stacker mit Container ISO 40' (International)
+    .ficha-retroexcavadora-case-580n-s2 = CASE 580N Series 2 · 4×4 (Lateinamerika)
+    .ficha-retroexcavadora-deere-310sl = John Deere 310SL · MFWD (International)
+    .ficha-rodillo-dynapac-cc1400-vi = Dynapac CC1400 VI · Tandemwalze (International)
+    .ficha-sedan-toyota-camry-2002 = Toyota Camry 2,4 VVT-i · Modell 2002 (Vereinigtes Königreich)
+    .ficha-suv-toyota-chr-2024 = Toyota C-HR 1,8 Hybrid 2024 · 17-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-suv-toyota-highlander-2021 = Toyota Highlander Hybrid 2021 · 20-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-suv-toyota-land-cruiser-48v-2026 = Toyota Land Cruiser 48V Invincible 2026 (Vereinigtes Königreich)
+    .ficha-suv-toyota-rav4-hybrid = Toyota RAV4 Hybrid · 17-Zoll-Räder (Vereinigtes Königreich)
+    .ficha-tracto-hino-ss-2848 = Hino 700 SS 2848 6×4 · Radstand 3,988 m (Australien)
+    .ficha-triciclo-honda-gyro-canopy = Honda Gyro Canopy · 2BH-TA03 (Japan)
+    .mercedes-benz-o500u = Mercedes-Benz O 500 U
+    .redevu-auto-468 = Pkw 4,68 m (REDEVU)
+    .redevu-auto-579 = Pkw 5,79 m (REDEVU)
+    .redevu-bus-articulado-clase-c = Gelenkbus Klasse C 18,29 m (REDEVU)
+    .redevu-bus-clase-a = Bus Klasse A 10,91 m (REDEVU)
+    .redevu-bus-clase-b = Bus Klasse B 13,72 m, Tandem-Hinterachse (REDEVU)
+    .redevu-bus-interurbano = Überlandbus 12,20 m (REDEVU)
+    .redevu-camion-2-ejes = Zweiachs-Lkw 9,15 m (REDEVU)
+    .redevu-tracto-semirremolque = Sattelzug 16,70 m (REDEVU)
+    .yutong-e12 = Yutong E12 (ZK6128BEVG)
+    .yutong-e9 = Yutong E9 (ZK6890BEVG)
+
+## Die Märkte der Fahrzeugdateien, nach ihrem spanischen Namen in
+## Kleinbuchstaben, ohne Akzente und mit Bindestrichen („Reino Unido“ wird
+## zu reino-unido)
+
+market =
+    .alemania = Deutschland
+    .australia = Australien
+    .austria = Österreich
+    .chile = Chile
+    .ee-uu = USA
+    .estados-unidos = Vereinigte Staaten
+    .europa = Europa
+    .indonesia = Indonesien
+    .internacional = International
+    .internacional-catalogo-en-espanol = International (spanischer Katalog)
+    .japon = Japan
+    .latinoamerica = Lateinamerika
+    .mexico = Mexiko
+    .norteamerica = Nordamerika
+    .reino-unido = Vereinigtes Königreich
+
+## Die Fahrzeugansichten in der Bibliothek
+
+preview =
+    .title-side = Bemaßte Seitenansicht
+    .title-plan = Bemaßte Draufsicht
+    .title-3d = Dreidimensionale Ansicht
+    .side-length = Gesamtlänge: { $value } m
+    .plan-length = Gesamtlänge { $value } m
+    .plan-width = Breite { $value } m
+    .hitch-to-axle = Kupplung bis Achse: { $value } m
+
+## Die Hinterachslenkung in der Bibliothek: gegenläufig und Achsaggregat
+
+rear-steering =
+    .steering = Lenkung
+    .front-only = Nur vorn
+    .counter-phase = Vorn und hinten gegenläufig
+    .bogie-angle = Lenkung des Achsaggregats · Fahrzeugteil { $unit } (°; + links)
+    .choose-mode = Wählen Sie einen gültigen Lenkmodus.
+    .bogie-degrees = Geben Sie den Winkel des Achsaggregats in Grad ein.
+    .bad-setting = Ungültige Lenkeinstellung „{ $token }“.
+    .no-such-unit = Das Fahrzeug hat kein Fahrzeugteil { $unit }.
+    .no-bogie = Fahrzeugteil { $unit } hat kein gelenktes Achsaggregat.
+    .bogie-error = Achsaggregat von Fahrzeugteil { $unit }: { $error }.
+
+## STLN VOLANTE und was die Zahlen-Dialogfelder gemeinsam haben. Jedes $what
+## ist das Subjekt des Satzes: „Der Kurvenradius“, „Die Höchstgeschwindigkeit“.
+
+steering =
+    .title = Lenkung
+    .prompt = Füllen Sie das Dialogfeld „Lenkung“ aus:
+    .radius = Kurvenradius (m):
+    .not-saved = Nicht gespeichert: { $error }
+    .the-radius = Der Kurvenradius
+    .the-speed = Die Geschwindigkeit
+    .the-lock-to-lock = Die Lenkzeit von Anschlag zu Anschlag
+    .not-a-number = { $what } muss eine Zahl sein.
+    .not-positive = { $what } muss größer als null sein.
+    .below-minimum = Der Kurvenradius ({ $radius } m) ist kleiner als das Minimum ({ $minimum } m).
+    .superelevation-not-a-number = Die Querneigung muss eine Zahl sein (oder leer).
+    .superelevation-range = Die Querneigung ({ $value } %) muss zwischen { $low } und { $high } % liegen.
+    .friction-not-a-number = Der Seitenreibungsbeiwert muss eine Zahl sein (oder leer).
+    .friction-range = Der Seitenreibungsbeiwert ({ $value }) muss zwischen { $low } und { $high } liegen.
+    .no-curve = Querneigung ({ $superelevation } %) und Seitenreibungsbeiwert ({ $friction }) ergeben zusammen null oder weniger.
+
+## STLN SIMULAR
+
+simulate =
+    .title = Simulieren
+    .submit = Simulieren
+    .prompt = Füllen Sie das Dialogfeld „Simulieren“ aus:
+    .not-simulated = Nicht simuliert: { $error }
+    .speed = Geschwindigkeit (km/h):
+    .lock-to-lock = Lenkzeit von Anschlag zu Anschlag (s):
+    .lock-to-lock-basis = Quelle:
+    .lock-to-lock-standard = Norm: { $seconds } s
+    .lock-to-lock-vehicle = Fahrzeug: { $seconds } s
+    .lock-to-lock-other = Andere
+    .superelevation = Querneigung (%):
+    .side-friction = Seitenreibungsbeiwert:
+    .table-friction = { $friction } ({ $standard }, { $speed } km/h)
+    .table-friction-from = { $friction } ({ $standard }, ab { $speed } km/h)
+    .miss-tolerance = Zieltoleranz (m):
+    .miss-tolerance-not-a-number = Die Zieltoleranz muss eine Zahl sein.
+    .miss-tolerance-range = Die Zieltoleranz ({ $value } m) muss zwischen { $low } und { $high } m liegen.
+
+## STLN PERFIL: das Dialogfeld und das Diagramm, das es zeichnet
+
+profile =
+    .title = Geschwindigkeitsprofil
+    .prompt = Füllen Sie das Dialogfeld „Geschwindigkeitsprofil“ aus:
+    .graph-point = Punkt des Diagramms:
+    .pick-an-entity = Wählen Sie ein Objekt einer Steerline-Schleppkurve.
+    .reverse = Bei Rückwärtsfahrt gibt es kein Geschwindigkeitsprofil.
+    .not-drawn = Nicht gezeichnet: { $error }
+    .max-speed = Höchstgeschwindigkeit (km/h):
+    .start-speed = Anfangsgeschwindigkeit (km/h):
+    .acceleration = Beschleunigung (m/s²):
+    .deceleration = Verzögerung (m/s²):
+    .marks-every = Markierungen alle (m):
+    .the-max-speed = Die Höchstgeschwindigkeit
+    .the-start-speed = Die Anfangsgeschwindigkeit
+    .the-acceleration = Die Beschleunigung
+    .the-deceleration = Die Verzögerung
+    .the-marks-spacing = Der Abstand der Markierungen
+    .negative-start = Die Anfangsgeschwindigkeit darf nicht negativ sein.
+    .start-above-max = Die Anfangsgeschwindigkeit ({ $start } km/h) darf die Höchstgeschwindigkeit ({ $max } km/h) nicht überschreiten.
+    .marks-minimum = Die Markierungen müssen mindestens 1 m auseinanderliegen.
+    .settings-out-of-range = seine Einstellungen liegen außerhalb der Bereiche des Dialogfelds
+    .marks-too-close = seine Markierungen liegen nicht mindestens 1 m auseinander
+    .point-not-a-number = der Punkt seines Diagramms ist keine Zahl
+    .axis-distance = Weg (m)
+    .axis-speed = Geschwindigkeit (km/h)
+    .graph-title = Geschwindigkeitsprofil – { $vehicle }
+    .table-max = Vmax: { $value } km/h
+    .table-min = Vmin: { $value } km/h
+    .table-acceleration = Beschleunigung: { $value } m/s²
+    .table-deceleration = Verzögerung: { $value } m/s²
+    .table-superelevation = Querneigung: { $value } %
+    .table-friction = Seitenreibungsbeiwert: { $value }
+    .table-friction-from-table = Seitenreibungsbeiwert: aus der Tabelle { $standard }
+
+## Schleppkurven zeichnen, neu erstellen und wählen. $path ist die ID der
+## Schleppkurve.
+
+edit =
+    .no-paths = Die Zeichnung enthält keine Steerline-Schleppkurven.
+    .no-such-path = Die Zeichnung enthält keine Schleppkurve { $path }.
+    .not-steerline = Das ist keine Steerline-Schleppkurve.
+    .pasted-copy = Dieses Objekt ist eine eingefügte Kopie der Schleppkurve { $path }.
+    .template-not-simulated = Schablonen werden nicht simuliert.
+    .reverse-not-simulated = Rückwärtsfahrt wird nicht simuliert.
+    .missing-height = Einem Fahrzeugteil fehlt die Höhe: Es wird nicht in 3D gezeichnet.
+    .no-trailer = Das Fahrzeug hat keinen Anhänger.
+    .invalid-vehicle = Das Fahrzeug „{ $vehicle }“ ist ungültig ({ $reason }).
+    .invalid-vehicle-of-path = Das Fahrzeug „{ $vehicle }“ der Schleppkurve { $path } ist ungültig ({ $reason }).
+    .segment-too-long-in-path = Schleppkurve { $path }: Der Abschnitt bis Punkt { $point } ist { $travel } m lang; das Maximum ist 2 km.
+    .segment-would-be-too-long = Der Abschnitt bis Punkt { $point } wäre { $travel } m lang; das Maximum ist 2 km.
+    .not-all-added = OCS hat { $added } von { $count } Objekten angenommen; nichts wurde gezeichnet.
+    .added-entities-left = OCS hat { $left } der hinzugefügten Objekte nicht entfernt.
+    .appid-not-registered = Die Anwendung STEERLINE konnte nicht registriert werden.
+    .path-not-saved = Die Schleppkurve { $path } konnte nicht gespeichert werden ({ $error }); nichts wurde gezeichnet.
+    .old-entities-left = OCS hat { $refused } von { $count } früheren Objekten der Schleppkurve { $path } nicht entfernt.
+    .entities-left = OCS hat { $refused } von { $count } Objekten der Schleppkurve { $path } nicht entfernt.
+    .record-not-removed = Der Datensatz der Schleppkurve { $path } wurde nicht entfernt ({ $error }).
+    .settings-not-saved = Die Einstellungen konnten nicht gespeichert werden ({ $error }).
+    .style-not-applied = Der Stil wurde nicht angewendet: { $problem }.
+    .style-not-saved = Der Stil konnte nicht gespeichert werden ({ $error }).
+    .not-redrawn = Die Schleppkurve „{ $path }“ wurde nicht neu gezeichnet: { $reason }
+    .path-changed = Die Schleppkurve { $path } hat sich in der Zeichnung geändert.
+    .path-unreadable = Die Schleppkurve { $path } kann nicht gelesen werden ({ $error }).
+    .path-unreadable-because = Die Schleppkurve „{ $path }“ kann nicht gelesen werden: { $reason }
+    .pick-path-to-edit = Wählen Sie die zu bearbeitende Schleppkurve:
+    .pick-point-to-move = Wählen Sie den zu verschiebenden Punkt:
+    .new-start-position = Neue Position des Startpunkts:
+    .new-point-position = Neue Position von Punkt { $point }:
+    .point-behind = Dieser Punkt liegt hinter dem Fahrzeug.
+    .point-too-close = Dieser Punkt liegt zu nah am Fahrzeug.
+    .point-no-longer-reached = Dieser Punkt wird nicht mehr erreicht.
+    .point-inside-circle = Dieser Punkt liegt innerhalb des Wendekreises.
+    .point-ahead-of-rear-axle = Dieser Punkt liegt vor der Hinterachse.
+    .point-inside-rear-circle = Dieser Punkt liegt innerhalb des Wendekreises der Hinterachse.
+    .point-unreachable = Dieser Punkt ist nicht erreichbar.
+    .no-segment-left = Mit dem Punkt dort bleibt kein Abschnitt übrig.
+    .no-segment-with-vehicle = Mit { $vehicle } hat die Schleppkurve { $path } keinen Abschnitt.
+    .pick-path-to-redo-with = Wählen Sie die Schleppkurve, die mit { $vehicle } ({ $id }) neu erstellt werden soll:
+    .pick-path-to-uncouple = Wählen Sie die Schleppkurve, die ohne Anhänger neu erstellt werden soll:
+    .pick-path-to-delete = Wählen Sie die zu löschende Schleppkurve:
+    .single-segment = Die Schleppkurve { $path } hat nur einen Abschnitt.
+    .sheet-point = Punkt des Datenblatts:
+
+## STLN: fahren. In eckigen Klammern der aktuelle Modus und Radius.
+
+drive =
+    .no-paths = Die Zeichnung enthält keine Schleppkurven.
+    .pick-path-to-continue = Wählen Sie die fortzusetzende Schleppkurve:
+    .pick-path-to-branch = Wählen Sie die Schleppkurve, die an ihrem Ende fortgesetzt werden soll:
+    .pick-path-to-copy = Wählen Sie die zu kopierende Schleppkurve:
+    .start-point = Startpunkt (Eingabe beendet):
+    .start-direction = Startrichtung (Eingabe beendet):
+    .next-free = Nächster Punkt [Modus frei, { $radius }] (Eingabe beendet):
+    .next-arc = Nächster Punkt [Modus Bogen, { $arc }] (Eingabe beendet):
+    .next-straight = Nächster Punkt [Modus geradeaus] (Eingabe beendet):
+    .next-reverse-free = Nächster Punkt der Hinterachse, rückwärts [Modus frei, { $radius }] (Eingabe beendet):
+    .next-reverse-arc = Nächster Punkt der Hinterachse, rückwärts [Modus Bogen, { $arc }] (Eingabe beendet):
+    .next-reverse-straight = Nächster Punkt der Hinterachse, rückwärts [Modus geradeaus] (Eingabe beendet):
+    .radius = Radius { $value } m
+    .min-radius = Mindestradius { $value } m
+    .rear-radius = Radius der Hinterachse { $value } m
+    .min-rear-radius = Mindestradius der Hinterachse { $value } m
+    .arc-of = Bogen von { $degrees }°, Radius { $value } m
+    .rear-arc-of = Bogen von { $degrees }°, Radius der Hinterachse { $value } m
+    .radius-last-arc = Radius { $value } m; letzter Bogen: { $degrees }°
+    .rear-radius-last-arc = Radius der Hinterachse { $value } m; letzter Bogen: { $degrees }°
+    .point-behind = Punkt hinter dem Fahrzeug.
+    .point-too-close = Punkt zu nah am Fahrzeug.
+    .point-inside-circle = Punkt innerhalb des Wendekreises.
+    .cannot-drive-there = Dieser Punkt kann nicht angefahren werden.
+    .point-ahead-of-rear-axle = Punkt vor der Hinterachse.
+    .point-too-close-to-rear-axle = Punkt zu nah an der Hinterachse.
+    .point-inside-rear-circle = Punkt innerhalb des Wendekreises der Hinterachse.
+    .cannot-reverse-there = Dieser Punkt kann nicht rückwärts angefahren werden.
+    .too-close-to-start = Punkt zu nah am Startpunkt.
+
+## Der gefahrene Weg und seine Simulation
+
+geometry =
+    .segment-too-long = Der Abschnitt wäre { $travel } m lang; das Maximum ist 2 km.
+    .no-curve = Querneigung und Seitenreibungsbeiwert müssen zusammen größer als 0 sein.
+    .invalid-settings = Geschwindigkeit und Lenkzeit von Anschlag zu Anschlag müssen größer als 0 sein.
+    .clicks-do-not-match = Die Schleppkurve konnte nicht simuliert werden: Die Klicks passen nicht zum gezeichneten Verlauf.
+    .not-simulated = Die Schleppkurve konnte nicht simuliert werden.
+
+## STLN FICHA: die gezeichnete Tabelle, „Beschriftung: Wert“. Die Quelle ist
+## die der Fahrzeugdaten, unübersetzt.
+
+stamp =
+    .name = Name: { $value }
+    .source = Quelle: { $value }
+    .width = Breite: { $value } m
+    .height = Höhe: { $value }
+    .height-of-unit = Höhe Fahrzeugteil { $unit }: { $value }
+    .track = Spurweite: { $value } m
+    .steering-angle = Lenkeinschlag: { $value }°
+    .rear-only = Lenkung: nur hinten
+    .skid-steer = Lenkung: Rutschlenkung
+    .articulated = Lenkung: Knicklenkung
+    .front-steer-articulated = Lenkung: vorn und Knickgelenk
+    .articulation = Max. Knickwinkel: { $value }°
+    .counter-phase = Lenkung: gegenläufig
+    .front-only = Lenkung: nur vorn
+    .bogie = Achsaggregat Fahrzeugteil { $unit }: { $value }°
+    .min-radius = Mindestradius: { $value } m
+    .speed = Geschwindigkeit: { $value } km/h
+    .lock-to-lock = Lenkzeit von Anschlag zu Anschlag: { $value } s
+    .superelevation = Querneigung: { $value } %
+    .friction = Seitenreibungsbeiwert: { $value }
+    .friction-table = Seitenreibungsbeiwert: aus der Tabelle { $standard }
+
+## Schablonen und Ecken: die Beschriftungen, die sie zeichnen, und warum eine
+## gespeicherte ungültig ist
+
+template =
+    .outer-wheel = R Rad außen
+    .outer-body = R Karosserie außen
+    .inner = R innen
+    .radius-label = { $name } { $value } m
+    .turn-of = Kurve { $angle }°
+    .front-axle = R Vorderachse { $value } m
+    .inner-rear-wheel = R Hinterrad innen { $value } m
+    .entry = Einfahrt { $value } m
+    .exit = Ausfahrt { $value } m
+    .bad-angle = der Winkel ihrer Schablone ({ $angle }°) liegt nicht zwischen { $low } und 180°
+    .bad-radius = der Radius ihrer Schablone ist keine positive Zahl
+    .bad-length = eine Ein- oder Ausfahrtslänge ihrer Schablone ist keine Zahl von 0 m oder mehr
+
+## STLN PLANTILLA und STLN ESQUINA: die Dialogfelder
+
+template-dialog =
+    .template-title = Schleppkurvenschablone
+    .corner-title = Abbiegevorgang
+    .template-prompt = Füllen Sie das Dialogfeld „Schleppkurvenschablone“ aus:
+    .corner-prompt = Füllen Sie das Dialogfeld „Abbiegevorgang“ aus:
+    .start-point = Startpunkt:
+    .start-direction = Startrichtung:
+    .not-drawn = Nicht gezeichnet: { $error }
+    .angle = Winkel (°):
+    .turn-angle = Abbiegewinkel (°):
+    .side = Seite:
+    .left = Links
+    .right = Rechts
+    .radius = Radius (m):
+    .entry = Einfahrtslänge (m):
+    .exit = Ausfahrtslänge (m):
+    .labels = Beschriftung:
+    .yes = Ja
+    .no = Nein
+    .the-entry = Die Einfahrtslänge
+    .the-exit = Die Ausfahrtslänge
+    .angle-not-listed = Der Winkel ({ $angle }°) muss einer der folgenden sein: { $angles }.
+    .angle-listed = Der Winkel muss einer der folgenden sein: { $angles }.
+    .angle-not-whole = Der Winkel ({ $angle }°) muss eine ganze Gradzahl sein.
+    .angle-range = Der Winkel ({ $angle }°) muss zwischen { $low }° und 180° liegen.
+    .angle-not-a-number = Der Winkel muss eine Zahl zwischen { $low }° und 180° sein.
+    .bad-side = Die Seite muss links oder rechts sein.
+    .radius-not-a-number = Der Radius muss eine Zahl sein.
+    .bad-labels = Die Beschriftung muss Ja oder Nein sein.
+    .leg-too-short = { $what } ({ $value } m) muss mindestens { $min } m betragen.
+    .too-long = Mit einem Radius von { $radius } m legt ein Abschnitt { $travel } m zurück; das Maximum ist 2 km.
+    .corner-too-long = Mit diesem Radius ({ $radius } m) und diesen Längen legt ein Abschnitt { $travel } m zurück; das Maximum ist 2 km.
+
+## Der Stil der Schleppkurven: ihre Bestandteile und warum einer ungültig ist
+## (Sätze nach „Der Stil wurde nicht angewendet:“)
+
+style =
+    .path = Fahrlinie (Vorderachse)
+    .body = Karosserie (Hüllkurve)
+    .front-wheels = Vorderräder
+    .rear-wheels = Hinterräder
+    .silhouettes = Umrisse
+    .simulation = Simulation
+    .bad-color = die Farbe von „{ $name }“ muss ein Index von 1 bis 255 oder ByLayer sein
+    .bad-weight = die Linienstärke von „{ $name }“ ist keine der Linienstärken von OCS
+    .unnamed-linetype = der Linientyp von „{ $name }“ hat keinen Namen
+    .unknown-hatch = die Schraffur „{ $pattern }“ ist keine, die Steerline kennt ({ $known })
+    .transparency-range = die Transparenz der Füllung muss zwischen 0 und { $max } % liegen
+    .spacing-range = der Schraffurabstand muss zwischen { $low } und { $high } m liegen
+    .every-range = die Umrisse nach Abstand kommen alle { $low } bis { $high } m, oder 0 für keine
+    .default-not-saved = Der Standardstil konnte nicht in { $path } gespeichert werden.
+    .no-default = Es ist kein Standardstil gespeichert ({ $path }).
+    .default-unreadable = Der Standardstil in { $path } kann nicht gelesen werden: { $why }.
+
+## Der Stil-Abschnitt der Einstellungen. „ByLayer“ und die Linienstärken
+## werden wie in OCS geschrieben.
+
+style-dialog =
+    .not-applied = Nicht angewendet: { $error }
+    .component = { $name }:
+    .color = Farbe:
+    .linetype = Linientyp:
+    .lineweight = Linienstärke:
+    .by-layer = ByLayer
+    .continuous = Durchgezogen
+    .body-fill = Füllung der Hüllkurve:
+    .fill = Füllung:
+    .no-fill = Keine
+    .solid = Vollfläche
+    .hatch = Schraffur { $pattern }
+    .transparency = Transparenz (%):
+    .hatch-spacing = Schraffurabstand (m):
+    .silhouettes-every = Umrisse alle (m):
+    .save-default = Als Standard speichern
+    .load-default = Standard verwenden
+    .pick-linetype = Wählen Sie für „{ $name }“ einen Linientyp aus der Liste.
+    .pick-lineweight = Wählen Sie für „{ $name }“ eine Linienstärke aus der Liste.
+    .pick-fill = Wählen Sie eine Füllung aus der Liste.
+    .the-transparency = Die Transparenz
+    .the-hatch-spacing = Der Schraffurabstand
+    .the-silhouettes-spacing = Der Abstand der Umrisse
+    .no-user-folder = Der Benutzerordner wurde nicht gefunden.
+
+## Die in der Zeichnung gespeicherten Schleppkurven und warum eine nicht
+## geöffnet werden kann (Sätze nach „… ist beschädigt:“)
+
+store =
+    .unknown-format = Die in der Zeichnung gespeicherte Schleppkurve hat ein unbekanntes Format.
+    .newer = Die Schleppkurve wurde von einem neueren Steerline gespeichert (Format { $version }; diese Version liest bis { $known }).
+    .no-version = Die in der Zeichnung gespeicherte Schleppkurve gibt ihre Version nicht an.
+    .damaged = Die in der Zeichnung gespeicherte Schleppkurve ist beschädigt: { $why }.
+    .path-damaged = Die in der Zeichnung gespeicherte Schleppkurve { $path } ist beschädigt: { $problem }.
+    .other-path = Der Datensatz „{ $record }“ der Zeichnung enthält die Schleppkurve „{ $path }“; er wird nicht verwendet.
+    .bad-scale = der Zeichnungsmaßstab (Meter pro Einheit) ist keine positive Zahl
+    .bad-start = der Startpunkt oder seine Richtung ist keine Zahl
+    .steering-count = sie hat { $modes } Fahrmodi für { $points } Punkte
+    .node-count = sie hat { $marks } Klickmarken für { $points } Punkte
+    .initial-units = sie hat { $poses } Anfangsstellungen von Fahrzeugteilen für { $units } Fahrzeugteile, oder eine ist keine Zahl
+    .trail-count = sie hat { $trails } Ziehspuren für { $points } Punkte
+    .trail-not-dragged = Punkt { $point } hat eine Ziehspur, ist aber kein gezogener Klick
+    .bad-trail = die Ziehspur von Punkt { $point } hat einen Punkt, der keine Zahl ist oder über 2 km hinausgeht
+    .open-last-click = der letzte Punkt schließt keinen Klick ab
+    .bad-point = Punkt { $point } ist keine Zahl
+    .bad-free-steering = die freie Fahrt von Punkt { $point } hat einen Radius, eine Geschwindigkeit, eine Zeit oder einen Seitenreibungsbeiwert, die nicht positiv sind, oder einen Seitenreibungsbeiwert oder eine Querneigung außerhalb der Bereiche des Dialogfelds Lenkung
+    .bad-arc-radius = der Bogen von Punkt { $point } hat einen Radius, der keine positive Zahl ist
+    .bad-simulation = die Simulationseinstellungen haben eine Geschwindigkeit, eine Zeit oder einen Seitenreibungsbeiwert, die nicht positiv sind, einen Seitenreibungsbeiwert oder eine Querneigung außerhalb der Bereiche des Dialogfelds Simulieren, oder Querneigung und Seitenreibungsbeiwert ergeben zusammen null oder weniger
+    .bad-miss-tolerance = die Zieltoleranz der Simulation liegt nicht zwischen { $low } und { $high } m
+    .rear-steering-format = die Hinterachslenkung erfordert Format 11 oder neuer
+    .format-12 = die reine Hinterachslenkung, die Rutsch- oder Knicklenkung und das Mittelrad (Spurweite 0) erfordern Format 12 oder neuer
+    .format-13 = Frei-Klicks ohne Ziehen und Ziehbewegungen, die dem Cursor folgen, erfordern Format 13 oder neuer
+    .format-14 = die Vorderradlenkung mit Rahmenknickung erfordert Format 14 oder neuer
+    .format-15 = der Grundriss aus Rechtecken eines Fahrzeugteils erfordert Format 15 oder neuer
+    .bad-profile = ihr Geschwindigkeitsprofil ist ungültig: { $why }
+
+## STLN PROPIO: das Dialogfeld „Fahrzeug erstellen“
+
+# .suggested-name: der vorgeschlagene Name, der des Basisfahrzeugs mit der Markierung dahinter.
+# .own-vehicle-of und .copy-*: was in die Datei des eigenen Fahrzeugs geschrieben wird, seine Quelle.
+# .copy-*: die ID in geraden Anführungszeichen, "id": Steerline liest sie wieder, um das Ursprungsfahrzeug zu finden.
+custom =
+    .title = Fahrzeug erstellen
+    .save = Speichern
+    .prompt = Füllen Sie das Dialogfeld „Fahrzeug erstellen“ aus:
+    .name = Fahrzeugname:
+    .suggested-name = { $base } (eigenes)
+    .suggested-name-numbered = { $base } (eigenes { $n })
+    .measures-metres = Maße (Meter)
+    .measures-metres-degrees = Maße (Meter und Grad)
+    .unit-metres = Fahrzeugteil { $unit } (Meter)
+    .unit-metres-degrees = Fahrzeugteil { $unit } (Meter und Grad)
+    .angles = Winkel (Grad)
+    .length = Gesamtlänge (m):
+    .width = Karosseriebreite (m):
+    .height = Gesamthöhe (m, 0 falls unbekannt):
+    .front-overhang = Überhang vorn (Stoßfänger bis Achse) (m):
+    .front-of-hitch = Front vor der Kupplung (m; negativ, wenn sie dahinter beginnt):
+    .wheelbase = Radstand (m):
+    .front-to-rear-axle = Front bis Hinterachse (m):
+    .rear-overhang = Überhang hinten (Achse bis Stoßfänger) (m):
+    .corner-chamfer = Eckenrundung / Eckabschrägung (m):
+    .front-track = Spurweite vorn (m):
+    .front-tyre = Reifenbreite vorn (m):
+    .rear-track = Spurweite hinten (m):
+    .rear-tyre = Reifenbreite hinten (m):
+    .counter-phase-front-lock = Lenkeinschlag vorn, gegenläufig (°):
+    .counter-phase-rear-lock = Lenkeinschlag hinten, gegenläufig (°):
+    .bogie-lock = Lenkeinschlag des gelenkten Achsaggregats (°):
+    .articulation-joint = Knickgelenk, hinter der Vorderachse (m):
+    .frame-articulation = Max. Knickwinkel des Rahmens (°):
+    .hitch = Kupplung hinter der Hinterachse (m):
+    .towed = Kupplung bis Achse (m):
+    .max-steer = Max. Lenkeinschlag (°)
+    .two-wheel-front-lock = Lenkeinschlag vorn im Zweiradmodus (°)
+    .max-rear-steer = Max. Lenkeinschlag hinten (°)
+    .skid-steer-angle = Äquivalenter kinematischer Winkel bei Rutschlenkung (°)
+    .articulated-steer-angle = Kinematischer Vorderachswinkel bei Knicklenkung (°)
+    .front-wheel-steer = Max. Lenkeinschlag der Vorderräder am Rahmen (°)
+    .max-articulation = Max. Knickwinkel (°)
+    .unit-label = Fahrzeugteil { $unit }: { $label }
+    .unit-prefix = Fahrzeugteil { $unit }:
+    .reserved-id = Die ID „{ $id }“ ist nicht verwendbar: Windows reserviert diesen Namen für ein Gerät.
+    .invalid-id = Die ID „{ $id }“ ist nicht verwendbar: Verwenden Sie nur Buchstaben ohne Akzent, Ziffern, „-“ oder „_“, ohne Leerzeichen.
+    .taken-id = Es gibt bereits ein Fahrzeug mit der ID „{ $id }“ (in der Bibliothek oder eigenes).
+    .name-missing = Geben Sie einen Namen für das Fahrzeug ein.
+    .not-text = „{ $key }“ muss ein Text sein.
+    .measure-not-a-number = Das Maß „{ $measure }“ ist keine Zahl.
+    .measures-do-not-fit = Die Maße passen nicht zusammen: { $reason }
+    .no-folder = Der Ordner der eigenen Fahrzeuge wurde nicht gefunden.
+    .not-saved = Das Fahrzeug wurde nicht gespeichert: { $error }.
+    .own-vehicle-of = Eigenes Fahrzeug auf Basis von { $base }
+    .copy-unchanged = Kopie von "{ $id }" ohne Maßänderungen
+    .copy-changed = Kopie von "{ $id }" mit vom Benutzer geänderten Maßen
+    .copy-unchanged-of = Kopie von "{ $id }" (aus "{ $origin }") ohne Maßänderungen
+    .copy-changed-of = Kopie von "{ $id }" (aus "{ $origin }") mit vom Benutzer geänderten Maßen
+    .height-rule = Abgeleitet vom Basisfahrzeug „{ $base }“: Es ist dessen Höhe, in „Fahrzeug erstellen“ unverändert, obwohl sich Länge oder Breite des Fahrzeugteils geändert haben.
+
+## Was die Berechnung zu einem ungültigen Fahrzeug, seiner
+## Hinterachslenkung und den Fahrzeugdateien meldet. Jedes $field kommt
+## schon benannt an: mit seinem Schlüssel, „Überhang hinten
+## (rear_overhang)“, in einer Datei; nur mit seiner Beschriftung im
+## Dialogfeld „Fahrzeug erstellen“. Zahlen kommen geschrieben an.
+
+engine =
+    .unit-in-file = Fahrzeugteil { $unit }:
+    .not-a-number = keine Zahl
+    .infinity = unendlich
+    .minus-infinity = minus unendlich
+    .missing = fehlt
+    .is = ist { $value }
+    .no-units = das Fahrzeug hat keine Fahrzeugteile
+    .max-steer = { $field }: { $value } außerhalb des Bereichs (0°, 80°)
+    .max-articulation = { $field }: muss endlich und nicht negativ sein (ist { $value })
+    .rear-steering = { $field }: { $error }
+    .not-finite = { $field } muss endlich sein (ist { $value })
+    .not-positive = { $field } muss positiv sein (ist { $value })
+    .negative = { $field } muss endlich und nicht negativ sein (ist { $value })
+    .height = { $field } muss eine positive Zahl sein (ist { $value })
+    .height-source = die Höhe erfordert Quelle und Fundstelle ({ $document } und { $locator })
+    .height-rule = eine Referenzhöhe erfordert ihre Regel ({ $rule })
+    .missing-steer-axle = { $field } ist erforderlich
+    .steer-axle-at-front = { $position_field } ({ $position }) muss gleich { $front_field } ({ $front }) sein
+    .wheelbase = { $field } muss positiv sein (ist { $value })
+    .joint = { $field }: { $joint_field } muss zwischen den beiden Achsen liegen, mehr als 0 m und weniger als { $wheelbase } m hinter der Vorderachse (ist { $value })
+    .steer-axle-on-towed = { $field } ist nur bei Fahrzeugteil 1 zulässig
+    .towed-front = { $front_field } ({ $front }) muss { $axle_field } − { $towed_field } ({ $from_hitch }) sein
+    .towed-from-hitch = { $field } ist bei einem gezogenen Fahrzeugteil erforderlich und positiv ({ $given })
+    .hitch = { $field } ist erforderlich und endlich, wenn das Fahrzeugteil Fahrzeugteil { $next } zieht ({ $given })
+    .length = { $sum } = { $total } stimmt nicht mit { $length_field } = { $length } überein
+    .body = { $field }: { $error }
+    .body-part = Rechteck { $part } muss innerhalb der Länge liegen, vor seinem Ende beginnen und eine positive Breite haben (es reicht von { $from } bis { $to } m und ist { $width } m breit)
+    .body-gap = kein Rechteck deckt das Fahrzeugteil { $at } m hinter seiner Front ab
+    .body-width = das breiteste Rechteck ist { $widest } m breit und muss { $width_field } ({ $width } m) entsprechen
+    .body-chamfer = hat scharfe Ecken: { $chamfer } muss 0 sein
+    .body-wheels = an der { $axle } ist er { $width } m breit, schmaler als seine Räder ({ $wheels } m)
+    .rear-only-needs-rigid = die reine Hinterachslenkung erfordert ein starres Fahrzeug mit nur einem Aufbau
+    .skid-steer-needs-rigid = die Rutschlenkung erfordert ein starres Fahrzeug mit nur einem Aufbau
+    .articulation-needs-one-body = die Knicklenkung erfordert ein als ein Aufbau dargestelltes Fahrzeug
+    .counter-phase-needs-rigid = die gegenläufige Lenkung erfordert ein starres Fahrzeug mit nur einem Aufbau
+    .front-lock-range = { $field } muss zwischen 0° und 80° liegen, beide ausgeschlossen
+    .rear-lock-range = { $field } muss zwischen 0° und 90° liegen, beide ausgeschlossen
+    .lock-ratio = das Verhältnis der Lenkeinschläge liegt außerhalb des Bereichs
+    .articulation-range = { $field } muss zwischen 0° und { $limit } liegen, beide ausgeschlossen
+    .manual-needs-towed-unit = die manuelle Lenkung des Achsaggregats erfordert ein gezogenes Fahrzeugteil
+    .max-angle-range = { $field } muss zwischen 0° und 90° liegen, beide ausgeschlossen
+    .angle-over-limit = der Winkel { $angle } überschreitet die Grenze von ±{ $limit }
+    .no-counter-phase = Dieses Fahrzeugteil hat keine gegenläufige Hinterachslenkung.
+    .no-manual = Dieses Fahrzeugteil hat keine manuelle Hinterachslenkung.
+    .at-line = Zeile { $line }: { $what }
+    .missing-field = das Feld „{ $field }“ fehlt
+    .duplicate-key = das Feld „{ $field }“ ist doppelt vorhanden
+    .not-a-number-value = ein Wert hat nicht den erwarteten Typ: Er muss eine Zahl sein
+    .wrong-type = ein Wert hat nicht den erwarteten Typ
+    .unknown-value = der Wert „{ $value }“ wird nicht erkannt
+    .malformed = die Datei ist kein gültiges TOML
+    .folder-unreadable = der Ordner konnte nicht gelesen werden ({ $why })
+    .file-unreadable = die Datei konnte nicht gelesen werden ({ $why })
+    .io-not-found = nicht vorhanden
+    .io-permission-denied = Zugriff verweigert
+    .io-already-exists = eine Datei mit diesem Namen existiert bereits
+    .io-not-a-directory = ein Teil des Pfads ist eine Datei, kein Ordner
+    .io-is-a-directory = das ist ein Ordner, keine Datei
+    .io-storage-full = der Datenträger ist voll
+    .io-read-only = der Datenträger ist schreibgeschützt
+    .io-not-utf8 = kein UTF-8-Text
+    .io-code = Systemfehler { $code }
+    .io-other = Systemfehler
+    .reserved-id = ID „{ $id }“: Windows reserviert diesen Namen für ein Gerät
+    .invalid-id = ID „{ $id }“: Verwenden Sie nur Buchstaben ohne Akzent, Ziffern, „-“ oder „_“
+    .file-exists = die Datei { $path } existiert bereits
+    .folder-not-created = der Ordner { $path } konnte nicht erstellt werden: { $why }
+    .file-not-written = { $path } konnte nicht geschrieben werden: { $why }
+
+## Die Felder eines Fahrzeugs, wie eine Meldung sie nennt
+
+field =
+    .height-metres = Gesamthöhe
+    .height-document = Quelle der Höhe
+    .height-locator = Fundstelle der Höhe
+    .height-derived = Regel der Höhe
+    .length-sum = Überhang vorn + Radstand + Überhang hinten
+    .wheelbase = Radstand
+    .steer-axle-position = Position der Vorderachse
+    .rear-axle-position = Position der Hinterachse
+    .steer-axle-tyre = Reifen der Vorderachse
+    .rear-axle-tyre = Reifen der Hinterachse
+    .steer-axle-track = Spurweite der Vorderachse
+    .rear-axle-track = Spurweite der Hinterachse
+    .tyre-width = Reifenbreite
+    .track = Spurweite
+    .position = Position
+    .hitch = Kupplung hinter der Hinterachse
+    .towed = Abstand Kupplung bis Achse
+    .front-overhang = Überhang vorn
+    .rear-overhang = Überhang hinten
+    .corner-chamfer = Eckabschrägung
+    .max-articulation = Maximaler Knickwinkel
+    .max-steer = Maximaler Lenkeinschlag
+    .rear-steering = Hinterachslenkung
+    .front-lock = Lenkeinschlag vorn, gegenläufig
+    .rear-lock = Lenkeinschlag hinten, gegenläufig
+    .max-angle = Lenkeinschlag des gelenkten Achsaggregats
+    .joint = Knickgelenk
+    .steer-axle = Vorderachse
+    .rear-axle = Hinterachse
+    .length = Gesamtlänge
+    .width = Karosseriebreite
+    .body = Grundriss aus Rechtecken

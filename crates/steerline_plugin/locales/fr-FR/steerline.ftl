@@ -132,7 +132,7 @@ columns =
     .wheelbase = Empattement
     .turning-radius = Rayon au bord du pneu avant extérieur
     .steer = Angle de braquage
-    .units = Unités
+    .units = Éléments
     .not-saved = Les colonnes n'ont pas pu être mémorisées dans { $path }.
 
 ## Unités du dessin : les noms d'OCS (son catalogue fr-FR), sauf

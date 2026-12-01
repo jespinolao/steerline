@@ -668,12 +668,22 @@ mod tests {
         let expected = [
             (
                 "STLN PROPIO",
-                ["Crear\nvehículo", "Create\nvehicle", "Créer un\nvéhicule"],
+                [
+                    "Crear\nvehículo",
+                    "Create\nvehicle",
+                    "Créer un\nvéhicule",
+                    "Fahrzeug\nerstellen",
+                ],
             ),
             // Un ítem de menú, en una sola línea.
             (
                 "STLN QUITAR",
-                ["Quitar tramo", "Remove segment", "Retirer un tronçon"],
+                [
+                    "Quitar tramo",
+                    "Remove segment",
+                    "Retirer un tronçon",
+                    "Abschnitt entfernen",
+                ],
             ),
             (
                 "STLN VEHICULO",
@@ -681,15 +691,19 @@ mod tests {
                     "Cambiar\nvehículo",
                     "Change\nvehicle",
                     "Changer de\nvéhicule",
+                    "Fahrzeug\nwechseln",
                 ],
             ),
-            ("STLN", ["Conducir", "Drive", "Conduire"]),
-            ("STLN 3D", ["Vista 3D", "3D view", "Vue 3D"]),
+            ("STLN", ["Conducir", "Drive", "Conduire", "Fahren"]),
+            ("STLN 3D", ["Vista 3D", "3D view", "Vue 3D", "3D-Ansicht"]),
             (
                 "STLN CONFIGURACION",
-                ["Configuración", "Settings", "Paramètres"],
+                ["Configuración", "Settings", "Paramètres", "Einstellungen"],
             ),
-            ("STLN COMANDOS", ["Comandos", "Commands", "Commandes"]),
+            (
+                "STLN COMANDOS",
+                ["Comandos", "Commands", "Commandes", "Befehle"],
+            ),
         ];
         for (i, language) in Language::ALL.into_iter().enumerate() {
             let tag = language.tag();

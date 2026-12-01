@@ -2,13 +2,13 @@
 //! catálogos Fluent como los de OCS, uno por idioma
 //! (`locales/<idioma>/steerline.ftl`), incluidos en el binario.
 //!
-//! El castellano (`es-ES`) es el texto original; el inglés (`en-US`) y el
-//! francés (`fr-FR`) son sus traducciones. El inglés es además el respaldo,
-//! como en OCS: cualquier otro idioma muestra inglés. El idioma se
-//! decide una vez, al iniciarse el complemento, y todo lo que Steerline
-//! muestra se arma en él. Al cambiar de idioma, OCS inicia de nuevo sus
-//! complementos con el idioma nuevo (OCS #3852, desde la versión que sigue a
-//! la 2026.48); en la 2026.48, el cambio llega al reiniciar OCS.
+//! El castellano (`es-ES`) es el texto original; el inglés (`en-US`), el
+//! francés (`fr-FR`) y el alemán (`de-DE`) son sus traducciones. El inglés es
+//! además el respaldo, como en OCS: cualquier otro idioma muestra inglés. El
+//! idioma se decide una vez, al iniciarse el complemento, y todo lo que
+//! Steerline muestra se arma en él. Al cambiar de idioma, OCS inicia de nuevo
+//! sus complementos con el idioma nuevo (OCS #3852, desde la versión que sigue
+//! a la 2026.48); en la 2026.48, el cambio llega al reiniciar OCS.
 
 use std::sync::OnceLock;
 
@@ -26,11 +26,17 @@ pub enum Language {
     Spanish,
     English,
     French,
+    German,
 }
 
 impl Language {
     /// Todos, en el orden de su declaración: el de sus catálogos.
-    pub const ALL: [Language; 3] = [Language::Spanish, Language::English, Language::French];
+    pub const ALL: [Language; 4] = [
+        Language::Spanish,
+        Language::English,
+        Language::French,
+        Language::German,
+    ];
 
     /// La etiqueta de su catálogo.
     pub fn tag(self) -> &'static str {
@@ -38,21 +44,22 @@ impl Language {
             Language::Spanish => "es-ES",
             Language::English => "en-US",
             Language::French => "fr-FR",
+            Language::German => "de-DE",
         }
     }
 
     /// El idioma de una etiqueta BCP 47 por su subetiqueta principal, en
-    /// cualquier región: castellano para `es` (`es-ES`, `es-CL`, `es-419`) y
-    /// francés para `fr` (`fr-FR`, `fr-CA`); inglés para las demás, también
-    /// para una que solo empieza igual (`frr`, el frisón septentrional).
+    /// cualquier región: castellano para `es` (`es-ES`, `es-CL`, `es-419`),
+    /// francés para `fr` (`fr-FR`, `fr-CA`) y alemán para `de` (`de-DE`,
+    /// `de-AT`, `de-CH`); inglés para las demás, también para una que solo
+    /// empieza igual (`frr`, el frisón septentrional).
     pub fn of_tag(tag: &str) -> Language {
         let primary = tag.trim().split(['-', '_']).next().unwrap_or_default();
-        if primary.eq_ignore_ascii_case("es") {
-            Language::Spanish
-        } else if primary.eq_ignore_ascii_case("fr") {
-            Language::French
-        } else {
-            Language::English
+        match primary.to_ascii_lowercase().as_str() {
+            "es" => Language::Spanish,
+            "fr" => Language::French,
+            "de" => Language::German,
+            _ => Language::English,
         }
     }
 
@@ -72,7 +79,7 @@ impl Language {
     /// El separador decimal de sus números: el punto solo en inglés.
     fn decimal_separator(self) -> &'static str {
         match self {
-            Language::Spanish | Language::French => ",",
+            Language::Spanish | Language::French | Language::German => ",",
             Language::English => ".",
         }
     }
@@ -160,8 +167,8 @@ macro_rules! tr {
 }
 
 /// `text`, un número escrito por Rust (con punto decimal), con el separador
-/// decimal del idioma: coma en castellano y en francés, punto en inglés.
-/// Todos los números que se muestran pasan por aquí.
+/// decimal del idioma: coma en castellano, francés y alemán, punto en
+/// inglés. Todos los números que se muestran pasan por aquí.
 fn localized(text: String) -> String {
     match language().decimal_separator() {
         "." => text,
@@ -181,7 +188,7 @@ pub fn shortest(x: f64) -> String {
 }
 
 /// Un número como se escribe en un cuadro, con el separador decimal del
-/// idioma: en castellano y en francés, la coma o también el punto, por
+/// idioma: en castellano, francés y alemán, la coma o también el punto, por
 /// costumbre del CAD; en inglés, solo el punto. Con más de un separador no es
 /// un número: un separador de miles no se toma nunca por el decimal.
 pub fn parse_number(text: &str) -> Option<f64> {
@@ -305,12 +312,25 @@ mod tests {
         }
     }
 
+    #[test]
+    fn ocs_language_in_german_gives_german() {
+        for tag in [
+            "de-DE", "de-AT", "de-CH", "de-LI", "de", "DE-at", " de-LU ", "de_DE",
+        ] {
+            assert_eq!(
+                Language::choose(Some(tag), &system(&["en-US"])),
+                Language::German,
+                "{tag}"
+            );
+        }
+    }
+
     /// Solo la subetiqueta principal decide: `frr` (frisón septentrional) no
-    /// es francés.
+    /// es francés, ni `del` (delaware) alemán.
     #[test]
     fn any_other_ocs_language_gives_english() {
         for tag in [
-            "en-US", "en-GB", "de-DE", "pt-BR", "et-EE", "zh-TW", "it-IT", "frr-DE",
+            "en-US", "en-GB", "pt-BR", "et-EE", "zh-TW", "it-IT", "frr-DE", "del",
         ] {
             assert_eq!(
                 Language::choose(Some(tag), &system(&["es-ES"])),
@@ -332,6 +352,10 @@ mod tests {
         );
         assert_eq!(
             Language::choose(None, &system(&["de-DE", "es-ES"])),
+            Language::German
+        );
+        assert_eq!(
+            Language::choose(None, &system(&["it-IT", "de-DE"])),
             Language::English
         );
         // Vacío, como lo trata `host_language()`, es no darlo.
@@ -368,7 +392,7 @@ mod tests {
         each_in_its_own_process(
             "the_language_is_the_one_ocs_starts_the_plugin_with",
             &[
-                (Some("de-DE"), Language::English),
+                (Some("de-DE"), Language::German),
                 (Some(""), system_language()),
                 (None, system_language()),
             ],
@@ -386,6 +410,7 @@ mod tests {
                 (Some("es-CL"), Language::Spanish),
                 (Some("en-US"), Language::English),
                 (Some("fr-FR"), Language::French),
+                (Some("de-AT"), Language::German),
                 (None, system_language()),
             ],
         );
@@ -441,19 +466,21 @@ mod tests {
             assert_eq!(shortest(2.5), "2.5");
             assert_eq!(shortest(3.0), "3");
         });
-        // El francés escribe la coma decimal, como el castellano.
-        speaking(Language::French, || {
-            assert_eq!(fixed(1.5, 2), "1,50");
-            assert_eq!(fixed(-0.25, 1), "-0,2");
-            assert_eq!(fixed(12.0, 0), "12");
-            assert_eq!(shortest(2.5), "2,5");
-            assert_eq!(shortest(3.0), "3");
-        });
+        // El francés y el alemán escriben la coma decimal, como el castellano.
+        for language in [Language::French, Language::German] {
+            speaking(language, || {
+                assert_eq!(fixed(1.5, 2), "1,50", "{language:?}");
+                assert_eq!(fixed(-0.25, 1), "-0,2", "{language:?}");
+                assert_eq!(fixed(12.0, 0), "12", "{language:?}");
+                assert_eq!(shortest(2.5), "2,5", "{language:?}");
+                assert_eq!(shortest(3.0), "3", "{language:?}");
+            });
+        }
     }
 
-    /// En castellano se lee la coma decimal y también el punto, por costumbre
-    /// del CAD; en inglés, solo el punto. Con más de un separador no es un
-    /// número: nunca se lee uno mil veces más chico.
+    /// En castellano, francés y alemán se lee la coma decimal y también el
+    /// punto, por costumbre del CAD; en inglés, solo el punto. Con más de un
+    /// separador no es un número: nunca se lee uno mil veces más chico.
     #[test]
     fn typed_numbers_read_the_decimal_separator_of_each_language() {
         assert_eq!(parse_number("2,5"), Some(2.5));
@@ -470,15 +497,17 @@ mod tests {
                 assert_eq!(parse_number(text), None, "{text}");
             }
         });
-        // En francés, como en castellano: la coma o el punto.
-        speaking(Language::French, || {
-            assert_eq!(parse_number("2,5"), Some(2.5));
-            assert_eq!(parse_number(" 2.5 "), Some(2.5));
-            assert_eq!(parse_number("1,500"), Some(1.5));
-            for text in ["1.500,5", "1,500.5", "1.500.000", "12 m", ""] {
-                assert_eq!(parse_number(text), None, "{text}");
-            }
-        });
+        // En francés y en alemán, como en castellano: la coma o el punto.
+        for language in [Language::French, Language::German] {
+            speaking(language, || {
+                assert_eq!(parse_number("2,5"), Some(2.5), "{language:?}");
+                assert_eq!(parse_number(" 2.5 "), Some(2.5), "{language:?}");
+                assert_eq!(parse_number("1,500"), Some(1.5), "{language:?}");
+                for text in ["1.500,5", "1,500.5", "1.500.000", "12 m", ""] {
+                    assert_eq!(parse_number(text), None, "{language:?} {text}");
+                }
+            });
+        }
     }
 
     /// Las claves (mensaje y atributo; `""` es el valor del mensaje) de un
@@ -666,8 +695,10 @@ mod tests {
         let spanish = tr!("plugin", "description");
         let english = speaking(Language::English, || tr!("plugin", "description"));
         let french = speaking(Language::French, || tr!("plugin", "description"));
+        let german = speaking(Language::German, || tr!("plugin", "description"));
         assert!(spanish.starts_with("Trayectorias de giro"), "{spanish}");
         assert!(english.starts_with("Vehicle"), "{english}");
         assert!(french.starts_with("Épures de giration"), "{french}");
+        assert!(german.starts_with("Schleppkurven"), "{german}");
     }
 }
