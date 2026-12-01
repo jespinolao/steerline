@@ -36,9 +36,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         match id {
             "ficha-pickup-ford-f150-xl-2024" => return commercial::pickup(sketch, false),
             "ficha-pickup-toyota-hilux-hl3" => return commercial::pickup(sketch, true),
-            "ficha-furgon-iveco-daily-42s-3520-2026" | "ficha-furgon-iveco-daily-42s-4100-2026" => {
-                return commercial::van(sketch)
-            }
+            "ficha-furgon-iveco-daily-42s-3520-2026"
+            | "ficha-furgon-iveco-daily-42s-4100-2026"
+            | "es31ic-furgon" => return commercial::van(sketch),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha

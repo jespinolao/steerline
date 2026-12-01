@@ -1,0 +1,12 @@
+# Turismo 4,80 m (3.1-IC): ficha de forma del modelo 3D. Vehículo de
+# diseño: la forma del sedán de 4,68 m de REDEVU, que es también un sedán
+# de cuatro puertas como el que dibuja la Fig. 2.3-B de la Guía de nudos
+# viarios, a las medidas de su archivo. Solo cambia el color.
+base = "redevu-auto-468"
+vehicles = ["es31ic-turismo"]
+style = "sedan"
+doors = 4
+
+[colors]
+paint = [178, 196, 214]
+paint_note = "color de catálogo: azul claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

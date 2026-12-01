@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 70);
+    assert_eq!(ids.len(), 77);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 70);
+    assert_eq!(ids.len(), 77);
 }
 
 #[test]
@@ -345,7 +345,7 @@ fn every_builtin_names_its_silhouette() {
     use Silhouette::*;
     for v in builtin() {
         let want = match v.id.as_str() {
-            "redevu-auto-468" | "redevu-auto-579" | "ficha-bicicleta" => Auto,
+            "redevu-auto-468" | "redevu-auto-579" | "ficha-bicicleta" | "es31ic-turismo" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -354,16 +354,22 @@ fn every_builtin_names_its_silhouette() {
             | "redevu-bus-interurbano"
             | "aashto-bus-12"
             | "dg2018-b2"
-            | "dg2018-b3-1" => Bus,
-            "redevu-camion-2-ejes" | "aashto-su-12" => Camion,
+            | "dg2018-b3-1"
+            | "es31ic-autobus-rigido" => Bus,
+            "redevu-camion-2-ejes"
+            | "aashto-su-12"
+            | "es31ic-furgon"
+            | "es31ic-camion-ligero"
+            | "es31ic-tren-de-carretera" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
             | "aashto-wb-20d"
             | "dg2018-t2s1"
             | "dg2018-t3s3"
-            | "redevu-tracto-semirremolque" => Semirremolque,
-            "redevu-bus-articulado-clase-c" => BusArticulado,
+            | "redevu-tracto-semirremolque"
+            | "es31ic-vehiculo-articulado" => Semirremolque,
+            "redevu-bus-articulado-clase-c" | "es31ic-autobus-articulado" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
             other => panic!("{other}: sin silueta esperada en la prueba"),

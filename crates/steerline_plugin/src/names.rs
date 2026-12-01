@@ -133,13 +133,22 @@ mod tests {
             .collect()
     }
 
+    /// Las normas de los vehículos de diseño, como cierran su nombre. El de
+    /// la española, «3.1-IC», lleva un punto que no es decimal.
+    const STANDARDS: [&str; 4] = ["(AASHTO)", "(REDEVU)", "(DG-2018)", "(3.1-IC)"];
+
     /// Cada vehículo incluido tiene su nombre en inglés, con el mismo
     /// esqueleto que en castellano: la norma o el mercado entre paréntesis al
     /// final (el mercado, traducido como en la ficha de la biblioteca) y las
-    /// mismas cifras con punto decimal.
+    /// mismas cifras con punto decimal, fuera del nombre de la norma.
     #[test]
     fn every_included_vehicle_has_its_english_name() {
         let vehicles = builtin();
+        let bare = |name: &str| {
+            STANDARDS.iter().fold(name.to_string(), |name, standard| {
+                name.replace(standard, "")
+            })
+        };
         speaking(Language::English, || {
             for v in &vehicles {
                 let english = localized(v);
@@ -149,8 +158,13 @@ mod tests {
                     v.id
                 );
                 assert!(!english.trim().is_empty(), "{}", v.id);
-                assert_eq!(decimals(&v.name, ','), decimals(&english, '.'), "{}", v.id);
-                for standard in ["(AASHTO)", "(REDEVU)", "(DG-2018)"] {
+                assert_eq!(
+                    decimals(&bare(&v.name), ','),
+                    decimals(&bare(&english), '.'),
+                    "{}",
+                    v.id
+                );
+                for standard in STANDARDS {
                     assert_eq!(
                         v.name.ends_with(standard),
                         english.ends_with(standard),

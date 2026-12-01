@@ -32,7 +32,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 70] = [
+const PUBLISHED: [(&str, f64, &str); 77] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -252,6 +252,15 @@ const PUBLISHED: [(&str, f64, &str); 70] = [
         "radio mínimo de la rueda exterior 13,70 m",
     ),
     ("dg2018-t3s3", 13.70, "radio mínimo de giro 13,70 m"),
+    // Guía de nudos viarios, Tabla 2.3-D: at the centre of the steering
+    // axle (`AT_STEER_AXLE_CENTRE`).
+    ("es31ic-turismo", 6.80, "radio mínimo 6,80 m"),
+    ("es31ic-furgon", 7.50, "radio mínimo 7,50 m"),
+    ("es31ic-autobus-rigido", 10.50, "radio mínimo 10,50 m"),
+    ("es31ic-autobus-articulado", 11.35, "radio mínimo 11,35 m"),
+    ("es31ic-camion-ligero", 9.10, "radio mínimo 9,10 m"),
+    ("es31ic-vehiculo-articulado", 10.30, "radio mínimo 10,30 m"),
+    ("es31ic-tren-de-carretera", 10.35, "radio mínimo 10,35 m"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -517,7 +526,17 @@ const AT_TYRE_CENTRE: [&str; 40] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 0] = [];
+const AT_STEER_AXLE_CENTRE: [&str; 7] = [
+    // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
+    // the minimum radius of the path «referida al centro del eje director».
+    "es31ic-turismo",
+    "es31ic-furgon",
+    "es31ic-autobus-rigido",
+    "es31ic-autobus-articulado",
+    "es31ic-camion-ligero",
+    "es31ic-vehiculo-articulado",
+    "es31ic-tren-de-carretera",
+];
 
 #[test]
 fn every_builtin_has_its_published_radius_checked() {

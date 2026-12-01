@@ -1,0 +1,62 @@
+# Autobús rígido de 3 ejes 15,00 m (3.1-IC): vehículo patrón de la Norma
+# 3.1-IC «Trazado» (Orden FOM/273/2016), Tabla A3.1 y Figura A3.2. Radio
+# mínimo de giro de la Guía de nudos viarios (Orden Circular 32/12), Tabla
+# 2.3-D: 10,50 m, en el centro del eje director.
+id = "es31ic-autobus-rigido"
+name = "Autobús rígido de 3 ejes 15,00 m (3.1-IC)"
+class = "autobús rígido"
+# asin(8.15 / 10.50) = 50.913°
+max_steer = 0.888601057485
+silueta = "bus"
+
+[[units]]
+length = 15.000
+width = 2.550
+height = { metres = 4.2, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Autobús rígido», fila «Altura»: 4,20", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 3,27 m y la Guía de nudos viarios, 4,20 m: se toma la mayor (lado seguro)." }
+front_overhang = 2.650
+rear_overhang = 4.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.650
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.800
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Autobús rígido» (nota 44: «El de tres ejes resulta más restrictivo»): anchura 2,55, longitud 15,00 y voladizo delantero 2,65"
+variant = "Standard"
+fields = ["length", "width", "front_overhang"]
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016) · Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "Norma 3.1-IC, anexo 3, Tabla A3.1, p. 17884, columna «Autobús rígido»: distancia entre ejes N.º 1 7,45 y N.º 2 1,40, voladizo trasero 3,50; Figura A3.2 «Autobús rígido patrón», p. 17885: 3,50, 1,40, 7,45 y 2,65 m · Guía, Fig. 2.3-D «Autobús rígido», p. 33: 2,65 y 8,15 m, 15,00 m en total"
+variant = "Standard"
+fields = ["wheelbase", "rear_overhang"]
+derived = "Los dos ejes traseros, a 1,40 m, se tratan como un eje equivalente en su centro: del eje delantero a ese centro hay 7,45 + 1,40 / 2 = 8,15 m, la cota «8,15» de la plantilla del autobús rígido de la Guía (p. 33). El voladizo trasero se mide desde ese centro: 3,50 + 0,70 = 4,20 m. 2,65 + 8,15 + 4,20 = 15,00 m. La vista lateral dibuja los dos ejes, a 0,70 m del equivalente"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Autobús rígido»: anchura 2,55; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Autobús rígido»: radio mínimo 10,50 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2); Fig. 2.3-D, p. 33: «Radio de giro : 10,50 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 10,50 m y L = 8,15 m (del eje delantero al centro del tándem), que da 50,913°. El borde exterior de la rueda delantera exterior pasa entonces a 11,347 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

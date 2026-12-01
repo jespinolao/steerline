@@ -237,6 +237,7 @@ category =
     .red-urban = Chile — RED Urbano
     .aashto = AASHTO
     .dg2018 = DG-2018
+    .es-3-1-ic = España — 3.1-IC
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

@@ -72,7 +72,7 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
-Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018 y los 8 de REDEVU) toman la norma, 6 s. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
+Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018, los 8 de REDEVU y los 7 de la Norma 3.1-IC española) toman la norma, 6 s. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
 
 ### Sin un valor publicado
 

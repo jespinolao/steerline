@@ -1,0 +1,16 @@
+# Camión ligero 10,55 m (3.1-IC): ficha de forma del modelo 3D. Vehículo de
+# diseño: la forma del camión de 2 ejes de REDEVU, de cabina avanzada con
+# furgón, como el que dibujan la Figura A3.4 de la Norma 3.1-IC y la Fig.
+# 2.3-F de la Guía de nudos viarios, a las medidas de su archivo. Cambian
+# los colores.
+base = "redevu-camion-2-ejes"
+vehicles = ["es31ic-camion-ligero"]
+style = "furgon"
+
+[colors]
+paint = [150, 182, 214]
+paint_note = "color de catálogo: azul claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 224, 226]
+cargo_note = "furgón gris muy claro (vehículo de diseño, sin catálogo)"

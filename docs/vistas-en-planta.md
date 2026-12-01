@@ -1,6 +1,6 @@
 # Vistas en planta de Steerline
 
-La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 70 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
+La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 77 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
 
 La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
 

@@ -3218,13 +3218,13 @@ mod tests {
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 16);
+        assert_eq!(vehicles.len(), 19);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();
         }
         let cuts = EXACT.with(|e| *e.borrow());
-        eprintln!("cortes exactos en los 16 vehículos pesados: {cuts}");
+        eprintln!("cortes exactos en los 19 vehículos pesados: {cuts}");
         assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
     }
 

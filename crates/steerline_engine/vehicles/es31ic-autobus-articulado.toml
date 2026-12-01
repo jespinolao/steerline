@@ -1,0 +1,79 @@
+# Autobús articulado 18,75 m (3.1-IC): vehículo patrón de la Norma 3.1-IC
+# «Trazado» (Orden FOM/273/2016), Tabla A3.1 y Figura A3.3, con las dos
+# carrocerías de la Fig. 2.3-E de la Guía de nudos viarios (Orden Circular
+# 32/12). Radio mínimo de giro de la Guía, Tabla 2.3-D: 11,35 m, en el centro
+# del eje director. Ninguno de los dos documentos da el ángulo máximo de
+# articulación: no se fija.
+id = "es31ic-autobus-articulado"
+name = "Autobús articulado 18,75 m (3.1-IC)"
+class = "autobús articulado"
+# asin(6.15 / 11.35) = 32.810°
+max_steer = 0.572636949396
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.300
+width = 2.550
+height = { metres = 4.2, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Autobús articulado», fila «Altura»: 4,20", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 3,21 m y la Guía de nudos viarios, 4,20 m: se toma la mayor (lado seguro), en las dos unidades." }
+front_overhang = 2.750
+rear_overhang = 1.400
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.000
+
+[units.steer_axle]
+position = 2.750
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.900
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 7.250
+width = 2.550
+height = { metres = 4.2, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Autobús articulado», fila «Altura»: 4,20", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 3,21 m y la Guía de nudos viarios, 4,20 m: se toma la mayor (lado seguro), en las dos unidades." }
+front_overhang = -0.600
+rear_overhang = 2.650
+corner_chamfer = 0.0
+towed_from_hitch = 5.200
+
+[units.rear_axle]
+position = 4.600
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Autobús articulado»: anchura 2,55, longitud 18,75, voladizo delantero 2,75, distancia entre ejes N.º 1 6,15 y N.º 2 7,20, voladizo trasero 2,65 y posición del pivote 2,00 / 5,20 (nota 49: la primera cifra, del pivote al eje de delante; la segunda, al de detrás); Figura A3.3 «Autobús articulado patrón», p. 17885: 2,65, 7,20 (5,20 + 2,00), 6,15 y 2,75 m, 18,75 m en total"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016) · Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "Norma 3.1-IC, anexo 3, Tabla A3.1, p. 17884, columna «Autobús articulado»: longitud 18,75, voladizo delantero 2,75, voladizo trasero 2,65 · Guía, Fig. 2.3-E «Autobús articulado», p. 34: carrocería delantera 10,30, «0,60» del pivote a la carrocería trasera y carrocería trasera 7,25; ejes 2,75, 6,15, 2,00 y 5,20"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "La tabla de la Norma no da dónde terminan las carrocerías; la plantilla del autobús articulado de la Guía (p. 34), sí. Unidad delantera: 10,30 m, con voladizo delantero 2,75 m y trasero 10,30 − 2,75 − 6,15 = 1,40 m, así que termina 2,00 − 1,40 = 0,60 m antes del pivote. Unidad trasera: empieza 0,60 m detrás del pivote (la cota «0,60» de la figura; su voladizo delantero, medido desde el enganche, vale −0,60 m), mide 7,25 m y su eje queda a 5,20 − 0,60 = 4,60 m de su frente, con el voladizo trasero de la tabla, 2,65 m. 10,30 + 0,60 + 0,60 + 7,25 = 18,75 m. El fuelle de 1,20 m entre las dos carrocerías no tiene medida propia: la huella lo cubre con la envolvente de las caras de las dos carrocerías en la articulación"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Autobús articulado»: anchura 2,55; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m, en los tres ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Autobús articulado»: radio mínimo 11,35 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2); Fig. 2.3-E, p. 34: «Radio de giro : 11,35 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 11,35 m y L = 6,15 m (del eje delantero al eje medio), que da 32,810°. El borde exterior de la rueda delantera exterior pasa entonces a 12,441 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

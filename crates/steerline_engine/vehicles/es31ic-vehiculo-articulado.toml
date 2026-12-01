@@ -1,0 +1,87 @@
+# Vehículo articulado 16,50 m (3.1-IC): tractora con semirremolque, el
+# «camión articulado» patrón de la Norma 3.1-IC «Trazado» (Orden
+# FOM/273/2016), Tabla A3.1 y Figura A3.5. Radio mínimo de giro de la Guía
+# de nudos viarios (Orden Circular 32/12), Tabla 2.3-D: 10,30 m, en el
+# centro del eje director. Ninguno de los dos documentos da el ángulo máximo
+# de articulación: no se fija.
+id = "es31ic-vehiculo-articulado"
+name = "Vehículo articulado 16,50 m (3.1-IC)"
+class = "vehículo articulado"
+# asin(3.90 / 10.30) = 22.250°
+max_steer = 0.388327287151
+silueta = "semirremolque"
+
+[[units]]
+length = 6.300
+width = 2.440
+height = { metres = 2.79, basis = "design", document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)", locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Camión articulado», «Tractora», fila «Altura»: 2,79", derived = "La Guía de nudos viarios (Orden Circular 32/12), en su tabla de dimensiones de la p. 27, da la misma altura de la tractora, 2,79 m." }
+front_overhang = 1.400
+rear_overhang = 1.000
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.700
+
+[units.steer_axle]
+position = 1.400
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.300
+track = 2.140
+tyre_width = 0.30
+
+[[units]]
+length = 13.600
+width = 2.550
+height = { metres = 4.5, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Vehículo articulado», «Semirremolque», fila «Altura»: 4,50", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 4,04 m y la Guía de nudos viarios, 4,50 m: se toma la mayor (lado seguro)." }
+front_overhang = 1.700
+rear_overhang = 4.250
+corner_chamfer = 0.0
+towed_from_hitch = 7.650
+
+[units.rear_axle]
+position = 9.350
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Camión articulado»: tractora, anchura 2,44, longitud 6,30, voladizo delantero 1,40 y distancia entre ejes N.º 1 3,90; semirremolque, anchura 2,55 y longitud 13,60; longitud total 16,50; posición del pivote 3,20 / 0,70 (nota 49: la primera cifra, del pivote al eje de delante; la segunda, al de detrás)"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle"]
+derived = "La tractora tiene dos ejes, a 3,90 m. El pivote queda 3,20 m detrás de su eje delantero y 0,70 m delante de su eje trasero: hitch_from_rear_axle vale −0,70 m, negativo, por delante del eje"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016) · Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "Norma 3.1-IC, anexo 3, Tabla A3.1, p. 17884, columna «Camión articulado»: distancia entre ejes N.º 2 5,65 (del eje trasero de la tractora al primero del semirremolque), N.º 3 1,30 y N.º 4 1,30, voladizo trasero 2,95 (nota 46: «El semirremolque tiene tres ejes y puede circular con el más adelantado izado») · Guía, Fig. 2.3-G «Vehículo articulado», p. 36: 1,70 del frente del semirremolque al pivote, 7,65 del pivote al eje central del semirremolque y 0,70 del pivote al eje trasero de la tractora"
+variant = "Standard"
+fields = ["towed_from_hitch"]
+derived = "Los tres ejes del semirremolque, a 1,30 m, se tratan como un eje equivalente en su centro: del pivote a ese centro hay 0,70 + 5,65 + 1,30 = 7,65 m, la cota «7,65» de la plantilla del vehículo articulado de la Guía (p. 36). Esa plantilla dibuja los tres ejes en el suelo, y el modelo también: la nota 46 dice que el semirremolque puede circular con el eje más adelantado izado, configuración que no se modela. La vista lateral dibuja los tres ejes, a 1,30 m del equivalente"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1, p. 17884, columna «Camión articulado»: tractora de longitud 6,30, voladizo delantero 1,40 y distancia entre ejes N.º 1 3,90; semirremolque de longitud 13,60 y voladizo trasero 2,95; Figura A3.5 «Camión articulado patrón», p. 17886: el frente del semirremolque, 2,90 m detrás del frente del vehículo y 1,70 m delante del pivote"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Tractora: voladizo delantero 1,40 m (tabla) y voladizo trasero 6,30 − 1,40 − 3,90 = 1,00 m. Semirremolque: su frente está 1,70 m delante del pivote (la figura del camión articulado de la Norma, p. 17886); una unidad arrastrada mide su voladizo delantero desde el enganche, así que vale 1,70 m. Su voladizo trasero se mide desde el centro del trídem: 2,95 + 1,30 = 4,25 m; 1,70 + 7,65 + 4,25 = 13,60 m. Del frente del vehículo al final del semirremolque: 1,40 + 3,20 − 1,70 + 13,60 = 16,50 m, la longitud total de la tabla"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Camión articulado»: tractora de anchura 2,44 y semirremolque de anchura 2,55; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,44 − 0,30 = 2,140 m en la tractora y 2,55 − 0,30 = 2,250 m en el semirremolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Vehículo articulado»: radio mínimo 10,30 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2); Fig. 2.3-G, p. 36: «Radio de giro : 10,30 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 10,30 m y L = 3,90 m (entre ejes de la tractora), que da 22,250°. El borde exterior de la rueda delantera exterior pasa entonces a 11,439 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura de cada unidad"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -1,0 +1,62 @@
+# Camión ligero 10,55 m (3.1-IC): vehículo patrón de la Norma 3.1-IC
+# «Trazado» (Orden FOM/273/2016), Tabla A3.1 y Figura A3.4. Radio mínimo de
+# giro de la Guía de nudos viarios (Orden Circular 32/12), Tabla 2.3-D:
+# 9,10 m, en el centro del eje director.
+id = "es31ic-camion-ligero"
+name = "Camión ligero 10,55 m (3.1-IC)"
+class = "camión ligero"
+# asin(6.25 / 9.10) = 43.378°
+max_steer = 0.757095404855
+silueta = "camion"
+
+[[units]]
+length = 10.550
+width = 2.550
+height = { metres = 4.5, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Camión ligero», fila «Altura»: 4,00 / 4,50 (cabina / caja)", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 2,79 / 4,04 m de cabina y caja, y la Guía de nudos viarios, 4,00 / 4,50 m: se toma la mayor, la de la caja de la Guía (lado seguro)." }
+front_overhang = 1.400
+rear_overhang = 2.900
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.400
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.650
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Camión ligero»: longitud 10,55, voladizo delantero 1,40, distancia entre ejes N.º 1 6,25 y voladizo trasero 2,90; Figura A3.4 «Camión ligero patrón», p. 17886: 2,90, 6,25 y 1,40 m, 10,55 m en total"
+variant = "Standard"
+fields = ["length", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016) · Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "Norma 3.1-IC, anexo 3, Tabla A3.1, p. 17884, columna «Camión ligero»: anchura 2,45 / 2,55 (notas 45 y 48: la primera cifra, la de la cabina; la segunda, la de la caja) · Guía, Fig. 2.3-F «Camión ligero», p. 35: «Anchura : 2,55 m»"
+variant = "Standard"
+fields = ["width"]
+derived = "La tabla da 2,45 m de cabina y 2,55 m de caja. La planta de cálculo toma el ancho mayor, 2,55 m, el que rotula la plantilla del camión ligero de la Guía (p. 35), en todo el largo (lado seguro)"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Camión ligero»: anchura 2,45 / 2,55; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería, del ancho mayor (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m, en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Camión ligero»: radio mínimo 9,10 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2); Fig. 2.3-F, p. 35: «Radio de giro : 9,10 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 9,10 m y L = 6,25 m (entre ejes), que da 43,378°. El borde exterior de la rueda delantera exterior pasa entonces a 10,065 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

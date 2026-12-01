@@ -17,7 +17,7 @@ fn vehicle(id: &str) -> Vehicle {
 
 /// Los vehículos de diseño de las normas de la biblioteca.
 fn is_design(v: &Vehicle) -> bool {
-    ["(AASHTO)", "(REDEVU)", "(DG-2018)"]
+    ["(AASHTO)", "(REDEVU)", "(DG-2018)", "(3.1-IC)"]
         .iter()
         .any(|norm| v.name.ends_with(norm))
 }
@@ -91,8 +91,8 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
     assert_eq!(without, expected);
 }
 
-/// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018) toman la
-/// norma: los 6 s de Austroads AP-G34-23, §3.5.
+/// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC)
+/// toman la norma: los 6 s de Austroads AP-G34-23, §3.5.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin().into_iter().filter(is_design).collect();
