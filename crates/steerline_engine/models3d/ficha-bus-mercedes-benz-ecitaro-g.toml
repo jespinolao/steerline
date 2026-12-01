@@ -1,7 +1,7 @@
 # Mercedes-Benz eCitaro G (18 m): ficha de forma del modelo 3D. La forma del
 # bus articulado urbano de piso bajo de la biblioteca, en dos unidades unidas
-# por un fuelle, a las medidas de cada unidad de su archivo, con los colores
-# de las vistas de la ficha de Daimler Buses.
+# por un fuelle, a las medidas de cada unidad de su archivo. Cambian los
+# colores.
 base = "redevu-bus-articulado-clase-c"
 vehicles = ["ficha-bus-mercedes-benz-ecitaro-g"]
 style = "bus articulado urbano de piso bajo"

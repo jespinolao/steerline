@@ -245,7 +245,7 @@ const PUBLISHED: [(&str, f64, &str); 87] = [
     // The GX sheets give the front track as 2 090 mm in the table and as
     // «2087» under the front view: the angle is taken with the narrower (the
     // smaller angle) and the files keep the wider for the wheel traces, so
-    // the tyre centre passes at hypot(sqrt(R² − L²) − 2.087 / 2 + 2.090 / 2,
+    // the tyre centre passes at hypot(sqrt(R² − L²) − 2,087 / 2 + 2,090 / 2,
     // L), 1,1 and 1,3 mm wider than R = 8,982 and 9,891 m.
     (
         "ficha-bus-heuliez-gx-337-elec",

@@ -1,7 +1,7 @@
 # IVECO Urbanway 12 m GNC: ficha de forma del modelo 3D. La forma del bus
-# urbano de piso bajo de la biblioteca (el Yutong E12, de su misma clase:
-# 12 m, dos ejes y hasta tres puertas), a las medidas de su archivo, con los
-# colores de las fotos de la ficha de IVECO France.
+# urbano de piso bajo de la biblioteca (el Yutong E12, de su misma clase: 12
+# m, dos ejes y hasta tres puertas), a las medidas de su archivo. Cambian los
+# colores.
 base = "yutong-e12"
 vehicles = ["ficha-bus-iveco-urbanway-12-gnc"]
 style = "bus urbano de piso bajo"

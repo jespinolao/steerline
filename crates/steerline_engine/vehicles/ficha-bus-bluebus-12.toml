@@ -8,7 +8,7 @@ name = "Bluebus 12 m (Francia)"
 class = "Bus"
 # Esquina en 11,218 m: atan(5.925 / (sqrt(11.218² - 8.638²) - 2.566 / 2)) = 45.245667°,
 # redondeado hacia abajo, el lado que gira más abierto.
-max_steer = 0.78968
+max_steer = 0.789685
 silueta = "bus"
 
 [[units]]
@@ -56,7 +56,7 @@ document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha 
 locator = "p. 2, «Dimensions et poids»: «Rayon de braquage entre trottoirs» 8 813 mm y «Rayon de braquage entre murs» 11 218 mm"
 variant = { OtherMarket = "Francia" }
 fields = ["max_steer"]
-derived = "La ficha da dos radios de giro: entre bordillos («entre trottoirs») 8,813 m y entre paredes («entre murs») 11,218 m. El de entre paredes se lee en la esquina delantera exterior de la planta: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con R = 11,218 m, L = 5,925 m, a = 2,713 m (voladizo delantero) y w = 2,566 m: δ = atan(5,925 / (7,157407 − 1,283)) = 45,245667°, que el archivo guarda redondeado hacia abajo, 0,78968 rad (45,245331°): la esquina pasa 0,04 mm por fuera de los 11,218 m. El de entre bordillos no dice en qué punto del neumático se mide: leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, δ = atan(L / (√(R² − L²) − t / 2)) = atan(5,925 / (6,524059 − t / 2)), que con la vía del archivo (2,291 m) da 47,768°, y solo bajaría de 45,246° con una vía de menos de 1,30 m, imposible en un bus de 2,566 m de ancho: manda el radio entre paredes, que da el ángulo menor con cualquier vía. Con él, el centro de la huella de la rueda delantera exterior pasa a 9,186 m del centro de giro y el borde exterior de esa rueda a 9,292 m, por fuera del radio entre bordillos de 8,813 m."
+derived = "La ficha da dos radios de giro: entre bordillos («entre trottoirs») 8,813 m y entre paredes («entre murs») 11,218 m. El de entre paredes se lee en la esquina delantera exterior de la planta: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con R = 11,218 m, L = 5,925 m, a = 2,713 m (voladizo delantero) y w = 2,566 m: δ = atan(5,925 / (7,157407 − 1,283)) = 45,245667°, que el archivo guarda redondeado hacia abajo, 0,789685 rad (45,245618°): la esquina pasa 0,006 mm por fuera de los 11,218 m. El de entre bordillos no dice en qué punto del neumático se mide: leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, δ = atan(L / (√(R² − L²) − t / 2)) = atan(5,925 / (6,524059 − t / 2)), que con la vía del archivo (2,291 m) da 47,768°, y solo bajaría de 45,246° con una vía de menos de 1,30 m, imposible en un bus de 2,566 m de ancho: manda el radio entre paredes, que da el ángulo menor con cualquier vía. Con él, el centro de la huella de la rueda delantera exterior pasa a 9,186 m del centro de giro y el borde exterior de esa rueda a 9,292 m, por fuera del radio entre bordillos de 8,813 m."
 
 [[sources]]
 document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)"

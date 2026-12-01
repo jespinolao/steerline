@@ -1,7 +1,7 @@
 # Heuliez GX 337 ELEC: ficha de forma del modelo 3D. La forma del bus urbano
 # eléctrico de piso bajo de la biblioteca (el Yutong E12, de su misma clase:
-# 12 m, dos ejes y hasta tres puertas), a las medidas de su archivo, con los
-# colores de las vistas de la ficha de IVECO France.
+# 12 m, dos ejes y hasta tres puertas), a las medidas de su archivo. Cambian
+# los colores.
 base = "yutong-e12"
 vehicles = ["ficha-bus-heuliez-gx-337-elec"]
 style = "bus urbano de piso bajo"
