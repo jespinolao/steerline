@@ -1,11 +1,10 @@
 # Mercedes-Benz Citaro K (10,6 m): ficha de forma del modelo 3D. Bus urbano
 # de piso bajo, de la misma clase que el Yutong E12 de la biblioteca, con sus
 # dos puertas a la izquierda, como en el Reino Unido, y el climatizador en el
-# techo, a la altura con equipo opcional de la ficha. x en fracciones del
-# largo desde el frente, z en fracciones de la altura total (con el
-# climatizador), t en fracciones del semiancho del contorno en planta y u en
-# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
-# envolvente de cálculo.
+# techo. x en fracciones del largo desde el frente, z en fracciones de la
+# altura total (con el climatizador), t en fracciones del semiancho del
+# contorno en planta y u en fracciones del semiancho del vehículo. Forma
+# ilustrativa dentro de la envolvente de cálculo.
 vehicles = ["ficha-bus-mercedes-benz-citaro-k"]
 style = "bus urbano de piso bajo"
 doors = 2
