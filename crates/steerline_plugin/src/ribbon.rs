@@ -673,6 +673,7 @@ mod tests {
                     "Create\nvehicle",
                     "Créer un\nvéhicule",
                     "Fahrzeug\nerstellen",
+                    "Crea\nveicolo",
                 ],
             ),
             // Un ítem de menú, en una sola línea.
@@ -683,6 +684,7 @@ mod tests {
                     "Remove segment",
                     "Retirer un tronçon",
                     "Abschnitt entfernen",
+                    "Rimuovi tratto",
                 ],
             ),
             (
@@ -692,17 +694,30 @@ mod tests {
                     "Change\nvehicle",
                     "Changer de\nvéhicule",
                     "Fahrzeug\nwechseln",
+                    "Cambia\nveicolo",
                 ],
             ),
-            ("STLN", ["Conducir", "Drive", "Conduire", "Fahren"]),
-            ("STLN 3D", ["Vista 3D", "3D view", "Vue 3D", "3D-Ansicht"]),
+            (
+                "STLN",
+                ["Conducir", "Drive", "Conduire", "Fahren", "Conduci"],
+            ),
+            (
+                "STLN 3D",
+                ["Vista 3D", "3D view", "Vue 3D", "3D-Ansicht", "Vista 3D"],
+            ),
             (
                 "STLN CONFIGURACION",
-                ["Configuración", "Settings", "Paramètres", "Einstellungen"],
+                [
+                    "Configuración",
+                    "Settings",
+                    "Paramètres",
+                    "Einstellungen",
+                    "Impostazioni",
+                ],
             ),
             (
                 "STLN COMANDOS",
-                ["Comandos", "Commands", "Commandes", "Befehle"],
+                ["Comandos", "Commands", "Commandes", "Befehle", "Comandi"],
             ),
         ];
         for (i, language) in Language::ALL.into_iter().enumerate() {
