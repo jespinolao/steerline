@@ -16,8 +16,10 @@
 //! instead, and its wheel only for not turning tighter. A sheet that also
 //! gives a clearance diameter (`CLEARANCE`) has the outermost front point on
 //! or outside it. A sheet whose only figure is traced by the body, as a
-//! wall-to-wall diameter, or is read there by the maintainer's decision
-//! (`BODY_ONLY`), has the outermost front point on it, and its wheel is not
+//! wall-to-wall diameter, or a figure read there by the maintainer's
+//! decision, as Alexander Dennis's turning radius or TfL's turning circle
+//! of two London buses (`BODY_ONLY`), has the outermost front point on it,
+//! and its wheel is not
 //! checked against it. A bus homologated in the EU or type-approved in
 //! Great Britain whose widest reading of an ambiguous diameter would put its
 //! outermost front point beyond the legal ring (`RING_CAP`) has that point
@@ -43,7 +45,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 96] = [
+const PUBLISHED: [(&str, f64, &str); 98] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -340,6 +342,25 @@ const PUBLISHED: [(&str, f64, &str); 96] = [
         "ficha-bus-menarini-citymood-12e",
         10.754,
         "«Diametro minimo di volta tra muri (mm)» 21.508",
+    ),
+    // Wrightbus publishes no turning figure for these two London buses: by a
+    // declared exception, their turning circle comes from TfL's table of
+    // London buses, read at the body (`BODY_ONLY`), the only reading that
+    // keeps the New Routemaster within the legal ring. TfL gives the
+    // StreetDeck one circle for its short front (2,532 m) and its Stealth
+    // front (2,607 m, the maker's sheet): its angle is taken with the short
+    // front, the smaller one, so the model's longer front passes its outer
+    // front corner at hypot(L + 2,607, sqrt(R² − (L + 2,532)²)), 5,9 cm
+    // outside R = 10,147 m.
+    (
+        "ficha-bus-wrightbus-streetdeck-106",
+        10.2057,
+        "«Turning circle» 20,294",
+    ),
+    (
+        "ficha-bus-wrightbus-new-routemaster",
+        10.9,
+        "«Turning circle» 21,800",
     ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
@@ -647,14 +668,15 @@ const CLEARANCE: [(&str, f64, &str); 20] = [
 
 /// Sheets whose only turning figure is traced by the body, as a
 /// wall-to-wall diameter, or read there by the maintainer's decision: the
-/// outer front corner of the plan passes on it (the `PUBLISHED` radius), or
-/// at most `TOLERANCE` outside it. The angle is
+/// outer front corner of the plan passes on the `PUBLISHED` radius (half of
+/// the diameter, or where the StreetDeck's longer front passes, as its entry
+/// says), or at most `TOLERANCE` outside it. The angle is
 /// atan(L / (sqrt(R² − (L + a)²) − w / 2)), with a the front overhang and w
 /// the width; the plan's sharp corner passes outside the real bus's rounded
 /// front, so this reading turns a little tighter than the bus, as each
 /// file's `derived` says. The wheel passes inside the body and is not
 /// checked against it.
-const BODY_ONLY: [&str; 8] = [
+const BODY_ONLY: [&str; 10] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12",
     "ficha-bus-menarini-citymood-12e",
@@ -665,6 +687,10 @@ const BODY_ONLY: [&str; 8] = [
     "ficha-bus-alexander-dennis-enviro400-115",
     "ficha-bus-alexander-dennis-enviro200-108",
     "ficha-bus-alexander-dennis-enviro200-89",
+    // TfL's turning circle, which does not say what it traces, read at the
+    // body by a declared exception for the two Wrightbus buses.
+    "ficha-bus-wrightbus-streetdeck-106",
+    "ficha-bus-wrightbus-new-routemaster",
 ];
 
 /// Radius (m) of the outer circle of the legal ring of the EU and of Great

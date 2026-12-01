@@ -1,0 +1,74 @@
+# Wrightbus StreetDeck Ultroliner de 10,6 m, bus urbano diésel de 2 pisos y
+# 2 ejes, con las cotas de la ficha británica de Wrightbus. Wrightbus no
+# publica su giro: por excepción declarada, el círculo de giro sale de la tabla
+# de buses de Londres de TfL, leído en la carrocería (ver la fuente de
+# max_steer). Su esquina delantera pasa dentro del anillo legal británico de
+# 12,50 m.
+id = "ficha-bus-wrightbus-streetdeck-106"
+name = "Wrightbus StreetDeck Ultroliner · 2 pisos 10,6 m, Londres (Reino Unido)"
+class = "Bus"
+# Frente corto de la tabla de TfL en 10,147 m:
+# atan(5.4 / (sqrt(10.147² - 7.932²) - 1.26)) = 46.816°, redondeado hacia
+# abajo, el lado que gira más abierto.
+max_steer = 0.817092
+silueta = "bus"
+
+[[units]]
+length = 10.567
+width = 2.520
+height = { metres = 4.395, basis = "published", document = "Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026)", locator = "p. 1, «Dimensions (MM / 10.6 / 11 / 11.5 )»: «Height» 4,395 / 4,395 / 4,395" }
+front_overhang = 2.607
+rear_overhang = 2.560
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.607
+track = 2.245
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 8.007
+track = 1.880
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026)"
+locator = "p. 1, «Dimensions (MM / 10.6 / 11 / 11.5 )», columna 10.6: «Length» 10,567, «Width» 2,520, «Overhang front» 2,607, «Overhang rear» 2,560 y «Wheelbase» 5,400"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026) · Wrightbus · ficha técnica del StreetDeck BEV Electroliner (QCD Nov 2026)"
+locator = "Ultroliner, p. 1: «Wheels & Tyres» «245 / 70R x 22.5 Tubeless Tyre» y «Axle» «Front axle ZF RL 82 EC (4 Cylinder)»; la ficha no publica la vía · Electroliner, p. 1: «Wheels & Tyres» «275 / 70R x 22.5 Tubeless» y «Axle» «Front axle – ZF RL 82 EC»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "La ficha del Ultroliner imprime un neumático 245/70R22,5, y la del StreetDeck Electroliner, de la misma carrocería y con el mismo eje delantero ZF RL 82 EC, uno 275/70R22,5: se toma el más ancho, 0,275 m de sección nominal (lado seguro). La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,52 − 0,275 = 2,245 m"
+
+[[sources]]
+document = "Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Ultroliner, p. 1: «Axle» «Rear axle: ZF AV 133»; la ficha no publica las vías ni dice si el eje motriz lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía del eje motriz ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía trasera = 2,52 − 0,64 = 1,880 m"
+
+[[sources]]
+document = "Transport for London · «Accessible Bus Stop Design Guidance», edición revisada de 2017 · Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026) · Daimler Buses · «THE CITARO. Technical data and equipment at a glance.» (ficha para el Reino Unido, en inglés, 04/2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "TfL, apéndice A («Bus Measurements»), p. 49, tabla «Vehicle dimensions for a variety of buses in service in London», fila «Wrightbus» «Streetdeck» «Double deck»: «Overall length» 10,492 or 10,567 Stealth, «Front overhang» 2,532 or 2,607 Stealth, «Wheel base» 5,400, «Rear overhang» 2,560, «Overall width» 2,550 y «Turning circle» 20,294 (la tabla no imprime unidades ni dice dónde mide el círculo); p. 50, fila «Optare Solo pre-2011»: 9,542, 655, 6,225 y 2,562 · Ultroliner, p. 1: «Front axle ZF RL 82 EC (4 Cylinder)» · Citaro, p. 6: «Front axle, type» «ZF RL82 EC»; p. 4: «Wheel impact front axle max. [°]» 53°/46° · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Excepción declarada: Wrightbus no publica el giro del StreetDeck, y la biblioteca lo toma, solo para este bus y para el New Routemaster, de la tabla de buses de Londres de TfL, un documento de gobierno. La tabla no imprime unidades: sus largos se leen en milímetros (su 10 492 es un bus de 10,5 m), y su círculo de giro, 20 294, es un diámetro de 20,294 m: R = 10,147 m. Tampoco dice dónde lo mide: se lee en la carrocería, con la esquina delantera exterior sobre R, la única lectura con la que la fila del New Routemaster cabe en el anillo legal (leída en el centro de la huella, su esquina pasaría a 12,68 m). Las cotas de la fila suman su largo (2,532 + 5,4 + 2,56 = 10,492 m y 2,607 + 5,4 + 2,56 = 10,567 m), y con el frente Stealth (largo, voladizos, batalla y alto) son las de la ficha de Wrightbus; en la tabla no suma la fila del Optare Solo anterior a 2011 (0,655 + 6,225 + 2,562 = 9,442 m frente a 9,542 m). La tabla da un solo círculo para los dos frentes del StreetDeck, el corto (2,532 m) y el Stealth (2,607 m, el de la ficha), y 2,550 m de ancho, frente a los 2,520 m de la ficha. El ángulo se calcula con el frente corto y el ancho de la ficha, que dan el ángulo menor (lado seguro): a giro máximo el eje trasero gira con radio √(R² − (L + a)²) − w / 2 = √(10,147² − 7,932²) − 1,26 = 5,0681 m, con L = 5,4 m, a = 2,532 m y w = 2,52 m, y δ = atan(L / 5,0681) = 46,816°, que el archivo guarda redondeado hacia abajo. Con el frente de la ficha, la esquina delantera exterior del modelo pasa a 10,206 m, 5,9 cm por fuera de R; con el frente Stealth sobre R saldrían 47,358°, y con el ancho de TfL, 46,901°. La lectura en la carrocería concuerda con el eje: con la vía más angosta razonable, la del O 500 U a la misma distancia del costado (2,52 − (2,515 − 2,094) = 2,099 m), la rueda delantera interior gira 53,3°, casi el tope de 53°/46° que Daimler publica para el mismo eje ZF RL 82 EC en el Citaro. La fórmula de pared supone la esquina en ángulo recto de la planta: el frente real es redondeado y pasa algo más adentro, así que el ángulo sale algo mayor que el real. Leída en el centro de la huella, la lectura más abierta, la tabla daría 35,605°, con la esquina a 11,90 m"
+
+[[sources]]
+document = "Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), texto revisado · Reglamento (UE) n.º 1230/2012 de la Comisión, versión para Gran Bretaña, modificada por la SI 2022/1273 · Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026)"
+locator = "Construction and Use Regulations, reg. 13(1) y (2): todo bus usado por primera vez desde el 1-04-1982 gira a ambos lados sin que ninguna parte salga de la corona entre círculos de 12.5 m y 5.3 m de radio · Reglamento 1230/2012 (Gran Bretaña), anexo I, parte B (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2: radio exterior de 12,50 m y radio interior de 5,30 m, con el punto extremo delantero guiado por el círculo exterior · Ultroliner, p. 1: «Legislative Compliance» «Certified to UK NSSTA»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "El anillo legal británico: todo bus que circula en Gran Bretaña debe poder girar entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, el mismo anillo de la UE, que la homologación británica exige con el punto delantero más exterior guiado sobre el círculo exterior. Con este ángulo, la esquina delantera exterior pasa a 10,206 m, dentro del radio exterior, y con esa esquina guiada sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 7,079 m. El anillo no cambia la lectura de la tabla"
+
+[[sources]]
+document = "Wrightbus · ficha técnica del StreetDeck EU6 Ultroliner (QCD Nov 2026)"
+locator = "p. 1: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

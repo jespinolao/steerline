@@ -63,17 +63,20 @@ const EU_TYPE_APPROVED: [&str; 13] = [
 ];
 
 /// The maker buses of the library type-approved in Great Britain, from
-/// their British sheets. Each cites the Construction and Use Regulations
+/// their British sheets (the New Routemaster, from TfL's build
+/// specification). Each cites the Construction and Use Regulations
 /// (SI 1986/1078), whose reg. 13 sets the ring for every bus in use, and
 /// the GB version of Regulation (EU) No 1230/2012, in a source of its
 /// steering.
-const GB_TYPE_APPROVED: [&str; 6] = [
+const GB_TYPE_APPROVED: [&str; 8] = [
     "ficha-bus-alexander-dennis-enviro400ev-londres",
     "ficha-bus-alexander-dennis-enviro400ev",
     "ficha-bus-alexander-dennis-enviro400-115",
     "ficha-bus-alexander-dennis-enviro200-108",
     "ficha-bus-alexander-dennis-enviro200-89",
     "ficha-bus-mercedes-benz-citaro-k",
+    "ficha-bus-wrightbus-streetdeck-106",
+    "ficha-bus-wrightbus-new-routemaster",
 ];
 
 /// The EU buses whose model, built on a dimension measured on the maker's

@@ -26,7 +26,7 @@ fn is_design(v: &Vehicle) -> bool {
 /// mineros, las máquinas sin dato del fabricante, las motos, la bicicleta y
 /// el triciclo, y los que no caben, por su tipo o por su largo, en las
 /// clases de las láminas de Auckland Transport.
-const WITHOUT_A_TIME: [&str; 39] = [
+const WITHOUT_A_TIME: [&str; 41] = [
     "ficha-camion-hino-300-616-tolva-2525",
     "ficha-camion-hino-300-717-tolva",
     "ficha-tracto-hino-ss-2848",
@@ -42,6 +42,8 @@ const WITHOUT_A_TIME: [&str; 39] = [
     "ficha-bus-alexander-dennis-enviro200-89",
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-mercedes-benz-citaro-k",
+    "ficha-bus-wrightbus-streetdeck-106",
+    "ficha-bus-wrightbus-new-routemaster",
     "ficha-bomberos-unimog-u5023-varus",
     "ficha-pickup-ford-f150-xl-2024",
     "ficha-pickup-toyota-hilux-hl3",
