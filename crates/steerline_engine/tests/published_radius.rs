@@ -32,7 +32,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 81] = [
+const PUBLISHED: [(&str, f64, &str); 87] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -229,6 +229,47 @@ const PUBLISHED: [(&str, f64, &str); 81] = [
         9.6198,
         "«Track circle minimal [mm]» 19.160",
     ),
+    // IVECO France's sheets give the radii «entre trottoirs» (kerb to kerb)
+    // and «entre murs» (wall to wall): the kerb radius, read at the centre
+    // of the outer front tyre, governs.
+    (
+        "ficha-bus-iveco-urbanway-12-gnc",
+        8.982,
+        "«Rayon de braquage entre trottoirs» 8 982 mm",
+    ),
+    (
+        "ficha-bus-iveco-urbanway-18-gnc",
+        9.891,
+        "«Rayon de braquage entre trottoirs» 9 891 mm",
+    ),
+    // The GX sheets give the front track as 2 090 mm in the table and as
+    // «2087» under the front view: the angle is taken with the narrower (the
+    // smaller angle) and the files keep the wider for the wheel traces, so
+    // the tyre centre passes at hypot(sqrt(R² − L²) − 2.087 / 2 + 2.090 / 2,
+    // L), 1,1 and 1,3 mm wider than R = 8,982 and 9,891 m.
+    (
+        "ficha-bus-heuliez-gx-337-elec",
+        8.983,
+        "«Rayon de braquage entre trottoirs» 8 982 mm",
+    ),
+    (
+        "ficha-bus-heuliez-gx-437-elec",
+        9.8922,
+        "«Rayon de braquage entre trottoirs» 9 891 mm",
+    ),
+    // Bluebus publishes no track: its wall-to-wall radius governs (`WALL`).
+    (
+        "ficha-bus-bluebus-12",
+        8.813,
+        "«Rayon de braquage entre trottoirs» 8 813 mm",
+    ),
+    // Volvo's wheel radius does not say where on the tyre: read at the
+    // body, its corner turns capped by the EU ring (`RING_CAP`).
+    (
+        "ficha-bus-volvo-7900-electric-articulated-18",
+        10.725,
+        "«Turning radius (outer front wheel) (mm)» 10725",
+    ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -377,7 +418,7 @@ const PUBLISHED: [(&str, f64, &str); 81] = [
 /// Sheets whose wall-to-wall diameter governs: (vehicle id, half of it, how
 /// a source locator quotes it). The outer front corner of the plan passes on
 /// it; the wheel passes on or outside its kerb radius.
-const WALL: [(&str, f64, &str); 2] = [
+const WALL: [(&str, f64, &str); 3] = [
     // Round steer, both axles alike: with the tyres on V2 the front corner
     // would pass at 4,554 m, so the fork radius V governs and the tyres pass
     // wider, at 3,509 m.
@@ -390,12 +431,20 @@ const WALL: [(&str, f64, &str); 2] = [
     // corner would pass at 12,236 m, inside the corner's Ø 24,8 m: the corner
     // circle governs, and the tyre's centre passes wider, at 10,686 m.
     ("mercedes-benz-o500u", 12.4, "«Ø 24,8 m»"),
+    // The kerb radius, read at the centre of the outer front tyre, would
+    // turn tighter than the wall radius with any track over 1,30 m: the wall
+    // radius governs, and the tyre's centre passes at 9,186 m.
+    (
+        "ficha-bus-bluebus-12",
+        11.218,
+        "«Rayon de braquage entre murs» 11 218 mm",
+    ),
 ];
 
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outer front corner of the plan
 /// passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 16] = [
+const CLEARANCE: [(&str, f64, &str); 21] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -476,6 +525,34 @@ const CLEARANCE: [(&str, f64, &str); 16] = [
         11.485,
         "«Turning circle [mm]» 22.970",
     ),
+    // IVECO France's wall-to-wall radii: the kerb radius governs and the
+    // corner passes 0,34 to 0,36 m outside them.
+    (
+        "ficha-bus-iveco-urbanway-12-gnc",
+        10.785,
+        "«Rayon de braquage entre murs» 10 785 mm",
+    ),
+    (
+        "ficha-bus-iveco-urbanway-18-gnc",
+        11.405,
+        "«Rayon de braquage entre murs» 11 405 mm",
+    ),
+    (
+        "ficha-bus-heuliez-gx-337-elec",
+        10.785,
+        "«Rayon de braquage entre murs» 10 785 mm",
+    ),
+    (
+        "ficha-bus-heuliez-gx-437-elec",
+        11.405,
+        "«Rayon de braquage entre murs» 11 405 mm",
+    ),
+    // Volvo's corner radius is the ring's: the capped corner passes on it.
+    (
+        "ficha-bus-volvo-7900-electric-articulated-18",
+        12.5,
+        "«Turning radius (outer front corner) (mm)» 12500",
+    ),
 ];
 
 /// Radius (m) of the outer circle of the EU legal ring (`eu_ring.rs`).
@@ -488,11 +565,17 @@ const EU_RING: f64 = 12.50;
 /// the ring). The corner passes on 12,50 m, or at most `TOLERANCE` outside
 /// it, and on or outside the published radius, then read at the body; the
 /// wheel is not checked against it.
-const RING_CAP: [(&str, &str); 2] = [
+const RING_CAP: [(&str, &str); 3] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
     // the corner at 12,577 and 13,634 m.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
+    // Read at the centre of the tyre, Volvo's wheel radius would put the
+    // corner at 12,595 m, beyond its own corner radius of 12 500 mm.
+    (
+        "ficha-bus-volvo-7900-electric-articulated-18",
+        "radio exterior de 12,50 m",
+    ),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
@@ -505,7 +588,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// circle that does not say where on the tyre it is measured, read where it
 /// turns widest. With a published radius R, a wheelbase L and a tyre width w
 /// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 42] = [
+const AT_TYRE_CENTRE: [&str; 47] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -567,6 +650,12 @@ const AT_TYRE_CENTRE: [&str; 42] = [
     // puts it at the contact centre of the outer front tyre.
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
+    // The French «entre trottoirs» radii do not say where on the tyre.
+    "ficha-bus-iveco-urbanway-12-gnc",
+    "ficha-bus-iveco-urbanway-18-gnc",
+    "ficha-bus-heuliez-gx-337-elec",
+    "ficha-bus-heuliez-gx-437-elec",
+    "ficha-bus-bluebus-12",
 ];
 
 /// The fourth reading: a radius measured at the centre of the steering

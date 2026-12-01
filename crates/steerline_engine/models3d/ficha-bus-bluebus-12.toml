@@ -1,0 +1,13 @@
+# Bluebus 12 m: ficha de forma del modelo 3D. La forma del bus urbano
+# eléctrico de piso bajo de la biblioteca (el Yutong E12, de su misma clase:
+# 12 m, dos ejes y tres puertas), a las medidas de su archivo, con los
+# colores de las fotos de la ficha de Bluebus.
+base = "yutong-e12"
+vehicles = ["ficha-bus-bluebus-12"]
+style = "bus urbano de piso bajo"
+doors = 3
+
+[colors]
+paint = [236, 238, 240]
+paint_note = "color de catálogo del modelo: blanco con banda de ventanas negra, en tonos suaves"
+livery = [222, 225, 229]

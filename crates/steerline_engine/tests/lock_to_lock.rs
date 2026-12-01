@@ -129,9 +129,15 @@ fn the_class_values_of_auckland_transport() {
         ("mercedes-benz-o500u", 6.0),
         ("ficha-bus-mercedes-benz-ecitaro", 6.0),
         ("ficha-bus-irizar-ie-bus-12", 6.0),
+        ("ficha-bus-iveco-urbanway-12-gnc", 6.0),
+        ("ficha-bus-heuliez-gx-337-elec", 6.0),
+        ("ficha-bus-bluebus-12", 6.0),
         // Buses articulados de la clase «Bus articulado», hasta 19 m.
         ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
         ("ficha-bus-irizar-ie-tram-18", 6.0),
+        ("ficha-bus-iveco-urbanway-18-gnc", 6.0),
+        ("ficha-bus-heuliez-gx-437-elec", 6.0),
+        ("ficha-bus-volvo-7900-electric-articulated-18", 6.0),
     ] {
         let t = for_vehicle(&vehicle(id)).unwrap_or_else(|| panic!("{id} sin tiempo"));
         assert_eq!((t.seconds, t.basis), (seconds, Basis::Class), "{id}");

@@ -1,0 +1,107 @@
+# Volvo 7900 Electric Articulated de 18,0 m, bus urbano eléctrico articulado
+# de 3 ejes, de la hoja de datos internacional de Volvo Buses. Su radio de la
+# rueda delantera exterior no dice en qué punto del neumático se mide: leído
+# en el centro de la huella, la esquina delantera pasaría fuera del anillo
+# legal de la UE y de su propio radio de la esquina, 12 500 mm. El giro se
+# limita a ese anillo: a giro máximo la esquina delantera exterior pasa por
+# R = 12,50 m (ver la fuente de max_steer). La hoja publica la articulación
+# (4037 + 1860) y su ángulo máximo, 52°.
+id = "ficha-bus-volvo-7900-electric-articulated-18"
+name = "Volvo 7900 Electric Articulated · 18,0 m (Internacional)"
+class = "Bus articulado"
+# Esquina en 12,50 m: atan(5.945 / (sqrt(12.50² - 8.745²) - 1.275)) = 37.827402°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.660212
+# 52°, redondeado hacia abajo.
+max_articulation = 0.907571
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.845
+width = 2.550
+height = { metres = 3.3, basis = "published", document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)", locator = "p. 1, «Overall dimensions», Articulated, 18.0 m: «C Overall height (mm)» 3300" }
+front_overhang = 2.800
+rear_overhang = 1.100
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.860
+
+[units.steer_axle]
+position = 2.800
+track = 2.275
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 8.745
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[units]]
+length = 6.547
+width = 2.550
+height = { metres = 3.3, basis = "published", document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)", locator = "p. 1, «Overall dimensions», Articulated, 18.0 m: «C Overall height (mm)» 3300" }
+front_overhang = -0.800
+rear_overhang = 3.310
+corner_chamfer = 0.0
+towed_from_hitch = 4.037
+
+[units.rear_axle]
+position = 3.237
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "p. 1, «Overall dimensions», Articulated, 18.0 m: «A Overall length (mm)» 17950, «Overall width (mm)» 2550, «D Front wheelbase (mm)» 5945, «E Rear wheelbase (mm)» 5897 (4037 + 1860), «G Front overhang (mm)» 2800 y «H Rear overhang (mm)» 3310"
+variant = { OtherMarket = "Internacional" }
+fields = ["width", "wheelbase"]
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "p. 1: vista lateral acotada (imagen de 8000 × 2823 px), con las cotas A, D, E, G y H y el fuelle; «Overall dimensions»: «E Rear wheelbase (mm)» 5897 (4037 + 1860) en la versión de 18,0 m y 6605 (4745 + 1860) en la de 18,7 m, «G Front overhang (mm)» 2800, «H Rear overhang (mm)» 3310 y «A Overall length (mm)» 17950"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Las cotas de la versión de 18,0 m suman 2,800 + 5,945 + 5,897 + 3,310 = 17,952 m, 2 mm más que el largo impreso, 17,950 m: se toma la suma, la mayor. La hoja parte la batalla trasera en 4037 + 1860 mm sin decir qué tramo va delante de la articulación: se mide a escala en la vista lateral de la p. 1, con el frente a la derecha. La vista dibuja la versión de 18,7 m: sus líneas de cota dan D = 2037 px y E = 2261 px, 0,3426 y 0,3423 px por milímetro con 5945 y 6605 mm (con 5897 mm serían 0,3834). Con 0,3425 px por milímetro, el centro del fuelle queda 1866 mm detrás del eje medio y 4736 mm delante del eje trasero: el tramo de 1860 mm, común a las dos versiones, va del eje medio a la articulación, y el de 4037 mm, de la articulación al eje trasero. El fuelle va de 1,066 a 2,666 m detrás del eje medio: la carrocería delantera se toma hasta 1,10 m detrás del eje medio y la trasera desde 0,80 m detrás de la articulación (medido: 0,806 m), que alargan las dos carrocerías (lado seguro). Unidad delantera: voladizo delantero 2,800 m (hoja) y trasero 1,10 m, 2,800 + 5,945 + 1,10 = 9,845 m. Unidad trasera: su eje queda a 4,037 m de la articulación, su carrocería empieza 0,80 m detrás de ella (voladizo delantero −0,80 m, medido desde el enganche) y su voladizo trasero es el de la hoja, 3,310 m: 4,037 − 0,80 + 3,310 = 6,547 m. 9,845 + 1,56 + 6,547 = 17,952 m. El fuelle de 1,56 m queda cubierto por la envolvente de las caras de las dos carrocerías."
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "p. 1: «Overall height, approach and departure angles with tyres» 275/70 R22.5; p. 2, «Tires and rims»: «Tires» 275/70 R22.5, y «Transmission and axles»: «Front axle» Volvo RFS-L; la hoja no publica las vías"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático. La hoja no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,550 − 0,275 = 2,275 m. El ángulo de dirección, limitado por el anillo legal, no depende de ella (ver la fuente de max_steer)."
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Volvo, p. 2, «Transmission and axles»: «Rear axle» ZF AV133, y p. 1, «Weights»: «Permitted drive axle load (kg)» 12500 y «Permitted middle axle load (kg)» 10000; la hoja no publica las vías ni dice si los ejes medio y motriz llevan ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Internacional" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La hoja no publica las vías del eje medio y del motriz ni dice si llevan ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). Cada par se toma como el del O 500 U de la biblioteca, el bus urbano cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía = 2,550 − 0,640 = 1,910 m, en el eje medio y en el motriz."
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "p. 1, «Overall dimensions», Articulated, 18.0 m: «Turning radius (outer front corner) (mm)» 12500 y «Turning radius (outer front wheel) (mm)» 10725"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "La hoja da el radio de la esquina delantera exterior, 12,500 m, y el de la rueda delantera exterior, 10,725 m, sin decir en qué punto del neumático lo mide. Leído en el centro de la huella de la rueda, la lectura que gira más abierto: R = 10,725 m, L = 5,945 m (del eje delantero al eje medio) y, con la vía del archivo, δ = atan(L / (√(R² − L²) − 2,275 / 2)) = atan(5,945 / (8,926511 − 1,1375)) = 37,353°. Con ese ángulo, la esquina delantera exterior de la planta pasaría a 12,595 m del centro de giro, fuera de su propio radio de la esquina y del radio exterior de 12,50 m del anillo legal que todo bus homologado en la UE respeta (ver la fuente del anillo); con una vía más angosta el ángulo baja y la esquina sale más afuera (12,694 m con 2,0 m). El anillo limita el lado seguro: el giro se limita a él, con la esquina delantera exterior sobre 12,50 m, que es también el radio de la esquina de la hoja. A giro máximo el eje medio gira con radio √(12,50² − (L + a)²) − w / 2 = 8,931684 − 1,275 = 7,6567 m, con a = 2,800 m (voladizo delantero) y w = 2,550 m, y δ = atan(5,945 / 7,6567) = 37,827402°, que el archivo guarda redondeado hacia abajo, 0,660212 rad (37,827361°): la esquina pasa a 12,500 m. Con él, el centro de la huella de la rueda delantera exterior pasa a 10,615 m y su borde exterior a 10,729 m: el radio publicado de la rueda cae en ese borde. Leer los 10,725 m en la carrocería daría 50,310°, un giro mucho más cerrado."
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · Volvo, p. 3, «CCS DC»: «European standard connector»; p. 5, «Passive safety»: «Flammability according to ECE-R118.02», R29, R93 y R58"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "El anillo legal: todo autobús homologado en la UE debe poder girar 360° entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, con su punto delantero más exterior guiado sobre el exterior; un articulado, con sus dos secciones. La hoja es la de un bus urbano con el conector de carga del estándar europeo y la seguridad pasiva según los reglamentos de la CEPE n.º 118, 29, 93 y 58, y publica el radio de su esquina en 12,500 m, el del anillo. Con el giro limitado, la esquina delantera exterior pasa sobre 12,50 m, y con ella guiada sobre ese radio ningún punto del bus entra en el de 5,30 m: el eje trasero gira con radio √(7,6567² + h² − 4,037²) = 6,767 m, con h = 1,860 m, la distancia del eje medio a la articulación, y el lado interior de la unidad trasera pasa a 5,492 m. El anillo no mueve una medida: la articulación es la de la hoja."
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "p. 1, «Overall dimensions», Articulated, 18.0 m: «Max horizontal/vertical turning angle of articulated joint (°)» 52/10"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_articulation"]
+derived = "Tope horizontal de la articulación, 52°: 0,907571 rad, redondeado hacia abajo. A giro máximo, en giro estable, la articulación dobla 44,47°."
+
+[[sources]]
+document = "Volvo Buses · «Volvo 7900 Electric Articulated», hoja de datos (BED 377248 2024-08-15)"
+locator = "pp. 1 y 2: la hoja no publica esquinas biseladas"
+variant = { OtherMarket = "Internacional" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."

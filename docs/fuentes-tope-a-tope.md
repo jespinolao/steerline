@@ -50,7 +50,7 @@ Un vehículo toma el valor de su clase solo si cabe en ella como la definen las 
 Con su clase toman el valor estos vehículos de la biblioteca:
 
 - 4 s: los 7 automóviles Toyota, el Camry, los 4 SUV y el IVECO Daily 42S de batalla 3,52 m (6,118 m);
-- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m) e Irizar ie bus 12 m (12,16 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m) e Irizar ie tram 18 m (18,73 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
+- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m), Irizar ie bus 12 m (12,16 m), IVECO Urbanway 12 m GNC (12,09 m), Heuliez GX 337 ELEC (12,05 m) y Bluebus 12 m (12,068 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m), Irizar ie tram 18 m (18,73 m), IVECO Urbanway 18 m GNC (18,00 m), Heuliez GX 437 ELEC (17,96 m) y Volvo 7900 Electric Articulated de 18,0 m (17,952 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
 
 Las láminas no traen un doble semirremolque, así que esa clase no tiene valor; en la biblioteca solo la usa el WB-20D de AASHTO, que toma la norma.
 

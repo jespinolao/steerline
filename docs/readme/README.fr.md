@@ -24,7 +24,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 
 ## Points forts
 
-- **Environ 70 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
+- **Environ 90 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC espagnole) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
 - **Chaque dimension a sa source** : chaque valeur indique le document dont elle provient.
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.

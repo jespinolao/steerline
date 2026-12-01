@@ -1,0 +1,13 @@
+# IVECO Urbanway 18 m GNC: ficha de forma del modelo 3D. La forma del bus
+# articulado urbano de piso bajo de la biblioteca, en dos unidades unidas por
+# un fuelle, a las medidas de cada unidad de su archivo, con los colores de
+# las fotos de la ficha de IVECO France.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["ficha-bus-iveco-urbanway-18-gnc"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [232, 234, 236]
+paint_note = "color de catálogo del modelo: blanco plateado con banda de ventanas oscura, en tonos suaves"
+livery = [208, 212, 216]

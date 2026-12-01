@@ -33,11 +33,17 @@ const TOLERANCE: f64 = 0.001;
 
 /// The EU-homologated maker buses of the library. Each cites the
 /// Implementing Regulation (EU) 2021/535 in a source of its steering.
-const EU_TYPE_APPROVED: [&str; 4] = [
+const EU_TYPE_APPROVED: [&str; 10] = [
+    "ficha-bus-bluebus-12",
+    "ficha-bus-heuliez-gx-337-elec",
+    "ficha-bus-heuliez-gx-437-elec",
     "ficha-bus-irizar-ie-bus-12",
     "ficha-bus-irizar-ie-tram-18",
+    "ficha-bus-iveco-urbanway-12-gnc",
+    "ficha-bus-iveco-urbanway-18-gnc",
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
+    "ficha-bus-volvo-7900-electric-articulated-18",
 ];
 
 /// The EU buses whose model, built on a dimension measured on the maker's
@@ -208,12 +214,17 @@ fn vehicle(id: &str) -> Vehicle {
 
 /// The ring never moves a dimension: the articulations measured on the
 /// makers' drawings stay at their measurement, rounded toward the middle
-/// axle, which turns the rear unit more into the turn (the safe side).
+/// axle, which turns the rear unit more into the turn (the safe side), and
+/// Volvo's stays at the 1 860 mm its sheet publishes, on the side of the
+/// joint its drawing shows.
 #[test]
 fn the_measured_articulations_stay_at_their_measurement() {
     for (id, behind_the_middle_axle) in [
         ("ficha-bus-mercedes-benz-ecitaro-g", 1.80),
         ("ficha-bus-irizar-ie-tram-18", 1.88),
+        ("ficha-bus-iveco-urbanway-18-gnc", 1.90),
+        ("ficha-bus-heuliez-gx-437-elec", 1.95),
+        ("ficha-bus-volvo-7900-electric-articulated-18", 1.86),
     ] {
         let hitch = vehicle(id).units[0].hitch_from_rear_axle.unwrap();
         assert!(

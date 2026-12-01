@@ -1,0 +1,71 @@
+# IVECO Urbanway 12 m GNC (Cursor 9 GNC), bus urbano de 2 ejes, de la ficha
+# técnica de IVECO France. La ficha da los radios entre bordillos («entre
+# trottoirs»), entre paredes («entre murs») e interior: manda el de entre
+# bordillos, leído en el centro de la huella de la rueda delantera exterior,
+# que da el ángulo menor (ver la fuente de max_steer).
+id = "ficha-bus-iveco-urbanway-12-gnc"
+name = "IVECO Urbanway 12 m GNC (Francia)"
+class = "Bus"
+# atan(6.120 / (sqrt(8.982² - 6.120²) - 2.087 / 2)) = 47.894878°
+max_steer = 0.835923307658
+silueta = "bus"
+
+[[units]]
+length = 12.090
+width = 2.500
+height = { metres = 3.327, basis = "published", document = "IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)", locator = "p. 1: «Hauteur (CNG3 / CNG4)» 3 300 / 3 327 mm", derived = "La ficha da 3,300 m con los depósitos CNG3 y 3,327 m con los CNG4: se toma la mayor (lado seguro)." }
+front_overhang = 2.720
+rear_overhang = 3.250
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.720
+track = 2.087
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 8.840
+track = 1.870
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.630
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)"
+locator = "p. 1: «Longueur» 12 090 mm, «Largeur» 2 500 mm, «Empattement» 6 120 mm, «Porte-à-faux avant / arrière» 2 720 / 3 250 mm y «Voie avant / arrière» 2 087 / 1 870 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "steer_axle.track", "rear_axle.track"]
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)"
+locator = "p. 2, «ROUES ET PNEUMATIQUES»: «Pneumatique 275/70 R22.5, 148/145J» y «Pneus 275/70 R22.5 (avant 7500kg)»"
+variant = { OtherMarket = "Francia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)"
+locator = "p. 1: «Largeur» 2 500 mm y «Voie avant / arrière» 2 087 / 1 870 mm; p. 2: «PONT ARRIÈRE» «Portique inverse avec double réduction ZF AV 133 EP» y neumáticos 275/70 R22.5"
+variant = { OtherMarket = "Francia" }
+fields = ["rear_axle.tyre_width"]
+derived = "La ficha no dice si el eje trasero lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,500 − 1,870 = 0,630 m, con el borde exterior en el costado de la carrocería."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)"
+locator = "p. 1: «Rayon de braquage entre trottoirs» 8 982 mm, «Rayon de braquage entre murs» 10 785 mm y «Rayon de braquage intérieur» 4 046 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "La ficha da tres radios de giro: entre bordillos («entre trottoirs») 8,982 m, entre paredes («entre murs») 10,785 m e interior 4,046 m. No dice en qué punto del neumático mide el radio entre bordillos: se toma en el centro de la huella de la rueda delantera exterior, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 8,982 m, L = 6,120 m y t = 2,087 m, la vía delantera de la ficha: δ = atan(6,120 / (6,574338 − 1,0435)) = 47,894878°. Con él, la esquina delantera exterior de la planta pasa a 11,141 m del centro de giro, por fuera del radio entre paredes de 10,785 m: manda el radio entre bordillos, que da el ángulo menor (del radio entre paredes, leído en la esquina, saldrían 51,157°). A giro máximo el lado interior del modelo pasa a 4,281 m, por fuera del radio interior publicado, 4,046 m, porque gira con el ángulo menor; con su esquina guiada sobre los 10,785 m entre paredes, su lado interior pasaría a 3,678 m, por dentro de los 4,046 m: a igual radio exterior, el modelo barre una corona más ancha que la publicada (lado seguro)."
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · Urbanway, p. 2, «CARROSSERIE ET EQUIPEMENTS EXTERIEURS»: «Type véhicule M3 Class 1 (homologation Européenne)»"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "Comprobación del anillo legal de la UE, que todo autobús homologado en ella respeta; la ficha declara un vehículo M3 de clase I con homologación europea. Con este ángulo, la esquina delantera exterior pasa a 11,141 m, dentro del radio exterior de 12,50 m, y con esa esquina guiada sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 6,338 m."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «12 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG2L0123)"
+locator = "pp. 1 y 2: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Francia" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."
