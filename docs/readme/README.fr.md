@@ -43,7 +43,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 ## Fonctionnement
 
 1. Choisissez un véhicule avec **Bibliothèque**, dans l'onglet **Steerline** du ruban.
-2. Cliquez son parcours sur le plan : le point de départ, la direction, puis chaque point suivant. En mode libre, le véhicule peut s'arrêter à chaque clic et braquer ses roues, puis il roule volant fixe jusqu'au clic suivant ; un chemin glissé avec le curseur est suivi tel qu'il est tracé. Ctrl+Z annule le dernier clic, et le bouton **Marche arrière** alterne entre marche avant et marche arrière.
+2. Indiquez son parcours sur le plan par des clics : le point de départ, la direction, puis chaque point suivant. En mode libre, le véhicule peut s'arrêter à chaque clic et braquer ses roues, puis il roule volant fixe jusqu'au clic suivant ; un chemin glissé avec le curseur est suivi tel qu'il est tracé. Ctrl+Z annule le dernier clic, et le bouton **Marche arrière** alterne entre marche avant et marche arrière.
 3. Steerline dessine l'épure de giration, les traces des roues et les silhouettes du véhicule comme des entités ordinaires d'OCS, sur des calques propres.
 4. Modifiez les points, simulez la trajectoire à une vitesse ou affichez-la en 3D. La trajectoire est enregistrée dans le dessin.
 

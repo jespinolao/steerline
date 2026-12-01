@@ -43,7 +43,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 ## So funktioniert es
 
 1. Wählen Sie ein Fahrzeug mit **Bibliothek** auf der Registerkarte **Steerline** der Multifunktionsleiste.
-2. Klicken Sie seinen Weg auf dem Plan: den Startpunkt, die Richtung und dann jeden weiteren Punkt. Im freien Modus kann das Fahrzeug bei jedem Klick anhalten und die Räder einschlagen und fährt dann mit festgehaltenem Lenkrad bis zum nächsten Klick; ein mit dem Cursor gezogener Weg wird so gefahren, wie er gezeichnet ist. Strg+Z nimmt den letzten Klick zurück, und die Schaltfläche **Rückwärts** wechselt zwischen Vorwärts- und Rückwärtsfahrt.
+2. Legen Sie seinen Weg auf dem Plan mit Klicks fest: den Startpunkt, die Richtung und dann jeden weiteren Punkt. Im freien Modus kann das Fahrzeug bei jedem Klick anhalten und die Räder einschlagen und fährt dann mit festgehaltenem Lenkrad bis zum nächsten Klick; ein mit dem Cursor gezogener Weg wird so gefahren, wie er gezeichnet ist. Strg+Z nimmt den letzten Klick zurück, und die Schaltfläche **Rückwärts** wechselt zwischen Vorwärts- und Rückwärtsfahrt.
 3. Steerline zeichnet die Schleppkurve, die Radspuren und die Fahrzeugumrisse als gewöhnliche OCS-Objekte auf eigenen Ebenen.
 4. Bearbeiten Sie die Punkte, simulieren Sie die Schleppkurve mit einer Geschwindigkeit oder betrachten Sie sie in 3D. Die Schleppkurve wird in der Zeichnung gespeichert.
 

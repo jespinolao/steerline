@@ -109,7 +109,7 @@ Development tools, not part of the plugin. The Python renderers need Python 3 wi
 - **The four catalogs.** Every string the user sees lives in the four `.ftl` files (`es-ES`, `en-US`, `fr-FR` and `de-DE`), with the same message ids, attributes and values. The vehicle and market names are only in `en-US`, `fr-FR` and `de-DE`: Spanish reads them from the vehicle files. Tests check the parity, and flag any user text left in the code.
 - **Short text only.** The interface shows short prompts, errors, labels, option names and the commands list (the «Comandos» dialog). It shows no explanatory messages, notes or summaries.
 - **Decimals.** Spanish, French and German text write decimals with a comma; English, with a point.
-- **Terminology.** French follows the Cerema and Sétra guides (épure de giration, empattement, porte-à-faux, rayon de braquage, dévers, frottement transversal). German follows the FGSV glossary BBSV 2020 (Schleppkurve, Hüllkurve, Radstand, Überhang, Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert); Wendekreis names the circle, never a radius.
+- **Terminology.** French follows the Cerema and Sétra guides (épure de giration, empattement, porte-à-faux, rayon de braquage, dévers, frottement transversal). German follows the FGSV glossary BBSV 2020 (Schleppkurve, Hüllkurve, Spurkreis, Hüllkreis, Radstand, Überhang, Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert); Wendekreis is the outer diameter at full lock, never a radius or the circle of a turn (Kurvenkreis).
 - **Untranslated.** Command names (`STLN …`), layer names (`STEERLINE-…`) and source citations are not translated.
 
 ## Repository rules
