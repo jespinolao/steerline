@@ -1,15 +1,15 @@
 # Alexander Dennis Enviro400 de 11,5 m, bus diésel de 2 pisos y 2 ejes, de la
 # ficha británica de Alexander Dennis. Su «Turning radius» no dice dónde se
-# mide: leído en el centro de la huella de la rueda delantera exterior, la
-# lectura que gira más abierto, la esquina delantera pasaría fuera del anillo
-# legal británico. El giro se limita a ese anillo: a giro máximo la esquina
-# delantera exterior pasa por R = 12,50 m (ver la fuente de max_steer).
+# mide: se lee en la carrocería, como el tope de 55° de su eje y el círculo
+# del Enviro500 de ADL indican, por decisión del mantenedor: a giro máximo la
+# esquina delantera exterior de la planta pasa por él (ver la fuente de
+# max_steer).
 id = "ficha-bus-alexander-dennis-enviro400-115"
 name = "Alexander Dennis Enviro400 · 2 pisos 11,5 m (Reino Unido)"
 class = "Bus"
-# Esquina en 12,50 m: atan(6.4 / (sqrt(12.50² - 9.05²) - 1.275)) = 41.057°,
+# Esquina en 11,4 m: atan(6.4 / (sqrt(11.4² - 9.05²) - 1.275)) = 48.525°,
 # redondeado hacia abajo, el lado que gira más abierto.
-max_steer = 0.716585
+max_steer = 0.846913
 silueta = "bus"
 
 [[units]]
@@ -52,18 +52,18 @@ fields = ["rear_axle.track", "rear_axle.tyre_width"]
 derived = "La ficha no publica la vía del eje motriz ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía trasera = 2,55 − 0,64 = 1,910 m"
 
 [[sources]]
-document = "Alexander Dennis · «Enviro400 — United Kingdom», ficha técnica, edición 11/2026 (v1) · Alexander Dennis · «Enviro400 — Double deck bus», ficha técnica, edición 03/25 · Alexander Dennis · «Enviro500 — Double deck bus — Switzerland», ficha técnica, edición 07/23 · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
-locator = "Enviro400 (11/2026), p. 2, «Technical specifications»: «Turning radius» 10.1m (10.5m), 10.6m (10.9m) or 11.4m (11.5m) (la ficha no dice dónde se mide) · Enviro400 (03/25), p. 2: «Front axle» «Dana NDS80LF, drop centre, 55° lock angle» · Enviro500, p. 2: «Manoeuvrability» «22.3m swept turning circle» · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+document = "Alexander Dennis · «Enviro400 — United Kingdom», ficha técnica, edición 11/2026 (v1) · Alexander Dennis · «Enviro400 — Double deck bus», ficha técnica, edición 03/25 · Alexander Dennis · ficha en línea del Enviro200 (consultada el 1-12-2026) · Alexander Dennis · «Enviro500 — Double deck bus — Switzerland», ficha técnica, edición 07/23 · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Enviro400 (11/2026), p. 2, «Technical specifications»: «Turning radius» 10.1m (10.5m), 10.6m (10.9m) or 11.4m (11.5m) (la ficha no dice dónde se mide) · Enviro400 (03/25), p. 2: «Front axle» «Dana NDS80LF, drop centre, 55° lock angle» · ficha en línea del Enviro200: «Front axle» «Dana NDS56XLF, drop centre, 53° lock angle» · Enviro500, p. 2: «Manoeuvrability» «22.3m swept turning circle» · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
 variant = { OtherMarket = "Reino Unido" }
 fields = ["max_steer"]
-derived = "La ficha da un radio de giro por largo, 11,4 m en el de 11,5 m, sin decir dónde lo mide. Leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto: R = 11,4 m, L = 6,4 m y, con la vía más angosta razonable de la biblioteca (la del O 500 U a la misma distancia del costado, 2,55 − (2,515 − 2,094) = 2,129 m), δ = atan(L / (√(R² − L²) − 2,129 / 2)) = 37,405°. Con ese ángulo la esquina delantera exterior pasaría a 13,226 m del centro de giro (a 13,173 m con la vía del archivo), fuera del radio exterior de 12,50 m del anillo legal que todo bus que circula en Gran Bretaña respeta (ver la fuente del anillo). El anillo limita el lado seguro: el giro se limita a él, con la esquina delantera exterior sobre 12,50 m, el giro más abierto que la ley permite. A giro máximo el eje trasero gira con radio √(12,50² − (L + a)²) − w / 2 = √(12,50² − 9,05²) − 1,275 = 7,3475 m, con a = 2,65 m (voladizo delantero) y w = 2,55 m, y δ = atan(6,4 / 7,3475) = 41,057°, que el archivo guarda redondeado hacia abajo: la esquina pasa a 12,500 m. El tope del eje dice dónde mide ADL: leído en la carrocería, la rueda delantera interior giraría 54,3° con esa vía, el tope de 55° que ADL publica para el eje Dana NDS80LF de este bus, mientras que leído en la huella giraría unos 41°; y ADL llama «swept turning circle», el círculo que barre la carrocería, al del Enviro500. La lectura en la carrocería daría 48,525°, un giro más cerrado: el tope del anillo queda entre las dos, y el radio publicado, leído en la carrocería, queda por dentro de la esquina del modelo"
+derived = "La ficha da un radio de giro por largo, 11,4 m en el de 11,5 m, sin decir dónde lo mide. Se lee en la carrocería, como el radio de la esquina delantera exterior: es la lectura que eligió el mantenedor de Steerline para los buses de Alexander Dennis, diésel y eléctricos (1-12-2026), por dos indicios. Leído así, la rueda delantera interior gira lo que ADL publica como tope de sus ejes diésel, 55° el Dana NDS80LF del Enviro400 y 53° el Dana NDS56XLF del Enviro200, mientras que leído en el centro de la huella giraría de 38 a 41°; y ADL llama «swept turning circle», el círculo que barre la carrocería, al de su Enviro500. A giro máximo la esquina delantera exterior de la planta pasa por R = 11,4 m: el eje trasero gira con radio √(R² − (L + a)²) − w / 2 = √(11,4² − 9,05²) − 1,275 = 5,6574 m, con L = 6,4 m, a = 2,65 m (voladizo delantero) y w = 2,55 m, y δ = atan(L / 5,6574) = 48,525°, que el archivo guarda redondeado hacia abajo: la esquina pasa a 11,400 m. Con la vía más angosta razonable de la biblioteca, la del O 500 U a la misma distancia del costado (2,129 m), la rueda delantera interior gira 54,3°, frente al tope de 55° de su eje. La fórmula de pared supone la esquina en ángulo recto de la planta de cálculo: el frente real es redondeado y su punto más exterior pasa algo más adentro, así que el ángulo sale algo mayor que el real. Leído en el centro de la huella, la lectura que gira más abierto, el radio daría 37,405°, y pondría la esquina delantera exterior a 13,226 m, fuera del anillo legal de 12,50 m"
 
 [[sources]]
 document = "Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), texto revisado · Reglamento (UE) n.º 1230/2012 de la Comisión, versión para Gran Bretaña, modificada por la SI 2022/1273 · Alexander Dennis · «Enviro400 — United Kingdom», ficha técnica, edición 11/2026 (v1)"
 locator = "Construction and Use Regulations, reg. 13(1) y (2): todo bus usado por primera vez desde el 1-04-1982 gira a ambos lados sin que ninguna parte salga de la corona entre círculos de 12.5 m y 5.3 m de radio · Reglamento 1230/2012 (Gran Bretaña), anexo I, parte B (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2: radio exterior de 12,50 m y radio interior de 5,30 m, con el punto extremo delantero guiado por el círculo exterior · Enviro400, p. 1: «United Kingdom»"
 variant = { OtherMarket = "Reino Unido" }
 fields = ["max_steer"]
-derived = "El anillo legal británico: todo bus que circula en Gran Bretaña debe poder girar entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, el mismo anillo de la UE, que la homologación británica exige con el punto delantero más exterior guiado sobre el círculo exterior. Con el giro limitado, la esquina delantera exterior pasa sobre 12,50 m, y con ella guiada sobre ese radio ningún punto del bus entra en el de 5,30 m: su lado interior pasa a 6,073 m"
+derived = "El anillo legal británico: un bus homologado en Gran Bretaña debe poder girar entre dos círculos, de 12,50 m de radio exterior y 5,30 m de radio interior, el mismo anillo de la UE, con el punto delantero más exterior guiado sobre el círculo exterior; la reg. 13 lo exige además a todo bus en circulación. La ficha no dice que el bus esté homologado en Gran Bretaña: se infiere de su mercado, el de la ficha, «United Kingdom» (p. 1). Con este ángulo, la esquina delantera exterior pasa a 11,400 m, dentro del radio exterior, y con esa esquina guiada sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 6,073 m. El anillo no cambia la lectura de la ficha"
 
 [[sources]]
 document = "Alexander Dennis · «Enviro400 — United Kingdom», ficha técnica, edición 11/2026 (v1)"

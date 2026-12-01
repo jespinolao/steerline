@@ -15,9 +15,9 @@
 //! (`WALL`) is checked at the outer front corner instead, and its wheel only
 //! for not turning tighter. A sheet that also gives a clearance diameter
 //! (`CLEARANCE`) has the outer front corner on or outside it. A sheet whose
-//! only figure is traced by the body, as a wall-to-wall diameter
-//! (`BODY_ONLY`), has the outer front corner on it, and its wheel is not
-//! checked against it. A bus homologated in the EU or type-approved in
+//! only figure is traced by the body, as a wall-to-wall diameter, or is read
+//! there by the maintainer's decision (`BODY_ONLY`), has the outer front
+//! corner on it, and its wheel is not checked against it. A bus homologated in the EU or type-approved in
 //! Great Britain whose widest reading of an ambiguous diameter would put its
 //! outer front corner beyond the legal ring (`RING_CAP`) has that corner on
 //! R = 12,50 m, and the diameter is read at the body.
@@ -241,30 +241,15 @@ const PUBLISHED: [(&str, f64, &str); 90] = [
         "«Track circle minimal [mm]» 13,138",
     ),
     // Alexander Dennis's «Turning radius» does not say where it is measured.
-    // Read at the centre of the outer front tyre, as the eCitaros' track
-    // circle: the angle with the narrowest plausible track, the O 500 U's
-    // distance from the side (2,129 m on 2,55 m, 2,049 m on 2,47 m), and the
-    // files flush with the side (2,275 and 2,205 m), so the tyre centre
-    // passes at hypot(sqrt(R² − L²) − narrow / 2 + track / 2, L), 6,2 to
-    // 6,8 cm wider than R = 10,1, 10,8 and 8,1 m.
+    // The maintainer reads it at the body, for the diesel and the electric
+    // buses alike (`BODY_ONLY`): read so, the inner front wheel turns ADL's
+    // published axle stops (55° and 53°), and ADL calls its Enviro500's
+    // circle a «swept turning circle».
     (
         "ficha-bus-alexander-dennis-enviro400ev-londres",
-        10.1617,
+        10.1,
         "«Turning radius» 10.1m",
     ),
-    (
-        "ficha-bus-alexander-dennis-enviro200-108",
-        10.8658,
-        "10.8m (10.8m)",
-    ),
-    (
-        "ficha-bus-alexander-dennis-enviro200-89",
-        8.1684,
-        "8.1m (8.9m)",
-    ),
-    // Read the same way, the Enviro400EV of 11,1 m and the Enviro400 of
-    // 11,5 m would put their corner beyond the legal ring: capped there
-    // (`RING_CAP`), the radius is read at the body.
     (
         "ficha-bus-alexander-dennis-enviro400ev",
         10.8,
@@ -274,6 +259,16 @@ const PUBLISHED: [(&str, f64, &str); 90] = [
         "ficha-bus-alexander-dennis-enviro400-115",
         11.4,
         "11.4m (11.5m)",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-108",
+        10.8,
+        "10.8m (10.8m)",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-89",
+        8.1,
+        "8.1m (8.9m)",
     ),
     // Menarini publishes only the wall-to-wall diameter, traced by the body
     // (`BODY_ONLY`).
@@ -547,17 +542,25 @@ const CLEARANCE: [(&str, f64, &str); 17] = [
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a
-/// wall-to-wall diameter: the outer front corner of the plan passes on half
-/// of it (the `PUBLISHED` radius), or at most `TOLERANCE` outside it. The
-/// angle is atan(L / (sqrt(R² − (L + a)²) − w / 2)), with a the front
-/// overhang and w the width; the plan's sharp corner passes outside the
-/// real bus's rounded front, so this reading turns a little tighter than
-/// the bus, as each file's `derived` says. The wheel passes inside the body
-/// and is not checked against it.
-const BODY_ONLY: [&str; 3] = [
+/// wall-to-wall diameter, or read there by the maintainer's decision: the
+/// outer front corner of the plan passes on it (the `PUBLISHED` radius), or
+/// at most `TOLERANCE` outside it. The angle is
+/// atan(L / (sqrt(R² − (L + a)²) − w / 2)), with a the front overhang and w
+/// the width; the plan's sharp corner passes outside the real bus's rounded
+/// front, so this reading turns a little tighter than the bus, as each
+/// file's `derived` says. The wheel passes inside the body and is not
+/// checked against it.
+const BODY_ONLY: [&str; 8] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12",
     "ficha-bus-menarini-citymood-12e",
+    // Alexander Dennis's turning radius, read at the body for the diesel
+    // and the electric buses alike.
+    "ficha-bus-alexander-dennis-enviro400ev-londres",
+    "ficha-bus-alexander-dennis-enviro400ev",
+    "ficha-bus-alexander-dennis-enviro400-115",
+    "ficha-bus-alexander-dennis-enviro200-108",
+    "ficha-bus-alexander-dennis-enviro200-89",
 ];
 
 /// Radius (m) of the outer circle of the legal ring of the EU and of Great
@@ -572,21 +575,11 @@ const EU_RING: f64 = 12.50;
 /// 12,50 m, or at most `TOLERANCE` outside it, and on or outside the
 /// published radius, then read at the body; the wheel is not checked
 /// against it.
-const RING_CAP: [(&str, &str); 4] = [
+const RING_CAP: [(&str, &str); 2] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
     // the corner at 12,577 and 13,634 m.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
-    // Read there, Alexander Dennis's turning radius would put the corner at
-    // 12,635 m (Enviro400EV, 11,1 m) and 13,226 m (Enviro400, 11,5 m).
-    (
-        "ficha-bus-alexander-dennis-enviro400ev",
-        "radio exterior de 12,50 m",
-    ),
-    (
-        "ficha-bus-alexander-dennis-enviro400-115",
-        "radio exterior de 12,50 m",
-    ),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
@@ -599,7 +592,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// circle that does not say where on the tyre it is measured, read where it
 /// turns widest. With a published radius R, a wheelbase L and a tyre width w
 /// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 46] = [
+const AT_TYRE_CENTRE: [&str; 43] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -663,11 +656,6 @@ const AT_TYRE_CENTRE: [&str; 46] = [
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
     "ficha-bus-mercedes-benz-citaro-k",
-    // Alexander Dennis's «Turning radius», which does not say where it is
-    // measured, where it keeps its corner within the legal ring.
-    "ficha-bus-alexander-dennis-enviro400ev-londres",
-    "ficha-bus-alexander-dennis-enviro200-108",
-    "ficha-bus-alexander-dennis-enviro200-89",
 ];
 
 /// The fourth reading: a radius measured at the centre of the steering

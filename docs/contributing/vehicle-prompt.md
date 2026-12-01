@@ -102,9 +102,9 @@ Documents publish the turning circle in one of four ways. Find which one the doc
 
 The first row is where ISO 7457, SAE J695 and the Japanese type test measure the radius, and the reading that turns widest; the second turns half a tyre tighter, so use it only when the sheet says so. The third assumes the plan's square corner, which passes outside a real rounded front: from a wall-to-wall figure alone, the angle comes out slightly larger than the real one, so say so in `derived`. The fourth is for a document that says so, such as Spain's *Guía de nudos viarios*, whose design vehicles turn their steering axle's centre on the radius of its Table 2.3-D. If the sheet gives both a kerb-to-kerb and a wall-to-wall figure, calculate the angle with each and keep the smaller one; show both calculations in `derived`.
 
-### The EU legal ring
+### The legal ring (EU and GB)
 
-A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outermost front point passes within 12,50 m, and with that point guided on 12,50 m no point of the bus comes inside 5,30 m. Great Britain keeps the same ring, for every bus in use and in its type approval: Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), regulation 13; the GB version of Regulation (EU) No 1230/2012, Annex I, Part B, points 7.1 to 7.3.
+A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outermost front point passes within 12,50 m, and with that point guided on 12,50 m no point of the bus comes inside 5,30 m. A bus type-approved in Great Britain turns within the same ring: Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), regulation 13; the GB version of Regulation (EU) No 1230/2012, Annex I, Part B, points 7.1 to 7.3.
 
 For such a bus, the ring caps the safe side of its turn:
 
