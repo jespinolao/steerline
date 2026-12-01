@@ -1,7 +1,6 @@
 # Furgón 6,35 m (3.1-IC): ficha de forma del modelo 3D. Vehículo de diseño:
-# la forma del furgón de techo alto IVECO Daily de la biblioteca, como el
-# que dibujan la Figura A3.1 de la Norma 3.1-IC y la Fig. 2.3-C de la Guía
-# de nudos viarios, a las medidas de su archivo. Solo cambia el color.
+# la forma del furgón de techo alto IVECO Daily de la biblioteca, a las
+# medidas de su archivo. Solo cambia el color.
 base = "ficha-furgon-iveco-daily-42s-3520-2026"
 vehicles = ["es31ic-furgon"]
 style = "furgon techo alto"

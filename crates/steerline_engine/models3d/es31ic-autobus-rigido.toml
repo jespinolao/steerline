@@ -1,8 +1,7 @@
 # Autobús rígido de 3 ejes 15,00 m (3.1-IC): ficha de forma del modelo 3D.
 # Vehículo de diseño: la forma del autocar interurbano de piso alto del
-# BUS-12 de AASHTO, como el que dibujan la Figura A3.2 de la Norma 3.1-IC y
-# la Fig. 2.3-D de la Guía de nudos viarios, a las medidas de su archivo y
-# con su tándem trasero. Cambian los colores.
+# BUS-12 de AASHTO, a las medidas de su archivo y con su tándem trasero.
+# Cambian los colores.
 base = "aashto-bus-12"
 vehicles = ["es31ic-autobus-rigido"]
 style = "bus interurbano de piso alto"

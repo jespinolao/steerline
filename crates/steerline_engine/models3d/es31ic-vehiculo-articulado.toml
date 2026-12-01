@@ -1,11 +1,10 @@
 # Vehículo articulado 16,50 m (3.1-IC): ficha de forma del modelo 3D.
 # Vehículo de diseño: la tractora de cabina avanzada y el semirremolque
 # furgón del WB-20D de AASHTO (sus cascos y sus piezas, sin el gancho del
-# antetren), como los que dibujan la Figura A3.5 de la Norma 3.1-IC y la
-# Fig. 2.3-G de la Guía de nudos viarios, a las medidas de cada unidad de su
-# archivo: tractora de dos ejes y semirremolque de tres. Cambian los colores.
-# x en fracciones del largo de cada unidad desde su frente, z de la altura
-# y u del semiancho; radios y retiros en metros.
+# antetren), a las medidas de cada unidad de su archivo: tractora de dos
+# ejes y semirremolque de tres. Cambian los colores. x en fracciones del
+# largo de cada unidad desde su frente, z de la altura y u del semiancho;
+# radios y retiros en metros.
 base = "aashto-wb-20d"
 vehicles = ["es31ic-vehiculo-articulado"]
 style = "tracto"

@@ -2,12 +2,11 @@
 # Vehículo de diseño: el camión de cabina avanzada con furgón de REDEVU (sus
 # cascos y sus piezas) y, como remolque de ejes centrales, la caja furgón
 # del semirremolque del WB-20D de AASHTO con su bastidor trasero, su defensa
-# y sus faldones, sin patas de apoyo: como los que dibujan la Figura A3.6
-# de la Norma 3.1-IC, a las medidas de cada unidad de su archivo. La lanza
-# queda entre las dos unidades, fuera de la envolvente de cada una, y el
-# modelo no la dibuja. Cambian los colores. x en fracciones del largo de
-# cada unidad desde su frente, z de la altura y u del semiancho; radios y
-# retiros en metros.
+# y sus faldones, sin patas de apoyo, a las medidas de cada unidad de su
+# archivo. La lanza queda entre las dos unidades, fuera de la envolvente de
+# cada una, y el modelo no la dibuja. Cambian los colores. x en fracciones
+# del largo de cada unidad desde su frente, z de la altura y u del
+# semiancho; radios y retiros en metros.
 base = "redevu-camion-2-ejes"
 vehicles = ["es31ic-tren-de-carretera"]
 style = "furgon"

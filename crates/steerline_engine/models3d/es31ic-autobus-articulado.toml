@@ -1,9 +1,7 @@
 # Autobús articulado 18,75 m (3.1-IC): ficha de forma del modelo 3D.
 # Vehículo de diseño: la forma del bus articulado urbano de piso bajo de
-# REDEVU, en dos unidades unidas por un fuelle, como el que dibujan la
-# Figura A3.3 de la Norma 3.1-IC y la Fig. 2.3-E de la Guía de nudos
-# viarios, a las medidas de su archivo. Cambian los colores: el cuerpo en
-# azul suave y el faldón en blanco.
+# REDEVU, en dos unidades unidas por un fuelle, a las medidas de su archivo.
+# Cambian los colores: el cuerpo en azul suave y el faldón en blanco.
 base = "redevu-bus-articulado-clase-c"
 vehicles = ["es31ic-autobus-articulado"]
 style = "bus articulado urbano de piso bajo"

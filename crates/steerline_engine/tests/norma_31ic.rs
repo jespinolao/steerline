@@ -141,8 +141,8 @@ fn the_side_views_draw_the_axles_of_table_a3_1() {
 /// Each hitch, from the front, is where «posición del pivote» puts it:
 /// the bus joint 2,00 m behind its middle axle, the fifth wheel 0,70 m
 /// ahead of the tractor's axle and the drawbar coupling 1,40 m behind the
-/// truck's last axle; and each towed unit's axle, its equivalent axle, is
-/// where its own axles centre.
+/// truck's last axle. (The towed units' axles are checked in the side
+/// views, by `the_side_views_draw_the_axles_of_table_a3_1`.)
 #[test]
 fn the_hitches_are_at_the_pivot_of_table_a3_1() {
     for d in &DESIGNS {
@@ -153,7 +153,9 @@ fn the_hitches_are_at_the_pivot_of_table_a3_1() {
             let (lead, towed) = (&pair[0], &pair[1]);
             let hitch = front + lead.rear_axle.position + lead.hitch_from_rear_axle.unwrap();
             hitches.push(hitch);
-            front = hitch + towed.front_overhang;
+            // The towed unit's front overhang is how far its front sits
+            // ahead of the hitch (negative: behind it).
+            front = hitch - towed.front_overhang;
         }
         assert_eq!(hitches.len(), d.hitches.len(), "{}", d.id);
         for (x, expected) in hitches.iter().zip(d.hitches) {

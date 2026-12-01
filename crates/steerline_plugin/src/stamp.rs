@@ -1137,8 +1137,11 @@ mod tests {
             let all = stamp_entities(&v, Some(&FreeSteer::default()), AT, ID, 1.0);
             for t in texts(&all) {
                 assert!(!t.value.contains("  "), "{:?}", t.value);
+                // «3.1-IC», la norma española que cierra el nombre de sus
+                // vehículos, lleva un punto que no es decimal.
                 let decimal_point = t
                     .value
+                    .replace("3.1-IC", "")
                     .as_bytes()
                     .windows(3)
                     .any(|w| w[0].is_ascii_digit() && w[1] == b'.' && w[2].is_ascii_digit());
