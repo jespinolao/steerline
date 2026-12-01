@@ -1161,6 +1161,34 @@ mod tests {
         assert!(listed < copied, "{sh}: quita las otras antes de copiar");
     }
 
+    /// Una versión publicada trae una biblioteca para cada plataforma que
+    /// conoce el administrador de complementos de OCS (`platform_suffix` y
+    /// `external_lib_ext`): Windows, Linux y macOS, en x86_64 y en aarch64.
+    /// Sin la de su plataforma, OCS tomaría cualquiera con la extensión de su
+    /// sistema, la de otra arquitectura. La matriz de `release.yml` compila
+    /// cada una y la publicación las sube todas; los avisos de terceros
+    /// comprueban los crates que enlaza cada objetivo de esa matriz.
+    #[test]
+    fn the_release_has_a_library_for_every_platform_of_ocs() {
+        let release = include_str!("../../../.github/workflows/release.yml");
+        for (os, extension) in [("windows", "dll"), ("linux", "so"), ("macos", "dylib")] {
+            for arch in ["x86_64", "aarch64"] {
+                let name = format!("cl.steerline-{os}-{arch}.{extension}");
+                only_line("release.yml", release, &format!("asset: {name}"));
+                only_line("release.yml", release, &format!("dist/{name}"));
+            }
+        }
+        let targets: Vec<&str> = release
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("target: "))
+            .collect();
+        assert_eq!(targets.len(), 6, "{targets:?}");
+        let notices = include_str!("../../../tools/avisos_terceros.py");
+        for target in targets {
+            assert!(notices.contains(&format!("\"{target}\",")), "{target}");
+        }
+    }
+
     /// Si el instalador de Windows no puede quitar una instalación anterior,
     /// el aviso nombra su carpeta. Dentro de `catch`, `$_` es el error y no la
     /// carpeta: la ruta se guarda antes en `$carpeta`.
