@@ -60,15 +60,6 @@ Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows x86_64, l
 
 Steerline habla el idioma elegido en OCS: español o inglés. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
 
-## Compilar desde el código fuente
-
-Solo para desarrollo. Compilar requiere [Rust](https://rustup.rs); rustup instala solo la versión fijada. Desde la raíz del repositorio:
-
-- Windows: `powershell -ExecutionPolicy Bypass -File tools\instalar.ps1`
-- Linux y macOS: `sh tools/instalar.sh`
-
-El instalador compila el complemento y lo copia a la carpeta de complementos de OCS; después, reinicie OCS. Las carpetas y las opciones están en [la guía](../guia.md#compilar-desde-el-código-fuente).
-
 ## Cómo aportar
 
 Se reciben fuentes, correcciones, vehículos nuevos y modelos 3D, cada medida con su fuente publicada. La guía para aportar está en inglés: [CONTRIBUTING.md](../../CONTRIBUTING.md).
@@ -82,5 +73,3 @@ Si Steerline le sirve en su trabajo, puede apoyar su desarrollo en [GitHub Spons
 GPL-3.0-only, como `ocs_plugin_api`. Ver [`LICENSE`](../../LICENSE).
 
 Los nombres de vehículos y fabricantes, y los colores de los modelos 3D, pertenecen a sus respectivos titulares; Steerline no tiene vínculo con ellos.
-
-El ícono de borrar es una adaptación del de Open CAD Studio (GPL-3.0), modificado en 2026.

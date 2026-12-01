@@ -60,15 +60,6 @@ Steerline needs **OCS 2026.48** (plugin API 33) on Windows x86_64, the only plat
 
 Steerline speaks the language chosen in OCS: Spanish or English. Any other language shows English, as OCS does. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide, [docs/guia.md](docs/guia.md), is in Spanish.
 
-## Build from source
-
-For developers only. Building needs [Rust](https://rustup.rs); rustup installs the pinned toolchain by itself. From the repository root:
-
-- Windows: `powershell -ExecutionPolicy Bypass -File tools\instalar.ps1`
-- Linux and macOS: `sh tools/instalar.sh`
-
-The installer builds the plugin and copies it to the OCS plugins folder; restart OCS afterwards. The folders and options are in [the guide](docs/guia.md#compilar-desde-el-código-fuente).
-
 ## Contributing
 
 Sources, corrections, new vehicles and 3D models are welcome, every dimension with its published source. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -82,5 +73,3 @@ If Steerline is useful in your work, you can support its development on [GitHub 
 GPL-3.0-only, like `ocs_plugin_api`. See [`LICENSE`](LICENSE).
 
 Vehicle and manufacturer names, and the colours of the 3D models, belong to their respective owners; Steerline is not affiliated with or endorsed by them.
-
-The eraser icon is adapted from Open CAD Studio's (GPL-3.0), modified in 2026.
