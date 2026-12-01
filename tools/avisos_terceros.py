@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Genera los avisos de licencias de terceros del complemento compilado de Steerline.
+"""Genera los avisos de licencias de terceros de las bibliotecas compiladas de Steerline.
 
 Toma las dependencias normales (no de desarrollo ni de compilación, y sin las
 macros procedimentales, que no se enlazan) de `steerline_plugin`, tal como las
-resuelve `cargo metadata`, lee los archivos de licencia de cada crate en la
-caché local de cargo y escribe un único archivo Markdown (por defecto
-`target/THIRD-PARTY-NOTICES.md`). Junto a él copia el aviso de derechos de la
-biblioteca estándar de Rust, que la biblioteca dinámica enlaza estáticamente.
+resuelve `cargo metadata`, en Windows, Linux y macOS y en cualquier
+arquitectura: una sola lista cubre la biblioteca de cada plataforma de la
+versión, aunque algunos crates se enlacen solo en algunas. Comprueba con
+`cargo metadata --filter-platform` que no falte ninguno de los que enlaza la
+biblioteca de cada plataforma de OCS (`TARGETS`). Lee los archivos de licencia
+de cada crate en la caché local de cargo y escribe un único archivo Markdown
+(por defecto `target/THIRD-PARTY-NOTICES.md`). Junto a él copia el aviso de
+derechos de la biblioteca estándar de Rust, que cada biblioteca dinámica enlaza
+estáticamente.
 
 Solo usa la biblioteca estándar de Python (3.10 o posterior).
 Uso: python tools/avisos_terceros.py [--out RUTA] [--source-tag ETIQUETA]
 Código de salida: 0 si todo crate tiene texto de licencia; 1 si alguno queda
-sin texto o falta un aviso obligatorio; 2 si falla `cargo metadata`.
+sin texto, falta un aviso obligatorio o falta un crate que enlaza alguna
+plataforma; 2 si falla `cargo metadata`.
 """
 
 import argparse
@@ -70,6 +76,16 @@ OSES = {
     "linux": {"windows": False, "unix": True, "target_os": "linux", "target_family": "unix"},
     "macos": {"windows": False, "unix": True, "target_os": "macos", "target_family": "unix"},
 }
+# Las plataformas de las versiones publicadas, las que conoce el administrador de
+# complementos de OCS: Windows, Linux y macOS, en x86_64 y en aarch64.
+TARGETS = (
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+)
 
 
 # ---------------------------------------------------------------- cfg / target
@@ -142,9 +158,9 @@ def target_applies(target):
 
 # ------------------------------------------------------------------- metadata
 
-def load_metadata():
+def load_metadata(*extra):
     res = subprocess.run(
-        ["cargo", "metadata", "--format-version", "1", "--locked"],
+        ["cargo", "metadata", "--format-version", "1", "--locked", *extra],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
     )
     if res.returncode != 0:
@@ -153,7 +169,9 @@ def load_metadata():
     return json.loads(res.stdout)
 
 
-def linked_packages(meta):
+def linked_packages(meta, applies=target_applies):
+    """Los crates que enlaza `steerline_plugin`: los que alcanzan sus dependencias
+    normales cuyo objetivo cumple `applies`."""
     pkgs = {p["id"]: p for p in meta["packages"]}
     nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
     start = next(p["id"] for p in meta["packages"] if p["name"] == PACKAGE)
@@ -169,10 +187,24 @@ def linked_packages(meta):
             continue  # las macros procedimentales y lo que solo ellas usan no se enlazan
         seen.add(cur)
         for dep in nodes[cur]["deps"]:
-            if any(k["kind"] is None and target_applies(k["target"]) for k in dep["dep_kinds"]):
+            if any(k["kind"] is None and applies(k["target"]) for k in dep["dep_kinds"]):
                 stack.append(dep["pkg"])
     chosen = [pkgs[i] for i in seen if i not in members]
     return sorted(chosen, key=lambda p: (p["name"].lower(), p["version"]))
+
+
+def missing_on_targets(packages):
+    """Los crates que enlaza la biblioteca de alguna plataforma de `TARGETS`, según
+    `cargo metadata --filter-platform`, y que faltan en `packages`."""
+    listed = {p["id"] for p in packages}
+    missing = {}
+    for target in TARGETS:
+        # Esa resolución trae solo las dependencias que se enlazan en `target`.
+        for pkg in linked_packages(load_metadata("--filter-platform", target), lambda _: True):
+            if pkg["id"] not in listed:
+                missing.setdefault(f"{pkg['name']} {pkg['version']}", []).append(target)
+    return [f"{label}: linked on {', '.join(targets)}, but not in the notices"
+            for label, targets in sorted(missing.items())]
 
 
 # -------------------------------------------------------------------- ficheros
@@ -282,11 +314,13 @@ def build(packages, source_tag):
     out = [
         "# Third-party notices",
         "",
-        "Steerline is distributed under GPL-3.0-only. The compiled plugin in this release "
-        "links the third-party crates listed below, each under the licence stated here, and "
-        "statically links the Rust standard library (MIT OR Apache-2.0), whose notices are in "
-        f"[{RUST_STD_NOTICE}](./{RUST_STD_NOTICE}). The full licence and notice texts follow "
-        "the table.",
+        "Steerline is distributed under GPL-3.0-only. This release has one compiled plugin "
+        "library for each system (Windows, Linux, macOS) and architecture (x86_64, aarch64). "
+        "Together they link the third-party crates listed below, each under the licence "
+        "stated here; a few crates are linked only on some systems or architectures. Each "
+        "library also statically links the Rust standard library (MIT OR Apache-2.0), whose "
+        f"notices are in [{RUST_STD_NOTICE}](./{RUST_STD_NOTICE}). The full licence and "
+        "notice texts follow the table.",
         "",
         f"Corresponding source code: {SOURCE_REPO}, release tag `{tag}`.",
         "",
@@ -341,6 +375,7 @@ def main():
 
     packages = linked_packages(load_metadata())
     body, n_texts, no_files, problems = build(packages, args.source_tag)
+    problems += missing_on_targets(packages)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(body + "\n", encoding="utf-8", newline="\n")

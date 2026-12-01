@@ -16,7 +16,7 @@ Complemento nativo de Open CAD Studio (OCS) para analizar la **trayectoria de gi
 
 ## Instalación
 
-Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows x86_64, la única plataforma en que se ha probado.
+Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se prueba en Windows, Linux y macOS. Cada versión compila una biblioteca para cada sistema y arquitectura, y prueba cada una antes de publicarla. En OCS mismo se ha usado en Windows x86_64; Linux se probará a continuación, y macOS aún no se ha probado.
 
 1. En OCS, abra el administrador de complementos: **Complementos** en la página de inicio, o el comando `PLUGINS`.
 2. En **Añadir desde GitHub**, pegue `https://github.com/jespinolao/steerline` y elija **Añadir repositorio**.
@@ -30,7 +30,7 @@ Solo para desarrollo. Compilar requiere [Rust](https://rustup.rs) (rustup toma l
 - Windows: `powershell -ExecutionPolicy Bypass -File tools\instalar.ps1`
 - Linux y macOS: `sh tools/instalar.sh`
 
-El instalador para Linux y macOS existe, pero todavía no se ha probado en esos sistemas.
+El instalador para Linux y macOS se probó en Ubuntu 22.04 y en macOS 15, sin OCS: compila e instala la biblioteca con su nombre y quita una instalación anterior.
 
 El instalador compila con `cargo build --locked --release -p steerline_plugin --lib` y copia la biblioteca y `plugin.toml` a la carpeta `cl.steerline` dentro de la carpeta de complementos de OCS:
 
@@ -41,7 +41,7 @@ El instalador compila con `cargo build --locked --release -p steerline_plugin --
 | macOS | `~/Library/Application Support/OpenCADStudio/plugins` |
 | Linux | `$XDG_CONFIG_HOME/OpenCADStudio/plugins` o `~/.config/OpenCADStudio/plugins` |
 
-La biblioteca lleva el nombre que tiene en las versiones publicadas, el que busca el administrador de complementos de OCS: `cl.steerline-windows-x86_64.dll`, `cl.steerline-linux-<arquitectura>.so` o `cl.steerline-macos-<arquitectura>.dylib`, con `aarch64` o `x86_64` como arquitectura. Antes de copiarla, el instalador quita las demás bibliotecas de la carpeta `cl.steerline`, porque OCS carga la primera que encuentra: así una compilación propia reemplaza una versión instalada desde el administrador de complementos, y al revés.
+La biblioteca lleva el nombre que tiene en las versiones publicadas, el que busca el administrador de complementos de OCS: `cl.steerline-windows-<arquitectura>.dll`, `cl.steerline-linux-<arquitectura>.so` o `cl.steerline-macos-<arquitectura>.dylib`, con `aarch64` o `x86_64` como arquitectura. Antes de copiarla, el instalador quita las demás bibliotecas de la carpeta `cl.steerline`, porque OCS carga la primera que encuentra: así una compilación propia reemplaza una versión instalada desde el administrador de complementos, y al revés.
 
 **Reinicie OCS** después de instalar. Para probar sin tocar su instalación, defina `OCS_PLUGINS_DIR` con una carpeta de prueba antes de correr el instalador. Las primeras versiones se instalaban en una carpeta con otro nombre: el instalador quita al terminar cualquier otra carpeta de complementos que tenga una de esas versiones (la reconoce por su `plugin.toml`) y su biblioteca, porque con las dos OCS cargaría Steerline dos veces. Nunca quita una carpeta con `Cargo.toml` o `.git`, que es código fuente. Si OCS está abierto y no puede quitarla, lo avisa: ciérrelo y bórrela.
 
@@ -436,9 +436,9 @@ cargo clippy --workspace --all-targets --locked
 
 El espacio de trabajo tiene dos crates: `steerline_engine` (solo `std`, `serde`, `toml` e `i_overlay`, que une los contornos en la huella: vehículos, biblioteca, recorrido, cinemática y huella, sin saber nada de OCS) y `steerline_plugin` (cinta, comandos, conducción interactiva, dibujo y guardado en el DWG).
 
-Para cada versión se generan los avisos de licencias de terceros con `python tools/avisos_terceros.py --source-tag <etiqueta>` (`python3` en Linux y macOS). Escribe `target/THIRD-PARTY-NOTICES.md`, a partir de las dependencias que el complemento compilado enlaza (sin las macros procedimentales, que solo intervienen al compilar), y copia a su lado `THIRD-PARTY-NOTICES-rust-std.html`, el aviso de la biblioteca estándar de Rust. El script falla si a algún crate le falta el texto de licencia o falta ese aviso. Esos archivos no se guardan en el repositorio: el paquete de la versión lleva la biblioteca compilada, `plugin.toml`, `LICENSE`, `THIRD-PARTY-NOTICES.md` y `THIRD-PARTY-NOTICES-rust-std.html`. La cabecera de los avisos nombra el repositorio y la etiqueta de la versión donde está el código fuente correspondiente; `--source-tag` la rellena.
+Para cada versión se generan los avisos de licencias de terceros con `python tools/avisos_terceros.py --source-tag <etiqueta>` (`python3` en Linux y macOS). Escribe `target/THIRD-PARTY-NOTICES.md`, a partir de las dependencias que enlaza el complemento compilado en Windows, Linux y macOS, en cualquier arquitectura (sin las macros procedimentales, que solo intervienen al compilar), y copia a su lado `THIRD-PARTY-NOTICES-rust-std.html`, el aviso de la biblioteca estándar de Rust. El script falla si a algún crate le falta el texto de licencia, si falta ese aviso o si falta algún crate que enlace la biblioteca de una de las seis plataformas de OCS. Esos archivos no se guardan en el repositorio: el paquete de la versión lleva las bibliotecas compiladas, `plugin.toml`, `LICENSE`, `THIRD-PARTY-NOTICES.md` y `THIRD-PARTY-NOTICES-rust-std.html`. La cabecera de los avisos nombra el repositorio y la etiqueta de la versión donde está el código fuente correspondiente; `--source-tag` la rellena.
 
-Una versión se publica al subir su etiqueta, `v` y la versión de `plugin.toml` (por ejemplo `v1.0.0`): `.github/workflows/release.yml` compila en Windows, genera los avisos y publica ese paquete, con la biblioteca como `cl.steerline-windows-x86_64.dll`, el nombre que busca el administrador de complementos de OCS.
+Una versión se publica al subir su etiqueta, `v` y la versión de `plugin.toml` (por ejemplo `v1.0.0`): `.github/workflows/release.yml` prueba y compila una biblioteca para cada sistema (Windows, Linux y macOS) y arquitectura (x86_64 y aarch64), cada una en su sistema, genera los avisos y publica ese paquete. Cada biblioteca lleva el nombre que busca el administrador de complementos de OCS, `cl.steerline-<sistema>-<arquitectura>.<extensión>`: por ejemplo, `cl.steerline-windows-x86_64.dll`, `cl.steerline-linux-aarch64.so` o `cl.steerline-macos-aarch64.dylib`. La de Windows ARM se compila en Windows x86_64, que no puede correr sus pruebas, y la de macOS Intel corre sus pruebas con Rosetta.
 
 ## Licencia
 

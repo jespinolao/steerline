@@ -11,7 +11,14 @@
 //!   área de cada color. Otra triangulación pasa; una línea o un color que
 //!   cambia, no.
 //!
-//! Cuando un modelo cambia a propósito, regenere las listas con
+//! Las dos listas se tomaron en Windows x86_64 y solo allí se comprueban. En
+//! Linux y macOS, la biblioteca de C redondea de otro modo el último bit de
+//! funciones como `sin`, `cos`, `powf` o `hypot`: con las mismas medidas,
+//! unas mallas dan sus vértices y sus caras en otro orden, o parten una vez
+//! más una curva, y su huella exacta no coincide aunque la forma sea la misma.
+//!
+//! Cuando un modelo cambia a propósito, regenere las listas en Windows x86_64
+//! con
 //!
 //! ```text
 //! cargo test -p steerline_engine --test model_meshes -- --ignored --nocapture
@@ -189,6 +196,10 @@ const MAIN: &[(&str, u64)] = &[
 ];
 
 #[test]
+#[cfg_attr(
+    not(all(windows, target_arch = "x86_64")),
+    ignore = "MAIN se tomó en Windows x86_64"
+)]
 fn models_without_hull_regions_match_main_to_the_step() {
     let all = vehicles();
     assert_eq!(MAIN.len(), 60);
@@ -606,6 +617,10 @@ const HULLS: &[(&str, usize, u64, &[([u8; 3], f64)])] = &[
 ];
 
 #[test]
+#[cfg_attr(
+    not(all(windows, target_arch = "x86_64")),
+    ignore = "HULLS se tomó en Windows x86_64"
+)]
 fn models_with_hull_regions_keep_their_lines_and_colours() {
     let all = vehicles();
     assert_eq!(HULLS.len(), 16);
