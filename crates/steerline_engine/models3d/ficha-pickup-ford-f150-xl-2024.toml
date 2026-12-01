@@ -1,0 +1,236 @@
+# Ford F-150 XL cabina simple 2024, caja de 6,5 pies: ficha de forma del
+# modelo 3D. x en fracciones del largo desde el frente, z en fracciones de la
+# altura total, t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-pickup-ford-f150-xl-2024"]
+style = "pickup"
+doors = 2
+
+[colors]
+paint = [96, 130, 172]
+paint_note = "color de catálogo del modelo: azul (Atlas Blue Metallic), en un azul medio y suave"
+trim = [62, 66, 72]
+glass = [172, 190, 204]
+chrome = [206, 210, 215]
+headlamp = [226, 234, 240]
+taillamp = [198, 70, 72]
+
+[profile]
+upper = [
+    [0.0, 0.612], [0.012, 0.624], [0.03, 0.632], [0.10, 0.646], [0.20, 0.660],
+    [0.30, 0.671], [0.336, 0.676], [0.345, 0.690], [0.36, 0.758], [0.38, 0.850],
+    [0.395, 0.913], [0.405, 0.948], [0.415, 0.972], [0.43, 0.988], [0.45, 0.996],
+    [0.51, 1.0], [0.565, 0.997], [0.582, 0.992], [0.592, 0.983], [0.598, 0.970],
+    [0.5995, 0.760], [1.0, 0.760],
+]
+lower = [
+    [0.0, 0.212], [0.06, 0.215], [0.12, 0.240], [0.25, 0.258], [0.45, 0.258],
+    [0.59, 0.260], [0.62, 0.272], [0.70, 0.280], [0.90, 0.285], [0.955, 0.290],
+    [0.9612, 0.291], [0.962, 0.415], [1.0, 0.415],
+]
+shoulder = [
+    [0.0, 0.56], [0.05, 0.585], [0.20, 0.605], [0.40, 0.615], [0.60, 0.625],
+    [1.0, 0.64],
+]
+belt = [
+    [0.0, 0.612], [0.03, 0.620], [0.10, 0.636], [0.20, 0.650], [0.30, 0.661],
+    [0.336, 0.670], [0.346, 0.690], [0.472, 0.696], [0.598, 0.702], [0.6025, 0.734],
+    [1.0, 0.734],
+]
+rail = [
+    [0.347, 0.690], [0.36, 0.735], [0.38, 0.815], [0.395, 0.880], [0.408, 0.925],
+    [0.42, 0.948], [0.44, 0.958], [0.48, 0.962], [0.55, 0.962], [0.585, 0.960],
+    [0.598, 0.957],
+]
+
+[plan]
+belt = [
+    [0.0, 0.88], [0.10, 0.90], [0.30, 0.92], [0.40, 0.94], [0.598, 0.95],
+    [0.6025, 0.975], [1.0, 0.975],
+]
+rail = [
+    [0.347, 0.93], [0.38, 0.87], [0.42, 0.83], [0.50, 0.82], [0.598, 0.82],
+]
+
+# Pasos de rueda redondos, concéntricos con la rueda; su labio es el borde
+# de los refuerzos de plástico.
+[section]
+rocker = 0.97
+tuck = 0.03
+lower_inset = 0.01
+shoulder_crease = true
+crown = 3.5
+arch = 1.10
+arch_lip = 0.08
+
+[wheels]
+rim = "rayos"
+spokes = 6
+
+[mirror]
+x = 0.358
+z = 0.690
+length = 0.050
+height = 0.105
+color = "trim"
+
+[pickup]
+gap = [0.598, 0.6025]
+tail = 0.9775
+walls = [0.04, 0.07]
+inner = 0.86
+floor = 0.45
+wheelhouse = [0.633, 0.55]
+
+[pickup.back_window]
+u = 0.56
+z = [0.775, 0.925]
+round = 0.06
+
+# Refuerzos de plástico negro sobre las cuatro ruedas.
+[[pickup.flares]]
+color = "trim"
+
+[pickup.bumper]
+from = 0.962
+top = 0.415
+bottom = 0.29
+color = "trim"
+
+# Manillas negras de la puerta y del portalón.
+[[pickup.handles]]
+x = 0.540
+z = 0.640
+width = 0.20
+height = 0.045
+color = "trim"
+
+[[pickup.handles]]
+z = 0.700
+width = 0.28
+height = 0.05
+color = "trim"
+
+[pickup.hitch]
+z = 0.27
+size = 0.0635
+
+[pickup.frame]
+x = [0.04, 0.985]
+y = 0.48
+width = 0.07
+z = [0.215, 0.295]
+kick = 0.10
+
+[pickup.spare]
+x = 0.885
+z = 0.24
+
+# Pilar A negro junto al parabrisas, sobre el techo (los vidrios, pintados
+# después, dejan solo el pilar).
+[[regions]]
+name = "pilar A"
+color = "trim"
+band = "top"
+x = [0.344, 0.398]
+front = [[0.66, 0.69], [1.1, 0.69], [1.1, 1.1], [0.66, 1.1]]
+sharp = true
+
+# Vidrio de la puerta: hundido bajo la superficie, con un marco negro de
+# 6 cm hasta el borde del techo y un pilar B negro tras él.
+[[regions]]
+name = "vidrio lateral"
+color = "glass"
+band = "side"
+rail_clear = 0.06
+round = 0.05
+frame = 0.06
+sharp = true
+side = [[0.34, 0.60], [0.552, 0.60], [0.552, 1.05], [0.34, 1.05]]
+
+[[regions]]
+name = "pilar B"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.552, 0.60], [0.5705, 0.60], [0.5705, 1.05], [0.552, 1.05]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.349, 0.405]
+rail_clear = 0.06
+round = 0.05
+frame = 0.02
+
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.336]
+
+# Frente: parrilla negra de lado a lado con los faros en sus puntas, y
+# parachoques negro que dobla hasta el paso de rueda.
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.03]
+front = [[-0.1, 0.43], [1.1, 0.43], [1.1, 0.603], [-0.1, 0.603]]
+sharp = true
+stripes = 3
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.03]
+front = [
+    [0.74, 0.50], [0.86, 0.497], [0.97, 0.50], [0.985, 0.545], [0.97, 0.588],
+    [0.86, 0.59], [0.74, 0.588], [0.73, 0.545],
+]
+
+[[regions]]
+name = "parachoques delantero"
+color = "trim"
+arch_clear = true
+front = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.425], [-0.1, 0.425]]
+side = [
+    [-0.10, -0.10], [0.115, -0.10], [0.11, 0.30], [0.095, 0.38], [0.075, 0.425],
+    [-0.10, 0.425],
+]
+
+# Cierre entre la parrilla y el parachoques, de frente.
+[[regions]]
+name = "borde del parachoques"
+x = [0.0, 0.0]
+front = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.428], [-0.1, 0.428]]
+sharp = true
+
+[[regions]]
+name = "respiradero"
+color = "trim"
+side = [[0.288, 0.535], [0.298, 0.54], [0.303, 0.625], [0.293, 0.62]]
+
+# Costuras: cierre de la puerta.
+[[regions]]
+name = "puerta"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.35, -0.1], [0.5705, -0.1], [0.5705, 0.80], [0.35, 0.80]]
+
+# Caja: pilotos altos en las esquinas de la cola y el portalón con su
+# costura.
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+rear = [[0.80, 0.50], [1.05, 0.50], [1.05, 0.72], [0.80, 0.72]]
+side = [
+    [0.952, 0.50], [0.952, 0.70], [0.957, 0.72], [1.01, 0.72], [1.01, 0.50],
+]
+
+[[regions]]
+name = "portalón"
+x = [0.9775, 0.9775]
+rear = [[-0.1, 0.43], [0.78, 0.43], [0.78, 0.90], [-0.1, 0.90]]
+sharp = true

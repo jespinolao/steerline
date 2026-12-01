@@ -1,0 +1,51 @@
+id = "ficha-bomberos-unimog-u5023-varus"
+name = "Mercedes-Benz Unimog U 5023 · Schlingmann VARUS TLF-W (voladizos estimados)"
+class = "Carro bomba forestal"
+max_steer = 0.5502496298792878
+silueta = "camion"
+
+[[units]]
+length = 6.950
+width = 2.500
+height = { metres = 3.300, basis = "published", document = "Mercedes-Benz Special Trucks · «TLF-W VARUS 4x4 auf Unimog U 5023», descripción del vehículo de demostración 109767 (2023) · Schlingmann, VARUS TLF-W sobre Unimog U 5023, datos técnicos", locator = "descripción del vehículo, p. 2, «Abmessungen»: «Höhe: 3,30 m» · Schlingmann, «Technische Daten», BxHxL: 3,30 m de alto" }
+front_overhang = 1.050
+rear_overhang = 2.050
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.050
+track = 1.928
+tyre_width = 0.395
+
+[units.rear_axle]
+position = 4.900
+track = 1.928
+tyre_width = 0.395
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · «TLF-W VARUS 4x4 auf Unimog U 5023», descripción del vehículo de demostración 109767 (2023)"
+locator = "p. 1, «Fahrgestell»: «Radstand: 3850 mm»; p. 2, «Abmessungen»: «Länge: 6,95 m» y «Breite: 2,50 m»"
+variant = { OtherMarket = "Alemania" }
+fields = ["length", "width", "wheelbase", "corner_chamfer"]
+derived = "Carro forestal de doble cabina equipado con estanque de 3200 L. En planta se usa el rectángulo exterior de la carrocería."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · Extreme off-road Unimog BlueTec 6, Technical Manual (agosto de 2014) · The new Unimog. Technical information U 4023/U 5023 (6903.B1880.02-01/0414)"
+locator = "manual técnico, p. 116, «Technical drawing for U 5023 BlueTec 6, 437.437»: 1050 mm del centro del eje delantero al frente del chasis · información técnica, p. 3, dibujo del U 5023: la misma cota de 1050 mm"
+variant = { OtherMarket = "Alemania" }
+fields = ["front_overhang", "rear_overhang"]
+derived = "Voladizos estimados para el vehículo terminado. Se adopta el delantero del chasis de 1,050 m. El trasero resulta de 6,950 − 3,850 − 1,050 = 2,050 m. Falta la cota hasta el extremo del cabrestante de esta unidad."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · Unimog Data Sheets (versión 3/2023) · Extreme off-road Unimog BlueTec 6, Technical Manual (agosto de 2014) · «TLF-W VARUS 4x4 auf Unimog U 5023», descripción del vehículo de demostración 109767 (2023)"
+locator = "hojas de datos, pp. 40 y 41, Unimog U 5023 y U 5023 Crew Cab: vista trasera «1928 Spur» y vista frontal «2480 [bei R32, R43, R97]» · manual técnico, p. 95, «Technical data on U 5023 rims»: vía de 1928 mm con la llanta R32 (10.00V-20) para 395/85 R20 · descripción del vehículo, p. 1, «Fahrgestell»: «Spurgleiche Singlebereifung» y «Bereifung 4x 395/85 R20»"
+variant = { OtherMarket = "Alemania" }
+fields = ["track", "tyre_width"]
+derived = "Cuatro neumáticos 395/85 R20 simples, de vía igual en los dos ejes: vía de 1,928 m, la «1928 Spur» de las hojas de datos del U 5023, la de la llanta R32 que el manual da para esa medida. Ancho de neumático: el nominal de la medida, 0,395 m, en ambos ejes; el ancho de sección de un dibujo de neumático concreto no se publica, y uno más ancho solo ensancha la huella de las ruedas (lado seguro)."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · «TLF-W VARUS 4x4 auf Unimog U 5023», descripción del vehículo de demostración 109767 (2023) · Extreme off-road Unimog BlueTec 6, Technical Manual (agosto de 2014) · Schlingmann, VARUS TLF-W sobre Unimog U 5023, datos técnicos"
+locator = "descripción del vehículo, p. 2, «Weitere Daten»: «Wendekreis: 16,4 m», es decir, diámetro de giro 16,4 m · manual técnico, p. 116, dibujo del U 5023: Ø 16,4 m · Schlingmann, «Technische Daten»: Wendekreis 16,4 m"
+variant = { OtherMarket = "Alemania" }
+fields = ["max_steer"]
+derived = "Diámetro de giro de 16,4 m: radio de 8,2 m. La información técnica de 2014 (p. 3) da 16,3 m para el U 5023; se toma el mayor, que gira más abierto. Ningún documento dice dónde se mide ni da un ángulo de rueda. Se toma la lectura que da el giro más abierto: el centro de la huella de la rueda delantera exterior, a 1,928 / 2 = 0,964 m del eje, pasa a 8,2 m; si la cifra se midiera al borde exterior del neumático o al contorno del vehículo, el carro real giraría más cerrado que el modelo. Radio del eje trasero: sqrt(8,2² − 3,85²) − 0,964 = 6,2759931 m. Dirección equivalente a baja velocidad: δ = atan(3,85 / 6,2759931) = 0,55024963 rad (31,5270 grados). La esquina delantera exterior de la planta pasa a 8,9806 m del centro de giro."

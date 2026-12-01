@@ -1,0 +1,57 @@
+id = "ficha-bus-fuso-rosa-lwb-standard"
+name = "Fuso Rosa LWB Standard · batalla 4,55 m (Australia)"
+class = "Bus"
+max_steer = 0.7774446600306403
+silueta = "bus"
+
+[[units]]
+length = 7.730000
+width = 2.070000
+height = { metres = 2.755, basis = "published", document = "Fuso · Rosa LWB Standard", locator = "p. 4, cota F, LWB Standard" }
+front_overhang = 0.940000
+rear_overhang = 2.240000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.940000
+track = 1.655000
+tyre_width = 0.205000
+
+[units.rear_axle]
+position = 5.490000
+track = 1.495000
+tyre_width = 0.575000
+
+[[sources]]
+document = "Fuso · Rosa LWB Standard"
+locator = "pp. 3–4, Wheels & Tyres y Dimensions"
+variant = { OtherMarket = "Australia" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Fuso · Rosa LWB Standard"
+locator = "pp. 3–4, Wheels & Tyres y Dimensions · Medida publicada: 205/85R16LT"
+variant = { OtherMarket = "Australia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 205/85R16LT: 205 mm por neumático."
+
+[[sources]]
+document = "Fuso · Rosa LWB Standard"
+locator = "pp. 3–4, Wheels & Tyres y Dimensions"
+variant = { OtherMarket = "Australia" }
+fields = ["rear_axle.tyre_width"]
+derived = "Ruedas gemelas 205/85R16LT (205 mm por neumático). Steerline representa el par por una sola huella en cada lado. Sin separación publicada, su ancho efectivo se aproxima por ancho total − trocha trasera = 575 mm. Se usa el ancho exterior de la carrocería como límite de la huella trasera."
+
+[[sources]]
+document = "Fuso · Rosa LWB Standard"
+locator = "pp. 3–4, Wheels & Tyres y Dimensions · Dato publicado: diámetro entre bordillos 14,2 m"
+variant = { OtherMarket = "Australia" }
+fields = ["max_steer"]
+derived = "Dato de ficha: diámetro entre bordillos 14,2 m, es decir, radio 7,1 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 7,1 m, L = 4,55 m, d = vía / 2 = 1,655 / 2 = 0,8275 m. Resultado: 44,544298 grados."
+
+[[sources]]
+document = "Fuso · Rosa LWB Standard"
+locator = "pp. 3–4, Wheels & Tyres y Dimensions"
+variant = { OtherMarket = "Australia" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

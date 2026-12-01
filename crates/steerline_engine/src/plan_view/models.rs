@@ -1,0 +1,193 @@
+//! Selección del trazado en planta por carrocería y modelo.
+
+use super::{Role, Sketch};
+use crate::{Silhouette, Vehicle};
+
+mod commercial;
+mod passenger;
+
+pub(crate) use commercial::{pickup_cabin, reach_stacker_container, reach_stacker_flank, van_cab};
+pub(crate) use passenger::car_cabin;
+
+/// Si el dibujo propio de la unidad `index` sigue su planta de rectángulos
+/// (`Unit::body`): el reach stacker dibuja su contenedor y su máquina en
+/// los rectángulos de ella.
+pub(super) fn follows_body_plan(vehicle: &Vehicle, index: usize) -> bool {
+    matches!(
+        (vehicle.catalogue_id(), index),
+        ("ficha-portuario-kalmar-drg450", 0)
+    )
+}
+
+pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
+    // El tracto solo (`Vehicle::without_trailers`) se dibuja con el modelo
+    // del completo.
+    let id = vehicle.catalogue_id();
+    let kind = vehicle.silhouette_kind();
+    match (id, index) {
+        ("aashto-wb-20d", 0) => return commercial::cabover_tractor(sketch, 1.98),
+        ("aashto-wb-20d", 2) => return commercial::converter_dolly(sketch),
+        ("ficha-camabaja-tracto-fontaine-55t", 0) => return commercial::heavy_tractor(sketch),
+        ("ficha-camabaja-tracto-fontaine-55t", 1) => return commercial::lowboy_trailer(sketch),
+        ("ficha-portuario-kalmar-drg450", 0) => return commercial::reach_stacker(sketch),
+        _ => {}
+    }
+    if vehicle.units.len() == 1 {
+        match id {
+            "ficha-pickup-ford-f150-xl-2024" => return commercial::pickup(sketch, false),
+            "ficha-pickup-toyota-hilux-hl3" => return commercial::pickup(sketch, true),
+            "ficha-furgon-iveco-daily-42s-3520-2026" | "ficha-furgon-iveco-daily-42s-4100-2026" => {
+                return commercial::van(sketch)
+            }
+            "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
+            "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
+            // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha
+            // HS700SS2848-0526).
+            "ficha-tracto-hino-ss-2848" => return commercial::cabover_tractor(sketch, 2.073),
+            "ficha-minero-cat-777-05" | "ficha-minero-cat-798-ac" => {
+                return commercial::mining(sketch, id == "ficha-minero-cat-798-ac")
+            }
+            "ficha-grua-tadano-gr-500exl" => return commercial::mobile_crane(sketch),
+            "ficha-retroexcavadora-case-580n-s2" | "ficha-retroexcavadora-deere-310sl" => {
+                return commercial::backhoe(sketch)
+            }
+            "ficha-manipulador-manitou-mt-625-h" => return commercial::telehandler(sketch),
+            "ficha-horquilla-linde-h25d" => return commercial::forklift(sketch),
+            "ficha-minicargador-bobcat-s650" => return commercial::skid_steer(sketch),
+            "ficha-rodillo-dynapac-cc1400-vi" => return commercial::tandem_roller(sketch),
+            "ficha-barredora-schmidt-swingo-200" => return commercial::sweeper(sketch),
+            "ficha-moto-honda-crf250l" => return commercial::enduro_motorcycle(sketch),
+            "ficha-moto-honda-pcx160" => return commercial::scooter(sketch),
+            "ficha-moto-yamaha-mt03" => return commercial::motorcycle(sketch),
+            "ficha-triciclo-honda-gyro-canopy" => return commercial::tricycle(sketch),
+            "ficha-bicicleta" => return commercial::bicycle(sketch),
+            "ficha-ambulancia-sprinter-419" => return commercial::ambulance_sprinter(sketch),
+            "ficha-bomberos-rosenbauer-l32a-xs" => return commercial::aerial_ladder(sketch),
+            "ficha-camion-recolector-econic-faun" => return commercial::refuse_truck(sketch),
+            "ficha-camion-mixer-arocs-3236" => return commercial::concrete_mixer(sketch),
+            "ficha-cargador-cat-950gc" => return commercial::wheel_loader(sketch),
+            "ficha-dumper-cat-745" => return commercial::articulated_hauler(sketch),
+            "ficha-motoniveladora-cat-140" => return commercial::motor_grader(sketch),
+            "ficha-minero-epiroc-st14" => return commercial::underground_lhd(sketch),
+            "ficha-excavadora-cat-320" => return commercial::tracked_excavator(sketch),
+            _ if kind == Silhouette::Auto
+                && vehicle.units[0]
+                    .steer_axle
+                    .as_ref()
+                    .is_some_and(|a| a.track == 0.0) =>
+            {
+                if vehicle.units[0].rear_axle.track == 0.0 {
+                    return commercial::motorcycle(sketch);
+                }
+                return commercial::tricycle(sketch);
+            }
+            _ => {}
+        }
+    }
+    match (kind, index) {
+        (Silhouette::Auto, 0) => passenger::draw(sketch, id),
+        (Silhouette::Bus, 0) => commercial::bus(sketch, id, true, true),
+        (Silhouette::BusArticulado, _) => {
+            commercial::bus(sketch, id, index == 0, index + 1 == vehicle.units.len())
+        }
+        (Silhouette::Camion, 0) => commercial::truck(sketch),
+        (Silhouette::Semirremolque, 0) => commercial::tractor(sketch),
+        _ => commercial::box_trailer(sketch),
+    }
+}
+
+/// Los diámetros (m) de los neumáticos delanteros y traseros de la unidad
+/// `index` de `vehicle`, en planta su largo: el de su ficha, o el de su clase
+/// en los vehículos de diseño. Sin el tope gráfico de `Sketch::tyres`. Con
+/// ellos la huella cuenta el neumático que gira en su lugar (`sweep`).
+pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
+    let id = vehicle.catalogue_id();
+    if id == "ficha-camabaja-tracto-fontaine-55t" && index > 0 {
+        return (0.96, 0.96);
+    }
+    if index > 0 {
+        return (0.98, 0.98);
+    }
+    match id {
+        // 18.00-25 de puerto: 1,666 a 1,675 m (BKT, Titan); X = 0,835 m.
+        "ficha-portuario-kalmar-drg450" => return (1.670, 1.670),
+        "ficha-cargador-cat-950gc" => return (1.615, 1.615),
+        "ficha-dumper-cat-745" => return (1.875, 1.875),
+        "ficha-motoniveladora-cat-140" => return (1.350, 1.350),
+        "ficha-minero-epiroc-st14" => return (1.798, 1.798),
+        "ficha-excavadora-cat-320" => return (0.800, 0.800),
+        "ficha-retroexcavadora-case-580n-s2" => return (0.831, 1.314),
+        "ficha-retroexcavadora-deere-310sl" => return (0.966, 1.314),
+        "ficha-manipulador-manitou-mt-625-h" => return (0.831, 0.831),
+        "ficha-horquilla-linde-h25d" => return (0.584, 0.580),
+        "ficha-minicargador-bobcat-s650" => return (0.828, 0.828),
+        "ficha-rodillo-dynapac-cc1400-vi" => return (0.882, 0.882),
+        "ficha-barredora-schmidt-swingo-200" => return (0.696, 0.696),
+        "ficha-moto-yamaha-mt03" => return (0.586, 0.628),
+        "ficha-moto-honda-pcx160" => return (0.510, 0.512),
+        "ficha-moto-honda-crf250l" => return (0.678, 0.650),
+        "ficha-triciclo-honda-gyro-canopy" => return (0.506, 0.386),
+        "ficha-bicicleta" => return (0.700, 0.700),
+        _ => {}
+    }
+    let d = tyre_diameter(vehicle, index);
+    (d, d)
+}
+
+/// Las motocicletas y el triciclo de las fichas dibujan sus neumáticos en su
+/// tamaño real: de largo, el diámetro de `tyre_diameters`, el mismo de su
+/// vista lateral y de su modelo 3D, sin el tope gráfico de `Sketch::tyres`.
+pub(super) fn true_size_tyres(vehicle: &Vehicle) -> bool {
+    matches!(
+        vehicle.catalogue_id(),
+        "ficha-moto-yamaha-mt03"
+            | "ficha-moto-honda-pcx160"
+            | "ficha-moto-honda-crf250l"
+            | "ficha-triciclo-honda-gyro-canopy"
+    )
+}
+
+fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
+    if index > 0 {
+        return 0.98;
+    }
+    // Sección nominal de las fichas de fabricante. En los vehículos de
+    // diseño solo este largo gráfico del neumático se toma por clase.
+    let tyre = |section: f64, aspect: f64, rim: f64| rim * 0.0254 + section * aspect * 0.00002;
+    match vehicle.catalogue_id() {
+        "ficha-automovil-toyota-auris" | "ficha-automovil-toyota-prius-2021" => {
+            tyre(195., 65., 15.)
+        }
+        "ficha-automovil-toyota-aygo-x" => tyre(175., 65., 17.),
+        "ficha-automovil-toyota-corolla-hatch-2023"
+        | "ficha-automovil-toyota-corolla-touring-2023" => tyre(205., 55., 16.),
+        "ficha-automovil-toyota-gt86-2017" => tyre(215., 45., 17.),
+        "ficha-automovil-toyota-yaris-2022" => tyre(195., 55., 16.),
+        "ficha-sedan-toyota-camry-2002" => tyre(215., 60., 16.),
+        "ficha-suv-toyota-chr-2024" => tyre(215., 60., 17.),
+        "ficha-suv-toyota-highlander-2021" => tyre(235., 55., 20.),
+        "ficha-suv-toyota-land-cruiser-48v-2026" => tyre(265., 60., 20.),
+        "ficha-suv-toyota-rav4-hybrid" => tyre(225., 65., 17.),
+        "ficha-pickup-ford-f150-xl-2024" => tyre(245., 70., 17.),
+        "ficha-pickup-toyota-hilux-hl3" => tyre(255., 70., 15.),
+        "ficha-furgon-iveco-daily-42s-3520-2026"
+        | "ficha-furgon-iveco-daily-42s-4100-2026"
+        | "ficha-ambulancia-sprinter-419" => tyre(235., 65., 16.),
+        "ficha-bomberos-rosenbauer-l32a-xs"
+        | "ficha-camion-recolector-econic-faun"
+        | "ficha-camion-mixer-arocs-3236"
+        | "ficha-camabaja-tracto-fontaine-55t" => tyre(315., 80., 22.5),
+        "ficha-camion-hino-300-616-tolva-2525" => tyre(185., 85., 16.),
+        "ficha-camion-hino-300-717-tolva" => tyre(215., 85., 16.),
+        "ficha-tracto-hino-ss-2848" | "ficha-bus-marcopolo-paradiso-1800dd" => {
+            tyre(295., 80., 22.5)
+        }
+        "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" => tyre(205., 85., 16.),
+        "ficha-minero-cat-777-05" => 2.730,
+        "ficha-minero-cat-798-ac" => 4.029,
+        "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),
+        "ficha-bomberos-unimog-u5023-varus" => 1.189,
+        _ if vehicle.silhouette_kind() == Silhouette::Auto => 0.66,
+        _ => 1.0,
+    }
+}

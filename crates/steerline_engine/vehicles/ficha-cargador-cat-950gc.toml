@@ -1,0 +1,48 @@
+id = "ficha-cargador-cat-950gc"
+name = "Caterpillar 950 GC · Cargador frontal articulado (Internacional)"
+class = "Cargador frontal"
+max_steer = 0.351556
+silueta = "camion"
+
+[[units]]
+length = 8.238
+width = 2.927
+height = { metres = 3.596, basis = "published", document = "Caterpillar · 950 GC Wheel Loader Technical Specifications (Global), AEXQ2511-03 (7-2024)", locator = "p. 4, Dimensions: 2 Height to Top of Exhaust Pipe 3596 mm, sobre 1 Height to Top of ROPS 3458 mm" }
+front_overhang = 2.937
+rear_overhang = 2.001
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.937
+track = 2.193
+tyre_width = 0.597
+
+[units.rear_axle]
+position = 6.237
+track = 2.193
+tyre_width = 0.597
+
+[units.rear_steering]
+kind = "articulated-symmetric"
+joint = 1.650
+
+[[sources]]
+document = "Caterpillar · 950 GC Wheel Loader Technical Specifications (Global), AEXQ2511-03 (7-2024)"
+locator = "p. 7, Operating Specifications, cucharón General Purpose Pin On de 3,10 m³ con cuchilla empernada (Bolt-On Cutting Edges): largo total 8238 mm y ancho 2927 mm; p. 4, Dimensions: 7 Wheelbase 3300 mm y 6 Center Line of Rear Axle to Edge of Counterweight 2001 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Versión Global (la que Cat ofrece en Latinoamérica), con el cucharón de uso general de 3,10 m³ y cuchilla empernada apoyado en el suelo: largo total 8,238 m, ancho del cucharón 2,927 m (la parte más ancha), batalla 3,300 m y eje trasero al borde del contrapeso 2,001 m. Voladizo delantero, del filo del cucharón al eje delantero: 8,238 − 3,300 − 2,001 = 2,937 m. Eje trasero a 2,937 + 3,300 = 6,237 m del frente. Se modela el rectángulo del ancho del cucharón en todo el largo; el contrapeso real es más angosto. La versión Tier 4 Final de Norteamérica y Europa (AEXQ2457) acota 2,055 m al contrapeso y 8,292 m de largo."
+
+[[sources]]
+document = "Caterpillar · 950 GC Wheel Loader Technical Specifications (Global), AEXQ2511-03 (7-2024)"
+locator = "p. 5: Width Over Tires 2790 mm; tabla de neumáticos, Triangle 23.5-25: 2778 mm sin carga y 2790 mm con carga («width over tire bulge and includes tire growth»); Turning Radius, neumáticos L3 Triangle 23.5-25: radio de giro al exterior de los neumáticos 6164 mm y al interior 3419 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Ancho sobre neumáticos de la ficha: 2,790 m, con carga, sobre el abultamiento del neumático y con su crecimiento. Es el mayor de los anchos publicados: sin carga mide 2,778 m, y los radios al exterior y al interior de los neumáticos difieren en 6,164 − 3,419 = 2,745 m. El borde exterior de cada neumático queda a 1,395 m del eje longitudinal. Neumático 23,5-25: sección nominal de 23,5 pulgadas = 0,597 m; trocha entre centros de neumático 2,790 − 0,597 = 2,193 m en ambos ejes. El cucharón de 2,927 m sigue siendo lo más ancho."
+
+[[sources]]
+document = "Caterpillar · 950 GC Wheel Loader Technical Specifications (Global), AEXQ2511-03 (7-2024)"
+locator = "p. 4, Dimensions: 9 Center Line of Rear Axle to Hitch 1650 mm; p. 2, Static Tipping Load – Full 38° Turn; p. 5, Turning Radius: radio de giro al exterior de los neumáticos 6,164 m, al interior 3419 mm y al exterior del contrapeso 6190 mm; p. 7, círculo libre con el cucharón en acarreo 13,819 m (Loader Clearance Circle with Bucket at Carry Position 13 819 mm)"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Articulación central con la unión a 1,650 m del eje trasero y 3,300 − 1,650 = 1,650 m detrás del eje delantero (joint = 1,650 m, a media batalla). Cada bastidor lleva su eje fijo y el centro de ambos ejes gira en el mismo radio R, a medio camino entre los radios publicados al exterior y al interior de los neumáticos: R = (6,164 + 3,419) / 2 = 4,7915 m. Articulación entre bastidores: 2·atan(1,650 / 4,7915) = 38,0°, el giro pleno de 38° de la ficha. El cuerpo equivalente gira cada eje δ con R = 1,650 / sen δ: δ = asen(1,650 / 4,7915) = 0,3515568 rad, redondeado hacia abajo a 0,351556 rad (20,1427°), que abre el giro 0,01 mm. Con el ancho sobre neumáticos de 2,790 m, mayor que los 2,745 m entre los dos radios, los neumáticos exteriores pasan a 6,1865 m y los interiores a 3,3965 m, 0,0225 m más allá de cada radio publicado. Con los neumáticos exteriores sobre 6,164 m, los bastidores formarían 38,2° y la esquina del cucharón pasaría a 6,890 m, dentro del radio libre. La esquina del cucharón, a 2,937 m delante del eje y a 1,4635 m del eje longitudinal, pasa a 6,9102 m, fuera del radio libre publicado de 13,819 / 2 = 6,9095 m. La esquina trasera del rectángulo a todo el ancho pasa a 6,567 m, fuera de los 6,190 m del contrapeso."

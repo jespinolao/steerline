@@ -1,0 +1,290 @@
+//! Tiempo de tope a tope del volante: lo que tarda el conductor en llevar la
+//! dirección de un tope al otro, con su fuente.
+//!
+//! La norma va primero. Austroads AP-G34-23 (2023), §3.5, es la única norma
+//! que fija ese tiempo: 6 s para todos los vehículos, con los giros trazados
+//! a 5 km/h (§3.1). Es `STANDARD`, la opción por defecto de «Simular».
+//!
+//! El tiempo de cada vehículo (`for_vehicle`) es la segunda opción, y solo
+//! existe con fuente:
+//! - el que publica su fabricante;
+//! - si no lo publica, el de su clase en las láminas de Auckland Transport
+//!   (2024), solo si el vehículo cabe en esa clase como la definen las
+//!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
+//!   camiones, buses y carros de bomberos. Los vehículos de diseño de las
+//!   normas (AASHTO, REDEVU, DG-2018) toman el de la norma.
+//!
+//! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
+//! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
+//! hereda el valor del fabricante o de la norma; el de una clase se juzga
+//! por el tipo y el largo de la copia. Los valores van en estas tablas, por
+//! id y por clase, y no en los archivos de los vehículos, así que el formato
+//! de los vehículos y de las trayectorias no cambia.
+
+use crate::library;
+use crate::side_view::straight_length;
+use crate::vehicle::Vehicle;
+
+/// Qué respalda un tiempo de tope a tope.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Basis {
+    /// La norma: el mismo tiempo para todos los vehículos.
+    Standard,
+    /// El fabricante, para ese vehículo.
+    Maker,
+    /// Una guía oficial, para la clase del vehículo.
+    Class,
+}
+
+/// Un tiempo de tope a tope del volante y su fuente.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LockToLock {
+    /// Segundos para llevar el volante de un tope al otro.
+    pub seconds: f64,
+    pub basis: Basis,
+    /// El documento y dónde da el valor.
+    pub document: &'static str,
+    pub locator: &'static str,
+}
+
+/// La norma: 6 s para todos los vehículos.
+pub const STANDARD: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Standard,
+    document: "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)",
+    locator: "§3.5 Software Parameters, p. 14: el tiempo de tope a tope, lo que tarda el conductor en llevar la dirección de un tope al otro en un solo movimiento continuo, se fija en 6 s para todos los vehículos; §3.1: giros trazados a 5 km/h",
+};
+
+const AUCKLAND: &str = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024)";
+
+/// Autos, sedanes, SUV y pickups solos, hasta el auto del percentil 95.
+const CAR: LockToLock = LockToLock {
+    seconds: 4.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 4,00 s en los autos de los percentiles 50, 85 y 95, también con remolque, con bote o con casa rodante. Largos del índice de láminas del 08-08-2021, con los mismos tiempos: 4,580, 4,888 y 5,060 m (VT0010, VT0011 y VT0015)",
+};
+
+/// Furgones solos, hasta el furgón de reparto.
+const VAN: LockToLock = LockToLock {
+    seconds: 4.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 4,00 s en el furgón de reparto. Largo del índice de láminas del 08-08-2021, con el mismo tiempo: 6,363 m (VT0016)",
+};
+
+/// Camiones rígidos, de 8,3 a 12,6 m.
+const TRUCK: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones rígidos. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 8,300 m (VT0050) a 12,600 m (VT0052)",
+};
+
+/// Camiones rígidos con remolque, de 22,236 a 23,15 m.
+const TRUCK_AND_TRAILER: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones con remolque. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 22,236 m (VT0061) a 23,150 m (VT0063, portaautos), con VT0062 (23,046 m) y VT0070 (22,350 m) entre ellas",
+};
+
+/// Tractos con semirremolque, de 17,9 a 19,38 m.
+const SEMI_TRAILER: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones con semirremolque. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 17,900 m (VT0053) a 19,380 m (VT0060), con VT0071 (17,930 m) entre ellas",
+};
+
+/// Buses rígidos, de 11,3 a 14,5 m.
+const BUS: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los buses rígidos (también eléctricos, de dos pisos y con eje trasero direccional). Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 11,300 m (VT0102) a 14,500 m (VT0109)",
+};
+
+/// Buses articulados, hasta 19 m.
+const ARTICULATED_BUS: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en el bus articulado. Largo del índice de láminas del 08-08-2021, con el mismo tiempo: 19,000 m (VT0110), la única lámina de un bus articulado",
+};
+
+/// Carros de bomberos de 9,05 a 10,7 m.
+const FIRE: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los carros de bomberos. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 9,050 m (VT0032) a 10,700 m (VT0031)",
+};
+
+/// El camión articulado Caterpillar 745, de su ficha.
+const CAT_745: LockToLock = LockToLock {
+    seconds: 4.8,
+    basis: Basis::Maker,
+    document: "Caterpillar · 745 Articulated Truck Technical Specifications (AEXQ3096-03, 06-2025)",
+    locator: "p. 5, Steering: Lock to Lock 4.8 seconds @ 60 rpm (del volante), de 45° de articulación a un lado a 45° al otro",
+};
+
+/// Los vehículos de la biblioteca cuyo tiempo no es el de su clase, por id:
+/// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
+/// el de la norma (su clase, como «automóvil» o «semirremolque», podría
+/// darles el de Auckland Transport).
+const BY_ID: [(&str, LockToLock); 19] = [
+    ("ficha-dumper-cat-745", CAT_745),
+    ("aashto-bus-12", STANDARD),
+    ("aashto-su-12", STANDARD),
+    ("aashto-wb-12", STANDARD),
+    ("aashto-wb-19", STANDARD),
+    ("aashto-wb-20", STANDARD),
+    ("aashto-wb-20d", STANDARD),
+    ("dg2018-b2", STANDARD),
+    ("dg2018-b3-1", STANDARD),
+    ("dg2018-t2s1", STANDARD),
+    ("dg2018-t3s3", STANDARD),
+    ("redevu-auto-468", STANDARD),
+    ("redevu-auto-579", STANDARD),
+    ("redevu-bus-articulado-clase-c", STANDARD),
+    ("redevu-bus-clase-a", STANDARD),
+    ("redevu-bus-clase-b", STANDARD),
+    ("redevu-bus-interurbano", STANDARD),
+    ("redevu-camion-2-ejes", STANDARD),
+    ("redevu-tracto-semirremolque", STANDARD),
+];
+
+/// Un tipo de vehículo de las láminas de Auckland Transport: las clases de
+/// los archivos de la biblioteca que son de ese tipo (sin distinguir
+/// mayúsculas), si va con remolques y el largo total que cubren sus propias
+/// láminas, en metros.
+struct Sheets {
+    classes: &'static [&'static str],
+    towing: bool,
+    shortest: f64,
+    longest: f64,
+    time: LockToLock,
+}
+
+const CARS: &[&str] = &["Automóvil", "Sedán", "SUV", "Pickup"];
+const VANS: &[&str] = &["Furgón", "Ambulancia"];
+const TRUCKS: &[&str] = &["Camión", "camión de 2 ejes", "camión de 3 ejes"];
+/// Las láminas no traen un doble semirremolque.
+const TRACTORS: &[&str] = &[
+    "Tractocamión",
+    "Tracto con cama baja",
+    "semirremolque",
+    "T2S1",
+    "T3S3",
+];
+const BUSES: &[&str] = &[
+    "Bus",
+    "bus interurbano",
+    "A",
+    "A1",
+    "B",
+    "B1",
+    "B2",
+    "B3-1",
+    "C",
+];
+const FIRE_TRUCKS: &[&str] = &["Carro escala telescópica", "Carro bomba forestal"];
+
+/// Los tipos con un valor publicado, solos o con remolques como sus
+/// láminas, cada uno con los largos de sus propias láminas: ninguno toma los
+/// de otro. Un auto, hasta el del percentil 95 (las láminas son los
+/// percentiles 50, 85 y 95 de los autos). Un tipo de una sola lámina, el
+/// furgón de reparto o el bus articulado, hasta el largo de esa lámina. Los
+/// demás, de su lámina más corta a la más larga. Las láminas no traen un
+/// tracto solo.
+const TYPES: [Sheets; 8] = [
+    Sheets {
+        classes: CARS,
+        towing: false,
+        shortest: 0.0,
+        longest: 5.060,
+        time: CAR,
+    },
+    Sheets {
+        classes: VANS,
+        towing: false,
+        shortest: 0.0,
+        longest: 6.363,
+        time: VAN,
+    },
+    Sheets {
+        classes: TRUCKS,
+        towing: false,
+        shortest: 8.300,
+        longest: 12.600,
+        time: TRUCK,
+    },
+    Sheets {
+        classes: TRUCKS,
+        towing: true,
+        shortest: 22.236,
+        longest: 23.150,
+        time: TRUCK_AND_TRAILER,
+    },
+    Sheets {
+        classes: TRACTORS,
+        towing: true,
+        shortest: 17.900,
+        longest: 19.380,
+        time: SEMI_TRAILER,
+    },
+    Sheets {
+        classes: BUSES,
+        towing: false,
+        shortest: 11.300,
+        longest: 14.500,
+        time: BUS,
+    },
+    Sheets {
+        classes: BUSES,
+        towing: true,
+        shortest: 0.0,
+        longest: 19.000,
+        time: ARTICULATED_BUS,
+    },
+    Sheets {
+        classes: FIRE_TRUCKS,
+        towing: false,
+        shortest: 9.050,
+        longest: 10.700,
+        time: FIRE,
+    },
+];
+
+/// Medio milímetro: las láminas dan los largos al milímetro.
+const HALF_A_MILLIMETRE: f64 = 0.0005;
+
+/// El tiempo de tope a tope de `vehicle` y su fuente: el del vehículo de la
+/// biblioteca del que sale (el del fabricante o, en uno de diseño, el de la
+/// norma), aunque sea copia de una copia, o el de su clase si cabe en ella
+/// por su propio tipo y largo. `None` si no tiene un valor publicado.
+pub fn for_vehicle(vehicle: &Vehicle) -> Option<LockToLock> {
+    library::origin(vehicle)
+        .and_then(by_id)
+        .or_else(|| by_class(vehicle))
+}
+
+fn by_id(id: &str) -> Option<LockToLock> {
+    BY_ID.iter().find(|(key, _)| *key == id).map(|&(_, t)| t)
+}
+
+/// El valor de la clase de `vehicle`, si cabe en el tipo de sus láminas:
+/// el de su clase, solo o con remolques como él, y con su largo total entre
+/// la más corta y la más larga de ese tipo.
+fn by_class(vehicle: &Vehicle) -> Option<LockToLock> {
+    let class = vehicle.class.trim().to_lowercase();
+    let towing = vehicle.units.len() > 1;
+    let sheets = TYPES
+        .iter()
+        .find(|t| t.towing == towing && t.classes.iter().any(|c| c.to_lowercase() == class))?;
+    let length = straight_length(vehicle);
+    let fits = sheets.shortest - HALF_A_MILLIMETRE <= length
+        && length <= sheets.longest + HALF_A_MILLIMETRE;
+    fits.then_some(sheets.time)
+}

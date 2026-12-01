@@ -1,0 +1,50 @@
+id = "ficha-suv-toyota-land-cruiser-48v-2026"
+name = "Toyota Land Cruiser 48V Invincible 2026 (Reino Unido)"
+class = "SUV"
+max_steer = 0.5698448541894933
+silueta = "auto"
+
+[[units]]
+length = 4.925000
+width = 1.980000
+height = { metres = 1.935, basis = "published", document = "Toyota (GB) PLC, The Toyota Land Cruiser, dossier de prensa, febrero de 2026", locator = "p. 22, «Toyota Land Cruiser technical specifications», «Dimensions», «Overall height (mm)»: 1935" }
+front_overhang = 0.935000
+rear_overhang = 1.140000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.935000
+track = 1.664000
+tyre_width = 0.265000
+
+[units.rear_axle]
+position = 3.785000
+track = 1.668000
+tyre_width = 0.265000
+
+[[sources]]
+document = "Toyota (GB) PLC, The Toyota Land Cruiser, dossier de prensa, febrero de 2026"
+locator = "p. 22, «Toyota Land Cruiser technical specifications», «Dimensions»: «Overall length (mm)» 4925, «Overall width (mm)» 1980, «Wheelbase (mm)» 2850, «Front track (mm)» 1664, «Rear track (mm)» 1668, «Front overhang (mm)» 935 y «Rear overhang (mm)» 1140"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota Schweiz · Land Cruiser 48V, Preise und Fakten (gültig ab 01.06.2026)"
+locator = "p. 5, «Ausstattung Invincible», «Aussenausstattung»: «20\"-Leichtmetallfelgen, 265/60 R20-Reifen»"
+variant = { OtherMarket = "Suiza" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 265/60 R20: 265 mm por neumático. Es la versión Invincible con el mismo motor de 48 V; las publicaciones británicas de Toyota solo dan llantas de 20 pulgadas."
+
+[[sources]]
+document = "Toyota (GB) PLC, The Toyota Land Cruiser, dossier de prensa, febrero de 2026"
+locator = "p. 22, «Toyota Land Cruiser technical specifications», «Dimensions»: radio de rueda 6 m («Turning radius – tyre (m)» 6.0; «Turning radius – body (m)» 6.4)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 6 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 6 m, L = 2,85 m, d = vía / 2 = 1,664 / 2 = 0,832 m. Resultado: 32,649705 grados. Con él, la esquina delantera exterior de la planta pasa a 6,625 m del centro de giro, por fuera de los 6,4 m del radio de carrocería."
+
+[[sources]]
+document = "Toyota (GB) PLC, The Toyota Land Cruiser, dossier de prensa, febrero de 2026"
+locator = "p. 22, «Toyota Land Cruiser technical specifications», «Dimensions»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

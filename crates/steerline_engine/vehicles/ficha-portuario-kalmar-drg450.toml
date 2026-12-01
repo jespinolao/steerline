@@ -1,0 +1,69 @@
+id = "ficha-portuario-kalmar-drg450"
+name = "Kalmar DRG450-60S5 · Reach stacker con contenedor ISO 40' (Internacional)"
+class = "Portacontenedores reach stacker"
+max_steer = 1.19007
+silueta = "camion"
+
+[[units]]
+length = 11.300
+width = 12.192
+height = { metres = 4.600, basis = "published", document = "Kalmar · The Gloria Range of Reachstackers, DRG450-1300 Range (folleto internacional en inglés, 2025)", locator = "«Specifications», p. 14, columna DRG450-60S5: «Boom height, min - max» H3 - H5 = 4600 - 18200 mm y «Truck height - seat height» H6 - H8 = 4600 - 2575 mm (pluma bajada, la postura de transporte)" }
+front_overhang = 4.019
+rear_overhang = 1.281
+corner_chamfer = 0.0
+
+[[units.body]]
+from = 0.0
+to = 2.438
+width = 12.192
+
+[[units.body]]
+from = 2.438
+to = 11.300
+width = 4.150
+
+[[units.body]]
+from = 9.140
+to = 10.898
+width = 4.357
+
+[units.steer_axle]
+position = 4.019
+track = 3.030
+tyre_width = 1.120
+
+[units.rear_axle]
+position = 10.019
+track = 2.600
+tyre_width = 0.528
+
+[units.rear_steering]
+kind = "rear-only"
+
+[[sources]]
+document = "Kalmar · The Gloria Range of Reachstackers, DRG450-1300 Range (folleto internacional en inglés, 2025) · ISO 668 (contenedor 1AA)"
+locator = "«Specifications», p. 14, columna DRG450-60S5: «Overall truck length with boom» L = 11300 mm, «Wheelbase» L3 = 6000 mm, «Load centre, from front face of tyres, row 1» L4 = 1965 mm, «Lost load centre, to front face of tyres» X = 835 mm y «Truck width over drive axle» B = 4150 mm; contenedor ISO 1AA de 40 pies: 12 192 × 2 438 × 2 591 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "La máquina lleva el contenedor ISO de 40 pies atravesado adelante y centrado en el spreader: su largo de 12,192 m es el ancho de la planta (la máquina mide B = 4,150 m sobre el eje motriz). La carga más cercana, la de la primera fila, con la pluma recogida, tiene su centro a L4 + X = 1,965 + 0,835 = 2,800 m del eje motriz (X va del centro del eje a la cara delantera de los neumáticos: es su radio). El frente del contenedor queda a 2,800 + 2,438 / 2 = 4,019 m del eje (front_overhang) y su cara trasera, a 0,746 m de los neumáticos. Con la batalla L3 = 6,000 m, el largo total L = 11,300 m deja la cola del contrapeso a 11,300 − 4,019 − 6,000 = 1,281 m del eje trasero (rear_overhang). Las esquinas van vivas, sin chaflán, para no recortar las del contenedor."
+
+[[sources]]
+document = "Kalmar · The Gloria Range of Reachstackers, DRG450-1300 Range (folleto internacional en inglés, 2025) · BKT, ficha técnica del Container King 18.00-25 · Titan, ficha del Super Smooth 18.00-25"
+locator = "«Specifications», p. 14, columna DRG450-60S5: «Truck width over drive axle» B = 4150 mm, «Track width (front - rear)» S1 - S2 = 3030 - 2600 mm, ruedas 4* – 2 (delanteras motrices), neumáticos diagonales 18.00×25 en llantas 13.00x25/2.5 · ficha técnica BKT del Container King 18.00-25: 18.00-25 40PR, ancho 528 mm y diámetro 1675 mm · ficha Titan del Super Smooth 18.00-25: 18.00-25 40PR, ancho 20,36 in y diámetro 65,58 in"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "El eje delantero es motriz y fijo, con ruedas gemelas: la vía S1 = 3,030 m va al centro de cada par y el ancho B = 4,150 m pasa por los flancos exteriores, así que cada par ocupa 4,150 − 3,030 = 1,120 m (tyre_width). El eje trasero, el directriz, lleva ruedas simples con vía S2 = 2,600 m. Kalmar no da el ancho del neumático 18,00×25: se toma el del más ancho de los de puerto de esa medida en la ficha de su fabricante, 0,528 m (BKT Container King 40PR; el Titan Super Smooth mide 0,517 m), el lado seguro. El par delantero cabe con 0,064 m entre sus dos neumáticos, y su diámetro de 1,666 a 1,675 m concuerda con X = 0,835 m, el radio."
+
+[[sources]]
+document = "Kalmar · The Gloria Range of Reachstackers, DRG450-1300 Range (folleto internacional en inglés, 2025)"
+locator = "«Specifications», p. 14, columna DRG450-60S5: «Turning radius, outer with 20'-40' container (at 90 degree turn)» R1 - R3 = 8250 - 9400 mm; p. 13: «Steer Axle (Rear)» y «Drive Axle (Front)»; el folleto no trae un dibujo acotado de R1 y R3 (revisadas sus 21 páginas) · folleto Kalmar «DRU450-570 Essential Range», p. 8, columna DRU450-60S5: fila «Turning radius, inner / outer 20ft / outer 40ft» R1-R2-R3 = 8100 / 1200 / 9400, el mismo R3 con la misma batalla de 6000 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Solo giran las ruedas traseras: el eje delantero es motriz y fijo, y el centro de giro yace sobre su recta. R3 = 9,400 m es el radio exterior con el contenedor de 40 pies, el de su esquina delantera exterior, a 4,019 m delante del eje motriz y a 6,096 m del eje longitudinal: el centro de giro queda a √(9,400² − 4,019²) − 6,096 = 2,40151 m del eje longitudinal, 0,327 m por fuera de las ruedas delanteras. El ángulo equivalente en el centro del eje trasero es atan(6,000 / 2,40151) = 1,190073 rad (68,186°); se guarda 1,19007 rad, redondeado hacia abajo (centro de giro a 2,40153 m, un giro apenas más abierto). El flanco exterior de la rueda delantera exterior pasa entonces a 2,40153 + 2,075 = 4,477 m, el centro del eje trasero a 6,000 / sen 68,186° = 6,463 m y la esquina delantera exterior del contenedor a 9,400 m. Kalmar no dibuja dónde se mide R3: la tabla lo rotula «outer with 20'-40' container» y la hoja de la gama Essential, «outer 40ft», el radio exterior de la carga, sin decir el punto; se toma la esquina delantera exterior, el punto más alejado del contenedor, y la comprobación con R1 abajo descarta la lectura al través del extremo. Comprobación con R1 = 8,250 m, el radio con el contenedor de 20 pies, cuyas esquinas pasan a 6,756 m: manda el contrapeso. Su cola está a 6,000 + 1,281 = 7,281 m del eje motriz, y su esquina más alejada pasa a 8,250 m si dista 1,478 m del eje longitudinal: un contrapeso de 2,96 m, del orden del ancho sobre las ruedas traseras (3,128 m). Leer R3 al través del extremo del contenedor (centro de giro a 9,400 − 6,096 = 3,304 m) no calza con R1: la cola del contrapeso quedaría a 0,723 m del eje trasero, por dentro del radio de sus propios neumáticos."
+
+[[sources]]
+document = "Kalmar · The Gloria Range of Reachstackers, DRG450-1300 Range (folleto internacional en inglés, 2025) · ISO 668 (contenedor 1AA) · BKT, ficha técnica del Container King 18.00-25"
+locator = "«Specifications», p. 14, columna DRG450-60S5: «Load centre, from front face of tyres, row 1» L4 = 1965 mm, «Lost load centre, to front face of tyres» X = 835 mm, «Truck width over drive axle» B = 4150 mm, «Overall truck length with boom» L = 11300 mm, «Wheelbase» L3 = 6000 mm y «Track width (front - rear)» S1 - S2 = 3030 - 2600 mm; contenedor ISO 1AA de 40 pies: 12 192 × 2 438 × 2 591 mm · ficha técnica BKT del Container King 18.00-25: 18.00-25 40PR, ancho 528 mm y diámetro 1675 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["body"]
+derived = "La planta de cálculo es una T de esquinas vivas. Adelante, el contenedor atravesado: 12,192 m de ancho (su largo) por 2,438 m de fondo (su ancho), centrado en el centro de carga de la primera fila, a L4 + X = 2,800 m delante del eje motriz; va del frente de la unidad, a 2,800 + 2,438 / 2 = 4,019 m del eje, hasta 2,438 m detrás de él, a 1,581 m del eje. Detrás, la máquina, desde el contenedor hasta la cola del contrapeso, a L = 11,300 m del frente, con el ancho B = 4,150 m sobre el eje motriz en todo su largo: es el mayor de la máquina, el de sus ruedas gemelas delanteras, que van fijas, y cubre el contrapeso (unos 2,96 m, ver max_steer) y las ruedas traseras rectas (2,600 + 0,528 = 3,128 m). Las traseras giran, y un tercer rectángulo las cubre a cualquier ángulo: un neumático de 1,675 × 0,528 m (BKT, el mayor de los de la ficha de las ruedas) que gira sobre su centro no sale del círculo de su media diagonal, √(1,675² + 0,528²) / 2 = 0,878 m, y sus centros están a S2 / 2 = 1,300 m del eje longitudinal; el rectángulo va de 10,019 − 0,878 = 9,141 a 10,019 + 0,878 = 10,897 m del frente (9,140 a 10,898 m hacia afuera) y mide 2 × (1,300 + 0,878) = 4,356 m (4,357 m hacia afuera), más que B: a tope (68,19°) las esquinas de esos neumáticos pasan a 1,300 + 0,8375 × sen 68,19° + 0,264 × cos 68,19° = 2,176 m del eje. En el giro cerrado, la esquina de la cola, a 6,000 + 1,281 = 7,281 m del eje motriz y a 2,075 m del eje longitudinal, pasa a √(7,281² + (2,40153 + 2,075)²) = 8,547 m del centro de giro, 0,297 m por fuera de R1 = 8,250 m, el radio que marca el contrapeso real: del lado seguro. Con el ancho del contenedor hasta la cola pasaba a 11,190 m."

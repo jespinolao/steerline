@@ -1,0 +1,19 @@
+# Manitou MT 625 H: ficha de forma del modelo 3D, pluma retraída y horquillas estándar.
+vehicles = ["ficha-manipulador-manitou-mt-625-h"]
+style = "manipulador"
+
+[colors]
+# Rojo Manitou suavizado para el dibujo técnico con aristas negras.
+paint = [200, 70, 64]
+paint_note = "color de catálogo del modelo: rojo Manitou, en un tono suave y poco saturado"
+# Gris oscuro (no negro): marcos de la cabina, cabezal, horquillas, guardabarros y neumáticos.
+trim = [64, 68, 74]
+# Vidrio gris azulado claro.
+glass = [172, 194, 210]
+# Plata de las llantas, pasadores y vástagos.
+chrome = [214, 217, 221]
+headlamp = [240, 244, 248]
+taillamp = [204, 60, 60]
+
+[manipulador]
+boom_stages = 2

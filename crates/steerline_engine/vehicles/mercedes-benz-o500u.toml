@@ -1,0 +1,71 @@
+# Mercedes-Benz O 500 U, clase B1. Medidas de docs/fuentes-buses-red.md.
+id = "mercedes-benz-o500u"
+name = "Mercedes-Benz O 500 U"
+class = "B1"
+# Del círculo de giro entre paredes publicado (Ø 24,8 m): la esquina
+# delantera exterior pasa por él a giro máximo (ver la fuente de max_steer).
+# atan(5.95 / (sqrt(12.4² - 8.437²) - 2.515 / 2)) = 37.232°, redondeado
+# hacia abajo, el lado que gira más abierto.
+max_steer = 0.64982
+silueta = "bus"
+
+[[units]]
+length = 11.787
+width = 2.515
+height = { metres = 3.35, basis = "reference", document = "Marcopolo, manual del Torino Low Entry", locator = "dimensiones externas, versión con aire acondicionado: 3350 mm", derived = "El O 500 U de la biblioteca es un chasis: su altura depende de la carrocería, y su hoja técnica no la da. Se toma la de una carrocería urbana sobre ese chasis, el Marcopolo Torino Low Entry con aire acondicionado. Otra carrocería puede ser más alta: si conoce la suya, use un vehículo propio con esa altura." }
+front_overhang = 2.487
+rear_overhang = 3.350
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.487
+track = 2.094
+tyre_width = 0.28
+
+[units.rear_axle]
+position = 8.437
+track = 1.824
+# Ruedas dobles: el borde exterior del par en el ancho de la vista trasera
+# (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "p. 2, plano acotado del chasis (en mm): vista lateral, de adelante hacia atrás, «*100», «2387», «5950», «3278» y «*72», y largo total «11787», que abarca también las partes marcadas con asterisco; vista frontal, ancho «2515»; vista trasera, ancho «2464»"
+variant = { OtherMarket = "O500U 1826/59" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+derived = "Voladizo delantero 100 + 2387 = 2487 mm y voladizo trasero 3278 + 72 = 3350 mm: 2,487 + 5,950 + 3,350 = 11,787 m, el largo total de la vista lateral. Ancho 2,515 m, el mayor de los dos del plano: el de la vista frontal (2515 mm) y el de la vista trasera (2464 mm)"
+
+[[sources]]
+document = "Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "p. 2, plano acotado del chasis (en mm): vista frontal, vía «2094»; vista trasera, vía «1824» entre los centros de las ruedas dobles"
+variant = { OtherMarket = "O500U 1826/59" }
+fields = ["track"]
+
+[[sources]]
+document = "Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "p. 2, tabla «Chasis»: «Llantas» 7.5 x 22.5 y «Neumáticos» 275 / 80 R 22.5"
+variant = { OtherMarket = "O500U 1826/59" }
+fields = ["steer_axle.tyre_width"]
+derived = "Neumáticos 275/80 R22,5, de 275 mm de sección nominal; 0,28 m redondea hacia arriba ese ancho: un neumático más ancho solo ensancha la huella de las ruedas"
+
+[[sources]]
+document = "Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "p. 2, tabla «Chasis»: «Neumáticos» 275 / 80 R 22.5 · plano acotado del chasis, vista trasera: ruedas dobles, vía «1824» entre sus centros y ancho «2464»"
+variant = { OtherMarket = "O500U 1826/59" }
+fields = ["rear_axle.tyre_width"]
+derived = "El eje trasero lleva ruedas dobles. El par se toma de ancho igual al ancho de la vista trasera menos la vía trasera: 2,464 − 1,824 = 0,640 m (dos neumáticos de 0,275 m y su separación), que pone el borde exterior de la traza a 2,464 / 2 = 1,232 m del eje del bus, el de la vista trasera, y el interior a 1,824 / 2 − 0,640 / 2 = 0,592 m; la traza real queda igual o por dentro de esa"
+
+[[sources]]
+document = "Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "p. 2, plano acotado del chasis, planta: círculos de giro «Ø 24,8 m», que traza la esquina delantera, y «Ø 21,0 m», que traza el neumático, sin decir en qué punto de él; ruedas delanteras dibujadas a 42° la interior y a 34° la exterior · p. 1: eje delantero MB VO 4/39 CL 7,5 y eje trasero MB HO 4/08 DCL-11,5 · p. 2, tabla «Chasis»: «Caja de Dirección» ZF 8098"
+variant = { OtherMarket = "O500U 1826/59" }
+fields = ["max_steer"]
+derived = "La planta da dos círculos de giro: el de la esquina delantera, Ø 24,8 m (R = 12,4 m, entre paredes), y el del neumático, Ø 21,0 m (R = 10,5 m), que no dice en qué punto del neumático se mide; se lee en su centro, la lectura que gira más abierto. Del círculo del neumático, δ = atan(L / (√(10,5² − L²) − d)) = 38,041°, con L = 5,950 m (entre ejes) y d = 2,094 / 2 = 1,047 m (del centro del eje al centro del neumático delantero). Con ese ángulo la esquina delantera exterior, 2,487 m delante del eje delantero y a 2,515 / 2 = 1,2575 m del eje del bus, pasaría a 12,236 m, por dentro del círculo entre paredes publicado: manda ese círculo, que da el ángulo menor. A giro máximo el eje trasero gira con radio √(12,4² − (5,950 + 2,487)²) − 1,2575 = 7,8297 m y δ = atan(5,950 / 7,8297) = 37,232°, que la ficha guarda redondeado hacia abajo, 0,64982 rad: la esquina pasa a 12,4001 m, del lado de afuera del círculo. El centro del neumático delantero exterior pasa entonces a √(5,950² + (7,8297 + 1,047)²) = 10,686 m, por fuera de los 10,5 m del círculo del neumático. Las ruedas dibujadas a 42° y 34° dan un ángulo equivalente de Ackermann, cot δ = (cot 42° + cot 34°) / 2, de 37,64°, coherente con ese. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "p. 2, plano acotado del chasis: el plano no acota esquinas biseladas"
+variant = { OtherMarket = "O500U 1826/59" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

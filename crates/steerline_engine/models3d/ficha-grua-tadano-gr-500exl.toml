@@ -1,0 +1,21 @@
+# Tadano GR-500EXL: ficha de forma del modelo 3D con pluma telescópica en posición de transporte.
+vehicles = ["ficha-grua-tadano-gr-500exl"]
+style = "grua"
+
+[colors]
+# Azul Tadano (Tadano Blue) oficial suavizado y desaturado para ilustración técnica Gouraud.
+paint = [35, 110, 175]
+paint_note = "color de catálogo del modelo: azul Tadano corporativo suavizado para dibujo técnico con aristas negras nítidas"
+# Gris carbón oscuro para chasis portador, estabilizadores, neumáticos y contrapeso.
+trim = [55, 58, 64]
+# Vidrio azulado claro para la cabina panorámica de la grúa.
+glass = [172, 194, 210]
+# Cromo / plata para vástagos de cilindro de elevación, cables de elevación y peldaños.
+chrome = [218, 222, 226]
+# Ópticas delanteras.
+headlamp = [240, 244, 248]
+# Pilotos traseros.
+taillamp = [204, 60, 60]
+
+[grua]
+boom_sections = 5

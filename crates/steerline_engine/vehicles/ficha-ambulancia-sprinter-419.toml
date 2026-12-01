@@ -1,0 +1,58 @@
+id = "ficha-ambulancia-sprinter-419"
+name = "Mercedes-Benz Sprinter 419 CDI · Ambulancia L3H2 (Internacional)"
+class = "Ambulancia"
+max_steer = 0.72421
+silueta = "camion"
+
+[[units]]
+length = 6.967
+width = 2.020
+height = { metres = 2.960, basis = "published", document = "Mercedes-Benz Argentina · Sprinter Furgón, ficha técnica", locator = "p. 2, Dimensiones exteriores, Sprinter 414 CDI con techo elevado y distancia entre ejes de 4325 mm, 4,1 t: «Alto Max» 2806 – 2808 mm (3,5 t y 5 t: 2803 – 2807 mm; techo normal 2418 – 2518 mm)", derived = "Alto máximo del furgón de techo elevado, 2,808 m (el mayor de la ficha para esa batalla), más 0,152 m de la barra de balizas delantera sobre el techo: 2,960 m. El techo es el del furgón de serie; la barra es un supuesto del carrozado sanitario. La ficha da el alto con neumáticos 225/75 R16, más altos que los 235/65 R16 del 419 CDI: el lado seguro." }
+front_overhang = 1.021
+rear_overhang = 1.621
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.021
+track = 1.734
+tyre_width = 0.235
+
+[units.rear_axle]
+position = 5.346
+track = 1.759
+tyre_width = 0.235
+
+[[sources]]
+document = "Mercedes-Benz AG · Lista de precios Sprinter (Kastenwagen, Tourer y Fahrgestelle), vigente desde el 2 de septiembre de 2019 · Mercedes-Benz Argentina, Sprinter Furgón, ficha técnica"
+locator = "lista de precios, p. 14, Sprinter Kastenwagen Lang A3 con tracción trasera: batalla 4325 mm y largo 6967 mm en la vista lateral acotada; 419 CDI de 4,1 t y 140 kW · ficha técnica de Argentina, p. 2: «Distancia entre ejes» 4325 mm y «Largo» 6967 mm (con peldaño 7123 mm)"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "wheelbase", "corner_chamfer"]
+derived = "Furgón largo L3 de techo alto con tracción trasera, base del furgón sanitario: batalla 4,325 m y largo 6,967 m. Se emplea el rectángulo exterior sin chaflán."
+
+[[sources]]
+document = "Mercedes-Benz Vans · Body and Equipment Guideline Sprinter BM907, edición 2025-6 (EE. UU.) · Mercedes-Benz Argentina, Sprinter Furgón, ficha técnica"
+locator = "guía para carroceros, p. 63, tabla de dimensiones permitidas, f: ancho del vehículo sin espejos ni carrocería 2019 mm; p. 394, cotas de instalación del furgón de 4,1 a 5,0 t con batalla 4325 mm (A3): voladizo trasero 1621 mm; p. 302, largo A3 6967 mm con batalla 4325 mm · ficha técnica de Argentina, p. 2: «Ancho» 2020 mm, 2345 mm con espejos"
+variant = { OtherMarket = "Internacional" }
+fields = ["width", "front_overhang", "rear_overhang"]
+derived = "Ancho sin espejos: 2,019 m en la guía para carroceros y 2,020 m en la ficha de Argentina; se toma el mayor, 2,020 m. Voladizo trasero 1,621 m (guía para carroceros) y largo 6,967 m con batalla 4,325 m: voladizo delantero 6,967 − 4,325 − 1,621 = 1,021 m."
+
+[[sources]]
+document = "Mercedes-Benz AG · Zulässige Rad-/Reifenkombinationen für den Mercedes-Benz Sprinter in EU28/EFTA (Baureihe 907 und 910), estado 02/2024"
+locator = "p. 1, tracción trasera: rodado simple hasta 4,1 t y gemelo en 5,5 t; p. 4, «Heckantriebsfahrzeuge mit Einzelbereifung», 419 CDI de hasta 4,1 t: 235/65 R16 C 118/116R en llanta 6,5J × 16 ET 54 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["tyre_width"]
+derived = "El 419 CDI de 4,1 t con tracción trasera lleva rodado simple 235/65 R16 C en los dos ejes: ancho nominal 0,235 m. El rodado gemelo es de las versiones de mayor peso."
+
+[[sources]]
+document = "Mercedes-Benz USA · Sprinter Panel Van 907.645.13, dibujo 2D A3LH2 / RWD 4x2 / 170 (2500 Cargo 170 HR), 13.09.2018"
+locator = "dibujo de Mercedes-Benz USA para el Sprinter 907 del mercado de EE. UU. Es equivalente al 419 CDI: misma serie 907 con tracción trasera 4x2, batalla de 170 in = 4325 mm, techo alto, ruedas simples y 9050 lb (4,1 t) de peso bruto; el 419 CDI de Europa difiere en el neumático (235/65 R16 en vez de 245/75 R16 de EE. UU.) y se toman los bordes exteriores de las ruedas del dibujo. Vista frontal: vía 67 in y ancho sobre neumáticos 77 in; vista trasera: vía 68 in y ancho sobre neumáticos 78 in (cotas en pulgadas enteras; el dibujo declara una tolerancia de hasta ±3 %)"
+variant = { OtherMarket = "Internacional" }
+fields = ["track"]
+derived = "El dibujo da el ancho sobre neumáticos de cada eje: 77 in adelante y 78 in atrás, es decir 0,9779 y 0,9906 m de borde exterior al eje (las vías de 67 y 68 in, 1,702 y 1,727 m, más los 10 in de sección del 245/75 R16, dan lo mismo). Las cotas están redondeadas a la pulgada: se suma media pulgada al ancho para quedar del lado seguro (borde a 0,9843 m adelante y 0,9970 m atrás, dentro del semiancho de 1,010 m) y, con el neumático de 0,235 m, la vía queda en 2 × 0,9843 − 0,235 = 1,734 m adelante y 2 × 0,9970 − 0,235 = 1,759 m atrás."
+
+[[sources]]
+document = "Mercedes-Benz AG · Lista de precios Sprinter (Kastenwagen, Tourer y Fahrgestelle), vigente desde el 2 de septiembre de 2019, Maße und Gewichte"
+locator = "p. 81, Kastenwagen Lang mit 4.325 mm Radstand, Hochdach, 4.100 kg: Wendekreis Ø 15,3–16,1 m | Spurkreis Ø 14,4–15,3 m; p. 82, Tourer Lang, solo con tracción trasera: Wendekreis 15,3 m | Spurkreis 14,4 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Con tracción trasera el furgón de 4325 mm de batalla gira en un Spurkreis (círculo de huella) de 14,4 m y un Wendekreis (entre paredes) de 15,3 m: el Tourer Lang, que solo se vende con tracción trasera, publica esos valores, y el extremo mayor del rango del Kastenwagen (16,1 y 15,3 m) es el de la tracción integral. La lista no dice dónde se mide el Spurkreis; la norma alemana lo toma en el punto de apoyo de la rueda exterior, que además es la lectura que gira más abierto: el centro del neumático delantero exterior en R = 7,200 m. Centro de la rueda a 1,734 / 2 = 0,867 m del eje longitudinal: radio del eje trasero sqrt(7,200² − 4,325²) − 0,867 = 4,8894 m; ángulo equivalente δ = atan(4,325 / 4,8894) = 0,724218 rad (41,49°), redondeado hacia abajo a 0,72421 rad. El borde exterior del neumático pasa a 7,2943 m y la esquina delantera exterior del rectángulo a 7,962 m, por fuera del radio entre paredes de 7,650 m (lado seguro). Leído sobre el borde exterior del neumático, el ángulo sería 0,73631 rad: 0,7° más cerrado."

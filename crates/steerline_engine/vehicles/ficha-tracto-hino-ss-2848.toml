@@ -1,0 +1,51 @@
+id = "ficha-tracto-hino-ss-2848"
+name = "Hino 700 SS 2848 6×4 · batalla 3,988 m (Australia)"
+class = "Tractocamión"
+max_steer = 0.6426440243871097
+silueta = "semirremolque"
+
+[[units]]
+length = 6.885
+width = 2.490
+height = { metres = 3.015, basis = "published", document = "Hino Australia · 700 Series SS 2848, ficha técnica HS700SS2848-0526", locator = "p. 4, Dimensions, Overall height (OH) 3,015 mm, columna SS 2848 AMT AIR 3988 (techo estándar; el techo alto HR mide 3,720 mm)" }
+front_overhang = 1.400
+rear_overhang = 1.497
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.400
+track = 2.050
+tyre_width = 0.295
+
+[units.rear_axle]
+position = 5.388
+track = 1.855
+tyre_width = 0.615
+
+[[sources]]
+document = "Hino Australia · 700 Series SS 2848, ficha técnica HS700SS2848-0526"
+locator = "p. 4, Dimensions, columna SS 2848 AMT AIR 3988: Wheelbase (WB) 3,988, Overall length (OL) 6,885, Cab Width (CW) 2,490, Front Overhang (FOH) 1,400, Front Track (FT) 2,050, Rear Track (RT) 1,855"
+variant = { OtherMarket = "Australia" }
+fields = ["length", "width", "wheelbase", "front_overhang", "steer_axle.track", "rear_axle.track", "corner_chamfer"]
+derived = "El ancho es el de la cabina (2,490 m), el mayor de la ficha: las ruedas traseras miden 2,470 m por fuera. La batalla va del eje delantero al centro del tándem, como la acota la ficha. La planta de cálculo es un rectángulo sin espejos (chaflán 0), su forma más ancha."
+
+[[sources]]
+document = "Hino Australia · 700 Series SS 2848, ficha técnica HS700SS2848-0526"
+locator = "p. 4, Dimensions, Overall length (OL) 6,885, Front Overhang (FOH) 1,400, Wheelbase (WB) 3,988 y Rear Overhang (ROH) 835, y su vista lateral"
+variant = { OtherMarket = "Australia" }
+fields = ["rear_overhang"]
+derived = "Desde el centro del tándem: 6,885 − 1,400 − 3,988 = 1,497 m, el largo total publicado. La cota ROH de 835 mm parte del último eje; la diferencia, 1,497 − 0,835 = 0,662 m, es la mitad de la separación entre los ejes traseros (1,324 m), que solo se usa para dibujarlos."
+
+[[sources]]
+document = "Hino Australia · 700 Series SS 2848, ficha técnica HS700SS2848-0526"
+locator = "p. 3, Wheels & Tyres, Front 295/80R22.5, Rear 11R22.5; p. 4, Dimensions, Over All Width Rear Tyres (OAWRT) 2,470 y Rear Track (RT) 1,855"
+variant = { OtherMarket = "Australia" }
+fields = ["steer_axle.tyre_width", "rear_axle.tyre_width"]
+derived = "Neumáticos simples delante, de 295 mm de sección nominal. Detrás, ruedas gemelas: el par de cada lado se representa por una huella efectiva de ancho total sobre las ruedas traseras − vía trasera = 2,470 − 1,855 = 0,615 m, cuyo borde exterior queda en el publicado (1,235 m del eje)."
+
+[[sources]]
+document = "Hino Australia · 700 Series SS 2848, ficha técnica HS700SS2848-0526"
+locator = "p. 4, Dimensions, Turning Circle: diámetro entre bordillos 15,0 m (Kerb to Kerb 15,000) y diámetro entre paredes 16,8 m (Wall to Wall 16,800); p. 3, Steering, Steering Angle: Inside 49°, Outside 34°"
+variant = { OtherMarket = "Australia" }
+fields = ["max_steer"]
+derived = "Dos radios publicados: 7,500 m entre bordillos y 8,400 m entre paredes. La ficha no dice en qué punto del neumático mide el primero: se lee en el centro de la huella del neumático delantero exterior, a 2,050 / 2 = 1,0250 m del eje, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto. Con él, el eje trasero gira con radio 5,3268 m y δ = atan(3,988 / 5,3268) = 36,8208 grados. Con el radio entre paredes, la esquina delantera exterior de la planta rectangular, a 1,245 m del eje y 5,388 m por delante del eje trasero, pasaría justo por 8,400 m con el eje trasero a 5,1992 m: δ = atan(3,988 / 5,1992) = 37,4883 grados. Rige el menor: el borde exterior de la rueda pasa a 7,625 m y la esquina a 8,4982 m, por fuera de los 8,400 m entre paredes. La ficha da 49 grados de giro a la rueda interior y 34 a la exterior: su ángulo equivalente sería mayor; el del modelo gira más abierto."

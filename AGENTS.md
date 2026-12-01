@@ -1,0 +1,119 @@
+# AGENTS.md
+
+Instructions for AI coding agents that work in this repository. People should start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## The project
+
+Steerline is a native swept-path plugin for Open CAD Studio (OCS). It draws the area a vehicle sweeps as it turns, computed from the vehicle's real dimensions.
+
+- **`crates/steerline_engine`** holds:
+  - the geometry;
+  - the vehicle library (`vehicles/*.toml`);
+  - the 2D views;
+  - the 3D models, built from the shape sheets in `models3d/*.toml`.
+- **`crates/steerline_plugin`** holds:
+  - the OCS commands, dialogs and ribbon;
+  - the interface text, in `locales/es-ES/steerline.ftl` and `locales/en-US/steerline.ftl`.
+- **Versions:**
+  - the plugin is built for OCS 2026.48, plugin API 33;
+  - `plugin.toml` holds the plugin id, `cl.steerline`, and its `api_version`;
+  - Rust is pinned in `rust-toolchain.toml`.
+- **The user guide,** in Spanish, is `docs/guia.md`.
+
+## Before you finish
+
+Run these from the repository root. All three must pass:
+
+```text
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+## Vehicle data
+
+`docs/contributing/vehicle-prompt.md` is the specification of a vehicle file. In short:
+
+- **Sources.** Every value is backed by a `[[sources]]` entry, with:
+  - `document`: the maker or publisher, the title, and the edition, date or code;
+  - a `locator` with the page, table, figure or row;
+  - `variant`;
+  - `fields`.
+- **No links.** A source never carries a link, and never names where a copy of the document was found.
+- **Derived values.** A value that is calculated or assumed gives its rule and its calculation in `derived`, in Spanish, with a decimal comma.
+- **Which sources.** Only official documents count: manufacturers' published sheets, manuals, price lists and press technical specifications; published standards and design manuals; government documents. Blogs, reviews, magazines, trade press, forums, Wikipedia, course notes, photos and a dealer's own text do not. The manufacturer's original sheet comes first. A third party's copy counts only when it is the manufacturer's sheet itself, and it is then cited as the manufacturer's sheet.
+- **Photos.** The one exception to photos: a measurement on an image the maker itself published (in its brochure, press kit, sheet or site) is a derived value, whose `derived` names the image, the known dimension used as scale and the rounding to the safe side. A third party's photo does not count.
+- **Nothing invented.** Never invent a value.
+- **The safe side.** Never make a footprint or a height smaller than the real one. Between two possible values, take the larger, or the smaller steering angle.
+- **Heights.** A manufacturer's vehicle takes its height from its own sheet: `basis = "published"`, with the sheet's page or table in `locator`.
+
+To run the library's checks on one file, given by a path from the repository root or a full path:
+
+```text
+STEERLINE_VEHICLE_FILE=<file> cargo test -p steerline_engine --test contributing -- --ignored
+```
+
+## Adding a vehicle to the library
+
+Paths below are inside `crates/steerline_engine/`, except those that start with `crates/` or `docs/`, which are from the repository root.
+
+1. **The file.** Add `vehicles/<id>.toml`, then register it in `src/library.rs`, in one of these arrays:
+   - `BUILTIN_FILES`, for the design vehicles of standards, and three city buses (Yutong E9 and E12, Mercedes-Benz O500U);
+   - `COMMERCIAL_FILES`, for commercial vehicles;
+   - `SPECIAL_FILES`, for machinery and other special vehicles.
+
+   The arrays have a fixed length: raise it by one.
+2. **The English name.** Add it to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`. The Spanish name is the file's `name`. A market that the `market` message of that file does not have yet needs its English name there too.
+3. **The published turning radius.** Add it to `PUBLISHED` in `tests/published_radius.rs`, quoted as the vehicle's `locator` quotes it. Then add it to the list that matches how the sheet measures its radius:
+   - `WALL`, when the wall-to-wall diameter governs: the angle calculated from it is the smaller one;
+   - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outer front corner must pass on it or outside it;
+   - `AT_TYRE_CENTRE`, when the radius is measured at the centre of the outer front tyre's contact (ISO 7457, SAE J695, the Japanese type test), or the sheet does not say where on the tyre, as most kerb-to-kerb and turning-radius figures. Only a sheet that says it measures at the tyre's outer edge, and the design vehicles of the standards, stay out of it.
+
+   If the radius test fails, check the source and the list first. Change `max_steer` only to correct its own calculation, never to make the test pass.
+4. **The drawings.**
+   - Write the vehicle's 3D shape sheet in `models3d/`; its side view is drawn from that 3D model.
+   - `src/plan_view/models.rs` lists the vehicles that have a plan drawing of their own, and `front_group` and `rear_group` in `src/side_view.rs` place the drawn wheels of a double or triple axle. In the side view, only the Unimog keeps a drawing of its own, in `src/side_view/unimog.rs`, until it has a shape sheet.
+5. **The counts.** Update the number of library vehicles in `tests/library.rs`, `src/model_3d.rs` and `src/side_view.rs`.
+6. **The documents.**
+   - Describe the vehicle and its sources in the matching `docs/fuentes-*.md`, or in the matching file under `docs/fichas-*/` when its family already has its sources there.
+   - Add its height to `docs/alturas-vehiculos.md`.
+   - Add its lock-to-lock time to `docs/fuentes-tope-a-tope.md`. A maker's lock-to-lock time also goes in `BY_ID` in `src/lock_to_lock.rs`.
+
+For example, registering a copy of a car under a new id, and changing nothing else, made `cargo test --workspace` fail in these tests:
+- in `src/model_3d.rs`: `catalogue_has_3d_geometry_at_every_documented_height` and `only_sedans_have_a_trunk_step`;
+- in `src/side_view.rs`: `every_library_vehicle_has_drawable_geometry_in_metres`, `the_manufacturer_models_have_their_own_side_view`, `the_single_unit_manufacturer_views_preserve_dimensions_axles_and_vector_detail` and `the_library_side_views_come_from_their_3d_models`;
+- `builtin_ids_are_unique_and_none_is_dropped`, in `tests/library.rs`;
+- `every_builtin_has_its_published_radius_checked`, in `tests/published_radius.rs`;
+- `every_included_vehicle_has_its_english_name`, in `crates/steerline_plugin/src/names.rs`.
+
+Each failure names what is missing. Fill it in from the vehicle's sources; never copy a value from a test's output.
+
+## 3D shape sheets
+
+- **The specification.** `docs/contributing/3d-shape-prompt.md` says how to write a sheet. [`docs/modelos-3d.md`](docs/modelos-3d.md), in Spanish, details the car fields.
+- **The sheets.** They live in `crates/steerline_engine/models3d/`, one per vehicle. `build.rs` includes every file in that folder.
+- **The model.** It stays within the vehicle's length, width and height.
+- **No reference.** A sheet records no reference for its shape: its dimensions come from the vehicle file. Only its `paint_note` names where its colour comes from.
+- **The review.** Check a sheet with `dump_models_3d` and `tools/render_modelos_3d.py`.
+
+## Maintainer tools
+
+Development tools, not part of the plugin. The Python renderers need Python 3 with Pillow (`render_barrido_3d.py` also numpy); each script's header has its usage.
+
+- `crates/steerline_engine/examples/dump_views_2d.rs`, with `tools/render_vistas_2d.py`: writes the aligned plan view and the side view of library vehicles to JSON, and draws review images of them.
+- `crates/steerline_engine/examples/demo_barrido.rs`, with `tools/render_barrido_2d.py`, `tools/render_barrido_3d.py` and `tools/plano_dxf.py`: the pipeline behind the README images. The example drives a vehicle through a list of clicks and writes what the engine computes to JSON; the two renderers animate it over a DXF street plan in 2D and 3D. `plano_dxf.py` is not run on its own: it is the module the renderers import to read the plan (standard library only). The renderers take the plan as an input; no plan is in the repository.
+- `tools/avisos_terceros.py`: writes a release's third-party licence notices, `target/THIRD-PARTY-NOTICES.md` and `target/THIRD-PARTY-NOTICES-rust-std.html`, from the crates the compiled plugin links. Standard library only (Python 3.10 or later). `docs/guia.md` lists what a release package holds.
+
+## Interface text
+
+- **Both languages.** Every string the user sees lives in both `.ftl` files, with the same message ids. Tests check the parity, and flag any user text left in the code.
+- **Short text only.** The interface shows short prompts, errors, labels, option names and the commands list (the «Comandos» dialog). It shows no explanatory messages, notes or summaries.
+- **Decimals.** Spanish text writes decimals with a comma.
+- **Untranslated.** Command names (`STLN …`), layer names (`STEERLINE-…`) and source citations are not translated.
+
+## Repository rules
+
+- **No third-party files or links.** Never add PDFs, photos or other files from manufacturers or other third parties, and never link to them: name the document, its table and page.
+- **Tests.** They use synthetic drawings only.
+- **Scope.** Write about Steerline, Open CAD Studio and the sources you cite, and include no personal data.
+- **Language.** Follow the language of the file you edit. Code comments and `docs/*.md` are mostly in Spanish; the contributor instructions (this file, `CONTRIBUTING.md`, `docs/contributing/`) are in English. Commit messages are in English.

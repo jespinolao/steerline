@@ -1,0 +1,271 @@
+# Toyota C-HR 2024 (segunda generación): ficha de forma del modelo 3D.
+# x en fracciones del largo desde el frente, z en fracciones de la altura
+# total, t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-suv-toyota-chr-2024"]
+style = "crossover"
+doors = 4
+
+[colors]
+# Tonos claros y poco saturados (vista sombreada con aristas negras). El
+# techo bicolor va en el gris oscuro de las molduras.
+paint = [108, 152, 158]
+paint_note = "color de catálogo del modelo: verde azulado oscuro metalizado (Midnight Teal) con techo negro de contraste (pintura bicolor), en un tono claro y suave; el techo va en el gris oscuro de las molduras"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[profile]
+upper = [
+    [0.0, 0.25], [0.004, 0.31], [0.009, 0.38], [0.014, 0.45], [0.018, 0.51],
+    [0.022, 0.55], [0.03, 0.585], [0.045, 0.603], [0.07, 0.622], [0.1, 0.641],
+    [0.134, 0.66], [0.17, 0.676], [0.21, 0.69], [0.25, 0.7], [0.27, 0.705],
+    [0.285, 0.712], [0.3, 0.735], [0.326, 0.783], [0.35, 0.822], [0.373, 0.857],
+    [0.396, 0.89], [0.419, 0.92], [0.442, 0.944], [0.465, 0.962], [0.49, 0.975],
+    [0.52, 0.984], [0.56, 0.992], [0.6, 0.998], [0.645, 1.0], [0.69, 0.996],
+    [0.73, 0.986], [0.76, 0.972], [0.79, 0.953], [0.815, 0.93], [0.84, 0.905],
+    [0.87, 0.876], [0.9, 0.845], [0.925, 0.816], [0.945, 0.795], [0.957, 0.787],
+    [0.965, 0.775], [0.972, 0.745], [0.982, 0.7], [0.992, 0.645], [0.998, 0.6],
+    [1.0, 0.565],
+]
+lower = [
+    [0.0, 0.17], [0.004, 0.158], [0.012, 0.15], [0.03, 0.145], [0.1, 0.14],
+    [0.2, 0.135], [0.32, 0.128], [0.5, 0.123], [0.66, 0.125], [0.75, 0.13],
+    [0.85, 0.145], [0.9, 0.165], [0.93, 0.18], [0.96, 0.2], [0.985, 0.23],
+    [0.995, 0.25], [1.0, 0.27],
+]
+shoulder = [
+    [0.0, 0.215], [0.0075, 0.25], [0.015, 0.31], [0.0225, 0.38], [0.03, 0.44],
+    [0.05, 0.47], [0.08, 0.49], [0.11, 0.505], [0.15, 0.525], [0.22, 0.545],
+    [0.29, 0.575], [0.33, 0.58], [0.4, 0.55], [0.48, 0.51], [0.56, 0.47],
+    [0.62, 0.45], [0.66, 0.47], [0.71, 0.53], [0.76, 0.6], [0.81, 0.64],
+    [0.87, 0.655], [0.93, 0.645], [0.965, 0.615], [0.985, 0.55], [1.0, 0.45],
+]
+belt = [
+    [0.0, 0.4], [0.006, 0.47], [0.015, 0.53], [0.03, 0.575], [0.06, 0.585],
+    [0.1, 0.6], [0.155, 0.615], [0.2, 0.638], [0.25, 0.67], [0.288, 0.697],
+    [0.31, 0.7], [0.35, 0.696], [0.4, 0.693], [0.48, 0.694], [0.56, 0.698],
+    [0.63, 0.704], [0.68, 0.711], [0.715, 0.722], [0.74, 0.736], [0.77, 0.748],
+    [0.82, 0.756], [0.88, 0.762], [0.93, 0.766], [0.955, 0.766], [0.968, 0.745],
+    [0.98, 0.7], [0.99, 0.64], [1.0, 0.56],
+]
+rail = [
+    [0.288, 0.697], [0.3, 0.716], [0.326, 0.762], [0.35, 0.8], [0.373, 0.833],
+    [0.396, 0.864], [0.42, 0.891], [0.445, 0.91], [0.47, 0.923], [0.5, 0.932],
+    [0.55, 0.941], [0.6, 0.945], [0.65, 0.946], [0.7, 0.942], [0.74, 0.934],
+    [0.77, 0.924], [0.8, 0.91], [0.83, 0.89], [0.86, 0.865], [0.89, 0.838],
+    [0.915, 0.813], [0.935, 0.793], [0.95, 0.777], [0.958, 0.766],
+]
+
+[plan]
+belt = [
+    [0.0, 0.666], [0.015, 0.674], [0.03, 0.744], [0.05, 0.823], [0.1, 0.858],
+    [0.15, 0.833], [0.2, 0.836], [0.25, 0.855], [0.29, 0.873], [0.35, 0.889],
+    [0.45, 0.9], [0.55, 0.912], [0.62, 0.905], [0.7, 0.849], [0.77, 0.813],
+    [0.82, 0.824], [0.88, 0.853], [0.93, 0.85], [0.96, 0.848], [1.0, 0.851],
+]
+rail = [
+    [0.288, 0.872], [0.3, 0.844], [0.33, 0.801], [0.36, 0.762], [0.4, 0.724],
+    [0.45, 0.694], [0.5, 0.683], [0.6, 0.678], [0.7, 0.627], [0.76, 0.596],
+    [0.8, 0.596], [0.83, 0.606], [0.86, 0.628], [0.89, 0.668], [0.915, 0.733],
+    [0.94, 0.809], [0.958, 0.847],
+]
+
+[section]
+rocker = 0.88
+tuck = 0.06
+lower_inset = 0.04
+shoulder_crease = true
+crown = 2.0
+arch = 1.06
+arch_lip = 0.0
+
+[wheels]
+rim = "rayos"
+spokes = 10
+
+[mirror]
+x = 0.352
+z = 0.655
+length = 0.046
+height = 0.075
+color = "trim"
+
+[spoiler]
+from = 0.78
+to = 0.83
+lift = 0.815
+top = 0.945
+bottom = 0.932
+color = "trim"
+
+# Techo bicolor: todo lo de arriba entre el parabrisas y la luneta, con los
+# pilares A, en gris oscuro; los vidrios lo pintan encima.
+[[regions]]
+name = "techo"
+color = "trim"
+band = "top"
+x = [0.29, 0.815]
+
+# Vidrios: todos con su burlete oscuro, hundidos bajo la superficie. El
+# borde superior de los laterales y los costados del parabrisas y de la
+# luneta quedan a distancia constante de la línea del borde del techo.
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+band = "side"
+rail_clear = 0.035
+round = 0.05
+frame = 0.035
+side = [
+    [0.30, 0.64], [0.30, 1.05], [0.62, 1.07], [0.66, 0.985], [0.675, 0.94],
+    [0.69, 0.895], [0.705, 0.85], [0.716, 0.815], [0.724, 0.789], [0.7295, 0.767],
+    [0.722, 0.749], [0.712, 0.735], [0.70, 0.725], [0.68, 0.70], [0.62, 0.685],
+    [0.50, 0.68], [0.40, 0.68], [0.33, 0.68],
+]
+
+[[regions]]
+name = "pilar B"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.555, 0.60], [0.575, 0.60], [0.585, 1.05], [0.565, 1.05]]
+
+[[regions]]
+name = "parteluz de la puerta trasera"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.6885, 0.60], [0.6945, 0.60], [0.6965, 1.05], [0.6905, 1.05]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.29, 0.455]
+rail_clear = 0.04
+round = 0.05
+frame = 0.02
+
+[[regions]]
+name = "luneta"
+color = "glass"
+band = "top"
+x = [0.815, 0.935]
+rail_clear = 0.035
+round = 0.05
+frame = 0.02
+
+# Faros finos en lo alto del frente (la «cabeza de martillo»), con su
+# punta hacia atrás sobre el guardabarros.
+[[regions]]
+name = "faros"
+color = "headlamp"
+front = [
+    [0.40, 0.53], [0.48, 0.545], [0.60, 0.558], [0.75, 0.562], [0.90, 0.565],
+    [1.05, 0.566], [1.05, 0.50], [0.90, 0.50], [0.75, 0.503], [0.60, 0.51],
+    [0.48, 0.518],
+]
+side = [
+    [-0.01, 0.566], [0.06, 0.566], [0.11, 0.566], [0.155, 0.566], [0.13, 0.548],
+    [0.10, 0.528], [0.07, 0.51], [0.03, 0.498], [-0.01, 0.498],
+]
+
+# Parrilla grande en gris oscuro con su marco (la «cabeza de martillo»)
+# bajo los faros, y una moldura plateada al pie.
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.025]
+front = [
+    [-0.1, 0.49], [0.40, 0.49], [0.55, 0.40], [0.66, 0.29], [0.66, 0.235],
+    [0.58, 0.215], [-0.1, 0.215],
+]
+stripes = 4
+
+[[regions]]
+name = "moldura de la parrilla"
+color = "chrome"
+x = [0.0, 0.025]
+front = [[-0.1, 0.193], [0.56, 0.193], [0.60, 0.215], [-0.1, 0.215]]
+sharp = true
+
+# Revestimiento negro de los pasos de rueda y del zócalo: sigue al borde de
+# cada paso a 4,5 cm y baja al labio del parachoques delantero y al
+# difusor trasero.
+[[regions]]
+name = "revestimiento inferior"
+color = "trim"
+side = [
+    [-0.1, -0.1], [-0.1, 0.185], [0.06, 0.188], [0.1128, 0.19],
+    [0.1176, 0.2554], [0.1258, 0.3162], [0.1371, 0.3702], [0.1512, 0.4153],
+    [0.1674, 0.4499], [0.1852, 0.4726], [0.2039, 0.4826], [0.2227, 0.4795],
+    [0.241, 0.4634], [0.2582, 0.435], [0.2734, 0.3953], [0.2863, 0.3457],
+    [0.2962, 0.2883], [0.3028, 0.225], [0.4, 0.232], [0.5, 0.238],
+    [0.6, 0.246], [0.7224, 0.252], [0.7286, 0.3019], [0.7369, 0.3477],
+    [0.7472, 0.3882], [0.7591, 0.4225], [0.7724, 0.4497], [0.7868, 0.4691],
+    [0.8018, 0.4803], [0.8171, 0.4829], [0.8324, 0.4769], [0.8472, 0.4624],
+    [0.8612, 0.4398], [0.874, 0.4097], [0.8853, 0.3728], [0.8948, 0.33],
+    [1.1, 0.33], [1.1, -0.1],
+]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.90, 1.0]
+rear = [[-0.1, 0.760], [1.05, 0.760], [1.05, 0.784], [-0.1, 0.784]]
+side = [[0.905, 0.772], [0.94, 0.79], [1.01, 0.79], [1.01, 0.745], [0.94, 0.75]]
+sharp = true
+
+[[regions]]
+name = "reflectores"
+color = "taillamp"
+x = [0.90, 1.0]
+rear = [[0.40, 0.35], [0.55, 0.35], [0.55, 0.38], [0.40, 0.38]]
+side = [[0.975, 0.0], [1.05, 0.0], [1.05, 0.6], [0.975, 0.6]]
+sharp = true
+
+# Costuras: piezas sin color, solo su línea (cierres de puertas, capó y
+# parachoques, manillas), sobre la superficie con un surco de unos milímetros.
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+side = [[0.316, -0.1], [0.563, -0.1], [0.572, 0.80], [0.322, 0.80]]
+
+[[regions]]
+name = "costado trasero"
+band = "lower"
+side = [
+    [0.736, 0.86], [0.734, 0.75], [0.731, 0.68], [0.727, 0.61], [0.723, 0.54],
+    [0.72, 0.47], [0.718, 0.40], [0.72, 0.10], [0.75, -0.10], [1.10, -0.10],
+    [1.10, 0.86],
+]
+
+# Cierre del parachoques delantero con el guardabarros: de la punta trasera
+# del faro al paso de rueda.
+[[regions]]
+name = "parachoques delantero"
+band = "lower"
+side = [
+    [-0.10, -0.10], [0.168, -0.10], [0.168, 0.40], [0.165, 0.47], [0.161, 0.53],
+    [0.158, 0.58], [0.157, 1.10], [-0.10, 1.10],
+]
+
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.266]
+front = [[-0.1, 0.60], [0.40, 0.603], [0.80, 0.612], [1.1, 0.625], [1.1, 1.1], [-0.1, 1.1]]
+
+
+[[regions]]
+name = "manilla delantera"
+side = [[0.525, 0.597], [0.565, 0.597], [0.565, 0.613], [0.525, 0.613]]
+
+[[regions]]
+name = "manilla trasera"
+side = [[0.69, 0.657], [0.725, 0.657], [0.725, 0.672], [0.69, 0.672]]

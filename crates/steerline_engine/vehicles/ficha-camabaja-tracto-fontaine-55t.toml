@@ -1,0 +1,66 @@
+id = "ficha-camabaja-tracto-fontaine-55t"
+name = "Kenworth T880 6×4 + Cama baja Fontaine Magnitude 55H 3 ejes (EE. UU.)"
+class = "Tracto con cama baja"
+max_steer = 0.656704703256165
+silueta = "semirremolque"
+
+[[units]]
+length = 7.658
+width = 2.590
+height = { metres = 3.815, basis = "published", document = "Kenworth Truck Company · Heavy Duty Body Builder Manual (septiembre de 2024)", locator = "p. 16, T880 Standard Hood Daycab, vista lateral: techo de la cabina a 83,8\" sobre el bajo del bastidor y chimenea vertical por encima; p. 55, Table 21, suspensión delantera 20K Taper leaf de 11,9\" sin carga", derived = "El libro acota las alturas desde el bajo del bastidor. Medida a escala en la vista lateral de la p. 16 (la cota de 83,8\" del techo da la escala), la punta de la chimenea queda a 117,1\" del bajo del bastidor. El bastidor queda, sin carga, a 11,9\" de suspensión delantera 20K más 21,2\" de radio del neumático delantero 315/80: 33,1\" del suelo. Altura total: 33,1 + 117,1 = 150,2\" = 3,815 m, la mayor de las lecturas (con la línea de suelo del mismo plano da 3,757 m)." }
+front_overhang = 1.308
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 1.308
+track = 2.120
+tyre_width = 0.315
+
+[units.rear_axle]
+position = 6.308
+track = 1.862
+tyre_width = 0.622
+
+[[units]]
+length = 15.850
+width = 2.591
+height = { metres = 2.032, basis = "published", document = "Fontaine Heavy-Haul · Magnitude 55H, plano de venta 6278 «MAG 55H MBMD 26 54 DUAL KP»", locator = "p. 3, vista lateral: quinta rueda cargada a 50\" nominales (50\" NOMINAL), cama a 22\" y puente trasero a 41\"; el plano no acota la altura total", derived = "Medida a escala en la vista lateral (la cota de 52'-0\" da la escala y la de 22\" la confirma en vertical): el cuello de cisne corre entre 64 y 70\" sobre el suelo y la caja hidráulica montada sobre él llega a 79,6\". Se toma 80\" = 2,032 m, la mayor de las lecturas." }
+front_overhang = 0.381
+rear_overhang = 2.147
+corner_chamfer = 0.0
+towed_from_hitch = 13.322
+
+[units.rear_axle]
+position = 13.703
+track = 1.951
+tyre_width = 0.640
+
+[[sources]]
+document = "Kenworth Truck Company · Heavy Duty Body Builder Manual (septiembre de 2024) y folleto T880 (T880/19)"
+locator = "Heavy Duty Body Builder Manual, p. 16, T880 Standard Hood Daycab: parachoques al eje delantero 48,4\", eje delantero a la espalda de la cabina 74,1\", BBC 122,5\", ancho de la cabina 82,7\", espejos 119,7\"; batalla (WB) y voladizo del bastidor (EOF) a pedido · folleto T880, p. 4, T880 Standard Hood: 48,5\" del parachoques al eje (51,5\" con parachoques de caja) y BBC de 122,6\" (125,6\"), aplicación «Heavy Haul»"
+variant = { OtherMarket = "EE. UU." }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "corner_chamfer"]
+derived = "Tracto T880 de capó estándar y eje delantero retrasado, con el parachoques de caja de los tractos de carga pesada: voladizo delantero de 51,5\" = 1,308 m, el mayor de los dos del folleto (barre más afuera). Kenworth no fija la batalla ni el voladizo del bastidor: la ficha toma una batalla de 5,000 m al centro del tándem y 1,350 m de bastidor detrás de él, que caben bajo el radio de giro de 102\" del cuello de la cama baja (el bastidor y las ruedas del tándem pasan a menos de 1,9 m del pivote). Largo: 1,308 + 5,000 + 1,350 = 7,658 m. Ancho de cálculo 2,590 m (102\"), mayor que los 98,8\" (2,510 m) sobre los neumáticos delanteros del eje de 20K de la tabla 34 y que los 97,8\" (2,484 m) sobre las ruedas traseras; sin espejos ni chaflán. La quinta rueda va sobre el centro del tándem (enganche a 0 m): adelantada, el pivote recorrería un radio mayor y la cama baja se cerraría menos."
+
+[[sources]]
+document = "Kenworth Truck Company · Heavy Duty Body Builder Manual (septiembre de 2024), Axle Track and Tire Width"
+locator = "p. 76, Table 33, Meritor RT46-160 46K Dual con llantas Alcoa 88367 22.5X8.25 y neumáticos 11R22.5 (4-4): Track 73.3\", Overall Width 97.8\"; Table 34, Meritor MFS20 Std Track 20K: Track 82.6\" a 86.5\" con 425/65R22.5"
+variant = { OtherMarket = "EE. UU." }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Tándem Meritor de 46K con ruedas gemelas: vía de 73,3\" = 1,862 m entre los centros de cada par y 97,8\" = 2,484 m por fuera; el par de cada lado es una huella de 97,8 − 73,3 = 24,5\" = 0,622 m. Eje delantero Meritor MFS20 de 20K y vía estándar con neumáticos 315/80 de 0,315 m de sección: vía de 2,120 m (83,5\"), dentro del rango de 82,6 a 86,5\" que da la tabla 34 para el eje de 20K; su borde exterior queda a (2,120 + 0,315) / 2 = 1,2175 m del eje."
+
+[[sources]]
+document = "Kenworth Truck Company · Heavy Duty Body Builder Manual (2019) y Heavy Duty Body Builder Manual (septiembre de 2024)"
+locator = "manual de 2019, p. 3-2, Table 3-2 «Turning Radius», T880 con «Dual Gears HD94 or THP60», «Meritor MFS20 Standard Track / Dana Spicer D2000 20K Standard Track», «315/80R22.5» y «Tandem 52” Axle Spacing»: Wheel Base (in.) 193, Turning Radius (ft) 28.6; Wheel Base (in.) 201, Turning Radius (ft) 29.7; p. 3-28, Table 3-5 «Rear Suspension Options»: «AG460 Tandem» 46K, Axle Spacing «54”» · manual de septiembre de 2024, p. 60, Table 25 «AG460 Rear Suspension Options»: «AG460 Tandem» 46K, «54”»"
+variant = { OtherMarket = "EE. UU." }
+fields = ["max_steer"]
+derived = "La tabla da el radio de giro por batalla sin decir dónde se mide: se lee al centro del neumático delantero exterior, la lectura que gira más abierto. La batalla de la ficha, 5,000 m (196,85\"), queda entre las filas de 193\" (28,6 ft) y 201\" (29,7 ft); se toma la de 201\", la que gira más abierto: R = 29,7 ft = 9,05256 m. La tabla es para un tándem de 52\" y el de la ficha, un AG460, va a 54\" (Table 3-5 del manual de 2019 y Table 25 del de 2024), que gira algo más abierto: la fila de 201\" cubre en parte esa diferencia. A giro máximo el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con L = 5,000 m (entre ejes) y d = 2,120 / 2 = 1,060 m (del centro del eje al centro del neumático delantero): √(9,05256² − 5,000²) − 1,060 = 6,4864 m y δ = atan(5,000 / 6,4864) = 37,626° = 0,656705 rad. Las ruedas delanteras giran 42,66° la interior y 33,53° la exterior, y el borde exterior de la rueda delantera exterior pasa a 9,184 m. El modelo nunca gira más cerrado que lo publicado."
+
+[[sources]]
+document = "Fontaine Heavy-Haul · Magnitude 55H FLD Air Tridem: ficha del modelo, hoja de especificaciones y plano de venta 6278 «MAG 55H MBMD 26 54 DUAL KP»"
+locator = "ficha del modelo (Magnitude 55, Flat Level Deck, 3+1 Fixed Tridem): cama de 26' a 22\" con 6\" de despeje, cuello de 11' 11\" con radio de giro de 102\", ejes a 54,5\", neumáticos 275/70R22.5 · hoja de especificaciones: «Length (Trailer Only): 52 feet 0 inches (with standard deck length and axle spread)», ancho 8' 6\" · plano 6278, p. 3: 52'-0\" = 11'-11\" + 26'-0\" + 14'-1\", 48'-3\" del pivote de 102\" al último eje, ejes a 54 1/2\", ancho 8'-6\""
+variant = { OtherMarket = "EE. UU." }
+fields = ["length", "width", "front_overhang", "rear_overhang", "towed_from_hitch", "track", "tyre_width"]
+derived = "Cama baja de cuello hidráulico desmontable con la cama estándar de 26 pies y ejes a 54,5\": largo 52'-0\" = 15,850 m y ancho 8'-6\" = 2,591 m sobre las ruedas. El pivote de 102\" queda a 48'-3\" = 14,707 m del último eje; el trídem tiene su centro 54,5\" antes: 48'-3\" − 54,5\" = 524,5\" = 13,322 m del pivote al eje equivalente. Los 52'-0\" − 48'-3\" = 45\" restantes se reparten, medidos a escala en el plano, en 15\" = 0,381 m del frente del cuello al pivote y 30\" del último eje a la cola: voladizo trasero de 54,5 + 30 = 84,5\" = 2,147 m desde el eje equivalente (15,850 − 0,381 − 13,322). Ruedas gemelas 275/70 de 0,640 m por par con vía de 1,951 m: 1,951 + 0,640 = 2,591 m, el ancho del puente."

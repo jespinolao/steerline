@@ -1,0 +1,5227 @@
+//! Cambios a una trayectoria ya dibujada: volver a dibujarla, mover sus
+//! puntos, cambiar su vehículo y borrarla.
+//!
+//! Un paso de un comando interactivo no tiene el dibujo a mano. Por eso los
+//! comandos de este módulo solo eligen (la trayectoria, un punto, una
+//! posición) sobre las trayectorias que `Catalog` leyó en `dispatch`, y
+//! dejan lo que hay que escribir como un `Change` en el buzón; `apply` lo
+//! escribe cuando llega `STLN TERMINAR <n>`.
+use std::collections::HashMap;
+
+use codec::xdata::{ExtendedDataRecord, XDataValue};
+use codec::Handle;
+use ocs_plugin_api::dialog::{DialogActionResponse, DialogDef, DialogEvent, DialogResponse};
+use ocs_plugin_api::host::{CommandStep, InteractiveCommand, PreviewWire};
+use steerline_engine::free::{FreeSteer, Steering, NOT_REACHABLE};
+use steerline_engine::model_3d::VehicleModel;
+use steerline_engine::path::{length, Click, Solved};
+use steerline_engine::simulation::SimulationOptions;
+use steerline_engine::speed::{speed_profile_capped, SpeedProfile};
+use steerline_engine::vehicle::{RearSteering, Unit};
+use steerline_engine::Vehicle;
+
+use crate::doc::Doc;
+use crate::draw::{self, XDATA_APP};
+use crate::geometry::{
+    self, settle_from, Geometry, Settled, Simulation, PREVIEW_REACH, WARNING_COLOR,
+};
+use crate::mailbox::Ticket;
+use crate::select_dialog::{Answer, SelectVehicleDialog};
+use crate::stamp;
+use crate::store::{self, Trajectory};
+use crate::template::{
+    entry_length, exit_length, template_center, template_clicks, template_labels, Template,
+};
+
+/// Por qué no se simula una plantilla.
+pub fn template_not_simulated() -> String {
+    tr!("edit", "template-not-simulated")
+}
+
+/// Por qué no se simula una trayectoria con marcha atrás.
+pub fn reverse_not_simulated() -> String {
+    tr!("edit", "reverse-not-simulated")
+}
+
+/// Etiqueta del paso de deshacer de cada escritura de Steerline.
+pub const UNDO_LABEL: &str = "Steerline";
+
+/// Vuelve a dibujar `t`: dibuja su huella de nuevo (y su simulación, si
+/// tiene), guarda el registro con el mismo id y las entidades nuevas, que
+/// devuelve, y solo entonces borra las entidades que guardaba (las que aún
+/// llevan su id). Avisa las entidades anteriores que OCS no quitó. No abre
+/// un paso de deshacer: lo abre quien la llama.
+///
+/// Si algo falla, el dibujo queda como estaba: se quitan las entidades que
+/// alcanzó a agregar y no se toca el registro ni las entidades anteriores.
+pub fn redraw<D: Doc + ?Sized>(doc: &mut D, t: &Trajectory) -> Result<Trajectory, String> {
+    draw_trajectory(doc, t).map(|(drawn, _, _)| drawn)
+}
+
+/// `redraw`, que devuelve también la simulación y el perfil de velocidad
+/// que dibujó.
+fn draw_trajectory<D: Doc + ?Sized>(
+    doc: &mut D,
+    t: &Trajectory,
+) -> Result<(Trajectory, Option<Simulation>, Option<SpeedProfile>), String> {
+    t.vehicle.validate().map_err(|e| {
+        tr!(
+            "edit",
+            "invalid-vehicle-of-path",
+            vehicle = t.vehicle.id.as_str(),
+            path = t.id.as_str(),
+            reason = crate::engine_text::vehicle_error(&e)
+        )
+    })?;
+    if let Some((i, travel)) =
+        geometry::first_too_long_from(&t.vehicle, t.start, t.start_steer(), &t.steps(), &t.trails)
+    {
+        return Err(tr!(
+            "edit",
+            "segment-too-long-in-path",
+            path = t.id.as_str(),
+            point = t.click_number(i),
+            travel = crate::i18n::fixed(travel, 0)
+        ));
+    }
+    // El estilo del dibujo se lee cada vez: sin él, todo va por capa.
+    let style = crate::style::for_drawing(doc);
+    let every = style.silhouettes_every;
+    let geometry = Geometry::with_silhouettes_every(t, every);
+    // Una simulación con marcha atrás (un registro dañado: Simular no la
+    // escribe y rehacer la trayectoria la borra) no impide dibujarla: se
+    // quita, como un perfil que no se puede calcular.
+    let dropped_simulation = t.simulation.is_some() && t.has_reverse();
+    let simulation = match &t.simulation {
+        Some(_) if dropped_simulation => None,
+        Some(settings) => Some(Simulation::with_silhouettes_every(t, settings, every)?),
+        None => None,
+    };
+    // Un perfil que no se puede calcular no impide dibujar la trayectoria:
+    // se quita.
+    let speeds = t.profile.as_ref().and_then(|profile| {
+        let caps = crate::geometry::stopped_turn_caps(t, &profile.settings);
+        speed_profile_capped(&geometry.path, &profile.settings, &caps).ok()
+    });
+    let dropped_profile = t.profile.is_some() && speeds.is_none();
+    draw::ensure_layers(doc);
+
+    let old: Vec<Handle> = t
+        .entities
+        .iter()
+        .map(|&h| Handle::new(h))
+        .filter(|&h| {
+            doc.document()
+                .get_entity(h)
+                .and_then(store::id_of)
+                .as_deref()
+                == Some(t.id.as_str())
+        })
+        .collect();
+
+    let front_wheels = draw::front_wheel_traces(&t.vehicle);
+    let entities = draw::styled_entities(
+        &geometry.sweep,
+        &geometry.plans,
+        &geometry.polylines,
+        &geometry.arrows,
+        &t.id,
+        1.0 / t.meters_per_unit,
+        &draw::Look {
+            style: &style,
+            front_wheels: &front_wheels,
+        },
+    );
+    let mut entities = entities;
+    if let Some(at) = t.stamp {
+        entities.extend(stamp::stamp_entities(
+            &t.vehicle,
+            stamp::stamp_settings(t).as_ref(),
+            (at.x, at.y),
+            &t.id,
+            1.0 / t.meters_per_unit,
+        ));
+    }
+    if let Some(template) = &t.template {
+        entities.extend(template_labels(
+            &t.vehicle,
+            template,
+            template_center(&t.vehicle, t.start, template),
+            &geometry.sweep,
+            &geometry.frames,
+            &t.id,
+            1.0 / t.meters_per_unit,
+        ));
+    }
+    if let Some(simulation) = &simulation {
+        entities.extend(draw::simulation_entities(
+            simulation,
+            &t.id,
+            1.0 / t.meters_per_unit,
+            &style.simulation,
+        ));
+    }
+    if let (Some(profile), Some(speeds)) = (&t.profile, &speeds) {
+        entities.extend(crate::profile::profile_entities(
+            profile,
+            speeds,
+            &geometry.path,
+            &crate::names::localized(&t.vehicle),
+            &t.id,
+            1.0 / t.meters_per_unit,
+        ));
+    }
+    // Los modelos 3D van en las posturas de las plantas (las de la
+    // simulación, si la hay), sin las de «Siluetas cada X m», y no pasan de
+    // `draw::MAX_MODEL_MESHES` mallas.
+    if t.model_3d {
+        let model = VehicleModel::new(&t.vehicle).ok_or_else(missing_height)?;
+        let scale = 1.0 / t.meters_per_unit;
+        draw::ensure_model_layer(doc);
+        let plans: Vec<&geometry::PositionedPlan> = match &simulation {
+            Some(simulation) => simulation.stretches.iter().flat_map(|s| &s.plans).collect(),
+            None => geometry.plans.iter().collect(),
+        };
+        let (poses, _) = draw::model_poses(plans, model.meshes_per_pose());
+        entities.extend(draw::model_entities(&model, &poses, &t.id, scale));
+    }
+    let count = entities.len();
+    let handles: Vec<Handle> = doc
+        .add_entities(entities)
+        .into_iter()
+        .filter(|h| !h.is_null())
+        .collect();
+    if handles.is_empty() || handles.len() != count {
+        let left = remove_all(doc, &handles);
+        return Err(format!(
+            "{}{}",
+            tr!(
+                "edit",
+                "not-all-added",
+                added = handles.len(),
+                count = count
+            ),
+            left_behind(left)
+        ));
+    }
+    // Registra la aplicación STEERLINE en la tabla APPID (sin ella, la XDATA
+    // se pierde al guardar el DWG): basta escribir el registro en una entidad.
+    let mut tag = ExtendedDataRecord::new(XDATA_APP);
+    tag.add_value(XDataValue::String(t.id.clone()));
+    if !handles.iter().any(|&h| doc.write_record(h, tag.clone())) {
+        doc.push_error(&tr!("edit", "appid-not-registered"));
+    }
+
+    // Se escribe siempre en el formato de este Steerline.
+    let drawn = Trajectory {
+        version: store::FORMAT_VERSION,
+        entities: handles.iter().map(Handle::value).collect(),
+        profile: if dropped_profile { None } else { t.profile },
+        simulation: if dropped_simulation {
+            None
+        } else {
+            t.simulation
+        },
+        ..t.clone()
+    };
+    if let Err(error) = store::save(doc, &drawn) {
+        let left = remove_all(doc, &handles);
+        return Err(format!(
+            "{}{}",
+            tr!(
+                "edit",
+                "path-not-saved",
+                path = t.id.as_str(),
+                error = error
+            ),
+            left_behind(left)
+        ));
+    }
+    // El registro ya nombra las entidades nuevas: recién ahora se quitan las
+    // anteriores.
+    let refused = remove_all(doc, &old);
+    if refused > 0 {
+        doc.push_error(&tr!(
+            "edit",
+            "old-entities-left",
+            refused = refused,
+            count = old.len(),
+            path = t.id.as_str()
+        ));
+    }
+    Ok((drawn, simulation, speeds))
+}
+
+/// Quita `handles` del dibujo; devuelve cuántas OCS no quitó.
+fn remove_all<D: Doc + ?Sized>(doc: &mut D, handles: &[Handle]) -> usize {
+    handles
+        .iter()
+        .filter(|&&handle| !doc.remove_entity(handle))
+        .count()
+}
+
+/// Lo que se agrega a un error cuando OCS no quitó `left` entidades que
+/// Steerline alcanzó a agregar.
+fn left_behind(left: usize) -> String {
+    if left == 0 {
+        String::new()
+    } else {
+        format!(" {}", tr!("edit", "added-entities-left", left = left))
+    }
+}
+
+/// Lo que un comando de Steerline deja en el buzón para escribir en el dibujo.
+// Un solo `Change` vive a la vez (en el buzón): no vale la pena encajonarlo.
+#[allow(clippy::large_enum_variant)]
+#[derive(Debug, Clone)]
+pub enum Change {
+    /// Una trayectoria nueva: toma el primer id libre al escribirse.
+    New(Trajectory),
+    /// Rehace la trayectoria guardada `before` como `after`, con el mismo id.
+    Redo {
+        before: Trajectory,
+        after: Trajectory,
+    },
+    /// Quita la trayectoria guardada: sus entidades y su registro.
+    Delete(Trajectory),
+    /// Rehace la trayectoria guardada sin su último tramo.
+    RemoveLast(Trajectory),
+    /// Alterna las mallas sobre el resultado que ya tiene la trayectoria.
+    ToggleModel(Trajectory),
+    /// Pone (o mueve) la ficha de la trayectoria guardada `before` en `at`
+    /// (metros) y la rehace con ella.
+    Stamp { before: Trajectory, at: Click },
+    /// Simula la trayectoria guardada `before` con `settings` y la rehace
+    /// con su simulación (la que tenía se reemplaza).
+    Simulate {
+        before: Trajectory,
+        settings: FreeSteer,
+        options: SimulationOptions,
+    },
+    /// Pone (o reemplaza) el perfil de velocidad de la trayectoria guardada
+    /// `before` y la rehace con él.
+    Profile {
+        before: Trajectory,
+        profile: crate::profile::Profile,
+    },
+    /// Lo que se aceptó en el cuadro «Configuración de Steerline»
+    /// (`STLN CONFIGURACION` y `STLN ESTILO`): las unidades de las
+    /// trayectorias nuevas, la norma de la fricción lateral y el estilo del
+    /// dibujo (`None`: como están). Se escribe solo lo que cambia: las
+    /// unidades y la norma no redibujan nada (cada simulación y cada perfil
+    /// guardan la suya); un estilo nuevo se guarda y redibuja todas las
+    /// trayectorias del dibujo.
+    Settings {
+        units: Option<crate::units::Choice>,
+        standard: Option<steerline_engine::side_friction::Standard>,
+        style: Option<crate::style::Style>,
+    },
+}
+
+/// Escribe `change` en el dibujo, en un solo paso de deshacer. Si la
+/// trayectoria que cambia ya no es la que se eligió (su registro cambió o
+/// ya no está), no escribe nada. Devuelve la trayectoria dibujada (ninguna
+/// al borrar).
+pub fn apply<D: Doc + ?Sized>(doc: &mut D, change: Change) -> Result<Option<Trajectory>, String> {
+    match change {
+        Change::New(t) => {
+            let t = Trajectory {
+                id: store::new_id(doc),
+                entities: Vec::new(),
+                ..t
+            };
+            let drawn = in_undo_group(doc, |doc| redraw(doc, &t))?;
+            Ok(Some(drawn))
+        }
+        Change::Redo { before, after } => {
+            unchanged(doc, &before)?;
+            let mut after = Trajectory {
+                id: before.id.clone(),
+                version: store::FORMAT_VERSION,
+                entities: before.entities.clone(),
+                // Cambiar la trayectoria borra su simulación.
+                simulation: None,
+                simulation_options: SimulationOptions::default(),
+                ..after
+            };
+            if after.model_3d && !complete_heights(&mut after.vehicle) {
+                after.model_3d = false;
+            }
+            let drawn = in_undo_group(doc, |doc| redraw(doc, &after))?;
+            Ok(Some(drawn))
+        }
+        Change::ToggleModel(before) => {
+            unchanged(doc, &before)?;
+            let mut after = Trajectory {
+                version: store::FORMAT_VERSION,
+                model_3d: !before.model_3d,
+                ..before
+            };
+            if after.model_3d && !complete_heights(&mut after.vehicle) {
+                return Err(missing_height());
+            }
+            let drawn = in_undo_group(doc, |doc| redraw(doc, &after))?;
+            Ok(Some(drawn))
+        }
+        Change::Stamp { before, at } => {
+            unchanged(doc, &before)?;
+            let after = Trajectory {
+                version: store::FORMAT_VERSION,
+                stamp: Some(at),
+                ..before.clone()
+            };
+            let drawn = in_undo_group(doc, |doc| redraw(doc, &after))?;
+            Ok(Some(drawn))
+        }
+        Change::RemoveLast(before) => {
+            unchanged(doc, &before)?;
+            let mut after = Trajectory {
+                version: store::FORMAT_VERSION,
+                ..before.clone()
+            };
+            // Quita el último clic del usuario entero: todos los puntos de su
+            // rastro, desde el nodo anterior.
+            let ends = after.node_ends();
+            if let Some(&previous) = ends.len().checked_sub(2).and_then(|i| ends.get(i)) {
+                after.truncate_steps(previous + 1);
+            }
+            after.template = None;
+            after.simulation = None;
+            let drawn = in_undo_group(doc, |doc| redraw(doc, &after))?;
+            Ok(Some(drawn))
+        }
+        Change::Profile { before, profile } => {
+            unchanged(doc, &before)?;
+            if before.has_reverse() {
+                return Err(crate::profile::reverse_no_profile());
+            }
+            let after = Trajectory {
+                version: store::FORMAT_VERSION,
+                profile: Some(profile),
+                ..before.clone()
+            };
+            let (drawn, _, _) = in_undo_group(doc, |doc| {
+                let drawn = draw_trajectory(doc, &after)?;
+                keep_standard(doc, profile.settings.standard)?;
+                Ok::<_, String>(drawn)
+            })?;
+            Ok(Some(drawn))
+        }
+        Change::Simulate {
+            before,
+            settings,
+            options,
+        } => {
+            unchanged(doc, &before)?;
+            if before.template.is_some() {
+                return Err(template_not_simulated());
+            }
+            if before.has_reverse() {
+                return Err(reverse_not_simulated());
+            }
+            let after = Trajectory {
+                version: store::FORMAT_VERSION,
+                simulation: Some(settings),
+                simulation_options: options,
+                ..before.clone()
+            };
+            let (drawn, _, _) = in_undo_group(doc, |doc| {
+                let drawn = draw_trajectory(doc, &after)?;
+                keep_standard(doc, settings.standard)?;
+                Ok::<_, String>(drawn)
+            })?;
+            Ok(Some(drawn))
+        }
+        Change::Delete(before) => {
+            unchanged(doc, &before)?;
+            in_undo_group(doc, |doc| erase(doc, &before))?;
+            Ok(None)
+        }
+        Change::Settings {
+            units,
+            standard,
+            style,
+        } => {
+            // Lo que no cambia no se escribe: sin cambios, el dibujo no queda
+            // modificado.
+            let units = units.filter(|&choice| crate::units::load(doc).ok() != Some(choice));
+            let standard = standard
+                .filter(|&chosen| crate::standard::load(doc).ok().flatten() != Some(chosen));
+            let style = style.filter(|style| !crate::style::is_current(doc, style));
+            if let Some(problem) = style.as_ref().and_then(|s| s.problem()) {
+                return Err(tr!("edit", "style-not-applied", problem = problem));
+            }
+            if units.is_none() && standard.is_none() && style.is_none() {
+                return Ok(None);
+            }
+            let failed = in_undo_group(doc, |doc| {
+                if let Some(choice) = units {
+                    crate::units::save(doc, choice)
+                        .map_err(|error| tr!("edit", "settings-not-saved", error = error))?;
+                    // Antes de cerrar el paso de deshacer, para que rehacerlo
+                    // también deje el dibujo modificado.
+                    doc.mark_modified();
+                }
+                if let Some(chosen) = standard {
+                    crate::standard::save(doc, chosen)
+                        .map_err(|error| tr!("edit", "settings-not-saved", error = error))?;
+                    doc.mark_modified();
+                }
+                match &style {
+                    Some(style) => restyle(doc, style),
+                    None => Ok(Vec::new()),
+                }
+            })?;
+            for error in &failed {
+                doc.push_error(error);
+            }
+            Ok(None)
+        }
+    }
+}
+
+/// Guarda `style` en el dibujo y redibuja con él cada trayectoria que sigue
+/// dibujada (alguna de sus entidades está en el dibujo). Devuelve un error
+/// por cada una que no pudo redibujar, que queda como estaba. Si el estilo
+/// no se puede guardar, no redibuja nada.
+fn restyle<D: Doc + ?Sized>(
+    doc: &mut D,
+    style: &crate::style::Style,
+) -> Result<Vec<String>, String> {
+    if let Some(problem) = style.problem() {
+        return Err(tr!("edit", "style-not-applied", problem = problem));
+    }
+    crate::style::save(doc, style)
+        .map_err(|error| tr!("edit", "style-not-saved", error = error))?;
+    let mut failed = Vec::new();
+    for id in store::ids(doc) {
+        match store::load(doc, &id) {
+            Ok(t) if still_drawn(doc, &t) => {
+                if let Err(error) = draw_trajectory(doc, &t) {
+                    failed.push(error);
+                }
+            }
+            Ok(_) => {}
+            Err(error) => failed.push(tr!(
+                "edit",
+                "not-redrawn",
+                path = id.as_str(),
+                reason = error
+            )),
+        }
+    }
+    Ok(failed)
+}
+
+/// Si alguna de las entidades de `t` sigue en el dibujo con su id: una
+/// trayectoria cuyas entidades se borraron a mano no se vuelve a dibujar.
+fn still_drawn<D: Doc + ?Sized>(doc: &D, t: &Trajectory) -> bool {
+    t.entities.iter().any(|&h| {
+        doc.document()
+            .get_entity(Handle::new(h))
+            .and_then(store::id_of)
+            .as_deref()
+            == Some(t.id.as_str())
+    })
+}
+
+/// Guarda en el dibujo la norma `standard` de la simulación o el perfil que
+/// se aceptó, si el dibujo todavía no tiene una: desde ahí, el dibujo la
+/// conserva aunque cambie la predeterminada del usuario. Una norma guardada,
+/// o un registro que no se puede leer, no se tocan.
+fn keep_standard<D: Doc + ?Sized>(
+    doc: &mut D,
+    standard: steerline_engine::side_friction::Standard,
+) -> Result<(), String> {
+    if crate::standard::load(doc) == Ok(None) {
+        crate::standard::save(doc, standard)
+            .map_err(|error| tr!("edit", "settings-not-saved", error = error))?;
+    }
+    Ok(())
+}
+
+fn in_undo_group<D: Doc + ?Sized, T>(doc: &mut D, write: impl FnOnce(&mut D) -> T) -> T {
+    doc.begin_undo_group(UNDO_LABEL);
+    let out = write(doc);
+    doc.end_undo_group();
+    out
+}
+
+/// Comprueba que el registro de `before` siga diciendo lo mismo que cuando
+/// se eligió la trayectoria.
+fn unchanged<D: Doc + ?Sized>(doc: &D, before: &Trajectory) -> Result<(), String> {
+    match store::load(doc, &before.id) {
+        Ok(now) if now == *before => Ok(()),
+        Ok(_) => Err(tr!("edit", "path-changed", path = before.id.as_str())),
+        Err(error) => Err(tr!(
+            "edit",
+            "path-unreadable",
+            path = before.id.as_str(),
+            error = error
+        )),
+    }
+}
+
+/// Quita las entidades que llevan el id de `t` y después su registro. Si OCS
+/// no quita alguna, el registro se conserva para poder borrarla de nuevo.
+fn erase<D: Doc + ?Sized>(doc: &mut D, t: &Trajectory) -> Result<(), String> {
+    let own: Vec<Handle> = doc
+        .document()
+        .entities()
+        .filter(|e| store::id_of(e).as_deref() == Some(t.id.as_str()))
+        .map(|e| e.common().handle)
+        .collect();
+    let refused = remove_all(doc, &own);
+    if refused > 0 {
+        return Err(tr!(
+            "edit",
+            "entities-left",
+            refused = refused,
+            count = own.len(),
+            path = t.id.as_str()
+        ));
+    }
+    store::remove(doc, &t.id).map_err(|error| {
+        tr!(
+            "edit",
+            "record-not-removed",
+            path = t.id.as_str(),
+            error = error
+        )
+    })
+}
+
+/// La trayectoria `id` guardada en `doc`, con un vehículo válido, o por qué
+/// no se puede leer.
+fn read<D: Doc + ?Sized>(doc: &D, id: &str) -> Result<Trajectory, String> {
+    store::load(doc, id)
+        .and_then(|t| {
+            t.vehicle
+                .validate()
+                .map(|()| t)
+                .map_err(|e| crate::engine_text::vehicle_error(&e))
+        })
+        .map_err(|reason| {
+            tr!(
+                "edit",
+                "path-unreadable-because",
+                path = id,
+                reason = reason
+            )
+        })
+}
+
+/// Las trayectorias del dibujo y, por cada entidad que lleva la XDATA
+/// `STEERLINE` (`store::id_of`), la trayectoria a la que pertenece. Se leen
+/// en `dispatch`, porque un comando interactivo no tiene el dibujo a mano
+/// al elegir.
+#[derive(Debug, Clone, Default)]
+pub struct Catalog {
+    owners: HashMap<u64, String>,
+    trajectories: HashMap<String, Trajectory>,
+}
+
+impl Catalog {
+    /// Lee las trayectorias de `doc`; da error por las que no se pueden leer.
+    pub fn load<D: Doc + ?Sized>(doc: &mut D) -> Catalog {
+        let tagged: Vec<(u64, String)> = doc
+            .document()
+            .entities()
+            .filter_map(|e| store::id_of(e).map(|id| (e.common().handle.value(), id)))
+            .collect();
+        let mut catalog = Catalog::default();
+        let mut unreadable: Vec<String> = Vec::new();
+        for (_, id) in &tagged {
+            if catalog.trajectories.contains_key(id) || unreadable.contains(id) {
+                continue;
+            }
+            match read(doc, id) {
+                Ok(t) => {
+                    catalog.trajectories.insert(id.clone(), t);
+                }
+                Err(error) => {
+                    doc.push_error(&error);
+                    unreadable.push(id.clone());
+                }
+            }
+        }
+        catalog.owners = tagged
+            .into_iter()
+            .filter(|(_, id)| catalog.trajectories.contains_key(id))
+            .collect();
+        catalog
+    }
+
+    /// Solo la trayectoria `id` de `doc`, como la lee `load`, sin leer las
+    /// demás (ni repetir sus avisos): no está si ninguna entidad del dibujo
+    /// lleva su id, y no sirve si su registro no se puede leer.
+    pub fn load_one<D: Doc + ?Sized>(doc: &D, id: &str) -> Result<Trajectory, String> {
+        let drawn = doc
+            .document()
+            .entities()
+            .any(|e| store::id_of(e).is_some_and(|tagged| tagged == id));
+        if !drawn {
+            return Err(tr!("edit", "no-such-path", path = id));
+        }
+        read(doc, id)
+    }
+
+    /// Lee las trayectorias de `doc`, o dice que no hay ninguna.
+    pub fn load_some<D: Doc + ?Sized>(doc: &mut D) -> Result<Catalog, String> {
+        let catalog = Catalog::load(doc);
+        if catalog.trajectories.is_empty() {
+            return Err(tr!("edit", "no-paths"));
+        }
+        Ok(catalog)
+    }
+
+    /// Una trayectoria cualquiera del catálogo.
+    pub fn any(&self) -> Option<&Trajectory> {
+        self.trajectories.values().next()
+    }
+
+    /// La trayectoria a la que pertenece la entidad `handle`, o por qué no
+    /// sirve. Una entidad con el id de una trayectoria que su registro no
+    /// nombra es una copia pegada (del mismo dibujo o de otro): nunca cambia
+    /// ni borra la trayectoria original.
+    pub fn picked(&self, handle: Handle) -> Result<&Trajectory, String> {
+        let t = self
+            .owners
+            .get(&handle.value())
+            .and_then(|id| self.trajectories.get(id))
+            .ok_or_else(not_steerline)?;
+        if !t.entities.contains(&handle.value()) {
+            return Err(tr!("edit", "pasted-copy", path = t.id.as_str()));
+        }
+        Ok(t)
+    }
+
+    /// La trayectoria de las entidades `handles` (lo seleccionado en OCS), si
+    /// es una sola: ninguna si ninguna es de una trayectoria o son de más de
+    /// una. Como en `picked`, una copia pegada no cuenta.
+    pub fn selected(&self, handles: &[Handle]) -> Option<&Trajectory> {
+        let mut found: Option<&Trajectory> = None;
+        for handle in handles {
+            let owner = self
+                .owners
+                .get(&handle.value())
+                .and_then(|id| self.trajectories.get(id))
+                .filter(|t| t.entities.contains(&handle.value()));
+            let Some(t) = owner else {
+                continue;
+            };
+            if found.is_some_and(|f| f.id != t.id) {
+                return None;
+            }
+            found = Some(t);
+        }
+        found
+    }
+}
+
+/// Error al elegir algo que no es de una trayectoria.
+pub fn not_steerline() -> String {
+    tr!("edit", "not-steerline")
+}
+/// Error al dar un punto cuando se pide elegir una entidad.
+fn pick_an_entity() -> String {
+    tr!("common", "pick-an-entity")
+}
+/// Radio, en metros, de las marcas de los puntos al elegir cuál mover.
+const NODE_MARK: f64 = 0.5;
+
+/// La solicitud `ask`, con el aviso del último paso delante si lo hay.
+fn asking(note: &Option<String>, ask: &str) -> String {
+    match note {
+        Some(note) => format!("{note} {ask}"),
+        None => ask.to_string(),
+    }
+}
+
+/// Por qué no se llega al punto que se movió, por el motivo `reason` con
+/// que el motor rechaza su clic.
+fn unreachable(reason: &str) -> String {
+    match reason {
+        steerline_engine::path::BEHIND => tr!("edit", "point-behind"),
+        steerline_engine::path::TOO_CLOSE => tr!("edit", "point-too-close"),
+        NOT_REACHABLE => tr!("edit", "point-no-longer-reached"),
+        steerline_engine::path::INSIDE_CIRCLE => tr!("edit", "point-inside-circle"),
+        steerline_engine::reverse::AHEAD => tr!("edit", "point-ahead-of-rear-axle"),
+        steerline_engine::reverse::INSIDE => tr!("edit", "point-inside-rear-circle"),
+        _ => tr!("edit", "point-unreachable"),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum EditStage {
+    /// Elegir la trayectoria.
+    Pick,
+    /// Elegir el punto que se mueve.
+    Node,
+    /// Dar la nueva posición del punto.
+    Position,
+}
+
+/// `STLN EDITAR`: elegir una trayectoria, uno de sus puntos (el
+/// inicial o un clic) y su nueva posición. Los clics se guardan y los
+/// tramos se derivan de ellos: los clics siguientes conservan su posición y
+/// se resuelven de nuevo desde el punto movido. El punto inicial conserva
+/// su dirección.
+pub struct EditNodes {
+    catalog: Catalog,
+    stage: EditStage,
+    /// La trayectoria elegida, tal como está guardada.
+    picked: Option<Trajectory>,
+    /// Recorrido simulado en la vista previa, en metros: el de la
+    /// trayectoria elegida y `PREVIEW_REACH` más.
+    reach: f64,
+    /// Punto que se mueve: 0 es el inicial; k, el clic k.
+    node: usize,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+/// Los puntos de `t` que se pueden mover: el inicial y cada clic del usuario
+/// (no los puntos del rastro de un arrastre).
+fn nodes(t: &Trajectory) -> Vec<Click> {
+    std::iter::once(Click {
+        x: t.start.x,
+        y: t.start.y,
+    })
+    .chain(t.node_ends().into_iter().map(|i| t.clicks[i]))
+    .collect()
+}
+
+/// El índice, entre los pasos de `t`, del punto `node` (un clic del usuario);
+/// `None` para el punto inicial.
+fn step_of(t: &Trajectory, node: usize) -> Option<usize> {
+    let ends = t.node_ends();
+    node.checked_sub(1).and_then(|k| ends.get(k).copied())
+}
+
+/// El punto de `t` más cercano a `at`.
+fn nearest(t: &Trajectory, at: Click) -> usize {
+    let distance = |c: &Click| (c.x - at.x).hypot(c.y - at.y);
+    nodes(t)
+        .iter()
+        .enumerate()
+        .min_by(|(_, a), (_, b)| distance(a).total_cmp(&distance(b)))
+        .map_or(0, |(i, _)| i)
+}
+
+/// La solicitud de la nueva posición del punto `node` (0 es el inicial).
+fn new_position(node: usize) -> String {
+    if node == 0 {
+        tr!("edit", "new-start-position")
+    } else {
+        tr!("edit", "new-point-position", point = node)
+    }
+}
+
+impl EditNodes {
+    pub fn start<D: Doc + ?Sized>(
+        doc: &mut D,
+        ticket: Ticket<Change>,
+    ) -> Result<EditNodes, String> {
+        Ok(EditNodes {
+            catalog: Catalog::load_some(doc)?,
+            stage: EditStage::Pick,
+            picked: None,
+            reach: 0.0,
+            node: 0,
+            note: None,
+            ticket,
+        })
+    }
+
+    /// `t` con el punto `self.node` en `click`, y sus clics resueltos de nuevo.
+    fn moved(&self, t: &Trajectory, click: Click) -> (Trajectory, Settled) {
+        let after = self.with_moved(t, click);
+        let settled = settle_from(
+            &after.vehicle,
+            after.start,
+            after.start_steer(),
+            &after.steps(),
+            &after.trails,
+        );
+        (after, settled)
+    }
+
+    /// `t` con el punto `self.node` en `click`, sin resolver sus clics.
+    fn with_moved(&self, t: &Trajectory, click: Click) -> Trajectory {
+        let mut after = t.clone();
+        if self.node == 0 {
+            // Las unidades de una trayectoria que sigue a otra se mueven con
+            // el inicio, sin girar.
+            let (dx, dy) = (click.x - after.start.x, click.y - after.start.y);
+            after.start.x = click.x;
+            after.start.y = click.y;
+            for unit in &mut after.initial_units {
+                unit[0] += dx;
+                unit[1] += dy;
+            }
+        } else {
+            if let Some(step) = step_of(&after, self.node) {
+                after.clicks[step] = click;
+            }
+        }
+        after
+    }
+
+    fn place(&mut self, t: Trajectory, click: Click) -> CommandStep {
+        let (mut after, settled) = self.moved(&t, click);
+        let own = step_of(&t, self.node);
+        if let Some(&(_, reason)) = settled.dropped.iter().find(|(i, _)| Some(*i) == own) {
+            self.note = Some(unreachable(reason));
+            return CommandStep::NeedPoint;
+        }
+        if settled.steps.is_empty() {
+            self.note = Some(tr!("edit", "no-segment-left"));
+            return CommandStep::NeedPoint;
+        }
+        let dropped: Vec<usize> = settled.dropped.iter().map(|&(i, _)| i).collect();
+        after.set_steps_dropping(settled.steps.clone(), &dropped);
+        if let Some((i, travel)) = geometry::first_too_long_from(
+            &after.vehicle,
+            after.start,
+            after.start_steer(),
+            &after.steps(),
+            &after.trails,
+        ) {
+            self.note = Some(tr!(
+                "edit",
+                "segment-would-be-too-long",
+                point = after.click_number(i),
+                travel = crate::i18n::fixed(travel, 0)
+            ));
+            return CommandStep::NeedPoint;
+        }
+        after.template = None;
+        self.ticket.post(Change::Redo { before: t, after })
+    }
+
+    fn preview(&self, t: &Trajectory, cursor: Click) -> Vec<PreviewWire> {
+        let scale = 1.0 / t.meters_per_unit;
+        let drawing = |c: &Click| [c.x * scale, c.y * scale, 0.0];
+        match self.stage {
+            EditStage::Pick => Vec::new(),
+            EditStage::Node => {
+                let closest = nearest(t, cursor);
+                nodes(t)
+                    .iter()
+                    .enumerate()
+                    .map(|(i, c)| {
+                        let color = (i == closest).then_some(WARNING_COLOR);
+                        PreviewWire::circle(drawing(c), NODE_MARK * scale, color)
+                    })
+                    .collect()
+            }
+            EditStage::Position => {
+                // Una sola vuelta por los clics, como al dibujarla
+                // (`geometry::walk`): da el recorrido, sin los clics que ya no
+                // se alcanzan, y cómo parte y se resuelve el que se mueve.
+                let after = self.with_moved(t, cursor);
+                let walked = geometry::walk(
+                    &after.vehicle,
+                    after.start,
+                    after.start_steer(),
+                    &after.steps(),
+                    &after.trails,
+                );
+                let path = geometry::walked_path(after.start, &walked);
+                let mut wires = geometry::bounded_wires_from(
+                    &after.vehicle,
+                    crate::drive::DEFAULT_FRAME_EVERY,
+                    scale,
+                    &path,
+                    self.reach,
+                    &[],
+                    after.initial_poses().as_deref(),
+                );
+                if let Some(index) = step_of(&after, self.node) {
+                    let (at, steer, solved) = {
+                        let w = &walked[index];
+                        (w.at, w.steer, &w.solved)
+                    };
+                    // El clic que se mueve, con su modo: libre o arco.
+                    let step = (cursor, after.steps()[index].1);
+                    // La línea roja hacia un punto que no se alcanza sale del
+                    // punto guía: en marcha atrás, el eje trasero.
+                    let mark_from = match solved {
+                        Solved::Rejected(_) if step.1.is_reverse() => {
+                            after.vehicle.reverse_guide(at, steer)
+                        }
+                        _ => at,
+                    };
+                    wires.extend(geometry::click_wires(mark_from, cursor, solved, scale));
+                }
+                wires
+            }
+        }
+    }
+}
+
+impl InteractiveCommand for EditNodes {
+    fn prompt(&self) -> String {
+        let ask = match self.stage {
+            EditStage::Pick => tr!("edit", "pick-path-to-edit"),
+            EditStage::Node => tr!("edit", "pick-point-to-move"),
+            EditStage::Position => new_position(self.node),
+        };
+        asking(&self.note, &ask)
+    }
+
+    fn on_point(&mut self, pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        let Some(t) = self.picked.clone() else {
+            self.note = Some(pick_an_entity());
+            return CommandStep::NeedPoint;
+        };
+        let Some(click) = crate::units::in_metres(pt, t.meters_per_unit) else {
+            self.note = Some(tr!("common", "point-not-valid"));
+            return CommandStep::NeedPoint;
+        };
+        match self.stage {
+            EditStage::Pick => {
+                self.note = Some(pick_an_entity());
+                CommandStep::NeedPoint
+            }
+            EditStage::Node => {
+                self.node = nearest(&t, click);
+                self.stage = EditStage::Position;
+                CommandStep::NeedPoint
+            }
+            EditStage::Position => self.place(t, click),
+        }
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        self.stage == EditStage::Pick
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        if self.stage == EditStage::Pick {
+            match self.catalog.picked(handle).cloned() {
+                Ok(t) => {
+                    let path = geometry::trajectory_path(&t);
+                    self.reach = path.segments.iter().map(length).sum::<f64>() + PREVIEW_REACH;
+                    self.picked = Some(t);
+                    self.stage = EditStage::Node;
+                }
+                Err(why) => self.note = Some(why),
+            }
+        }
+        CommandStep::NeedPoint
+    }
+
+    fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {
+        let Some(t) = &self.picked else {
+            return Vec::new();
+        };
+        match crate::units::in_metres(pt, t.meters_per_unit) {
+            Some(cursor) => self.preview(t, cursor),
+            None => Vec::new(),
+        }
+    }
+}
+
+/// Lo que espera `STLN VEHICULO`.
+enum Waiting {
+    /// La biblioteca abierta, para elegir el vehículo nuevo.
+    Library(Box<SelectVehicleDialog>),
+    /// La trayectoria a rehacer con este vehículo.
+    Path(Vehicle),
+}
+
+/// `STLN VEHICULO [id]`: rehacer una trayectoria con otro vehículo (en
+/// el registro queda una copia completa de sus medidas), por los mismos
+/// clics, que se resuelven de nuevo con el largo y el radio mínimo del
+/// vehículo nuevo. Sin `id` (el botón «Cambiar vehículo»), el vehículo se
+/// elige primero en la biblioteca: OCS abre el cuadro de un comando de
+/// complemento al empezarlo, no tras elegir una entidad. Después se rehace
+/// la trayectoria que estaba seleccionada al empezar o, si no había una sola,
+/// la que se elija.
+pub struct ChangeVehicle {
+    waiting: Waiting,
+    /// La trayectoria seleccionada en OCS al empezar el comando.
+    selected: Option<Trajectory>,
+    catalog: Catalog,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl ChangeVehicle {
+    /// Con `vehicle` ya elegido (`STLN VEHICULO <id>`): pide la
+    /// trayectoria.
+    pub fn start<D: Doc + ?Sized>(
+        doc: &mut D,
+        vehicle: Vehicle,
+        ticket: Ticket<Change>,
+    ) -> Result<ChangeVehicle, String> {
+        vehicle.validate().map_err(|e| {
+            tr!(
+                "edit",
+                "invalid-vehicle",
+                vehicle = vehicle.id.as_str(),
+                reason = crate::engine_text::vehicle_error(&e)
+            )
+        })?;
+        Ok(ChangeVehicle {
+            catalog: Catalog::load_some(doc)?,
+            waiting: Waiting::Path(vehicle),
+            selected: None,
+            note: None,
+            ticket,
+        })
+    }
+
+    /// Con la biblioteca `library` abierta (`STLN VEHICULO`): el
+    /// vehículo que se elija en ella rehace la trayectoria seleccionada en
+    /// `doc`, si hay una sola, o la que se elija después.
+    pub fn choosing<D: Doc + ?Sized>(
+        doc: &mut D,
+        library: SelectVehicleDialog,
+        ticket: Ticket<Change>,
+    ) -> Result<ChangeVehicle, String> {
+        let catalog = Catalog::load_some(doc)?;
+        let selected = catalog.selected(&doc.selection()).cloned();
+        Ok(ChangeVehicle {
+            catalog,
+            waiting: Waiting::Library(Box::new(library)),
+            selected,
+            note: None,
+            ticket,
+        })
+    }
+
+    /// Rehace `t` con el vehículo elegido, o deja por qué no y sigue pidiendo
+    /// una trayectoria.
+    fn redo(&mut self, t: Trajectory) -> CommandStep {
+        let Waiting::Path(vehicle) = &self.waiting else {
+            return CommandStep::NeedPoint;
+        };
+        match redo_with(vehicle, t, false) {
+            Ok(change) => self.ticket.post(change),
+            Err(why) => {
+                self.note = Some(why);
+                CommandStep::NeedPoint
+            }
+        }
+    }
+}
+
+/// Una consigna nueva gira las ruedas sin desplazar la unidad ni sus enganches.
+fn same_unit_for_start(previous: &Unit, next: &Unit) -> bool {
+    if previous == next {
+        return true;
+    }
+    let mut previous = previous.clone();
+    let updated = match next.rear_steering {
+        Some(RearSteering::CounterPhase { enabled, .. }) => previous.set_counterphase(enabled),
+        Some(RearSteering::Manual { angle, .. }) => previous.set_manual_rear_steer(angle),
+        Some(
+            RearSteering::RearOnly
+            | RearSteering::SkidSteer
+            | RearSteering::ArticulatedSymmetric { .. }
+            | RearSteering::ArticulatedFrontSteer { .. },
+        )
+        | None => return false,
+    };
+    updated.is_ok() && previous == *next
+}
+
+/// Las posturas iniciales (`Trajectory::initial_units`) de `t` rehecha con
+/// `vehicle`. Se conservan las de las unidades delanteras que no cambian
+/// (al desenganchar, el tractor parte como estaba); si cambia alguna, eran
+/// las de otro vehículo y la trayectoria parte alineada.
+fn initial_units_with(vehicle: &Vehicle, t: &Trajectory) -> Vec<[f64; 3]> {
+    let n = vehicle.units.len();
+    let same_front = t.initial_units.len() == t.vehicle.units.len()
+        && n <= t.vehicle.units.len()
+        && t.vehicle
+            .units
+            .iter()
+            .zip(&vehicle.units)
+            .all(|(old, new)| same_unit_for_start(old, new));
+    if same_front {
+        t.initial_units[..n].to_vec()
+    } else {
+        Vec::new()
+    }
+}
+
+/// El cambio que rehace `t` con `vehicle`: sus clics se resuelven de nuevo
+/// con el largo y el radio mínimo del vehículo nuevo y la marca se conserva;
+/// una plantilla se calcula de nuevo. Con `keep_lengths`, los rectos de
+/// entrada y de salida de una plantilla conservan los metros que tenían con el
+/// vehículo anterior (al desenganchar, el giro no se mueve aunque el tractor
+/// sea más corto); si no, siguen al vehículo nuevo como siempre. `Err` es
+/// por qué no se puede.
+fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_lengths: bool) -> Result<Change, String> {
+    if let Some(template) = t.template {
+        let template = if keep_lengths {
+            Template {
+                entry: Some(entry_length(&t.vehicle, &template)),
+                exit: Some(exit_length(&t.vehicle, &template)),
+                ..template
+            }
+        } else {
+            template
+        };
+        let mut after = Trajectory {
+            vehicle: vehicle.clone(),
+            initial_units: initial_units_with(vehicle, &t),
+            template: Some(template),
+            ..t.clone()
+        };
+        after.set_steps(
+            template_clicks(&after.vehicle, after.start, &template)
+                .into_iter()
+                .map(|c| (c, Steering::Arc))
+                .collect(),
+        );
+        return Ok(Change::Redo { before: t, after });
+    }
+    let units = initial_units_with(vehicle, &t);
+    let start_steer = store::start_steer(vehicle, t.start, &units);
+    let settled = settle_from(vehicle, t.start, start_steer, &t.steps(), &t.trails);
+
+    if settled.steps.is_empty() {
+        return Err(tr!(
+            "edit",
+            "no-segment-with-vehicle",
+            vehicle = vehicle.name.as_str(),
+            path = t.id.as_str()
+        ));
+    }
+    let mut after = Trajectory {
+        vehicle: vehicle.clone(),
+        initial_units: units,
+        ..t.clone()
+    };
+    let dropped: Vec<usize> = settled.dropped.iter().map(|&(i, _)| i).collect();
+    after.set_steps_dropping(settled.steps, &dropped);
+    Ok(Change::Redo { before: t, after })
+}
+
+impl InteractiveCommand for ChangeVehicle {
+    fn prompt(&self) -> String {
+        match &self.waiting {
+            Waiting::Library(library) => library.prompt(),
+            Waiting::Path(vehicle) => asking(
+                &self.note,
+                &tr!(
+                    "edit",
+                    "pick-path-to-redo-with",
+                    vehicle = vehicle.name.as_str(),
+                    id = vehicle.id.as_str()
+                ),
+            ),
+        }
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        if self.needs_object_pick() {
+            self.note = Some(pick_an_entity());
+        }
+        CommandStep::NeedPoint
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn modal_dialog(&self) -> Option<DialogDef> {
+        match &self.waiting {
+            Waiting::Library(library) => library.modal_dialog(),
+            Waiting::Path(_) => None,
+        }
+    }
+
+    fn on_dialog_action(&mut self, event: DialogEvent) -> DialogActionResponse {
+        match &mut self.waiting {
+            Waiting::Library(library) => library.on_dialog_action(event),
+            Waiting::Path(_) => DialogActionResponse::None,
+        }
+    }
+
+    fn on_dialog_response(&mut self, response: DialogResponse) -> CommandStep {
+        let Waiting::Library(library) = &mut self.waiting else {
+            return CommandStep::NeedPoint;
+        };
+        match library.answer(response) {
+            Answer::Open => CommandStep::NeedPoint,
+            Answer::Cancelled => CommandStep::Cancel,
+            Answer::Chosen(vehicle) => {
+                self.waiting = Waiting::Path(vehicle);
+                match self.selected.take() {
+                    Some(t) => self.redo(t),
+                    None => CommandStep::NeedPoint,
+                }
+            }
+        }
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        matches!(self.waiting, Waiting::Path(_))
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        if !self.needs_object_pick() {
+            return CommandStep::NeedPoint;
+        }
+        self.note = None;
+        let t = match self.catalog.picked(handle) {
+            Ok(t) => t.clone(),
+            Err(why) => {
+                self.note = Some(why);
+                return CommandStep::NeedPoint;
+            }
+        };
+        self.redo(t)
+    }
+}
+
+/// Error de que la trayectoria elegida no tiene remolque que quitar.
+pub fn no_trailer() -> String {
+    tr!("edit", "no-trailer")
+}
+
+/// `STLN DESENGANCHAR`: rehacer la trayectoria elegida, de un vehículo
+/// articulado, con la unidad delantera sola (`Vehicle::without_trailers`).
+/// Los clics se resuelven de nuevo con la misma unidad delantera, así que los
+/// tramos quedan igual; solo desaparecen los remolques de la huella.
+pub struct Uncouple {
+    catalog: Catalog,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl Uncouple {
+    pub fn start<D: Doc + ?Sized>(doc: &mut D, ticket: Ticket<Change>) -> Result<Uncouple, String> {
+        Ok(Uncouple {
+            catalog: Catalog::load_some(doc)?,
+            note: None,
+            ticket,
+        })
+    }
+}
+
+impl InteractiveCommand for Uncouple {
+    fn prompt(&self) -> String {
+        asking(&self.note, &tr!("edit", "pick-path-to-uncouple"))
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        self.note = Some(pick_an_entity());
+        CommandStep::NeedPoint
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        true
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        let t = match self.catalog.picked(handle) {
+            Ok(t) => t.clone(),
+            Err(why) => {
+                self.note = Some(why);
+                return CommandStep::NeedPoint;
+            }
+        };
+        let Some(alone) = t.vehicle.without_trailers() else {
+            self.note = Some(no_trailer());
+            return CommandStep::NeedPoint;
+        };
+        match redo_with(&alone, t, true) {
+            Ok(change) => self.ticket.post(change),
+            Err(why) => {
+                self.note = Some(why);
+                CommandStep::NeedPoint
+            }
+        }
+    }
+}
+
+fn missing_height() -> String {
+    tr!("edit", "missing-height")
+}
+
+fn complete_heights(vehicle: &mut Vehicle) -> bool {
+    if vehicle.units.iter().all(|u| u.height.is_some()) {
+        return true;
+    }
+    // Los DWG anteriores ya guardaron dimensiones en la trayectoria.
+    // Recupera las cotas del catálogo cuando coincide el perfil original. Un
+    // vehículo sin remolques (`{id}-sin-remolque`) las toma de la unidad
+    // delantera de su completo.
+    let Some(catalog) = steerline_engine::library::builtin()
+        .into_iter()
+        .find(|v| v.id == vehicle.catalogue_id())
+        .and_then(|v| {
+            if v.id == vehicle.id {
+                Some(v)
+            } else {
+                v.without_trailers()
+            }
+        })
+        .filter(|v| v.units.len() == vehicle.units.len())
+    else {
+        return false;
+    };
+    if !vehicle
+        .units
+        .iter()
+        .zip(&catalog.units)
+        .all(|(a, b)| (a.length - b.length).abs() < 1e-6 && (a.width - b.width).abs() < 1e-6)
+    {
+        return false;
+    }
+    for (unit, from_catalog) in vehicle.units.iter_mut().zip(catalog.units) {
+        if unit.height.is_none() {
+            unit.height = from_catalog.height;
+        }
+    }
+    vehicle.units.iter().all(|u| u.height.is_some())
+}
+
+/// Estilo visual al dibujar modelos 3D: sombreado con las aristas visibles
+/// de las mallas en negro (sus líneas de carrocería).
+pub const SHADED_STYLE: &str = "VSCURRENT GOURAUDSHADEDWITHEDGES";
+
+/// `STLN 3D`: dibuja o retira las mallas de una trayectoria.
+pub struct ToggleModel {
+    catalog: Catalog,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl ToggleModel {
+    pub fn start<D: Doc + ?Sized>(doc: &mut D, ticket: Ticket<Change>) -> Result<Self, String> {
+        Ok(Self {
+            catalog: Catalog::load_some(doc)?,
+            note: None,
+            ticket,
+        })
+    }
+}
+
+impl InteractiveCommand for ToggleModel {
+    fn prompt(&self) -> String {
+        asking(&self.note, &tr!("common", "pick-the-path"))
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        self.note = Some(pick_an_entity());
+        CommandStep::NeedPoint
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        true
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        match self.catalog.picked(handle).cloned() {
+            Ok(t) => {
+                // Al dibujar los modelos (no al retirarlos), OCS pasa luego al
+                // estilo sombreado con aristas: la línea siguiente del guion.
+                let placing = !t.model_3d;
+                match self.ticket.post(Change::ToggleModel(t)) {
+                    CommandStep::Dispatch(line) if placing => CommandStep::Dispatch(format!(
+                        "{line}
+{SHADED_STYLE}"
+                    )),
+                    step => step,
+                }
+            }
+            Err(why) => {
+                self.note = Some(why);
+                CommandStep::NeedPoint
+            }
+        }
+    }
+}
+
+/// `STLN BORRAR`: quitar la trayectoria elegida, entidades y registro.
+pub struct Delete {
+    catalog: Catalog,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl Delete {
+    pub fn start<D: Doc + ?Sized>(doc: &mut D, ticket: Ticket<Change>) -> Result<Delete, String> {
+        Ok(Delete {
+            catalog: Catalog::load_some(doc)?,
+            note: None,
+            ticket,
+        })
+    }
+}
+
+impl InteractiveCommand for Delete {
+    fn prompt(&self) -> String {
+        asking(&self.note, &tr!("edit", "pick-path-to-delete"))
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        self.note = Some(pick_an_entity());
+        CommandStep::NeedPoint
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        true
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        match self.catalog.picked(handle).cloned() {
+            Ok(t) => self.ticket.post(Change::Delete(t)),
+            Err(why) => {
+                self.note = Some(why);
+                CommandStep::NeedPoint
+            }
+        }
+    }
+}
+
+/// `STLN QUITAR`: quitar el último tramo de la trayectoria elegida y
+/// rehacerla con los tramos que quedan. Una trayectoria de un solo tramo no
+/// se acorta: se borra con `STLN BORRAR`.
+pub struct RemoveLast {
+    catalog: Catalog,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl RemoveLast {
+    pub fn start<D: Doc + ?Sized>(
+        doc: &mut D,
+        ticket: Ticket<Change>,
+    ) -> Result<RemoveLast, String> {
+        Ok(RemoveLast {
+            catalog: Catalog::load_some(doc)?,
+            note: None,
+            ticket,
+        })
+    }
+}
+
+impl InteractiveCommand for RemoveLast {
+    fn prompt(&self) -> String {
+        asking(&self.note, &tr!("common", "pick-the-path"))
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        self.note = Some(pick_an_entity());
+        CommandStep::NeedPoint
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        true
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        let before = match self.catalog.picked(handle) {
+            Ok(t) => t.clone(),
+            Err(why) => {
+                self.note = Some(why);
+                return CommandStep::NeedPoint;
+            }
+        };
+        if before.node_ends().len() < 2 {
+            self.note = Some(tr!("edit", "single-segment", path = before.id.as_str()));
+            return CommandStep::NeedPoint;
+        }
+        self.ticket.post(Change::RemoveLast(before))
+    }
+}
+
+/// `STLN FICHA`: elegir una trayectoria y el punto donde va la ficha de
+/// su vehículo (esquina inferior izquierda). Una trayectoria tiene una sola
+/// ficha: pedirla de nuevo la mueve.
+pub struct PlaceStamp {
+    catalog: Catalog,
+    /// La trayectoria elegida, tal como está guardada.
+    picked: Option<Trajectory>,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl PlaceStamp {
+    pub fn start<D: Doc + ?Sized>(
+        doc: &mut D,
+        ticket: Ticket<Change>,
+    ) -> Result<PlaceStamp, String> {
+        Ok(PlaceStamp {
+            catalog: Catalog::load_some(doc)?,
+            picked: None,
+            note: None,
+            ticket,
+        })
+    }
+}
+
+impl InteractiveCommand for PlaceStamp {
+    fn prompt(&self) -> String {
+        let ask = if self.picked.is_some() {
+            tr!("edit", "sheet-point")
+        } else {
+            tr!("common", "pick-the-path")
+        };
+        asking(&self.note, &ask)
+    }
+
+    fn on_point(&mut self, pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        let Some(before) = self.picked.clone() else {
+            self.note = Some(pick_an_entity());
+            return CommandStep::NeedPoint;
+        };
+        // Se guarda en metros, como los clics.
+        let Some(at) = crate::units::in_metres(pt, before.meters_per_unit) else {
+            self.note = Some(tr!("common", "point-not-valid"));
+            return CommandStep::NeedPoint;
+        };
+        self.ticket.post(Change::Stamp { before, at })
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        self.picked.is_none()
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        if self.picked.is_none() {
+            match self.catalog.picked(handle) {
+                Ok(t) => self.picked = Some(t.clone()),
+                Err(why) => self.note = Some(why),
+            }
+        }
+        CommandStep::NeedPoint
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::commands::{parse, Command};
+    use crate::doc::fake::FakeDoc;
+    use crate::draw::LAYER_PATH;
+    use crate::geometry::{settle, solve_path, solve_path_from};
+    use crate::mailbox::Mailbox;
+    use crate::store;
+    use crate::template::{
+        template_center, template_clicks, template_labels, vehicle_length, Side, Template,
+    };
+    use crate::units::decimal;
+    use codec::entities::{LwPolyline, LwVertex};
+    use codec::types::Vector2;
+    use codec::{EntityType, Handle};
+    use steerline_engine::free::{FreeSteer, Steering};
+    use steerline_engine::kinematics::UnitPose;
+    use steerline_engine::path::{end_pose, Click, Pose};
+
+    fn trajectory(id: &str, clicks: &[(f64, f64)]) -> Trajectory {
+        Trajectory {
+            id: id.into(),
+            version: store::FORMAT_VERSION,
+            vehicle: steerline_engine::library::builtin().remove(0),
+            meters_per_unit: 1.0,
+            start: Pose {
+                x: 0.0,
+                y: 0.0,
+                heading: 0.0,
+            },
+            clicks: clicks.iter().map(|&(x, y)| Click { x, y }).collect(),
+            steering: Vec::new(),
+            nodes: Vec::new(),
+            frame_every: 5.0,
+            entities: Vec::new(),
+            stamp: None,
+            template: None,
+            simulation: None,
+            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
+            profile: None,
+            initial_units: Vec::new(),
+            trails: Vec::new(),
+            model_3d: false,
+        }
+    }
+
+    #[test]
+    fn model_toggle_recovers_old_catalogue_height_and_draws_scaled_undoable_meshes() {
+        let mut doc = FakeDoc::with_insunits(4);
+        let mut old = trajectory("old", &[(20.0, 0.0)]);
+        old.vehicle.units[0].height = None;
+        old.meters_per_unit = 0.001;
+        let old = redraw(&mut doc, &old).unwrap();
+        let drawn = apply(&mut doc, Change::ToggleModel(old.clone()))
+            .unwrap()
+            .unwrap();
+        assert!(drawn.model_3d);
+        assert_eq!(store::load(&doc, &old.id).unwrap(), drawn);
+        let mut max: f64 = 0.0;
+        let mut meshes_found = 0;
+        for e in doc.doc.entities() {
+            if let EntityType::PolyfaceMesh(mesh) = e {
+                assert_eq!(mesh.common.layer, draw::LAYER_MODEL);
+                assert_eq!(store::id_of(e).as_deref(), Some(old.id.as_str()));
+                max = mesh
+                    .vertices
+                    .iter()
+                    .map(|p| p.location.z)
+                    .fold(max, f64::max);
+                meshes_found += 1;
+            }
+        }
+        assert!(meshes_found >= 8);
+        assert!((max - 3350.0).abs() < 1e-8);
+        let reopened = FakeDoc {
+            doc: doc.saved(),
+            ..FakeDoc::default()
+        };
+        let record = store::load(&reopened, &old.id).unwrap();
+        assert!(record.model_3d);
+        let mut saved_meshes = 0;
+        for e in reopened.doc.entities() {
+            if let EntityType::PolyfaceMesh(mesh) = e {
+                assert_eq!(store::id_of(e).as_deref(), Some(record.id.as_str()));
+                assert!(record.entities.contains(&mesh.common.handle.value()));
+                saved_meshes += 1;
+            }
+        }
+        assert_eq!(saved_meshes, meshes_found);
+        one_more_steerline_step(&doc, 0);
+        let plain = apply(&mut doc, Change::ToggleModel(drawn))
+            .unwrap()
+            .unwrap();
+        assert!(!plain.model_3d);
+        assert!(doc
+            .doc
+            .entities()
+            .all(|e| e.common().layer != draw::LAYER_MODEL));
+        one_more_steerline_step(&doc, 1);
+    }
+
+    #[test]
+    fn redraw_replaces_the_stored_entities_and_keeps_the_id() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = redraw(&mut doc, &trajectory("T7", &[(20.0, 0.0)])).unwrap();
+        assert!(!first.entities.is_empty());
+        assert_eq!(store::load(&doc, "T7").unwrap(), first);
+
+        let mut longer = first.clone();
+        longer.clicks.push(Click { x: 40.0, y: 4.0 });
+        let second = redraw(&mut doc, &longer).unwrap();
+        for h in &first.entities {
+            assert!(doc.doc.get_entity(Handle::new(*h)).is_none());
+        }
+        assert_eq!(doc.doc.entities().count(), second.entities.len());
+        assert_eq!(store::load(&doc, "T7").unwrap(), second);
+        assert_eq!(doc.record_count(), 1);
+    }
+
+    /// Un vehículo guardado que no es válido se explica con los nombres en
+    /// castellano al leer las trayectorias del dibujo (lo que hacen EDITAR,
+    /// CONTINUAR, VEHICULO y BORRAR), no con los campos internos.
+    #[test]
+    fn an_invalid_stored_vehicle_is_named_in_spanish() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = redraw(&mut doc, &trajectory("T8", &[(20.0, 0.0)])).unwrap();
+        t.vehicle.units[0].rear_overhang = -1.5;
+        store::save(&mut doc, &t).unwrap();
+        let catalog = Catalog::load(&mut doc);
+        assert!(catalog.trajectories.is_empty());
+        let error = doc.errors.last().expect("avisa que no se puede leer");
+        assert!(error.contains("voladizo trasero"), "{error}");
+        assert!(error.contains("-1,5"), "{error}");
+        assert!(!error.contains("unit 1"), "{error}");
+    }
+
+    /// `doc` tiene exactamente las entidades de `t` y su registro dice `t`.
+    fn only(doc: &FakeDoc, t: &Trajectory) {
+        assert_eq!(doc.doc.entities().count(), t.entities.len());
+        for h in &t.entities {
+            assert!(doc.doc.get_entity(Handle::new(*h)).is_some(), "falta {h:x}");
+        }
+        assert_eq!(&store::load(doc, &t.id).unwrap(), t);
+        assert_eq!(doc.record_count(), 1);
+    }
+
+    #[test]
+    fn a_failed_save_of_a_new_trajectory_leaves_nothing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.refuse_records = true;
+        assert!(redraw(&mut doc, &trajectory("T1", &[(20.0, 0.0)])).is_err());
+        assert_eq!(doc.doc.entities().count(), 0, "entidades huérfanas");
+        assert_eq!(doc.record_count(), 0);
+    }
+
+    #[test]
+    fn a_failed_save_while_continuing_keeps_the_old_drawing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = redraw(&mut doc, &trajectory("T1", &[(20.0, 0.0)])).unwrap();
+        let mut longer = first.clone();
+        longer.clicks.push(Click { x: 40.0, y: 4.0 });
+        doc.refuse_records = true;
+        assert!(redraw(&mut doc, &longer).is_err());
+        only(&doc, &first);
+    }
+
+    #[test]
+    fn refused_entities_draw_nothing_and_keep_the_old_drawing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.accept_only = Some(3);
+        let err = redraw(&mut doc, &trajectory("T1", &[(20.0, 0.0)])).unwrap_err();
+        assert!(err.contains("entidades"), "{err}");
+        assert_eq!(doc.doc.entities().count(), 0, "entidades huérfanas");
+        assert_eq!(doc.record_count(), 0);
+
+        doc.accept_only = None;
+        let first = redraw(&mut doc, &trajectory("T1", &[(20.0, 0.0)])).unwrap();
+        let mut longer = first.clone();
+        longer.clicks.push(Click { x: 40.0, y: 4.0 });
+        doc.accept_only = Some(3);
+        assert!(redraw(&mut doc, &longer).is_err());
+        only(&doc, &first);
+    }
+
+    #[test]
+    fn an_invalid_stored_vehicle_is_an_error_and_writes_nothing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("T3", &[(20.0, 0.0)]);
+        t.vehicle.units[0].width = -1.0;
+        let err = redraw(&mut doc, &t).unwrap_err();
+        assert!(err.contains("T3"), "{err}");
+        assert_eq!(doc.doc.entities().count(), 0);
+        assert_eq!(doc.record_count(), 0);
+    }
+
+    #[test]
+    fn redraw_never_deletes_an_entity_of_another_trajectory() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let other = redraw(&mut doc, &trajectory("T1", &[(20.0, 0.0)])).unwrap();
+        let mut t = trajectory("T2", &[(20.0, 5.0)]);
+        // Un registro que nombra por error entidades de T1.
+        t.entities = other.entities.clone();
+        redraw(&mut doc, &t).unwrap();
+        for h in &other.entities {
+            assert!(doc.doc.get_entity(Handle::new(*h)).is_some());
+        }
+    }
+
+    fn pt(x: f64, y: f64) -> [f64; 3] {
+        [x, y, 0.0]
+    }
+
+    /// Escribe lo que dejó en el buzón el comando que devolvió `step`, como
+    /// hace el complemento al recibir `STLN TERMINAR <n>`.
+    fn finish(
+        step: CommandStep,
+        mailbox: &Mailbox<Change>,
+        doc: &mut FakeDoc,
+    ) -> Result<Option<Trajectory>, String> {
+        let CommandStep::Dispatch(script) = step else {
+            panic!("se esperaba Dispatch: {step:?}");
+        };
+        // OCS corre el guion línea por línea; la primera es TERMINAR.
+        let line = script.lines().next().unwrap_or_default();
+        let Some(Ok(Command::Finish(generation))) = parse(line) else {
+            panic!("«{line}» no es TERMINAR");
+        };
+        let change = mailbox
+            .claim(generation, 0)
+            .expect("el comando dejó su cambio");
+        apply(doc, change)
+    }
+
+    /// `t` dibujada en `doc` como al terminar de conducir.
+    fn drawn(doc: &mut FakeDoc, t: Trajectory) -> Trajectory {
+        apply(doc, Change::New(t)).unwrap().unwrap()
+    }
+
+    /// Vértices `(x, y, bulge)` del recorrido dibujado de `t`.
+    fn path_vertices(doc: &FakeDoc, t: &Trajectory) -> Vec<(f64, f64, f64)> {
+        t.entities
+            .iter()
+            .find_map(|&h| match doc.doc.get_entity(Handle::new(h)) {
+                Some(EntityType::LwPolyline(p)) if p.common.layer == LAYER_PATH => Some(
+                    p.vertices
+                        .iter()
+                        .map(|v| (v.location.x, v.location.y, v.bulge))
+                        .collect(),
+                ),
+                _ => None,
+            })
+            .expect("la trayectoria no tiene recorrido")
+    }
+
+    fn same(a: (f64, f64, f64), b: (f64, f64, f64)) -> bool {
+        (a.0 - b.0).abs() < 1e-9 && (a.1 - b.1).abs() < 1e-9 && (a.2 - b.2).abs() < 1e-9
+    }
+
+    fn one_more_steerline_step(doc: &FakeDoc, before: usize) {
+        assert_eq!(doc.undo_groups.len(), before + 1, "{:?}", doc.undo_groups);
+        assert_eq!(doc.undo_groups.last().map(String::as_str), Some(UNDO_LABEL));
+        assert_eq!(doc.open_groups, 0);
+    }
+
+    /// Edita la trayectoria `t`: elige el punto más cercano a `near` y lo
+    /// lleva a `to`. Devuelve el comando y el paso del último clic.
+    fn edit(
+        doc: &mut FakeDoc,
+        mailbox: &Mailbox<Change>,
+        t: &Trajectory,
+        near: (f64, f64),
+        to: (f64, f64),
+    ) -> (EditNodes, CommandStep) {
+        let mut e = EditNodes::start(doc, mailbox.open(0)).unwrap();
+        assert!(e.needs_object_pick());
+        let picked = e.on_object_pick(Handle::new(t.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(picked, CommandStep::NeedPoint));
+        assert!(!e.needs_object_pick());
+        assert!(matches!(
+            e.on_point(pt(near.0, near.1)),
+            CommandStep::NeedPoint
+        ));
+        let step = e.on_point(pt(to.0, to.1));
+        (e, step)
+    }
+
+    #[test]
+    fn moving_a_node_resolves_the_rest_from_their_clicks() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0)]),
+        );
+        let before = path_vertices(&doc, &first);
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+
+        let (e, step) = edit(&mut doc, &mailbox, &first, (40.5, 3.0), (40.0, 8.0));
+        assert!(e.prompt().contains("punto 2"), "{}", e.prompt());
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        let stored = store::load(&doc, &first.id).unwrap();
+        assert_eq!(stored, moved);
+        assert_eq!(stored.start, first.start);
+        assert_eq!(stored.clicks[0], first.clicks[0]);
+        assert_eq!(stored.clicks[1], Click { x: 40.0, y: 8.0 });
+        assert_eq!(stored.clicks[2], first.clicks[2]);
+        // Vértice k: inicio del tramo k + 1 (con su bulge). El tramo 1 sigue
+        // igual; desde el tramo 2 la geometría cambia.
+        let after = path_vertices(&doc, &stored);
+        assert_eq!(after.len(), before.len());
+        assert!(same(after[0], before[0]), "{after:?} / {before:?}");
+        assert!((after[1].0, after[1].1) == (before[1].0, before[1].1));
+        assert!(
+            !same(after[1], before[1]),
+            "el arco del tramo 2 debía cambiar"
+        );
+        assert!(
+            !same(after[2], before[2]),
+            "el final del tramo 2 debía moverse"
+        );
+        assert!((after[2].0 - 40.0).abs() < 1e-9 && (after[2].1 - 8.0).abs() < 1e-9);
+        only(&doc, &stored);
+        one_more_steerline_step(&doc, groups);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn redraw_survives_erased_entities() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let t = redraw(&mut doc, &trajectory("T1", &[(20.0, 0.0), (40.0, 4.0)])).unwrap();
+        // Se borra a mano la mitad de las entidades.
+        for h in t.entities.iter().step_by(2) {
+            assert!(doc.doc.remove_entity(Handle::new(*h)).is_some());
+        }
+        let again = redraw(&mut doc, &t).unwrap();
+        assert_eq!(again.entities.len(), t.entities.len(), "un juego completo");
+        only(&doc, &again);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn changing_the_vehicle_redraws_with_its_snapshot() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != first.vehicle.id)
+            .unwrap();
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        assert!(c.needs_object_pick());
+        assert!(c.prompt().contains(&other.id), "{}", c.prompt());
+        let step = c.on_object_pick(Handle::new(first.entities[1]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        let stored = store::load(&doc, &first.id).unwrap();
+        assert_eq!(
+            stored.vehicle, other,
+            "el registro trae la copia del nuevo vehículo"
+        );
+        assert_eq!(stored.clicks, first.clicks);
+        assert_eq!(stored, changed);
+        for h in &first.entities {
+            assert!(doc.doc.get_entity(Handle::new(*h)).is_none(), "quedó {h:x}");
+        }
+        only(&doc, &stored);
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn a_redo_writes_the_current_format_version() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let drawn_now = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        // Un registro escrito por un Steerline anterior (formato 0).
+        let old = Trajectory {
+            version: 0,
+            ..drawn_now
+        };
+        store::save(&mut doc, &old).unwrap();
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != old.vehicle.id)
+            .unwrap();
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(old.entities[0]), pt(0.0, 0.0));
+        let redone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(redone.version, store::FORMAT_VERSION);
+        assert_eq!(
+            store::load(&doc, &old.id).unwrap().version,
+            store::FORMAT_VERSION
+        );
+        // Al mover un punto, igual.
+        store::save(
+            &mut doc,
+            &Trajectory {
+                version: 0,
+                ..redone.clone()
+            },
+        )
+        .unwrap();
+        let before = store::load(&doc, &old.id).unwrap();
+        let (_, step) = edit(&mut doc, &mailbox, &before, (40.0, 4.0), (40.0, 6.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(moved.version, store::FORMAT_VERSION);
+    }
+
+    #[test]
+    fn delete_removes_entities_and_record() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let kept = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let gone = drawn(&mut doc, trajectory("", &[(20.0, 6.0)]));
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut d = Delete::start(&mut doc, mailbox.open(0)).unwrap();
+        assert!(d.needs_object_pick());
+        assert!(d.prompt().contains("borrar"), "{}", d.prompt());
+        let step = d.on_object_pick(Handle::new(gone.entities[2]), pt(0.0, 0.0));
+        assert_eq!(finish(step, &mailbox, &mut doc).unwrap(), None);
+
+        for h in &gone.entities {
+            assert!(doc.doc.get_entity(Handle::new(*h)).is_none(), "quedó {h:x}");
+        }
+        assert!(store::load(&doc, &gone.id).is_err(), "quedó el registro");
+        only(&doc, &kept);
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn placing_models_switches_to_shaded_with_edges_and_removing_them_does_not() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let plain = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let mut on = ToggleModel::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = on.on_object_pick(Handle::new(plain.entities[0]), pt(0.0, 0.0));
+        let CommandStep::Dispatch(script) = &step else {
+            panic!("se esperaba Dispatch: {step:?}");
+        };
+        let lines: Vec<&str> = script.lines().collect();
+        assert_eq!(lines.len(), 2, "{script}");
+        assert_eq!(lines[1], SHADED_STYLE);
+        assert_eq!(SHADED_STYLE, "VSCURRENT GOURAUDSHADEDWITHEDGES");
+        let with = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert!(with.model_3d);
+        let mut off = ToggleModel::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = off.on_object_pick(Handle::new(with.entities[0]), pt(0.0, 0.0));
+        let CommandStep::Dispatch(script) = &step else {
+            panic!("se esperaba Dispatch: {step:?}");
+        };
+        assert_eq!(script.lines().count(), 1, "{script}");
+        let without = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert!(!without.model_3d);
+    }
+
+    #[test]
+    fn removing_the_last_segment_redraws_without_it() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 0.0), (60.0, 5.0)]),
+        );
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        assert!(r.needs_object_pick());
+        assert_eq!(r.prompt(), "Elija la trayectoria:");
+        let step = r.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(shorter.id, first.id);
+        assert_eq!(shorter.clicks, first.clicks[..2].to_vec());
+        only(&doc, &shorter);
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn a_single_segment_is_not_removed() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let only_one = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(only_one.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(step, CommandStep::NeedPoint), "{step:?}");
+        assert!(r.prompt().contains("un solo tramo"), "{}", r.prompt());
+        assert!(mailbox.is_empty());
+        only(&doc, &only_one);
+    }
+
+    #[test]
+    fn a_click_left_unreachable_by_a_move_is_dropped() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 0.0), (60.0, 0.0)]),
+        );
+        let mailbox = Mailbox::default();
+        // Con el punto 2 en (40, 30), el vehículo llega a él mirando a más de
+        // 90° del punto 3.
+        let (_, step) = edit(&mut doc, &mailbox, &first, (40.0, 0.0), (40.0, 30.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(
+            moved.clicks,
+            vec![first.clicks[0], Click { x: 40.0, y: 30.0 }]
+        );
+        assert_eq!(store::load(&doc, &first.id).unwrap(), moved);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &moved);
+    }
+
+    #[test]
+    fn a_move_out_of_reach_keeps_asking() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        // El punto 2 detrás de donde termina el tramo 1.
+        let (mut e, step) = edit(&mut doc, &mailbox, &first, (40.0, 0.0), (10.0, 0.0));
+        assert!(matches!(step, CommandStep::NeedPoint));
+        assert!(e.prompt().contains("detrás"), "{}", e.prompt());
+        assert!(mailbox.is_empty());
+        // Sigue pidiendo la posición del mismo punto.
+        let step = e.on_point(pt(45.0, 2.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(
+            moved.clicks,
+            vec![first.clicks[0], Click { x: 45.0, y: 2.0 }]
+        );
+    }
+
+    #[test]
+    fn a_move_that_makes_a_segment_too_long_keeps_asking() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let (mut e, step) = edit(&mut doc, &mailbox, &first, (40.0, 0.0), (3_000.0, 0.0));
+        assert!(matches!(step, CommandStep::NeedPoint));
+        assert!(e.prompt().contains("2 km"), "{}", e.prompt());
+        assert!(!e.prompt().contains("  "), "{:?}", e.prompt());
+        assert!(mailbox.is_empty());
+        let step = e.on_point(pt(45.0, 0.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(moved.clicks[1], Click { x: 45.0, y: 0.0 });
+    }
+
+    #[test]
+    fn a_stored_segment_too_long_is_not_simulated() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let t = trajectory("T1", &[(20.0, 0.0), (100_000.0, 0.0)]);
+        let err = redraw(&mut doc, &t).unwrap_err();
+        assert!(err.contains("2 km") && err.contains("T1"), "{err}");
+        assert!(!err.contains("  "), "{err:?}");
+        assert_eq!(doc.doc.entities().count(), 0);
+        assert_eq!(doc.record_count(), 0);
+    }
+
+    #[test]
+    fn moving_the_start_keeps_its_direction() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let mailbox = Mailbox::default();
+        let (e, step) = edit(&mut doc, &mailbox, &first, (0.3, 0.2), (0.0, 2.0));
+        assert!(e.prompt().contains("inicial"), "{}", e.prompt());
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(
+            moved.start,
+            Pose {
+                x: 0.0,
+                y: 2.0,
+                heading: 0.0
+            }
+        );
+        assert_eq!(moved.clicks, first.clicks);
+    }
+
+    #[test]
+    fn picking_something_else_keeps_asking() {
+        let mut doc = FakeDoc::with_insunits(6);
+        drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mut plain = LwPolyline::new();
+        plain.vertices = vec![
+            LwVertex::new(Vector2::new(0.0, 5.0)),
+            LwVertex::new(Vector2::new(5.0, 5.0)),
+        ];
+        let other = doc.add_entities(vec![EntityType::LwPolyline(plain)])[0];
+        let mailbox = Mailbox::default();
+        let vehicle = steerline_engine::library::builtin().remove(1);
+        let commands: Vec<Box<dyn InteractiveCommand>> = vec![
+            Box::new(EditNodes::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(ChangeVehicle::start(&mut doc, vehicle, mailbox.open(0)).unwrap()),
+            Box::new(Delete::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(RemoveLast::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap()),
+        ];
+        for mut c in commands {
+            assert!(matches!(
+                c.on_object_pick(other, pt(1.0, 5.0)),
+                CommandStep::NeedPoint
+            ));
+            assert!(c.needs_object_pick());
+            assert!(c.prompt().contains("Steerline"), "{}", c.prompt());
+            assert!(matches!(c.on_enter(), CommandStep::Cancel));
+        }
+        assert!(mailbox.is_empty());
+    }
+
+    #[test]
+    fn a_pasted_copy_never_edits_or_deletes_the_original() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let copy = doc.paste(first.entities[0]);
+        let mailbox = Mailbox::default();
+        let vehicle = steerline_engine::library::builtin().remove(1);
+        let commands: Vec<Box<dyn InteractiveCommand>> = vec![
+            Box::new(EditNodes::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(ChangeVehicle::start(&mut doc, vehicle, mailbox.open(0)).unwrap()),
+            Box::new(Delete::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(RemoveLast::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap()),
+        ];
+        for mut c in commands {
+            assert!(matches!(
+                c.on_object_pick(copy, pt(1.0, 0.0)),
+                CommandStep::NeedPoint
+            ));
+            assert!(c.needs_object_pick(), "sigue pidiendo una entidad");
+            let prompt = c.prompt();
+            assert!(
+                prompt.contains("copia") && prompt.contains(&first.id),
+                "{prompt}"
+            );
+        }
+        assert!(mailbox.is_empty());
+        assert_eq!(store::load(&doc, &first.id).unwrap(), first);
+    }
+
+    #[test]
+    fn without_trajectories_the_commands_do_not_start() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mailbox = Mailbox::default();
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        assert!(EditNodes::start(&mut doc, mailbox.open(0)).is_err());
+        assert!(ChangeVehicle::start(&mut doc, vehicle, mailbox.open(0)).is_err());
+        assert!(Delete::start(&mut doc, mailbox.open(0)).is_err());
+        assert!(RemoveLast::start(&mut doc, mailbox.open(0)).is_err());
+    }
+
+    #[test]
+    fn a_trajectory_changed_after_the_pick_is_left_alone() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let mut d = Delete::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = d.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        // Entretanto la trayectoria se rehízo (otro intervalo de cuadros).
+        let changed = redraw(
+            &mut doc,
+            &Trajectory {
+                frame_every: 2.0,
+                ..first.clone()
+            },
+        )
+        .unwrap();
+        let groups = doc.undo_groups.len();
+        let err = finish(step, &mailbox, &mut doc).unwrap_err();
+        assert!(err.contains(&first.id), "{err}");
+        only(&doc, &changed);
+        assert_eq!(
+            doc.undo_groups.len(),
+            groups,
+            "no se abrió un paso de deshacer"
+        );
+    }
+
+    #[test]
+    fn a_trajectory_changed_after_the_pick_is_not_shortened() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = redraw(
+            &mut doc,
+            &Trajectory {
+                frame_every: 2.0,
+                ..first.clone()
+            },
+        )
+        .unwrap();
+        let err = finish(step, &mailbox, &mut doc).unwrap_err();
+        assert!(err.contains(&first.id), "{err}");
+        only(&doc, &changed);
+    }
+
+    #[test]
+    fn a_refused_removal_is_reported() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        doc.refuse_removals = true;
+        let mut longer = first.clone();
+        longer.clicks.push(Click { x: 40.0, y: 4.0 });
+        let second = redraw(&mut doc, &longer).unwrap();
+        assert_eq!(store::load(&doc, &first.id).unwrap(), second);
+        assert!(
+            doc.errors
+                .iter()
+                .any(|e| e.contains("no quitó") && e.contains(&first.id)),
+            "{:?}",
+            doc.errors
+        );
+
+        let err = apply(&mut doc, Change::Delete(second.clone())).unwrap_err();
+        assert!(err.contains("no quitó"), "{err}");
+        assert_eq!(
+            store::load(&doc, &first.id).unwrap(),
+            second,
+            "el registro sigue"
+        );
+        assert_eq!(doc.open_groups, 0);
+    }
+
+    #[test]
+    fn the_edit_preview_marks_the_nearest_point_then_follows_the_cursor() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        assert!(
+            e.on_cursor_move(pt(20.0, 1.0)).is_empty(),
+            "nada antes de elegir"
+        );
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+
+        // Una marca por punto (el inicial y los dos clics); en rojo, la del
+        // más cercano al cursor.
+        let marks = e.on_cursor_move(pt(19.0, 1.0));
+        assert_eq!(marks.len(), 3);
+        let red: Vec<_> = marks
+            .iter()
+            .filter(|w| w.color() == Some(WARNING_COLOR))
+            .collect();
+        assert_eq!(red.len(), 1);
+        assert!(matches!(red[0], PreviewWire::Circle { center, .. } if center[0] == 20.0));
+
+        // Al mover el punto 2, el vehículo llega al cursor.
+        e.on_point(pt(40.0, 4.0));
+        let front = first.vehicle.units[0].front_overhang;
+        let wires = e.on_cursor_move(pt(50.0, 0.0));
+        let tips: Vec<f64> = wires
+            .iter()
+            .filter_map(|w| match w {
+                PreviewWire::Polyline { points, .. } => {
+                    points.iter().map(|p| p[0]).reduce(f64::max)
+                }
+                _ => None,
+            })
+            .collect();
+        assert!(
+            tips.iter().any(|x| *x > 50.0 && *x < 50.0 + front + 1.0),
+            "{tips:?}"
+        );
+        // Detrás del vehículo: una línea roja hacia el cursor.
+        let wires = e.on_cursor_move(pt(10.0, 0.0));
+        assert!(wires.iter().any(|w| w.color() == Some(WARNING_COLOR)));
+        assert_eq!(doc.undo_groups.len(), 1, "la vista previa no escribe");
+    }
+
+    /// Una trayectoria de clics libres, cada uno con su volante.
+    fn free_trajectory(id: &str, steps: &[((f64, f64), FreeSteer)]) -> Trajectory {
+        let mut t = trajectory(id, &[]);
+        t.set_steps(
+            steps
+                .iter()
+                .map(|&((x, y), free)| (Click { x, y }, Steering::Free(free)))
+                .collect(),
+        );
+        t
+    }
+
+    fn vehicle_named(id: &str) -> Vehicle {
+        steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id == id)
+            .unwrap()
+    }
+
+    /// Radios de los arcos del recorrido de `t`.
+    fn arc_radii(t: &Trajectory) -> Vec<f64> {
+        solve_path(&t.vehicle, t.start, &t.steps())
+            .segments
+            .iter()
+            .filter_map(|s| match s {
+                steerline_engine::path::Segment::Arc { radius, .. } => Some(*radius),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn moving_a_free_node_keeps_its_steering() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let slow = FreeSteer {
+            speed_kmh: 4.0,
+            ..FreeSteer::default()
+        };
+        let wide = FreeSteer {
+            radius: Some(40.0),
+            ..FreeSteer::default()
+        };
+        let first = drawn(
+            &mut doc,
+            free_trajectory("", &[((30.0, 8.0), slow), ((70.0, 8.0), wide)]),
+        );
+        let mailbox = Mailbox::default();
+        let (e, step) = edit(&mut doc, &mailbox, &first, (70.0, 8.0), (70.0, 14.0));
+        assert!(e.prompt().contains("punto 2"), "{}", e.prompt());
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        let stored = store::load(&doc, &first.id).unwrap();
+        assert_eq!(stored, moved);
+        assert_eq!(
+            stored.steering,
+            vec![Steering::Free(slow), Steering::Free(wide)]
+        );
+        assert_eq!(stored.clicks[1], Click { x: 70.0, y: 14.0 });
+        let path = solve_path(&stored.vehicle, stored.start, &stored.steps());
+        let end = end_pose(path.start, &path.segments);
+        assert!((end.x - 70.0).hypot(end.y - 14.0) < 1e-3, "{end:?}");
+        only(&doc, &stored);
+    }
+
+    #[test]
+    fn remove_last_drops_the_last_steering_too() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let slow = FreeSteer {
+            speed_kmh: 4.0,
+            ..FreeSteer::default()
+        };
+        let first = drawn(
+            &mut doc,
+            free_trajectory(
+                "",
+                &[
+                    ((30.0, 8.0), slow),
+                    ((70.0, 8.0), FreeSteer::default()),
+                    ((110.0, 8.0), FreeSteer::default()),
+                ],
+            ),
+        );
+        let mailbox = Mailbox::default();
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(shorter.clicks.len(), 2);
+        assert_eq!(shorter.steering.len(), shorter.clicks.len());
+        assert_eq!(shorter.steering, first.steering[..2].to_vec());
+        only(&doc, &shorter);
+    }
+
+    #[test]
+    fn a_smaller_vehicle_follows_its_own_minimum() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = free_trajectory("", &[((1.0, 30.0), FreeSteer::default())]);
+        t.vehicle = vehicle_named("aashto-wb-19");
+        let first = drawn(&mut doc, t);
+        let car = vehicle_named("redevu-auto-579");
+        let (big, small) = (
+            first.vehicle.min_front_axle_radius(),
+            car.min_front_axle_radius(),
+        );
+        assert!(small < big - 1.0, "{small} / {big}");
+        assert!((arc_radii(&first)[0] - big).abs() < 1e-9);
+
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, car, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(changed.steering, first.steering);
+        let radii = arc_radii(&changed);
+        assert_eq!(radii.len(), 1);
+        assert!((radii[0] - small).abs() < 1e-9, "{radii:?} / {small}");
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn a_radius_grown_by_speed_is_not_reported_as_a_raised_radius() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let fast = FreeSteer {
+            speed_kmh: 50.0,
+            ..FreeSteer::default()
+        };
+        let mut t = free_trajectory("", &[((0.0, 300.0), fast)]);
+        t.vehicle = vehicle_named("redevu-auto-579");
+        let first = drawn(&mut doc, t);
+        let truck = vehicle_named("aashto-wb-19");
+        assert!(fast.speed_radius() > truck.min_front_axle_radius());
+
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, truck, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        // El radio sigue siendo el de la velocidad y no hay aviso de radio subido.
+        assert!((arc_radii(&changed)[0] - fast.speed_radius()).abs() < 1e-9);
+        assert!(
+            doc.errors
+                .iter()
+                .all(|e| !e.contains("menor que el radio mínimo del vehículo nuevo")),
+            "{:?}",
+            doc.errors
+        );
+    }
+
+    #[test]
+    fn a_typical_libre_click_at_speed_keeps_its_curve_when_the_vehicle_changes() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let fast = FreeSteer {
+            speed_kmh: 50.0,
+            ..FreeSteer::default()
+        };
+        // Un clic común: la curva llega a él con un radio mayor que el de la
+        // velocidad (no es el recurso de giro y recto).
+        let mut t = free_trajectory("", &[((150.0, 60.0), fast)]);
+        t.vehicle = vehicle_named("redevu-auto-579");
+        let first = drawn(&mut doc, t);
+        let truck = vehicle_named("aashto-wb-19");
+        let before = arc_radii(&first);
+        assert!(before[0] > fast.speed_radius() * 1.5, "{before:?}");
+
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, truck, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let radii = arc_radii(&changed);
+        assert!(!radii.is_empty());
+        for r in &radii {
+            assert!(*r >= fast.speed_radius() - 1e-9, "{r}");
+        }
+        let end = steerline_engine::path::end_pose(
+            changed.start,
+            &solve_path(&changed.vehicle, changed.start, &changed.steps()).segments,
+        );
+        assert!((end.x - 150.0).hypot(end.y - 60.0) < 1e-3, "{end:?}");
+        assert!(
+            doc.errors
+                .iter()
+                .all(|e| !e.contains("menor que el radio mínimo del vehículo nuevo")),
+            "{:?}",
+            doc.errors
+        );
+    }
+
+    #[test]
+    fn a_set_radius_under_the_new_minimum_is_raised() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let tight = FreeSteer {
+            radius: Some(8.0),
+            ..FreeSteer::default()
+        };
+        let mut t = free_trajectory("", &[((1.0, 30.0), tight)]);
+        t.vehicle = vehicle_named("redevu-auto-579");
+        let first = drawn(&mut doc, t);
+        let truck = vehicle_named("aashto-wb-19");
+        let min = truck.min_front_axle_radius();
+        assert!(min > 8.0, "{min}");
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, truck, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        // El radio guardado no cambia; al resolver se toma el mínimo.
+        assert_eq!(changed.steering, first.steering);
+        assert!((arc_radii(&changed)[0] - min).abs() < 1e-9);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn a_fixed_arc_radius_under_the_new_minimum_is_raised() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = free_trajectory("", &[((1.0, 30.0), FreeSteer::default())]);
+        t.vehicle = vehicle_named("redevu-auto-579");
+        t.set_steps(vec![(
+            Click { x: 30.0, y: 30.0 },
+            Steering::FixedArc { radius: Some(10.0) },
+        )]);
+        let first = drawn(&mut doc, t);
+        let truck = vehicle_named("aashto-wb-19");
+        let min = truck.min_front_axle_radius();
+        assert!(min > 10.0, "{min}");
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, truck, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(changed.steering, first.steering);
+        assert!((arc_radii(&changed)[0] - min).abs() < 1e-9);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn a_geometric_node_moved_inside_the_turning_circle_is_refused_in_plain_words() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[]);
+        t.set_steps(
+            [(30.0, 0.0), (70.0, 8.0)]
+                .into_iter()
+                .map(|(x, y)| (Click { x, y }, Steering::Geometric { radius: None }))
+                .collect(),
+        );
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let (e, step) = edit(&mut doc, &mailbox, &first, (30.0, 0.0), (4.0, 3.0));
+        assert!(matches!(step, CommandStep::NeedPoint));
+        let prompt = e.prompt();
+        assert!(
+            prompt.contains("Ese punto queda dentro del círculo de giro."),
+            "{prompt}"
+        );
+    }
+
+    #[test]
+    fn a_free_node_moved_inside_the_turning_circle_is_refused_in_plain_words() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            free_trajectory(
+                "",
+                &[
+                    ((30.0, 8.0), FreeSteer::default()),
+                    ((70.0, 8.0), FreeSteer::default()),
+                ],
+            ),
+        );
+        let mailbox = Mailbox::default();
+        let (e, step) = edit(&mut doc, &mailbox, &first, (30.0, 8.0), (1.0, 3.0));
+        assert!(matches!(step, CommandStep::NeedPoint));
+        let prompt = e.prompt();
+        assert!(prompt.contains("Ese punto ya no se alcanza."), "{prompt}");
+    }
+
+    /// Entities of `doc` on the stamp layer that carry the id `id`, and the
+    /// text of those that are text.
+    fn stamp_parts(doc: &FakeDoc, id: &str) -> (usize, Vec<String>) {
+        let mut count = 0;
+        let mut texts = Vec::new();
+        for e in doc.doc.entities() {
+            if e.common().layer == draw::LAYER_STAMP && store::id_of(e).as_deref() == Some(id) {
+                count += 1;
+                if let EntityType::Text(t) = e {
+                    texts.push(t.value.clone());
+                }
+            }
+        }
+        (count, texts)
+    }
+
+    /// Lower-left corner of the stamp drawn for `id`: the smallest x and y of
+    /// its polylines, wheels (their bottom) and texts (their insertion
+    /// point), in drawing units.
+    fn stamp_corner(doc: &FakeDoc, id: &str) -> (f64, f64) {
+        let mut corner = (f64::MAX, f64::MAX);
+        let mut take = |x: f64, y: f64| {
+            corner.0 = corner.0.min(x);
+            corner.1 = corner.1.min(y);
+        };
+        for e in doc.doc.entities() {
+            if e.common().layer != draw::LAYER_STAMP || store::id_of(e).as_deref() != Some(id) {
+                continue;
+            }
+            match e {
+                EntityType::LwPolyline(p) => {
+                    for v in &p.vertices {
+                        take(v.location.x, v.location.y);
+                    }
+                }
+                EntityType::Circle(c) => take(c.center.x - c.radius, c.center.y - c.radius),
+                EntityType::Text(t) => take(t.insertion_point.x, t.insertion_point.y),
+                _ => {}
+            }
+        }
+        corner
+    }
+
+    /// `corner` (the lowest-left point of the whole stamp) lies where a stamp
+    /// placed at `at` has it: the picked point is the lower-left corner of the
+    /// whole stamp, so nothing goes left of or below it and the lowest text
+    /// sits less than one text height (0,5 m) above it. `scale` is drawing
+    /// units per metre.
+    fn at_corner(corner: (f64, f64), at: (f64, f64), scale: f64) -> bool {
+        (corner.0 - at.0).abs() < 1e-6 * scale
+            && corner.1 >= at.1 - 1e-9
+            && corner.1 <= at.1 + 0.5 * scale
+    }
+
+    /// Runs `STLN FICHA` on `t`: picks an entity, then the point `at`.
+    fn place_stamp(
+        doc: &mut FakeDoc,
+        mailbox: &Mailbox<Change>,
+        t: &Trajectory,
+        at: (f64, f64),
+    ) -> Trajectory {
+        let mut c = PlaceStamp::start(doc, mailbox.open(0)).unwrap();
+        assert!(c.needs_object_pick());
+        assert_eq!(c.prompt(), "Elija la trayectoria:");
+        let picked = c.on_object_pick(Handle::new(t.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(picked, CommandStep::NeedPoint));
+        assert!(!c.needs_object_pick());
+        assert_eq!(c.prompt(), "Punto de la ficha:");
+        let step = c.on_point(pt(at.0, at.1));
+        finish(step, mailbox, doc).unwrap().unwrap()
+    }
+
+    #[test]
+    fn stamp_command_places_the_stamp_and_redraws() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        assert_eq!(stamp_parts(&doc, &first.id).0, 0);
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+
+        assert_eq!(placed.stamp, Some(Click { x: 10.0, y: -20.0 }));
+        let stored = store::load(&doc, &first.id).unwrap();
+        assert_eq!(stored, placed);
+        let (count, texts) = stamp_parts(&doc, &first.id);
+        assert!(count > 0 && !texts.is_empty());
+        assert!(
+            texts
+                .iter()
+                .any(|t| t.contains(&format!("Nombre: {}", first.vehicle.name))),
+            "{texts:?}"
+        );
+        let corner = stamp_corner(&doc, &first.id);
+        assert!(at_corner(corner, (10.0, -20.0), 1.0), "{corner:?}");
+        only(&doc, &placed);
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn a_second_stamp_moves_it() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let one = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+        let (count, _) = stamp_parts(&doc, &first.id);
+        let before = stamp_corner(&doc, &first.id);
+
+        let two = place_stamp(&mut doc, &mailbox, &one, (50.0, -30.0));
+
+        assert_eq!(two.stamp, Some(Click { x: 50.0, y: -30.0 }));
+        let (again, _) = stamp_parts(&doc, &first.id);
+        assert_eq!(again, count, "one stamp, not two");
+        let after = stamp_corner(&doc, &first.id);
+        assert!(
+            (after.0 - before.0 - 40.0).abs() < 1e-9,
+            "{before:?} {after:?}"
+        );
+        assert!(
+            (after.1 - before.1 + 10.0).abs() < 1e-9,
+            "{before:?} {after:?}"
+        );
+        only(&doc, &two);
+    }
+
+    #[test]
+    fn changing_the_vehicle_redraws_the_stamp_in_place() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let mailbox = Mailbox::default();
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != placed.vehicle.id)
+            .unwrap();
+
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(placed.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_eq!(changed.stamp, Some(Click { x: 10.0, y: -20.0 }));
+        let (_, texts) = stamp_parts(&doc, &first.id);
+        assert!(
+            texts
+                .iter()
+                .any(|t| t.contains(&format!("Nombre: {}", other.name))),
+            "{texts:?}"
+        );
+        assert!(
+            texts.iter().all(|t| !t.contains(&placed.vehicle.name)),
+            "{texts:?}"
+        );
+        let corner = stamp_corner(&doc, &first.id);
+        assert!(at_corner(corner, (10.0, -20.0), 1.0), "{corner:?}");
+        only(&doc, &changed);
+    }
+
+    #[test]
+    fn deleting_the_trajectory_deletes_the_stamp_and_undo_restores_both() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+        assert!(stamp_parts(&doc, &first.id).0 > 0);
+        let all = doc.doc.entities().count();
+        assert_eq!(all, placed.entities.len());
+
+        let mut d = Delete::start(&mut doc, mailbox.open(0)).unwrap();
+        // Picking one of the stamp's own entities finds the trajectory too.
+        let stamp_handle = placed
+            .entities
+            .iter()
+            .copied()
+            .find(|&h| match doc.doc.get_entity(Handle::new(h)) {
+                Some(e) => e.common().layer == draw::LAYER_STAMP,
+                None => false,
+            })
+            .expect("the stamp has entities");
+        let step = d.on_object_pick(Handle::new(stamp_handle), pt(0.0, 0.0));
+        let groups = doc.undo_groups.len();
+        assert_eq!(finish(step, &mailbox, &mut doc).unwrap(), None);
+
+        assert_eq!(doc.doc.entities().count(), 0, "nothing left");
+        assert_eq!(stamp_parts(&doc, &first.id).0, 0);
+        assert!(store::load(&doc, &first.id).is_err());
+        // One undo step covers the stamp and the trajectory together.
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn a_stamp_in_a_millimetre_drawing_is_stored_in_metres() {
+        let mut doc = FakeDoc::with_insunits(4);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        t.meters_per_unit = 0.001;
+        t.clicks = vec![Click { x: 20.0, y: 0.0 }, Click { x: 40.0, y: 4.0 }];
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10_000.0, -20_000.0));
+
+        let at = placed.stamp.unwrap();
+        assert!(
+            (at.x - 10.0).abs() < 1e-9 && (at.y + 20.0).abs() < 1e-9,
+            "{at:?}"
+        );
+        let corner = stamp_corner(&doc, &first.id);
+        assert!(
+            at_corner(corner, (10_000.0, -20_000.0), 1000.0),
+            "{corner:?}"
+        );
+        assert_eq!(store::load(&doc, &first.id).unwrap().stamp, Some(at));
+    }
+
+    #[test]
+    fn the_stamp_takes_the_last_free_click_and_a_pasted_copy_is_refused() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let slow = FreeSteer {
+            speed_kmh: 4.0,
+            ..FreeSteer::default()
+        };
+        let fast = FreeSteer {
+            speed_kmh: 12.0,
+            ..FreeSteer::default()
+        };
+        let first = drawn(
+            &mut doc,
+            free_trajectory("", &[((30.0, 8.0), slow), ((70.0, 8.0), fast)]),
+        );
+        let copy = doc.paste(first.entities[0]);
+        let mailbox = Mailbox::default();
+        let mut c = PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap();
+        assert!(matches!(
+            c.on_object_pick(copy, pt(0.0, 0.0)),
+            CommandStep::NeedPoint
+        ));
+        assert!(c.needs_object_pick());
+        assert!(c.prompt().contains("copia"), "{}", c.prompt());
+        assert!(mailbox.is_empty());
+
+        place_stamp(&mut doc, &mailbox, &first, (0.0, -20.0));
+        let (_, texts) = stamp_parts(&doc, &first.id);
+        assert!(
+            texts.contains(&"Velocidad: 12 km/h".to_string()),
+            "{texts:?}"
+        );
+        assert!(
+            texts.iter().all(|t| !t.starts_with("Velocidad: 4")),
+            "{texts:?}"
+        );
+    }
+
+    #[test]
+    fn placing_the_stamp_again_at_the_same_point_says_so() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        let mailbox = Mailbox::default();
+        let one = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+        let (count, _) = stamp_parts(&doc, &first.id);
+
+        let two = place_stamp(&mut doc, &mailbox, &one, (10.0, -20.0));
+
+        assert_eq!(two.stamp, one.stamp);
+        assert_eq!(stamp_parts(&doc, &first.id).0, count);
+        only(&doc, &two);
+    }
+
+    #[test]
+    fn moving_a_node_keeps_the_stamp() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0)]),
+        );
+        let mailbox = Mailbox::default();
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+        let (count, _) = stamp_parts(&doc, &first.id);
+
+        let (_, step) = edit(&mut doc, &mailbox, &placed, (40.0, 4.0), (40.0, 6.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_ne!(moved.clicks, placed.clicks);
+        assert_eq!(moved.stamp, Some(Click { x: 10.0, y: -20.0 }));
+        assert_eq!(store::load(&doc, &first.id).unwrap().stamp, moved.stamp);
+        assert_eq!(stamp_parts(&doc, &first.id).0, count);
+        let corner = stamp_corner(&doc, &first.id);
+        assert!(at_corner(corner, (10.0, -20.0), 1.0), "{corner:?}");
+        only(&doc, &moved);
+    }
+
+    #[test]
+    fn removing_the_last_segment_keeps_the_stamp() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 0.0), (60.0, 5.0)]),
+        );
+        let mailbox = Mailbox::default();
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10.0, -20.0));
+        let (count, _) = stamp_parts(&doc, &first.id);
+
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(placed.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_eq!(shorter.clicks, placed.clicks[..2].to_vec());
+        assert_eq!(shorter.stamp, Some(Click { x: 10.0, y: -20.0 }));
+        assert_eq!(store::load(&doc, &first.id).unwrap().stamp, shorter.stamp);
+        assert_eq!(stamp_parts(&doc, &first.id).0, count);
+        let corner = stamp_corner(&doc, &first.id);
+        assert!(at_corner(corner, (10.0, -20.0), 1.0), "{corner:?}");
+        only(&doc, &shorter);
+    }
+
+    /// A trajectory of `vehicle` made from `template`, drawn in `doc`.
+    fn drawn_template(doc: &mut FakeDoc, vehicle: Vehicle, template: Template) -> Trajectory {
+        let mut t = trajectory("", &[]);
+        t.vehicle = vehicle;
+        t.set_steps(
+            template_clicks(&t.vehicle, t.start, &template)
+                .into_iter()
+                .map(|c| (c, Steering::Arc))
+                .collect(),
+        );
+        t.template = Some(template);
+        drawn(doc, t)
+    }
+
+    fn a_template() -> Template {
+        Template {
+            angle_deg: 90,
+            side: Side::Right,
+            radius: None,
+            ..Template::default()
+        }
+    }
+
+    /// How many template-layer entities `doc` holds for `id`, and the texts
+    /// among them.
+    fn template_parts(doc: &FakeDoc, id: &str) -> (usize, Vec<String>) {
+        let mut count = 0;
+        let mut texts = Vec::new();
+        for e in doc.doc.entities() {
+            if e.common().layer != crate::draw::LAYER_TEMPLATE
+                || store::id_of(e).as_deref() != Some(id)
+            {
+                continue;
+            }
+            count += 1;
+            if let EntityType::Text(t) = e {
+                texts.push(t.value.clone());
+            }
+        }
+        (count, texts)
+    }
+
+    fn longer_vehicle(than: &Vehicle) -> Vehicle {
+        steerline_engine::library::builtin()
+            .into_iter()
+            .filter(|v| vehicle_length(v) > vehicle_length(than))
+            .max_by(|a, b| {
+                a.min_front_axle_radius()
+                    .total_cmp(&b.min_front_axle_radius())
+            })
+            .expect("a longer vehicle")
+    }
+
+    #[test]
+    fn redraw_adds_the_labels_of_a_template() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_template());
+        let (count, texts) = template_parts(&doc, &first.id);
+        // Cross (2) + 3 radius lines + 3 texts.
+        assert_eq!(count, 8);
+        assert_eq!(texts.len(), 3);
+        assert!(texts[0].starts_with("R rueda ext. "), "{texts:?}");
+        assert!(texts[1].starts_with("R carrocería ext. "), "{texts:?}");
+        assert!(texts[2].starts_with("R interior "), "{texts:?}");
+        assert_eq!(first.template, Some(a_template()));
+        assert_eq!(store::load(&doc, &first.id).unwrap(), first);
+        only(&doc, &first);
+        // A common trajectory has none.
+        let plain = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        assert_eq!(template_parts(&doc, &plain.id).0, 0);
+    }
+
+    #[test]
+    fn the_stamp_on_a_template_keeps_the_template_and_its_labels() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_template());
+        let (labels, mut texts) = template_parts(&doc, &first.id);
+        texts.sort();
+        let mailbox = Mailbox::default();
+
+        let placed = place_stamp(&mut doc, &mailbox, &first, (10.0, -40.0));
+
+        assert_eq!(placed.template, Some(a_template()));
+        assert_eq!(placed.clicks, first.clicks);
+        assert!(placed.stamp.is_some());
+        assert_eq!(store::load(&doc, &first.id).unwrap(), placed);
+        // The same labels (entity order is not part of the contract).
+        let (again, mut after) = template_parts(&doc, &first.id);
+        after.sort();
+        assert_eq!((again, after), (labels, texts));
+        assert!(stamp_parts(&doc, &first.id).0 > 0);
+        only(&doc, &placed);
+    }
+
+    #[test]
+    fn changing_the_vehicle_rebuilds_the_template() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_template());
+        let (_, before) = template_parts(&doc, &first.id);
+        let other = longer_vehicle(&first.vehicle);
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_eq!(changed.template, Some(a_template()));
+        let expected = template_clicks(&other, changed.start, &a_template());
+        assert_eq!(changed.clicks, expected);
+        assert!(changed.steps().iter().all(|(_, s)| *s == Steering::Arc));
+        // The entry straight is one length of the new vehicle (start at the
+        // origin, heading east); the exit is twice as long.
+        let length = vehicle_length(&other);
+        assert!(
+            (changed.clicks[0].x - length).abs() < 1e-6,
+            "{:?}",
+            changed.clicks
+        );
+        let last = changed.clicks.last().unwrap();
+        let prev = changed.clicks[changed.clicks.len() - 2];
+        assert!(((last.x - prev.x).hypot(last.y - prev.y) - 2.0 * length).abs() < 1e-6);
+        // The labels are the new vehicle's.
+        let geometry = Geometry::of(&changed);
+        let want: Vec<String> = template_labels(
+            &other,
+            &a_template(),
+            template_center(&other, changed.start, &a_template()),
+            &geometry.sweep,
+            &geometry.frames,
+            &changed.id,
+            1.0,
+        )
+        .into_iter()
+        .filter_map(|e| match e {
+            EntityType::Text(t) => Some(t.value),
+            _ => None,
+        })
+        .collect();
+        let (count, texts) = template_parts(&doc, &first.id);
+        assert_eq!(count, 8);
+        let sorted = |mut v: Vec<String>| {
+            v.sort();
+            v
+        };
+        assert_eq!(sorted(texts.clone()), sorted(want));
+        assert_ne!(sorted(texts), sorted(before));
+        only(&doc, &changed);
+    }
+
+    fn a_corner() -> Template {
+        Template {
+            angle_deg: 60,
+            side: Side::Left,
+            radius: None,
+            entry: Some(9.0),
+            exit: Some(4.5),
+            labels: true,
+            corner: true,
+        }
+    }
+
+    #[test]
+    fn changing_the_vehicle_keeps_the_corner_lengths_and_its_labels() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_corner());
+        let (_, before) = template_parts(&doc, &first.id);
+        assert!(before.iter().any(|t| t == "Entrada 9,00 m"), "{before:?}");
+        let other = longer_vehicle(&first.vehicle);
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(changed.template, Some(a_corner()));
+        assert_eq!(
+            changed.clicks,
+            template_clicks(&other, changed.start, &a_corner())
+        );
+        // The entry is still 9 m on the new vehicle, whatever its length.
+        assert!(
+            (changed.clicks[0].x - 9.0).abs() < 1e-6,
+            "{:?}",
+            changed.clicks
+        );
+        let (_, after) = template_parts(&doc, &first.id);
+        for want in ["Giro de 60°", "Entrada 9,00 m", "Salida 4,50 m"] {
+            assert!(after.iter().any(|t| t == want), "{want}: {after:?}");
+        }
+        let min = decimal(other.min_front_axle_radius());
+        assert!(
+            after.contains(&format!("R eje delantero {min} m")),
+            "{after:?}"
+        );
+    }
+
+    #[test]
+    fn editing_a_corner_makes_it_a_plain_trajectory_like_a_template() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_corner());
+        let mailbox = Mailbox::default();
+        let mut c = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(changed.template, None);
+        assert_eq!(template_parts(&doc, &first.id).0, 0);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn a_set_radius_under_the_new_minimum_is_raised_with_the_notice() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let other = longer_vehicle(&vehicle);
+        let (old_min, new_min) = (
+            vehicle.min_front_axle_radius(),
+            other.min_front_axle_radius(),
+        );
+        assert!(new_min > old_min);
+        let radius = (old_min + new_min) / 2.0;
+        let template = Template {
+            radius: Some(radius),
+            ..a_template()
+        };
+        let first = drawn_template(&mut doc, vehicle, template);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        assert_eq!(changed.template, Some(template));
+        assert_eq!(
+            changed.clicks,
+            template_clicks(&other, changed.start, &template)
+        );
+
+        // A radius that still reaches the new minimum says nothing.
+        let mut quiet = FakeDoc::with_insunits(6);
+        let ok = Template {
+            radius: Some(new_min + 1.0),
+            ..a_template()
+        };
+        let small = steerline_engine::library::builtin().remove(0);
+        let again = drawn_template(&mut quiet, small, ok);
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut quiet, other, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(again.entities[0]), pt(0.0, 0.0));
+        finish(step, &mailbox, &mut quiet).unwrap().unwrap();
+        assert!(quiet.errors.is_empty(), "{:?}", quiet.errors);
+    }
+
+    #[test]
+    fn a_radius_under_the_new_minimum_by_what_two_decimals_hide_says_nothing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let other = longer_vehicle(&vehicle);
+        let new_min = other.min_front_axle_radius();
+        let radius = new_min - 1e-4;
+        // Both print alike: «X m es menor que … X m» would say nothing.
+        assert_eq!(decimal(radius), decimal(new_min));
+        let template = Template {
+            radius: Some(radius),
+            ..a_template()
+        };
+        let first = drawn_template(&mut doc, vehicle, template);
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        // The radius is still raised to the minimum.
+        assert_eq!(
+            changed.clicks,
+            template_clicks(&other, changed.start, &a_template())
+        );
+    }
+
+    #[test]
+    fn moving_a_node_turns_a_template_into_a_common_trajectory() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_template());
+        assert!(template_parts(&doc, &first.id).0 > 0);
+        let mailbox = Mailbox::default();
+        let near = first.clicks[0];
+        let (_, step) = edit(
+            &mut doc,
+            &mailbox,
+            &first,
+            (near.x, near.y),
+            (near.x + 1.0, near.y),
+        );
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_eq!(moved.template, None);
+        assert_eq!(store::load(&doc, &first.id).unwrap().template, None);
+        assert_eq!(template_parts(&doc, &first.id).0, 0);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &moved);
+    }
+
+    #[test]
+    fn removing_the_last_segment_also_drops_the_template() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let vehicle = steerline_engine::library::builtin().remove(0);
+        let first = drawn_template(&mut doc, vehicle, a_template());
+        let mailbox = Mailbox::default();
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_eq!(
+            shorter.clicks,
+            first.clicks[..first.clicks.len() - 1].to_vec()
+        );
+        assert_eq!(shorter.template, None);
+        assert_eq!(store::load(&doc, &first.id).unwrap().template, None);
+        assert_eq!(template_parts(&doc, &first.id).0, 0);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &shorter);
+    }
+
+    /// Red wires of the edit preview with the first click of `t` dragged to `to`.
+    fn red_wires_dragging_the_first_click(t: Trajectory, to: (f64, f64)) -> Vec<Vec<[f64; 3]>> {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let near = first.clicks[0];
+        e.on_point(pt(near.x, near.y));
+        e.on_cursor_move(pt(to.0, to.1))
+            .into_iter()
+            .filter_map(|w| match w {
+                PreviewWire::Polyline { points, color } if color == Some(WARNING_COLOR) => {
+                    Some(points)
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn the_edit_preview_marks_a_free_node_with_the_free_solver() {
+        let to = (1.0, 3.0);
+        let refused = vec![[0.0, 0.0, 0.0], [to.0, to.1, 0.0]];
+        // Libre: el punto queda dentro del giro y se rechaza; una línea roja.
+        let free = free_trajectory(
+            "",
+            &[
+                ((30.0, 8.0), FreeSteer::default()),
+                ((70.0, 8.0), FreeSteer::default()),
+            ],
+        );
+        let red = red_wires_dragging_the_first_click(free, to);
+        assert_eq!(red, vec![refused.clone()], "{} red wires", red.len());
+        // Arco: el mismo punto pide un arco más cerrado que el mínimo; el arco
+        // limitado, en rojo, como hasta ahora.
+        let arc = trajectory("", &[(30.0, 8.0), (70.0, 8.0)]);
+        let red = red_wires_dragging_the_first_click(arc, to);
+        assert_eq!(red.len(), 1, "{} red wires", red.len());
+        assert!(red[0].len() > 2, "{} points", red[0].len());
+        assert_ne!(red[0], refused);
+    }
+
+    // --- Simular ---
+
+    use codec::types::Color;
+
+    const COROLLA: &str = "ficha-automovil-toyota-corolla-hatch-2023";
+
+    /// Un estacionamiento en Libre con el Corolla (el de las pruebas del
+    /// motor): un giro a la derecha hasta (5; −2,5) y doce correcciones,
+    /// alternando izquierda y derecha, cada una desde donde terminó la
+    /// anterior: (grados respecto del rumbo, distancia).
+    fn parking() -> Trajectory {
+        use steerline_engine::path::solve_tangent;
+        const CORRECTIONS: [(f64, f64); 12] = [
+            (25.0, 4.0),
+            (20.0, 5.0),
+            (30.0, 5.0),
+            (10.0, 3.0),
+            (25.0, 4.0),
+            (5.0, 2.0),
+            (20.0, 4.0),
+            (2.0, 8.0),
+            (30.0, 6.0),
+            (10.0, 5.0),
+            (25.0, 5.0),
+            (5.0, 3.0),
+        ];
+        let mut t = trajectory("", &[]);
+        t.vehicle = vehicle_named(COROLLA);
+        let min = t.vehicle.min_front_axle_radius();
+        let mut clicks = vec![Click { x: 5.0, y: -2.5 }];
+        let mut at = t.start;
+        let mut corrections = CORRECTIONS.iter().enumerate();
+        loop {
+            let click = *clicks.last().unwrap();
+            let Solved::Segments(s) = solve_tangent(at, click, min) else {
+                panic!("{click:?}");
+            };
+            at = end_pose(at, &s);
+            let Some((i, &(deg, dist))) = corrections.next() else {
+                break;
+            };
+            let side = if i % 2 == 0 { 1.0 } else { -1.0 };
+            let a = at.heading + side * deg.to_radians();
+            clicks.push(Click {
+                x: at.x + dist * a.cos(),
+                y: at.y + dist * a.sin(),
+            });
+        }
+        t.set_steps(
+            clicks
+                .into_iter()
+                .map(|c| (c, Steering::Geometric { radius: None }))
+                .collect(),
+        );
+        t
+    }
+
+    /// Simula con `settings` la trayectoria `t` tal como está guardada.
+    fn simulated(doc: &mut FakeDoc, t: &Trajectory, settings: FreeSteer) -> Trajectory {
+        simulated_with(doc, t, settings, SimulationOptions::default())
+    }
+
+    /// Como `simulated`, con `options`.
+    fn simulated_with(
+        doc: &mut FakeDoc,
+        t: &Trajectory,
+        settings: FreeSteer,
+        options: SimulationOptions,
+    ) -> Trajectory {
+        let before = store::load(doc, &t.id).unwrap();
+        apply(
+            doc,
+            Change::Simulate {
+                before,
+                settings,
+                options,
+            },
+        )
+        .unwrap()
+        .unwrap()
+    }
+
+    /// Las polilíneas del dibujo en `STEERLINE-SIMULACION`.
+    fn simulation_layer(doc: &FakeDoc) -> Vec<&LwPolyline> {
+        doc.doc
+            .entities()
+            .filter_map(|e| match e {
+                EntityType::LwPolyline(p) if p.common.layer == draw::LAYER_SIMULATION => Some(p),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Una polilínea dibujada: sus vértices `(x, y, bulge)`, su color y si es
+    /// cerrada.
+    type Shape = (Vec<(f64, f64, f64)>, Color, bool);
+
+    /// Las polilíneas de `t` en `layer`.
+    fn drawing_on(doc: &FakeDoc, t: &Trajectory, layer: &str) -> Vec<Shape> {
+        t.entities
+            .iter()
+            .filter_map(|&h| match doc.doc.get_entity(Handle::new(h)) {
+                Some(EntityType::LwPolyline(p)) if p.common.layer == layer => Some((
+                    p.vertices
+                        .iter()
+                        .map(|v| (v.location.x, v.location.y, v.bulge))
+                        .collect(),
+                    p.common.color,
+                    p.is_closed,
+                )),
+                _ => None,
+            })
+            .collect()
+    }
+
+    const DRAWING_LAYERS: [&str; 4] = [
+        draw::LAYER_PATH,
+        draw::LAYER_BODY,
+        draw::LAYER_WHEELS,
+        draw::LAYER_VEHICLE,
+    ];
+
+    #[test]
+    fn a_simulated_trajectory_places_its_3d_meshes_at_simulated_frames() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(30.0, 0.0), (41.0, 12.0)]));
+        let settings = FreeSteer::default();
+        let before = simulated(&mut doc, &first, settings);
+        let simulation = Simulation::of(&before, &settings).unwrap();
+        let model = VehicleModel::new(&before.vehicle).unwrap();
+        let mut expected = Vec::new();
+        for stretch in &simulation.stretches {
+            for plan in &stretch.plans {
+                expected.extend(
+                    model
+                        .at_halves(&plan.units, &plan.halves)
+                        .map(|m| m.vertices[0]),
+                );
+            }
+        }
+        let after = apply(&mut doc, Change::ToggleModel(before))
+            .unwrap()
+            .unwrap();
+        assert_eq!(after.simulation, Some(settings));
+        let found: Vec<_> = doc
+            .doc
+            .entities()
+            .filter_map(|e| match e {
+                EntityType::PolyfaceMesh(mesh) => {
+                    let p = mesh.vertices[0].location;
+                    Some([p.x, p.y, p.z])
+                }
+                _ => None,
+            })
+            .collect();
+        assert_eq!(found.len(), expected.len());
+        for p in expected {
+            assert!(found.contains(&p), "falta la malla en {p:?}");
+        }
+    }
+
+    #[test]
+    fn simulating_draws_the_simulation_over_an_unchanged_drawing_in_one_undo_step() {
+        let mut doc = FakeDoc::with_insunits(6);
+        // Un dibujo antiguo: dos clics Libre con velocidad (30 km/h) y uno
+        // geométrico.
+        let old = FreeSteer {
+            speed_kmh: 30.0,
+            ..FreeSteer::default()
+        };
+        let mut t = trajectory("", &[]);
+        t.set_steps(vec![
+            (Click { x: 30.0, y: 0.0 }, Steering::Free(old)),
+            (Click { x: 60.0, y: 10.0 }, Steering::Free(old)),
+            (
+                Click { x: 90.0, y: 30.0 },
+                Steering::Geometric { radius: None },
+            ),
+        ]);
+        let first = drawn(&mut doc, t);
+        assert!(simulation_layer(&doc).is_empty());
+        let before: Vec<_> = DRAWING_LAYERS
+            .iter()
+            .map(|l| drawing_on(&doc, &first, l))
+            .collect();
+        let groups = doc.undo_groups.len();
+
+        let settings = FreeSteer::default();
+        let r = simulated(&mut doc, &first, settings);
+        one_more_steerline_step(&doc, groups);
+        let stored = store::load(&doc, &first.id).unwrap();
+        assert_eq!(stored, r);
+        assert_eq!(stored.simulation, Some(settings));
+        assert_eq!(stored.steps(), first.steps(), "los clics no cambian");
+        only(&doc, &r);
+        // Lo dibujado no cambia; la simulación va aparte, con el id.
+        let after: Vec<_> = DRAWING_LAYERS
+            .iter()
+            .map(|l| drawing_on(&doc, &r, l))
+            .collect();
+        assert_eq!(after, before);
+        let layer = simulation_layer(&doc);
+        assert!(!layer.is_empty());
+        for p in &layer {
+            assert_eq!(
+                store::id_of(&EntityType::LwPolyline((*p).clone())),
+                Some(r.id.clone())
+            );
+        }
+        // La huella, las ruedas y una silueta por clic (y la del inicio).
+        let closed = layer.iter().filter(|p| p.is_closed).count();
+        assert!(closed >= 4, "{closed}");
+    }
+
+    #[test]
+    fn the_parking_manoeuvre_at_5_kmh_reports_its_missed_clicks_and_marks_them_red() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, parking());
+        simulated(&mut doc, &first, FreeSteer::default());
+        // Lo que fija el motor para este caso: no alcanza 8 de 13 clics
+        // (índices 1 a 6, 10 y 11) y 11 tramos limitados.
+        let red_lines: Vec<_> = simulation_layer(&doc)
+            .into_iter()
+            .filter(|p| !p.is_closed && p.common.color == Color::Index(1))
+            .collect();
+        // Una línea por clic no alcanzado (dos vértices, hasta el clic) y
+        // cada tramo limitado.
+        let to_clicks: Vec<_> = red_lines
+            .iter()
+            .filter(|p| p.vertices.len() == 2)
+            .filter(|p| {
+                let end = p.vertices[1].location;
+                first.clicks.iter().any(|c| c.x == end.x && c.y == end.y)
+            })
+            .collect();
+        assert_eq!(to_clicks.len(), 8);
+        assert_eq!(
+            red_lines.len(),
+            8 + 11,
+            "una por clic y una por tramo limitado"
+        );
+    }
+
+    #[test]
+    fn slow_fast_steering_reaches_every_click() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, parking());
+        let settings = FreeSteer {
+            speed_kmh: 1.0,
+            lock_to_lock_s: 0.5,
+            ..FreeSteer::default()
+        };
+        simulated(&mut doc, &first, settings);
+        assert!(simulation_layer(&doc)
+            .iter()
+            .all(|p| p.common.color != Color::Index(1)));
+    }
+
+    #[test]
+    fn simulating_with_options_stores_them_and_a_wider_margin_misses_fewer_clicks() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut parking = trajectory("", &[]);
+        let geometric = Steering::Geometric { radius: None };
+        parking.set_steps(
+            [
+                (5.0, -2.5),
+                (8.53, -4.39),
+                (13.13, -6.35),
+                (17.99, -7.49),
+                (20.97, -7.13),
+                (24.69, -5.64),
+                (26.17, -4.30),
+                (28.36, -0.95),
+                (30.45, 6.77),
+                (29.11, 12.62),
+                (26.40, 16.82),
+                (22.69, 20.17),
+                (19.91, 21.30),
+            ]
+            .iter()
+            .map(|&(x, y)| (Click { x, y }, geometric))
+            .collect(),
+        );
+        let t = drawn(&mut doc, parking);
+        let settings = FreeSteer {
+            speed_kmh: 10.0,
+            ..FreeSteer::default()
+        };
+        let missed = |doc: &mut FakeDoc, miss_tolerance: f64| {
+            let options = SimulationOptions { miss_tolerance };
+            let r = simulated_with(doc, &t, settings, options);
+            assert_eq!(r.simulation_options, options);
+            assert_eq!(store::load(doc, &r.id).unwrap().simulation_options, options);
+            Simulation::of(&r, &settings)
+                .unwrap()
+                .simulated
+                .missed
+                .len()
+        };
+        let (narrow, wide) = (missed(&mut doc, 0.01), missed(&mut doc, 1.0));
+        assert!(narrow > wide, "{narrow} vs {wide}");
+    }
+
+    #[test]
+    fn simulating_again_replaces_the_simulation_without_duplicating_it() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, parking());
+        let once = simulated(&mut doc, &first, FreeSteer::default());
+        let count = simulation_layer(&doc).len();
+        let twice = simulated(&mut doc, &once, FreeSteer::default());
+        assert_eq!(simulation_layer(&doc).len(), count);
+        only(&doc, &twice);
+        let faster = FreeSteer {
+            speed_kmh: 20.0,
+            ..FreeSteer::default()
+        };
+        let other = simulated(&mut doc, &twice, faster);
+        assert_eq!(
+            store::load(&doc, &first.id).unwrap().simulation,
+            Some(faster)
+        );
+        only(&doc, &other);
+    }
+
+    /// `doc` tiene exactamente `t`, sin simulación ni entidades en su capa.
+    fn simulation_cleared(doc: &FakeDoc, t: &Trajectory) {
+        assert_eq!(t.simulation, None);
+        only(doc, t);
+        assert!(simulation_layer(doc).is_empty(), "entidades huérfanas");
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn editing_a_point_clears_the_simulation() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0)]),
+        );
+        let r = simulated(&mut doc, &first, FreeSteer::default());
+        assert!(!simulation_layer(&doc).is_empty());
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let (_, step) = edit(&mut doc, &mailbox, &r, (40.5, 3.0), (40.0, 8.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        simulation_cleared(&doc, &moved);
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn changing_the_vehicle_clears_the_simulation() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let r = simulated(&mut doc, &first, FreeSteer::default());
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != first.vehicle.id)
+            .unwrap();
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(r.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        simulation_cleared(&doc, &changed);
+    }
+
+    #[test]
+    fn removing_the_last_segment_clears_the_simulation() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 0.0), (60.0, 5.0)]),
+        );
+        let r = simulated(&mut doc, &first, FreeSteer::default());
+        let mailbox = Mailbox::default();
+        let mut c = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(r.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        simulation_cleared(&doc, &shorter);
+    }
+
+    #[test]
+    fn the_stamp_keeps_the_simulation_and_shows_its_settings() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let settings = FreeSteer {
+            speed_kmh: 15.0,
+            ..FreeSteer::default()
+        };
+        let r = simulated(&mut doc, &first, settings);
+        let count = simulation_layer(&doc).len();
+        let mailbox = Mailbox::default();
+        let stamped = place_stamp(&mut doc, &mailbox, &r, (0.0, -20.0));
+        assert_eq!(stamped.simulation, Some(settings));
+        assert_eq!(simulation_layer(&doc).len(), count);
+        only(&doc, &stamped);
+        let (_, texts) = stamp_parts(&doc, &stamped.id);
+        assert!(texts.iter().any(|t| t == "Velocidad: 15 km/h"), "{texts:?}");
+    }
+
+    /// La primera simulación o el primer perfil que se aceptan en un dibujo
+    /// sin norma guardan la suya en el dibujo, en el mismo paso de deshacer:
+    /// desde ahí, el dibujo la conserva aunque cambie la predeterminada. Una
+    /// norma ya guardada no se toca.
+    #[test]
+    fn the_first_simulation_or_profile_keeps_its_standard_in_the_drawing() {
+        use steerline_engine::side_friction::Standard;
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.undoable = true;
+        let first = drawn(&mut doc, parking());
+        assert_eq!(crate::standard::load(&doc), Ok(None));
+        let aashto = FreeSteer {
+            standard: Standard::Aashto,
+            ..FreeSteer::default()
+        };
+        let groups = doc.undo_groups.len();
+        let after = simulated(&mut doc, &first, aashto);
+        assert_eq!(crate::standard::load(&doc), Ok(Some(Standard::Aashto)));
+        assert_eq!(doc.undo_groups.len(), groups + 1, "en el mismo paso");
+        // Otra simulación no cambia la norma guardada.
+        let spain = FreeSteer {
+            standard: Standard::Es31Ic,
+            ..FreeSteer::default()
+        };
+        simulated(&mut doc, &after, spain);
+        assert_eq!(crate::standard::load(&doc), Ok(Some(Standard::Aashto)));
+        // Deshacer las dos simulaciones deja el dibujo sin norma, como estaba.
+        doc.undo();
+        doc.undo();
+        assert_eq!(crate::standard::load(&doc), Ok(None));
+        // Un perfil, igual.
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, parking());
+        let before = store::load(&doc, &first.id).unwrap();
+        let profile = crate::profile::Profile {
+            settings: steerline_engine::speed::SpeedSettings {
+                standard: Standard::Es31Ic,
+                ..steerline_engine::speed::SpeedSettings::default()
+            },
+            marks_every: 10.0,
+            at: Click { x: 0.0, y: -20.0 },
+        };
+        apply(&mut doc, Change::Profile { before, profile }).unwrap();
+        assert_eq!(crate::standard::load(&doc), Ok(Some(Standard::Es31Ic)));
+    }
+
+    #[test]
+    fn deleting_a_simulated_trajectory_leaves_nothing_on_the_simulation_layer() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, parking());
+        let r = simulated(&mut doc, &first, FreeSteer::default());
+        assert!(!simulation_layer(&doc).is_empty());
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut c = Delete::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(r.entities[0]), pt(0.0, 0.0));
+        assert_eq!(finish(step, &mailbox, &mut doc).unwrap(), None);
+        assert!(simulation_layer(&doc).is_empty(), "entidades huérfanas");
+        assert_eq!(doc.doc.entities().count(), 0);
+        assert_eq!(doc.record_count(), 0);
+        one_more_steerline_step(&doc, groups);
+    }
+
+    #[test]
+    fn a_template_is_not_simulated() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let t = drawn_template(&mut doc, vehicle_named(COROLLA), a_template());
+        let before = store::load(&doc, &t.id).unwrap();
+        let groups = doc.undo_groups.len();
+        let error = apply(
+            &mut doc,
+            Change::Simulate {
+                before,
+                settings: FreeSteer::default(),
+                options: SimulationOptions::default(),
+            },
+        )
+        .unwrap_err();
+        assert_eq!(error, template_not_simulated());
+        assert_eq!(doc.undo_groups.len(), groups);
+        only(&doc, &t);
+        assert!(simulation_layer(&doc).is_empty());
+    }
+
+    #[test]
+    fn the_articulated_bus_at_30_kmh_has_red_silhouettes_in_the_simulation_like_the_drawing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[]);
+        t.vehicle = vehicle_named("redevu-bus-articulado-clase-c");
+        // Un máximo de articulación bajo, para que también el giro más
+        // abierto de la simulación lo pase.
+        t.vehicle.max_articulation = Some(5f64.to_radians());
+        t.set_steps(
+            [(30.0, 0.0), (60.0, 30.0), (60.0, 80.0)]
+                .into_iter()
+                .map(|(x, y)| (Click { x, y }, Steering::Geometric { radius: None }))
+                .collect(),
+        );
+        let first = drawn(&mut doc, t);
+        let red = |outlines: &[Shape]| {
+            outlines
+                .iter()
+                .filter(|(_, color, closed)| *closed && *color == Color::Index(1))
+                .count()
+        };
+        assert!(red(&drawing_on(&doc, &first, draw::LAYER_VEHICLE)) > 0);
+        let r = simulated(
+            &mut doc,
+            &first,
+            FreeSteer {
+                speed_kmh: 30.0,
+                ..FreeSteer::default()
+            },
+        );
+        assert!(red(&drawing_on(&doc, &r, draw::LAYER_SIMULATION)) > 0);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    /// Un tramo que vuelve a partir tras un clic no alcanzado empieza con el
+    /// vehículo como lo deja ahí la trayectoria dibujada (sus unidades
+    /// giradas), no alineado: son las posturas del final de la simulación de
+    /// lo dibujado hasta ese punto.
+    #[test]
+    fn a_stretch_after_a_missed_click_starts_as_the_drawing_leaves_the_vehicle() {
+        use steerline_engine::kinematics::simulate;
+        let t = parking();
+        let sim = Simulation::of(&t, &FreeSteer::default()).unwrap();
+        assert_eq!(sim.simulated.missed, vec![1, 2, 3, 4, 5, 6, 10, 11]);
+        assert_eq!(sim.stretches.len(), sim.simulated.stretches.len());
+        let (drawn, steps) = geometry::drawn_steps(
+            &t.vehicle,
+            t.start,
+            0.0,
+            &t.steps(),
+            &t.trails,
+            &t.node_ends(),
+        );
+        let mut turned = 0;
+        for (k, stretch) in sim.stretches.iter().enumerate().skip(1) {
+            let from = steps[sim.simulated.missed[k - 1]].s_end.unwrap();
+            let head = steerline_engine::path::Path {
+                start: drawn.start,
+                segments: geometry::truncated(&drawn.segments, from),
+            };
+            let frames = simulate(&t.vehicle, &head, geometry::STEP);
+            let want = &frames.last().unwrap().units;
+            // Las del inicio del tramo: las de su primera planta.
+            assert_eq!(stretch.plans[0].s, 0.0, "tramo {k}");
+            for (p, q) in want.iter().zip(&stretch.plans[0].units) {
+                assert!(
+                    (p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 1e-6,
+                    "tramo {k}: {p:?} / {q:?}"
+                );
+                assert!((p.heading - q.heading).abs() < 1e-6, "tramo {k}");
+            }
+            // El centro del eje delantero, en el inicio del tramo.
+            let start = sim.simulated.stretches[k].start;
+            let axle = stretch.axle[0];
+            assert!((axle.0 - start.x).hypot(axle.1 - start.y) < 1e-6);
+            if (stretch.plans[0].units[0].heading - start.heading).abs() > 1e-3 {
+                turned += 1;
+            }
+            // Cada clic que termina en el tramo (tras el no alcanzado del que
+            // parte, hasta el siguiente no alcanzado o el último) tiene una
+            // planta donde termina, contado desde el inicio del tramo.
+            let end = sim.simulated.missed.get(k).map_or(steps.len(), |&i| i + 1);
+            for step in &steps[sim.simulated.missed[k - 1] + 1..end] {
+                let Some(s_end) = step.s_end else {
+                    continue;
+                };
+                let at = s_end - from;
+                assert!(
+                    stretch
+                        .plans
+                        .iter()
+                        .any(|p| (p.s - at).abs() <= geometry::STEP),
+                    "tramo {k}: sin planta a {at} m de su inicio"
+                );
+            }
+        }
+        assert!(turned > 0, "ningún tramo parte con la carrocería girada");
+    }
+
+    /// A dragged trajectory: seven trail steps, user clicks at steps 1, 4 and 6.
+    fn dragged() -> Trajectory {
+        let mut t = trajectory(
+            "",
+            &[
+                (3.0, 0.0),
+                (6.0, 0.4),
+                (9.0, 1.0),
+                (12.0, 1.8),
+                (15.0, 3.0),
+                (18.0, 4.5),
+                (21.0, 6.5),
+            ],
+        );
+        t.steering = vec![Steering::Follow { radius: None }; 7];
+        t.nodes = vec![false, true, false, false, true, false, true];
+        t
+    }
+
+    /// `EDITAR` de dos clics Libre nuevos con el bus de 12 m: el clic 2 llevado
+    /// a (20; 0), que desde el arco tangente hasta el clic 1 (12; −1,5) queda
+    /// dentro del círculo de giro, pero que el bus alcanza girando el volante
+    /// detenido en el clic 1. La vista previa no lo marca en rojo y el cambio
+    /// lo dibuja; el clic 1 no cambia.
+    #[test]
+    fn editing_a_libre_click_steers_it_stopped_from_the_one_before() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(12.0, -1.5), (30.0, 0.0)]);
+        t.vehicle = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id == "aashto-bus-12")
+            .unwrap();
+        t.steering = vec![Steering::Waypoint { radius: None }; 2];
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        e.on_point(pt(30.0, 0.0));
+        let red = |w: &PreviewWire| w.color() == Some(WARNING_COLOR);
+        let preview = e.on_cursor_move(pt(20.0, 0.0));
+        assert!(!preview.iter().any(red), "{preview:?}");
+        let moved = finish(e.on_point(pt(20.0, 0.0)), &mailbox, &mut doc)
+            .unwrap()
+            .unwrap();
+        assert_eq!(moved.clicks[1], Click { x: 20.0, y: 0.0 });
+        assert_eq!(moved.steering, first.steering);
+        let path = crate::geometry::trajectory_path(&moved);
+        let end = steerline_engine::path::end_pose(path.start, &path.segments);
+        assert!(
+            end.x.hypot(end.y) > 0.0 && (end.x - 20.0).hypot(end.y) < 1e-9,
+            "{end:?}"
+        );
+        let walked = crate::geometry::walk(
+            &moved.vehicle,
+            moved.start,
+            moved.start_steer(),
+            &moved.steps(),
+            &moved.trails,
+        );
+        assert_eq!(walked.len(), 2);
+        // El clic 2 parte del clic 1 como lo dejó el tramo de siempre.
+        let before = crate::geometry::walk(
+            &first.vehicle,
+            first.start,
+            first.start_steer(),
+            &first.steps(),
+            &first.trails,
+        );
+        assert!((walked[1].at.x - 12.0).hypot(walked[1].at.y + 1.5) < 1e-9);
+        assert_eq!(walked[0], before[0]);
+        assert_eq!(
+            (walked[1].at, walked[1].steer),
+            (before[1].at, before[1].steer)
+        );
+        assert!(matches!(
+            walked[1].solved,
+            Solved::Segments(ref s) if matches!(s[0], steerline_engine::path::Segment::Pivot { .. })
+        ));
+    }
+
+    /// La vista previa de `EDITAR` dibuja lo que dará el clic, también cuando
+    /// mover un punto deja un clic posterior sin alcanzar: el recorrido de la
+    /// trayectoria que resulta, con los clics que quedan.
+    #[test]
+    fn the_edit_preview_draws_what_the_edit_gives() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0), (64.0, 10.0)]);
+        t.steering = vec![Steering::Waypoint { radius: None }; 4];
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        // Con los clics Libre que giran detenidos, el clic 2 a (40; 3) deja
+        // alcanzar todos, y a (58; −2) deja el 3 dentro del círculo de giro.
+        for (to, drops) in [((40.0, 3.0), false), ((58.0, -2.0), true)] {
+            let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+            e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+            e.on_point(pt(40.0, 4.0));
+            let preview = e.on_cursor_move(pt(to.0, to.1));
+            let (after, settled) = e.moved(&first, Click { x: to.0, y: to.1 });
+            assert_eq!(
+                !settled.dropped.is_empty(),
+                drops,
+                "{to:?}: {:?}",
+                settled.dropped
+            );
+            let path = solve_path_from(
+                &after.vehicle,
+                after.start,
+                after.start_steer(),
+                &settled.steps,
+                &settled.trails,
+            );
+            let want = geometry::bounded_wires_from(
+                &after.vehicle,
+                crate::drive::DEFAULT_FRAME_EVERY,
+                1.0 / after.meters_per_unit,
+                &path,
+                e.reach,
+                &[],
+                after.initial_poses().as_deref(),
+            );
+            assert_eq!(
+                format!("{:?}", &preview[..want.len()]),
+                format!("{want:?}"),
+                "{to:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn editing_a_dragged_trajectory_offers_only_the_user_clicks() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, dragged());
+        assert_eq!(nodes(&first).len(), 1 + 3);
+        assert_eq!(nodes(&first)[2], first.clicks[4]);
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let circles = e
+            .on_cursor_move(pt(10.0, 1.0))
+            .into_iter()
+            .filter(|w| matches!(w, PreviewWire::Circle { .. }))
+            .count();
+        assert_eq!(circles, 4, "el punto inicial y tres clics");
+        // Un punto del rastro no se elige: el más cercano es un nodo.
+        assert_eq!(nearest(&first, Click { x: 13.0, y: 2.0 }), 2);
+    }
+
+    #[test]
+    fn moving_a_user_click_moves_only_that_step_and_keeps_the_nodes() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, dragged());
+        let mailbox = Mailbox::default();
+        let near = first.clicks[4];
+        let (_, step) = edit(&mut doc, &mailbox, &first, (near.x, near.y), (15.0, 3.1));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(moved.clicks[4], Click { x: 15.0, y: 3.1 });
+        for i in [0, 1, 2, 3, 5, 6] {
+            assert_eq!(moved.clicks[i], first.clicks[i], "paso {i}");
+        }
+        assert_eq!(moved.nodes, first.nodes);
+        assert_eq!(moved.steering, first.steering);
+        only(&doc, &moved);
+    }
+
+    #[test]
+    fn removing_the_last_segment_of_a_dragged_trajectory_removes_the_whole_user_click() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, dragged());
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        // El último clic del usuario era el paso 6; el anterior, el 4: quedan 0..=4.
+        assert_eq!(shorter.clicks, first.clicks[..5].to_vec());
+        assert_eq!(shorter.steering.len(), 5);
+        assert_eq!(shorter.nodes, vec![false, true, false, false, true]);
+        only(&doc, &shorter);
+        one_more_steerline_step(&doc, groups);
+
+        // Quitar de nuevo deja el primer clic con su rastro; ya no se puede más.
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(shorter.entities[0]), pt(0.0, 0.0));
+        let again = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(again.clicks, first.clicks[..2].to_vec());
+        assert_eq!(again.nodes, vec![false, true]);
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        assert!(matches!(
+            r.on_object_pick(Handle::new(again.entities[0]), pt(0.0, 0.0)),
+            CommandStep::NeedPoint
+        ));
+        assert!(r.prompt().contains("un solo tramo"), "{}", r.prompt());
+    }
+
+    #[test]
+    fn changing_the_vehicle_of_a_dragged_trajectory_keeps_its_nodes() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, dragged());
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != first.vehicle.id)
+            .unwrap();
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other.clone(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(changed.vehicle, other);
+        assert_eq!(changed.clicks, first.clicks);
+        assert_eq!(changed.nodes, first.nodes);
+        assert_eq!(changed.steering, first.steering);
+        assert_eq!(store::load(&doc, &first.id).unwrap().nodes, first.nodes);
+    }
+
+    /// A dragged trajectory with `nodes` marking the user clicks.
+    fn trail(points: &[(f64, f64)], nodes: &[bool]) -> Trajectory {
+        let mut t = trajectory("", points);
+        t.steering = vec![Steering::Follow { radius: None }; points.len()];
+        t.nodes = nodes.to_vec();
+        t
+    }
+
+    /// `trail` drawn and redone with another vehicle (it settles its steps,
+    /// dropping the ones that can't be driven).
+    fn redone_with_other_vehicle(t: Trajectory) -> (Trajectory, Vec<String>) {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, t);
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != first.vehicle.id)
+            .unwrap();
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        only(&doc, &changed);
+        (changed, doc.errors.clone())
+    }
+
+    #[test]
+    fn a_dropped_node_shortens_its_click_when_the_vehicle_changes() {
+        // Clics: [0 1*] [2 3*] [4*]; el paso 3 queda detrás del 2 y se quita.
+        let t = trail(
+            &[
+                (10.0, 0.0),
+                (20.0, 0.0),
+                (30.0, 0.0),
+                (29.0, 0.0),
+                (60.0, 0.0),
+            ],
+            &[false, true, false, true, true],
+        );
+        let (changed, errors) = redone_with_other_vehicle(t.clone());
+        assert_eq!(changed.clicks.len(), 4);
+        assert_eq!(changed.clicks[2], t.clicks[2]);
+        assert_eq!(changed.nodes, vec![false, true, true, true]);
+        assert_eq!(changed.node_ends().len(), 3, "el clic 2 sigue, acortado");
+        assert!(errors.is_empty(), "{errors:?}");
+    }
+
+    #[test]
+    fn a_dropped_last_node_leaves_the_last_surviving_step_as_the_node() {
+        // El último paso queda detrás del anterior.
+        let t = trail(
+            &[(10.0, 0.0), (20.0, 0.0), (30.0, 0.0), (29.0, 0.0)],
+            &[false, true, false, true],
+        );
+        let (changed, errors) = redone_with_other_vehicle(t);
+        assert_eq!(changed.clicks.len(), 3);
+        assert_eq!(changed.nodes, vec![false, true, true]);
+        assert!(errors.is_empty(), "{errors:?}");
+    }
+
+    /// Un paso `Follow` se resuelve como el Libre geométrico: con un vehículo
+    /// de radio mínimo mayor, un punto del rastro puede quedar dentro de su
+    /// círculo de giro. `VEHICULO` lo quita y el clic del usuario se acorta,
+    /// con su nodo.
+    #[test]
+    fn a_bigger_vehicle_drops_a_trail_point_inside_its_turning_circle() {
+        let mut doc = FakeDoc::with_insunits(6);
+        // Desde (20; 0) hacia +X, un arco de 9,3 m de radio y 60° hasta el
+        // paso 2: lo alcanza el E12 (9,16 m), no el O 500 U (9,83 m).
+        let (radius, theta) = (9.3_f64, 30.0_f64.to_radians());
+        let tight = (
+            20.0 + 2.0 * radius * theta.sin() * theta.cos(),
+            -2.0 * radius * theta.sin() * theta.sin(),
+        );
+        let t = trail(
+            &[(10.0, 0.0), (20.0, 0.0), tight, (60.0, -4.65)],
+            &[false, true, false, true],
+        );
+        let first = drawn(&mut doc, t);
+        assert!(first.vehicle.min_front_axle_radius() < radius);
+        let bigger = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id == "mercedes-benz-o500u")
+            .unwrap();
+        assert!(bigger.min_front_axle_radius() > radius);
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, bigger, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(
+            changed.clicks,
+            vec![first.clicks[0], first.clicks[1], first.clicks[3]]
+        );
+        assert_eq!(changed.nodes, vec![false, true, true]);
+        assert_eq!(
+            changed.node_ends().len(),
+            2,
+            "los dos clics del usuario siguen"
+        );
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &changed);
+    }
+
+    #[test]
+    fn a_dropped_click_with_a_single_step_disappears() {
+        // El clic 2 es un solo paso, detrás del vehículo, con un rastro antes.
+        let t = trail(
+            &[(10.0, 0.0), (20.0, 0.0), (15.0, 0.0)],
+            &[false, true, true],
+        );
+        let (changed, errors) = redone_with_other_vehicle(t);
+        assert_eq!(changed.clicks.len(), 2);
+        assert_eq!(changed.nodes, vec![false, true]);
+        assert!(errors.is_empty(), "{errors:?}");
+    }
+
+    #[test]
+    fn moving_a_user_click_can_drop_a_later_node_and_shorten_its_click() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trail(
+                &[
+                    (10.0, 0.0),
+                    (20.0, 0.0),
+                    (30.0, 0.0),
+                    (32.0, 0.0),
+                    (60.0, 0.0),
+                ],
+                &[false, true, false, true, true],
+            ),
+        );
+        let mailbox = Mailbox::default();
+        // El clic 1 en (20; 2) deja al vehículo en (30; 0) con rumbo −45°: el
+        // paso 3, (32; 0), queda dentro del círculo de giro y se quita.
+        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (20.0, 2.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(moved.clicks.len(), 4);
+        assert_eq!(moved.clicks[1], Click { x: 20.0, y: 2.0 });
+        assert_eq!(moved.nodes, vec![false, true, true, true]);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &moved);
+    }
+
+    #[test]
+    fn moving_a_user_click_can_drop_the_last_node_of_a_trajectory() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            trail(
+                &[(10.0, 0.0), (20.0, 0.0), (30.0, 0.0), (32.0, 0.0)],
+                &[false, true, false, true],
+            ),
+        );
+        let mailbox = Mailbox::default();
+        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (20.0, 2.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(moved.nodes, vec![false, true, true]);
+        assert_eq!(moved.clicks.len(), 3);
+        only(&doc, &moved);
+    }
+
+    #[test]
+    fn the_too_long_error_numbers_user_clicks() {
+        let t = trail(
+            &[(3.0, 0.0), (6.0, 0.0), (9.0, 0.0), (5000.0, 0.0)],
+            &[false, false, true, true],
+        );
+        let mut doc = FakeDoc::with_insunits(6);
+        let err = redraw(&mut doc, &t).unwrap_err();
+        assert!(err.contains("hasta el punto 2"), "{err}");
+    }
+
+    #[test]
+    fn uncoupling_redoes_the_trajectory_with_the_lead_unit_alone() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        t.vehicle = vehicle_named("aashto-wb-19");
+        assert!(t.vehicle.units.len() > 1);
+        let first = drawn(&mut doc, t);
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        assert!(c.needs_object_pick());
+        assert!(c.prompt().contains("sin remolque"), "{}", c.prompt());
+        let step = c.on_object_pick(Handle::new(first.entities[1]), pt(0.0, 0.0));
+        let redone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        assert_eq!(redone.vehicle.units.len(), 1);
+        assert_eq!(redone.vehicle.units[0], first.vehicle.units[0]);
+        assert_eq!(redone.vehicle.id, "aashto-wb-19-sin-remolque");
+        assert_eq!(
+            redone.vehicle.name,
+            format!("{} (sin remolque)", first.vehicle.name)
+        );
+        assert_eq!(redone.vehicle.validate(), Ok(()));
+        // Los pasos no cambian: es la misma unidad delantera.
+        assert_eq!(redone.clicks, first.clicks);
+        assert_eq!(redone.steps(), first.steps());
+        assert_eq!(redone.id, first.id);
+        // El registro guardado es el mismo y se lee de vuelta.
+        let stored = store::load(&doc, &first.id).unwrap();
+        assert_eq!(stored, redone);
+        only(&doc, &stored);
+        for h in &first.entities {
+            assert!(doc.doc.get_entity(Handle::new(*h)).is_none(), "quedó {h:x}");
+        }
+        one_more_steerline_step(&doc, groups);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    /// Uncoupling a template keeps its turn where it was: the entry and exit
+    /// straights keep the metres they had with the whole vehicle, so the steps
+    /// are the same. VEHICULO still makes them follow the new vehicle.
+    #[test]
+    fn uncoupling_a_template_keeps_the_turn_in_place() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let full = vehicle_named("aashto-wb-19");
+        let first = drawn_template(&mut doc, full.clone(), a_template());
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(alone.vehicle.units.len(), 1);
+        assert_eq!(alone.clicks.len(), first.clicks.len());
+        for (a, b) in alone.clicks.iter().zip(&first.clicks) {
+            assert!((a.x - b.x).hypot(a.y - b.y) < 1e-9, "{a:?} / {b:?}");
+        }
+        assert_eq!(alone.steps().len(), first.steps().len());
+        assert_eq!(alone.steering, first.steering);
+        assert_eq!(alone.nodes, first.nodes);
+        let template = alone.template.expect("still a template");
+        let base = a_template();
+        assert_eq!(template.entry, Some(entry_length(&full, &base)));
+        assert_eq!(template.exit, Some(exit_length(&full, &base)));
+        assert_eq!(
+            (template.angle_deg, template.side),
+            (base.angle_deg, base.side)
+        );
+        assert_eq!(store::load(&doc, &first.id).unwrap(), alone);
+    }
+
+    #[test]
+    fn uncoupling_a_rigid_vehicle_says_it_has_no_trailer() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        assert_eq!(first.vehicle.units.len(), 1);
+        let groups = doc.undo_groups.len();
+        let before = store::load(&doc, &first.id).unwrap();
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(step, CommandStep::NeedPoint), "{step:?}");
+        assert!(c.prompt().starts_with(&no_trailer()), "{}", c.prompt());
+        assert_eq!(no_trailer(), "El vehículo no tiene remolque.");
+        assert_eq!(doc.undo_groups.len(), groups);
+        assert_eq!(store::load(&doc, &first.id).unwrap(), before);
+    }
+
+    #[test]
+    fn a_redo_with_nothing_drivable_says_so_on_one_line() {
+        // A single click behind the start cannot be driven with any vehicle.
+        let t = trajectory("T-behind", &[(-20.0, 0.0)]);
+        let vehicle = t.vehicle.clone();
+        let why = match redo_with(&vehicle, t, false) {
+            Err(why) => why,
+            Ok(change) => panic!("{change:?}"),
+        };
+        assert!(why.ends_with("no tiene ningún tramo."), "{why:?}");
+        assert!(!why.contains('\n') && !why.contains("  "), "{why:?}");
+    }
+
+    #[test]
+    fn the_uncoupled_footprint_is_the_lead_units() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        t.vehicle = vehicle_named("aashto-wb-19");
+        let full = drawn(&mut doc, t);
+        // Área de la caja que contiene la huella (anillos de la carrocería).
+        let extent = |doc: &FakeDoc, t: &Trajectory| {
+            let (mut x0, mut x1, mut y0, mut y1) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
+            for &h in &t.entities {
+                if let Some(EntityType::LwPolyline(p)) = doc.doc.get_entity(Handle::new(h)) {
+                    if p.common.layer == draw::LAYER_BODY {
+                        for v in &p.vertices {
+                            x0 = x0.min(v.location.x);
+                            x1 = x1.max(v.location.x);
+                            y0 = y0.min(v.location.y);
+                            y1 = y1.max(v.location.y);
+                        }
+                    }
+                }
+            }
+            (x1 - x0) * (y1 - y0)
+        };
+        let full_extent = extent(&doc, &full);
+        // La unidad delantera es la misma: cada contorno suyo por cuadro y
+        // cada traza de sus ruedas ya estaban, igual, en el dibujo completo.
+        let rings = |doc: &FakeDoc, t: &Trajectory, layer: &str| -> Vec<Vec<(f64, f64)>> {
+            t.entities
+                .iter()
+                .filter_map(|&h| match doc.doc.get_entity(Handle::new(h)) {
+                    Some(EntityType::LwPolyline(p)) if p.common.layer == layer => Some(
+                        p.vertices
+                            .iter()
+                            .map(|v| (v.location.x, v.location.y))
+                            .collect(),
+                    ),
+                    _ => None,
+                })
+                .collect()
+        };
+        let same = |a: &[(f64, f64)], b: &[(f64, f64)]| {
+            a.len() == b.len()
+                && a.iter()
+                    .zip(b)
+                    .all(|(p, q)| (p.0 - q.0).abs() < 1e-9 && (p.1 - q.1).abs() < 1e-9)
+        };
+        let full_layers: Vec<_> = [draw::LAYER_VEHICLE, draw::LAYER_WHEELS]
+            .map(|layer| rings(&doc, &full, layer))
+            .into();
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(full.entities[0]), pt(0.0, 0.0));
+        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let alone_extent = extent(&doc, &alone);
+        assert!(alone_extent > 0.0 && alone_extent < full_extent);
+
+        for (layer, of_full) in [draw::LAYER_VEHICLE, draw::LAYER_WHEELS]
+            .into_iter()
+            .zip(&full_layers)
+        {
+            let of_alone = rings(&doc, &alone, layer);
+            assert!(!of_alone.is_empty(), "{layer}");
+            assert!(of_alone.len() < of_full.len(), "{layer}");
+            for ring in &of_alone {
+                assert!(of_full.iter().any(|r| same(r, ring)), "{layer}: {ring:?}");
+            }
+        }
+    }
+
+    /// Una trayectoria que parte con el vehículo girado, como la deja
+    /// «Continuar como nueva» (rumbo del cuerpo 0,3 rad, no alineado).
+    fn branched(doc: &mut FakeDoc) -> Trajectory {
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0)]);
+        let wheelbase = t.vehicle.wheelbase();
+        let heading: f64 = 0.3;
+        t.initial_units = vec![[
+            -wheelbase * heading.cos(),
+            -wheelbase * heading.sin(),
+            heading,
+        ]];
+        assert_eq!(t.initial_units.len(), t.vehicle.units.len());
+        drawn(doc, t)
+    }
+
+    fn first_frame(t: &Trajectory) -> steerline_engine::kinematics::Frame {
+        Geometry::of(t).frames[0].clone()
+    }
+
+    /// Moving the start point of a trajectory that starts with its units as
+    /// another left them moves those units with it, without turning them; the
+    /// preview shows the same.
+    #[test]
+    fn moving_the_start_of_a_branched_trajectory_moves_its_units() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = branched(&mut doc);
+        let frame = first_frame(&first);
+        let (dx, dy) = (3.0, 2.0);
+        let mailbox = Mailbox::default();
+        let (e, step) = edit(&mut doc, &mailbox, &first, (0.0, 0.0), (dx, dy));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!((moved.start.x, moved.start.y), (dx, dy));
+        for (a, b) in moved.initial_units.iter().zip(&first.initial_units) {
+            assert!((a[0] - b[0] - dx).abs() < 1e-12 && (a[1] - b[1] - dy).abs() < 1e-12);
+            assert_eq!(a[2], b[2]);
+        }
+        assert_eq!(moved.start_steer(), first.start_steer());
+        let after = first_frame(&moved);
+        for (p, q) in frame.units.iter().zip(&after.units) {
+            assert!((q.axle.0 - p.axle.0 - dx).abs() < 1e-9);
+            assert!((q.axle.1 - p.axle.1 - dy).abs() < 1e-9);
+            assert!((q.heading - p.heading).abs() < 1e-12);
+        }
+        assert_eq!(store::load(&doc, &moved.id).unwrap(), moved);
+        drop(e);
+    }
+
+    #[test]
+    fn editing_and_removing_the_last_step_keep_the_initial_units_and_frame_zero() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = branched(&mut doc);
+        let frame = first_frame(&first);
+        // La partida girada es distinta de la alineada.
+        let aligned = Trajectory {
+            initial_units: Vec::new(),
+            trails: Vec::new(),
+            ..first.clone()
+        };
+        assert_ne!(frame, first_frame(&aligned));
+        let mailbox = Mailbox::default();
+
+        let (_, step) = edit(&mut doc, &mailbox, &first, (40.5, 3.0), (40.0, 8.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(moved.initial_units, first.initial_units);
+        assert_eq!(first_frame(&moved), frame);
+        assert_eq!(store::load(&doc, &first.id).unwrap(), moved);
+
+        let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = r.on_object_pick(Handle::new(moved.entities[0]), pt(0.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(shorter.clicks.len(), 2);
+        assert_eq!(shorter.initial_units, first.initial_units);
+        assert_eq!(first_frame(&shorter), frame);
+    }
+
+    #[test]
+    fn changing_the_vehicle_of_a_branched_trajectory_drops_the_units() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = branched(&mut doc);
+        let other = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id != first.vehicle.id)
+            .unwrap();
+        let mailbox = Mailbox::default();
+        let mut c = ChangeVehicle::start(&mut doc, other, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let redone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert!(redone.initial_units.is_empty());
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+
+        // Una trayectoria que ya partía alineada tampoco.
+        let plain = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        let again = steerline_engine::library::builtin().remove(1);
+        let mut c = ChangeVehicle::start(&mut doc, again, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(plain.entities[0]), pt(0.0, 0.0));
+        finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    #[test]
+    fn changing_only_the_bogie_angle_preserves_a_branched_rigs_pose() {
+        let mut first = trajectory("", &[(10.0, 0.0), (40.0, 25.0)]);
+        first.vehicle = vehicle_named("aashto-wb-19");
+        first.vehicle.units[1].rear_steering = Some(RearSteering::Manual {
+            max_angle: 0.4,
+            angle: 0.0,
+        });
+        let path = solve_path(&first.vehicle, first.start, &first.steps());
+        let mut next = trajectory("", &[]);
+        next.vehicle = first.vehicle.clone();
+        next.start = end_pose(first.start, &path.segments);
+        next.initial_units = crate::geometry::end_units(&first);
+        assert!((next.initial_units[0][2] - next.initial_units[1][2]).abs() > 1e-3);
+        let (sin, cos) = next.start.heading.sin_cos();
+        next.clicks.push(Click {
+            x: next.start.x + 20.0 * cos,
+            y: next.start.y + 20.0 * sin,
+        });
+        let mut new_setting = next.vehicle.clone();
+        new_setting.units[1].set_manual_rear_steer(-0.2).unwrap();
+        let Change::Redo { after, .. } = redo_with(&new_setting, next.clone(), false).unwrap()
+        else {
+            panic!("expected redrawn trajectory");
+        };
+        assert_eq!(after.initial_units, next.initial_units);
+        assert_eq!(after.vehicle, new_setting);
+
+        // Un equipo o una geometría diferente sí requieren realinear.
+        new_setting.units[1].rear_steering = Some(RearSteering::Manual {
+            max_angle: 0.5,
+            angle: -0.2,
+        });
+        assert!(initial_units_with(&new_setting, &next).is_empty());
+        new_setting.units[1].rear_steering = next.vehicle.units[1].rear_steering;
+        new_setting.units[1].width += 0.1;
+        assert!(initial_units_with(&new_setting, &next).is_empty());
+    }
+
+    #[test]
+    fn uncoupling_a_branched_trajectory_keeps_the_tractor_where_it_was() {
+        let mut doc = FakeDoc::with_insunits(6);
+        // An articulated trajectory that ends turning, and a new one that
+        // starts where it ended, with the units as it left them.
+        let mut first = trajectory("", &[(10.0, 0.0), (40.0, 25.0)]);
+        first.vehicle = vehicle_named("aashto-wb-19");
+        let path = solve_path(&first.vehicle, first.start, &first.steps());
+        let mut t = trajectory("", &[]);
+        t.vehicle = first.vehicle.clone();
+        t.start = end_pose(first.start, &path.segments);
+        let (sin, cos) = t.start.heading.sin_cos();
+        t.clicks = vec![Click {
+            x: t.start.x + 20.0 * cos,
+            y: t.start.y + 20.0 * sin,
+        }];
+        t.initial_units = crate::geometry::end_units(&first);
+        assert_eq!(t.initial_units.len(), t.vehicle.units.len());
+        assert!((t.initial_units[0][2] - t.initial_units[1][2]).abs() > 1e-3);
+        let branched = drawn(&mut doc, t);
+
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(branched.entities[0]), pt(0.0, 0.0));
+        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+
+        // The lead unit is the same, so it starts as it was; the trailer is gone.
+        assert_eq!(alone.initial_units, vec![branched.initial_units[0]]);
+        assert_eq!(store::load(&doc, &alone.id).unwrap(), alone);
+        let (was, is) = (first_frame(&branched), first_frame(&alone));
+        assert_eq!(is.units.len(), 1);
+        let (p, q) = (&was.units[0], &is.units[0]);
+        assert!((p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 1e-9);
+        assert!((p.heading - q.heading).abs() < 1e-9);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    /// Un clic de marcha atrás que ya no se alcanza (aquí, delante del eje
+    /// trasero) se quita.
+    #[test]
+    fn a_reverse_click_no_longer_reached_is_dropped() {
+        use steerline_engine::free::Reverse;
+        let v = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id == "yutong-e12")
+            .unwrap();
+        let start = Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        };
+        let back = Steering::Reverse(Reverse::Follow { radius: None });
+        let steps = vec![
+            (Click { x: 25.0, y: 0.0 }, Steering::Follow { radius: None }),
+            (Click { x: 40.0, y: 0.0 }, back),
+            (Click { x: 5.0, y: -3.0 }, back),
+        ];
+        let settled = settle(&v, start, &steps);
+        assert_eq!(settled.dropped, vec![(1, steerline_engine::reverse::AHEAD)]);
+        assert_eq!(settled.steps, vec![steps[0], steps[2]]);
+    }
+
+    // ---- 3D models (`STLN 3D`) with the other features ----
+
+    /// The vertices of every 3D mesh that `doc` holds for `id`, in drawing
+    /// units.
+    fn meshes_of(doc: &FakeDoc, id: &str) -> Vec<Vec<[f64; 3]>> {
+        doc.doc
+            .entities()
+            .filter(|e| store::id_of(e).as_deref() == Some(id))
+            .filter_map(|e| match e {
+                EntityType::PolyfaceMesh(m) => {
+                    assert_eq!(m.common.layer, draw::LAYER_MODEL);
+                    Some(
+                        m.vertices
+                            .iter()
+                            .map(|v| [v.location.x, v.location.y, v.location.z])
+                            .collect(),
+                    )
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// The poses a plan silhouette was drawn with: those of the units and,
+    /// on a frame-steered machine, those of its two frames
+    /// (`Frame::halves`).
+    #[derive(Clone, Debug, PartialEq)]
+    struct PlanPoses {
+        units: Vec<UnitPose>,
+        halves: Vec<UnitPose>,
+    }
+
+    /// The meshes of `t`'s 3D model at each set of poses of `poses`, in
+    /// drawing units.
+    fn meshes_at(t: &Trajectory, poses: &[PlanPoses]) -> Vec<Vec<[f64; 3]>> {
+        let model = VehicleModel::new(&t.vehicle).expect("el vehículo tiene alturas");
+        let scale = 1.0 / t.meters_per_unit;
+        poses
+            .iter()
+            .flat_map(|p| {
+                model
+                    .at_halves(&p.units, &p.halves)
+                    .map(|m| {
+                        m.vertices
+                            .iter()
+                            .map(|&[x, y, z]| [x * scale, y * scale, z * scale])
+                            .collect()
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect()
+    }
+
+    /// The plan silhouettes of the drawing of `t` with the style of `doc`,
+    /// as (their poses, only an interval silhouette): those of the drawn
+    /// trajectory, or of every simulated stretch if it has a simulation.
+    fn plans_of(doc: &FakeDoc, t: &Trajectory) -> Vec<(PlanPoses, bool)> {
+        let every = crate::style::for_drawing(doc).silhouettes_every;
+        let poses = |p: &geometry::PositionedPlan| {
+            let poses = PlanPoses {
+                units: p.units.clone(),
+                halves: p.halves.clone(),
+            };
+            (poses, p.interval)
+        };
+        match &t.simulation {
+            Some(settings) => Simulation::with_silhouettes_every(t, settings, every)
+                .unwrap()
+                .stretches
+                .iter()
+                .flat_map(|s| s.plans.iter().map(poses))
+                .collect(),
+            None => Geometry::with_silhouettes_every(t, every)
+                .plans
+                .iter()
+                .map(poses)
+                .collect(),
+        }
+    }
+
+    /// The poses that take a 3D model in the drawing of `t`: those of its
+    /// plan silhouettes but the style's interval ones.
+    fn plan_poses(doc: &FakeDoc, t: &Trajectory) -> Vec<PlanPoses> {
+        plans_of(doc, t)
+            .into_iter()
+            .filter(|(_, interval)| !interval)
+            .map(|(poses, _)| poses)
+            .collect()
+    }
+
+    /// The 3D models of `t` are those of its vehicle at `poses`, one set per
+    /// pose and no other; without a simulation the plan silhouettes on
+    /// `STEERLINE-VEHICULO` are those of `plans_of`.
+    fn assert_models_at(doc: &FakeDoc, t: &Trajectory, poses: &[PlanPoses]) {
+        let mut found = meshes_of(doc, &t.id);
+        let want = meshes_at(t, poses);
+        assert_eq!(found.len(), want.len());
+        for mesh in &want {
+            let i = found
+                .iter()
+                .position(|m| m == mesh)
+                .unwrap_or_else(|| panic!("falta la malla en {:?}", mesh[0]));
+            found.swap_remove(i);
+        }
+        if t.simulation.is_none() {
+            let lines = steerline_engine::plan_view::PlanView::aligned(&t.vehicle).len();
+            let silhouettes = doc
+                .doc
+                .entities()
+                .filter(|e| {
+                    store::id_of(e).as_deref() == Some(t.id.as_str())
+                        && e.common().layer == draw::LAYER_VEHICLE
+                })
+                .count();
+            assert_eq!(silhouettes, plans_of(doc, t).len() * lines);
+        }
+    }
+
+    /// Turns the 3D models of `t` on, in one undo step.
+    fn with_models(doc: &mut FakeDoc, t: Trajectory) -> Trajectory {
+        let groups = doc.undo_groups.len();
+        let on = apply(doc, Change::ToggleModel(t)).unwrap().unwrap();
+        assert!(on.model_3d);
+        one_more_steerline_step(doc, groups);
+        on
+    }
+
+    /// The front axle centre of a pose of `vehicle`.
+    fn front_of(vehicle: &Vehicle, units: &[UnitPose]) -> (f64, f64) {
+        let (x, y) = units[0].axle;
+        let l = vehicle.wheelbase();
+        (
+            x + l * units[0].heading.cos(),
+            y + l * units[0].heading.sin(),
+        )
+    }
+
+    #[test]
+    fn models_3d_follow_a_reverse_leg_and_stand_at_its_cusp() {
+        use steerline_engine::free::Reverse;
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[]);
+        let l = t.vehicle.wheelbase();
+        let back_to = 30.0 - l - 12.0;
+        t.set_steps(vec![
+            (Click { x: 30.0, y: 0.0 }, Steering::Arc),
+            (
+                Click { x: back_to, y: 0.0 },
+                Steering::Reverse(Reverse::Straight),
+            ),
+        ]);
+        let first = drawn(&mut doc, t);
+        assert!(first.has_reverse());
+        let on = with_models(&mut doc, first);
+        let poses = plan_poses(&doc, &on);
+        assert_models_at(&doc, &on, &poses);
+        // The start, the cusp at the end of the forward click and the end of
+        // the reverse click, which is a reverse frame.
+        let g = Geometry::of(&on);
+        assert_eq!(poses.len(), 3, "{:?}", g.frame_s());
+        let (x, y) = front_of(&on.vehicle, &poses[1].units);
+        assert!((x - 30.0).hypot(y) < 1e-3, "cúspide en ({x}; {y})");
+        let last = g.frames.last().unwrap();
+        assert!(last.reverse);
+        assert_eq!(poses[2].units, last.units);
+        let (x, y) = poses[2].units[0].axle;
+        assert!((x - back_to).hypot(y) < 1e-3, "eje trasero en ({x}; {y})");
+    }
+
+    #[test]
+    fn models_3d_of_a_dragged_click_stand_at_the_click_not_along_its_trail() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(30.0, 9.0)]);
+        t.steering = vec![Steering::Pursuit { radius: None }];
+        t.trails = vec![(1..=25)
+            .map(|k| {
+                let x = f64::from(k);
+                Click {
+                    x,
+                    y: 0.012 * x * x,
+                }
+            })
+            .collect()];
+        let first = drawn(&mut doc, t);
+        assert_eq!(first.trail(0).len(), 25);
+        let on = with_models(&mut doc, first);
+        let poses = plan_poses(&doc, &on);
+        assert_models_at(&doc, &on, &poses);
+        // One set at the start and one at the user click: none at the 25
+        // trail points.
+        assert_eq!(poses.len(), 2);
+        let (x, y) = front_of(&on.vehicle, &poses[1].units);
+        assert!((x - 30.0).hypot(y - 9.0) < 1e-3, "({x}; {y})");
+        // The legacy drag (Follow steps): only at the user clicks too.
+        let mut doc = FakeDoc::with_insunits(6);
+        let old = drawn(&mut doc, dragged());
+        let on = with_models(&mut doc, old);
+        let poses = plan_poses(&doc, &on);
+        assert_eq!(poses.len(), 1 + on.node_ends().len());
+        assert_models_at(&doc, &on, &poses);
+    }
+
+    #[test]
+    fn models_3d_of_a_branched_trajectory_start_with_its_units_turned() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let t = branched(&mut doc);
+        let on = with_models(&mut doc, t);
+        let poses = plan_poses(&doc, &on);
+        assert_models_at(&doc, &on, &poses);
+        let start = on.initial_poses().unwrap();
+        assert_eq!(poses[0].units, start);
+        assert!((start[0].heading - 0.3).abs() < 1e-12);
+    }
+
+    #[test]
+    fn uncoupling_keeps_the_3d_models_with_the_lead_unit_of_the_catalogue_model() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        t.vehicle = vehicle_named("aashto-wb-19");
+        let first = drawn(&mut doc, t);
+        let full = with_models(&mut doc, first);
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(full.entities[1]), pt(0.0, 0.0));
+        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert!(alone.model_3d);
+        assert_eq!(alone.vehicle.id, "aashto-wb-19-sin-remolque");
+        assert_eq!(alone.vehicle.units[0].height, full.vehicle.units[0].height);
+        let poses = plan_poses(&doc, &alone);
+        assert_models_at(&doc, &alone, &poses);
+        // The tractor's meshes are those of the full model's tractor, at the
+        // same poses: the steps are the same.
+        let whole = VehicleModel::new(&full.vehicle).unwrap();
+        let per_pose = whole.units[0].len();
+        assert_eq!(meshes_of(&doc, &alone.id).len(), poses.len() * per_pose);
+        let full_poses = plan_poses(&doc, &full);
+        assert_eq!(full_poses.len(), poses.len());
+        for (a, b) in full_poses.iter().zip(&poses) {
+            assert_eq!(a.units[0], b.units[0]);
+            let tractor: Vec<Vec<[f64; 3]>> = whole
+                .at(&a.units)
+                .take(per_pose)
+                .map(|m| m.vertices)
+                .collect();
+            assert_eq!(meshes_at(&alone, std::slice::from_ref(b)), tractor);
+        }
+    }
+
+    /// A trajectory of an uncoupled vehicle saved before the heights existed
+    /// takes the height of its catalogue model's lead unit.
+    #[test]
+    fn an_old_uncoupled_trajectory_takes_the_lead_unit_height_of_its_catalogue_model() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let full = vehicle_named("aashto-wb-19");
+        let mut t = trajectory("", &[(20.0, 0.0)]);
+        t.vehicle = full.without_trailers().unwrap();
+        t.vehicle.units[0].height = None;
+        let old = drawn(&mut doc, t);
+        let on = with_models(&mut doc, old);
+        assert!(full.units[0].height.is_some());
+        assert_eq!(on.vehicle.units[0].height, full.units[0].height);
+        let poses = plan_poses(&doc, &on);
+        assert_models_at(&doc, &on, &poses);
+    }
+
+    #[test]
+    fn models_3d_of_a_simulation_follow_every_stretch_after_a_missed_click() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, parking());
+        let settings = FreeSteer::default();
+        let before = simulated(&mut doc, &first, settings);
+        let sim = Simulation::of(&before, &settings).unwrap();
+        assert!(sim.stretches.len() > 1, "sin tramos que vuelvan a partir");
+        let on = with_models(&mut doc, before);
+        assert_eq!(on.simulation, Some(settings));
+        let poses = plan_poses(&doc, &on);
+        assert_models_at(&doc, &on, &poses);
+        // Each stretch that starts again has its own set where it starts, as
+        // the drawing leaves the vehicle there.
+        for stretch in sim.stretches.iter().skip(1) {
+            assert_eq!(stretch.plans[0].s, 0.0);
+            assert!(poses.iter().any(|p| p.units == stretch.plans[0].units));
+        }
+    }
+
+    /// The outline points of the plan silhouettes of `t` that take a 3D
+    /// model (those of `plan_poses`), in drawing units.
+    fn plan_body_points(doc: &FakeDoc, t: &Trajectory) -> Vec<(f64, f64)> {
+        use steerline_engine::plan_view::Role;
+        let every = crate::style::for_drawing(doc).silhouettes_every;
+        let plans: Vec<geometry::PositionedPlan> = match &t.simulation {
+            Some(settings) => Simulation::with_silhouettes_every(t, settings, every)
+                .unwrap()
+                .stretches
+                .into_iter()
+                .flat_map(|s| s.plans)
+                .collect(),
+            None => Geometry::with_silhouettes_every(t, every).plans,
+        };
+        let scale = 1.0 / t.meters_per_unit;
+        plans
+            .iter()
+            .filter(|p| !p.interval)
+            .flat_map(|p| &p.paths)
+            .filter(|p| p.role == Role::Body)
+            .flat_map(|p| &p.points)
+            .map(|&(x, y)| (x * scale, y * scale))
+            .collect()
+    }
+
+    /// The 3D models of a frame-steered machine bend at the joint like its
+    /// plan silhouettes, drawn and simulated: every outline point of every
+    /// silhouette that takes a model, on the front frame or on the rear one,
+    /// has a mesh vertex on it.
+    #[test]
+    fn models_3d_of_a_frame_steered_machine_bend_at_the_joint_like_its_plan() {
+        let bend_like_the_plan = |doc: &FakeDoc, t: &Trajectory| {
+            let poses = plan_poses(doc, t);
+            assert_models_at(doc, t, &poses);
+            let bent = poses
+                .iter()
+                .filter(|p| match p.halves[..] {
+                    [front, rear] => (front.heading - rear.heading).abs() > 0.2,
+                    _ => false,
+                })
+                .count();
+            assert!(bent >= 1, "{poses:?}");
+            let found: Vec<[f64; 3]> = meshes_of(doc, &t.id).into_iter().flatten().collect();
+            for (x, y) in plan_body_points(doc, t) {
+                assert!(
+                    found.iter().any(|p| (p[0] - x).hypot(p[1] - y) < 1e-6),
+                    "planta ({x}; {y})"
+                );
+            }
+        };
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(8.0, 4.0), (6.0, 14.0)]);
+        t.vehicle = vehicle_named("ficha-cargador-cat-950gc");
+        let first = drawn(&mut doc, t);
+        let on = with_models(&mut doc, first);
+        bend_like_the_plan(&doc, &on);
+        let settings = FreeSteer::default();
+        let after = simulated(&mut doc, &on, settings);
+        assert_eq!(after.simulation, Some(settings));
+        assert!(after.model_3d);
+        bend_like_the_plan(&doc, &after);
+    }
+
+    #[test]
+    fn models_3d_of_a_template_and_a_corner_keep_their_labels() {
+        for template in [a_template(), a_corner()] {
+            let mut doc = FakeDoc::with_insunits(6);
+            let t = drawn_template(&mut doc, vehicle_named("yutong-e12"), template);
+            let labels = template_parts(&doc, &t.id).0;
+            assert!(labels > 0);
+            let on = with_models(&mut doc, t);
+            assert_eq!(on.template, Some(template));
+            assert_eq!(template_parts(&doc, &on.id).0, labels);
+            let poses = plan_poses(&doc, &on);
+            assert_models_at(&doc, &on, &poses);
+        }
+    }
+
+    /// The 3D models skip the style's interval silhouettes, which would make
+    /// a long trajectory heavy, and take no pen: they keep their own colours
+    /// on their own layer.
+    #[test]
+    fn models_3d_skip_the_interval_silhouettes_of_the_style_and_take_no_pen() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(45.0, 0.0)]));
+        let on = with_models(&mut doc, first);
+        let style = crate::style::Style {
+            silhouettes_every: 10.0,
+            silhouettes: crate::style::Pen {
+                color: Some(6),
+                linetype: Some("Continuous".into()),
+                ..crate::style::Pen::default()
+            },
+            ..crate::style::Style::default()
+        };
+        apply(
+            &mut doc,
+            Change::Settings {
+                units: None,
+                standard: None,
+                style: Some(style),
+            },
+        )
+        .unwrap();
+        let t = store::load(&doc, &on.id).unwrap();
+        assert!(t.model_3d);
+        // Plans at the start, 10, 20, 30 and 40 m, and the click at 45 m;
+        // models only at the start and the click.
+        assert_eq!(plans_of(&doc, &t).len(), 6);
+        let poses = plan_poses(&doc, &t);
+        assert_eq!(poses.len(), 2);
+        assert_models_at(&doc, &t, &poses);
+        let model = VehicleModel::new(&t.vehicle).unwrap();
+        let colours: Vec<_> = model
+            .at(&poses[0].units)
+            .map(|m| codec::types::Color::from_rgb(m.rgb[0], m.rgb[1], m.rgb[2]))
+            .collect();
+        let mut meshes = 0;
+        for e in doc.doc.entities() {
+            if let EntityType::PolyfaceMesh(m) = e {
+                assert!(colours.contains(&m.common.color), "{:?}", m.common.color);
+                assert_ne!(m.common.linetype, "Continuous");
+                meshes += 1;
+            }
+        }
+        assert!(meshes > 0);
+    }
+
+    /// A straight 2 km trajectory of `id` with a click every 20 m: 101
+    /// poses that could take a 3D model.
+    fn two_kilometres(id: &str) -> Trajectory {
+        let clicks: Vec<(f64, f64)> = (1..=100).map(|k| (20.0 * f64::from(k), 0.0)).collect();
+        let mut t = trajectory("", &clicks);
+        t.vehicle = vehicle_named(id);
+        t
+    }
+
+    #[test]
+    fn a_long_trajectory_draws_a_bounded_number_of_3d_models() {
+        for id in ["aashto-wb-19", "redevu-bus-articulado-clase-c"] {
+            let mut doc = FakeDoc::with_insunits(6);
+            let first = drawn(&mut doc, two_kilometres(id));
+            let on = with_models(&mut doc, first);
+            let all = plan_poses(&doc, &on);
+            assert_eq!(all.len(), 101, "{id}");
+            let per_pose = VehicleModel::new(&on.vehicle).unwrap().meshes_per_pose();
+            let fit = draw::MAX_MODEL_MESHES / per_pose;
+            let found = meshes_of(&doc, &on.id);
+            assert_eq!(found.len(), fit * per_pose, "{id}");
+            assert!(found.len() <= draw::MAX_MODEL_MESHES, "{id}");
+            // The first and the last poses are among them.
+            for end in [&all[0], &all[100]] {
+                for mesh in meshes_at(&on, std::slice::from_ref(end)) {
+                    assert!(found.contains(&mesh), "{id}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "tiempo: correr en release con --ignored"]
+    fn a_long_trajectory_with_3d_models_draws_fast() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, two_kilometres("aashto-wb-19"));
+        let start = std::time::Instant::now();
+        let on = with_models(&mut doc, first);
+        let took = start.elapsed();
+        eprintln!("2 km con modelos 3D: {took:?}");
+        assert!(meshes_of(&doc, &on.id).len() <= draw::MAX_MODEL_MESHES);
+        assert!(took < std::time::Duration::from_secs(1), "{took:?}");
+    }
+
+    /// Al llevar el clic de marcha atrás de una grúa horquilla, que dirige
+    /// solo su eje trasero, a un punto que no se alcanza tras un giro que
+    /// deja sus ruedas giradas, la línea roja sale de su eje trasero real:
+    /// donde empieza el recorrido dibujado de su marcha atrás, junto al eje
+    /// trasero de la simulación.
+    #[test]
+    fn a_rear_steered_reverse_click_moved_out_of_reach_is_marked_from_its_rear_axle() {
+        use steerline_engine::free::Reverse;
+        let mut t = trajectory("", &[]);
+        t.vehicle = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id == "ficha-horquilla-linde-h25d")
+            .unwrap();
+        let forward = vec![
+            (
+                Click { x: 10.0, y: 0.0 },
+                Steering::FixedArc { radius: None },
+            ),
+            (
+                Click { x: 13.0, y: 3.0 },
+                Steering::FixedArc { radius: None },
+            ),
+        ];
+        let path = solve_path(&t.vehicle, t.start, &forward);
+        let frames = steerline_engine::kinematics::simulate(&t.vehicle, &path, 0.01);
+        let last = frames.last().unwrap();
+        assert!(last.steer.abs() > 0.5, "{}", last.steer);
+        let rear = last.units[0].axle;
+        let (s, c) = (last.units[0].heading - last.steer + std::f64::consts::PI).sin_cos();
+        let back = Click {
+            x: rear.0 + 3.0 * c - 4.0 * s,
+            y: rear.1 + 3.0 * s + 4.0 * c,
+        };
+        let mut steps = forward;
+        steps.push((back, Steering::Reverse(Reverse::Follow { radius: None })));
+        t.set_steps(steps);
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, t);
+        assert_eq!(first.clicks.len(), 3);
+        // El recorrido dibujado del eje trasero en la marcha atrás: la
+        // polilínea abierta que no parte del origen.
+        let starts: Vec<(f64, f64)> = first
+            .entities
+            .iter()
+            .filter_map(|&h| match doc.doc.get_entity(Handle::new(h)) {
+                Some(EntityType::LwPolyline(p)) if p.common.layer == LAYER_PATH && !p.is_closed => {
+                    p.vertices.first().map(|v| (v.location.x, v.location.y))
+                }
+                _ => None,
+            })
+            .collect();
+        assert_eq!(starts.len(), 2, "{starts:?}");
+        let line = *starts.iter().find(|p| p.0.hypot(p.1) > 1.0).unwrap();
+        assert!(
+            (line.0 - rear.0).hypot(line.1 - rear.1) < 0.01,
+            "{line:?} / {rear:?}"
+        );
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        e.on_point(pt(back.x, back.y));
+        let ahead = pt(rear.0 - 4.0 * c, rear.1 - 4.0 * s);
+        let red: Vec<Vec<[f64; 3]>> = e
+            .on_cursor_move(ahead)
+            .into_iter()
+            .filter_map(|w| match w {
+                PreviewWire::Polyline { points, color } if color == Some(WARNING_COLOR) => {
+                    Some(points)
+                }
+                _ => None,
+            })
+            .collect();
+        assert_eq!(red.len(), 1, "{red:?}");
+        let from = red[0][0];
+        assert!(
+            (from[0] - line.0).hypot(from[1] - line.1) < 1e-6,
+            "{from:?} / {line:?}"
+        );
+        assert_eq!(red[0][1], ahead);
+    }
+}

@@ -1,0 +1,42 @@
+name: 3D model
+description: The 3D model of a vehicle in Steerline's library.
+title: "3D model: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Steerline builds each 3D model from a shape sheet, with the dimensions of the vehicle file. To write one yourself, follow `docs/contributing/3d-shape-prompt.md` and send it in a pull request. Otherwise, ask the maintainers to build it.
+
+        Do not attach files or paste links: name the document, its table and page.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Its name as the library shows it, or its id.
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What you are sending
+      options:
+        - A request for the maintainers to build the model
+        - A shape sheet, in a pull request
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: "Your pull request, if you opened one, and anything the model should show. Do not attach files or paste links: name the document, its table and page."
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: "Any document I name is official: the manufacturer's published sheet, or a published standard, design manual or government document."
+          required: true
+        - label: I attached no files and pasted no links.
+          required: true
+        - label: I agree that my contribution is licensed under the GPL-3.0-only licence.
+          required: true

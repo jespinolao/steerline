@@ -1,0 +1,274 @@
+# IVECO Daily 42S Van 2026, batalla 4,10 m: ficha de forma del modelo 3D.
+# x en fracciones del largo desde el frente, z en fracciones de la altura
+# total, t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+#
+# Es la del Daily de batalla 3,52 m pasada a este largo: la cabina, las
+# puertas y la puerta corrediza miden lo mismo en metros desde el frente
+# (la ficha técnica da la misma puerta corrediza, 1260 mm de vano, en las dos
+# batallas); la cola, el parachoques trasero y los pilotos, lo mismo desde
+# atrás; y el paso de rueda trasero va centrado en su eje.
+vehicles = ["ficha-furgon-iveco-daily-42s-4100-2026"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [216, 220, 224]
+paint_note = "color de catálogo del modelo: gris platino metalizado (50116 Platinum Grey, pinturas metalizadas del catálogo del Daily de IVECO), en un tono plata suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[profile]
+upper = [
+    [0.0, 0.288], [0.00588, 0.33], [0.011761, 0.372], [0.016801, 0.405], [0.021841, 0.43],
+    [0.039482, 0.47], [0.079804, 0.522], [0.126846, 0.551], [0.168008, 0.664], [0.21421, 0.791],
+    [0.239411, 0.864], [0.267972, 0.941], [0.302414, 0.984], [0.343576, 1.0], [0.974799, 1.0],
+    [0.9916, 0.995], [1.0, 0.985],
+]
+lower = [
+    [0.0, 0.142], [0.016801, 0.135], [0.084004, 0.135], [0.142807, 0.14], [0.21001, 0.155],
+    [0.319215, 0.155], [0.520824, 0.15], [0.873994, 0.145], [0.957998, 0.13], [0.978999, 0.12],
+    [1.0, 0.12],
+]
+shoulder = [[0.0, 0.25], [0.025201, 0.30], [0.126006, 0.36], [0.336015, 0.40], [1.0, 0.40]]
+belt = [
+    [0.0, 0.285], [0.021841, 0.425], [0.050402, 0.462], [0.084004, 0.495], [0.126846, 0.52],
+    [0.159607, 0.51], [0.181448, 0.505], [0.21001, 0.512], [0.243611, 0.53], [0.277213, 0.565],
+    [0.309134, 0.598], [0.336015, 0.60], [1.0, 0.60],
+]
+rail = [
+    [0.126846, 0.525], [0.168008, 0.662], [0.21421, 0.784], [0.22681, 0.818], [0.239411, 0.85],
+    [0.267972, 0.905], [0.302414, 0.942], [0.343576, 0.955], [0.987399, 0.955], [1.0, 0.95],
+]
+
+[plan]
+belt = [
+    [0.0, 0.84], [0.021841, 0.87], [0.084004, 0.92], [0.126846, 0.95], [0.184808, 0.975],
+    [0.336015, 0.99], [1.0, 0.99],
+]
+rail = [
+    [0.126846, 0.92], [0.168008, 0.89], [0.21421, 0.86], [0.239411, 0.89], [0.268812, 0.93],
+    [0.302414, 0.955], [0.343576, 0.96], [1.0, 0.96],
+]
+
+[section]
+rocker = 0.92
+tuck = 0.05
+lower_inset = 0.02
+shoulder_crease = false
+crown = 2.0
+arch = 1.15
+arch_lip = 0.0
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+
+[mirror]
+x = 0.153727
+z = 0.505
+length = 0.020161
+height = 0.125
+color = "trim"
+width = 0.09
+
+# Bajos oscuros: faldón y guardabarros.
+[[regions]]
+name = "faldón"
+color = "trim"
+sharp = true
+side = [[0.033602, -0.1], [0.966398, -0.1], [0.966398, 0.25], [0.033602, 0.25]]
+
+[[regions]]
+name = "guardabarros delantero"
+color = "trim"
+side = [
+    [0.079804, -0.05], [0.079804, 0.117], [0.089044, 0.21], [0.112565, 0.278], [0.145327, 0.303],
+    [0.178088, 0.278], [0.201609, 0.21], [0.21085, 0.117], [0.21085, -0.05],
+]
+
+[[regions]]
+name = "guardabarros trasero"
+color = "trim"
+side = [
+    [0.642463, -0.05], [0.642463, 0.117], [0.651704, 0.21], [0.675225, 0.278], [0.707986, 0.303],
+    [0.740748, 0.278], [0.764269, 0.21], [0.773509, 0.117], [0.773509, -0.05],
+]
+
+[[regions]]
+name = "parachoques delantero"
+color = "trim"
+side = [
+    [-0.1, -0.1], [0.084004, -0.1], [0.089044, 0.15], [0.084004, 0.235], [0.071403, 0.272],
+    [0.042002, 0.288], [-0.1, 0.29],
+]
+
+[[regions]]
+name = "luces del parachoques"
+color = "headlamp"
+x = [0.0, 0.025201]
+front = [[0.66, 0.21], [0.82, 0.213], [0.88, 0.226], [0.82, 0.24], [0.66, 0.238]]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.025201]
+sharp = true
+stripes = 3
+front = [[-0.1, 0.27], [0.51, 0.27], [0.64, 0.372], [-0.1, 0.372]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+frame = 0.01
+front = [
+    [0.54, 0.372], [0.70, 0.385], [0.86, 0.40], [0.95, 0.42], [1.05, 0.47],
+    [1.05, 0.34], [0.90, 0.355], [0.74, 0.352], [0.58, 0.352],
+]
+side = [
+    [-0.0084, 0.35], [0.025201, 0.362], [0.058803, 0.385], [0.084004, 0.41], [0.102485, 0.437],
+    [0.094084, 0.45], [0.063003, 0.44], [0.029401, 0.425], [-0.0084, 0.42],
+]
+
+# Costuras: capó, puertas, puerta corrediza (a la derecha) y puertas
+# traseras.
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.122646]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.128526, 0.21337]
+rail_clear = 0.045
+round = 0.05
+frame = 0.025
+
+[[regions]]
+name = "vidrio de la puerta"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+side = [[0.168008, 0.40], [0.168008, 0.775], [0.307454, 0.775], [0.307454, 0.40]]
+
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.162967, -0.1], [0.321735, -0.1], [0.321735, 0.70], [0.162967, 0.70]]
+
+[[regions]]
+name = "pilar B"
+band = "side"
+sharp = true
+side = [[0.321735, 0.3], [1.2, 0.3], [1.2, 1.2], [0.321735, 1.2]]
+
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.288973, 0.512], [0.312494, 0.512], [0.312494, 0.53], [0.288973, 0.53]]
+
+# La puerta corrediza mide en metros lo mismo que en la batalla de 3,52 m.
+# El punto intermedio de su borde superior (y el del riel, bajo él) solo
+# pone una estación a 12 cm de cada lado de su borde trasero: con celdas
+# angostas a su lado, la costura se ve en toda su altura.
+[[regions]]
+name = "puerta corrediza"
+sides = "right"
+sharp = true
+round = 0.03
+arch_clear = true
+side = [[0.325935, -0.1], [0.521664, -0.1], [0.521664, 0.94], [0.505187, 0.94], [0.325935, 0.94]]
+
+[[regions]]
+name = "manilla de la puerta corrediza"
+color = "trim"
+sides = "right"
+side = [[0.330135, 0.512], [0.344416, 0.512], [0.344416, 0.538], [0.330135, 0.538]]
+
+# El riel mide lo que la puerta (unos 1,46 m) y termina sobre el eje
+# trasero; desde ahí sigue solo su canal,
+# una costura que termina donde empieza la esquina redondeada de la cola, a
+# 8 mm de la estación del parachoques trasero (con su punta justo sobre una
+# estación, el surco hundido abriría una grieta).
+[[regions]]
+name = "riel de la puerta corrediza"
+color = "trim"
+sides = "right"
+sharp = true
+side = [[0.521664, 0.505], [0.538141, 0.505], [0.721543, 0.505], [0.721543, 0.522], [0.521664, 0.522]]
+
+[[regions]]
+name = "canal del riel"
+sides = "right"
+sharp = true
+side = [[0.721543, 0.505], [0.960777, 0.505], [0.960777, 0.522], [0.721543, 0.522]]
+
+[[regions]]
+name = "parachoques trasero"
+color = "trim"
+sharp = true
+round = 0.02
+side = [[0.959678, -0.1], [1.1, -0.1], [1.1, 0.215], [0.964718, 0.215], [0.959678, 0.19]]
+
+[[regions]]
+name = "puertas traseras"
+cap = true
+sharp = true
+round = 0.03
+splits = [0.0]
+rear = [[-0.1, 0.225], [0.80, 0.225], [0.80, 0.935], [-0.1, 0.935]]
+
+[[regions]]
+name = "vidrios traseros"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+frame = 0.02
+rear = [[0.07, 0.585], [0.66, 0.585], [0.745, 0.62], [0.76, 0.68], [0.76, 0.865], [0.07, 0.865]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+cap = true
+rear = [[0.035, 0.50], [0.065, 0.50], [0.065, 0.54], [0.035, 0.54]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.974799, 1.0]
+sharp = true
+round = 0.02
+frame = 0.008
+rear = [[0.875, 0.218], [1.05, 0.218], [1.05, 0.40], [0.875, 0.40]]
+
+[[steps]]
+name = "pisadera de la puerta corrediza"
+x = [0.336015, 0.508223]
+u = [0.80, 0.96]
+z = [0.122, 0.16]
+sides = "right"
+
+[[steps]]
+name = "peldaño trasero"
+x = [0.976479, 0.99916]
+u = [-0.40, 0.40]
+z = [0.092, 0.126]
+sides = "left"

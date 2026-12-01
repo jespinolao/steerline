@@ -1,0 +1,15 @@
+vehicles = ["ficha-excavadora-cat-320"]
+style = "tracked-excavator"
+
+[colors]
+paint = [234, 185, 70]
+paint_note = "color de catálogo: amarillo Caterpillar (Cat Yellow), suavizado y desaturado para el dibujo técnico con aristas negras; orugas, estructura de la cabina, cilindros y pasamanos en gris oscuro"
+livery = [74, 78, 84]
+trim = [62, 65, 70]
+glass = [172, 194, 210]
+chrome = [218, 222, 226]
+headlamp = [240, 244, 248]
+taillamp = [204, 60, 60]
+
+[generador]
+familia = "tierra-mineria"

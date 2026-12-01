@@ -1,0 +1,44 @@
+# Vistas laterales de Steerline
+
+La vista lateral de un vehículo sale, por regla general, de su [modelo 3D](modelos-3d.md): la misma malla que muestra la vista 3D de la biblioteca y que `STLN 3D` pone en el dibujo, vista desde el costado izquierdo, con el frente a la izquierda y sin perspectiva. La vista de la biblioteca, la de `STLN FICHA` y el modelo 3D coinciden, y un cambio en el modelo 3D cambia también la vista lateral.
+
+## Qué vista tiene cada vehículo
+
+- **Con ficha de forma**, la vista es la de su modelo 3D, que sigue la ficha. Así son todos los vehículos de la biblioteca salvo uno.
+- **El Mercedes‑Benz Unimog U 5023 con el VARUS de Schlingmann**, el único vehículo de la biblioteca sin ficha de forma, conserva su dibujo propio, también sin alturas, hasta que la tenga; con ella, su vista pasará a ser la de su modelo.
+- **Los demás vehículos sin ficha de forma**, como uno propio, tienen por modelo 3D la carrocería genérica de su tipo, y su vista es la de ese modelo.
+- **Sin altura en alguna unidad**, el vehículo no tiene modelo 3D propio.
+  - La copia de un vehículo de la biblioteca, o de uno sin sus remolques, con su id y sus mismas unidades, como la que guarda una trayectoria de los formatos 1 a 9, toma para su vista las alturas de ese vehículo, sin guardarlas. Su vista sale del modelo 3D armado con las medidas de la copia, si ese modelo queda dentro de su largo, su ancho y su alto; con las medidas de la biblioteca, es la vista del vehículo de la biblioteca.
+  - Cualquier otro vehículo, o la copia cuyo modelo no cabe, se dibuja según su tipo (automóvil, bus, camión, tracto con semirremolque o bus articulado), con sus voladizos y sus ejes, de su frente a su cola: una rueda que no cabe en su unidad se dibuja más chica, y ningún guardabarros pasa de ella.
+
+## Cómo se genera
+
+- Las unidades van donde las pone el vehículo recto: cada una a su largo, con sus voladizos y el enganche de la anterior.
+- Se dibujan las aristas que muestra el modelo 3D (pliegues, bordes de color y líneas de la carrocería; no las que separan dos caras casi coplanares, que OCS tampoco dibuja) y el contorno aparente: donde una superficie se dobla sobre sí misma vista de lado o una cara queda de canto, como el borde del techo.
+- Se quitan las líneas ocultas: lo que tapa una cara que está por delante. Una arista no la tapan las caras que la contienen, aunque no sean planas.
+- Un tramo repetido (el de dos mallas que se tocan o el de los dos costados) se dibuja una vez. Los tramos se unen en polilíneas largas: donde se juntan varios, siguen de largo los que van más derechos. Los que siguen una circunferencia, como un paso de rueda o un foco redondo, pasan a ser arcos si sus vértices van a pasos parejos y cada arco se aparta a lo más 2 mm de su cuerda; ninguno baja del suelo. Una polilínea suelta de menos de 1 cm no se dibuja.
+- Las ruedas son círculos sobre cada eje dibujado, apoyados en el suelo, al radio de la rueda del modelo: el neumático y, de los anillos de su llanta, el mayor y, salvo en los automóviles, el menor (el cubo). Rayos, ranuras y tuercas siguen el modelo.
+- La vista trae aparte el contorno aparente (lo que tiene vehículo a un solo lado, también los arcos de los pasos de rueda), que la vista de la biblioteca repasa más grueso. La ficha dibuja solo los trazos: unos cientos de entidades en el vehículo más detallado.
+- La vista llega al alto publicado del vehículo, como su modelo 3D.
+
+Armar el modelo toma hasta unas décimas de segundo, así que la vista se genera una vez por vehículo (con sus medidas) y se guarda mientras OCS está abierto. Al cargar el complemento, las vistas de la biblioteca se preparan en segundo plano (en un segundo y medio, más o menos), y la biblioteca las muestra sin esperar.
+
+## Grupos de ejes
+
+En la vista lateral de los vehículos de norma con eje doble o triple, cada rueda visible va alrededor del eje equivalente que usa el cálculo, como en la planta. Cuando la separación física no se publica, se representa con 1,22 m según la referencia de dibujo del WB‑62 ([fuentes de los vehículos normativos](fuentes-vehiculos-norma.md)).
+
+Las formas son las de las fichas de forma de los modelos 3D, con sus referencias. En los vehículos de norma son ilustrativas: representan la carrocería de la clase, el largo y la posición de los ejes que indica la norma. El alto es el publicado; la huella y el barrido en planta se calculan con los datos del vehículo, no con el dibujo.
+
+## Uso desde la biblioteca
+
+```rust
+use steerline_engine::side_view::{side_view, Stroke};
+
+let view = side_view(vehicle);
+// view.length, view.height y los puntos de view.strokes están en metros.
+// Stroke::Path entrega vértices (x, y, bulge) y un indicador de cierre.
+// Stroke::Circle entrega un centro (x, y) y un radio.
+// view.outline repite, aparte, los tramos del contorno del vehículo.
+```
+
+La coordenada X crece del frente hacia la cola y la Y hacia arriba desde el suelo. Para una vista en píxeles con origen superior, invertir Y y conservar la escala común en ambos ejes. El bulge es la tangente de un cuarto del ángulo del arco con el signo CAD. `STLN FICHA` convierte las mismas primitivas a polilíneas y círculos de OpenCADStudio para mantener la ficha y la vista previa sincronizadas.

@@ -1,0 +1,18 @@
+vehicles = ["ficha-dumper-cat-745"]
+style = "articulated-hauler"
+
+[colors]
+# Amarillo Caterpillar suavizado, como el Cat 777 (05) aprobado.
+paint = [234, 185, 70]
+paint_note = "color de catálogo: amarillo Caterpillar, suavizado y desaturado para dibujo técnico con aristas negras; parrilla, zócalo de la cabina y cajas de faros en gris oscuro"
+# Parrilla, zócalo y pilares de la cabina, cajas de faros y faldones.
+livery = [74, 78, 84]
+# Neumáticos, largueros, barandas y cilindros.
+trim = [62, 65, 70]
+glass = [172, 194, 210]
+chrome = [218, 222, 226]
+headlamp = [240, 244, 248]
+taillamp = [204, 60, 60]
+
+[generador]
+familia = "tierra-mineria"

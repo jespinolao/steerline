@@ -1,0 +1,51 @@
+id = "ficha-camion-mixer-arocs-3236"
+name = "Mercedes-Benz Arocs 3236 B 8×4/4 · Hormigonera Liebherr HTM 905 (Internacional)"
+class = "Camión"
+max_steer = 0.586529057054
+silueta = "camion"
+
+[[units]]
+length = 9.800
+width = 2.500
+height = { metres = 3.840, basis = "published", document = "Liebherr-Mischtechnik · Truck mixer generation 05 (folleto LMT-8203, 02.19) y Mercedes-Benz Trucks · Arocs 5 3236B 8x4 Mixer, Technical Specifications (Baumuster 964330, versión 01/2020)", locator = "folleto de Liebherr, tabla Technical data, HTM 905: clearance height without frame 2,544 mm; hoja de Mercedes-Benz, p. 1, tabla Dimensions: frame height at front 1,153 mm y at rear 1,111 mm sin carga", derived = "Altura de paso del HTM 905 sin bastidor, 2,544 m, sobre el bastidor del camión sin carga, el lado alto (1,153 m delante, 1,111 m detrás): 3,697 m. Si «sin bastidor» deja fuera también el bastidor auxiliar del mezclador, que Liebherr no acota, la altura sube: se conservan 3,840 m, que le dejan 0,143 m, para no quedar bajo la real." }
+front_overhang = 1.500
+rear_overhang = 2.475
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.068
+tyre_width = 0.315
+
+[units.rear_axle]
+position = 7.325
+track = 1.813
+tyre_width = 0.687
+
+[[sources]]
+document = "Mercedes-Benz Trucks · Arocs 5 3236B 8x4 Mixer, Technical Specifications (Baumuster 964330, versión 01/2020)"
+locator = "p. 1, vistas acotadas: lateral 1500 / 1750 / 5150 / 1350 / 1000 mm (9000 mm), frontal con vía 2068 mm y ancho 2500 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["width", "wheelbase", "front_overhang", "steer_axle.track"]
+derived = "Los dos ejes delanteros son direccionales, a 1,500 y 3,250 m del frente; el tándem motriz va a 6,650 y 8,000 m (la batalla de catálogo, 5,150 m, va del eje 1 al eje 3, y los traseros están a 1,350 m). El centro de giro queda en la línea del centro del tándem, el eje trasero equivalente (7,325 m), y la rueda que traza el círculo mayor es la del eje 1: ese es el eje direccional del perfil. Batalla de cálculo 7,325 − 1,500 = 5,825 m; el eje 2 se dibuja 1,750 m detrás del eje 1. La misma batalla de 5,150 m y el voladizo de bastidor de 1,000 m del 3236B/51 mezclador figuran en la guía de producto «Arocs Construction Product Guide» de Mercedes-Benz Trucks Sudáfrica (Key Specifications)."
+
+[[sources]]
+document = "Mercedes-Benz Trucks · Arocs 5 3236B 8x4 Mixer, Technical Specifications (Baumuster 964330, versión 01/2020) · Liebherr-Mischtechnik · Truck mixer generation 05 (folleto LMT-8203, 02.19), pp. 2–3, foto lateral de una hormigonera sobre Arocs 8×4"
+locator = "hoja de Mercedes-Benz, p. 1, vista lateral: largo del chasis 9000 mm (1000 mm de bastidor tras el último eje) · folleto de Liebherr, pp. 2–3, «The new generation of truck mixer»: foto lateral de la hormigonera, con la tolva, la escalera y la canaleta plegada detrás del bastidor"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "rear_overhang", "corner_chamfer"]
+derived = "El chasis llega a 9,000 m, 1,000 m detrás del último eje. La tolva, la escalera y la canaleta plegada del mezclador sobresalen del bastidor, y Liebherr no publica el largo carrozado: se mide en la foto lateral de su folleto (pp. 2–3, un Arocs 4140 8×4), con las separaciones entre ejes como escala, 1,750 m entre los dos delanteros y 1,350 m en el tándem, corregida la perspectiva a lo largo del camión; el diámetro de los neumáticos, unos 1,08 m contra los 1,076 m de un 315/80 R22,5, da la misma escala. La punta de la canaleta plegada queda 1,77 m detrás del último eje, y el lazo de la manguera, el punto más trasero, 1,79 m; el bastidor del camión de la foto termina, como el de esta ficha, a unos 1,0 m de ese eje. Se redondea hacia arriba a 1,800 m, que cubre los dos: largo 8,000 + 1,800 = 9,800 m. Voladizo trasero desde el centro del tándem 9,800 − 7,325 = 2,475 m. La planta de cálculo es el rectángulo exterior sin espejos (chaflán 0)."
+
+[[sources]]
+document = "Mercedes-Benz Trucks · Arocs 5 3236B 8x4 Mixer, Technical Specifications (Baumuster 964330, versión 01/2020)"
+locator = "p. 2, tabla Chassis: 315/80 R 22.5 en los ejes delanteros y traseros; p. 1, vista trasera: vía 1804 mm entre pares gemelos, 350 mm entre gemelas y 2482 mm sobre las ruedas"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Delantera: ancho nominal de sección de 315/80 R22,5, 0,315 m. Traseras: ruedas gemelas; Steerline representa cada par por una sola huella. Cada par, centrado a 0,902 m del eje del vehículo (vía 1,804 m), llega por fuera a 1,241 m (2,482 / 2) y por dentro a 0,902 − 0,339 = 0,563 m; como en los demás camiones de ruedas gemelas, la huella se lleva hasta el costado de la carrocería (1,250 m): ancho 1,250 − 0,563 = 0,687 m y vía 0,563 + 1,250 = 1,813 m."
+
+[[sources]]
+document = "Mercedes-Benz Trucks · Arocs 5 3236B 8x4 Mixer, Technical Specifications (Baumuster 964330, versión 01/2020)"
+locator = "p. 1, tabla Dimensions: «Turning circle [m] 22.80»; diámetro de giro 22,80 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Dato de ficha: diámetro de giro 22,80 m (R = 11,400 m), sin decir dónde se mide. Se lee al centro del neumático delantero exterior del eje 1, la lectura que gira más abierto: en su borde el modelo giraría 0,16 m más cerrado en el tándem, y entre paredes, 1,28 m. Con L = 5,825 m (eje 1 al centro del tándem) y vía 2,068 m: R_c = sqrt(11,400² − 5,825²) − 1,034 = 8,7655 m al centro del tándem y δ = atan(5,825 / 8,7655) = 0,586529 rad (33,606 grados); la rueda interior del eje 1 gira 36,99 grados. El borde exterior del neumático del eje 1 pasa a 11,536 m. El eje 2 traza dentro de ese círculo (10,759 m), y las ruedas interiores del tándem pasan 0,04 m por fuera de la huella interior del eje equivalente (7,555 frente a 7,516 m): la huella del modelo cubre la real."

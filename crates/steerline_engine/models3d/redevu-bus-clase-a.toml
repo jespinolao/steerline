@@ -1,0 +1,255 @@
+# Bus clase A de REDEVU, en la librea de la Red: ficha de forma del modelo
+# 3D. Vehículo de diseño con la forma de un modelo real de su clase en
+# Santiago: el Foton eBus U10 SC, bus eléctrico urbano de piso bajo de
+# 10,5 m (clase A2 de la Red). Las ruedas van donde las pone la lámina
+# (voladizo delantero 0,76 m), así que la puerta delantera queda detrás de
+# la rueda delantera. x en fracciones del largo desde el frente, z en
+# fracciones de la altura total (con los equipos del techo), t en
+# fracciones del semiancho del contorno en planta y u en fracciones del
+# semiancho del vehículo. Forma ilustrativa dentro de la envolvente de
+# cálculo.
+vehicles = ["redevu-bus-clase-a"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [196, 64, 62]
+paint_note = "color de catálogo del modelo: librea de la Red, rojo con faldón blanco y vidrios oscuros, en tonos suaves (la del Yutong E12 de la biblioteca)"
+livery = [236, 238, 238]
+trim = [70, 74, 80]
+glass = [92, 100, 110]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.874], [0.004, 0.882], [0.01, 0.889], [0.02, 0.893], [0.04, 0.895],
+    [0.96, 0.895], [0.985, 0.891], [1.0, 0.882],
+]
+lower = [[0.0, 0.095], [0.04, 0.085], [0.95, 0.085], [1.0, 0.11]]
+shoulder = [[0.0, 0.34], [1.0, 0.34]]
+# La cintura sube en las tapas, donde no hay ventanas (bajo la máscara negra
+# del frente y en la esquina pintada de la cola): en el frente las filas de
+# la tapa caen en los bordes del parabrisas, que quedan rectos; en la cola
+# una fila cae entre las costuras de las dos tapas, que así se ven.
+belt = [[0.0, 0.745], [0.012, 0.37], [0.988, 0.37], [1.0, 0.5875]]
+rail = [[0.0, 0.862], [0.02, 0.872], [0.98, 0.873], [1.0, 0.866]]
+
+# Costado recto hasta el borde del techo: las columnas de las tapas quedan
+# a plomo y los extremos del letrero caen sobre una de ellas.
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 1.0], [1.0, 1.0]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.002
+z = 0.62
+length = 0.011
+height = 0.15
+color = "trim"
+width = 0.07
+arm = [[0.018, 0.93, 0.875], [0.009, 0.955, 0.882], [0.007, 0.965, 0.84], [0.008, 0.968, 0.77]]
+
+# Equipos del techo: carenado bajo de baterías adelante y climatizador más
+# alto atrás, hasta pasado el eje trasero.
+[[pods]]
+name = "baterías"
+x = [0.05, 0.372]
+width = 0.78
+top = 0.935
+round = 0.25
+edge = 0.06
+
+[[pods]]
+name = "climatizador"
+x = [0.38, 0.728]
+width = 0.82
+top = 1.0
+round = 0.30
+edge = 0.12
+vents = [[0.45, 0.52], [0.585, 0.655]]
+
+# Librea: faldón blanco alrededor de todo el bus, rojo arriba.
+[[regions]]
+name = "faldón blanco"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.25], [-0.1, 0.25]]
+
+# Banda de ventanas de vidrio oscuro con sus pilares; los pilares caen en
+# los bordes de las puertas.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.1329, 0.2429, 0.3643, 0.4858, 0.5976, 0.7275, 0.8573]
+side = [[0.015, 0.36], [0.986, 0.36], [0.986, 0.857], [0.015, 0.857]]
+
+# Frente: máscara negra del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas en dos hojas y letrero.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+x = [0.0, 0.014]
+sharp = true
+front = [[-0.1, 0.315], [1.1, 0.315], [1.1, 0.862], [-0.1, 0.862]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+splits = [0.0]
+mullion = 0.04
+front = [[-0.1, 0.34], [0.80, 0.34], [0.80, 0.745], [-0.1, 0.745]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.762], [0.70425, 0.762], [0.70425, 0.848], [-0.1, 0.848]]
+
+# Faros en las esquinas blancas del parachoques: la fila de tres faros que
+# dobla la esquina y, abajo, el neblinero.
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.012]
+frame = 0.012
+splits = [0.70, -0.70, 0.79, -0.79]
+front = [
+    [0.60, 0.182], [0.75, 0.188], [0.90, 0.198], [1.05, 0.203], [1.05, 0.233],
+    [0.90, 0.229], [0.75, 0.222], [0.62, 0.218],
+]
+
+[[regions]]
+name = "neblinero"
+color = "headlamp"
+x = [0.0, 0.010]
+frame = 0.012
+front = [[0.80, 0.128], [0.92, 0.130], [1.05, 0.132], [1.05, 0.152], [0.92, 0.151], [0.81, 0.150]]
+
+# Puertas a la derecha: dos hojas vidriadas casi hasta el piso, con marco
+# oscuro, cierre entre las hojas y travesaño al medio.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.1879]
+side = [[0.1329, 0.0], [0.2429, 0.0], [0.2429, 0.745], [0.1329, 0.745]]
+
+[[regions]]
+name = "vidrios altos de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.1879]
+side = [[0.1357, 0.43], [0.2401, 0.43], [0.2401, 0.728], [0.1357, 0.728]]
+
+[[regions]]
+name = "vidrios bajos de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.1879]
+side = [[0.1357, 0.12], [0.2401, 0.12], [0.2401, 0.41], [0.1357, 0.41]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.5417]
+side = [[0.4858, 0.0], [0.5976, 0.0], [0.5976, 0.745], [0.4858, 0.745]]
+
+[[regions]]
+name = "vidrios altos de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.5417]
+side = [[0.4886, 0.43], [0.5948, 0.43], [0.5948, 0.728], [0.4886, 0.728]]
+
+[[regions]]
+name = "vidrios bajos de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.5417]
+side = [[0.4886, 0.12], [0.5948, 0.12], [0.5948, 0.41], [0.4886, 0.41]]
+
+# Cola sin luneta: letrero del recorrido arriba, tapa superior, tapa grande
+# de los equipos y pilotos redondos en columna en cada esquina.
+[[regions]]
+name = "letrero trasero"
+color = "glass"
+cap = true
+sharp = true
+rear = [[-0.1, 0.775], [0.34025, 0.775], [0.34025, 0.84], [-0.1, 0.84]]
+
+# Los costados de las dos tapas y los extremos de los letreros caen a un
+# pelo por fuera de una columna de la tapa: quedan rectos y a plomo.
+[[regions]]
+name = "tapa superior"
+cap = true
+sharp = true
+rear = [[-0.1, 0.60], [0.68025, 0.60], [0.68025, 0.855], [-0.1, 0.855]]
+
+[[regions]]
+name = "tapa de los equipos"
+cap = true
+sharp = true
+rear = [[-0.1, 0.28], [0.68025, 0.28], [0.68025, 0.575], [-0.1, 0.575]]
+
+[[regions]]
+name = "luz de retroceso"
+color = "headlamp"
+x = [0.99, 1.0]
+rear = [[0.800, 0.379], [0.833, 0.386], [0.845, 0.399], [0.833, 0.412], [0.800, 0.419], [0.767, 0.412], [0.755, 0.399], [0.767, 0.386]]
+
+[[regions]]
+name = "luz de freno"
+color = "taillamp"
+x = [0.99, 1.0]
+rear = [[0.800, 0.327], [0.833, 0.334], [0.845, 0.347], [0.833, 0.360], [0.800, 0.367], [0.767, 0.360], [0.755, 0.347], [0.767, 0.334]]
+
+[[regions]]
+name = "intermitente trasero"
+color = "headlamp"
+x = [0.99, 1.0]
+rear = [[0.800, 0.275], [0.833, 0.282], [0.845, 0.295], [0.833, 0.308], [0.800, 0.315], [0.767, 0.308], [0.755, 0.295], [0.767, 0.282]]

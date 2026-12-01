@@ -1,0 +1,30 @@
+[package]
+name = "steerline_plugin"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.99"
+description = "Steerline: trayectorias de giro de vehículos dentro de Open CAD Studio."
+license = "GPL-3.0-only"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+steerline_engine = { path = "../steerline_engine" }
+# Fijados a la versión de OCS soportada (2026.48, API 33). Cambian juntos los tres pines:
+# ocs_plugin_api, opencaddocument y la revisión de acadrust que trae (la fija Cargo.lock).
+# opencaddocument lleva la revisión escrita igual que en el Cargo.toml de ocs_plugin_api:
+# escrita de otra forma cuenta como otra fuente y quedan dos opencaddocument.
+ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "fe7adfcef1475a785961500cdce7965ce2fb0a2a", features = ["host"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+codec = { package = "opencaddocument", git = "https://github.com/HakanSeven12/opencaddocument.git", rev = "8f6f3c746c73477e59e4b27aadf9999e374c6418", features = ["serde"] }
+# Los textos, como los de OCS: catálogos Fluent (`locales/<idioma>/steerline.ftl`)
+# incluidos en el binario; `fl!` comprueba los ids de los mensajes al compilar.
+i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
+i18n-embed-fl = "0.10"
+rust-embed = { version = "8", features = ["debug-embed"] }
+
+[dev-dependencies]
+fluent-syntax = "0.12"

@@ -1,0 +1,139 @@
+//! The AASHTO tractor-semitrailers against their minimum turning paths: a
+//! 180° turn with the centre of the front axle on the centreline turning
+//! radius (CTR), between a straight approach and a straight exit. The inside
+//! radius is reached on the exit: once the tractor straightens, the trailer
+//! still closes in on the centre for a while. Each vehicle's `max_steer` is
+//! derived from the published minimum design turning radius
+//! (tests/published_radius.rs); here the rest of the footprint must be at
+//! least as wide as the published path, and the articulation the trailer
+//! reaches must be the published one. The rigid BUS-12 [BUS-40] and
+//! SU-12 [SU-40] are held to their published CTR and minimum inside radius
+//! on the same turn.
+
+mod common;
+
+use common::{minimum_turn, rear_track_opened};
+
+/// (vehicle id, CTR, minimum inside radius, articulation reached), in metres
+/// and degrees, as published. The inside radius is the smaller of the metric
+/// table and its value in feet: WB-20 0,59 m in the table, 1.9 ft = 0,579 m.
+/// Published in AASHTO 2018: Table 2-5b «Minimum Turning Radii of Design
+/// Vehicles (Metric Units)», p. 2-60, the same radii in feet in Table 2-5a,
+/// p. 2-59, and each vehicle's figure «Minimum Turning Path for … Design
+/// Vehicle», Figures 2-22 to 2-25, pp. 2-75 to 2-78.
+const PUBLISHED: [(&str, f64, f64, f64); 4] = [
+    ("aashto-wb-12", 10.97, 5.88, 46.0),
+    ("aashto-wb-19", 12.50, 2.25, 65.0),
+    ("aashto-wb-20", 12.50, 0.579, 68.5),
+    ("aashto-wb-20d", 12.47, 5.822, 35.1),
+];
+
+/// The WB-19 [WB-62] figure also prints the outer swept radius: «46.3 ft max.
+/// [14.11 m]».
+const WB19_OUTER: f64 = 14.11;
+
+/// So does the WB-20D [WB-67D] figure: «45.4 ft max. [13.83 m]».
+const WB20D_OUTER: f64 = 13.83;
+
+/// On the slack side only, in metres: how far the model's CTR or outer path
+/// may fall inside the published one.
+const SLACK: f64 = 0.03;
+
+/// The trailers' wheels are opened just enough for the model's inner path to
+/// pass through the published one or inside it (each vehicle's file says by
+/// how much): never outside it, and at most this far inside, in metres, so
+/// that a change narrowing or widening it shows.
+const INNER_FIT: f64 = 0.003;
+
+/// How far the articulation the trailer reaches may fall short of the
+/// published one, in degrees (the figures print it to the degree, or to the
+/// half degree). More than published means a trailer cutting in harder: the
+/// inner path, checked on its own, says whether that is still wide enough.
+const ARTICULATION_SLACK: f64 = 1.0;
+
+#[test]
+fn the_minimum_turn_is_at_least_as_wide_as_the_published_path() {
+    let mut failures = Vec::new();
+    for (id, ctr, inside, articulation) in PUBLISHED {
+        let t = minimum_turn(id);
+        println!(
+            "{id}: CTR {:.3} m, inner {:.3} m, outer {:.3} m, articulation {:.2}°",
+            t.centreline, t.inner, t.outer, t.articulation
+        );
+        // The model's CTR follows from max_steer: not tighter than published.
+        if t.centreline < ctr - SLACK {
+            failures.push(format!(
+                "{id}: CTR {:.3} m inside the published {ctr} m",
+                t.centreline
+            ));
+        }
+        if t.inner > inside {
+            failures.push(format!(
+                "{id}: inner path {:.4} m outside the published {inside} m",
+                t.inner
+            ));
+        } else if t.inner < inside - INNER_FIT {
+            failures.push(format!(
+                "{id}: inner path {:.4} m more than {INNER_FIT} m inside the published {inside} m",
+                t.inner
+            ));
+        }
+        if t.articulation < articulation - ARTICULATION_SLACK {
+            failures.push(format!(
+                "{id}: articulation {:.2}° against the published {articulation}°",
+                t.articulation
+            ));
+        }
+        if id == "aashto-wb-19" && t.outer < WB19_OUTER - SLACK {
+            failures.push(format!(
+                "{id}: outer path {:.3} m inside the published {WB19_OUTER} m",
+                t.outer
+            ));
+        }
+        if id == "aashto-wb-20d" && t.outer < WB20D_OUTER - SLACK {
+            failures.push(format!(
+                "{id}: outer path {:.3} m inside the published {WB20D_OUTER} m",
+                t.outer
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+/// (vehicle id, CTR, minimum inside radius), in metres, as published for the
+/// rigid design vehicles (same sources; the metric table and the feet agree
+/// to their rounding: BUS-40 37.8 and 24.3 ft, SU-40 47.4 and 36.4 ft).
+const RIGID: [(&str, f64, f64); 2] = [
+    ("aashto-bus-12", 11.53, 7.41),
+    ("aashto-su-12", 14.46, 11.09),
+];
+
+#[test]
+fn the_minimum_turn_of_the_rigid_vehicles_is_at_least_as_wide_as_the_published_path() {
+    let mut failures = Vec::new();
+    for (id, ctr, inside) in RIGID {
+        let t = minimum_turn(id);
+        println!(
+            "{id}: CTR {:.3} m, inner {:.3} m, outer {:.3} m",
+            t.centreline, t.inner, t.outer
+        );
+        if t.centreline < ctr - SLACK {
+            failures.push(format!(
+                "{id}: CTR {:.3} m inside the published {ctr} m",
+                t.centreline
+            ));
+        }
+        if t.inner > inside {
+            failures.push(format!(
+                "{id}: inner path {:.4} m outside the published {inside} m",
+                t.inner
+            ));
+        } else if rear_track_opened(id) && t.inner < inside - INNER_FIT {
+            failures.push(format!(
+                "{id}: rear wheels opened, but the inner path {:.4} m is more than {INNER_FIT} m inside the published {inside} m",
+                t.inner
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+}

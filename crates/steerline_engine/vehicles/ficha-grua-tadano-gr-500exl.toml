@@ -1,0 +1,56 @@
+id = "ficha-grua-tadano-gr-500exl"
+name = "Tadano GR-500EXL · pluma recogida (Internacional)"
+class = "Grúa móvil"
+max_steer = 0.4260244438596600
+silueta = "camion"
+
+[[units]]
+length = 13.390
+width = 2.960
+height = { metres = 3.865, basis = "published", document = "Tadano · GR-500EXL, ficha de especificaciones GR-500E-3-00502/EX-01", locator = "p. 1, lámina «Dimensions», pluma recogida a −1°: altura 3865 mm; «General dimensions», «Overall height» approx. 3865 mm" }
+front_overhang = 7.020
+rear_overhang = 2.570
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 7.020
+track = 2.400
+tyre_width = 0.505
+
+[units.rear_axle]
+position = 10.820
+track = 2.400
+tyre_width = 0.505
+
+[units.rear_steering]
+kind = "counter-phase"
+front_lock = 0.4260244438596600
+rear_lock = 0.3806157314461126
+
+[[sources]]
+document = "Tadano · GR-500EXL, ficha de especificaciones GR-500E-3-00502/EX-01"
+locator = "p. 1, lámina «Dimensions», con pluma recogida: cotas de 13 390, 7020, 3800, 2570, 2960 y 2400 mm; «General dimensions»: «Overall length» approx. 13 390 mm y «Overall width» approx. 2960 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "steer_axle.track", "corner_chamfer"]
+derived = "Largo en transporte de 13,390 m, ancho de 2,960 m y batalla de 3,800 m. El voladizo delantero de 7,020 m incluye los 5,000 m que sobresale la pluma telescópica por delante del carretón (voladizo del chasis de 2,020 m). El voladizo trasero es de 2,570 m. Para el cálculo del barrido se aplica el contorno rectangular exterior de transporte de la grúa con estabilizadores retraídos."
+
+[[sources]]
+document = "Tadano · GR-500EXL, ficha de especificaciones GR-500E-3-00502/EX-01"
+locator = "p. 1, lámina «Dimensions», vistas de extremo; p. 3, «Carrier specifications», «Tires»: 505/95R25 en ambos ejes"
+variant = { OtherMarket = "Internacional" }
+fields = ["rear_axle.track", "steer_axle.tyre_width", "rear_axle.tyre_width"]
+derived = "Neumáticos 505/95R25 con ancho nominal de sección de 0,505 m y diámetro de 1,595 m en ambos ejes. Se adopta una vía trasera de 2,400 m igual a la delantera por la alineación de las ruedas observada en las vistas frontal y posterior acotadas en la lámina de dimensiones."
+
+[[sources]]
+document = "Tadano · GR-500EXL, ficha de especificaciones GR-500E-3-00502/EX-01 · Tadano · Rough Terrain Crane GR-500EXL / GR-500EXS, catálogo GR-500EXL/500EXS-3-E-16-1-03-83-515-A"
+locator = "ficha, p. 1, «General dimensions», «Turning radius (505/95 R25 Tires)», 2 wheel steer: radio de 10,3 m en modo de dos ruedas · catálogo, p. 8, «Specifications», «Min. turning radius»: «10.3 m (2-wheel steering), 6.0 m (4-wheel steering) (at center of extreme outer tire)»"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Dato de ficha técnica: radio de 10,3 m en modo de dos ruedas directrices, con neumáticos 505/95R25. La lámina no dice dónde se mide; el catálogo del GR-500EXL lo mide al centro del neumático exterior («at center of extreme outer tire»), y se toma así, la lectura que da el giro más abierto. Radio del centro del eje trasero: sqrt(10,3² − 3,8²) − 2,400 / 2 = 8,3734006 m. Dirección equivalente a baja velocidad: δ = atan(3,8 / 8,3734006) = 0,42602444 rad (24,4094 grados). El borde exterior de ese neumático pasa a 10,5351 m del centro de giro."
+
+[[sources]]
+document = "Tadano · GR-500EXL, ficha de especificaciones GR-500E-3-00502/EX-01 · Tadano · Rough Terrain Crane GR-500EXL / GR-500EXS, catálogo GR-500EXL/500EXS-3-E-16-1-03-83-515-A"
+locator = "ficha, p. 1, «General dimensions», «Turning radius (505/95 R25 Tires)», 4 wheel steer: giro en cuatro ruedas 6,0 m; p. 3, «Carrier specifications», «Steering»: modo coordinado (4 wheel coordinated) · catálogo, p. 8, «Specifications», «Min. turning radius»: «6.0 m (4-wheel steering) (at center of extreme outer tire)»"
+variant = { OtherMarket = "Internacional" }
+fields = ["rear_steering.front_lock", "rear_steering.rear_lock"]
+derived = "El fabricante publica el radio de 6,0 m del modo coordinado de cuatro ruedas, medido al centro del neumático exterior como en el modo delantero, pero no el ángulo de cada eje. Se toma la lectura que da la huella más ancha: las ruedas delanteras conservan su tope del modo delantero, 0,42602444 rad (24,4094 grados), y el tope trasero se deriva para que el centro de la rueda delantera exterior pase a 6,0 m. Con la batalla de 3,80 m y la vía de 2,40 m, el centro de giro queda a 4,4499 m del eje longitudinal y a 2,0195 m detrás del eje delantero: tope trasero atan(1,7805 / 4,4499) = 0,38061573 rad (21,8077 grados). Con topes iguales en ambos ejes (22,93 grados) la carrocería barrería una huella más angosta."

@@ -1,0 +1,713 @@
+//! Every built-in vehicle, turning at full lock, against the turning radius
+//! its sheet publishes (spec §7, ruling 34).
+//!
+//! The model may turn wider than the sheet, never tighter. A sheet that
+//! measures its radius at the centre of the outer front tyre's contact, or
+//! does not say where on the tyre it measures it (`AT_TYRE_CENTRE`), puts
+//! that centre on it: the outer edge passes half a tyre wider. This is where
+//! ISO 7457, SAE J695 and the Japanese type test measure, and the reading
+//! that turns widest. The others put the outer edge of the outer front tyre
+//! on the published radius: the sheets that say so and the design vehicles
+//! of the standards. A diameter is checked at half of it. A sheet that also
+//! gives a wall-to-wall diameter the rectangular plan would cut inside
+//! (`WALL`) is checked at the outer front corner instead, and its wheel only
+//! for not turning tighter. A sheet that also gives a clearance diameter
+//! (`CLEARANCE`) has the outer front corner on or outside it.
+
+use std::f64::consts::PI;
+
+use steerline_engine::kinematics::simulate;
+use steerline_engine::library::builtin;
+use steerline_engine::path::{Path, Pose, Segment};
+use steerline_engine::sweep::{sweep, unit_outline};
+
+/// Slack, in metres, on the safe side only: how far outside the published
+/// radius the outer front wheel may pass (the model turning wider).
+const TOLERANCE: f64 = 0.001;
+
+/// (vehicle id, published radius in metres, how a source locator quotes it).
+const PUBLISHED: [(&str, f64, &str); 70] = [
+    // The sheet's radii to the outside and to the inside of the tyres differ
+    // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
+    // turn midway between the two radii, so each tyre passes 0,0225 m beyond
+    // its radius: 6,164 + 0,0225.
+    (
+        "ficha-cargador-cat-950gc",
+        6.1865,
+        "radio de giro al exterior de los neumáticos 6,164 m",
+    ),
+    // The SAE radius is read at the centre of the outer front tyre. That axle
+    // turns whole with its frame, so its flank passes half a tyre (0,813 m)
+    // wider: 8,625 + 0,4065.
+    (
+        "ficha-dumper-cat-745",
+        9.0315,
+        "radio de giro SAE de 8,625 m",
+    ),
+    // The sheet does not say where on the outer front tyre its 7,5 m falls:
+    // read at the centre, the wider turn (`cat_140_puts_the_centre_of_its_outer_front_tyre_on_7_5_m`).
+    // Its front wheels steer 40,8724° in their own frame, bent 20°: the tyre's
+    // flank, on that frame's axle line, then passes at 7,6822 m.
+    (
+        "ficha-motoniveladora-cat-140",
+        7.6821,
+        "radio de giro sobre los neumáticos delanteros exteriores 7,5 m",
+    ),
+    // Not printed on the sheet: the outer front tyre at the published 44°
+    // articulation, (1.835 cos 44° + 2.020) / sin 44° + 1.320 m.
+    (
+        "ficha-minero-epiroc-st14",
+        6.128,
+        "articulación de 44° a ambos lados",
+    ),
+    // Not printed on the sheet: a pivot turn on the stopped inner track, its
+    // centreline 1.190 m from the axis at mid-rollers, puts the outer track's
+    // edge at the front idler on hypot(3.650 / 2, 2.380 + 0.300) m.
+    (
+        "ficha-excavadora-cat-320",
+        3.2423,
+        "8 Length to Center of Rollers 3650 mm y 9 Track Gauge 2380 mm",
+    ),
+    ("aashto-wb-20d", 13.67, "radio mínimo de diseño 13,67 m"),
+    (
+        "ficha-bus-marcopolo-paradiso-1800dd",
+        12.725,
+        "ángulo máximo de giro 52°",
+    ),
+    // Not printed on the sheet: the outer front tyre when the outer front
+    // corner of the 40' container, 4,019 m ahead of the fixed drive axle and
+    // 6,096 m out, passes on R3 = 9,4 m: sqrt(9.4² − 4.019²) − 6.096 + 2.075.
+    (
+        "ficha-portuario-kalmar-drg450",
+        4.4765,
+        "R1 - R3 = 8250 - 9400 mm",
+    ),
+    // Kenworth's body builder manual: the row of the next wheelbase up.
+    (
+        "ficha-camabaja-tracto-fontaine-55t",
+        29.7 * 0.3048,
+        "Turning Radius (ft) 29.7",
+    ),
+    // Spurkreis of the rear-wheel-drive van, read at the centre of the outer
+    // front tyre: the contact point of the German definition, and the wider
+    // reading.
+    ("ficha-ambulancia-sprinter-419", 7.2, "Spurkreis 14,4 m"),
+    // Ø 14,8–19,1 m para batallas de 3,45 a 4,8 m, leído al centro del
+    // neumático: la dirección de la de 3,45 m, la menor, en la de 3,9 m.
+    ("ficha-bomberos-rosenbauer-l32a-xs", 8.2446, "Ø 14,8–19,1 m"),
+    // Ø 14,8–19,1 m para batallas de 3,45 a 4,8 m, leído al centro del
+    // neumático: la dirección de la de 3,45 m, la menor, en la de 3,9 m.
+    (
+        "ficha-camion-recolector-econic-faun",
+        8.2471,
+        "Ø 14,8–19,1 m",
+    ),
+    (
+        "ficha-camion-mixer-arocs-3236",
+        11.4,
+        "diámetro de giro 22,80 m",
+    ),
+    // LTN 1/20, Table 5-1: minimum turning circle of a solo upright cycle,
+    // outer radius 1.65 m, read at the centre of the front tyre.
+    ("ficha-bicicleta", 1.65, "radio exterior 1,65 m"),
+    // Two-wheel steer. The sheet does not say where on the tyre its
+    // kerb-to-kerb circle falls: read at the centre of the outer front tyre,
+    // the wider turn. The four-wheel steer is checked in rear_steering.rs.
+    (
+        "ficha-barredora-schmidt-swingo-200",
+        3.175,
+        "diámetro entre soleras 6,350 m",
+    ),
+    (
+        "ficha-bomberos-unimog-u5023-varus",
+        8.2,
+        "diámetro de giro 16,4 m",
+    ),
+    (
+        "ficha-grua-tadano-gr-500exl",
+        10.3,
+        "radio de 10,3 m en modo de dos ruedas",
+    ),
+    (
+        "ficha-horquilla-linde-h25d",
+        1.249,
+        "distancia mínima al centro de giro b13 = 0,659 m",
+    ),
+    (
+        "ficha-minicargador-bobcat-s650",
+        1.211,
+        "radio con cucharón estándar 2,106 m",
+    ),
+    // R1 is the outer edge of the real 1,380 m drum. Each drawn drum is
+    // 0,050 m wider a side, to cover the 50 mm offset between the frames,
+    // so its outer edge passes at 4,370 + 0,050 m.
+    (
+        "ficha-rodillo-dynapac-cc1400-vi",
+        4.42,
+        "radio de giro exterior R1 = 4,370 m",
+    ),
+    (
+        "ficha-manipulador-manitou-mt-625-h",
+        3.3105,
+        "radio exterior sobre neumáticos 3,3105 m",
+    ),
+    (
+        "ficha-minero-cat-777-05",
+        12.65,
+        "diámetro delantero 25,3 m",
+    ),
+    ("ficha-minero-cat-798-ac", 16.2, "diámetro delantero 32,4 m"),
+    (
+        "ficha-moto-honda-crf250l",
+        2.3,
+        "radio mínimo de giro 2,3 m",
+    ),
+    ("ficha-moto-honda-pcx160", 1.9, "radio mínimo de giro 1,9 m"),
+    ("ficha-moto-yamaha-mt03", 2.9, "radio de giro mínimo 2,9 m"),
+    (
+        "ficha-triciclo-honda-gyro-canopy",
+        2.0,
+        "radio mínimo de giro 2,0 m",
+    ),
+    // 4×4 without brake: 4,250 m with the optional standard front axle the
+    // profile is drawn with, 4,500 m with the HD axle CASE fits as standard.
+    // The wider one, read at the tyre centre (the sheet does not say where).
+    (
+        "ficha-retroexcavadora-case-580n-s2",
+        4.5,
+        "freno no aplicado 4.250 / 4.500 mm",
+    ),
+    // MFWD axle without brake. The sheet does not say where on the tyre its
+    // kerb radius falls: read at the tyre centre, the wider turn.
+    (
+        "ficha-retroexcavadora-deere-310sl",
+        4.02,
+        "Curb-Turning Radius, With Brakes 3.52 m / 3.56 m, Without Brakes 4.02 m",
+    ),
+    ("yutong-e12", 10.0, "Diámetro de giro Min (m) 20"),
+    // The E9's sheet does not publish its front track. Its angle is taken
+    // from the published radius at the centre of the outer front tyre with
+    // the narrowest plausible track, the E12's distance from the body side
+    // (2,023 m), while the file keeps the widest one, flush with the side,
+    // for the wheel traces: the outer edge then passes at
+    // hypot(sqrt(R² − L²) − narrow/2 + track/2 + w/2, L), about 4 cm wider.
+    ("yutong-e9", 8.1587, "radio < 8 m"),
+    ("mercedes-benz-o500u", 10.5, "«Ø 21,0 m»"),
+    ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
+    ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
+    (
+        "redevu-bus-interurbano",
+        13.48,
+        "rueda delantera exterior 13,48 m",
+    ),
+    (
+        "redevu-camion-2-ejes",
+        12.62,
+        "rueda delantera exterior 12,62 m",
+    ),
+    (
+        "redevu-bus-clase-a",
+        11.64,
+        "rueda delantera exterior 11,64 m",
+    ),
+    (
+        "redevu-bus-clase-b",
+        13.42,
+        "rueda delantera exterior 13,42 m",
+    ),
+    (
+        "redevu-bus-articulado-clase-c",
+        11.88,
+        "rueda delantera exterior 11,88 m",
+    ),
+    ("aashto-wb-12", 12.16, "radio mínimo de diseño 12,16 m"),
+    ("aashto-wb-19", 13.66, "radio mínimo de diseño 13,66 m"),
+    ("aashto-wb-20", 13.66, "radio mínimo de diseño 13,66 m"),
+    (
+        "redevu-tracto-semirremolque",
+        13.62,
+        "rueda delantera exterior 13,62 m",
+    ),
+    ("aashto-bus-12", 12.70, "radio mínimo de diseño 12,70 m"),
+    ("aashto-su-12", 15.60, "radio mínimo de diseño 15,60 m"),
+    (
+        "dg2018-b2",
+        12.80,
+        "radio mínimo de la rueda exterior 12,80 m",
+    ),
+    (
+        "dg2018-b3-1",
+        13.70,
+        "radio mínimo de la rueda exterior 13,70 m",
+    ),
+    (
+        "dg2018-t2s1",
+        13.70,
+        "radio mínimo de la rueda exterior 13,70 m",
+    ),
+    ("dg2018-t3s3", 13.70, "radio mínimo de giro 13,70 m"),
+    ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
+    ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
+    (
+        "ficha-automovil-toyota-corolla-hatch-2023",
+        5.2,
+        "radio de rueda 5,2 m",
+    ),
+    (
+        "ficha-automovil-toyota-corolla-touring-2023",
+        5.2,
+        "radio de rueda 5,2 m",
+    ),
+    (
+        "ficha-automovil-toyota-gt86-2017",
+        5.4,
+        "radio de rueda 5,4 m",
+    ),
+    (
+        "ficha-automovil-toyota-prius-2021",
+        5.1,
+        "radio de rueda 5,1 m",
+    ),
+    (
+        "ficha-automovil-toyota-yaris-2022",
+        5.2,
+        "radio de rueda 5,2 m",
+    ),
+    (
+        "ficha-bus-fuso-rosa-lwb-standard",
+        7.1,
+        "diámetro entre bordillos 14,2 m",
+    ),
+    (
+        "ficha-bus-fuso-rosa-swb-22",
+        6.3,
+        "diámetro entre bordillos 12,6 m",
+    ),
+    (
+        "ficha-camion-hino-300-616-tolva-2525",
+        4.8,
+        "diámetro entre bordillos 9,6 m",
+    ),
+    (
+        "ficha-camion-hino-300-717-tolva",
+        5.7,
+        "diámetro entre bordillos 11,4 m",
+    ),
+    (
+        "ficha-furgon-iveco-daily-42s-3520-2026",
+        6.397,
+        "diámetro entre bordillos 12,794 m",
+    ),
+    (
+        "ficha-furgon-iveco-daily-42s-4100-2026",
+        7.308,
+        "diámetro entre bordillos 14,616 m",
+    ),
+    (
+        "ficha-pickup-ford-f150-xl-2024",
+        41.2 * 0.3048 / 2.0,
+        "diámetro entre bordillos 12,55776 m",
+    ),
+    ("ficha-pickup-toyota-hilux-hl3", 6.2, "radio de rueda 6,2 m"),
+    ("ficha-sedan-toyota-camry-2002", 5.6, "radio de rueda 5,6 m"),
+    ("ficha-suv-toyota-chr-2024", 5.5, "radio de rueda 5,5 m"),
+    (
+        "ficha-suv-toyota-highlander-2021",
+        5.7,
+        "radio de rueda 5,7 m",
+    ),
+    (
+        "ficha-suv-toyota-land-cruiser-48v-2026",
+        6.0,
+        "radio de rueda 6 m",
+    ),
+    ("ficha-suv-toyota-rav4-hybrid", 5.5, "radio de rueda 5,5 m"),
+    (
+        "ficha-tracto-hino-ss-2848",
+        7.5,
+        "diámetro entre bordillos 15,0 m",
+    ),
+];
+
+/// Sheets whose wall-to-wall diameter governs: (vehicle id, half of it, how
+/// a source locator quotes it). The outer front corner of the plan passes on
+/// it; the wheel passes on or outside its kerb radius.
+const WALL: [(&str, f64, &str); 2] = [
+    // Round steer, both axles alike: with the tyres on V2 the front corner
+    // would pass at 4,554 m, so the fork radius V governs and the tyres pass
+    // wider, at 3,509 m.
+    (
+        "ficha-manipulador-manitou-mt-625-h",
+        4.700,
+        "radio exterior a horquilla 4,700 m",
+    ),
+    // With the centre of its tyre on the tyre circle (Ø 21,0 m) the front
+    // corner would pass at 12,236 m, inside the corner's Ø 24,8 m: the corner
+    // circle governs, and the tyre's centre passes wider, at 10,686 m.
+    ("mercedes-benz-o500u", 12.4, "«Ø 24,8 m»"),
+];
+
+/// Sheets that also publish a clearance diameter: (vehicle id, half of it,
+/// how a source locator quotes it). The outer front corner of the plan
+/// passes on or outside it.
+const CLEARANCE: [(&str, f64, &str); 14] = [
+    // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
+    // corner passes outside the wall-to-wall ones.
+    (
+        "ficha-tracto-hino-ss-2848",
+        8.4,
+        "diámetro entre paredes 16,8 m",
+    ),
+    (
+        "ficha-camion-hino-300-616-tolva-2525",
+        5.4,
+        "diámetro entre paredes 10,8 m",
+    ),
+    (
+        "ficha-camion-hino-300-717-tolva",
+        6.4,
+        "diámetro entre paredes 12,8 m",
+    ),
+    // Toyota's body radius, a wall-to-wall figure.
+    (
+        "ficha-suv-toyota-land-cruiser-48v-2026",
+        6.4,
+        "«Turning radius – body (m)» 6.4",
+    ),
+    (
+        "ficha-cargador-cat-950gc",
+        13.819 / 2.0,
+        "círculo libre con el cucharón en acarreo 13,819 m",
+    ),
+    (
+        "ficha-minero-epiroc-st14",
+        7.106,
+        "radio exterior de giro 7,106 m",
+    ),
+    (
+        "ficha-dumper-cat-745",
+        9.082,
+        "radio libre exterior 9,082 m",
+    ),
+    // R3, the outer turning radius with a 40' container.
+    (
+        "ficha-portuario-kalmar-drg450",
+        9.4,
+        "R1 - R3 = 8250 - 9400 mm",
+    ),
+    ("ficha-ambulancia-sprinter-419", 7.65, "Wendekreis 15,3 m"),
+    ("ficha-minero-cat-777-05", 14.2, "diámetro libre 28,4 m"),
+    (
+        "ficha-retroexcavadora-deere-310sl",
+        10.81 / 2.0,
+        "Bucket-Clearance Circle, With Brakes 10.05 m / 10.22 m, Without Brakes 10.81 m",
+    ),
+    (
+        "ficha-barredora-schmidt-swingo-200",
+        4.200,
+        "diámetro entre muros 8,400 m",
+    ),
+    (
+        "ficha-horquilla-linde-h25d",
+        2.415,
+        "radio de giro Wa = 2,415 m",
+    ),
+    // The skid-steer turns about a point beside the machine centre: the
+    // bucket corner clears the radius O of a turn about the centre itself.
+    (
+        "ficha-minicargador-bobcat-s650",
+        2.106,
+        "radio con cucharón estándar 2,106 m",
+    ),
+];
+
+/// Sheets that only publish their turning radii in coordinated 4-wheel
+/// counter-phase steering mode.
+const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
+
+/// Sheets whose radius is measured at the centre of the outer front tyre's
+/// contact, not at its outer edge: the ISO 7457:1997 turning diameter (the
+/// Cat 798 AC sheet quotes it), the Japanese type test, and every turning
+/// circle that does not say where on the tyre it is measured, read where it
+/// turns widest. With a published radius R, a wheelbase L and a tyre width w
+/// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
+const AT_TYRE_CENTRE: [&str; 40] = [
+    "ficha-ambulancia-sprinter-419",
+    // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
+    "ficha-barredora-schmidt-swingo-200",
+    "ficha-bomberos-rosenbauer-l32a-xs",
+    "ficha-camion-mixer-arocs-3236",
+    "ficha-camion-recolector-econic-faun",
+    // Tadano's catalogue: «at center of extreme outer tire».
+    "ficha-grua-tadano-gr-500exl",
+    "ficha-minero-cat-777-05",
+    "ficha-minero-cat-798-ac",
+    "ficha-moto-honda-crf250l",
+    "ficha-moto-honda-pcx160",
+    "ficha-moto-yamaha-mt03",
+    // The backhoe sheets do not say where their radius falls either.
+    "ficha-retroexcavadora-case-580n-s2",
+    "ficha-retroexcavadora-deere-310sl",
+    // Japanese type test (TRIAS 06-001-01, 3.1): the contact centre of the
+    // outermost tyre, here the single front tyre.
+    "ficha-triciclo-honda-gyro-canopy",
+    // LTN 1/20 does not say where its turning circle is measured.
+    "ficha-bicicleta",
+    // Toyota's European «turning radius (tyre)» does not say where on the
+    // tyre; it repeats the Japanese catalogue's minimum turning radius, measured
+    // at the contact centre, where they could be compared (GT86 5,4 m, Land
+    // Cruiser 250 6,0 m, Prius 5,1 m).
+    "ficha-automovil-toyota-auris",
+    "ficha-automovil-toyota-aygo-x",
+    "ficha-automovil-toyota-corolla-hatch-2023",
+    "ficha-automovil-toyota-corolla-touring-2023",
+    "ficha-automovil-toyota-gt86-2017",
+    "ficha-automovil-toyota-prius-2021",
+    "ficha-automovil-toyota-yaris-2022",
+    "ficha-pickup-toyota-hilux-hl3",
+    "ficha-sedan-toyota-camry-2002",
+    "ficha-suv-toyota-chr-2024",
+    "ficha-suv-toyota-highlander-2021",
+    "ficha-suv-toyota-land-cruiser-48v-2026",
+    "ficha-suv-toyota-rav4-hybrid",
+    // The Australian «kerb to kerb» circles do not say where on the tyre; the
+    // Hino 300 wide cab's 11,4 m is twice its Japanese 5,7 m.
+    "ficha-bus-fuso-rosa-lwb-standard",
+    "ficha-bus-fuso-rosa-swb-22",
+    "ficha-camion-hino-300-616-tolva-2525",
+    "ficha-camion-hino-300-717-tolva",
+    "ficha-furgon-iveco-daily-42s-3520-2026",
+    "ficha-furgon-iveco-daily-42s-4100-2026",
+    "ficha-tracto-hino-ss-2848",
+    // A US curb-to-curb circle whose sheet does not say where on the tyre.
+    "ficha-pickup-ford-f150-xl-2024",
+    // Kenworth's turning-radius table does not say where on the tyre either.
+    "ficha-camabaja-tracto-fontaine-55t",
+    // A fire-truck diameter with no point of measure.
+    "ficha-bomberos-unimog-u5023-varus",
+    // A bus sheet that does not say what its turning diameter is.
+    "yutong-e12",
+    // Nor where on the tyre its tyre circle falls.
+    "mercedes-benz-o500u",
+];
+
+#[test]
+fn every_builtin_has_its_published_radius_checked() {
+    let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
+    ids.sort();
+    let mut checked: Vec<String> = PUBLISHED.iter().map(|p| p.0.to_string()).collect();
+    checked.sort();
+    assert_eq!(ids, checked);
+}
+
+#[test]
+fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
+    let mut failures = Vec::new();
+    for (id, published, quoted) in PUBLISHED {
+        let mut v = builtin().into_iter().find(|v| v.id == id).unwrap();
+        if COUNTERPHASE_ONLY.contains(&id) {
+            v.units[0].set_counterphase(true).unwrap();
+        }
+        assert!(
+            v.sources.iter().any(|s| s.locator.contains(quoted)),
+            "{id}: no source quotes «{quoted}»"
+        );
+        let published = if AT_TYRE_CENTRE.contains(&id) {
+            let unit = &v.units[0];
+            let steer = unit.steer_axle.as_ref().unwrap();
+            let wheelbase = unit.rear_axle.position - steer.position;
+            ((published * published - wheelbase * wheelbase).sqrt() + steer.tyre_width / 2.0)
+                .hypot(wheelbase)
+        } else {
+            published
+        };
+        let radius = v.min_front_axle_radius();
+        // Settle turns to the left at full lock; centre (0, radius). Ultra-tight
+        // industrial turns (radius < 1 m, δ > 70°) need four turns (4 · 2π cot δ > 6)
+        // for the tractrix transient to settle within 0,1 mm of its steady circle.
+        let settle_turns = if radius < 1.0 { 4.0 } else { 2.0 };
+        let path = Path {
+            start: Pose {
+                x: 0.0,
+                y: 0.0,
+                heading: 0.0,
+            },
+            segments: vec![Segment::Arc {
+                radius,
+                sweep: (settle_turns + 1.0) * 2.0 * PI,
+            }],
+        };
+        let frames = simulate(&v, &path, 0.01);
+        let sw = sweep(&v, &frames, 5.0);
+        let from_centre = |p: &(f64, f64)| p.0.hypot(p.1 - radius);
+        let from = frames
+            .iter()
+            .position(|f| f.s > settle_turns * 2.0 * PI * radius)
+            .expect("path long enough");
+        // Trace 1: outer edge of the front right tyre, the outer one turning left.
+        let kerb = sw.wheels[1][from..]
+            .iter()
+            .map(from_centre)
+            .fold(0.0, f64::max);
+        let wall = frames[from..]
+            .iter()
+            .flat_map(|f| unit_outline(&v.units[0], &f.units[0]))
+            .map(|p| from_centre(&p))
+            .fold(0.0, f64::max);
+        println!(
+            "{id}: outer front wheel {kerb:.4} m, outer front corner {wall:.3} m, published {published:.3} m"
+        );
+        if let Some(&(_, clearance, quoted)) = CLEARANCE.iter().find(|c| c.0 == id) {
+            assert!(
+                v.sources.iter().any(|s| s.locator.contains(quoted)),
+                "{id}: no source quotes «{quoted}»"
+            );
+            if wall < clearance {
+                failures.push(format!(
+                    "{id}: the outer front corner passes at {wall:.4} m, inside the published clearance radius {clearance:.3} m"
+                ));
+            }
+        }
+        if let Some(&(_, between_walls, quoted)) = WALL.iter().find(|w| w.0 == id) {
+            assert!(
+                v.sources.iter().any(|s| s.locator.contains(quoted)),
+                "{id}: no source quotes «{quoted}»"
+            );
+            if kerb < published {
+                failures.push(format!(
+                    "{id}: the outer front wheel passes at {kerb:.4} m, inside the published {published:.3} m"
+                ));
+            }
+            if wall < between_walls || wall > between_walls + TOLERANCE {
+                failures.push(format!(
+                    "{id}: the outer front corner passes at {wall:.4} m; the published wall-to-wall radius is {between_walls:.3} m"
+                ));
+            }
+            continue;
+        }
+        if kerb < published {
+            failures.push(format!(
+                "{id}: the outer front wheel passes at {kerb:.4} m, inside the published {published:.3} m: the model turns tighter than the sheet"
+            ));
+        } else if kerb > published + TOLERANCE {
+            failures.push(format!(
+                "{id}: the outer front wheel passes at {kerb:.4} m, more than {TOLERANCE} m outside the published {published:.3} m"
+            ));
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "{}",
+        failures.join(
+            "
+"
+        )
+    );
+}
+
+/// The Caterpillar 140 at full lock, wheels and frame on their stops: the
+/// centre of its outer front tyre passes on the sheet's 7,5 m, read at the
+/// centre (the wider turn), and never inside it.
+#[test]
+fn cat_140_puts_the_centre_of_its_outer_front_tyre_on_7_5_m() {
+    let v = builtin()
+        .into_iter()
+        .find(|v| v.id == "ficha-motoniveladora-cat-140")
+        .unwrap();
+    assert!(v.sources.iter().any(|s| s
+        .locator
+        .contains("radio de giro sobre los neumáticos delanteros exteriores 7,5 m")));
+    let track = v.units[0].steer_axle.as_ref().unwrap().track;
+    for sign in [-1.0, 1.0] {
+        let radius = v.min_front_axle_radius();
+        let path = Path {
+            start: Pose {
+                x: 0.0,
+                y: 0.0,
+                heading: 0.0,
+            },
+            segments: vec![Segment::Arc {
+                radius,
+                sweep: sign * 3.0 * 2.0 * PI,
+            }],
+        };
+        let frames = simulate(&v, &path, 0.01);
+        let front = frames.last().unwrap().halves[0];
+        let (x, y) = front.world_point(0.0, -sign * track / 2.0);
+        let centre = x.hypot(y - sign * radius);
+        assert!(
+            (7.5..7.5 + TOLERANCE).contains(&centre),
+            "the outer front tyre centre passes at {centre:.5} m"
+        );
+    }
+}
+
+/// The Kalmar DRG450 carries its 40' container crosswise ahead of the
+/// machine, so its body plan is a T (`Unit::body`): the container, 12,192 m
+/// wide, and behind it the machine, B = 4,15 m wide over the drive axle. At
+/// full lock, turning about a centre on the line of the fixed drive axle,
+/// the outer front corner of the container passes on R3 = 9,4 m and nothing
+/// sweeps farther. The tail of the counterweight, L3 + 1,281 = 7,281 m
+/// behind the drive axle and B / 2 out, passes at hypot(7,281, d + 2,075),
+/// on or outside R1 = 8,25 m, the radius the sheet gives for the
+/// counterweight: a rectangle of the container's width would sweep it at
+/// 11,19 m.
+#[test]
+fn the_reach_stacker_sweeps_r3_with_its_container_and_r1_with_its_counterweight() {
+    let id = "ficha-portuario-kalmar-drg450";
+    let v = builtin().into_iter().find(|v| v.id == id).unwrap();
+    for quoted in ["R1 - R3 = 8250 - 9400 mm", "B = 4150 mm"] {
+        assert!(
+            v.sources.iter().any(|s| s.locator.contains(quoted)),
+            "{id}: no source quotes «{quoted}»"
+        );
+    }
+    let (r1, r3) = (8.25, 9.4);
+    let d = v.min_front_axle_radius();
+    let path = Path {
+        start: Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![Segment::Arc {
+            radius: d,
+            sweep: 3.0 * 2.0 * PI,
+        }],
+    };
+    let frames = simulate(&v, &path, 0.01);
+    let sw = sweep(&v, &frames, 5.0);
+    let from_centre = |p: &(f64, f64)| p.0.hypot(p.1 - d);
+    let farthest = sw
+        .body
+        .iter()
+        .flatten()
+        .map(from_centre)
+        .fold(0.0, f64::max);
+    assert!(
+        (r3..=r3 + TOLERANCE).contains(&farthest),
+        "{id}: the swept path reaches {farthest:.4} m from the centre; R3 is {r3} m"
+    );
+    let unit = &v.units[0];
+    let from = frames
+        .iter()
+        .position(|f| f.s > 2.0 * PI * d)
+        .expect("path long enough");
+    // The tail: the outline behind the rear axle.
+    let tail = frames[from..]
+        .iter()
+        .flat_map(|f| {
+            let pose = f.units[0];
+            let (s, c) = pose.heading.sin_cos();
+            unit_outline(unit, &pose)
+                .into_iter()
+                .filter(move |p| (p.0 - pose.axle.0) * c + (p.1 - pose.axle.1) * s < -1.0)
+        })
+        .map(|p| from_centre(&p))
+        .fold(0.0, f64::max);
+    let counterweight = 7.281_f64.hypot(d + 2.075);
+    assert!(
+        (tail - counterweight).abs() < TOLERANCE && tail >= r1,
+        "{id}: the tail passes at {tail:.4} m; the counterweight at {counterweight:.4} m, R1 at {r1} m"
+    );
+}

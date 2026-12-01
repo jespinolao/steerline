@@ -1,0 +1,49 @@
+id = "ficha-motoniveladora-cat-140"
+name = "Caterpillar 140 · Motoniveladora (Internacional)"
+class = "Motoniveladora"
+max_steer = 0.713358
+silueta = "camion"
+
+[[units]]
+length = 10.297
+width = 3.658
+height = { metres = 3.476, basis = "published", document = "Caterpillar · 140 Motor Grader Technical Specifications (AEXQ4601-00, 09-2026)", locator = "p. 8, Dimensions: 14 Maximum Height With Attachments, LVR Configuration 3476 mm (1 Height – Top of Cab 3454 mm)", derived = "Altura máxima con accesorios (configuración con palancas), sobre el techo de la cabina a 3,454 m. La ficha acota con neumáticos 14,0R24 del mismo diámetro que los 17,5R25 que se modelan: neumático delantero a la cola 8,911 − 6,136 − 2,099 = 0,676 m de radio." }
+front_overhang = 0.900
+rear_overhang = 3.261
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 2.138
+tyre_width = 0.445
+
+[units.rear_axle]
+position = 7.036
+track = 2.087
+tyre_width = 0.445
+
+[units.rear_steering]
+kind = "articulated-front-steer"
+joint = 5.292
+max_articulation = 0.349065
+
+[[sources]]
+document = "Caterpillar · 140 Motor Grader Technical Specifications (AEXQ4601-00, 09-2026)"
+locator = "p. 8, Dimensions: 7 Length – Push Plate to Ripper 10297 mm, 5 Front Axle to Rear Axle 6136 mm, 3 Length – Between Non-AWD Axles 1498 mm, 19 Rear Axle to Rear of Machine 2099 mm y vista lateral; p. 5, Moldboard: 12 ft Moldboard, Width (Cutting Edges + Moldboard) 3658 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Largo de la placa empujadora a las uñas del escarificador bajado 10,297 m (cota 7); ancho de la hoja vertedera de 12 pies, la estándar del 140, 3,658 m (con la de 14 pies, opcional, 4,267 m). La cota 5 llega del eje delantero al centro del tándem, cuyos ejes distan 1,498 m (cota 3): batalla 6,136 m al eje equivalente. La ficha no acota el voladizo delantero: en su vista lateral, a la escala de la batalla y del largo, la placa empujadora queda 0,90 m delante del eje delantero, apenas delante de los neumáticos. Voladizo trasero = 10,297 − 6,136 − 0,900 = 3,261 m, hasta las uñas del escarificador; el bastidor trasero termina antes, a 2,099 m del centro del tándem (cota 19). Rectángulo a todo el ancho de la hoja (corner_chamfer = 0)."
+
+[[sources]]
+document = "Caterpillar · 140 Motor Grader Technical Specifications (AEXQ4601-00, 09-2026)"
+locator = "p. 8, Dimensions: 11 Width – Rear Tire Center Lines 2087 mm, 12 Width – Outside Rear Tires 2532 mm, 16 Width – Inside Rear Tires 1642 mm, 13 Width – Outside Front Tires, Joystick Configuration, Non-AWD 2583 mm; Optional Tire Arrangements 17.5R25"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Tándem: vía de 2,087 m y neumáticos de (2,532 − 1,642) / 2 = 0,445 m, la sección del 17,5R25 (diámetro 1,350 m) que la ficha ofrece. Eje delantero: 2,583 m sobre los neumáticos en la configuración con joystick sin tracción delantera, la más ancha sin AWD (con palancas, 2,521 m); vía = 2,583 − 0,445 = 2,138 m."
+
+[[sources]]
+document = "Caterpillar · 140 Motor Grader Technical Specifications (AEXQ4601-00, 09-2026)"
+locator = "p. 2, Operating Specifications: radio de giro sobre los neumáticos delanteros exteriores 7,5 m (Turning Radius, Outside Front Tires 295.3 in), Steering Range 50° Left and Right, Articulation Angle 20° Left and Right; p. 8, Dimensions: 17 Front Axle to Articulation Hitch 5292 mm, 18 Rear Axle to Articulation Hitch 844 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer", "rear_steering.joint", "rear_steering.max_articulation"]
+derived = "La motoniveladora gira las ruedas delanteras hasta 50° y dobla el bastidor hasta 20° en la articulación, a 5,292 m detrás del eje delantero y 0,844 m delante del centro del tándem, que no tiene dirección: articulated-front-steer con joint = 5,292 m y max_articulation = 0,349065 rad (20°, redondeado hacia abajo); el centro de giro cae siempre sobre la línea del tándem. Primero giran las ruedas y, con ellas a tope, se dobla el bastidor: así se conduce, con el bastidor recto salvo en los giros que las ruedas no alcanzan, y a cada radio el tándem queda lo más adentro posible. La ficha da 7,5 m sobre los neumáticos delanteros exteriores sin decir si al borde o al centro: se toma al centro, la lectura que abre el giro. max_steer = 0,713358 rad (40,8724°, redondeado hacia abajo) es el ángulo del centro del eje delantero respecto de su bastidor que, a tope con los 20°, lleva ese centro a (5,292 · cos 20° + 0,844) / sen(20° + 40,8724°) = 6,6590 m del centro de giro y el del tándem a 5,0513 m: el centro del neumático delantero exterior pasa a 7,5000 m y su flanco a 7,6822 m, con la rueda interior a 47,69°, por debajo de los 50° de la ficha. Con el bastidor recto, el eje delantero gira hasta 9,377 m. En el giro mínimo los dos bastidores, a todo el ancho de la hoja, barren de 3,206 a 8,646 m; la máquina real, en el giro más cerrado que admite la ficha (7,5 m al flanco del neumático, rueda interior a 51,4°), va de 3,379 m (neumático trasero interior; la punta interior de la hoja, a 3,422 m) a 7,500 m."

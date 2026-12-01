@@ -1,0 +1,54 @@
+# Ómnibus de dos ejes B2 13,20 m (DG-2018): vehículo de diseño B2 del Manual de Carreteras DG-2018 del Perú (MTC).
+# Radios publicados, a 180°: rueda exterior 12,80 m, exterior del vehículo (E) 14,37 m,
+# interior de la rueda (J) 7,30 m.
+id = "dg2018-b2"
+name = "Ómnibus de dos ejes B2 13,20 m (DG-2018)"
+class = "B2"
+# atan(8.25 / (sqrt(12.8² - 8.25²) - 1.3000)) = 44.190°
+max_steer = 0.7712625415532856
+silueta = "bus"
+
+[[units]]
+length = 13.200
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 38, columna Alto total, fila «Ómnibus de dos ejes (B2)»: 4,10 m; también en el texto, p. 37: «h6 = altura del techo del vehículo pesado: 4.10 m»" }
+front_overhang = 2.300
+rear_overhang = 2.650
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.300
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.550
+track = 2.420
+tyre_width = 0.30
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 38, fila «Ómnibus de dos ejes (B2)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 13,20 m, vuelo delantero 2,30 m, separación ejes 8,25 m, vuelo trasero 2,65 m, radio mínimo de la rueda exterior 12,80 m"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 38, fila «Ómnibus de dos ejes (B2)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 13,20 m, vuelo delantero 2,30 m, separación ejes 8,25 m, vuelo trasero 2,65 m, radio mínimo de la rueda exterior 12,80 m: con vuelo lateral 0,00 m y ancho ejes igual al ancho total, el borde exterior de las ruedas va en el costado de la carrocería; la tabla no da el ancho de los neumáticos; Tabla 202.03 «Ómnibus de dos ejes (B2) Radios máximos/mínimos y ángulos», p. 46, a 180°: radio máximo exterior del vehículo (E) 14,37 m, radio mínimo interior de la rueda (J) 7,30 m, ángulo máximo de dirección 39,3°"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La tabla da un ancho sobre los ejes de 2,60 m, igual al ancho total, y un vuelo lateral de 0,00 m: el borde exterior de cada rueda queda en el costado de la carrocería (vía + ancho de neumático = ancho). El neumático de 0,30 m es un supuesto del complemento: vía = 2,60 − 0,30 = 2,300 m. Las ruedas traseras van más afuera de lo que dice la tabla: con el borde en el costado, el modelo pasaría 59 mm por fuera del radio interior publicado (J = 7,30 m de su tabla de giro, a 180°). Su vía se abre 60 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,60 − 0,30 + 2 × 0,060 = 2,420 m (prueba crates/steerline_engine/tests/dg2018.rs)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 38, fila «Ómnibus de dos ejes (B2)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 13,20 m, vuelo delantero 2,30 m, separación ejes 8,25 m, vuelo trasero 2,65 m, radio mínimo de la rueda exterior 12,80 m; Figura 202.12 «Giro mínimo para ómnibus de dos ejes (B2) Trayectoria 180º», p. 52: «Radio mínimo de giro 12.80 m»; Tabla 202.03 «Ómnibus de dos ejes (B2) Radios máximos/mínimos y ángulos», p. 46, a 180°: radio máximo exterior del vehículo (E) 14,37 m, radio mínimo interior de la rueda (J) 7,30 m, ángulo máximo de dirección 39,3°; §202.04 «Giro mínimo de vehículos tipo», p. 39: la trayectoria exterior la sigue la rueda delantera exterior y la interior, la rueda trasera interior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de la rueda exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 12,80 m, L = 8,25 m y d = 1,300 m (del centro del eje al borde exterior del neumático, en el costado), que da 44,190°. El manual imprime el ángulo de la rueda delantera exterior: el de la recta del centro del giro al borde exterior de esa rueda con la línea del eje trasero, atan(L / (√(R² − L²))) = asen(L / R), como en los semirremolques y el vehículo ligero. Con el radio y la distancia entre ejes de la tabla da 40,131°, y la tabla imprime 39,3°. Pero en su tabla de giro ese ángulo todavía sube de 150° a 180° (38,7° y 39,3°): es el mayor que alcanza en ese giro, no el tope de la dirección (los semirremolques repiten su tope en las dos filas). Manda el radio publicado, y es el lado seguro: con 39,3° como tope, la rueda pasaría por fuera de R y la trayectoria interior quedaría más angosta. Con el ángulo derivado, el E del modelo no queda por dentro del publicado más que su redondeo al centímetro; para J, ver la fuente de las vías (prueba crates/steerline_engine/tests/dg2018.rs)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 38: la tabla da el largo y el ancho de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

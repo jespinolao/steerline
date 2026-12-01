@@ -1,0 +1,90 @@
+# Doble semirremolque WB-20D 22,04 m (AASHTO): vehículo de diseño WB-20D [WB-67D]
+# («Double-Bottom» Semitrailer/Trailer) de AASHTO (2018), 4 unidades articuladas:
+# tracto 4×2 de cabina avanzada + primer semirremolque de 28,5 pies + antetren
+# convertidor («converter dolly») de un eje + segundo semirremolque de 28,5 pies.
+# Cotas de la Tabla 2-4b «Design Vehicle Dimensions (Metric Units)» y de la Figura 2-25
+# «Minimum Turning Path for Double-Trailer Combination (WB-67D [WB-20D]) Design Vehicle»;
+# radios de la Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)».
+# Cada fuente dice qué valor se deriva y cómo.
+id = "aashto-wb-20d"
+name = "Doble semirremolque WB-20D 22,04 m (AASHTO)"
+class = "doble semirremolque"
+max_steer = 0.271975
+silueta = "semirremolque"
+
+[[units]]
+length = 4.770
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, columna Overall Height, fila WB-20D: 4,11 m (13,5 ft en la Tabla 2-4a, p. 2-56)", derived = "Altura total del conjunto según la tabla, aplicada también al tracto (lado seguro): la tabla da una sola altura para el conjunto y no desglosa la del tracto, que llega a ella con su deflector de techo." }
+front_overhang = 0.710
+rear_overhang = 0.710
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 0.710
+track = 2.183
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.060
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 8.680
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, columna Overall Height, fila WB-20D: 4,11 m (13,5 ft en la Tabla 2-4a, p. 2-56)", derived = "Altura total del conjunto según la tabla, aplicada a la caja del primer semirremolque." }
+front_overhang = 0.760
+rear_overhang = 0.910
+corner_chamfer = 0.0
+towed_from_hitch = 7.010
+hitch_from_rear_axle = 0.910
+
+[units.rear_axle]
+position = 7.770
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 2.680
+width = 2.590
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″» y «Drawbar height: 34″»; Body Construction: «Drawbar lengths from 74″ to 84″ in 2″ increments»", derived = "Supuesto del complemento: AASHTO no da la altura del antetren convertidor (su figura solo acota la lanza, T = 2,13 m [7,0 ft], la de 84 pulgadas de esta hoja). Se toma 1,25 m hasta la cara de la quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de la hoja, para no quedar bajo la altura real; el piso del segundo semirremolque se apoya sobre ella." }
+front_overhang = 0.000
+rear_overhang = 0.550
+corner_chamfer = 0.0
+towed_from_hitch = 2.130
+hitch_from_rear_axle = 0.0
+
+[units.rear_axle]
+position = 2.130
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 8.690
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, columna Overall Height, fila WB-20D: 4,11 m (13,5 ft en la Tabla 2-4a, p. 2-56)", derived = "Altura total del conjunto según la tabla, aplicada a la caja del segundo semirremolque." }
+front_overhang = 0.760
+rear_overhang = 0.920
+corner_chamfer = 0.0
+towed_from_hitch = 7.010
+
+[units.rear_axle]
+position = 7.770
+track = 2.373
+tyre_width = 0.30
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila WB-20D («Double-Bottom» Semitrailer/Trailer): ancho 2,59 m, largo 22,04 m, voladizo delantero 0,71 m, voladizo trasero 0,91 m, WB1 3,35 m, WB2 7,01 m, S 0,91 m, T 2,13 m, WB3 6,86 m, del pivote al eje trasero 7,01 m; en pies, Tabla 2-4a «Design Vehicle Dimensions (U.S. Customary Units)», p. 2-56, fila WB-67D: 8,5, 72,3, 2,3, 3,0, 11,0, 23,0, 3,0, 7,0 y 22,5 ft; Figura 2-25 «Minimum Turning Path for Double-Trailer Combination (WB-67D [WB-20D]) Design Vehicle», p. 2-78: dos cajas iguales de 8,69 m [28,5 ft] con 0,76 m [2,5 ft] del frente al pivote, 7,01 m [23,0 ft] del pivote al eje y 0,91 m [3,0 ft] del eje a la cola, cabina del tracto de 1,98 m [6,5 ft], 0,71 m [2,3 ft] del eje trasero del tracto a su cola, 2,13 m [7,0 ft] del gancho al eje del antetren, 20,42 m [67,0 ft] del primer al último eje y 22,04 m [72,3 ft] de largo"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch", "corner_chamfer"]
+derived = "WB1, WB2 y WB3 van del centro de un eje al siguiente; S, del eje trasero del primer semirremolque al gancho; T, del gancho al eje del antetren. (1) Tracto: voladizo 0,71 m (tabla), WB1 3,35 m (tabla) y 0,71 m del eje trasero a la cola (figura; la tabla no lo da): largo 4,770 m, con la quinta rueda sobre el eje trasero, porque la tabla da del pivote al eje trasero del semirremolque lo mismo que WB2. (2) Primer semirremolque: 0,76 m del frente al pivote y 0,91 m del eje a la cola (figura), WB2 7,01 m (tabla): largo 8,680 m (28,5 ft = 8,687 m), con el gancho en la cola (S = 0,91 m). (3) Antetren convertidor: el ojo de su lanza en el gancho y su eje a T = 2,13 m, con la quinta rueda sobre el eje. Los 0,55 m de bastidor detrás del eje son un supuesto del complemento (la norma no los acota; quedan bajo el segundo semirremolque): largo 2,680 m. (4) Segundo semirremolque: la tabla imprime WB3 = 6,86 m [22,5 ft], pero con él el largo no cierra (0,71 + 3,35 + 7,01 + 0,91 + 2,13 + 6,86 + 0,91 = 21,88 m, no 22,04 m), y la figura dibuja las dos cajas iguales, con 7,01 m del pivote al eje, y acota 20,42 m [67,0 ft] del primer al último eje (3,35 + 7,01 + 0,91 + 2,13 + 7,01 = 20,41 m). Se toma WB3 = 7,01 m, que además lleva más hacia dentro la traza del último eje (lado seguro); su cola de 0,92 m cierra los 22,040 m de la tabla (los 0,91 m de la figura, redondeados). Esquinas vivas (chaflán 0), como dibuja la figura las carrocerías: es la forma más ancha."
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, WB-20D: radio mínimo de diseño 13,67 m, radio de la línea central (CTR) 12,47 m, radio interior mínimo 5,83 m; en pies, Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59, WB-67D: 44,8, 40,9 y 19,1 ft; Figura 2-25 «Minimum Turning Path for Double-Trailer Combination (WB-67D [WB-20D]) Design Vehicle», p. 2-78: «Min. turning radius = 44.8 ft [13.67 m]», «CTR = 40.9 ft [12.47 m]», «45.4 ft max. [13.83 m]», «19.1 ft min. [5.83 m]», ángulo máximo de dirección 15,6°, AA1 = 35,1° y AA2 = 56,0°"
+variant = "Standard"
+fields = ["track", "tyre_width", "max_steer"]
+derived = "Vías y neumáticos: supuesto del complemento, del lado seguro, porque AASHTO no los da. Cada rueda lleva un neumático de 0,30 m con su borde exterior en el costado (vía 2,59 − 0,30 = 2,290 m), salvo dos. (a) La rueda delantera: el radio mínimo de diseño R = 13,67 m, que AASHTO mide en la rueda delantera exterior, y el CTR = 12,47 m, en el centro del eje delantero, con L = WB1 = 3,35 m, ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,2416 m del eje (vía delantera 2,183 m). (b) El último semirremolque: como en el WB-20, su vía se abre 41,5 mm por lado (2,373 m) para que su traza interior en el giro de 180° pase por el radio interior publicado, en su valor en pies (19,1 ft = 5,822 m, menor que los 5,83 m de la tabla). Dirección: δ = atan(L / √(CTR² − L²)) = atan(3,35 / 12,012) = 0,271975 rad (15,58°, el 15,6° de la figura), redondeado hacia el giro más abierto: el centro del eje delantero gira con radio L / sen δ = 12,4705 m y el borde exterior de la rueda delantera pasa a 13,6704 m. En el giro mínimo de 180° el modelo llega a 35,07° entre el tracto y el primer semirremolque (AA1 = 35,1°) y a 55,87° entre los dos semirremolques (AA2 = 56,0°), con la esquina delantera exterior a 13,913 m (la figura da 13,83 m como máximo: el barrido del modelo es más ancho) y el radio interior en 5,821 m."

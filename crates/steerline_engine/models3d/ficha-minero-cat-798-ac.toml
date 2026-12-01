@@ -1,0 +1,22 @@
+# Caterpillar 798 AC: ficha de forma del modelo 3D con tolva de alta eficiencia (HE Body).
+vehicles = ["ficha-minero-cat-798-ac"]
+style = "minero"
+
+[colors]
+# Amarillo Caterpillar (Cat Highway Yellow) suavizado y desaturado para el estilo de
+# ilustración técnica sombreada con aristas negras nítidas.
+paint = [234, 185, 70]
+paint_note = "color de catálogo del modelo: amarillo Caterpillar suavizado y desaturado para dibujo técnico con aristas negras"
+# Gris carbón oscuro para neumáticos, chasis, defensas, parrilla y pasamanos.
+trim = [62, 65, 70]
+# Vidrio azulado claro para la cabina.
+glass = [172, 194, 210]
+# Cromo / plata brillante para vástagos de cilindros hidráulicos y peldaños.
+chrome = [218, 222, 226]
+# Ópticas delanteras.
+headlamp = [240, 244, 248]
+# Pilotos traseros.
+taillamp = [204, 60, 60]
+
+[minero]
+body_style = "electric_drive_he"

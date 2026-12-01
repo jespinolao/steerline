@@ -1,0 +1,23 @@
+# Dynapac CC1400 VI (manual 4812164501 rev. D): ficha de forma del rodillo tándem articulado.
+vehicles = ["ficha-rodillo-dynapac-cc1400-vi"]
+style = "rodillo"
+
+[colors]
+# Blanco Dynapac: capó, plataforma, pedestal de dirección, tapa bajo el asiento y raspadores.
+paint = [238, 239, 240]
+paint_note = "color de catálogo del modelo: blanco Dynapac, con horquillas en rojo Dynapac (la librea) y bastidores en gris oscuro, en tonos suaves"
+# Rojo Dynapac suavizado: horquillas, franja del capó y brazo de bloqueo.
+livery = [196, 70, 66]
+# Gris muy oscuro (no negro): asiento, labios de los raspadores, mallas, mangueras y volante.
+trim = [58, 62, 68]
+# Pantalla de la consola.
+glass = [172, 192, 206]
+# Pernos, vástago del cilindro de dirección, motores de los tambores y planchas de aluminio.
+chrome = [214, 218, 222]
+# Focos delanteros y luces de marcha atrás.
+headlamp = [236, 240, 244]
+# Pilotos traseros.
+taillamp = [196, 70, 64]
+
+[rodillo]
+drums = "tandem"

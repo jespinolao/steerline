@@ -1,0 +1,44 @@
+id = "ficha-moto-honda-pcx160"
+name = "Honda PCX160 · 8BK-KF47 (Japón)"
+class = "Motocicleta"
+max_steer = 0.7644016883408524
+silueta = "auto"
+
+[[units]]
+length = 1.935
+width = 0.740
+height = { metres = 1.125, basis = "published", document = "Honda · PCX / PCX160 (8BK-KF47, enero de 2025)", locator = "hoja de especificaciones principales de Honda, p. 1: alto total 1,125 m (borde superior del parabrisas, sin espejos: plano acotado de Honda, p. 1)" }
+front_overhang = 0.255
+rear_overhang = 0.365
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.255
+track = 0.0
+tyre_width = 0.110
+
+[units.rear_axle]
+position = 1.570
+track = 0.0
+tyre_width = 0.130
+
+[[sources]]
+document = "Honda · PCX / PCX160 (8BK-KF47, enero de 2025)"
+locator = "hoja de especificaciones principales de Honda, p. 1, y plano acotado de Honda, p. 1"
+variant = { OtherMarket = "Japón" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Scooter código 8BK-KF47: largo total 1,935 m, ancho total 0,740 m, alto total 1,125 m y distancia entre ejes 1,315 m (suma de voladizos 0,620 m), valores de la solicitud de certificación de tipo japonesa. En el plano acotado de Honda el frente es la banda del neumático delantero 110/70-14 y la cola, la punta del guardabarros trasero colgante; el ancho de 0,740 m llega a los extremos del manubrio y el alto de 1,125 m al borde del parabrisas: los espejos, que suben a unos 1,24 m y abren unos 0,88 m, quedan fuera, como en los demás vehículos. El voladizo delantero es el radio nominal del neumático, 0,255 m (el plano, medido a la escala de la distancia entre ejes, da unos 0,26 m), y el trasero, 0,365 m. La planta de cálculo es un rectángulo (chaflán 0) que contiene la planta entera."
+
+[[sources]]
+document = "Honda · PCX / PCX160 (8BK-KF47, enero de 2025)"
+locator = "hoja de especificaciones principales de Honda, p. 1: neumáticos 110/70-14M/C 50P y 130/70-13M/C 63P"
+variant = { OtherMarket = "Japón" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Scooter de dos ruedas alineadas sobre el plano medio longitudinal (trocha 0 m en ambos ejes), con neumático delantero de 0,110 m de sección en llanta de 14 pulgadas (diámetro exterior nominal 0,510 m) y neumático trasero de 0,130 m de sección en llanta de 13 pulgadas (diámetro exterior nominal 0,512 m)."
+
+[[sources]]
+document = "Honda · PCX / PCX160 (8BK-KF47, enero de 2025)"
+locator = "hoja de especificaciones principales de Honda, p. 1: radio mínimo de giro 1,9 m (valor de la solicitud de certificación de tipo); NALTEC, método de ensayo TRIAS 06-001-01, apartados 3.2 y 4.3"
+variant = { OtherMarket = "Japón" }
+fields = ["max_steer"]
+derived = "La hoja de Honda da el radio mínimo de 1,9 m como valor de la solicitud de certificación de tipo japonesa, y ese ensayo (TRIAS 06-001-01) mide el radio de una motocicleta en el centro de la huella del neumático delantero, con el manubrio a tope y la rueda trasera vertical, y lo redondea hacia arriba a la décima de metro: el radio real no pasa de 1,9 m. Es también la lectura que da el giro más amplio: medido en el borde exterior del neumático daría 44,97° y en la esquina delantera del contorno, 61,97°. Con una sola huella por eje y 1,315 m entre ejes, el ángulo equivalente es asin(1,315 / 1,9) = 0,76440169 rad (43,7970°): el centro de la rueda delantera recorre 1,9 m, su borde exterior 1,940 m y el eje trasero 1,371 m. Honda no publica el giro del manubrio. El cálculo queda del lado seguro: por fuera, la esquina delantera del contorno de 0,740 m llega a 2,345 m, más afuera que la punta del neumático delantero girado de la moto real (unos 2,15 m); por dentro, el contorno baja a 1,001 m del centro, más adentro que el borde interior de la rueda trasera (1,306 m) y que el costado de la carrocería trasera (unos 1,14 m)."

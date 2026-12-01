@@ -1,0 +1,22 @@
+vehicles = ["ficha-bicicleta"]
+style = "ciclos"
+
+[colors]
+# Dark Carmine (rojo vino), aclarado y suavizado.
+paint = [186, 122, 128]
+paint_note = "color de catálogo del modelo: Dark Carmine (rojo vino), en un rojo vino claro y suave"
+# Gris oscuro de neumáticos, horquilla, potencia, manubrio, puños, sillín,
+# tija, guardabarros, portabultos, bielas, pedales y cambio.
+trim = [70, 74, 80]
+# Acero y aluminio negro suavizados: aros, rayos, plato, cassette y cadena.
+glass = [132, 138, 146]
+# Aluminio claro: barras de la horquilla, discos, manetas, anillos de los
+# puños, resorte de la tija y caballete.
+chrome = [208, 212, 218]
+# Lente de la luz delantera.
+headlamp = [236, 238, 240]
+# Lente de la luz trasera.
+taillamp = [204, 98, 98]
+
+[generador]
+familia = "ciclos"

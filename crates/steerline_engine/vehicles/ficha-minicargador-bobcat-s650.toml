@@ -1,0 +1,47 @@
+id = "ficha-minicargador-bobcat-s650"
+name = "Bobcat S650 · minicargador (Internacional)"
+class = "Minicargador"
+max_steer = 1.31512
+silueta = "camion"
+
+[[units]]
+length = 3.474
+width = 1.880
+height = { metres = 2.065, basis = "published", document = "Bobcat · S650 Skid-Steer Loader (B-1963, mayo de 2020)", locator = "p. 2, cota B, altura total con cabina del operador" }
+front_overhang = 1.310
+rear_overhang = 1.014
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.310
+track = 1.507
+tyre_width = 0.325
+
+[units.rear_axle]
+position = 2.460
+track = 1.507
+tyre_width = 0.325
+
+[units.rear_steering]
+kind = "skid-steer"
+
+[[sources]]
+document = "Bobcat · S650 Skid-Steer Loader (B-1963, mayo de 2020)"
+locator = "p. 2, plano A–Q, cotas E, F, G, N y O (vista lateral y vista en planta)"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Largo con cucharón estándar G = 3,474 m (sin implemento F = 2,754 m: el cucharón sobresale 0,720 m), ancho del cucharón N = 1,880 m y distancia entre ejes E = 1,150 m. En la vista en planta, el radio O = 2,106 m parte del centro de la máquina, en la mitad de la batalla y sobre el eje longitudinal, y llega a la esquina delantera exterior del cucharón. Ese centro queda a √(2,106² − 0,940²) = 1,8846 m del filo del cucharón, de modo que el eje delantero queda a 1,8846 − 1,150 / 2 = 1,3096 m del filo. Se redondea a 1,310 m, hacia el lado seguro (el cucharón más lejos del centro), es decir, 0,590 m detrás del frente sin implemento. El voladizo trasero es 3,474 − 1,310 − 1,150 = 1,014 m. Medidos a escala en la vista lateral del mismo plano, los centros de rueda quedan a 1,309 y 2,454 m del filo. El ancho N del cucharón cubre el ancho sobre neumáticos Q = 1,832 m; el contorno es un rectángulo de 3,474 × 1,880 m."
+
+[[sources]]
+document = "Bobcat · S650 Skid-Steer Loader (B-1963, mayo de 2020)"
+locator = "p. 2, cotas P y Q y neumáticos estándar 12 × 16,5 de 12 telas"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Trocha entre centros de rueda P = 1,507 m y ancho exterior sobre neumáticos Q = 1,832 m en ambos ejes, de donde resulta un ancho de sección de neumático Q − P = 1,832 − 1,507 = 0,325 m para los cuatro neumáticos de servicio pesado 12 × 16,5 pulgadas de 12 lonas (diámetro exterior nominal 0,828 m)."
+
+[[sources]]
+document = "Bobcat · S650 Skid-Steer Loader (B-1963, mayo de 2020)"
+locator = "p. 2, cota O: radio con cucharón estándar 2,106 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "El minicargador gira por deslizamiento: las cuatro ruedas van fijas y paralelas al chasis, y el centro de giro queda sobre la transversal de la mitad de la batalla, 0,575 m detrás del eje delantero. La cota O es el radio del giro sobre el propio centro, con ambos costados en sentidos opuestos. El motor no representa ese giro: necesitaría una consigna de 90° y admite menos de 80°. Con la consigna equivalente de 1,31512 rad (75,3508°), el centro de giro queda a 0,575 / tan 75,3508° = 0,1503 m del eje longitudinal. La esquina delantera exterior del cucharón describe √(1,885² + (0,940 + 0,1503)²) = 2,178 m, 0,072 m por fuera de O = 2,106 m. Es el lado seguro: el modelo nunca gira más cerrado que la ficha, y en las demás trayectorias la máquina queda donde la pondría la real con el centro de giro en la mitad de la batalla. El flanco exterior del neumático delantero pasa a √(0,575² + (0,1503 + 0,916)²) = 1,2115 m. Una consigna más próxima a 80° bajaría ese exceso a 0,048 m, pero la maniobra tardaría más vueltas en asentarse. El centro real se desplaza con el reparto de la carga: 0,1 m más atrás lleva el lado interior del barrido unos 0,03 m hacia adentro en un giro de 2 m de radio."

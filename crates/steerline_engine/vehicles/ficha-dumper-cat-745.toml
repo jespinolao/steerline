@@ -1,0 +1,48 @@
+id = "ficha-dumper-cat-745"
+name = "Caterpillar 745 · Camión articulado 6×6 (Internacional)"
+class = "Camión articulado"
+max_steer = 0.610279
+silueta = "camion"
+
+[[units]]
+length = 11.432
+width = 3.801
+height = { metres = 3.762, basis = "published", document = "Caterpillar · 745 Articulated Truck Technical Specifications (AEXQ3096-03, 06-2025)", locator = "p. 4, Dimensions: Height Transport Position 3762 mm (altura de transporte, sobre la cabina)" }
+front_overhang = 3.418
+rear_overhang = 2.441
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 3.418
+track = 2.687
+tyre_width = 0.813
+
+[units.rear_axle]
+position = 8.991
+track = 2.687
+tyre_width = 0.813
+
+[units.rear_steering]
+kind = "articulated-symmetric"
+joint = 1.40
+
+[[sources]]
+document = "Caterpillar · 745 Articulated Truck Technical Specifications (AEXQ3096-03, 06-2025)"
+locator = "p. 4, Dimensions: Overall Length 11 432 mm, Overall Width 3801 mm, Front Axle Center to Machine Front 3418 mm, Mid Axle to Front Axle 4590 mm, Mid Axle to Rear Axle Center 1966 mm, Rear Axle Center to Body Rear 1458 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Camión articulado 6×6 de 41 toneladas de carga útil (25 m³ colmados). El eje equivalente del tándem va en su centro, a 1,966 / 2 = 0,983 m de cada eje: la cota de 4,590 m llega al eje medio, así que la batalla equivalente es 4,590 + 0,983 = 5,573 m y el voladizo trasero 0,983 + 1,458 = 2,441 m; largo 3,418 + 5,573 + 2,441 = 11,432 m. El ancho total de 3,801 m (sobre los espejos) cubre la tolva (3,422 m), los guardabarros (3,370 m), los neumáticos cargados (3,500 m) y la compuerta trasera opcional (3,774 m). Con esa compuerta la ficha da 11,559 m de largo; se modela la máquina estándar, sin ella."
+
+[[sources]]
+document = "Caterpillar · 745 Articulated Truck Technical Specifications (AEXQ3096-03, 06-2025)"
+locator = "p. 4, Dimensions: Track Width 2687 mm, Max Laden over Tire Bulge 3500 mm; neumáticos 29.5R25"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Seis neumáticos 29,5R25 con vía de 2,687 m en los tres ejes. El ancho de cada neumático sale del ancho máximo cargado sobre los neumáticos: 3,500 − 2,687 = 0,813 m (la sección nominal mide 0,749 m), así que su flanco exterior queda a 1,750 m del eje de la máquina."
+
+[[sources]]
+document = "Caterpillar · 745 Articulated Truck Technical Specifications (AEXQ3096-03, 06-2025)"
+locator = "p. 5, Turning Circle: articulación de 45° a cada lado, radio de giro SAE de 8,625 m, radio libre exterior 9,082 m, radio interior 4,413 m y ancho de pasillo 5,917 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer", "rear_steering.joint"]
+derived = "La máquina gira solo por la articulación entre el bastidor delantero (cabina y eje delantero) y el trasero (tolva y tándem); ningún eje tiene dirección propia. El radio SAE se mide al centro del neumático delantero exterior (así lo acota el dibujo de la ficha, y es la lectura que abre más el giro); ese eje gira entero con su bastidor, así que su centro recorre 8,625 − 2,687 / 2 = 7,2815 m. La ficha no acota la unión: con ese radio, el radio interior de 4,413 m al flanco interior del tándem la sitúa a 1,40 m detrás del eje delantero con la sección nominal del neumático (0,749 m) y a 1,44 m con el ancho cargado (0,813 m). Se toma 1,40 m (4,173 m delante del centro del tándem), la que mete más el tándem en la curva. Con la unión declarada, el cuerpo equivalente dirige sus ejes con tan(trasera) = (1,40 / 4,173)·tan(delantera), y el tope delantero es asin(4,173 / 7,2815) = 0,610279 rad (34,97 grados), que da 45,1 grados de articulación. En giro estable el flanco exterior del neumático delantero pasa a 7,2815 + 1,750 = 9,0315 m, el centro del tándem a 6,129 m y el flanco interior de sus neumáticos a 4,379 m, por dentro del radio interior publicado. Los bastidores, con todo el ancho de 3,801 m, barren de 4,229 m a 9,798 m: por dentro de los 4,413 m y por fuera del radio libre de 9,082 m."

@@ -1,0 +1,24 @@
+# Yamaha New MT-03 (Chile): ficha de forma del modelo 3D Hyper Naked de 321 cm³.
+vehicles = ["ficha-moto-yamaha-mt03"]
+style = "motocicleta"
+
+[colors]
+paint = [88, 122, 196]
+paint_note = "color de catálogo del modelo: Icon Blue (azul Yamaha) del estanque, las tomas, el colín y las llantas, en un azul más claro y suave"
+# Segundo color: gris azulado mate de la máscara, el tapabarros delantero y
+# los paneles de las tomas.
+livery = [116, 124, 146]
+# Negro de neumáticos, chasis, asiento, colín, horquilla y cubiertas, en gris
+# oscuro para que las aristas negras se lean.
+trim = [70, 74, 80]
+# Pantalla LCD del tablero.
+glass = [150, 168, 184]
+# Discos de freno, barras de la horquilla, taloneras, corona y tapa del silenciador.
+chrome = [208, 212, 217]
+# Cejas LED y proyector delantero; intermitentes traseros.
+headlamp = [232, 238, 242]
+# Piloto trasero LED.
+taillamp = [198, 92, 96]
+
+[motocicleta]
+kind = "naked"

@@ -1,0 +1,62 @@
+# Design vehicles of AASHTO "A Policy on Geometric Design of Highways and
+# Streets", 7th edition (2018). Values are copied in feet exactly as
+# published; the test converts them (1 ft = 0.3048 m).
+#
+# Dimensions (width, overhangs, wheelbase):
+#   AASHTO 2018, Table 2-4a "Design Vehicle Dimensions (U.S. Customary
+#   Units)", p. 2-56.
+# Radii:
+#   AASHTO 2018, Table 2-5a "Minimum Turning Radii of Design Vehicles (U.S.
+#   Customary Units)", p. 2-59.
+# What the source says the radii measure: the centerline turning radius (CTR)
+# is the path of the centre of the front axle (AASHTO Table 2-5a, note b).
+# AASHTO (p. 2-58) says the sharpest turn has the outer front wheel on the
+# minimum-CTR arc and is bounded by the outer trace of the front overhang and
+# the path of the inner rear wheel; the minimum design turning radius is read
+# here as the outer front wheel path and the minimum inside radius as the
+# inner rear wheel path. AASHTO does not give the track width.
+
+[[vehicle]]
+id = "p"
+symbol = "P"
+name = "Passenger Car"
+width_ft = 7.0
+front_overhang_ft = 3.0
+rear_overhang_ft = 5.0
+wheelbase_ft = 11.0
+min_design_radius_ft = 23.8
+ctr_ft = 21.0
+min_inside_radius_ft = 14.4
+dimensions_source = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7th ed. (2018), Table 2-4a, p. 2-56"
+radii_source = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7th ed. (2018), Table 2-5a, p. 2-59"
+derived = "Track and tyre width are not published. Convention for this validation only: the outer edge of the wheel is at the body side (track + tyre_width = width, tyre_width = 0.20 m). The published radii follow it: inside radius = sqrt(CTR^2 - WB^2) - width/2 matches the published minimum inside radius within 3 mm; the other reading (half width = minimum design radius - CTR) is off by 210 mm for this row."
+
+[[vehicle]]
+id = "su-30"
+symbol = "SU-30"
+name = "Single-Unit Truck"
+width_ft = 8.0
+front_overhang_ft = 4.0
+rear_overhang_ft = 6.0
+wheelbase_ft = 20.0
+min_design_radius_ft = 41.8
+ctr_ft = 38.0
+min_inside_radius_ft = 28.4
+dimensions_source = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7th ed. (2018), Table 2-4a, p. 2-56"
+radii_source = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7th ed. (2018), Table 2-5a, p. 2-59"
+derived = "Track and tyre width are not published. Convention for this validation only: the outer edge of the wheel is at the body side (track + tyre_width = width, tyre_width = 0.20 m). The published radii follow it: inside radius = sqrt(CTR^2 - WB^2) - width/2 matches the published minimum inside radius within 27 mm; the other reading (half width = minimum design radius - CTR) is off by 34 mm for this row."
+
+[[vehicle]]
+id = "city-bus"
+symbol = "CITY-BUS"
+name = "City Transit Bus"
+width_ft = 8.5
+front_overhang_ft = 7.0
+rear_overhang_ft = 8.0
+wheelbase_ft = 25.0
+min_design_radius_ft = 41.6
+ctr_ft = 37.8
+min_inside_radius_ft = 24.5
+dimensions_source = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7th ed. (2018), Table 2-4a, p. 2-56"
+radii_source = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7th ed. (2018), Table 2-5a, p. 2-59"
+derived = "Track and tyre width are not published. Convention for this validation only: the outer edge of the wheel is at the body side (track + tyre_width = width, tyre_width = 0.20 m). The published radii follow it: inside radius = sqrt(CTR^2 - WB^2) - width/2 matches the published minimum inside radius within 121 mm; the other reading (half width = minimum design radius - CTR) is off by 16 mm for this row."

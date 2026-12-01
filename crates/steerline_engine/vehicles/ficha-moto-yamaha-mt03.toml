@@ -1,0 +1,58 @@
+id = "ficha-moto-yamaha-mt03"
+name = "Yamaha New MT-03 (Chile)"
+class = "Motocicleta"
+max_steer = 0.4959326888390304
+silueta = "auto"
+
+[[units]]
+length = 2.090
+width = 0.755
+height = { metres = 1.075, basis = "published", document = "Yamaha Motor Europe · MT-03 2025, ficha técnica", locator = "p. 4, «Dimensions»: Overall height 1075 mm", derived = "La ficha chilena (enero de 2026) publica 1,070 m de altura total y Yamaha publica 1,075 m para la misma MT-03 2025 en Europa: se toma la mayor, del lado seguro." }
+front_overhang = 0.293
+rear_overhang = 0.417
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.293
+track = 0.0
+tyre_width = 0.110
+
+[units.rear_axle]
+position = 1.673
+track = 0.0
+tyre_width = 0.140
+
+[[sources]]
+document = "Yamaha Motos Chile · Nueva MT-03, ficha técnica (enero de 2026)"
+locator = "«Especificaciones», apartado «Dimensiones»: largo total 2,090 m, ancho total 0,745 m, altura total 1,070 m y distancia entre ejes 1,380 m"
+variant = "Chile"
+fields = ["length", "wheelbase", "corner_chamfer"]
+derived = "Largo total 2,090 m y distancia entre ejes 1,380 m: los voladizos suman 0,710 m. La planta de cálculo es un rectángulo (chaflán 0)."
+
+[[sources]]
+document = "Yamaha Motor Europe, foto de estudio de la MT-03 2025 en Icon Blue, vista lateral"
+locator = "vista lateral de la moto entera: el frente es el neumático delantero y la cola, el soporte del portapatente; largo total 2,090 m y distancia entre ejes 1,380 m de la ficha chilena, apartado «Dimensiones»"
+variant = { OtherMarket = "Europa" }
+fields = ["front_overhang", "rear_overhang"]
+derived = "En la vista lateral de Yamaha el punto más adelantado es el neumático delantero 110/70 R17, por delante del guardabarros, y la cola es el soporte del portapatente. El voladizo delantero es el radio nominal de ese neumático, 0,4318 / 2 + 0,077 = 0,2929 m, redondeado hacia arriba a 0,293 m, y el trasero es el resto de los 0,710 m: 0,710 − 0,293 = 0,417 m."
+
+[[sources]]
+document = "Yamaha Motor Europe · MT-03 2025, ficha técnica"
+locator = "p. 4, «Dimensions»: Overall width 755 mm"
+variant = { OtherMarket = "Europa" }
+fields = ["width"]
+derived = "La ficha chilena publica 0,745 m de ancho total y Yamaha publica 0,755 m para la misma MT-03 2025 en Europa, como en Japón y Estados Unidos: el cálculo toma el mayor, del lado seguro. Es el ancho del manubrio sin espejos, como el de los demás vehículos: en las fotos de Yamaha los espejos sobresalen del ancho y del alto publicados."
+
+[[sources]]
+document = "Yamaha Motos Chile · Nueva MT-03, ficha técnica (enero de 2026)"
+locator = "«Especificaciones», apartado «Chasis»: neumático delantero 110/70R17M/C (54H) y trasero 140/70R17M/C (66H), sin cámara"
+variant = "Chile"
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Motocicleta de dos ruedas alineadas sobre el plano longitudinal central (trocha 0 m en ambos ejes), con neumático delantero de 0,110 m de sección (diámetro 0,586 m) y neumático trasero de 0,140 m de sección (diámetro 0,628 m)."
+
+[[sources]]
+document = "Yamaha Motos Chile · Nueva MT-03, ficha técnica (enero de 2026)"
+locator = "«Especificaciones», apartado «Dimensiones»: radio de giro mínimo 2,9 m"
+variant = "Chile"
+fields = ["max_steer"]
+derived = "La ficha no dice dónde se mide el radio. El cálculo lo toma en el centro de la huella del neumático delantero, como el ensayo japonés de dos ruedas (TRIAS 06-001-01: trayectoria del centro de la huella delantera a tope, con la moto vertical, y radio redondeado hacia arriba a la décima), la lectura que da el giro más amplio: medido en el borde exterior del neumático daría 28,94° y en la esquina de la carrocería, 34,7°. Con la batalla de 1,380 m, asin(1,380 / 2,9) = 0,495944 rad (28,4155°); el perfil adopta 0,49593269 rad (28,4148°), apenas menos, para que el centro de la huella pase a 2,90006 m y el borde exterior del neumático a 2,9486 m, nunca dentro del radio publicado. Los 25,0° del apartado Chasis («Ángulo del eje delantero») son el lanzamiento del eje de dirección, no el giro del manubrio, que Yamaha no publica."

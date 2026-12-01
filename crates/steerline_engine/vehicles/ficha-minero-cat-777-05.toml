@@ -1,0 +1,58 @@
+id = "ficha-minero-cat-777-05"
+name = "Cat 777 (05) · tolva Dual Slope (Australia)"
+class = "Camión minero"
+max_steer = 0.4397271556087574
+silueta = "camion"
+
+[[units]]
+length = 10.004
+width = 6.545
+height = { metres = 5.177, basis = "published", document = "Caterpillar · 777-05 Off-Highway Truck, Technical Specifications, AEXQ2677-05 (09-2026)", locator = "p. 6, Dimensions, Dual Slope Body: 18 Front Canopy Height – Loaded 5177 mm", derived = "Caterpillar publica la altura al canopy solo con carga («Loaded»); no publica la del camión vacío." }
+front_overhang = 2.389
+rear_overhang = 3.045
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.389
+track = 4.163
+tyre_width = 0.798
+
+[units.rear_axle]
+position = 6.959
+track = 3.576
+tyre_width = 1.686
+
+[[sources]]
+document = "Caterpillar · 777-05 Off-Highway Truck, Technical Specifications, AEXQ2677-05 (09-2026)"
+locator = "p. 6, Dimensions, Dual Slope Body: 4 Overall Length 10 004 mm; 5 Wheel Base 4570 mm; 6 Rear Axle to Tail 3045 mm; 12 Operating Width Extended Catwalk 6545 mm; 13A Center Line Front Tire Width 4163 mm; 16 Outside Body Width 5524 mm; 20 Center Line Rear Dual Tire Width 3576 mm"
+variant = { OtherMarket = "Australia" }
+fields = ["length", "width", "wheelbase", "rear_overhang", "steer_axle.track", "rear_axle.track", "corner_chamfer"]
+derived = "Ancho operativo con pasarela extendida (6,545 m). Se modela el rectángulo exterior; el ancho exterior de la caja de carga por sí sola mide 5,524 m. La trocha delantera es 4,163 m y la trasera 3,576 m. Batalla de 4,570 m y distancia del eje trasero a la cola de 3,045 m."
+
+[[sources]]
+document = "Caterpillar · 777-05 Off-Highway Truck, Technical Specifications, AEXQ2677-05 (09-2026)"
+locator = "p. 6, Dimensions, Dual Slope Body: 4 Overall Length 10 004 mm, 5 Wheel Base 4570 mm y 6 Rear Axle to Tail 3045 mm"
+variant = { OtherMarket = "Australia" }
+fields = ["front_overhang"]
+derived = "Voladizo delantero = largo total (10,004 m) − batalla (4,570 m) − eje trasero a cola (3,045 m) = 2,389 m."
+
+[[sources]]
+document = "Caterpillar · 777-05 Off-Highway Truck, Technical Specifications, AEXQ2677-05 (09-2026)"
+locator = "p. 6, Dimensions, Dual Slope Body: 13A Center Line Front Tire Width 4163 mm, 13B Overall Front Tire Width 4961 mm, 20 Center Line Rear Dual Tire Width 3576 mm y 21 Overall Tire Width 5262 mm; p. 3, Tires: Standard Tire 27.00R49 (E4)"
+variant = { OtherMarket = "Australia" }
+fields = ["steer_axle.tyre_width", "rear_axle.tyre_width"]
+derived = "Neumáticos de aro 49 pulgadas (27,00R49 E4). Ancho del neumático delantero = ancho exterior sobre las ruedas delanteras (4,961 m) − trocha delantera (4,163 m) = 0,798 m, mayor que la sección de 0,730 m que da Michelin para su XDR3 de esa medida. Para el eje trasero con ruedas gemelas, ancho equivalente de huella por lado = ancho exterior ruedas traseras (5,262 m) − trocha trasera (3,576 m) = 1,686 m. El par gemelado se representa por una sola huella que llega al borde exterior de las ruedas traseras."
+
+[[sources]]
+document = "Michelin · Earthmover Solutions, Data & Advice, 2026 Edition"
+locator = "p. 175, Technical data, 49″: XDR3 27.00R49 B4 E4R TL***: Section width 730 mm, Outer diameter 2730 mm"
+variant = { OtherMarket = "Australia" }
+fields = []
+derived = "Se cita solo por el diámetro exterior del neumático, 2,730 m, el de sus dibujos. Su ancho de sección, 0,730 m, es menor que el ancho del neumático delantero que da Caterpillar, 0,798 m, que es el que usa el modelo."
+
+[[sources]]
+document = "Caterpillar · 777-05 Off-Highway Truck, Technical Specifications, AEXQ2677-05 (09-2026)"
+locator = "p. 3, Steering: Turning Diameter – Front 25.3 m, Turning Circle Clearance Diameter 28.4 m, Steering Angle 30.5° y Steering Standard ISO 5010:2019 (diámetro delantero 25,3 m y diámetro libre 28,4 m)"
+variant = { OtherMarket = "Australia" }
+fields = ["max_steer"]
+derived = "Dato de catálogo: diámetro delantero 25,3 m (radio 12,65 m). La ficha no dice si se mide al borde o al centro del neumático; se toma al centro de la huella del neumático delantero exterior, como el diámetro de giro de ISO 7457:1997, porque es la lectura que da el giro más abierto. Radio del eje trasero: sqrt(12,65² − 4,570²) − 4,163 / 2 = 9,7141602 m. Dirección equivalente a baja velocidad: δ = atan(4,570 / 9,7141602) = 0,43972716 rad (25,1945 grados). El borde exterior de ese neumático pasa a 13,0229 m del centro de giro. El catálogo también publica un diámetro libre de 28,4 m y una dirección nominal de 30,5 grados."

@@ -1,0 +1,61 @@
+name: Source or correction
+description: A published source or a correction for a vehicle already in Steerline's library.
+title: "Source: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every value needs an official source: the manufacturer's own specification sheet, or a published standard, design manual or government document. The rules are in `CONTRIBUTING.md`.
+
+        Do not attach files or paste links: name the document, its table and page.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Its name as the library shows it, or its id.
+      placeholder: Hino 300 616 short tipper · wheelbase 2.525 m (Australia)
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Values
+      description: "Each value, the field it belongs to and what it should be. A lock-to-lock steering time also goes here. Do not attach files or paste links: name the document, its table and page."
+      placeholder: "rear_overhang: 1.255 m"
+    validations:
+      required: true
+  - type: input
+    id: document
+    attributes:
+      label: Document
+      description: The maker or publisher, the title, and the edition, date or code of the manufacturer's sheet or of the standard.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or table
+      description: "Where the document gives each value: page, table, figure or row."
+    validations:
+      required: true
+  - type: input
+    id: market
+    attributes:
+      label: Market
+      description: The market the sheet is for, or "global".
+  - type: textarea
+    id: calculation
+    attributes:
+      label: Calculation
+      description: "For a value calculated from published figures, the rule and the calculation. Do not attach files or paste links: name the document, its table and page."
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: "Every value comes from an official document: the manufacturer's published sheet, or a published standard, design manual or government document."
+          required: true
+        - label: I attached no files and pasted no links, and I named the document, its table and page.
+          required: true
+        - label: I agree that my contribution is licensed under the GPL-3.0-only licence.
+          required: true

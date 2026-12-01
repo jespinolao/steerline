@@ -1,0 +1,23 @@
+# Honda CRF250L (JBK-MD38, Japón 2012): ficha de forma del modelo 3D de la motocicleta doble propósito.
+vehicles = ["ficha-moto-honda-crf250l"]
+style = "enduro"
+
+[colors]
+# Extreme Red, aclarado y suavizado.
+paint = [206, 84, 84]
+paint_note = "color de catálogo del modelo: Extreme Red (rojo con asiento rojo), en un rojo claro y suave"
+# Blanco de la careta, las tapas laterales, el colín y los protectores de la horquilla.
+livery = [238, 240, 242]
+# Gris oscuro de neumáticos, estanque, silenciador, manillar, puños y portapatente.
+trim = [64, 68, 74]
+# Pantalla del tablero.
+glass = [172, 190, 204]
+# Aluminio de aros, rayos, discos, colector, tijas y cubrecárter.
+chrome = [212, 216, 222]
+# Faro.
+headlamp = [232, 238, 242]
+# Piloto trasero.
+taillamp = [176, 66, 70]
+
+[motocicleta]
+kind = "enduro"

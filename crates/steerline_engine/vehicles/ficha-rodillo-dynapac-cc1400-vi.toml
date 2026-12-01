@@ -1,0 +1,48 @@
+id = "ficha-rodillo-dynapac-cc1400-vi"
+name = "Dynapac CC1400 VI · rodillo tándem (Internacional)"
+class = "Rodillo compactador"
+max_steer = 0.270966
+silueta = "camion"
+
+[[units]]
+length = 2.852
+width = 1.610
+height = { metres = 2.740, basis = "published", document = "Dynapac, CC1300 VI – CC1400 VI, manual de instrucciones 4812164501, edición D (23-02-2024)", locator = "p. 19, «Dimensions, side view (CC1300VI - CC1400VI)»: H1 Height, with ROPS 2740 mm (con el techo opcional, H = 2855 mm)" }
+front_overhang = 0.441
+rear_overhang = 0.441
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.441
+track = 0.0
+tyre_width = 1.480
+
+[units.rear_axle]
+position = 2.411
+track = 0.0
+tyre_width = 1.480
+
+[units.rear_steering]
+kind = "articulated-symmetric"
+joint = 0.985
+
+[[sources]]
+document = "Dynapac, CC1300 VI – CC1400 VI, manual de instrucciones 4812164501, edición D (23-02-2024)"
+locator = "pp. 17 y 19, «Dimensions, top view / side view (CC1300VI - CC1400VI)», fila CC1400 VI: A Wheel base 1970 mm, D Diameter, drum 882 mm, L Length 2850 mm, B Machine width 1505 mm, B (without ROPS) 1510 mm y W Drum width 1380 mm; Dynapac, Small Asphalt Rollers CC1100 VI – CC1400 VI, folleto (EN, 2024), p. 4, «Adjustable to your needs»: «offset of the front drum up to 50 mm», y p. 6, «Off-set as standard»: «50 mm offset as standard»"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Los tambores son lo más saliente por delante y por detrás: con la batalla A = 1,970 m y el diámetro D = 0,882 m miden de punta a punta A + D = 2,852 m, 2 mm más que el largo publicado L = 2,850 m. Se toma 2,852 m, con cada eje a D / 2 = 0,441 m de su extremo; el trasero queda a 0,441 + 1,970 = 2,411 m del frente. El ancho parte del mayor ancho publicado, 1,510 m (B sin ROPS; con ROPS, B = 1,505 m: el tambor de W = 1,380 m más (1,505 − 1,380) / 2 = 62,5 mm de horquilla por lado). El bastidor delantero se corre hasta 50 mm a un costado del trasero (off-set). La trayectoria puede seguir cualquiera de los dos tambores: el delantero al avanzar y el trasero en marcha atrás. Así, el otro bastidor puede quedar hasta 0,050 m a cualquier lado, y el ancho de cálculo es 1,510 + 2 × 0,050 = 1,610 m. Esquinas a escuadra (chaflán 0)."
+
+[[sources]]
+document = "Dynapac, CC1300 VI – CC1400 VI, manual de instrucciones 4812164501, edición D (23-02-2024)"
+locator = "pp. 17, 19 y 72: W Drum width 1380 mm, D Diameter, drum 882 mm y «Adjusting the Off-set»; Dynapac, Small Asphalt Rollers CC1100 VI – CC1400 VI, folleto (EN, 2024), p. 4, «Adjustable to your needs»: «By adjusting the front frame to the right, you will get an offset of the front drum up to 50 mm», y p. 6, «Off-set as standard»: «50 mm offset as standard»"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Cada eje lleva un tambor de acero continuo, centrado (trocha 0), de W = 1,380 m y D = 0,882 m. El off-set de serie corre el bastidor delantero, con su tambor, hasta 50 mm a la derecha del trasero, según el folleto de Dynapac. El motor articula los dos bastidores sobre un mismo eje longitudinal y no tiene ese desplazamiento lateral. Por eso cada tambor se dibuja 0,050 m más ancho por lado: 1,380 + 2 × 0,050 = 1,480 m. Su huella cubre la del tambor real con el off-set en 0 o en 50 mm, girando a cualquier lado y en ambos sentidos de marcha."
+
+[[sources]]
+document = "Dynapac, CC1300 VI – CC1400 VI, manual de instrucciones 4812164501, edición D (23-02-2024)"
+locator = "pp. 17 y 19, fila CC1400 VI: radio de giro exterior R1 = 4,370 m (Turning radius, outer 4370 mm), interior R2 = 2,990 m (Turning radius, inner 2990 mm), α Steering angle ±43° y A Wheel base 1970 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer", "rear_steering.joint"]
+derived = "La máquina gira solo por la unión central entre sus dos bastidores; ningún tambor tiene dirección propia. Los radios publicados difieren en R1 − R2 = 4,370 − 2,990 = 1,380 m, justo el ancho de un tambor: los dos tambores ruedan sobre un mismo radio medio, (R1 + R2) / 2 = 3,680 m. En una articulación eso solo ocurre con la unión a media batalla, a A / 2 = 0,985 m de cada tambor (joint = 0,985 m); la vista lateral de la p. 19 la dibuja en ese tramo, entre los dos bastidores. El ángulo sale de esos radios del manual: el cuerpo equivalente gira cada eje δ con R = 0,985 / sen δ, y δ = asen(0,985 / 3,680) = 0,2709668 rad, redondeado hacia abajo a 0,270966 rad (15,525°), que abre el giro 0,01 mm; entre bastidores son 2 · atan(0,985 / 3,680) = 29,97°, unos ±30°. El ±43° del manual no da sus propios radios: con 43°, R1 sería 3,19 m. Se toma el ángulo que da los radios publicados, el menor, del lado seguro. Los bordes del tambor real pasarían a 4,370 m (R1) y 2,990 m (R2); los de los tambores de cálculo, de 1,480 m, pasan a 4,420 m y 2,940 m. Con el off-set, el tambor real que no sigue la trayectoria rueda hasta 0,050 m más afuera o más adentro: como mucho a 4,420 m por fuera y a 2,940 m por dentro, dentro de esa huella. Los bastidores, a todo el ancho de 1,610 m, barren de 2,875 m a 4,592 m."

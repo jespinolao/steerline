@@ -1,0 +1,1428 @@
+//! Huella de barrido: contorno exacto de la carrocería, envolventes a cada
+//! lado para la vista previa, trazas de las ruedas y contornos del vehículo
+//! para dibujar, a partir de los `Frame` de la cinemática.
+//!
+//! La huella que se dibuja es `Sweep::body`: la unión, sobre cada pieza
+//! convexa de cada unidad (su contorno o, con una planta de rectángulos,
+//! cada rectángulo de `Unit::body`) y cada par de `Frame` seguidos, de la
+//! envolvente convexa de sus dos posturas (la región que barre la pieza en
+//! ese paso; con pasos de 5 cm, los arcos de las esquinas se apartan de ella
+//! menos de 1 mm). La unión la hace `i_overlay` y es exacta aunque la huella
+//! se superponga consigo misma.
+//!
+//! Las envolventes izquierda y derecha son más rápidas y sirven para la vista
+//! previa. Son aproximadas cuando la huella se superpone consigo misma (el
+//! semirremolque casi girando sobre su eje, o vueltas muy cerradas): pueden
+//! quedar más estrechas aunque `folded` no lo marque. Se miden respecto de la línea de referencia: el recorrido
+//! del eje trasero de la última unidad, prolongado en recta antes del inicio y
+//! después del final. Es el recorrido que va más por dentro en las curvas, así
+//! que todo punto del vehículo le queda del lado de afuera o, por dentro, a no
+//! más de media anchura: la proyección no se pliega aunque una unidad
+//! arrastrada pase por el centro de la curva que traza el eje delantero. Cada
+//! punto del contorno se proyecta sobre esa línea: estación (metros a lo largo
+//! de ella) y desplazamiento lateral, > 0 a la izquierda del sentido de
+//! marcha. La envolvente izquierda es, en cada estación, el punto más a la
+//! izquierda que la alcanza; la derecha, el más a la derecha. Izquierda y
+//! derecha, y no exterior e interior, porque en una S el lado de afuera de la
+//! curva cambia.
+//!
+//! Se siguen solo los puntos del contorno que pueden formar el borde de la
+//! huella (ver `foot_along`), más el contorno entero donde hace falta
+//! (ver `envelopes`). Para no dejar huecos entre las posiciones muestreadas,
+//! cada punto seguido se une en recta con su posición en el `Frame` siguiente
+//! (su traza), y cada contorno entero, punto con punto vecino.
+//! Las estaciones se reparten en casillas de `BIN`. En cada límite de casilla
+//! se toma el punto extremo de esas uniones; dentro de cada casilla, el casco
+//! hacia afuera de los puntos que caen en ella y de los dos extremos de sus
+//! límites. Así la envolvente pasa afuera de todo punto y de toda unión, y
+//! solo une puntos del contorno o de esas uniones, nunca los promedia: la
+//! huella no se estrecha. Al inicio y al final, cada envolvente termina en el
+//! contorno del primer o del último `Frame`, que cierra la huella.
+//!
+//! Con marcha atrás, cada tramo seguido en un mismo sentido de marcha tiene
+//! sus propias envolventes y su propia línea de referencia (la cúspide entra
+//! en los dos): una línea que vuelve sobre sí misma no sirve para proyectar.
+//! La huella exacta `body` une todos los pasos, en los dos sentidos.
+//!
+//! Si un punto cae donde la proyección se pliega (más allá del centro de
+//! curvatura de la línea de referencia, lo que solo pasa con la última unidad
+//! casi girando sobre su eje), no se puede ubicar entre dos envolventes: no
+//! entra en ellas y su tramo de `s` queda en `Sweep::folded`, para avisarlo.
+
+use i_overlay::core::fill_rule::FillRule;
+use i_overlay::float::simplify::SimplifyShape;
+
+use crate::kinematics::{wrap, Frame, UnitPose};
+use crate::plan_view::tyre_diameters;
+use crate::side_view::{front_group, rear_group};
+use crate::vehicle::{Axle, BodyPart, Unit, Vehicle};
+
+/// Separación máxima entre los puntos de un contorno entero, en metros.
+const EDGE_STEP: f64 = 0.1;
+/// Ancho de las casillas de estación de las envolventes, en metros.
+const BIN: f64 = 0.05;
+/// Separación mínima entre los vértices de la línea de referencia, en metros.
+const REF_SPACING: f64 = 0.02;
+/// Holgura en `s` al elegir los `Frame` que se dibujan, en metros.
+const S_EPS: f64 = 1e-6;
+/// Giros de rumbo menores que esto (rad) entre dos `Frame` cuentan como nulos.
+const NO_TURN: f64 = 1e-12;
+/// Distancia del polo de un paso sin giro, en metros (en el infinito).
+const FAR: f64 = 1e9;
+/// Holgura (rad) sobre el tope de la articulación de una dirección delantera
+/// con articulación, que el giro mínimo alcanza con su redondeo.
+const ARTICULATION_SLACK: f64 = 1e-9;
+/// Holgura de la fracción `t` de un tramo de la línea de referencia.
+const T_EPS: f64 = 1e-9;
+/// Un punto cuyo desplazamiento lateral pasa de esta fracción del radio de
+/// curvatura de la línea de referencia, de su lado, cuenta como plegado.
+const FOLD_MARGIN: f64 = 0.05;
+/// Paso angular máximo (rad) con que se sigue un neumático que gira en su
+/// lugar (`Frame::pivot`): 2°.
+const TYRE_TURN_STEP: f64 = std::f64::consts::PI / 90.0;
+
+/// Un neumático de la primera unidad que gira con el volante.
+#[derive(Debug, Clone, Copy)]
+struct SteeredTyre {
+    /// Su centro, en m por delante del eje trasero y a la izquierda.
+    ahead: f64,
+    left: f64,
+    /// En planta: su largo (el diámetro) y su ancho, en m.
+    length: f64,
+    width: f64,
+    /// Su distancia (m) por delante de la recta del centro de giro.
+    lever: f64,
+}
+
+/// Los neumáticos que giran cuando el vehículo gira el volante detenido
+/// (`Frame::pivot`): con dirección delantera, también en contrafase, los del
+/// eje direccional, en cada eje de su grupo (`front_group`), y en contrafase
+/// también los del eje trasero (`rear_group`); con dirección solo trasera,
+/// los del eje trasero. Por deslizamiento ninguno, porque sus ruedas no
+/// giran, ni con articulación del bastidor, que no gira detenida. Cada uno
+/// es un rectángulo de su diámetro (`plan_view::tyre_diameters`) por su
+/// ancho, que gira alrededor de su centro.
+struct Steered {
+    tyres: Vec<SteeredTyre>,
+    /// La distancia de la recta del centro de giro al eje cuyo centro da el
+    /// radio de la dirección de la bicicleta, R = base / tan δ: la batalla
+    /// virtual con dirección delantera (el centro de giro va sobre la recta
+    /// del eje virtual) y la batalla con dirección solo trasera (sobre la del
+    /// eje delantero).
+    base: f64,
+}
+
+impl Steered {
+    fn of(vehicle: &Vehicle) -> Self {
+        let none = Steered {
+            tyres: Vec::new(),
+            base: 1.0,
+        };
+        if vehicle.is_skid_steer() || !vehicle.steers_in_place() {
+            return none;
+        }
+        let Some(unit) = vehicle.units.first() else {
+            return none;
+        };
+        let (front_length, rear_length) = tyre_diameters(vehicle, 0);
+        let wheelbase = vehicle.wheelbase();
+        let rear_only = vehicle.is_rear_only();
+        // La recta del centro de giro, en m por delante del eje trasero.
+        let (line, base) = if rear_only {
+            (wheelbase, wheelbase)
+        } else {
+            let l = vehicle.steering_wheelbase();
+            (wheelbase - l, l)
+        };
+        let mut tyres = Vec::new();
+        let mut add = |axle: &Axle, ahead: f64, length: f64| {
+            let sides: &[f64] = if axle.track == 0.0 {
+                &[0.0]
+            } else {
+                &[1.0, -1.0]
+            };
+            for side in sides {
+                tyres.push(SteeredTyre {
+                    ahead,
+                    left: side * axle.track / 2.0,
+                    length,
+                    width: axle.tyre_width,
+                    lever: ahead - line,
+                });
+            }
+        };
+        if !rear_only {
+            if let Some(axle) = &unit.steer_axle {
+                for offset in front_group(&vehicle.id, 0) {
+                    let ahead = unit.rear_axle.position - (axle.position + offset);
+                    add(axle, ahead, front_length);
+                }
+            }
+        }
+        if rear_only || vehicle.rear_steer_ratio() != 0.0 {
+            for offset in rear_group(&vehicle.id, 0) {
+                add(&unit.rear_axle, -offset, rear_length);
+            }
+        }
+        Steered { tyres, base }
+    }
+
+    /// El ángulo de `tyre` con la dirección de la bicicleta `steer`: su plano
+    /// es perpendicular a la recta que lo une con el centro de giro
+    /// (Ackermann), a R = base / tan δ de la recta de los ejes.
+    fn angle(&self, tyre: &SteeredTyre, steer: f64) -> f64 {
+        let t = steer.tan();
+        (tyre.lever * t).atan2(self.base - tyre.left * t)
+    }
+
+    /// Las esquinas de `tyre`, con la unidad en `pose`, en los ángulos por los
+    /// que pasa al girar en su lugar de la dirección `from` a la `to`: a no
+    /// más de `TYRE_TURN_STEP` uno del otro, del primero al último. Cada
+    /// rectángulo va agrandado desde su centro en 1 / cos(paso / 2): así la
+    /// cuerda entre dos posiciones seguidas de una esquina pasa por fuera de
+    /// su arco, y la envolvente convexa de dos rectángulos seguidos cubre todo
+    /// lo que el neumático barre entre ellos (del lado seguro).
+    fn turn(
+        &self,
+        tyre: &SteeredTyre,
+        pose: &UnitPose,
+        from: f64,
+        to: f64,
+    ) -> Vec<[(f64, f64); 4]> {
+        let (a, b) = (self.angle(tyre, from), self.angle(tyre, to));
+        let n = ((b - a).abs() / TYRE_TURN_STEP).ceil().max(1.0) as usize;
+        let step = (b - a) / n as f64;
+        let grow = 1.0 / (step / 2.0).cos();
+        let (half_length, half_width) = (grow * tyre.length / 2.0, grow * tyre.width / 2.0);
+        (0..=n)
+            .map(|i| {
+                let (s, c) = (a + step * i as f64).sin_cos();
+                [
+                    (half_length, half_width),
+                    (half_length, -half_width),
+                    (-half_length, -half_width),
+                    (-half_length, half_width),
+                ]
+                .map(|(u, v)| {
+                    pose.world_point(tyre.ahead + u * c - v * s, tyre.left + u * s + v * c)
+                })
+            })
+            .collect()
+    }
+}
+
+/// Una polilínea abierta, en metros.
+pub type Polyline = Vec<(f64, f64)>;
+
+/// Huella de un recorrido. Coordenadas del dibujo, en metros.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Sweep {
+    /// Contorno exacto de la huella de la carrocería (ver el comentario del
+    /// módulo): anillos cerrados (el último vértice se une con el primero, sin
+    /// repetirlo); cada exterior, antihorario, va seguido de sus huecos,
+    /// horarios. Es lo que se dibuja. Vacío en `preview`.
+    pub body: Vec<Vec<(f64, f64)>>,
+    /// Envolvente de la carrocería a la izquierda del sentido de marcha,
+    /// polilínea del inicio al final, para la vista previa (aproximada cuando
+    /// la huella se superpone consigo misma; ver el comentario del módulo).
+    pub body_left: Vec<(f64, f64)>,
+    /// Envolvente de la carrocería a la derecha del sentido de marcha.
+    pub body_right: Vec<(f64, f64)>,
+    /// Con cúspides (marcha atrás), las envolventes izquierda y derecha de
+    /// cada tramo en un mismo sentido después del primero, en orden; las del
+    /// primero son `body_left` y `body_right`. También empieza otro tramo en
+    /// cada giro detenido de un vehículo cuya línea de referencia quiebra ahí
+    /// (`kinks_when_stopped`). Vacío sin cúspides ni esos giros.
+    pub later_sides: Vec<(Polyline, Polyline)>,
+    /// Una traza por rueda, un punto por `Frame`: por unidad (de adelante
+    /// hacia atrás), por eje (el direccional antes que el trasero), primero la
+    /// izquierda y luego la derecha. Sigue el centro del flanco exterior del
+    /// neumático. Con dirección trasera activa, el semiancho del neumático
+    /// se mide en la normal a la rueda girada. Con articulación central y la
+    /// unión declarada, son las ruedas de los dos bastidores reales
+    /// (`Frame::halves`), fijas en ellos.
+    pub wheels: Vec<Vec<(f64, f64)>>,
+    /// Contornos para dibujar (polígonos cerrados, ver `unit_outline`): uno
+    /// por unidad, de adelante hacia atrás, en el primer `Frame`, cada
+    /// `frame_every` metros de `s` y en el último.
+    pub frames: Vec<Vec<(f64, f64)>>,
+    /// Tramos `(s inicial, s final)` en que alguna articulación pasa de
+    /// `max_articulation`; del primer al último `Frame` que la pasan.
+    pub over_articulation: Vec<(f64, f64)>,
+    /// Tramos `(s inicial, s final)` en que algún punto del contorno no se
+    /// pudo ubicar entre las envolventes (ver el comentario del módulo): ahí
+    /// las envolventes pueden quedar más estrechas que la huella real y hay
+    /// que avisarlo. Vacío en todo recorrido dentro de los límites del
+    /// vehículo.
+    pub folded: Vec<(f64, f64)>,
+}
+
+/// Calcula la huella de `frames` (de `simulate`) para `vehicle`, con su
+/// contorno exacto `body`.
+///
+/// Un vehículo que no pasa `Vehicle::validate`, o un `Frame` al que le falta
+/// una unidad, no da huella (y en depuración falla una aserción): nunca se
+/// dibuja una huella a medias.
+pub fn sweep(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
+    let mut sweep = preview(vehicle, frames, frame_every);
+    if !frames.is_empty() && !sweep.body_left.is_empty() {
+        sweep.body = match halves(vehicle, frames) {
+            Some((stand_in, frames)) => body(&stand_in, &frames),
+            None => body(vehicle, frames),
+        };
+    }
+    sweep
+}
+
+/// Una máquina de articulación central con la unión declarada se dibuja con
+/// sus dos bastidores reales (`Frame::halves`): como un vehículo de dos
+/// unidades sin dirección propia, la delantera del frente a la unión con el
+/// eje delantero y la trasera de la unión a la cola con el eje trasero, cada
+/// una con todo el ancho. Entre ambas, la huella cubre la unión como el
+/// fuelle de un articulado. Con dirección delantera y articulación, la unión
+/// tiene su tope, como el enganche de un remolque: las posturas que lo pasan
+/// van en `Sweep::over_articulation`. Una planta de rectángulos se reparte
+/// entre los dos en la unión. `None` en los demás vehículos.
+fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> {
+    let (front_arm, rear_arm) = vehicle.declared_joint()?;
+    if !frames.iter().all(|f| f.halves.len() == 2) {
+        return None;
+    }
+    let unit = &vehicle.units[0];
+    let front_axle = unit.steer_axle.clone()?;
+    let half = |length: f64, axle: Axle, hitch, towed, body| Unit {
+        length,
+        height: None,
+        front_overhang: 0.0,
+        rear_overhang: 0.0,
+        steer_axle: None,
+        rear_axle: axle,
+        rear_steering: None,
+        hitch_from_rear_axle: hitch,
+        towed_from_hitch: towed,
+        body,
+        ..unit.clone()
+    };
+    let joint = unit.front_overhang + front_arm;
+    let front = half(
+        joint,
+        Axle {
+            position: unit.front_overhang,
+            ..front_axle
+        },
+        Some(front_arm),
+        None,
+        clipped(&unit.body, 0.0, joint, joint),
+    );
+    let rear_length = rear_arm + unit.rear_overhang;
+    let rear = half(
+        rear_length,
+        Axle {
+            position: rear_arm,
+            ..unit.rear_axle.clone()
+        },
+        None,
+        Some(rear_arm),
+        clipped(&unit.body, joint, unit.length, rear_length),
+    );
+    // En el giro mínimo el bastidor queda justo en su tope, hasta 1e-14 rad
+    // más por el redondeo: la holgura no lo marca.
+    let stand_in = Vehicle {
+        units: vec![front, rear],
+        max_articulation: vehicle
+            .frame_steer()
+            .map(|frame| frame.max_articulation + ARTICULATION_SLACK),
+        ..vehicle.clone()
+    };
+    let frames = frames
+        .iter()
+        .map(|f| Frame {
+            units: f.halves.clone(),
+            steer: 0.0,
+            articulation: vec![wrap(f.halves[0].heading - f.halves[1].heading)],
+            halves: Vec::new(),
+            ..f.clone()
+        })
+        .collect();
+    Some((stand_in, frames))
+}
+
+/// Los rectángulos de `body` entre `from` y `to` metros detrás del frente de
+/// su unidad, medidos desde `from`, para una pieza de `length` metros: el que
+/// pasa por un corte empieza en el frente de la pieza o termina en su cola.
+fn clipped(body: &[BodyPart], from: f64, to: f64, length: f64) -> Vec<BodyPart> {
+    body.iter()
+        .filter(|part| part.to > from && part.from < to)
+        .map(|part| BodyPart {
+            from: if part.from <= from {
+                0.0
+            } else {
+                part.from - from
+            },
+            to: if part.to >= to {
+                length
+            } else {
+                part.to - from
+            },
+            width: part.width,
+        })
+        .collect()
+}
+
+/// Como `sweep`, sin el contorno exacto (`body` queda vacío): para la vista
+/// previa, que se recalcula con cada movimiento del cursor.
+pub fn preview(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
+    let valid = vehicle.validate();
+    debug_assert!(valid.is_ok(), "sweep: vehículo no válido: {valid:?}");
+    let complete = frames.iter().all(|f| f.units.len() == vehicle.units.len());
+    debug_assert!(complete, "sweep: un Frame no trae todas las unidades");
+    if valid.is_err() || !complete || frames.is_empty() {
+        return Sweep::default();
+    }
+    if let Some((stand_in, frames)) = halves(vehicle, frames) {
+        return parts(&stand_in, &frames, frame_every);
+    }
+    parts(vehicle, frames, frame_every)
+}
+
+/// `preview` de un vehículo ya validado.
+fn parts(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
+    let mut runs = reference_runs(vehicle, frames)
+        .into_iter()
+        .map(|(a, b)| envelopes(vehicle, &frames[a..=b], frames[b].reverse));
+    let first = runs.next().expect("al menos un tramo");
+    let mut folded = first.folded;
+    let mut later_sides = Vec::new();
+    for run in runs {
+        folded.extend(run.folded);
+        later_sides.push((run.left, run.right));
+    }
+    Sweep {
+        body: Vec::new(),
+        body_left: first.left,
+        body_right: first.right,
+        later_sides,
+        wheels: wheels(vehicle, frames),
+        frames: outlines(vehicle, frames, frame_every),
+        over_articulation: over_articulation(vehicle, frames),
+        folded,
+    }
+}
+
+/// Índices (primero, último) de los `Frame` de cada tramo con su propia
+/// línea de referencia: uno por sentido de marcha (dos tramos seguidos
+/// comparten la cúspide, que es el último `Frame` del primero) y, si el
+/// recorrido de la línea de referencia quiebra al girar detenido
+/// (`kinks_when_stopped`), también uno entre dos giros detenidos, que
+/// comparten el `Frame` del giro. Siempre hay al menos uno.
+fn reference_runs(vehicle: &Vehicle, frames: &[Frame]) -> Vec<(usize, usize)> {
+    let last = frames.len() - 1;
+    let mut ends: Vec<usize> = (1..frames.len())
+        .filter(|&k| frames[k].reverse != frames[k - 1].reverse)
+        .map(|k| k - 1)
+        .collect();
+    if kinks_when_stopped(vehicle) {
+        ends.extend((1..last).filter(|&k| frames[k].pivot.is_some()));
+        ends.sort_unstable();
+        ends.dedup();
+    }
+    let mut out = Vec::with_capacity(ends.len() + 1);
+    let mut from = 0;
+    for end in ends {
+        out.push((from, end));
+        from = end;
+    }
+    out.push((from, last));
+    out
+}
+
+/// Si el recorrido de la línea de referencia (el eje trasero de la última
+/// unidad) quiebra cuando el vehículo gira el volante detenido en un clic
+/// Libre: en un vehículo de una unidad cuyo eje trasero no avanza según la
+/// carrocería, porque también gira (contrafase) o deriva (por deslizamiento,
+/// articulación central). Con dirección delantera el eje trasero va tangente
+/// a la carrocería, que no salta, y un remolque sigue al enganche, que
+/// tampoco. Con dirección solo trasera el eje trasero quiebra también donde
+/// la curvatura cambia, en todo modo, como siempre: ahí no se corta, para no
+/// partir las envolventes de un arrastre en cada arco.
+fn kinks_when_stopped(vehicle: &Vehicle) -> bool {
+    vehicle.units.len() == 1
+        && !vehicle.is_rear_only()
+        && (vehicle.wheelbase() - vehicle.steering_wheelbase()).abs() > 1e-12
+}
+
+/// Contorno exacto de la huella: unión de la envolvente convexa de las dos
+/// posturas de cada pieza convexa de cada unidad (`parts_local`) en cada par
+/// de `Frame` seguidos (con un solo `Frame`, sus piezas) y, en cada
+/// articulación, de las esquinas traseras de una unidad con las delanteras de
+/// la que arrastra en esos dos `Frame`.
+/// Esto último cubre el espacio entre dos carrocerías que una pieza real une
+/// (el fuelle de un bus articulado): ninguna carrocería pasa sobre ese espacio
+/// al comienzo de un recorrido más corto que él, así que sin ello la huella
+/// lo dejaría fuera. Solo puede ensanchar la huella.
+fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
+    let local: Vec<Vec<(f64, f64)>> = vehicle.units.iter().map(outline_local).collect();
+    let parts: Vec<Vec<Vec<(f64, f64)>>> = vehicle.units.iter().map(parts_local).collect();
+    let steps = frames.len().saturating_sub(1).max(1);
+    let pieces: usize = parts.iter().map(Vec::len).sum();
+    let mut hulls: Vec<Vec<[f64; 2]>> = Vec::with_capacity(steps * pieces);
+    let mut points: Vec<(f64, f64)> = Vec::new();
+    for (i, unit_parts) in parts.iter().enumerate() {
+        for outline in unit_parts {
+            for k in 0..steps {
+                points.clear();
+                for f in &frames[k..frames.len().min(k + 2)] {
+                    let pose = &f.units[i];
+                    let (sin, cos) = pose.heading.sin_cos();
+                    points.extend(outline.iter().map(|&(ahead, left)| {
+                        (
+                            pose.axle.0 + ahead * cos - left * sin,
+                            pose.axle.1 + ahead * sin + left * cos,
+                        )
+                    }));
+                }
+                hulls.push(convex_hull(&mut points));
+            }
+        }
+    }
+    for (i, pair) in vehicle.units.windows(2).enumerate() {
+        let (lead, towed) = (&pair[0], &pair[1]);
+        // Los vértices de la cola de una y del frente de la otra, chaflanes incluidos.
+        let rear = lead.rear_axle.position - lead.length + lead.corner_chamfer + 1e-9;
+        let front = towed.rear_axle.position - towed.corner_chamfer - 1e-9;
+        let ends: Vec<(usize, (f64, f64))> = local[i]
+            .iter()
+            .filter(|q| q.0 <= rear)
+            .map(|&q| (i, q))
+            .chain(
+                local[i + 1]
+                    .iter()
+                    .filter(|q| q.0 >= front)
+                    .map(|&q| (i + 1, q)),
+            )
+            .collect();
+        for k in 0..steps {
+            points.clear();
+            for f in &frames[k..frames.len().min(k + 2)] {
+                points.extend(ends.iter().map(|&(unit, q)| place(&f.units[unit], q)));
+            }
+            hulls.push(convex_hull(&mut points));
+        }
+    }
+    // Donde el vehículo gira el volante detenido, cada neumático que gira
+    // barre en su lugar lo que no barre la carrocería: entra en la huella.
+    let steered = Steered::of(vehicle);
+    for f in frames {
+        let Some((from, to)) = f.pivot else {
+            continue;
+        };
+        for tyre in &steered.tyres {
+            for pair in steered.turn(tyre, &f.units[0], from, to).windows(2) {
+                points.clear();
+                points.extend(pair[0]);
+                points.extend(pair[1]);
+                hulls.push(convex_hull(&mut points));
+            }
+        }
+    }
+    // Unir todo de una vez es casi cuadrático: cada envolvente se superpone
+    // con cientos de vecinas. Se une por tandas de pasos seguidos y luego de
+    // a pares, como un árbol: cada unión solo ve lo que queda del borde.
+    let mut level: Vec<Rings> = hulls.chunks(UNION_BATCH).map(union).collect();
+    while level.len() > 1 {
+        level = level.chunks(2).map(|pair| union(&pair.concat())).collect();
+    }
+    level
+        .pop()
+        .unwrap_or_default()
+        .into_iter()
+        .map(|ring| ring.into_iter().map(|[x, y]| (x, y)).collect())
+        .collect()
+}
+
+/// Anillos para `i_overlay`: exteriores antihorarios y huecos horarios.
+type Rings = Vec<Vec<[f64; 2]>>;
+
+/// Envolventes de pasos seguidos que se unen juntas en la primera tanda.
+const UNION_BATCH: usize = 4;
+
+/// Unión de `rings` (exteriores antihorarios, huecos horarios): con la regla
+/// de relleno no nula, un punto queda dentro si lo cubre algún exterior sin
+/// que un hueco del mismo anillo lo descuente.
+fn union(rings: &[Vec<[f64; 2]>]) -> Rings {
+    rings
+        .simplify_shape(FillRule::NonZero)
+        .into_iter()
+        .flatten()
+        .collect()
+}
+
+/// Envolvente convexa de `points`, antihoraria, por cadena monótona
+/// (ordena `points`).
+fn convex_hull(points: &mut [(f64, f64)]) -> Vec<[f64; 2]> {
+    points.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    let turns_left = |h: &[[f64; 2]], p: (f64, f64)| {
+        let (o, a) = (h[h.len() - 2], h[h.len() - 1]);
+        (a[0] - o[0]) * (p.1 - o[1]) - (a[1] - o[1]) * (p.0 - o[0]) > 0.0
+    };
+    let mut hull: Vec<[f64; 2]> = Vec::with_capacity(points.len() + 1);
+    // Cadena inferior, de izquierda a derecha.
+    for &p in points.iter() {
+        while hull.len() >= 2 && !turns_left(&hull, p) {
+            hull.pop();
+        }
+        hull.push([p.0, p.1]);
+    }
+    // Cadena superior, de derecha a izquierda, sin tocar la inferior.
+    let floor = hull.len() + 1;
+    for &p in points.iter().rev().skip(1) {
+        while hull.len() >= floor && !turns_left(&hull, p) {
+            hull.pop();
+        }
+        hull.push([p.0, p.1]);
+    }
+    hull.pop();
+    hull
+}
+
+/// Contorno de una unidad en su postura: polígono cerrado (el último vértice
+/// se une con el primero, sin repetirlo), antihorario desde la esquina
+/// delantera derecha. Las esquinas llevan un chaflán a 45° de
+/// `corner_chamfer` metros por lado (0 = esquinas vivas, cuatro vértices).
+/// Con una planta de rectángulos (`Unit::body`), su contorno escalonado, de
+/// esquinas vivas.
+pub fn unit_outline(unit: &Unit, pose: &UnitPose) -> Vec<(f64, f64)> {
+    outline_local(unit)
+        .into_iter()
+        .map(|(ahead, left)| pose.world_point(ahead, left))
+        .collect()
+}
+
+/// Contorno en coordenadas de la unidad: metros por delante del eje trasero
+/// y a la izquierda del eje de la carrocería.
+pub(crate) fn outline_local(unit: &Unit) -> Vec<(f64, f64)> {
+    if !unit.body.is_empty() {
+        return stepped_outline(unit);
+    }
+    let front = unit.rear_axle.position;
+    let rear = unit.rear_axle.position - unit.length;
+    let half = unit.width / 2.0;
+    let c = unit
+        .corner_chamfer
+        .min(unit.width / 2.0)
+        .min(unit.length / 2.0);
+    let corners = [
+        (front - c, -half),
+        (front, -(half - c)),
+        (front, half - c),
+        (front - c, half),
+        (rear + c, half),
+        (rear, half - c),
+        (rear, -(half - c)),
+        (rear + c, -half),
+    ];
+    let mut out: Vec<(f64, f64)> = Vec::with_capacity(corners.len());
+    for p in corners {
+        if out.last() != Some(&p) {
+            out.push(p);
+        }
+    }
+    if out.len() > 1 && out.first() == out.last() {
+        out.pop();
+    }
+    out
+}
+
+/// Contorno de una planta de rectángulos (`Unit::body`) en coordenadas de
+/// la unidad, antihorario desde la esquina delantera derecha: por la
+/// izquierda, de adelante hacia atrás, cada tramo con el ancho del
+/// rectángulo más ancho que lo cubre, y de vuelta por la derecha. Dos tramos
+/// seguidos del mismo ancho son uno.
+fn stepped_outline(unit: &Unit) -> Vec<(f64, f64)> {
+    let ahead = |x: f64| unit.rear_axle.position - x;
+    let left: Vec<(f64, f64)> = unit
+        .body_steps()
+        .into_iter()
+        .flat_map(|(from, to, width)| [(ahead(from), width / 2.0), (ahead(to), width / 2.0)])
+        .collect();
+    let corners = left
+        .first()
+        .map(|&(x, y)| (x, -y))
+        .into_iter()
+        .chain(left.iter().copied())
+        .chain(left.iter().rev().map(|&(x, y)| (x, -y)));
+    let mut out: Vec<(f64, f64)> = Vec::with_capacity(2 * left.len() + 1);
+    for p in corners {
+        if out.last() != Some(&p) {
+            out.push(p);
+        }
+    }
+    if out.len() > 1 && out.first() == out.last() {
+        out.pop();
+    }
+    out
+}
+
+/// Las piezas convexas de la planta de una unidad, en coordenadas de la
+/// unidad: su contorno (con su chaflán) o, con una planta de rectángulos,
+/// cada rectángulo de `Unit::body`. Lo que barre la unidad es la unión de lo
+/// que barren sus piezas.
+fn parts_local(unit: &Unit) -> Vec<Vec<(f64, f64)>> {
+    if unit.body.is_empty() {
+        return vec![outline_local(unit)];
+    }
+    unit.body
+        .iter()
+        .map(|part| {
+            let front = unit.rear_axle.position - part.from;
+            let rear = unit.rear_axle.position - part.to;
+            let half = part.width / 2.0;
+            vec![(front, -half), (front, half), (rear, half), (rear, -half)]
+        })
+        .collect()
+}
+
+/// Punto de la unidad (`ahead` por delante del eje trasero, `left` a la
+/// izquierda) en coordenadas del dibujo.
+fn place(pose: &UnitPose, (ahead, left): (f64, f64)) -> (f64, f64) {
+    pose.world_point(ahead, left)
+}
+
+/// Puntos de un polígono cerrado a no más de `step` entre sí, con sus vértices.
+fn densify(poly: &[(f64, f64)], step: f64) -> Vec<(f64, f64)> {
+    let mut out = Vec::new();
+    for (i, &a) in poly.iter().enumerate() {
+        let b = poly[(i + 1) % poly.len()];
+        let n = ((b.0 - a.0).hypot(b.1 - a.1) / step).ceil().max(1.0) as usize;
+        for k in 0..n {
+            out.push(lerp(a, b, k as f64 / n as f64));
+        }
+    }
+    out
+}
+
+fn lerp(a: (f64, f64), b: (f64, f64), t: f64) -> (f64, f64) {
+    (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1))
+}
+
+/// Polo (centro de giro) del movimiento de una unidad de la postura `from` a
+/// la `to`, en coordenadas del dibujo. Sin giro, un punto muy lejano en la
+/// perpendicular al avance.
+fn pole(from: &UnitPose, to: &UnitPose) -> (f64, f64) {
+    let (wx, wy) = (to.axle.0 - from.axle.0, to.axle.1 - from.axle.1);
+    let mid = (from.axle.0 + wx / 2.0, from.axle.1 + wy / 2.0);
+    let turn = to.heading - from.heading;
+    if turn.abs() < NO_TURN {
+        let len = wx.hypot(wy);
+        let (px, py) = if len > 0.0 {
+            (-wy / len, wx / len)
+        } else {
+            let (s, c) = from.heading.sin_cos();
+            (-s, c)
+        };
+        return (mid.0 + FAR * px, mid.1 + FAR * py);
+    }
+    // El polo está sobre la mediatriz de la cuerda del eje, a
+    // |cuerda| / (2·tan(giro/2)) de su punto medio, a la izquierda si gira a
+    // la izquierda.
+    let k = 1.0 / (2.0 * (turn / 2.0).tan());
+    (mid.0 - k * wy, mid.1 + k * wx)
+}
+
+/// Fracción de la arista de `a` a `b` donde cae el pie de la perpendicular
+/// desde el polo `pole` (fuera de [0, 1] si cae fuera de la arista).
+///
+/// En cada `Frame` se siguen los vértices de cada unidad y, en cada arista,
+/// ese pie. La unidad gira, en cada instante, alrededor de su polo. El borde
+/// de la huella lo forman las trazas de los vértices y, en cada arista, la del
+/// punto cuya velocidad es paralela a la arista: el pie de la perpendicular
+/// desde el polo, cuando cae dentro de la arista. En los lados, como el polo
+/// está sobre la recta del eje trasero, ese pie es el punto a la altura del
+/// eje; en un chaflán que pasa a la altura del eje, se mueve por el chaflán.
+/// Un pie que cae fuera de su arista se lleva al vértice más cercano. (Los
+/// pies en aristas que miran en sentido contrario al polo son los puntos más
+/// cercanos al polo de esas aristas y quedan dentro de la huella; seguirlos
+/// no la cambia.)
+fn foot_along(a: (f64, f64), b: (f64, f64), pole: (f64, f64)) -> f64 {
+    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+    ((pole.0 - a.0) * dx + (pole.1 - a.1) * dy) / (dx * dx + dy * dy)
+}
+
+/// `[k · unidades + i]`: el contorno entero de la unidad `i` entra en el
+/// `Frame` `k`: el primero, el último y aquel en que el giro de la unidad
+/// cambia de sentido respecto del último giro no nulo.
+fn whole_outline_frames(frames: &[Frame]) -> Vec<bool> {
+    let units = frames[0].units.len();
+    let mut whole = vec![false; frames.len() * units];
+    whole[..units].fill(true);
+    whole[(frames.len() - 1) * units..].fill(true);
+    let mut turning = vec![0.0; units];
+    for (k, pair) in frames.windows(2).enumerate() {
+        for (i, (before, after)) in pair[0].units.iter().zip(&pair[1].units).enumerate() {
+            let turn = after.heading - before.heading;
+            if turn.abs() < NO_TURN {
+                continue;
+            }
+            if turn.signum() == -turning[i] {
+                whole[k * units + i] = true;
+                whole[(k + 1) * units + i] = true;
+            }
+            turning[i] = turn.signum();
+        }
+    }
+    whole
+}
+
+/// Tramos `(s inicial, s final)` de los `Frame` marcados, seguidos.
+fn runs(frames: &[Frame], marked: impl Fn(usize) -> bool) -> Vec<(f64, f64)> {
+    let mut out = Vec::new();
+    let mut run: Option<(f64, f64)> = None;
+    for (k, f) in frames.iter().enumerate() {
+        if marked(k) {
+            run = Some(run.map_or((f.s, f.s), |(start, _)| (start, f.s)));
+        } else if let Some(r) = run.take() {
+            out.push(r);
+        }
+    }
+    out.extend(run);
+    out
+}
+
+/// Envolventes de la carrocería y tramos plegados.
+struct Envelopes {
+    left: Vec<(f64, f64)>,
+    right: Vec<(f64, f64)>,
+    folded: Vec<(f64, f64)>,
+}
+
+/// Envolventes izquierda y derecha de la carrocería.
+///
+/// En cada `Frame` se siguen los puntos que dice `foot_along`. El contorno
+/// entero entra, además, en el primer y el último `Frame` (cierran la huella)
+/// y donde el giro de una unidad cambia de sentido: en ese instante la unidad
+/// avanza sin girar y cada punto de sus lados se mueve a lo largo del lado,
+/// así que el lado completo es borde de la huella (en una S, por ejemplo).
+fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
+    let reference = Reference::new(vehicle, frames, reverse);
+    let steered = Steered::of(vehicle);
+    let local: Vec<Vec<(f64, f64)>> = vehicle.units.iter().map(outline_local).collect();
+    let dense: Vec<Vec<(f64, f64)>> = local.iter().map(|o| densify(o, EDGE_STEP)).collect();
+    let whole = whole_outline_frames(frames);
+    let count = local.iter().map(|o| 2 * o.len()).sum();
+    let mut acc = Extremes::new(reference.length());
+    let mut hints = vec![0usize; count];
+    let mut prev: Vec<Sample> = Vec::with_capacity(count);
+    let mut cur: Vec<Sample> = Vec::with_capacity(count);
+    // Pie llevado a un vértice: la casilla de ese vértice en `cur`. Si en dos
+    // `Frame` seguidos es el mismo, su traza repite la del vértice.
+    let mut prev_repeat: Vec<Option<usize>> = Vec::with_capacity(count);
+    let mut repeat: Vec<Option<usize>> = Vec::with_capacity(count);
+    let mut corners: Vec<(f64, f64)> = Vec::new();
+    let mut ring: Vec<Sample> = Vec::new();
+    let mut folded = vec![false; frames.len()];
+    for (k, frame) in frames.iter().enumerate() {
+        cur.clear();
+        repeat.clear();
+        for (i, pose) in frame.units.iter().enumerate() {
+            let step_pole = match (frames.get(k + 1), k.checked_sub(1)) {
+                (Some(next), _) => pole(pose, &next.units[i]),
+                (None, Some(before)) => pole(&frames[before].units[i], pose),
+                (None, None) => pole(pose, pose),
+            };
+            let (sin, cos) = pose.heading.sin_cos();
+            let at = |(ahead, left): (f64, f64)| {
+                (
+                    pose.axle.0 + ahead * cos - left * sin,
+                    pose.axle.1 + ahead * sin + left * cos,
+                )
+            };
+            corners.clear();
+            corners.extend(local[i].iter().map(|&q| at(q)));
+            // Vértice j en first + 2j; pie de la arista j en first + 2j + 1.
+            let first = cur.len();
+            let n = corners.len();
+            let mut add = |x: Sample, acc: &mut Extremes| {
+                if x.ok {
+                    acc.point(x);
+                } else {
+                    folded[k] = true;
+                }
+            };
+            for (j, &c) in corners.iter().enumerate() {
+                let x = reference.project(c, &mut hints[first + 2 * j]);
+                add(x, &mut acc);
+                cur.push(x);
+                cur.push(x);
+                repeat.push(None);
+                repeat.push(None);
+            }
+            // Un pie fuera de su arista repite la muestra del vértice.
+            for j in 0..n {
+                let (a, b) = (corners[j], corners[(j + 1) % n]);
+                let t = foot_along(a, b, step_pole);
+                let slot = first + 2 * j + 1;
+                let vertex = if t <= 0.0 {
+                    Some(first + 2 * j)
+                } else if t >= 1.0 {
+                    Some(first + 2 * ((j + 1) % n))
+                } else {
+                    None
+                };
+                repeat[slot] = vertex;
+                cur[slot] = match vertex {
+                    Some(v) => {
+                        hints[slot] = hints[v];
+                        cur[v]
+                    }
+                    None => {
+                        let x = reference.project(lerp(a, b, t), &mut hints[slot]);
+                        add(x, &mut acc);
+                        x
+                    }
+                };
+            }
+            if whole[k * frame.units.len() + i] {
+                let mut hint = hints[first];
+                ring.clear();
+                ring.extend(
+                    dense[i]
+                        .iter()
+                        .map(|&q| reference.project(at(q), &mut hint)),
+                );
+                for (j, &a) in ring.iter().enumerate() {
+                    if a.ok {
+                        acc.point(a);
+                        acc.segment(a, ring[(j + 1) % ring.len()]);
+                    } else {
+                        folded[k] = true;
+                    }
+                }
+            }
+        }
+        // Los neumáticos que giran en su lugar: cada rectángulo, con sus
+        // lados, y las cuerdas de cada esquina de un ángulo al siguiente.
+        if let Some((from, to)) = frame.pivot {
+            let mut hint = hints[0];
+            for tyre in &steered.tyres {
+                let mut turned: Vec<[Sample; 4]> = Vec::new();
+                for corners in steered.turn(tyre, &frame.units[0], from, to) {
+                    let mut rect = [None; 4];
+                    for (slot, p) in rect.iter_mut().zip(corners) {
+                        *slot = Some(reference.project(p, &mut hint));
+                    }
+                    turned.push(rect.map(|x| x.expect("cuatro esquinas")));
+                }
+                for (j, rect) in turned.iter().enumerate() {
+                    for (m, &x) in rect.iter().enumerate() {
+                        if x.ok {
+                            acc.point(x);
+                        } else {
+                            folded[k] = true;
+                        }
+                        acc.segment(x, rect[(m + 1) % 4]);
+                        if let Some(next) = turned.get(j + 1) {
+                            acc.segment(x, next[m]);
+                        }
+                    }
+                }
+            }
+        }
+        if k > 0 {
+            for (j, (&a, &b)) in prev.iter().zip(&cur).enumerate() {
+                if repeat[j].is_none() || prev_repeat[j] != repeat[j] {
+                    acc.segment(a, b);
+                }
+            }
+        }
+        std::mem::swap(&mut prev, &mut cur);
+        std::mem::swap(&mut prev_repeat, &mut repeat);
+    }
+    Envelopes {
+        left: acc.polyline(LEFT),
+        right: acc.polyline(RIGHT),
+        folded: runs(frames, |k| folded[k]),
+    }
+}
+
+/// Punto del contorno con su estación `s` y desplazamiento lateral `d`;
+/// `ok` es falso si cae donde la proyección se pliega.
+#[derive(Debug, Clone, Copy)]
+struct Sample {
+    s: f64,
+    d: f64,
+    p: (f64, f64),
+    ok: bool,
+}
+
+const LEFT: usize = 0;
+const RIGHT: usize = 1;
+
+/// Desplazamiento hacia el lado `side`: `d` a la izquierda, `−d` a la derecha.
+fn out_of(side: usize, x: &Sample) -> f64 {
+    if side == LEFT {
+        x.d
+    } else {
+        -x.d
+    }
+}
+
+/// `x` queda estrictamente afuera de la recta de `a` a `b`, en el plano
+/// (estación, desplazamiento hacia `side`).
+fn beyond(side: usize, a: &Sample, b: &Sample, x: &Sample) -> bool {
+    let (ea, eb, ex) = (out_of(side, a), out_of(side, b), out_of(side, x));
+    (ex - ea) * (b.s - a.s) > (eb - ea) * (x.s - a.s)
+}
+
+/// Puntos extremos a la izquierda (`d` máximo) y a la derecha (`d` mínimo).
+struct Extremes {
+    /// Por casilla `j` (estaciones en `[j·BIN, (j + 1)·BIN)`) y lado: casco
+    /// hacia afuera de los puntos que caen en ella, en orden de estación.
+    inside: Vec<[Vec<Sample>; 2]>,
+    /// Por límite `j` (estación `j·BIN`) y lado: extremo de las uniones que lo cruzan.
+    boundary: Vec<[Option<Sample>; 2]>,
+}
+
+impl Extremes {
+    fn new(length: f64) -> Self {
+        let bins = (length / BIN).floor() as usize + 1;
+        Extremes {
+            inside: vec![[Vec::new(), Vec::new()]; bins],
+            boundary: vec![[None; 2]; bins + 1],
+        }
+    }
+
+    fn point(&mut self, x: Sample) {
+        let j = ((x.s / BIN).floor().max(0.0) as usize).min(self.inside.len() - 1);
+        for side in [LEFT, RIGHT] {
+            // Los extremos de los límites solo crecen: un punto que no pasa
+            // del menor de los dos ya no entrará en el casco final.
+            if let (Some(a), Some(b)) = (&self.boundary[j][side], &self.boundary[j + 1][side]) {
+                if out_of(side, &x) <= out_of(side, a).min(out_of(side, b)) {
+                    continue;
+                }
+            }
+            insert(&mut self.inside[j][side], x, side);
+        }
+    }
+
+    /// Une `a` y `b` en recta y toma el punto en cada límite de casilla que
+    /// cruza. Una unión con un extremo plegado no entra.
+    fn segment(&mut self, a: Sample, b: Sample) {
+        if !(a.ok && b.ok) {
+            return;
+        }
+        let (lo, hi) = if a.s <= b.s { (a, b) } else { (b, a) };
+        let span = hi.s - lo.s;
+        if span.is_nan() || span <= 0.0 {
+            return;
+        }
+        let first = (lo.s / BIN).ceil().max(0.0) as usize;
+        let last = ((hi.s / BIN).floor().max(0.0) as usize).min(self.boundary.len() - 1);
+        for j in first..=last {
+            let s = j as f64 * BIN;
+            let t = (s - lo.s) / span;
+            let x = Sample {
+                s,
+                d: lo.d + t * (hi.d - lo.d),
+                p: lerp(lo.p, hi.p, t),
+                ok: true,
+            };
+            keep(&mut self.boundary[j], x);
+        }
+    }
+
+    /// Envolvente de un lado, en orden de estación: en cada casilla, el casco
+    /// hacia afuera de sus puntos y de los extremos de sus dos límites. Queda
+    /// afuera de todo punto de la casilla y de todo tramo de unión que la
+    /// recorre, porque cada tramo va de un límite o un punto a otro.
+    fn polyline(&self, side: usize) -> Vec<(f64, f64)> {
+        let mut out: Vec<(f64, f64)> = Vec::new();
+        let mut set = Vec::new();
+        for (j, inside) in self.inside.iter().enumerate() {
+            set.clear();
+            set.extend(self.boundary[j][side]);
+            set.extend_from_slice(&inside[side]);
+            set.extend(self.boundary[j + 1][side]);
+            for x in hull(&set, side) {
+                if out.last() != Some(&x.p) {
+                    out.push(x.p);
+                }
+            }
+        }
+        out
+    }
+}
+
+/// Suma `x` al casco `chain` (hacia afuera del lado `side`, en orden de
+/// estación) y quita los puntos que deja adentro. A igual estación queda el
+/// más afuera.
+fn insert(chain: &mut Vec<Sample>, x: Sample, side: usize) {
+    let mut k = chain.iter().position(|c| c.s > x.s).unwrap_or(chain.len());
+    if k > 0 && chain[k - 1].s == x.s {
+        if out_of(side, &chain[k - 1]) >= out_of(side, &x) {
+            return;
+        }
+        chain.remove(k - 1);
+        k -= 1;
+    } else if k > 0 && k < chain.len() && !beyond(side, &chain[k - 1], &chain[k], &x) {
+        return;
+    }
+    chain.insert(k, x);
+    while k + 2 < chain.len() && !beyond(side, &chain[k], &chain[k + 2], &chain[k + 1]) {
+        chain.remove(k + 1);
+    }
+    while k >= 2 && !beyond(side, &chain[k - 2], &chain[k], &chain[k - 1]) {
+        chain.remove(k - 1);
+        k -= 1;
+    }
+}
+
+/// Casco hacia afuera del lado `side` de `points`, en orden de estación.
+fn hull(points: &[Sample], side: usize) -> Vec<Sample> {
+    let mut chain = Vec::with_capacity(points.len());
+    for &x in points {
+        insert(&mut chain, x, side);
+    }
+    chain
+}
+
+fn keep(slot: &mut [Option<Sample>; 2], x: Sample) {
+    if slot[LEFT].is_none_or(|c| x.d > c.d) {
+        slot[LEFT] = Some(x);
+    }
+    if slot[RIGHT].is_none_or(|c| x.d < c.d) {
+        slot[RIGHT] = Some(x);
+    }
+}
+
+/// Recorrido del centro del eje trasero de la última unidad, como polilínea
+/// con vértices cada `REF_SPACING` como mínimo, prolongado en recta antes del
+/// inicio y después del final (con el rumbo de esa unidad, o el contrario en
+/// marcha atrás) para que todo el vehículo se proyecte.
+struct Reference {
+    points: Vec<(f64, f64)>,
+    station: Vec<f64>,
+    /// Normal unitaria hacia la izquierda en cada vértice: bisectriz de sus tramos.
+    normal: Vec<(f64, f64)>,
+    /// Ejes propios de cada tramo, para proyectar sin recalcularlos.
+    frames: Vec<SegmentFrame>,
+}
+
+/// Tramo de la línea de referencia: largo, dirección unitaria y normales de
+/// sus dos vértices en coordenadas del tramo (a lo largo, a la izquierda).
+#[derive(Clone, Copy)]
+struct SegmentFrame {
+    len: f64,
+    u: (f64, f64),
+    start_normal: (f64, f64),
+    end_normal: (f64, f64),
+}
+
+impl Reference {
+    fn new(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Self {
+        let tail = vehicle.units.len() - 1;
+        // Más que todo el largo del vehículo, enganches incluidos.
+        let reach: f64 = vehicle
+            .units
+            .iter()
+            .map(|u| {
+                u.length
+                    + u.hitch_from_rear_axle.unwrap_or(0.0).abs()
+                    + u.towed_from_hitch.unwrap_or(0.0)
+            })
+            .sum();
+        let extension = 2.0 * reach + 1.0;
+        let first = &frames[0].units[tail];
+        let end = &frames[frames.len() - 1].units[tail];
+        let dist = |p: (f64, f64), q: (f64, f64)| (p.0 - q.0).hypot(p.1 - q.1);
+        // El sentido de marcha de la última unidad.
+        let back = if reverse { std::f64::consts::PI } else { 0.0 };
+        // La prolongación del inicio, abajo, en el primer lugar.
+        let mut points = vec![first.axle, first.axle];
+        for f in &frames[1..] {
+            let p = f.units[tail].axle;
+            if dist(p, points[points.len() - 1]) >= REF_SPACING {
+                points.push(p);
+            }
+        }
+        if dist(end.axle, points[points.len() - 1]) > 0.0 {
+            if points.len() > 2 {
+                points.pop();
+            }
+            points.push(end.axle);
+        }
+        // Las prolongaciones van con el rumbo de la unidad. En un borde con un
+        // giro detenido que quiebra el recorrido del eje
+        // (`kinks_when_stopped`), con la marcha del eje en el tramo: así el
+        // quiebre queda fuera de la línea.
+        let kinks = kinks_when_stopped(vehicle);
+        let unit = |a: (f64, f64), b: (f64, f64)| {
+            let l = dist(a, b);
+            ((b.0 - a.0) / l, (b.1 - a.1) / l)
+        };
+        let n = points.len();
+        let (sin0, cos0) = (first.heading + back).sin_cos();
+        let start = if kinks && frames[0].pivot.is_some() && n > 2 {
+            unit(points[1], points[2])
+        } else {
+            (cos0, sin0)
+        };
+        points[0] = (
+            first.axle.0 - extension * start.0,
+            first.axle.1 - extension * start.1,
+        );
+        let (sin1, cos1) = (end.heading + back).sin_cos();
+        let finish = if kinks && frames[frames.len() - 1].pivot.is_some() && n > 2 {
+            unit(points[n - 2], points[n - 1])
+        } else {
+            (cos1, sin1)
+        };
+        points.push((
+            end.axle.0 + extension * finish.0,
+            end.axle.1 + extension * finish.1,
+        ));
+        let mut station = Vec::with_capacity(points.len());
+        let mut along = 0.0;
+        for (i, &p) in points.iter().enumerate() {
+            if i > 0 {
+                along += dist(p, points[i - 1]);
+            }
+            station.push(along);
+        }
+        let left_of = |i: usize| {
+            let (a, b) = (points[i], points[i + 1]);
+            let len = dist(a, b);
+            (-(b.1 - a.1) / len, (b.0 - a.0) / len)
+        };
+        let last = points.len() - 1;
+        let normal = (0..points.len())
+            .map(|k| {
+                if k == 0 {
+                    left_of(0)
+                } else if k == last {
+                    left_of(last - 1)
+                } else {
+                    let (m, n) = (left_of(k - 1), left_of(k));
+                    let (x, y) = (m.0 + n.0, m.1 + n.1);
+                    let len = x.hypot(y);
+                    (x / len, y / len)
+                }
+            })
+            .collect::<Vec<_>>();
+        let frames = (0..last)
+            .map(|i| {
+                let len = station[i + 1] - station[i];
+                let (a, b) = (points[i], points[i + 1]);
+                let u = ((b.0 - a.0) / len, (b.1 - a.1) / len);
+                let local = |v: (f64, f64)| (v.0 * u.0 + v.1 * u.1, -v.0 * u.1 + v.1 * u.0);
+                SegmentFrame {
+                    len,
+                    u,
+                    start_normal: local(normal[i]),
+                    end_normal: local(normal[i + 1]),
+                }
+            })
+            .collect();
+        Reference {
+            points,
+            station,
+            normal,
+            frames,
+        }
+    }
+
+    fn length(&self) -> f64 {
+        self.station[self.station.len() - 1]
+    }
+
+    /// Estación y desplazamiento lateral (> 0 a la izquierda) de `p`. El pie
+    /// de `p` está sobre la polilínea donde la normal, interpolada entre las
+    /// de los vértices, pasa por `p`: así la estación es continua también del
+    /// lado de adentro de las curvas (con el pie más cercano saltaría en cada
+    /// vértice). Busca el tramo andando desde `hint` (el tramo de ese mismo
+    /// punto en el `Frame` anterior) y deja allí el tramo encontrado.
+    ///
+    /// La muestra sale con `ok` falso si `p` no tiene un pie bien definido:
+    /// no hay tramo cuya normal pase por él, o queda del lado de adentro a más
+    /// de `1 − FOLD_MARGIN` del radio de curvatura (ahí las normales se cruzan
+    /// y la proyección se pliega).
+    fn project(&self, p: (f64, f64), hint: &mut usize) -> Sample {
+        let segments = self.points.len() - 1;
+        let mut i = (*hint).min(segments - 1);
+        let mut moved = 0i8;
+        let raw = loop {
+            let t = self.along(i, p);
+            if t < 0.0 && i > 0 && moved <= 0 {
+                i -= 1;
+                moved = -1;
+            } else if t > 1.0 && i + 1 < segments && moved >= 0 {
+                i += 1;
+                moved = 1;
+            } else {
+                break t;
+            }
+        };
+        *hint = i;
+        let t = raw.clamp(0.0, 1.0);
+        let foot = lerp(self.points[i], self.points[i + 1], t);
+        let n = lerp(self.normal[i], self.normal[i + 1], t);
+        let (dx, dy) = (p.0 - foot.0, p.1 - foot.1);
+        let distance = (dx * dx + dy * dy).sqrt();
+        let d = if dx * n.0 + dy * n.1 < 0.0 {
+            -distance
+        } else {
+            distance
+        };
+        let SegmentFrame {
+            len,
+            start_normal: na,
+            end_normal: nb,
+            ..
+        } = self.frames[i];
+        // Jacobiano de (t, d) ↦ punto, en coordenadas del tramo: se anula
+        // donde las normales vecinas se cruzan.
+        let n_t = lerp(na, nb, t);
+        let jacobian = (len + d * (nb.0 - na.0)) * n_t.1 - d * (nb.1 - na.1) * n_t.0;
+        let ok = (-T_EPS..=1.0 + T_EPS).contains(&raw) && jacobian > FOLD_MARGIN * len;
+        Sample {
+            s: self.station[i] + t * (self.station[i + 1] - self.station[i]),
+            d,
+            p,
+            ok,
+        }
+    }
+
+    /// Fracción `t` del tramo `i` cuya normal interpolada pasa por `p` (fuera
+    /// de [0, 1] si `p` corresponde a otro tramo).
+    fn along(&self, i: usize, p: (f64, f64)) -> f64 {
+        let a = self.points[i];
+        let SegmentFrame {
+            len,
+            u,
+            start_normal: na,
+            end_normal: nb,
+        } = self.frames[i];
+        let (px, py) = (p.0 - a.0, p.1 - a.1);
+        let (x, y) = (px * u.0 + py * u.1, -px * u.1 + py * u.0);
+        let (dx, dy) = (nb.0 - na.0, nb.1 - na.1);
+        // (na + t·Δn) paralela a (x − t·len, y): c2·t² + c1·t + c0 = 0.
+        let c2 = dy * len;
+        let c1 = dx * y + na.1 * len - dy * x;
+        let c0 = na.0 * y - na.1 * x;
+        let disc = c1 * c1 - 4.0 * c2 * c0;
+        if disc < 0.0 {
+            return -c0 / c1;
+        }
+        // Raíz que tiende a −c0/c1 cuando c2 → 0.
+        let q = c1 + c1.signum() * disc.sqrt();
+        if q == 0.0 {
+            0.0
+        } else {
+            -2.0 * c0 / q
+        }
+    }
+}
+
+/// Puntos medios de los flancos exteriores izquierdo y derecho. El centro
+/// de cada neumático queda a media vía, cualquiera que sea su orientación.
+fn wheel_edges(axle: &Axle, ahead: f64, angle: f64) -> [(f64, f64); 2] {
+    if angle == 0.0 {
+        let side = axle.outer_edge();
+        return [(ahead, side), (ahead, -side)];
+    }
+    let (s, c) = angle.sin_cos();
+    let half_tyre = axle.tyre_width * 0.5;
+    let offset = half_tyre * s;
+    let side = axle.track * 0.5 + half_tyre * c;
+    [(ahead - offset, side), (ahead + offset, -side)]
+}
+
+/// Trazas de las ruedas, en el orden que documenta `Sweep::wheels`.
+fn wheels(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
+    let lead = &vehicle.units[0];
+    let rear_only = vehicle.is_rear_only();
+    let ratio = vehicle.rear_steer_ratio();
+    let coordinated_front = lead
+        .steer_axle
+        .as_ref()
+        .filter(|_| ratio != 0.0 && !vehicle.is_skid_steer());
+    let mut axles = Vec::new();
+    for (i, unit) in vehicle.units.iter().enumerate() {
+        if let Some(axle) = &unit.steer_axle {
+            let ahead = unit.rear_axle.position - axle.position;
+            axles.push((i, wheel_edges(axle, ahead, 0.0)));
+        }
+        axles.push((
+            i,
+            wheel_edges(&unit.rear_axle, 0.0, unit.manual_rear_steer()),
+        ));
+    }
+    let mut traces: Vec<Vec<(f64, f64)>> = (0..2 * axles.len())
+        .map(|_| Vec::with_capacity(frames.len()))
+        .collect();
+    let mut turned = vec![(0.0, 0.0); vehicle.units.len()];
+    for f in frames {
+        if rear_only {
+            axles[1].1 = wheel_edges(&lead.rear_axle, 0.0, -f.steer);
+        } else if let Some(front) = coordinated_front {
+            axles[0].1 = wheel_edges(front, lead.rear_axle.position - front.position, f.steer);
+            let rear_angle = -(ratio * f.steer.tan()).atan();
+            axles[1].1 = wheel_edges(&lead.rear_axle, 0.0, rear_angle);
+        }
+        for (t, u) in turned.iter_mut().zip(&f.units) {
+            *t = u.heading.sin_cos();
+        }
+        for (pair, &(i, edges)) in traces.as_chunks_mut::<2>().0.iter_mut().zip(&axles) {
+            let ((s, c), axle) = (turned[i], f.units[i].axle);
+            for (trace, (ahead, left)) in pair.iter_mut().zip(edges) {
+                trace.push((axle.0 + ahead * c - left * s, axle.1 + ahead * s + left * c));
+            }
+        }
+    }
+    traces
+}
+
+/// Contornos del primer `Frame`, del primero que llega a cada múltiplo de
+/// `every` metros de recorrido y del último.
+fn outlines(vehicle: &Vehicle, frames: &[Frame], every: f64) -> Vec<Vec<(f64, f64)>> {
+    let last = frames.len() - 1;
+    let s0 = frames[0].s;
+    let total = frames[last].s - s0;
+    let mut picked = vec![0];
+    if every.is_finite() && every > 0.0 {
+        let mut next = every;
+        for (k, f) in frames.iter().enumerate().take(last).skip(1) {
+            let along = f.s - s0;
+            if next >= total - S_EPS {
+                break;
+            }
+            if along >= next - S_EPS {
+                picked.push(k);
+                next = ((along + S_EPS) / every).floor() * every + every;
+            }
+        }
+    }
+    if last > 0 {
+        picked.push(last);
+    }
+    picked
+        .into_iter()
+        .flat_map(|k| {
+            vehicle
+                .units
+                .iter()
+                .zip(&frames[k].units)
+                .map(|(u, pose)| unit_outline(u, pose))
+        })
+        .collect()
+}
+
+/// Tramos de `s` con alguna articulación sobre el máximo del vehículo.
+fn over_articulation(vehicle: &Vehicle, frames: &[Frame]) -> Vec<(f64, f64)> {
+    let Some(max) = vehicle.max_articulation else {
+        return Vec::new();
+    };
+    runs(frames, |k| {
+        frames[k].articulation.iter().any(|a| a.abs() > max)
+    })
+}

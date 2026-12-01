@@ -1,0 +1,190 @@
+# Rosenbauer L32A-XS sobre Mercedes-Benz Econic 2635 L 6×2/4 ENA: ficha de
+# forma del modelo 3D. La cabina baja Econic y la carrocería de cofres son
+# cascos de vehículo pesado ([heavy]); la escala, la cesta, la torreta y los
+# estabilizadores salen del generador de emergencia (`emergencia.rs`). x en
+# fracciones del largo (10,35 m) desde el frente, z de la altura (3,30 m) y
+# u del semiancho (1,25 m); radios y retiros en metros.
+vehicles = ["ficha-bomberos-rosenbauer-l32a-xs"]
+style = "emergencia"
+
+[colors]
+paint = [206, 108, 102]
+paint_note = "color de catálogo Rosenbauer: rojo bomberos RAL 3000 en cabina y carrocería, en un tono suave; parachoques gris claro y escala en aluminio blanco RAL 9006"
+livery = [236, 238, 238]
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[generador]
+familia = "emergencia"
+
+[heavy.wheels]
+rim = "acero"
+color = "metal"
+
+[heavy.colors]
+cargo = [206, 108, 102]
+cargo_note = "carrocería de cofres Rosenbauer en el rojo de la cabina (RAL 3000), en un tono suave"
+chassis = [94, 98, 104]
+metal = [204, 208, 212]
+
+# Cabina baja Econic: frente casi vertical, parabrisas panorámico apenas
+# inclinado y techo plano de borde redondeado; paso de rueda bajo la cabina.
+[[heavy.shells]]
+name = "cabina"
+x = [0.11594, 0.33623]
+half = 0.98
+corners = [0.16, 0.04]
+z = [0.0909, 0.72121]
+shoulder = 0.30
+front = [[0.0909, 0.0], [0.30, 0.0], [0.36, 0.01], [0.55, 0.05], [0.66, 0.10], [0.70, 0.15], [0.72121, 0.24]]
+width = [[0.0909, 1.0], [0.62, 1.0], [0.72121, 0.975]]
+round = [0.10, 0.07, 0.05]
+crown = 0.01
+arch = 1.18
+flare = 0.06
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.885, 0.885, 0.358, 0.682]
+round = 0.07
+frame = 0.035
+
+[[heavy.shells.regions]]
+name = "fondo de la parrilla"
+color = "trim"
+view = "front"
+rect = [-0.56, 0.56, 0.213, 0.336]
+round = 0.04
+
+[[heavy.shells.regions]]
+name = "estrella"
+color = "chrome"
+view = "front"
+rect = [-0.075, 0.075, 0.248, 0.302]
+round = 0.06
+
+[[heavy.shells.regions]]
+name = "luces diurnas"
+color = "headlamp"
+view = "front"
+rect = [0.60, 0.90, 0.338, 0.356]
+round = 0.008
+
+[[heavy.shells.regions]]
+name = "parachoques"
+color = "chrome"
+view = "front"
+rect = [-1.2, 1.2, -0.2, 0.198]
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+rect = [0.66, 0.93, 0.132, 0.183]
+round = 0.02
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "porta patente"
+color = "trim"
+view = "front"
+rect = [-0.21, 0.21, 0.118, 0.163]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "labio inferior"
+color = "trim"
+view = "front"
+rect = [-1.2, 1.2, -0.2, 0.106]
+
+[[heavy.shells.regions]]
+name = "faldón de la cabina"
+color = "trim"
+view = "side"
+rect = [-0.1, 1.1, -0.1, 0.122]
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+rect = [0.14492, 0.23289, 0.115, 0.666]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+rect = [0.14880, 0.22901, 0.364, 0.652]
+round = 0.03
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "ventana trasera"
+color = "glass"
+view = "side"
+rect = [0.23767, 0.32683, 0.364, 0.652]
+round = 0.03
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "chrome"
+view = "side"
+rect = [0.22234, 0.22682, 0.318, 0.345]
+round = 0.006
+
+# Armario alto tras la cabina, detrás de la rueda delantera: sostiene el
+# apoyo de la escala. Sus persianas y las de los cofres las dibuja el
+# generador, 2 cm por fuera de estos cascos.
+[[heavy.shells]]
+name = "armario delantero"
+color = "cargo"
+x = [0.35749, 0.44444]
+half = 0.984
+corners = [0.03, 0.03]
+z = [0.1273, 0.69697]
+round = [0.03, 0.03, 0.03]
+
+# Cofres laterales sobre el eje motriz y el de arrastre, con sus pasos de
+# rueda; la torreta va encima.
+[[heavy.shells]]
+name = "cofres"
+color = "cargo"
+x = [0.44444, 1.0]
+half = 0.984
+corners = [0.03, 0.06]
+z = [0.1273, 0.49091]
+round = [0.03, 0.03, 0.04]
+arch = 1.16
+flare = 0.06
+
+[[heavy.shells.regions]]
+name = "franja de la cola"
+color = "chrome"
+view = "rear"
+rect = [-0.92, 0.92, 0.150, 0.470]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.70, 0.90, 0.170, 0.240]
+round = 0.015
+frame = 0.01
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.07
+
+[[heavy.parts]]
+kind = "defensa"
+x = [0.98607, 1.0]
+u = 0.84
+z = [0.075, 0.115]
+top = 0.127

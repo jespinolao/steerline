@@ -1,0 +1,67 @@
+name: New vehicle
+description: A vehicle for Steerline's library, with the manufacturer's published data.
+title: "Vehicle: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Make the vehicle file in Open CAD Studio with Steerline's **Create vehicle** button, or with any AI assistant and the prompt in `docs/contributing/vehicle-prompt.md`. Before you send it, try it in your vehicles folder, as `CONTRIBUTING.md` explains.
+
+        Do not attach files or paste links: name the document, its table and page.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Make, model and variant, and the market of the sheet.
+      placeholder: Hino 300 616 short tipper, wheelbase 2.525 m (Australia)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Car
+        - SUV
+        - Pickup
+        - Van
+        - Bus
+        - Truck
+        - Tractor and trailer
+        - Machinery
+        - Motorcycle or bicycle
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Vehicle file
+      description: Paste the whole `.toml` file. A file made with **Create vehicle** keeps the sources of the vehicle it was copied from and names that vehicle as the source of what you changed, so give the published source of every value, changed or not, under **Sources**.
+      render: toml
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: "One line per value or group of values. Do not attach files or paste links: name the document, its table and page."
+      placeholder: "length, width, wheelbase: Hino Motor Sales Australia, 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225), p. 2"
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: Missing or uncertain
+      description: "The values you could not find, or are not sure of. Do not attach files or paste links: name the document, its table and page."
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: "Every value comes from an official document: the manufacturer's published sheet, or a published standard, design manual or government document."
+          required: true
+        - label: I attached no files and pasted no links, and I named the document, its table and page.
+          required: true
+        - label: I agree that my contribution is licensed under the GPL-3.0-only licence.
+          required: true

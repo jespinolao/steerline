@@ -1,0 +1,50 @@
+id = "ficha-automovil-toyota-yaris-2022"
+name = "Toyota Yaris híbrido 2022 · aro 16 (Reino Unido)"
+class = "Automóvil"
+max_steer = 0.596869920683112
+silueta = "auto"
+
+[[units]]
+length = 3.940000
+width = 1.745000
+height = { metres = 1.5, basis = "published", document = "Toyota (GB) PLC, Toyota Yaris Technical Specifications, edición 220727M (julio de 2022)", locator = "p. 2, «Exterior dimensions», «Overall height (mm)»: 1500" }
+front_overhang = 0.790000
+rear_overhang = 0.590000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.790000
+track = 1.518000
+tyre_width = 0.195000
+
+[units.rear_axle]
+position = 3.350000
+track = 1.514000
+tyre_width = 0.195000
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Yaris Technical Specifications, edición 220727M (julio de 2022)"
+locator = "p. 2, «Exterior dimensions»: «Overall length (mm)» 3940, «Overall width (mm)» 1745, «Wheelbase (mm)» 2560, «Front overhang (mm)» 790, «Rear overhang (mm)» 590, «Front track (mm)» 1518 y «Rear track (mm)» 1514"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Yaris Technical Specifications, edición 220727M (julio de 2022)"
+locator = "p. 3, «Wheels & tyres», «Tyres», 16in wheel: 195/55R16"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 195/55R16: 195 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Yaris Technical Specifications, edición 220727M (julio de 2022)"
+locator = "p. 2, «Steering»: radio de rueda 5,2 m («Min. turning radius – tyre (m)» 5.2; «Min. turning radius – body (m)» 5.5)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 5,2 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,2 m, L = 2,56 m, d = vía / 2 = 1,518 / 2 = 0,759 m. Resultado: 34,198127 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Yaris Technical Specifications, edición 220727M (julio de 2022)"
+locator = "p. 2, «Exterior dimensions»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

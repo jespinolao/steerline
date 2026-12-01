@@ -1,0 +1,78 @@
+# Bus articulado clase C 18,29 m (REDEVU): vehículo de diseño de la lámina 2.02.402F de REDEVU (2009).
+# Vehículo de diseño A-BUS de AASHTO 2001, métrico. Radios de la lámina: rueda
+# delantera exterior 11,88 m, parachoque exterior 13,52 m, línea interior 6,46 m.
+# El fuelle de 1,22 m entre las dos carrocerías lo cubre la huella de la articulación.
+# La lámina no da el ángulo máximo de articulación: no se fija.
+id = "redevu-bus-articulado-clase-c"
+name = "Bus articulado clase C 18,29 m (REDEVU)"
+class = "C"
+# atan(6.71 / (sqrt(11.88² - 6.71²) - 1.2950)) = 38.260°
+max_steer = 0.6677603139293369
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.610
+width = 2.590
+height = { metres = 3.4, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 4.ª edición (2001)", locator = "Exhibit 2-1 «Design Vehicle Dimensions» (métrico), columna Overall Height, fila A-BUS: 3,4 m; es el vehículo de diseño de la lámina 2.02.402F del Manual de Vialidad Urbana REDEVU (MINVU, edición 2009), que no acota el alto", derived = "Altura del bus aplicada a cada unidad. La edición 2018 da 3,35 m (Tabla 2-4b, p. 2-57); se toma la mayor (lado seguro)." }
+front_overhang = 2.620
+rear_overhang = 1.280
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.890
+
+[units.steer_axle]
+position = 2.620
+track = 2.290
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.330
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 6.460
+width = 2.590
+height = { metres = 3.4, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 4.ª edición (2001)", locator = "Exhibit 2-1 «Design Vehicle Dimensions» (métrico), columna Overall Height, fila A-BUS: 3,4 m; es el vehículo de diseño de la lámina 2.02.402F del Manual de Vialidad Urbana REDEVU (MINVU, edición 2009), que no acota el alto", derived = "Altura del bus aplicada a cada unidad. La edición 2018 da 3,35 m (Tabla 2-4b, p. 2-57); se toma la mayor (lado seguro)." }
+front_overhang = -0.610
+rear_overhang = 3.050
+corner_chamfer = 0.0
+towed_from_hitch = 4.020
+
+[units.rear_axle]
+position = 3.410
+track = 2.290
+tyre_width = 0.30
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402F, p. 34: ancho 2,59 m, largo total 18,29 m, carrocería delantera 10,61 m, carrocería trasera 6,46 m, entre ejes 6,71 m, del eje medio a la articulación 1,89 m, de la articulación al eje trasero 4,02 m, de la articulación al frente de la carrocería trasera 0,61 m; vehículo de diseño A-BUS de AASHTO 2001, métrico"
+variant = "Standard"
+fields = ["width", "length", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402F, p. 34: voladizo delantero 2,62 m; carrocería delantera 10,61 m, que termina 0,61 m antes de la articulación; carrocería trasera de 6,46 m, que empieza 0,61 m después"
+variant = "Standard"
+fields = ["front_overhang", "rear_overhang"]
+derived = "Unidad delantera: voladizo delantero 2,62 m (leído) y voladizo trasero 10,61 − 2,62 − 6,71 = 1,280 m. Unidad trasera: su voladizo delantero se mide desde el enganche y vale −0,61 m, porque su carrocería empieza 0,61 m detrás de la articulación; su voladizo trasero es 18,29 − 2,62 − 6,71 − 1,89 − 4,02 = 3,05 m, y su eje queda a 6,46 − 3,05 = 3,410 m de su frente. El fuelle de 1,22 m entre las dos carrocerías no tiene medida propia: la huella lo cubre con la envolvente de las caras de las dos carrocerías en la articulación"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402F, p. 34: ancho 2,59 m; la lámina no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la lámina no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,59 − 0,30 = 2,290 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402F, p. 34; radio mínimo de la rueda delantera exterior 11,88 m (rótulo «11,88 min» sobre la trayectoria de las ruedas delanteras)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina no da el ángulo de dirección. Se deriva de su radio mínimo de la rueda delantera exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 11,88 m, L = 6,71 m (entre ejes) y d = 1,295 m (del centro del eje al borde exterior del neumático, en el costado de la carrocería), que da 38,260°"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402F, p. 34: la lámina dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la lámina; es la forma más ancha de la carrocería"

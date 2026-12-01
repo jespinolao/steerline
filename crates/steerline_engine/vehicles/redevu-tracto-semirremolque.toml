@@ -1,0 +1,79 @@
+# Tracto con semirremolque 16,70 m (REDEVU): vehículo de diseño de la lámina 2.02.402G de REDEVU (2009).
+# Vehículo de diseño WB-15 de AASHTO 1994, métrico. Radios de la lámina: rueda delantera exterior 13,62 m,
+# parachoque exterior 14,0 m, línea interior 5,87 m, en un giro en U.
+# El voladizo trasero del tracto (1,35 m) es un supuesto: la lámina no lo da.
+# La lámina no da el ángulo máximo de articulación: no se fija.
+id = "redevu-tracto-semirremolque"
+name = "Tracto con semirremolque 16,70 m (REDEVU)"
+class = "semirremolque"
+# atan(5.5 / (sqrt(13.62² - 5.5²) - 1.3000)) = 26.235°
+max_steer = 0.45789242215720755
+silueta = "semirremolque"
+
+[[units]]
+length = 7.750
+width = 2.600
+height = { metres = 4.11, basis = "reference", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 4.ª edición (2001)", locator = "Exhibit 2-1 «Design Vehicle Dimensions» (métrico), columna Overall Height, fila WB-15: 4,1 m; es el vehículo de diseño de la lámina 2.02.402G del Manual de Vialidad Urbana REDEVU (MINVU, edición 2009), que no acota el alto", derived = "La edición 2001 da 4,1 m al WB-15, vehículo de la lámina (que remite a la edición de 1994); la de 2018 ya no tiene el WB-15 y da 4,11 m a todos sus tractos con semirremolque (Tabla 2-4b, p. 2-57). Se toma 4,11 m, como altura total del conjunto aplicada al tracto y a la caja (lado seguro)." }
+front_overhang = 0.900
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.400
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 11.600
+width = 2.600
+height = { metres = 4.11, basis = "reference", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 4.ª edición (2001)", locator = "Exhibit 2-1 «Design Vehicle Dimensions» (métrico), columna Overall Height, fila WB-15: 4,1 m; es el vehículo de diseño de la lámina 2.02.402G del Manual de Vialidad Urbana REDEVU (MINVU, edición 2009), que no acota el alto", derived = "La edición 2001 da 4,1 m al WB-15, vehículo de la lámina (que remite a la edición de 1994); la de 2018 ya no tiene el WB-15 y da 4,11 m a todos sus tractos con semirremolque (Tabla 2-4b, p. 2-57). Se toma 4,11 m, como altura total del conjunto aplicada al tracto y a la caja (lado seguro)." }
+front_overhang = 1.300
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 9.100
+
+[units.rear_axle]
+position = 10.400
+track = 2.392
+tyre_width = 0.30
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402G, p. 35: ancho 2,60 m (rótulo «Ancho: 2.60 m»), voladizo delantero 0,90 m, del eje delantero al centro del eje doble del tracto 5,50 m, del pivote a ese centro 0,00, del frente del semirremolque al pivote 1,30 m, del pivote al centro del eje doble del semirremolque 9,10 m, semirremolque 11,60 m, cabina 3,00 m; vehículo de diseño WB-15 de AASHTO 1994, métrico (rótulo de la lámina)"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada eje doble se trata con un eje equivalente en su centro, que es donde la lámina acota las distancias (5,50 y 9,10 m). La cota 0,00 pone el pivote sobre el centro del eje doble del tracto (desplazamiento 0); la vista lateral no está a escala y lo dibuja algo por delante. Ancho de la lámina en las dos unidades"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402G, p. 35: ancho 2,60 m (rótulo «Ancho: 2.60 m»), voladizo delantero 0,90 m, del eje delantero al centro del eje doble del tracto 5,50 m, del pivote a ese centro 0,00, del frente del semirremolque al pivote 1,30 m, del pivote al centro del eje doble del semirremolque 9,10 m, semirremolque 11,60 m, cabina 3,00 m; vehículo de diseño WB-15 de AASHTO 1994, métrico (rótulo de la lámina); la lámina no da el largo total ni cuánto sobresale el bastidor del tracto detrás de su eje doble; AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018), Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76 (cota de 1,35 m [4,4 ft] junto al tándem del tracto)"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Tracto: voladizo delantero 0,90 m (lámina) y voladizo trasero 1,35 m detrás del centro de su eje doble, supuesto del complemento: la lámina no da cuánto sobresale el bastidor del tracto detrás de su eje motriz. Es el mismo supuesto de los tractos con semirremolque de AASHTO de la biblioteca: la cota de 1,35 m [4,4 ft] que la figura del WB-62 de AASHTO 2018 rotula junto al tándem del tracto, leída como el fin del bastidor desde el centro del tándem. Largo del tracto 0,90 + 5,50 + 1,35 = 7,750 m; la cabina de 3,00 m queda dentro. Semirremolque: mide 11,60 m (lámina) y su frente queda 1,30 m por delante del pivote; su voladizo trasero es 11,60 − 1,30 − 9,10 = 1,200 m detrás del centro de su eje doble. Largo total 0,90 + 5,50 + 9,10 + 1,20 = 16,70 m. Una unidad arrastrada mide su voladizo delantero desde el enganche"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402G, p. 35: ancho 2,60 m; la lámina no da vías ni neumáticos; radio de la línea interior 5,87 m (rótulo «5,87 min»)"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la lámina no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. Las ruedas del semirremolque también van más afuera: con el borde en el costado, el modelo pasaría 45 mm por fuera del radio interior publicado (rótulo «5,87 min» de la lámina, en el giro en U que dibuja). Su vía se abre 46 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,60 − 0,30 + 2 × 0,046 = 2,392 m (prueba crates/steerline_engine/tests/redevu.rs)"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402G, p. 35; radio mínimo de la rueda delantera exterior 13,62 m (rótulo «13,62 min» sobre la trayectoria de las ruedas delanteras); distancia entre las dos rectas de la trayectoria del eje, «24,9»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina no da el ángulo de dirección. Se deriva de su radio mínimo de la rueda delantera exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 13,62 m, L = 5,50 m (del eje delantero al centro del eje doble del tracto) y d = 1,300 m (del centro del eje al borde exterior del neumático, en el costado de la carrocería), que da 26,235°. El centro del eje delantero gira entonces con radio L / sen δ = 12,442 m; la lámina acota 24,9 m entre las rectas de entrada y salida de la trayectoria del eje, un radio de 12,45 m. Ese radio y R juntos pondrían el borde de la rueda a 1,291 m del centro del eje, dentro del costado: se deja en el costado"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402G, p. 35: la lámina dibuja las carrocerías en planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la lámina; es la forma más ancha de la carrocería"

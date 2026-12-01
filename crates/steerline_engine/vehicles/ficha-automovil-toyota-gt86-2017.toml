@@ -1,0 +1,50 @@
+id = "ficha-automovil-toyota-gt86-2017"
+name = "Toyota GT86 2017 · aro 17 (Europa)"
+class = "Automóvil"
+max_steer = 0.5723125616316144
+silueta = "auto"
+
+[[units]]
+length = 4.240000
+width = 1.775000
+height = { metres = 1.32, basis = "published", document = "Toyota (GB) PLC, nota de prensa «The 2017 Toyota GT86 (European media launch)» (20-01-2017)", locator = "«Toyota GT86 technical specifications», «Exterior dimensions», «Overall height (mm)»: 1320" }
+front_overhang = 0.845000
+rear_overhang = 0.825000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.845000
+track = 1.520000
+tyre_width = 0.215000
+
+[units.rear_axle]
+position = 3.415000
+track = 1.540000
+tyre_width = 0.215000
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The 2017 Toyota GT86 (European media launch)» (20-01-2017)"
+locator = "«Toyota GT86 technical specifications», «Exterior dimensions»: «Overall length (mm)» 4240, «Overall width (mm)» 1775, «Wheelbase (mm)» 2570, «Track – front (mm)» 1520, «Track – rear (mm)» 1540, «Front overhang (mm)» 845 y «Rear overhang (mm)» 825"
+variant = { OtherMarket = "Europa" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The 2017 Toyota GT86 (European media launch)» (20-01-2017)"
+locator = "«Toyota GT86 technical specifications», «Wheels & tyres», «Wheel size/tyre size»: 17in alloy/215/45R17"
+variant = { OtherMarket = "Europa" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 215/45R17: 215 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The 2017 Toyota GT86 (European media launch)» (20-01-2017)"
+locator = "«Toyota GT86 technical specifications», «Steering»: radio de rueda 5,4 m («Min. turning radius – tyre (m)» 5.4)"
+variant = { OtherMarket = "Europa" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 5,4 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,4 m, L = 2,57 m, d = vía / 2 = 1,52 / 2 = 0,76 m. Resultado: 32,791094 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The 2017 Toyota GT86 (European media launch)» (20-01-2017)"
+locator = "«Toyota GT86 technical specifications», «Exterior dimensions»"
+variant = { OtherMarket = "Europa" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

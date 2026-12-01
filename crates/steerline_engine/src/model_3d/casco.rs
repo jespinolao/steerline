@@ -1,0 +1,3357 @@
+//! Cascos de chapa de los vehículos pesados: cabinas, capós, literas,
+//! parachoques, cajas, tolvas y estanques.
+//!
+//! Un casco se barre en altura. En cada nivel (z) su planta es un contorno
+//! simétrico de cinco tramos: cara delantera, esquina delantera, costado,
+//! esquina trasera y cara trasera. En el hombro esa planta es la del contorno
+//! que sigue (pasa por cada punto de la planta del vehículo); en los demás
+//! niveles los perfiles retiran las caras, angostan el costado y redondean el
+//! borde del techo. Arriba lo cierra el techo, que baja en anillos hasta un
+//! espinazo central, o queda abierto; abajo, si se pide, una tapa.
+//!
+//! Las regiones (vidrios con su burlete, puertas, parrillas, faros, huecos) se
+//! recortan sobre esa misma superficie. Cada celda se parte por el contorno
+//! de cada región, y el corte sigue los puntos del contorno que caen dentro
+//! de la celda, no una cuerda entre sus bordes: las líneas son curvas parejas
+//! con celdas grandes. Los cortes de una arista compartida salen iguales desde
+//! las dos celdas (se buscan siempre en el mismo sentido), así que la malla no
+//! tiene uniones en T. Las aristas visibles son el contorno del casco, los
+//! cambios de color, las costuras (hundidas 3 mm) y las líneas pedidas.
+
+use std::collections::{HashMap, HashSet};
+use std::f64::consts::{FRAC_PI_2, PI};
+
+use super::{
+    curves::monotone,
+    geom::{key, mix, newell},
+    Builder, Face, Point3, CREASE_DEGREES,
+};
+
+pub(super) type P2 = [f64; 2];
+
+/// Vista de una región.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum View {
+    /// (|y|, z): la cara delantera y sus esquinas.
+    Front,
+    /// (x, z): las esquinas y los costados.
+    Side,
+    /// (|y|, z): la cara trasera y sus esquinas.
+    Rear,
+    /// (x, |y|): el techo.
+    Top,
+}
+
+/// Lo que hace una región dentro de su contorno.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum Effect {
+    Paint([u8; 3]),
+    Hole,
+    Seam,
+}
+
+/// Región lista para recortar: un contorno cerrado en metros en su vista.
+#[derive(Clone, Debug)]
+pub(super) struct Field {
+    pub effect: Effect,
+    pub view: View,
+    pub poly: Vec<P2>,
+    /// Hundimiento (m) de lo que queda dentro (negativo: sobresale).
+    pub sink: f64,
+    bbox: [f64; 4],
+}
+
+impl Field {
+    pub fn new(effect: Effect, view: View, poly: Vec<P2>, sink: f64) -> Self {
+        let bbox = poly.iter().fold(
+            [
+                f64::INFINITY,
+                f64::NEG_INFINITY,
+                f64::INFINITY,
+                f64::NEG_INFINITY,
+            ],
+            |b, p| {
+                [
+                    b[0].min(p[0]),
+                    b[1].max(p[0]),
+                    b[2].min(p[1]),
+                    b[3].max(p[1]),
+                ]
+            },
+        );
+        Self {
+            effect,
+            view,
+            poly,
+            sink,
+            bbox,
+        }
+    }
+
+    pub fn bbox(&self) -> [f64; 4] {
+        self.bbox
+    }
+
+    /// El punto (en la vista) queda dentro del contorno.
+    fn contains(&self, q: P2) -> bool {
+        let b = self.bbox;
+        if q[0] < b[0] || q[0] > b[1] || q[1] < b[2] || q[1] > b[3] {
+            return false;
+        }
+        let n = self.poly.len();
+        let mut inside = false;
+        for i in 0..n {
+            let a = self.poly[i];
+            let c = self.poly[(i + 1) % n];
+            if (a[1] > q[1]) != (c[1] > q[1]) {
+                let x = a[0] + (q[1] - a[1]) * (c[0] - a[0]) / (c[1] - a[1]);
+                if q[0] < x {
+                    inside = !inside;
+                }
+            }
+        }
+        inside
+    }
+
+    /// Posición (índice de tramo más fracción) del punto más cercano del
+    /// contorno a `q`.
+    fn locate(&self, q: P2) -> f64 {
+        let n = self.poly.len();
+        let mut best = (f64::INFINITY, 0.0);
+        for i in 0..n {
+            let a = self.poly[i];
+            let c = self.poly[(i + 1) % n];
+            let (ex, ey) = (c[0] - a[0], c[1] - a[1]);
+            let len2 = ex * ex + ey * ey;
+            let t = if len2 > 0.0 {
+                (((q[0] - a[0]) * ex + (q[1] - a[1]) * ey) / len2).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            let d = (q[0] - a[0] - ex * t).hypot(q[1] - a[1] - ey * t);
+            if d < best.0 {
+                best = (d, i as f64 + t);
+            }
+        }
+        best.1
+    }
+}
+
+/// Coordenadas de un punto del lado izquierdo en la vista.
+fn view_of(view: View, p: Point3) -> P2 {
+    match view {
+        View::Front | View::Rear => [p[1].abs(), p[2]],
+        View::Side => [p[0], p[2]],
+        View::Top => [p[0], p[1].abs()],
+    }
+}
+
+/// Rectángulo de esquinas redondeadas (radio `r`, m) como contorno cerrado:
+/// cada esquina en tramos de no más de 1 cm y 15 grados.
+pub(super) fn rounded_rect(a: [f64; 2], b: [f64; 2], r: f64) -> Vec<P2> {
+    let r = r.min((a[1] - a[0]) * 0.5).min((b[1] - b[0]) * 0.5).max(0.0);
+    if r <= 1e-9 {
+        return vec![[a[0], b[0]], [a[1], b[0]], [a[1], b[1]], [a[0], b[1]]];
+    }
+    let steps = ((r * FRAC_PI_2 / 0.01).ceil() as usize).clamp(2, 6);
+    let mut out = Vec::with_capacity(4 * (steps + 1));
+    let corners = [
+        ([a[1] - r, b[0] + r], -FRAC_PI_2),
+        ([a[1] - r, b[1] - r], 0.0),
+        ([a[0] + r, b[1] - r], FRAC_PI_2),
+        ([a[0] + r, b[0] + r], PI),
+    ];
+    for (c, start) in corners {
+        for k in 0..=steps {
+            let t = start + FRAC_PI_2 * k as f64 / steps as f64;
+            out.push([c[0] + r * t.cos(), c[1] + r * t.sin()]);
+        }
+    }
+    out
+}
+
+/// El contorno desplazado `d` metros hacia fuera (por la normal media de
+/// cada punto).
+pub(super) fn grow(poly: &[P2], d: f64) -> Vec<P2> {
+    let n = poly.len();
+    let area: f64 = (0..n)
+        .map(|i| {
+            let (a, b) = (poly[i], poly[(i + 1) % n]);
+            a[0] * b[1] - a[1] * b[0]
+        })
+        .sum();
+    let ccw = if area >= 0.0 { 1.0 } else { -1.0 };
+    (0..n)
+        .map(|i| {
+            let (p, q, r) = (poly[(i + n - 1) % n], poly[i], poly[(i + 1) % n]);
+            let normal = |a: P2, b: P2| {
+                let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+                let l = dx.hypot(dy).max(1e-12);
+                [dy / l * ccw, -dx / l * ccw]
+            };
+            let (n1, n2) = (normal(p, q), normal(q, r));
+            let m = [n1[0] + n2[0], n1[1] + n2[1]];
+            let l = m[0].hypot(m[1]).max(1e-12);
+            // La normal media alarga el desplazamiento en una esquina viva.
+            let cos = (m[0] * n1[0] + m[1] * n1[1]) / l;
+            let k = d / cos.max(0.3);
+            [q[0] + m[0] / l * k, q[1] + m[1] / l * k]
+        })
+        .collect()
+}
+
+/// La parte del contorno bajo la recta z = `top` (Sutherland-Hodgman).
+pub(super) fn below(poly: &[P2], top: f64) -> Vec<P2> {
+    let n = poly.len();
+    let mut out = Vec::new();
+    for i in 0..n {
+        let (a, b) = (poly[i], poly[(i + 1) % n]);
+        let (ia, ib) = (a[1] <= top, b[1] <= top);
+        if ia {
+            out.push(a);
+        }
+        if ia != ib {
+            let t = (top - a[1]) / (b[1] - a[1]);
+            out.push([a[0] + (b[0] - a[0]) * t, top]);
+        }
+    }
+    out
+}
+
+/// Esquina en planta del medio contorno izquierdo.
+#[derive(Clone, Debug)]
+enum Corner {
+    /// Cuarto de elipse de centro `c` y semiejes `axes`, del ángulo `from`
+    /// al `to`; `marks` son los ángulos de los puntos de la planta.
+    Ellipse {
+        c: P2,
+        axes: P2,
+        from: f64,
+        to: f64,
+        marks: Vec<f64>,
+    },
+    /// Polilínea por puntos de la planta.
+    Poly(Vec<P2>),
+}
+
+impl Corner {
+    fn point(&self, p: f64) -> P2 {
+        match self {
+            Corner::Ellipse {
+                c, axes, from, to, ..
+            } => {
+                let a = from + (to - from) * p;
+                [c[0] + axes[0] * a.cos(), c[1] + axes[1] * a.sin()]
+            }
+            Corner::Poly(points) => {
+                let n = points.len();
+                if n == 1 {
+                    return points[0];
+                }
+                let s = p.clamp(0.0, 1.0) * (n - 1) as f64;
+                let k = (s.floor() as usize).min(n - 2);
+                let t = s - k as f64;
+                // Catmull-Rom uniforme entre los puntos k y k + 1.
+                let at = |i: isize| points[i.clamp(0, n as isize - 1) as usize];
+                let (p0, p1, p2, p3) = (
+                    at(k as isize - 1),
+                    at(k as isize),
+                    at(k as isize + 1),
+                    at(k as isize + 2),
+                );
+                let (t2, t3) = (t * t, t * t * t);
+                std::array::from_fn(|i| {
+                    0.5 * (2.0 * p1[i]
+                        + (p2[i] - p0[i]) * t
+                        + (2.0 * p0[i] - 5.0 * p1[i] + 4.0 * p2[i] - p3[i]) * t2
+                        + (3.0 * p1[i] - p0[i] - 3.0 * p2[i] + p3[i]) * t3)
+                })
+            }
+        }
+    }
+
+    /// Normal exterior (en planta) en `p`.
+    fn normal(&self, p: f64) -> P2 {
+        match self {
+            Corner::Ellipse { axes, from, to, .. } => {
+                let a = from + (to - from) * p;
+                let n = [a.cos() / axes[0].max(1e-9), a.sin() / axes[1].max(1e-9)];
+                let l = n[0].hypot(n[1]).max(1e-12);
+                [n[0] / l, n[1] / l]
+            }
+            Corner::Poly(_) => {
+                let (a, b) = (
+                    self.point((p - 1e-4).max(0.0)),
+                    self.point((p + 1e-4).min(1.0)),
+                );
+                let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+                let l = dx.hypot(dy).max(1e-12);
+                // El contorno izquierdo avanza en x: la normal mira a +y.
+                [dy / l, -dx / l]
+            }
+        }
+    }
+
+    /// Parámetros de las columnas: los puntos de la planta y más, con
+    /// pasos de no más de `step` radianes.
+    fn columns(&self, step: f64) -> Vec<f64> {
+        let mut out = vec![0.0, 0.5, 1.0];
+        match self {
+            Corner::Ellipse {
+                from, to, marks, ..
+            } => {
+                let span = to - from;
+                out.extend(marks.iter().map(|m| (m - from) / span));
+                let count = (span.abs() / step).ceil().max(1.0) as usize;
+                out.extend((1..count).map(|k| k as f64 / count as f64));
+            }
+            Corner::Poly(points) => {
+                let n = points.len().max(2) - 1;
+                for k in 0..=2 * n {
+                    out.push(k as f64 / (2 * n) as f64);
+                }
+            }
+        }
+        out.retain(|p| (0.0..=1.0).contains(p));
+        sorted(out, 1e-6)
+    }
+}
+
+fn sorted(mut v: Vec<f64>, tolerance: f64) -> Vec<f64> {
+    v.sort_by(f64::total_cmp);
+    v.dedup_by(|a, b| (*a - *b).abs() < tolerance);
+    v
+}
+
+/// Una esquina por sus puntos de la planta: cuarto de elipse si todos caen
+/// en el de centro (`c`) y semiejes (`axes`) que unen sus extremos.
+fn corner_of(points: &[P2], front: bool) -> Option<Corner> {
+    if points.len() < 2 {
+        return None;
+    }
+    let (first, last) = (points[0], points[points.len() - 1]);
+    let (c, axes, from, to) = if front {
+        (
+            [last[0], first[1]],
+            [last[0] - first[0], last[1] - first[1]],
+            PI,
+            FRAC_PI_2,
+        )
+    } else {
+        (
+            [first[0], last[1]],
+            [last[0] - first[0], first[1] - last[1]],
+            FRAC_PI_2,
+            0.0,
+        )
+    };
+    if points.len() >= 3 && axes[0] > 1e-6 && axes[1] > 1e-6 {
+        let on = points.iter().all(|p| {
+            let (u, v) = ((p[0] - c[0]) / axes[0], (p[1] - c[1]) / axes[1]);
+            (u * u + v * v - 1.0).abs() < 1e-6
+        });
+        if on {
+            let marks = points
+                .iter()
+                .map(|p| ((p[1] - c[1]) / axes[1]).atan2((p[0] - c[0]) / axes[0]))
+                .collect();
+            return Some(Corner::Ellipse {
+                c,
+                axes,
+                from,
+                to,
+                marks,
+            });
+        }
+    }
+    Some(Corner::Poly(points.to_vec()))
+}
+
+/// Medio contorno en planta (lado izquierdo) en el hombro.
+#[derive(Clone, Debug)]
+pub(super) struct Half {
+    /// Cara delantera: x y semiancho.
+    x0: f64,
+    y0: f64,
+    front: Option<Corner>,
+    /// Costado recto: de xs0 a xs1, con semiancho `w`.
+    xs0: f64,
+    xs1: f64,
+    w: f64,
+    rear: Option<Corner>,
+    /// Cara trasera: x y semiancho.
+    x1: f64,
+    y1: f64,
+}
+
+impl Half {
+    /// Desde el flanco izquierdo de un contorno de la planta: sus puntos con
+    /// y > 0, de adelante hacia atrás (la cara delantera va de su primer
+    /// punto al eje, la trasera de su último punto al eje).
+    pub fn from_flank(flank: &[P2]) -> Option<Self> {
+        if flank.len() < 2 {
+            return None;
+        }
+        let w = flank.iter().map(|p| p[1]).fold(0.0, f64::max);
+        let i0 = flank.iter().position(|p| p[1] >= w - 1e-9)?;
+        let i1 = flank.iter().rposition(|p| p[1] >= w - 1e-9)?;
+        let front = (i0 > 0).then(|| corner_of(&flank[..=i0], true)).flatten();
+        let rear = (i1 + 1 < flank.len())
+            .then(|| corner_of(&flank[i1..], false))
+            .flatten();
+        let (first, last) = (flank[0], flank[flank.len() - 1]);
+        Some(Self {
+            x0: first[0],
+            y0: first[1],
+            front,
+            xs0: flank[i0][0],
+            xs1: flank[i1][0],
+            w,
+            rear,
+            x1: last[0],
+            y1: last[1],
+        })
+    }
+
+    /// Rectángulo propio de `x` y semiancho `w`, con esquinas de radios
+    /// `corners` (delante y detrás).
+    pub fn rect(x: [f64; 2], w: f64, corners: [f64; 2]) -> Self {
+        let length = x[1] - x[0];
+        let rf = corners[0].clamp(0.0, w.min(length * 0.5));
+        let rr = corners[1].clamp(0.0, w.min(length * 0.5));
+        let circle = |c: P2, r: f64, from: f64, to: f64| Corner::Ellipse {
+            c,
+            axes: [r, r],
+            from,
+            to,
+            marks: Vec::new(),
+        };
+        Self {
+            x0: x[0],
+            y0: w - rf,
+            front: (rf > 1e-6).then(|| circle([x[0] + rf, w - rf], rf, PI, FRAC_PI_2)),
+            xs0: x[0] + rf,
+            xs1: x[1] - rr,
+            w,
+            rear: (rr > 1e-6).then(|| circle([x[1] - rr, w - rr], rr, FRAC_PI_2, 0.0)),
+            x1: x[1],
+            y1: w - rr,
+        }
+    }
+
+    /// Recorta el contorno al tramo `[from, to]` en x: la cara delantera
+    /// pasa a `from` y la trasera a `to`. Un extremo cortado en el costado
+    /// recto toma una esquina redonda de radio `corners[0]` delante o
+    /// `corners[1]` detrás (m).
+    pub fn clip_rounded(&self, from: f64, to: f64, corners: [f64; 2]) -> Self {
+        let mut out = self.clone();
+        // Un corte a menos de 1 mm de un extremo (una fracción redondeada en
+        // la ficha) no lo mueve: el punto de la planta queda.
+        if from > self.x0 + 0.001 {
+            out.cut_front(from);
+            let r = corners[0].min(out.w * 0.9).min((out.xs1 - out.xs0) * 0.45);
+            if out.front.is_none() && r > 1e-6 && out.xs1 > out.xs0 {
+                out.y0 = out.w - r;
+                out.xs0 = from + r;
+                out.front = Some(Corner::Ellipse {
+                    c: [from + r, out.w - r],
+                    axes: [r, r],
+                    from: PI,
+                    to: FRAC_PI_2,
+                    marks: Vec::new(),
+                });
+            }
+        }
+        if to < self.x1 - 0.001 {
+            out.cut_rear(to);
+            let r = corners[1].min(out.w * 0.9).min((out.xs1 - out.xs0) * 0.45);
+            if out.rear.is_none() && r > 1e-6 && out.xs1 > out.xs0 {
+                out.y1 = out.w - r;
+                out.xs1 = to - r;
+                out.rear = Some(Corner::Ellipse {
+                    c: [to - r, out.w - r],
+                    axes: [r, r],
+                    from: FRAC_PI_2,
+                    to: 0.0,
+                    marks: Vec::new(),
+                });
+            }
+        }
+        out
+    }
+
+    /// Semiancho del contorno en `x` y el parámetro de esquina, si cae en
+    /// ella.
+    fn find(corner: &Corner, x: f64) -> f64 {
+        let (mut lo, mut hi) = (0.0, 1.0);
+        let up = corner.point(1.0)[0] >= corner.point(0.0)[0];
+        for _ in 0..60 {
+            let mid = (lo + hi) * 0.5;
+            if (corner.point(mid)[0] < x) == up {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        (lo + hi) * 0.5
+    }
+
+    fn cut_front(&mut self, from: f64) {
+        if let Some(corner) = self.front.clone() {
+            if from < self.xs0 {
+                let p = Self::find(&corner, from);
+                let q = corner.point(p);
+                self.x0 = from;
+                self.y0 = q[1];
+                self.front = Some(sub_corner(&corner, p, 1.0));
+                return;
+            }
+        }
+        if from <= self.xs1 {
+            self.x0 = from;
+            self.y0 = self.w;
+            self.front = None;
+            self.xs0 = from;
+            return;
+        }
+        // En la esquina trasera.
+        let corner = self.rear.clone().expect("contorno con esquina trasera");
+        let p = Self::find(&corner, from);
+        let q = corner.point(p);
+        self.x0 = from;
+        self.y0 = q[1];
+        self.w = q[1];
+        self.front = None;
+        self.xs0 = from;
+        self.xs1 = from;
+        self.rear = Some(sub_corner(&corner, p, 1.0));
+    }
+
+    fn cut_rear(&mut self, to: f64) {
+        if let Some(corner) = self.rear.clone() {
+            if to > self.xs1 {
+                let p = Self::find(&corner, to);
+                let q = corner.point(p);
+                self.x1 = to;
+                self.y1 = q[1];
+                self.rear = Some(sub_corner(&corner, 0.0, p));
+                return;
+            }
+        }
+        if to >= self.xs0 {
+            self.x1 = to;
+            self.y1 = self.w;
+            self.rear = None;
+            self.xs1 = to;
+            return;
+        }
+        let corner = self.front.clone().expect("contorno con esquina delantera");
+        let p = Self::find(&corner, to);
+        let q = corner.point(p);
+        self.x1 = to;
+        self.y1 = q[1];
+        self.w = q[1];
+        self.rear = None;
+        self.xs0 = to;
+        self.xs1 = to;
+        self.front = Some(sub_corner(&corner, 0.0, p));
+    }
+}
+
+/// La parte `[a, b]` de una esquina.
+fn sub_corner(corner: &Corner, a: f64, b: f64) -> Corner {
+    match corner {
+        Corner::Ellipse {
+            c,
+            axes,
+            from,
+            to,
+            marks,
+        } => {
+            let (f, t) = (from + (to - from) * a, from + (to - from) * b);
+            let (lo, hi) = (f.min(t), f.max(t));
+            Corner::Ellipse {
+                c: *c,
+                axes: *axes,
+                from: f,
+                to: t,
+                marks: marks
+                    .iter()
+                    .copied()
+                    .filter(|m| *m > lo + 1e-9 && *m < hi - 1e-9)
+                    .collect(),
+            }
+        }
+        Corner::Poly(points) => {
+            let n = points.len() - 1;
+            let mut out = vec![corner.point(a)];
+            for (k, p) in points.iter().enumerate() {
+                let s = k as f64 / n as f64;
+                if s > a + 1e-9 && s < b - 1e-9 {
+                    out.push(*p);
+                }
+            }
+            out.push(corner.point(b));
+            Corner::Poly(out)
+        }
+    }
+}
+
+/// Tramo del contorno: el parámetro global `a` va de 0 a 5 por la cara
+/// delantera, la esquina delantera, el costado, la esquina trasera y la cara
+/// trasera.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Zone {
+    Front,
+    FrontCorner,
+    Side,
+    RearCorner,
+    Rear,
+}
+
+fn zone_of(a: f64) -> Zone {
+    if a < 1.0 {
+        Zone::Front
+    } else if a < 2.0 {
+        Zone::FrontCorner
+    } else if a < 3.0 {
+        Zone::Side
+    } else if a < 4.0 {
+        Zone::RearCorner
+    } else {
+        Zone::Rear
+    }
+}
+
+/// Casco listo para construir (todo en metros, en el croquis de la unidad).
+#[derive(Clone, Debug)]
+pub(super) struct Hull {
+    pub half: Half,
+    pub z: [f64; 2],
+    pub shoulder: f64,
+    /// Perfiles `[z, valor]`: retiro delantero y trasero (m) y semiancho
+    /// (fracción).
+    pub front: Vec<P2>,
+    pub rear: Vec<P2>,
+    pub width: Vec<P2>,
+    /// Radios del borde del techo (delante, costados, detrás) y de la base.
+    pub round: [f64; 3],
+    pub round_bottom: f64,
+    pub crown: f64,
+    pub open: bool,
+    pub floor: bool,
+    pub edges: bool,
+    /// Líneas horizontales (z, m).
+    pub lines: Vec<f64>,
+    pub paint: [u8; 3],
+    /// Color del burlete de los vidrios y de los forros de los pasos.
+    pub trim: [u8; 3],
+    pub fields: Vec<Field>,
+    /// Pasos de rueda: (centro en x, radio del neumático, radio del paso,
+    /// cara interior del neumático en y).
+    pub arches: Vec<(f64, f64, f64, f64)>,
+    /// Paso máximo (m) entre columnas y entre niveles.
+    pub spacing: f64,
+    /// Paso máximo (radianes) en las esquinas.
+    pub corner_step: f64,
+    /// Desplazamiento lateral (m) del casco entero: uno fuera del eje.
+    pub offset: f64,
+    /// Costuras verticales en los costados (x, m): los paneles de una caja.
+    pub seams: Vec<f64>,
+}
+
+impl Hull {
+    pub fn new(half: Half, z: [f64; 2], paint: [u8; 3], trim: [u8; 3]) -> Self {
+        Self {
+            half,
+            z,
+            shoulder: z[0],
+            front: Vec::new(),
+            rear: Vec::new(),
+            width: Vec::new(),
+            round: [0.0; 3],
+            round_bottom: 0.0,
+            crown: 0.0,
+            open: false,
+            floor: false,
+            edges: true,
+            lines: Vec::new(),
+            paint,
+            trim,
+            fields: Vec::new(),
+            arches: Vec::new(),
+            spacing: 0.5,
+            corner_step: 15f64.to_radians(),
+            offset: 0.0,
+            seams: Vec::new(),
+        }
+    }
+
+    /// Cumbre de las paredes: donde empieza el techo (bajo el bombeo).
+    fn wall_top(&self) -> f64 {
+        self.z[1] - self.crown
+    }
+
+    fn profile(points: &[P2], z: f64, default: f64) -> f64 {
+        if points.is_empty() {
+            default
+        } else {
+            monotone(points, z)
+        }
+    }
+
+    /// Hundimiento del borde redondeado de radio `r` a la altura `z`.
+    fn inset(&self, r: f64, z: f64) -> f64 {
+        let mut i = 0.0;
+        let top = self.wall_top();
+        if r > 1e-9 && z > top - r {
+            let d = (z - (top - r)).min(r);
+            i += r - (r * r - d * d).max(0.0).sqrt();
+        }
+        let rb = self.round_bottom;
+        if rb > 1e-9 && z < self.z[0] + rb {
+            let d = (self.z[0] + rb - z).min(rb);
+            i += rb - (rb * rb - d * d).max(0.0).sqrt();
+        }
+        i
+    }
+
+    /// Punto del casco en el parámetro `a` y la altura `z` (lado izquierdo).
+    /// Los retiros desplazan las caras y sus esquinas; el borde redondeado
+    /// del techo (y de la base) mete cada cara hacia dentro, y una esquina de
+    /// elipse se achica en sus semiejes (el contorno interior de un
+    /// rectángulo redondeado: nunca se pliega).
+    fn at(&self, a: f64, z: f64) -> Point3 {
+        let h = &self.half;
+        let df = Self::profile(&self.front, z, 0.0).max(0.0);
+        let dr = Self::profile(&self.rear, z, 0.0).max(0.0);
+        let s = Self::profile(&self.width, z, 1.0).clamp(0.0, 1.0);
+        let [rf, rs, rr] = self.round;
+        let (i_f, i_s, i_r) = (self.inset(rf, z), self.inset(rs, z), self.inset(rr, z));
+        let p = match zone_of(a) {
+            Zone::Front => [h.x0 + df + i_f, a * h.y0 * s],
+            Zone::FrontCorner => match &h.front {
+                Some(Corner::Ellipse {
+                    c, axes, from, to, ..
+                }) => {
+                    let t = from + (to - from) * (a - 1.0);
+                    let (ax, ay) = ((axes[0] - i_f).max(0.002), (axes[1] * s - i_s).max(0.002));
+                    [c[0] + df + ax * t.cos(), c[1] * s + ay * t.sin()]
+                }
+                Some(corner) => self.offset_point(corner, a - 1.0, df, s, z),
+                None => [h.xs0 + df, h.w * s - i_s],
+            },
+            Zone::Side => {
+                let t = a - 2.0;
+                [h.xs0 + df + (h.xs1 - dr - h.xs0 - df) * t, h.w * s - i_s]
+            }
+            Zone::RearCorner => match &h.rear {
+                Some(Corner::Ellipse {
+                    c, axes, from, to, ..
+                }) => {
+                    let t = from + (to - from) * (a - 3.0);
+                    let (ax, ay) = ((axes[0] - i_r).max(0.002), (axes[1] * s - i_s).max(0.002));
+                    [c[0] - dr + ax * t.cos(), c[1] * s + ay * t.sin()]
+                }
+                Some(corner) => self.offset_point(corner, a - 3.0, -dr, s, z),
+                None => [h.xs1 - dr, h.w * s - i_s],
+            },
+            Zone::Rear => [h.x1 - dr - i_r, (5.0 - a).max(0.0) * h.y1 * s],
+        };
+        [p[0], p[1].max(0.0), z]
+    }
+
+    /// Punto de una esquina de polilínea: corrida `shift` en x, con el
+    /// semiancho por `s` y metida hacia dentro por su normal.
+    fn offset_point(&self, corner: &Corner, p: f64, shift: f64, s: f64, z: f64) -> P2 {
+        let q = corner.point(p);
+        let n = corner.normal(p);
+        let [rf, rs, rr] = self.round;
+        let r = rf * n[0].min(0.0).powi(2) + rs * n[1].powi(2) + rr * n[0].max(0.0).powi(2);
+        let i = self.inset(r, z);
+        [q[0] + shift - i * n[0], q[1] * s - i * n[1]]
+    }
+
+    /// Niveles de las paredes, de la base a la cumbre de las paredes.
+    fn levels(&self) -> Vec<f64> {
+        let (z0, z1) = (self.z[0], self.wall_top());
+        let shoulder = self.shoulder.clamp(z0, z1);
+        let hard = [z0, z1, shoulder];
+        let mut zs: Vec<f64> = hard.to_vec();
+        for curve in [&self.front, &self.rear, &self.width] {
+            zs.extend(curve.iter().map(|q| q[0]));
+        }
+        zs.extend(&self.lines);
+        for &z in &self.lines {
+            zs.extend([z - GROOVE_STRIP, z + GROOVE_STRIP]);
+        }
+        for r in self.round.iter().copied() {
+            if r > 1e-9 {
+                for k in 0..=4 {
+                    let t = FRAC_PI_2 * k as f64 / 4.0;
+                    zs.push(z1 - r * (1.0 - t.sin()));
+                }
+            }
+        }
+        let rb = self.round_bottom;
+        if rb > 1e-9 {
+            for k in 0..=4 {
+                let t = FRAC_PI_2 * k as f64 / 4.0;
+                zs.push(z0 + rb * (1.0 - t.sin()));
+            }
+        }
+        zs.retain(|z| (z0..=z1).contains(z));
+        // Niveles a menos de 8 mm se funden; los extremos y el hombro quedan.
+        zs.sort_by(f64::total_cmp);
+        let mut kept: Vec<f64> = Vec::new();
+        for z in zs {
+            let is_hard = hard.contains(&z);
+            match kept.last() {
+                Some(&last) if z - last < 0.008 => {
+                    if is_hard && !hard.contains(&last) {
+                        kept.pop();
+                        kept.push(z);
+                    }
+                }
+                _ => kept.push(z),
+            }
+        }
+        let mut zs = kept;
+        // Relleno parejo.
+        let mut filled = vec![zs[0]];
+        for w in zs.windows(2) {
+            let steps = ((w[1] - w[0]) / self.spacing).ceil().max(1.0) as usize;
+            for k in 1..steps {
+                filled.push(w[0] + (w[1] - w[0]) * k as f64 / steps as f64);
+            }
+            filled.push(w[1]);
+        }
+        zs = filled;
+        // Cada región necesita un nodo de la malla dentro (si no, una arista
+        // con sus dos puntas fuera no la ve): un nivel por su medio si
+        // ninguno cae en su alto.
+        let mut extra: Vec<f64> = Vec::new();
+        for f in self.fields.iter().filter(|f| f.view != View::Top) {
+            let (lo, hi) = (f.bbox[2].max(z0), f.bbox[3].min(z1));
+            if hi > lo && !zs.iter().any(|&z| z > lo && z < hi) {
+                extra.push((lo + hi) * 0.5);
+            }
+        }
+        if !extra.is_empty() {
+            zs.extend(extra);
+            zs.sort_by(f64::total_cmp);
+            zs.dedup_by(|a, b| (*a - *b).abs() < 1e-9);
+        }
+        // Más niveles donde la forma se curva entre dos de ellos.
+        let probes = [0.0, 0.5, 1.5, 2.5, 3.5, 4.0];
+        for _ in 0..4 {
+            let mut refined = vec![zs[0]];
+            for w in zs.windows(2) {
+                let (a, b) = (w[0], w[1]);
+                let m = (a + b) * 0.5;
+                let off = probes
+                    .iter()
+                    .map(|&p| {
+                        let (pa, pb, pm) = (self.at(p, a), self.at(p, b), self.at(p, m));
+                        (0..2)
+                            .map(|i| (pm[i] - (pa[i] + pb[i]) * 0.5).abs())
+                            .fold(0.0, f64::max)
+                    })
+                    .fold(0.0, f64::max);
+                if off > 0.003 && b - a > 0.012 {
+                    refined.push(m);
+                }
+                refined.push(b);
+            }
+            if refined.len() == zs.len() {
+                break;
+            }
+            zs = refined;
+        }
+        zs
+    }
+
+    /// Columnas (parámetro global `a`) de medio contorno y cuáles son fijas
+    /// (bordes de los tramos, puntos de la planta y líneas de las esquinas).
+    fn columns(&self) -> Vec<f64> {
+        let h = &self.half;
+        let mut hard: Vec<f64> = vec![0.0, 1.0, 2.0, 3.0, 4.0, 5.0];
+        let mut soft: Vec<f64> = Vec::new();
+        let fill = |from: f64, to: f64, length: f64, cols: &mut Vec<f64>| {
+            let steps = (length / self.spacing).ceil().max(1.0) as usize;
+            for k in 1..steps {
+                cols.push(from + (to - from) * k as f64 / steps as f64);
+            }
+        };
+        fill(0.0, 1.0, h.y0, &mut soft);
+        fill(2.0, 3.0, h.xs1 - h.xs0, &mut soft);
+        fill(4.0, 5.0, h.y1, &mut soft);
+        for (corner, base) in [(&h.front, 1.0), (&h.rear, 3.0)] {
+            if let Some(c) = corner {
+                hard.push(base + 0.5);
+                if let Corner::Ellipse {
+                    from, to, marks, ..
+                } = c
+                {
+                    hard.extend(marks.iter().map(|m| base + (m - from) / (to - from)));
+                } else if let Corner::Poly(points) = c {
+                    let n = points.len().max(2) - 1;
+                    hard.extend((0..=n).map(|k| base + k as f64 / n as f64));
+                }
+                soft.extend(c.columns(self.corner_step).iter().map(|p| base + p));
+            }
+        }
+        hard.extend(self.seam_columns());
+        let strips: Vec<f64> = self
+            .seams
+            .iter()
+            .flat_map(|&x| [x - GROOVE_STRIP, x + GROOVE_STRIP])
+            .collect();
+        hard.extend(self.side_columns(&strips));
+        hard.retain(|a| (0.0..=5.0).contains(a));
+        soft.retain(|a| (0.0..=5.0).contains(a));
+        let hard = sorted(hard, 1e-12);
+        let mut all: Vec<(f64, bool)> = hard
+            .iter()
+            .map(|&a| (a, true))
+            .chain(soft.into_iter().map(|a| (a, false)))
+            .collect();
+        all.sort_by(|a, b| a.0.total_cmp(&b.0));
+        // Una columna libre a menos de 1 cm de otra se omite.
+        let at = |a: f64| self.at(a, self.shoulder);
+        let near = |a: f64, b: f64| {
+            let (p, q) = (at(a), at(b));
+            (p[0] - q[0]).hypot(p[1] - q[1]) < 0.01
+        };
+        let mut kept: Vec<f64> = Vec::new();
+        for (a, fixed) in all {
+            if kept.last().is_some_and(|&last| (last - a).abs() < 1e-12) {
+                continue;
+            }
+            if !fixed {
+                let close_before = kept.last().is_some_and(|&last| near(last, a));
+                let close_after = hard.iter().find(|&&b| b > a).is_some_and(|&b| near(a, b));
+                if close_before || close_after {
+                    continue;
+                }
+            }
+            kept.push(a);
+        }
+        // Cada región necesita una columna dentro de su ancho (en la cara,
+        // |y|; en el costado, x): si ninguna cae en él, una por su medio.
+        let mut extra: Vec<f64> = Vec::new();
+        for f in &self.fields {
+            let (lo, hi) = (f.bbox[0].max(0.0), f.bbox[1]);
+            let mid = (lo + hi) * 0.5;
+            // El tramo de la vista y la columna de su medio.
+            let (zone, at_mid): ([f64; 2], Option<f64>) = match f.view {
+                View::Front => ([0.0, 1.0], (h.y0 > 1e-9 && mid < h.y0).then(|| mid / h.y0)),
+                View::Rear => (
+                    [4.0, 5.0],
+                    (h.y1 > 1e-9 && mid < h.y1).then(|| 5.0 - mid / h.y1),
+                ),
+                View::Side => (
+                    [2.0, 3.0],
+                    (h.xs1 - h.xs0 > 1e-9 && mid > h.xs0 && mid < h.xs1)
+                        .then(|| 2.0 + (mid - h.xs0) / (h.xs1 - h.xs0)),
+                ),
+                View::Top => continue,
+            };
+            let coordinate = |a: f64| {
+                let p = self.at(a, self.shoulder);
+                if f.view == View::Side {
+                    p[0]
+                } else {
+                    p[1]
+                }
+            };
+            let covered = kept.iter().any(|&a| {
+                (zone[0]..=zone[1]).contains(&a) && coordinate(a) > lo && coordinate(a) < hi
+            });
+            if !covered {
+                extra.extend(at_mid);
+            }
+        }
+        if !extra.is_empty() {
+            kept.extend(extra);
+            kept.sort_by(f64::total_cmp);
+            kept.dedup_by(|a, b| (*a - *b).abs() < 1e-12);
+        }
+        kept
+    }
+
+    /// Columnas de las costuras verticales (en el costado recto).
+    fn seam_columns(&self) -> Vec<f64> {
+        self.side_columns(&self.seams)
+    }
+
+    /// Columnas del costado recto en estas x.
+    fn side_columns(&self, xs: &[f64]) -> Vec<f64> {
+        let h = &self.half;
+        xs.iter()
+            .filter(|&&x| h.xs1 - h.xs0 > 1e-9 && x > h.xs0 + 1e-6 && x < h.xs1 - 1e-6)
+            .map(|&x| 2.0 + (x - h.xs0) / (h.xs1 - h.xs0))
+            .collect()
+    }
+
+    /// Las celdas del casco (lado izquierdo), sus niveles y los polígonos
+    /// interiores del techo y de la tapa (con `true` el del techo).
+    #[allow(clippy::type_complexity)]
+    fn cells(&self) -> (Vec<f64>, Vec<Cell>, Vec<(Vec<Point3>, bool)>) {
+        let cols = self.columns();
+        let levels = self.levels();
+        let top = levels.len() - 1;
+        let lines: HashSet<usize> = self
+            .lines
+            .iter()
+            .filter_map(|z| levels.iter().position(|l| (l - z).abs() < 0.005))
+            .collect();
+        let corner_line = |a: f64| self.edges && (a == 1.5 || a == 3.5);
+        let seam_cols = self.seam_columns();
+        let seam = |a: f64| seam_cols.iter().any(|s| (s - a).abs() < 1e-12);
+        let mut cells: Vec<Cell> = Vec::new();
+        // Paredes.
+        for i in 0..top {
+            for j in 0..cols.len() - 1 {
+                let (a0, a1) = (cols[j], cols[j + 1]);
+                let c = [
+                    self.at(a0, levels[i]),
+                    self.at(a1, levels[i]),
+                    self.at(a1, levels[i + 1]),
+                    self.at(a0, levels[i + 1]),
+                ];
+                let mut e = [PLAIN; 4];
+                if lines.contains(&i) && i > 0 {
+                    e[0] = GROOVE;
+                }
+                if lines.contains(&(i + 1)) && i + 1 < top {
+                    e[2] = GROOVE;
+                }
+                if corner_line(a1) {
+                    e[1] = LINE;
+                }
+                if corner_line(a0) {
+                    e[3] = LINE;
+                }
+                if seam(a1) {
+                    e[1] = GROOVE;
+                }
+                if seam(a0) {
+                    e[3] = GROOVE;
+                }
+                if i + 1 == top && self.edges && !self.open {
+                    e[2] = LINE;
+                }
+                if i == 0 && self.edges && self.floor {
+                    e[0] = LINE;
+                }
+                cells.push(Cell {
+                    c,
+                    e,
+                    zone: zone_of((a0 + a1) * 0.5),
+                    roof: false,
+                    group: WALL,
+                });
+            }
+        }
+        // Techo y tapa inferior: dos anillos hacia el espinazo y, dentro,
+        // un polígono plano (sin abanicos degenerados en el centro).
+        let caps: Vec<(f64, bool)> = [(levels[top], !self.open), (levels[0], self.floor)]
+            .into_iter()
+            .filter(|c| c.1)
+            .collect();
+        let mut inner_caps: Vec<(Vec<Point3>, bool)> = Vec::new();
+        for (z, _) in caps {
+            let roof = z > levels[0];
+            let ring: Vec<Point3> = cols.iter().map(|&a| self.at(a, z)).collect();
+            let (xf, xr) = (ring[0][0], ring[ring.len() - 1][0]);
+            let w = ring.iter().map(|p| p[1]).fold(0.0, f64::max).max(1e-3);
+            let mid = (xf + xr) * 0.5;
+            let (xa, xb) = ((xf + w).min(mid), (xr - w).max(mid));
+            let spine = |k: usize, p: Point3| -> [f64; 2] {
+                match zone_of(cols[k]) {
+                    Zone::Front => [xa, 0.0],
+                    Zone::Rear => [xb, 0.0],
+                    _ => [p[0].clamp(xa, xb), 0.0],
+                }
+            };
+            // El bombeo llega entero al polígono interior (la cumbre).
+            let lift = |t: f64| {
+                let s = (t / 0.6).min(1.0);
+                if roof {
+                    self.crown * (1.0 - (1.0 - s) * (1.0 - s))
+                } else {
+                    0.0
+                }
+            };
+            let ring_at = |t: f64| -> Vec<Point3> {
+                ring.iter()
+                    .enumerate()
+                    .map(|(k, &p)| {
+                        let s = spine(k, p);
+                        [p[0] + (s[0] - p[0]) * t, p[1] * (1.0 - t), z + lift(t)]
+                    })
+                    .collect()
+            };
+            let steps = [0.0, 0.3, 0.6];
+            for r in 0..steps.len() - 1 {
+                let (lo, hi) = (ring_at(steps[r]), ring_at(steps[r + 1]));
+                for j in 0..cols.len() - 1 {
+                    let c = if roof {
+                        [lo[j], lo[j + 1], hi[j + 1], hi[j]]
+                    } else {
+                        [lo[j], hi[j], hi[j + 1], lo[j + 1]]
+                    };
+                    let mut e = [PLAIN; 4];
+                    if r == 0 && self.edges {
+                        e[if roof { 0 } else { 3 }] = LINE;
+                    }
+                    cells.push(Cell {
+                        c,
+                        e,
+                        zone: zone_of((cols[j] + cols[j + 1]) * 0.5),
+                        roof,
+                        group: if roof { WALL } else { FLOOR },
+                    });
+                }
+            }
+            // El polígono interior: el lado izquierdo de adelante hacia
+            // atrás y el derecho de vuelta (giro horario visto desde arriba).
+            let last = ring_at(steps[steps.len() - 1]);
+            let mut polygon: Vec<Point3> = last.clone();
+            polygon.extend(
+                last.iter()
+                    .rev()
+                    .skip(1)
+                    .take(last.len().saturating_sub(2))
+                    .map(|p| [p[0], -p[1] + 0.0, p[2]]),
+            );
+            inner_caps.push((polygon, roof));
+        }
+        (levels, cells, inner_caps)
+    }
+
+    /// Construye el casco en `b`.
+    pub fn build(&self, b: &mut Builder) {
+        #[cfg(test)]
+        tests::record(self);
+        let (levels, cells, inner_caps) = self.cells();
+        // Recorte por las regiones.
+        let mut pieces: Vec<Piece> = Vec::new();
+        for cell in &cells {
+            cut(&self.fields, cell, self.paint, &mut pieces);
+        }
+        // Ambos lados.
+        let mut all: Vec<Piece> = Vec::with_capacity(pieces.len() * 2);
+        for p in &pieces {
+            all.extend(sides(p));
+        }
+        let before = sink_pieces(&mut all);
+        let shift = |p: Point3| [p[0], p[1] + self.offset, p[2]];
+        for (p, original) in all.iter().zip(&before) {
+            let Some(rgb) = p.paint else { continue };
+            let lines: Vec<bool> = p.e.iter().map(|&e| e != PLAIN).collect();
+            let v: Vec<Point3> = p.v.iter().map(|&q| shift(q)).collect();
+            let plan = || {
+                original
+                    .as_ref()
+                    .unwrap_or(&p.v)
+                    .iter()
+                    .map(|&q| shift(q))
+                    .collect()
+            };
+            emit_piece(b, rgb, &v, &plan, &lines, p.group);
+        }
+        for (polygon, roof) in &inner_caps {
+            let mut v: Vec<Point3> = polygon.iter().map(|&q| shift(q)).collect();
+            if *roof {
+                v.reverse();
+            }
+            let group = if *roof { WALL } else { FLOOR };
+            emit(b, self.paint, &v, &vec![false; v.len()], group);
+        }
+        // Forros oscuros tras los pasos de rueda (sin aristas visibles): de
+        // la base del casco al arco, un poco mayores que el paso.
+        for &(x, radius, r, y) in &self.arches {
+            let floor = levels[0];
+            let steps = 24;
+            let mut outline: Vec<Point3> = Vec::new();
+            for k in 0..=steps {
+                let t = PI * (1.0 - k as f64 / steps as f64);
+                let z = radius + (r + 0.02) * t.sin();
+                if z >= floor {
+                    outline.push([x + (r + 0.02) * t.cos(), y, z]);
+                }
+            }
+            if outline.len() >= 3 {
+                // Del frente a la cola por arriba: normal hacia +y.
+                let left: Vec<Point3> = outline.iter().map(|&p| shift(p)).collect();
+                let mut right: Vec<Point3> =
+                    outline.iter().map(|p| shift([p[0], -p[1], p[2]])).collect();
+                right.reverse();
+                b.hidden_polygon(self.trim, &left, ARCH);
+                b.hidden_polygon(self.trim, &right, ARCH);
+            }
+        }
+    }
+}
+
+/// Grupos de suavizado del casco.
+const WALL: u32 = 11;
+const FLOOR: u32 = 12;
+const ARCH: u32 = 13;
+
+/// Clases de arista: común, línea visible y costura (hundida).
+const PLAIN: u8 = 0;
+const LINE: u8 = 1;
+const GROOVE: u8 = 2;
+
+/// Celda del casco (lado izquierdo): cuatro esquinas en el orden de los
+/// parámetros (normal hacia dentro), la clase de sus aristas y su tramo.
+struct Cell {
+    c: [Point3; 4],
+    e: [u8; 4],
+    zone: Zone,
+    roof: bool,
+    group: u32,
+}
+
+impl Cell {
+    /// Punto del cuadrilátero bilineal en (s, t).
+    fn bilinear(&self, s: f64, t: f64) -> Point3 {
+        let [c00, c10, c11, c01] = self.c;
+        std::array::from_fn(|i| {
+            let lo = c00[i] + (c10[i] - c00[i]) * s;
+            let hi = c01[i] + (c11[i] - c01[i]) * s;
+            lo + (hi - lo) * t
+        })
+    }
+
+    /// (s, t) del punto de la celda que se ve en `q` desde `view`, si cae
+    /// dentro de ella (a más de `MARGIN` de su borde).
+    fn inverse(&self, view: View, q: P2) -> Option<(f64, f64)> {
+        let (s, t) = self.solve(view, q)?;
+        let inner = MARGIN..=1.0 - MARGIN;
+        (inner.contains(&s) && inner.contains(&t)).then_some((s, t))
+    }
+
+    /// (s, t) del punto del cuadrilátero bilineal que se ve en `q` desde
+    /// `view` (Newton sobre el mapa bilineal), dentro o fuera de la celda.
+    fn solve(&self, view: View, q: P2) -> Option<(f64, f64)> {
+        let v: [P2; 4] = self.c.map(|p| view_of(view, p));
+        let [v00, v10, v11, v01] = v;
+        let (mut s, mut t) = (0.5, 0.5);
+        for _ in 0..12 {
+            let f: P2 = std::array::from_fn(|i| {
+                let lo = v00[i] + (v10[i] - v00[i]) * s;
+                let hi = v01[i] + (v11[i] - v01[i]) * s;
+                lo + (hi - lo) * t - q[i]
+            });
+            let ds: P2 = std::array::from_fn(|i| {
+                (v10[i] - v00[i]) + (v11[i] - v10[i] - v01[i] + v00[i]) * t
+            });
+            let dt: P2 = std::array::from_fn(|i| {
+                (v01[i] - v00[i]) + (v11[i] - v10[i] - v01[i] + v00[i]) * s
+            });
+            let det = ds[0] * dt[1] - ds[1] * dt[0];
+            if det.abs() < 1e-14 {
+                return None;
+            }
+            let step_s = (f[0] * dt[1] - f[1] * dt[0]) / det;
+            let step_t = (ds[0] * f[1] - ds[1] * f[0]) / det;
+            s = (s - step_s).clamp(-1.0, 2.0);
+            t = (t - step_t).clamp(-1.0, 2.0);
+            if step_s.abs() < 1e-12 && step_t.abs() < 1e-12 {
+                break;
+            }
+        }
+        Some((s, t))
+    }
+
+    fn applies(&self, view: View) -> bool {
+        if self.roof {
+            return view == View::Top;
+        }
+        match view {
+            View::Front => matches!(self.zone, Zone::Front | Zone::FrontCorner),
+            View::Side => matches!(self.zone, Zone::FrontCorner | Zone::Side | Zone::RearCorner),
+            View::Rear => matches!(self.zone, Zone::Rear | Zone::RearCorner),
+            View::Top => false,
+        }
+    }
+}
+
+/// Trozo de superficie de un color (o hueco, sin color).
+#[derive(Clone, Debug)]
+struct Piece {
+    v: Vec<Point3>,
+    e: Vec<u8>,
+    paint: Option<[u8; 3]>,
+    sink: f64,
+    group: u32,
+}
+
+/// El trozo de una celda en el lado izquierdo y su reflejo en el derecho,
+/// ambos con la normal hacia fuera.
+fn sides(p: &Piece) -> [Piece; 2] {
+    // Las celdas giran con la normal hacia dentro en el lado izquierdo: se
+    // invierten. Al invertir, la arista que salía del punto k sale del que
+    // la cerraba.
+    let mut left = p.clone();
+    left.v.reverse();
+    left.e.reverse();
+    left.e.rotate_left(1);
+    // El reflejo invierte el giro: el lado derecho queda hacia fuera.
+    let mut right = p.clone();
+    for v in &mut right.v {
+        v[1] = -v[1] + 0.0;
+    }
+    [left, right]
+}
+
+/// Orden fijo de dos puntos, para que un corte salga igual desde las dos
+/// celdas que comparten la arista.
+fn before(a: &Point3, b: &Point3) -> bool {
+    for i in 0..3 {
+        match a[i].total_cmp(&b[i]) {
+            std::cmp::Ordering::Less => return true,
+            std::cmp::Ordering::Greater => return false,
+            std::cmp::Ordering::Equal => {}
+        }
+    }
+    true
+}
+
+/// Donde la arista `a`–`b` cruza el contorno (bisección, en un sentido fijo).
+fn crossing(a: Point3, b: Point3, field: &Field) -> Point3 {
+    let (p, q) = if before(&a, &b) { (a, b) } else { (b, a) };
+    let inside_p = field.contains(view_of(field.view, p));
+    let (mut lo, mut hi) = (0.0, 1.0);
+    for _ in 0..40 {
+        let mid = (lo + hi) * 0.5;
+        if field.contains(view_of(field.view, mix(p, q, mid))) == inside_p {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    mix(p, q, (lo + hi) * 0.5)
+}
+
+/// Índices de los puntos del contorno (de `n`) estrictamente entre las
+/// posiciones `s0` y `s1`, avanzando (`forward`) o retrocediendo.
+fn between(n: usize, s0: f64, s1: f64, forward: bool) -> Vec<usize> {
+    let size = n as f64;
+    let mut out = Vec::new();
+    if forward {
+        let mut k = (s0.floor() as usize + 1) % n;
+        let total = (s1 - s0).rem_euclid(size);
+        let mut d = (k as f64 - s0).rem_euclid(size);
+        while d < total - 1e-9 && out.len() < n {
+            out.push(k);
+            k = (k + 1) % n;
+            d += 1.0;
+        }
+    } else {
+        let mut k = if s0.fract() > 1e-12 {
+            s0.floor() as usize % n
+        } else {
+            (s0 as usize + n - 1) % n
+        };
+        let total = (s0 - s1).rem_euclid(size);
+        let mut d = (s0 - k as f64).rem_euclid(size);
+        while d < total - 1e-9 && out.len() < n {
+            out.push(k);
+            k = (k + n - 1) % n;
+            d += 1.0;
+        }
+    }
+    out
+}
+
+/// Desvío (m) bajo el que un corte sigue el contorno (más fino no se ve).
+const FAITHFUL: f64 = 1e-4;
+/// Fracción de la celda junto a su borde: un punto ahí cae en el borde.
+const MARGIN: f64 = 1e-4;
+
+/// Parte el trozo por el contorno: (dentro, fuera). El corte sigue el
+/// contorno dentro de la celda: cada corte con una arista del trozo se une
+/// con el siguiente a lo largo del contorno por los puntos de este que caen
+/// en la celda (varias pasadas del contorno por la celda incluidas).
+///
+/// Los cortes salen de los puntos del trozo que cambian de lado y sus
+/// parejas, de los tramos del contorno que caen en la celda. Eso basta con
+/// el trozo igual a la celda y el contorno lejos de su borde. Si no (dos
+/// contornos en una celda, un tramo que entra y sale por una misma arista,
+/// un punto del contorno en el borde de la celda) y el resultado no sigue
+/// el contorno, se corta de nuevo de forma exacta (`exact`).
+fn clip(piece: &Piece, field: &Field, cell: &Cell, chord: u8) -> (Vec<Piece>, Vec<Piece>) {
+    let n = piece.v.len();
+    let inside: Vec<bool> = piece
+        .v
+        .iter()
+        .map(|p| field.contains(view_of(field.view, *p)))
+        .collect();
+    let edges: Vec<usize> = (0..n)
+        .filter(|&i| inside[i] != inside[(i + 1) % n])
+        .collect();
+    // La tapa inferior se ve de canto en la vista de una región: queda como
+    // estaba.
+    let shape: Vec<P2> = piece.v.iter().map(|p| view_of(field.view, *p)).collect();
+    let corners = cell.c.map(|p| view_of(field.view, p));
+    let span = (0..4)
+        .map(|k| {
+            let (a, b) = (corners[k], corners[(k + 1) % 4]);
+            (b[0] - a[0]).hypot(b[1] - a[1])
+        })
+        .fold(0.0, f64::max);
+    let flat = area2(&corners).abs() <= 1e-9 * span * span;
+    // Un tramo que entra y sale por una misma arista no cambia el lado de
+    // sus puntas: sus cruces no salen de ellas.
+    let hidden = !flat
+        && (0..n).any(|i| {
+            let j = (i + 1) % n;
+            changes(piece.v[i], piece.v[j], field) > usize::from(inside[i] != inside[j])
+        });
+    if hidden {
+        if let Some(out) = exact(piece, field, cell, chord, &inside) {
+            #[cfg(test)]
+            tests::note_exact();
+            return out;
+        }
+    }
+    if edges.is_empty() {
+        return if inside[0] {
+            (vec![piece.clone()], Vec::new())
+        } else {
+            (Vec::new(), vec![piece.clone()])
+        };
+    }
+    let m = edges.len();
+    let cuts: Vec<Point3> = edges
+        .iter()
+        .map(|&i| crossing(piece.v[i], piece.v[(i + 1) % n], field))
+        .collect();
+    let along: Vec<f64> = cuts
+        .iter()
+        .map(|c| field.locate(view_of(field.view, *c)))
+        .collect();
+    // Pares de cortes unidos por el contorno dentro de la celda.
+    let count = field.poly.len();
+    let mut order: Vec<usize> = (0..m).collect();
+    order.sort_by(|&a, &b| along[a].total_cmp(&along[b]));
+    let arc = |a: usize, b: usize| -> Option<Vec<Point3>> {
+        let points = between(count, along[a], along[b], true);
+        let mapped: Option<Vec<Point3>> = points
+            .iter()
+            .map(|&k| {
+                cell.inverse(field.view, field.poly[k])
+                    .map(|(s, t)| cell.bilinear(s, t))
+            })
+            .collect();
+        let mapped = mapped?;
+        // El tramo entre los cortes debe caer en la celda.
+        let span = (along[b] - along[a]).rem_euclid(count as f64);
+        let mid = (along[a] + span * 0.5).rem_euclid(count as f64);
+        let k = mid.floor() as usize % count;
+        let (p, q) = (field.poly[k], field.poly[(k + 1) % count]);
+        let t = mid - mid.floor();
+        let probe = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+        cell.inverse(field.view, probe)?;
+        Some(mapped)
+    };
+    let mut partner = vec![usize::MAX; m];
+    let mut paths: Vec<Vec<Point3>> = vec![Vec::new(); m];
+    let mut pairs: Vec<(usize, usize)> = Vec::new();
+    let mut paired = false;
+    if m.is_multiple_of(2) {
+        for shift in [0, 1] {
+            partner.iter_mut().for_each(|p| *p = usize::MAX);
+            pairs.clear();
+            let mut ok = true;
+            for k in (0..m).step_by(2) {
+                let (a, b) = (order[(k + shift) % m], order[(k + 1 + shift) % m]);
+                match arc(a, b) {
+                    Some(points) => {
+                        partner[a] = b;
+                        partner[b] = a;
+                        let mut back = points.clone();
+                        back.reverse();
+                        paths[a] = points;
+                        paths[b] = back;
+                        pairs.push((a, b));
+                    }
+                    None => {
+                        ok = false;
+                        break;
+                    }
+                }
+            }
+            if ok {
+                paired = true;
+                break;
+            }
+        }
+    }
+    // Que un tramo caiga en la celda no dice que caiga en el trozo (otro
+    // contorno pudo partir la celda antes), y una cuerda solo sirve donde
+    // el contorno va recto: si no, el corte exacto.
+    let faithful = flat
+        || if paired {
+            pairs
+                .iter()
+                .all(|&(a, b)| !leaves(&shape, &field.poly, along[a], along[b]))
+        } else {
+            m == 2
+                && follows(
+                    &shape,
+                    &field.poly,
+                    [view_of(field.view, cuts[0]), view_of(field.view, cuts[1])],
+                    [along[0], along[1]],
+                )
+        };
+    if !faithful {
+        if let Some(out) = exact(piece, field, cell, chord, &inside) {
+            #[cfg(test)]
+            tests::note_exact();
+            return out;
+        }
+    }
+    if !paired {
+        // Sin un camino claro por la celda: cuerdas entre los cortes.
+        let (mut iv, mut ie, mut ov, mut oe) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        let mut k = 0;
+        for i in 0..n {
+            let j = (i + 1) % n;
+            if inside[i] {
+                iv.push(piece.v[i]);
+                ie.push(piece.e[i]);
+            } else {
+                ov.push(piece.v[i]);
+                oe.push(piece.e[i]);
+            }
+            if inside[i] != inside[j] {
+                let c = cuts[k];
+                k += 1;
+                iv.push(c);
+                ie.push(if inside[i] { chord } else { piece.e[i] });
+                ov.push(c);
+                oe.push(if inside[i] { piece.e[i] } else { chord });
+            }
+        }
+        return (
+            kept(made(piece, iv, ie)).into_iter().collect(),
+            kept(made(piece, ov, oe)).into_iter().collect(),
+        );
+    }
+    let enters: Vec<bool> = edges.iter().map(|&i| inside[(i + 1) % n]).collect();
+    let cut = Cut {
+        at: &edges,
+        points: &cuts,
+        enters: &enters,
+        partner: &partner,
+        paths: &paths,
+        chord,
+    };
+    (walk(piece, &cut, true), walk(piece, &cut, false))
+}
+
+/// El corte exacto del trozo: todos los cruces del contorno con sus aristas
+/// (`flips`: también los de un tramo que entra y sale por una misma
+/// arista), cada tramo del contorno entre dos cruces probado contra el
+/// trozo y no contra la celda, y de cada tramo que cae en él, sus puntos.
+/// `None` si los cruces no concuerdan con el lado de los puntos del trozo,
+/// ningún emparejamiento deja los tramos en él, o los trozos no lo cubren
+/// una sola vez.
+fn exact(
+    piece: &Piece,
+    field: &Field,
+    cell: &Cell,
+    chord: u8,
+    inside: &[bool],
+) -> Option<(Vec<Piece>, Vec<Piece>)> {
+    let n = piece.v.len();
+    let count = field.poly.len();
+    let (mut at, mut points, mut along, mut enters) =
+        (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    for i in 0..n {
+        let j = (i + 1) % n;
+        let found = flips(piece.v[i], piece.v[j], field);
+        if found.len() % 2 != usize::from(inside[i] != inside[j]) {
+            return None;
+        }
+        let mut side = inside[i];
+        for p in found {
+            side = !side;
+            at.push(i);
+            points.push(p);
+            along.push(field.locate(view_of(field.view, p)));
+            enters.push(side);
+        }
+    }
+    let m = points.len();
+    if m == 0 {
+        return None;
+    }
+    let shape: Vec<P2> = piece.v.iter().map(|p| view_of(field.view, *p)).collect();
+    let mut order: Vec<usize> = (0..m).collect();
+    order.sort_by(|&a, &b| along[a].total_cmp(&along[b]));
+    // Los tramos entre cortes seguidos van uno dentro del trozo y otro
+    // fuera: las parejas son las de los tramos de dentro.
+    let pairs: Vec<(usize, usize)> = [0, 1].into_iter().find_map(|shift| {
+        let pairs: Vec<(usize, usize)> = (0..m)
+            .step_by(2)
+            .map(|k| (order[(k + shift) % m], order[(k + 1 + shift) % m]))
+            .collect();
+        pairs
+            .iter()
+            .all(|&(a, b)| !leaves(&shape, &field.poly, along[a], along[b]))
+            .then_some(pairs)
+    })?;
+    let mut partner = vec![usize::MAX; m];
+    let mut paths: Vec<Vec<Point3>> = vec![Vec::new(); m];
+    let inner = MARGIN..=1.0 - MARGIN;
+    let border = -MARGIN..=1.0 + MARGIN;
+    for (a, b) in pairs {
+        let ends = [points[a], points[b]].map(|p| view_of(field.view, p));
+        // Un punto en el borde de la celda junto a un corte es el corte; uno
+        // lejos de él (una esquina del contorno sobre el borde) queda, un
+        // poco dentro: la celda vecina no tiene ese punto en su borde.
+        let route: Vec<Point3> = between(count, along[a], along[b], true)
+            .into_iter()
+            .filter_map(|k| {
+                let q = field.poly[k];
+                let (s, t) = cell.solve(field.view, q)?;
+                if inner.contains(&s) && inner.contains(&t) {
+                    return Some(cell.bilinear(s, t));
+                }
+                let near = ends
+                    .iter()
+                    .any(|e| (e[0] - q[0]).hypot(e[1] - q[1]) <= FAITHFUL);
+                (!near && border.contains(&s) && border.contains(&t)).then(|| {
+                    cell.bilinear(s.clamp(MARGIN, 1.0 - MARGIN), t.clamp(MARGIN, 1.0 - MARGIN))
+                })
+            })
+            .collect();
+        partner[a] = b;
+        partner[b] = a;
+        let mut back = route.clone();
+        back.reverse();
+        paths[a] = route;
+        paths[b] = back;
+    }
+    let cut = Cut {
+        at: &at,
+        points: &points,
+        enters: &enters,
+        partner: &partner,
+        paths: &paths,
+        chord,
+    };
+    let (inner, outer) = (walk(piece, &cut, true), walk(piece, &cut, false));
+    // Los trozos cubren el trozo una sola vez; un contorno que se cruza
+    // consigo mismo los arma mal (se solapan): entonces queda el corte de
+    // antes.
+    let total: f64 = inner.iter().chain(&outer).map(|p| area(&p.v)).sum();
+    let whole = area(&piece.v);
+    ((total - whole).abs() <= (1e-3 * whole).max(1e-9)).then_some((inner, outer))
+}
+
+/// Cortes de un trozo por un contorno, en el orden de su borde (varios en
+/// una arista van en su orden): la arista de cada uno, su punto, si el
+/// borde entra en el contorno en él, su pareja y el camino por el contorno
+/// hasta ella.
+struct Cut<'a> {
+    at: &'a [usize],
+    points: &'a [Point3],
+    enters: &'a [bool],
+    partner: &'a [usize],
+    paths: &'a [Vec<Point3>],
+    chord: u8,
+}
+
+/// Recorre los polígonos de un lado (`enter`: los de dentro): desde un
+/// corte por el borde del trozo hasta el corte siguiente, y de él por el
+/// contorno a su pareja.
+fn walk(piece: &Piece, cut: &Cut, enter: bool) -> Vec<Piece> {
+    let (n, m) = (piece.v.len(), cut.points.len());
+    let mut seen = vec![false; m];
+    let mut out = Vec::new();
+    for start in 0..m {
+        if seen[start] || cut.enters[start] != enter {
+            continue;
+        }
+        let (mut v, mut e) = (Vec::new(), Vec::new());
+        let mut cur = start;
+        for _ in 0..=m {
+            seen[cur] = true;
+            let i = cut.at[cur];
+            v.push(cut.points[cur]);
+            e.push(piece.e[i]);
+            let next = (cur + 1) % m;
+            let stop = cut.at[next];
+            // Los puntos del trozo entre este corte y el siguiente, por el
+            // borde: ninguno si el siguiente sigue más adelante en la misma
+            // arista (`next > cur`, `stop == i`); si está en otra arista, de
+            // la que sigue a esta hasta la suya; y si da la vuelta al trozo
+            // (`next < cur`: el siguiente es el primer corte), todo el borde
+            // aunque caiga en esta misma arista, más atrás.
+            if next < cur || stop != i {
+                let mut j = (i + 1) % n;
+                loop {
+                    v.push(piece.v[j]);
+                    e.push(piece.e[j]);
+                    if j == stop {
+                        break;
+                    }
+                    j = (j + 1) % n;
+                }
+            }
+            seen[next] = true;
+            v.push(cut.points[next]);
+            e.push(cut.chord);
+            for p in &cut.paths[next] {
+                v.push(*p);
+                e.push(cut.chord);
+            }
+            cur = cut.partner[next];
+            if cur == start {
+                break;
+            }
+        }
+        if let Some(p) = kept(made(piece, v, e)) {
+            out.push(p);
+        }
+    }
+    out
+}
+
+/// Un trozo con los puntos y aristas dados y lo demás de `piece`.
+fn made(piece: &Piece, v: Vec<Point3>, e: Vec<u8>) -> Piece {
+    Piece {
+        v,
+        e,
+        paint: piece.paint,
+        sink: piece.sink,
+        group: piece.group,
+    }
+}
+
+/// El trozo, si tiene área.
+fn kept(p: Piece) -> Option<Piece> {
+    (p.v.len() >= 3 && area(&p.v) > 1e-10).then_some(p)
+}
+
+/// El lado del contorno (con la regla de `Field::contains`) a lo largo del
+/// segmento `p`–`q`: fracciones desde `p` y el lado en ellas. Los cruces del
+/// contorno con el segmento (intersección de segmentos) lo parten en
+/// tramos y se mira el lado del medio de cada uno. Un roce (el contorno
+/// entra y sale apartándose del segmento menos de `FAITHFUL`) cuenta como
+/// dos cruces, como cualquiera: las dos celdas que comparten la arista los
+/// ven iguales, y la del otro lado se pinta hasta ella.
+fn sides_along(p: Point3, q: Point3, field: &Field) -> Vec<(f64, bool)> {
+    let (u, w) = (view_of(field.view, p), view_of(field.view, q));
+    let poly = &field.poly;
+    let count = poly.len();
+    let bbox = field.bbox;
+    let apart = u[0].max(w[0]) < bbox[0]
+        || u[0].min(w[0]) > bbox[1]
+        || u[1].max(w[1]) < bbox[2]
+        || u[1].min(w[1]) > bbox[3];
+    let mut found: Vec<f64> = Vec::new();
+    let d = [w[0] - u[0], w[1] - u[1]];
+    for k in (0..count).filter(|_| !apart) {
+        let (c, e) = (poly[k], poly[(k + 1) % count]);
+        let f = [e[0] - c[0], e[1] - c[1]];
+        let den = d[0] * f[1] - d[1] * f[0];
+        if den == 0.0 {
+            continue;
+        }
+        let g = [c[0] - u[0], c[1] - u[1]];
+        let t = (g[0] * f[1] - g[1] * f[0]) / den;
+        let s = (g[0] * d[1] - g[1] * d[0]) / den;
+        if t > 0.0 && t < 1.0 && (0.0..1.0).contains(&s) {
+            found.push(t);
+        }
+    }
+    found.sort_by(f64::total_cmp);
+    let side = |t: f64| field.contains(view_of(field.view, mix(p, q, t)));
+    let mut samples: Vec<(f64, bool)> = Vec::with_capacity(found.len() + 3);
+    samples.push((0.0, field.contains(u)));
+    let mut from = 0.0;
+    for to in found.into_iter().chain([1.0]) {
+        let mid = (from + to) * 0.5;
+        samples.push((mid, side(mid)));
+        from = to;
+    }
+    samples.push((1.0, field.contains(w)));
+    samples
+}
+
+/// Cuántas veces cambia de lado del contorno la arista `a`–`b` (ninguna
+/// si no toca la caja de la región).
+fn changes(a: Point3, b: Point3, field: &Field) -> usize {
+    let (u, w) = (view_of(field.view, a), view_of(field.view, b));
+    let bbox = field.bbox;
+    if u[0].max(w[0]) < bbox[0]
+        || u[0].min(w[0]) > bbox[1]
+        || u[1].max(w[1]) < bbox[2]
+        || u[1].min(w[1]) > bbox[3]
+    {
+        return 0;
+    }
+    let (p, q) = if before(&a, &b) { (a, b) } else { (b, a) };
+    sides_along(p, q, field)
+        .windows(2)
+        .filter(|w| w[0].1 != w[1].1)
+        .count()
+}
+
+/// Los puntos de la arista `a`–`b` donde cambia de lado del contorno, de
+/// `a` a `b` (`sides_along`): cada cambio por bisección entre dos muestras,
+/// siempre en el mismo sentido de la arista (las dos celdas que la
+/// comparten ven los mismos puntos). Un único cambio es el de `crossing`,
+/// el mismo de un corte sin tramos ocultos.
+fn flips(a: Point3, b: Point3, field: &Field) -> Vec<Point3> {
+    let flip = !before(&a, &b);
+    let (p, q) = if flip { (b, a) } else { (a, b) };
+    let samples = sides_along(p, q, field);
+    let turns: Vec<usize> = (0..samples.len() - 1)
+        .filter(|&k| samples[k].1 != samples[k + 1].1)
+        .collect();
+    let mut out: Vec<Point3> = if turns.len() == 1 {
+        vec![crossing(p, q, field)]
+    } else {
+        turns
+            .iter()
+            .map(|&k| {
+                let state = samples[k].1;
+                let (mut lo, mut hi) = (samples[k].0, samples[k + 1].0);
+                for _ in 0..40 {
+                    let mid = (lo + hi) * 0.5;
+                    if field.contains(view_of(field.view, mix(p, q, mid))) == state {
+                        lo = mid;
+                    } else {
+                        hi = mid;
+                    }
+                }
+                mix(p, q, (lo + hi) * 0.5)
+            })
+            .collect()
+    };
+    if flip {
+        out.reverse();
+    }
+    out
+}
+
+/// El tramo del contorno de la posición `s0` a la `s1` (hacia adelante)
+/// sale del trozo de borde `shape` (en la vista): lo dice, de su punto
+/// medio y sus puntos, el más alejado del borde del trozo, si lo está a más
+/// de `FAITHFUL` (un tramo que corre por el borde no sale).
+fn leaves(shape: &[P2], poly: &[P2], s0: f64, s1: f64) -> bool {
+    let count = poly.len();
+    let span = (s1 - s0).rem_euclid(count as f64);
+    std::iter::once(point_at(poly, s0 + span * 0.5))
+        .chain(between(count, s0, s1, true).into_iter().map(|k| poly[k]))
+        .map(|q| (distance_to(shape, q), q))
+        .max_by(|a, b| a.0.total_cmp(&b.0))
+        .is_some_and(|(d, q)| d > FAITHFUL && !encloses(shape, q))
+}
+
+/// La cuerda entre dos cortes (`ends`, en la vista; `along`, sus
+/// posiciones en el contorno) sigue el contorno: el tramo entre ellos que
+/// queda en el trozo se aparta de ella menos de `FAITHFUL`. Si ninguno de
+/// los dos tramos sale del trozo, la cuerda queda; si salen los dos,
+/// faltan cortes.
+fn follows(shape: &[P2], poly: &[P2], ends: [P2; 2], along: [f64; 2]) -> bool {
+    let [a, b] = along;
+    let (s0, s1) = match (leaves(shape, poly, a, b), leaves(shape, poly, b, a)) {
+        (false, true) => (a, b),
+        (true, false) => (b, a),
+        (false, false) => return true,
+        (true, true) => return false,
+    };
+    between(poly.len(), s0, s1, true)
+        .into_iter()
+        .all(|k| distance_to(&ends, poly[k]) <= FAITHFUL)
+}
+
+/// El punto del contorno en la posición `s` (índice de tramo más fracción).
+fn point_at(poly: &[P2], s: f64) -> P2 {
+    let count = poly.len();
+    let s = s.rem_euclid(count as f64);
+    let k = s.floor() as usize % count;
+    let t = s - s.floor();
+    let (a, b) = (poly[k], poly[(k + 1) % count]);
+    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+}
+
+/// Distancia (m) de `q` al borde del polígono cerrado.
+fn distance_to(poly: &[P2], q: P2) -> f64 {
+    let n = poly.len();
+    (0..n)
+        .map(|i| {
+            let (a, c) = (poly[i], poly[(i + 1) % n]);
+            let (ex, ey) = (c[0] - a[0], c[1] - a[1]);
+            let len2 = ex * ex + ey * ey;
+            let t = if len2 > 0.0 {
+                (((q[0] - a[0]) * ex + (q[1] - a[1]) * ey) / len2).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            (q[0] - a[0] - ex * t).hypot(q[1] - a[1] - ey * t)
+        })
+        .fold(f64::INFINITY, f64::min)
+}
+
+/// El polígono cerrado encierra `q` (regla par-impar).
+fn encloses(poly: &[P2], q: P2) -> bool {
+    let n = poly.len();
+    let mut inside = false;
+    for i in 0..n {
+        let a = poly[i];
+        let c = poly[(i + 1) % n];
+        if (a[1] > q[1]) != (c[1] > q[1]) {
+            let x = a[0] + (q[1] - a[1]) * (c[0] - a[0]) / (c[1] - a[1]);
+            if q[0] < x {
+                inside = !inside;
+            }
+        }
+    }
+    inside
+}
+
+/// Área con signo de un polígono plano.
+fn area2(poly: &[P2]) -> f64 {
+    let n = poly.len();
+    (0..n)
+        .map(|i| {
+            let (a, c) = (poly[i], poly[(i + 1) % n]);
+            a[0] * c[1] - a[1] * c[0]
+        })
+        .sum::<f64>()
+        * 0.5
+}
+
+/// Área (m²) de un polígono en el espacio.
+fn area(v: &[Point3]) -> f64 {
+    let n = newell(v);
+    (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt() * 0.5
+}
+
+/// Recorta las regiones sobre la celda: cada una pinta, abre un hueco o deja
+/// su costura.
+fn cut(fields: &[Field], cell: &Cell, paint: [u8; 3], out: &mut Vec<Piece>) {
+    let mut pieces = vec![Piece {
+        v: cell.c.to_vec(),
+        e: cell.e.to_vec(),
+        paint: Some(paint),
+        sink: 0.0,
+        group: cell.group,
+    }];
+    for field in fields.iter().filter(|f| cell.applies(f.view)) {
+        let b = field.bbox;
+        let near = cell.c.iter().any(|&p| {
+            let q = view_of(field.view, p);
+            q[0] >= b[0] - 1.0 && q[0] <= b[1] + 1.0 && q[1] >= b[2] - 1.0 && q[1] <= b[3] + 1.0
+        });
+        if !near {
+            continue;
+        }
+        let chord = if field.effect == Effect::Seam {
+            GROOVE
+        } else {
+            PLAIN
+        };
+        let mut next = Vec::with_capacity(pieces.len() + 1);
+        for piece in pieces {
+            if piece.paint.is_none() {
+                next.push(piece);
+                continue;
+            }
+            let (inside, outside) = clip(&piece, field, cell, chord);
+            for mut p in inside {
+                match field.effect {
+                    Effect::Paint(rgb) => {
+                        p.paint = Some(rgb);
+                        p.sink = field.sink;
+                    }
+                    Effect::Hole => p.paint = None,
+                    Effect::Seam => {}
+                }
+                next.push(p);
+            }
+            next.extend(outside);
+        }
+        pieces = next;
+    }
+    out.extend(pieces);
+}
+
+/// Hondura de las costuras: la línea queda en un pliegue de más de un grado
+/// (OCS no dibuja una arista más plana entre dos caras) aun entre caras de
+/// medio metro.
+const GROOVE_DEPTH: f64 = 0.006;
+/// Ancho de la franja a cada lado de una costura pedida (líneas y costuras
+/// de la ficha): el surco queda angosto y su línea, nítida.
+const GROOVE_STRIP: f64 = 0.03;
+
+/// Hunde los trozos con `sink` (vidrios, parrillas) a lo largo de su normal
+/// (los vecinos que comparten esos vértices bajan con ellos: el borde queda
+/// como un escalón) y luego las costuras. Devuelve, de cada trozo que se
+/// movió, sus puntos de antes (de cada trozo: dos puntos que bajan al mismo
+/// sitio, o uno que baja donde está otro, no se confunden).
+fn sink_pieces(pieces: &mut [Piece]) -> Vec<Option<Vec<Point3>>> {
+    let mut depth: HashMap<[u64; 3], (Point3, f64)> = HashMap::new();
+    for p in pieces.iter().filter(|p| p.sink != 0.0 && p.paint.is_some()) {
+        let n = newell(&p.v);
+        for v in &p.v {
+            let e = depth.entry(key(*v)).or_insert(([0.0; 3], 0.0));
+            for (a, b) in e.0.iter_mut().zip(n) {
+                *a += b;
+            }
+            if e.1.abs() < p.sink.abs() {
+                e.1 = p.sink;
+            }
+        }
+    }
+    let mut grooves: HashSet<[u64; 3]> = HashSet::new();
+    for p in pieces.iter() {
+        let n = p.v.len();
+        for k in 0..n {
+            if p.e[k] == GROOVE {
+                grooves.insert(key(p.v[k]));
+                grooves.insert(key(p.v[(k + 1) % n]));
+            }
+        }
+    }
+    let mut normals: HashMap<[u64; 3], Point3> = HashMap::new();
+    for p in pieces.iter().filter(|p| p.paint.is_some()) {
+        let n = newell(&p.v);
+        for v in &p.v {
+            let k = key(*v);
+            if grooves.contains(&k) {
+                let e = normals.entry(k).or_insert([0.0; 3]);
+                for (a, b) in e.iter_mut().zip(n) {
+                    *a += b;
+                }
+            }
+        }
+    }
+    let mut before: Vec<Option<Vec<Point3>>> = Vec::with_capacity(pieces.len());
+    for p in pieces.iter_mut() {
+        let mut original: Option<Vec<Point3>> = None;
+        for i in 0..p.v.len() {
+            let v = &p.v[i];
+            let k = key(*v);
+            let mut moved = *v;
+            if let Some(&(n, d)) = depth.get(&k) {
+                let l = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
+                if l > 1e-14 {
+                    moved = std::array::from_fn(|c| moved[c] - n[c] / l * d);
+                }
+            }
+            if let Some(n) = normals.get(&k) {
+                let l = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
+                if l > 1e-14 {
+                    moved = std::array::from_fn(|c| moved[c] - n[c] / l * GROOVE_DEPTH);
+                }
+            }
+            if moved != *v {
+                // Al mover su primer punto, el trozo aún está como antes.
+                original.get_or_insert_with(|| p.v.clone());
+                p.v[i] = moved;
+            }
+        }
+        before.push(original);
+    }
+    before
+}
+
+/// Pone el polígono (normal hacia fuera) en la malla `rgb`, en cuadriláteros
+/// si es convexo y en triángulos (corte de orejas) si no; `lines[k]` marca la
+/// arista del punto `k` al siguiente como línea visible.
+pub(super) fn emit(b: &mut Builder, rgb: [u8; 3], pts: &[Point3], lines: &[bool], group: u32) {
+    if let Some(facet) = Facet::new(b, rgb, pts, lines, group) {
+        facet.push(b, &faces(&facet.flat));
+    }
+}
+
+/// Como `emit`, para un trozo del casco ya hundido (`pts`; `plan`, sus
+/// puntos antes de hundirlo).
+fn emit_piece(
+    b: &mut Builder,
+    rgb: [u8; 3],
+    pts: &[Point3],
+    plan: &dyn Fn() -> Vec<Point3>,
+    lines: &[bool],
+    group: u32,
+) {
+    if let Some(facet) = Facet::new(b, rgb, pts, lines, group) {
+        facet.push(b, &piece_faces(&facet, plan));
+    }
+}
+
+/// Las caras de un trozo del casco ya hundido (`plan`: sus puntos antes de
+/// hundirlo). Una cara casi sin ancho con un punto hundido y otro no queda
+/// tumbada, quebrada contra la vecina más que un pliegue
+/// (`CREASE_DEGREES`): la arista entre ellas se vería, cruzando el trozo.
+/// Solo entonces se prueban otras caras, sobre el trozo hundido y sobre el
+/// trozo sin hundir (que no se cruza consigo mismo aunque el hundido sí):
+/// sin caras angostas (Delaunay) y con las diagonales más cortas (por si el
+/// pliegue no se puede evitar). Quedan las que cubren el trozo entero y
+/// dejan menos aristas plegadas a la vista.
+fn piece_faces(facet: &Facet, plan: &dyn Fn() -> Vec<Point3>) -> Vec<Vec<usize>> {
+    let mut out = faces(&facet.flat);
+    let mut worst = facet.folded(&out);
+    if worst > 0.0 {
+        let plan = plan();
+        let layout: Vec<P2> = facet.from.iter().map(|&k| facet.project(plan[k])).collect();
+        let others = [
+            (&facet.flat, delaunay(&facet.flat, out.clone())),
+            (&facet.flat, short_ears(&facet.flat)),
+            (&layout, delaunay(&layout, faces(&layout))),
+            (&layout, short_ears(&layout)),
+        ];
+        for (shape, other) in others {
+            if !whole(shape, &other) {
+                continue;
+            }
+            let length = facet.folded(&other);
+            if length < worst {
+                worst = length;
+                out = other;
+            }
+        }
+    }
+    out
+}
+
+/// Las caras cubren el polígono plano (con giro antihorario) sin huecos ni
+/// solapes: n − 2 triángulos, ninguno al revés, que suman su área.
+fn whole(flat: &[P2], faces: &[Vec<usize>]) -> bool {
+    let area = area2(flat);
+    let sum: f64 = faces
+        .iter()
+        .map(|f| cross_2d(flat[f[0]], flat[f[1]], flat[f[2]]) * 0.5)
+        .sum();
+    faces.len() + 2 == flat.len()
+        && faces
+            .iter()
+            .all(|f| f.len() == 3 && cross_2d(flat[f[0]], flat[f[1]], flat[f[2]]) > 0.0)
+        && (sum - area).abs() <= 1e-9 * area.abs()
+}
+
+/// Polígono listo para su malla: sus vértices en ella (sin repetidos
+/// seguidos), si la arista de cada uno al siguiente es línea, sus puntos y
+/// su proyección en el plano de su normal (con giro antihorario).
+struct Facet {
+    mesh: usize,
+    ids: Vec<usize>,
+    /// El punto de entrada de cada vértice.
+    from: Vec<usize>,
+    marks: Vec<bool>,
+    kept: Vec<Point3>,
+    /// El plano de proyección: sus dos ejes y el signo del segundo.
+    plane: (usize, usize, f64),
+    flat: Vec<P2>,
+}
+
+/// Doble del área con signo del triángulo `a`, `c`, `d`.
+fn cross_2d(a: P2, c: P2, d: P2) -> f64 {
+    (c[0] - a[0]) * (d[1] - a[1]) - (c[1] - a[1]) * (d[0] - a[0])
+}
+
+impl Facet {
+    fn new(
+        b: &mut Builder,
+        rgb: [u8; 3],
+        pts: &[Point3],
+        lines: &[bool],
+        group: u32,
+    ) -> Option<Self> {
+        let mesh = b.mesh(rgb);
+        let mut ids: Vec<usize> = Vec::with_capacity(pts.len());
+        let mut from: Vec<usize> = Vec::with_capacity(pts.len());
+        let mut marks: Vec<bool> = Vec::with_capacity(pts.len());
+        let mut kept: Vec<Point3> = Vec::with_capacity(pts.len());
+        for (k, &p) in pts.iter().enumerate() {
+            let id = b.vertex_in(mesh, p, group);
+            let line = lines.get(k).copied().unwrap_or(false);
+            if ids.last() == Some(&id) {
+                if let Some(last) = marks.last_mut() {
+                    *last = line;
+                }
+                continue;
+            }
+            ids.push(id);
+            from.push(k);
+            marks.push(line);
+            kept.push(p);
+        }
+        while ids.len() > 1 && ids.first() == ids.last() {
+            ids.pop();
+            from.pop();
+            marks.pop();
+            kept.pop();
+        }
+        if ids.len() < 3 {
+            return None;
+        }
+        let normal = newell(&kept);
+        let length = (normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]).sqrt();
+        if length < 1e-12 {
+            return None;
+        }
+        // Plano de proyección: el de la normal.
+        let axis = (0..3)
+            .max_by(|&a, &c| normal[a].abs().total_cmp(&normal[c].abs()))
+            .unwrap_or(2);
+        let (u, v) = match axis {
+            0 => (1, 2),
+            1 => (2, 0),
+            _ => (0, 1),
+        };
+        let sign = normal[axis].signum();
+        let flat: Vec<P2> = kept.iter().map(|p| [p[u], p[v] * sign]).collect();
+        Some(Self {
+            mesh,
+            ids,
+            from,
+            marks,
+            kept,
+            plane: (u, v, sign),
+            flat,
+        })
+    }
+
+    /// El punto en el plano de proyección.
+    fn project(&self, p: Point3) -> P2 {
+        let (u, v, sign) = self.plane;
+        [p[u], p[v] * sign]
+    }
+
+    /// Largo (m) de las aristas entre dos caras que se quiebran más que un
+    /// pliegue (`CREASE_DEGREES`): las que se verían cruzando el trozo.
+    fn folded(&self, faces: &[Vec<usize>]) -> f64 {
+        if faces.len() < 2 {
+            return 0.0;
+        }
+        let unit = |face: &[usize]| -> Option<Point3> {
+            let mut n = [0.0; 3];
+            for k in 0..face.len() {
+                let (a, b) = (self.kept[face[k]], self.kept[face[(k + 1) % face.len()]]);
+                n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+                n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+                n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+            }
+            let l = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
+            (l > 1e-14).then(|| n.map(|c| c / l))
+        };
+        let normals: Vec<Option<Point3>> = faces.iter().map(|f| unit(f)).collect();
+        let cos = CREASE_DEGREES.to_radians().cos();
+        // Las aristas por sus puntas: dos seguidas iguales son una arista
+        // entre dos caras.
+        let mut edges: Vec<(usize, usize, usize)> = faces
+            .iter()
+            .enumerate()
+            .flat_map(|(i, f)| {
+                (0..f.len()).map(move |k| {
+                    let (a, c) = (f[k], f[(k + 1) % f.len()]);
+                    (a.min(c), a.max(c), i)
+                })
+            })
+            .collect();
+        edges.sort_unstable();
+        let mut length = 0.0;
+        for w in edges.windows(2) {
+            let ((a, c, i), (a2, c2, j)) = (w[0], w[1]);
+            if (a, c) != (a2, c2) {
+                continue;
+            }
+            if let (Some(p), Some(q)) = (normals[i], normals[j]) {
+                if p[0] * q[0] + p[1] * q[1] + p[2] * q[2] < cos {
+                    let (u, v) = (self.kept[a], self.kept[c]);
+                    length += (0..3).map(|i| (v[i] - u[i]).powi(2)).sum::<f64>().sqrt();
+                }
+            }
+        }
+        length
+    }
+
+    /// Pone las caras en la malla, con las líneas del borde.
+    fn push(&self, b: &mut Builder, faces: &[Vec<usize>]) {
+        let (n, ids) = (self.ids.len(), &self.ids);
+        let border = |a: usize, c: usize| -> bool {
+            if c == (a + 1) % n {
+                self.marks[a]
+            } else {
+                false
+            }
+        };
+        let out = &mut b.meshes[self.mesh].faces;
+        for corners in faces {
+            // Una cara con un vértice repetido (un polígono que se toca) no va.
+            let mut unique: Vec<usize> = corners.iter().map(|&k| ids[k]).collect();
+            unique.sort_unstable();
+            unique.dedup();
+            if unique.len() < corners.len() {
+                continue;
+            }
+            let mut face = if corners.len() == 4 {
+                Face::quad([
+                    ids[corners[0]],
+                    ids[corners[1]],
+                    ids[corners[2]],
+                    ids[corners[3]],
+                ])
+            } else {
+                Face::triangle([ids[corners[0]], ids[corners[1]], ids[corners[2]]])
+            };
+            for e in 0..corners.len() {
+                if border(corners[e], corners[(e + 1) % corners.len()]) {
+                    face.line |= 1 << e;
+                }
+            }
+            out.push(face);
+        }
+    }
+}
+
+/// Las caras de un polígono plano con giro antihorario (índices de sus
+/// puntos): en cuadriláteros si es convexo y en triángulos (corte de orejas)
+/// si no.
+fn faces(flat: &[P2]) -> Vec<Vec<usize>> {
+    let n = flat.len();
+    let convex = (0..n).all(|k| {
+        let (a, c, d) = (flat[k], flat[(k + 1) % n], flat[(k + 2) % n]);
+        (c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0]) >= -1e-12
+    });
+    let mut out: Vec<Vec<usize>> = Vec::new();
+    if convex {
+        let mut k = 1;
+        while k + 1 < n {
+            if k + 2 < n {
+                out.push(vec![0, k, k + 1, k + 2]);
+                k += 2;
+            } else {
+                out.push(vec![0, k, k + 1]);
+                k += 1;
+            }
+        }
+        return out;
+    }
+    // Corte de orejas.
+    let mut left: Vec<usize> = (0..n).collect();
+    let mut guard = 0;
+    while left.len() > 3 && guard < 10 * n {
+        guard += 1;
+        let m = left.len();
+        let mut clipped = false;
+        for k in 0..m {
+            let (i0, i1, i2) = (left[(k + m - 1) % m], left[k], left[(k + 1) % m]);
+            let (a, c, d) = (flat[i0], flat[i1], flat[i2]);
+            if cross_2d(a, c, d) <= 1e-14 {
+                continue;
+            }
+            let blocked = left.iter().any(|&j| {
+                if j == i0 || j == i1 || j == i2 {
+                    return false;
+                }
+                let p = flat[j];
+                cross_2d(a, c, p) > -1e-14
+                    && cross_2d(c, d, p) > -1e-14
+                    && cross_2d(d, a, p) > -1e-14
+            });
+            if blocked {
+                continue;
+            }
+            out.push(vec![i0, i1, i2]);
+            left.remove(k);
+            clipped = true;
+            break;
+        }
+        if !clipped {
+            break;
+        }
+    }
+    if left.len() == 3 {
+        out.push(vec![left[0], left[1], left[2]]);
+    } else if left.len() > 3 {
+        // Un polígono degenerado: abanico.
+        for k in 1..left.len() - 1 {
+            out.push(vec![left[0], left[k], left[k + 1]]);
+        }
+    }
+    out
+}
+
+/// Las caras de un polígono plano (`flat`, con giro antihorario) en
+/// triángulos (los cuadriláteros por su diagonal desde el primer punto),
+/// con las diagonales (no las aristas del polígono) giradas hasta que ningún
+/// triángulo tenga dentro de su círculo el punto opuesto de su vecino:
+/// Delaunay, sin caras angostas donde el polígono lo permite.
+fn delaunay(flat: &[P2], faces: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
+    let n = flat.len();
+    let mut tris: Vec<[usize; 3]> = Vec::new();
+    for face in &faces {
+        for k in 1..face.len() - 1 {
+            tris.push([face[0], face[k], face[k + 1]]);
+        }
+    }
+    let side = |a: usize, c: usize| c == (a + 1) % n || a == (c + 1) % n;
+    // El punto `d` cae dentro del círculo de `a`, `c`, `e` (antihorario).
+    let incircle = |a: P2, c: P2, e: P2, d: P2| {
+        let (ax, ay) = (a[0] - d[0], a[1] - d[1]);
+        let (cx, cy) = (c[0] - d[0], c[1] - d[1]);
+        let (ex, ey) = (e[0] - d[0], e[1] - d[1]);
+        (ax * ax + ay * ay) * (cx * ey - cy * ex) - (cx * cx + cy * cy) * (ax * ey - ay * ex)
+            + (ex * ex + ey * ey) * (ax * cy - ay * cx)
+    };
+    let scale = flat
+        .iter()
+        .map(|p| p[0].abs().max(p[1].abs()))
+        .fold(0.0, f64::max)
+        .max(1e-9);
+    let tolerance = 1e-12 * scale.powi(4);
+    for _ in 0..4 * n * n {
+        let mut owner: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
+        for (i, t) in tris.iter().enumerate() {
+            for k in 0..3 {
+                let (a, c) = (t[k], t[(k + 1) % 3]);
+                owner.entry((a.min(c), a.max(c))).or_default().push(i);
+            }
+        }
+        let mut edges: Vec<(usize, usize)> = owner.keys().copied().collect();
+        edges.sort_unstable();
+        let flip = edges.into_iter().find_map(|(a, c)| {
+            let &[i, j] = owner[&(a, c)].as_slice() else {
+                return None;
+            };
+            if side(a, c) {
+                return None;
+            }
+            let apex = |t: [usize; 3]| t.into_iter().find(|&k| k != a && k != c);
+            let (p, q) = (apex(tris[i])?, apex(tris[j])?);
+            // a, c, p antihorario; q al otro lado de a–c.
+            let (a, c) = if cross_2d(flat[a], flat[c], flat[p]) > 0.0 {
+                (a, c)
+            } else {
+                (c, a)
+            };
+            let convex = cross_2d(flat[a], flat[q], flat[p]) > 0.0
+                && cross_2d(flat[q], flat[c], flat[p]) > 0.0;
+            (convex && incircle(flat[a], flat[c], flat[p], flat[q]) > tolerance).then_some((
+                i,
+                j,
+                [a, q, p],
+                [q, c, p],
+            ))
+        });
+        let Some((i, j, first, second)) = flip else {
+            break;
+        };
+        tris[i] = first;
+        tris[j] = second;
+    }
+    tris.into_iter().map(|t| t.to_vec()).collect()
+}
+
+/// Las caras de un polígono plano (`flat`, con giro antihorario) en
+/// triángulos por corte de orejas, siempre la de diagonal más corta: un
+/// pliegue que no se puede evitar queda en la arista más corta posible.
+fn short_ears(flat: &[P2]) -> Vec<Vec<usize>> {
+    let n = flat.len();
+    let mut left: Vec<usize> = (0..n).collect();
+    let mut out: Vec<Vec<usize>> = Vec::new();
+    while left.len() > 3 {
+        let m = left.len();
+        let ear = (0..m)
+            .filter(|&k| {
+                let (i0, i1, i2) = (left[(k + m - 1) % m], left[k], left[(k + 1) % m]);
+                let (a, c, d) = (flat[i0], flat[i1], flat[i2]);
+                cross_2d(a, c, d) > 1e-14
+                    && !left.iter().any(|&j| {
+                        j != i0
+                            && j != i1
+                            && j != i2
+                            && cross_2d(a, c, flat[j]) > -1e-14
+                            && cross_2d(c, d, flat[j]) > -1e-14
+                            && cross_2d(d, a, flat[j]) > -1e-14
+                    })
+            })
+            .min_by(|&x, &y| {
+                let span = |k: usize| {
+                    let (a, d) = (flat[left[(k + m - 1) % m]], flat[left[(k + 1) % m]]);
+                    (d[0] - a[0]).hypot(d[1] - a[1])
+                };
+                span(x).total_cmp(&span(y))
+            });
+        let Some(k) = ear else {
+            break;
+        };
+        out.push(vec![left[(k + m - 1) % m], left[k], left[(k + 1) % m]]);
+        left.remove(k);
+    }
+    // Sin oreja (un polígono degenerado): abanico, como `faces`.
+    for k in 1..left.len() - 1 {
+        out.push(vec![left[0], left[k], left[k + 1]]);
+    }
+    out
+}
+
+/// Grupo de suavizado de las piezas.
+pub(super) const PART: u32 = 14;
+
+/// Caja de aristas redondeadas con radio `r` (m); sin radio, de aristas
+/// vivas. Sus esquinas y bordes llevan línea.
+pub(super) fn rounded_box(
+    b: &mut Builder,
+    rgb: [u8; 3],
+    x: [f64; 2],
+    y: [f64; 2],
+    z: [f64; 2],
+    r: f64,
+) {
+    let (lo_x, hi_x) = (x[0].min(x[1]), x[0].max(x[1]));
+    let (lo_y, hi_y) = (y[0].min(y[1]), y[0].max(y[1]));
+    let (lo_z, hi_z) = (z[0].min(z[1]), z[0].max(z[1]));
+    let r = r
+        .min((hi_x - lo_x) * 0.4)
+        .min((hi_y - lo_y) * 0.4)
+        .min((hi_z - lo_z) * 0.4);
+    // Un radio de menos de 3 cm apenas se lee: arista viva (y pocos
+    // vértices).
+    if r < 0.03 {
+        b.cuboid(rgb, [lo_x, hi_x], [lo_y, hi_y], [lo_z, hi_z]);
+        return;
+    }
+    let w = (hi_y - lo_y) * 0.5;
+    let mut hull = Hull::new(Half::rect([lo_x, hi_x], w, [r, r]), [lo_z, hi_z], rgb, rgb);
+    hull.round = [r, r, r];
+    hull.round_bottom = r;
+    hull.floor = true;
+    hull.offset = (lo_y + hi_y) * 0.5;
+    hull.corner_step = 30f64.to_radians();
+    hull.spacing = 0.6;
+    hull.build(b);
+}
+
+/// Base ortonormal perpendicular a `d`.
+fn frame_of(d: Point3) -> (Point3, Point3) {
+    let l = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt().max(1e-12);
+    let d = d.map(|c| c / l);
+    let pick = if d[2].abs() < 0.9 {
+        [0.0, 0.0, 1.0]
+    } else {
+        [1.0, 0.0, 0.0]
+    };
+    let cross = |a: Point3, c: Point3| -> Point3 {
+        [
+            a[1] * c[2] - a[2] * c[1],
+            a[2] * c[0] - a[0] * c[2],
+            a[0] * c[1] - a[1] * c[0],
+        ]
+    };
+    let u = cross(d, pick);
+    let lu = (u[0] * u[0] + u[1] * u[1] + u[2] * u[2]).sqrt();
+    let u = u.map(|c| c / lu);
+    (u, cross(d, u))
+}
+
+/// Cuerpo de revolución alrededor del eje de `origin` a `origin + axis`:
+/// `profile` da (avance en m sobre el eje, radio) de un extremo al otro; un
+/// radio cero cierra en punta. Superficie suave; una arista viva entre dos
+/// tramos (más de 50 grados) queda visible.
+pub(super) fn lathe(
+    b: &mut Builder,
+    rgb: [u8; 3],
+    origin: Point3,
+    axis: Point3,
+    profile: &[(f64, f64)],
+    sides: usize,
+    group: u32,
+) {
+    let l = (axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2]).sqrt();
+    if l < 1e-12 || profile.len() < 2 {
+        return;
+    }
+    let d = axis.map(|c| c / l);
+    let (u, v) = frame_of(d);
+    let ring = |(t, r): (f64, f64)| -> Vec<Point3> {
+        (0..sides)
+            .map(|k| {
+                let a = std::f64::consts::TAU * k as f64 / sides as f64;
+                let (s, c) = a.sin_cos();
+                std::array::from_fn(|i| origin[i] + d[i] * t + (u[i] * c + v[i] * s) * r)
+            })
+            .collect()
+    };
+    let rings: Vec<Vec<Point3>> = profile.iter().map(|&q| ring(q)).collect();
+    for w in rings.windows(2).zip(profile.windows(2)) {
+        let ((a, c), (pa, pc)) = ((&w.0[0], &w.0[1]), (w.1[0], w.1[1]));
+        for k in 0..sides {
+            let j = (k + 1) % sides;
+            // Avanzando sobre el eje, el giro de u a v deja la normal hacia
+            // fuera con este orden.
+            let mut quad = vec![a[k], a[j], c[j], c[k]];
+            if pc.0 < pa.0 {
+                quad.reverse();
+            }
+            emit(b, rgb, &quad, &[false; 4], group);
+        }
+    }
+    // Tapas planas en los extremos con radio.
+    let (first, last) = (profile[0], profile[profile.len() - 1]);
+    if first.1 > 1e-9 {
+        let mut cap = rings[0].clone();
+        if last.0 > first.0 {
+            cap.reverse();
+        }
+        emit(b, rgb, &cap, &vec![false; sides], group + 100);
+    }
+    if last.1 > 1e-9 {
+        let mut cap = rings[rings.len() - 1].clone();
+        if last.0 < first.0 {
+            cap.reverse();
+        }
+        emit(b, rgb, &cap, &vec![false; sides], group + 100);
+    }
+}
+
+/// Tubo (cilindro) de `from` a `to`, de radio `r`, con tapas.
+pub(super) fn tube(b: &mut Builder, rgb: [u8; 3], from: Point3, to: Point3, r: f64, sides: usize) {
+    let d: Point3 = std::array::from_fn(|i| to[i] - from[i]);
+    let l = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
+    lathe(b, rgb, from, d, &[(0.0, r), (l, r)], sides, PART);
+}
+
+/// Banda curva (un guardabarros): la sección `[r0, r1]` (radios, m) por
+/// `[y0, y1]` barrida alrededor del eje y por (`cx`, `cz`), de `from` a `to`
+/// (ángulos en radianes desde +x hacia arriba, en el plano x–z).
+#[allow(clippy::too_many_arguments)]
+pub(super) fn arc_band(
+    b: &mut Builder,
+    rgb: [u8; 3],
+    (cx, cz): (f64, f64),
+    [r0, r1]: [f64; 2],
+    [y0, y1]: [f64; 2],
+    from: f64,
+    to: f64,
+    steps: usize,
+) {
+    let at = |a: f64, r: f64, y: f64| -> Point3 { [cx + r * a.cos(), y, cz + r * a.sin()] };
+    let angles: Vec<f64> = (0..=steps)
+        .map(|k| from + (to - from) * k as f64 / steps as f64)
+        .collect();
+    // Las cuatro caras de la sección, cada una suave a lo largo del arco.
+    let section = [(r1, y0), (r1, y1), (r0, y1), (r0, y0)];
+    for side in 0..4 {
+        let (p, q) = (section[side], section[(side + 1) % 4]);
+        for w in angles.windows(2) {
+            let mut quad = vec![
+                at(w[0], p.0, p.1),
+                at(w[0], q.0, q.1),
+                at(w[1], q.0, q.1),
+                at(w[1], p.0, p.1),
+            ];
+            if to < from {
+                quad.reverse();
+            }
+            emit(b, rgb, &quad, &[false; 4], PART + 1 + side as u32);
+        }
+    }
+    // Tapas en los extremos.
+    for (k, &a) in [from, to].iter().enumerate() {
+        let mut cap: Vec<Point3> = section.iter().map(|&(r, y)| at(a, r, y)).collect();
+        if (k == 0) == (to > from) {
+            cap.reverse();
+        }
+        emit(b, rgb, &cap, &[false; 4], PART + 5);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cell::RefCell;
+
+    use super::*;
+    use crate::{
+        library::builtin,
+        model_3d::{face_normal, finish, VehicleModel},
+    };
+
+    thread_local! {
+        /// Los cascos que se construyen mientras se registran (`hulls_of`).
+        static BUILT: RefCell<Option<Vec<Hull>>> = const { RefCell::new(None) };
+    }
+
+    thread_local! {
+        /// Cortes exactos que usó `clip` mientras se cuentan.
+        static EXACT: RefCell<usize> = const { RefCell::new(0) };
+    }
+
+    pub(super) fn note_exact() {
+        EXACT.with(|e| *e.borrow_mut() += 1);
+    }
+
+    pub(super) fn record(hull: &Hull) {
+        BUILT.with(|b| {
+            if let Some(list) = b.borrow_mut().as_mut() {
+                list.push(hull.clone());
+            }
+        });
+    }
+
+    /// Los cascos que construye `f`.
+    fn hulls_of(f: impl FnOnce()) -> Vec<Hull> {
+        BUILT.with(|b| *b.borrow_mut() = Some(Vec::new()));
+        f();
+        BUILT.with(|b| b.borrow_mut().take().unwrap_or_default())
+    }
+
+    fn segment_distance(p: Point3, a: Point3, b: Point3) -> f64 {
+        let e: Point3 = std::array::from_fn(|i| b[i] - a[i]);
+        let w: Point3 = std::array::from_fn(|i| p[i] - a[i]);
+        let l2: f64 = e.iter().map(|c| c * c).sum();
+        let t = if l2 > 0.0 {
+            (w.iter().zip(&e).map(|(a, b)| a * b).sum::<f64>() / l2).clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        (0..3)
+            .map(|i| (w[i] - e[i] * t).powi(2))
+            .sum::<f64>()
+            .sqrt()
+    }
+
+    /// Arista que se dibuja en el lado izquierdo del casco (puntas sin
+    /// hundir) y cuánto se aparta (m) de los bordes de su celda y de los
+    /// contornos de las regiones que la recortan.
+    struct Drawn {
+        from: Point3,
+        to: Point3,
+        off: f64,
+        /// Arista del borde de un trozo (no una diagonal de su
+        /// triangulación).
+        border: bool,
+        cell: usize,
+    }
+
+    /// Las aristas que el casco dibuja en su lado izquierdo, como las ve OCS
+    /// (no dibuja la arista entre dos caras a menos de 1 grado), con lo que
+    /// se apartan de lo que hay en su celda: sus cuatro bordes y los
+    /// contornos de las regiones que la recortan.
+    /// Los trozos del casco en ambos lados, como los recorta `build`, con su
+    /// celda y si van en el lado izquierdo.
+    #[allow(clippy::type_complexity)]
+    fn pieces_of(hull: &Hull) -> (Vec<Cell>, Vec<Piece>, Vec<(usize, bool)>) {
+        let (_, cells, _) = hull.cells();
+        let mut all: Vec<Piece> = Vec::new();
+        let mut owner: Vec<(usize, bool)> = Vec::new();
+        for (i, cell) in cells.iter().enumerate() {
+            let mut pieces = Vec::new();
+            cut(&hull.fields, cell, hull.paint, &mut pieces);
+            for p in &pieces {
+                for (side, left) in sides(p).into_iter().zip([true, false]) {
+                    all.push(side);
+                    owner.push((i, left));
+                }
+            }
+        }
+        (cells, all, owner)
+    }
+
+    fn drawn_edges(hull: &Hull) -> Vec<Drawn> {
+        let (cells, mut all, owner) = pieces_of(hull);
+        let flat = all.clone();
+        let mut borders: HashSet<([u64; 3], [u64; 3])> = HashSet::new();
+        for p in &flat {
+            for k in 0..p.v.len() {
+                let (a, c) = (key(p.v[k]), key(p.v[(k + 1) % p.v.len()]));
+                borders.insert((a.min(c), a.max(c)));
+            }
+        }
+        sink_pieces(&mut all);
+        let mut back: HashMap<[u64; 3], Point3> = HashMap::new();
+        for (p, q) in flat.iter().zip(&all) {
+            for (a, b) in p.v.iter().zip(&q.v) {
+                back.insert(key(*b), *a);
+            }
+        }
+        let mut b = Builder::default();
+        let mut faces: Vec<Vec<(usize, bool)>> = Vec::new();
+        for ((p, &o), plan) in all.iter().zip(&owner).zip(&flat) {
+            let Some(rgb) = p.paint else { continue };
+            let lines: Vec<bool> = p.e.iter().map(|&e| e != PLAIN).collect();
+            let mesh = b.mesh(rgb);
+            let before = b.meshes[mesh].faces.len();
+            emit_piece(&mut b, rgb, &p.v, &|| plan.v.clone(), &lines, p.group);
+            if faces.len() <= mesh {
+                faces.resize(mesh + 1, Vec::new());
+            }
+            let added = b.meshes[mesh].faces.len() - before;
+            faces[mesh].extend(std::iter::repeat_n(o, added));
+        }
+        let cos1 = 1f64.to_radians().cos();
+        let mut out = Vec::new();
+        for (m, mesh) in b.meshes.iter_mut().enumerate() {
+            finish(mesh);
+            let normals: Vec<Point3> = mesh
+                .faces
+                .iter()
+                .map(|f| face_normal(f, &mesh.vertices))
+                .collect();
+            let mut uses: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
+            for (f, face) in mesh.faces.iter().enumerate() {
+                let ids = face.indices();
+                for k in 0..ids.len() {
+                    let (a, c) = (ids[k], ids[(k + 1) % ids.len()]);
+                    uses.entry((a.min(c), a.max(c))).or_default().push(f);
+                }
+            }
+            for (f, face) in mesh.faces.iter().enumerate() {
+                let (cell, left) = faces[m][f];
+                if !left {
+                    continue;
+                }
+                let ids = face.indices();
+                for k in 0..ids.len() {
+                    if !face.edge_visible(k) {
+                        continue;
+                    }
+                    let (a, c) = (ids[k], ids[(k + 1) % ids.len()]);
+                    if let [f0, f1] = uses[&(a.min(c), a.max(c))][..] {
+                        let (n0, n1) = (normals[f0], normals[f1]);
+                        if (n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2]).abs() >= cos1 {
+                            continue;
+                        }
+                    }
+                    let (p, q) = (back[&key(mesh.vertices[a])], back[&key(mesh.vertices[c])]);
+                    let samples = [0.0, 0.25, 0.5, 0.75, 1.0].map(|t| mix(p, q, t));
+                    let owner = &cells[cell];
+                    let grid = (0..4)
+                        .map(|e| {
+                            let (g0, g1) = (owner.c[e], owner.c[(e + 1) % 4]);
+                            samples
+                                .iter()
+                                .map(|&s| segment_distance(s, g0, g1))
+                                .fold(0.0, f64::max)
+                        })
+                        .fold(f64::INFINITY, f64::min);
+                    let contour = hull
+                        .fields
+                        .iter()
+                        .filter(|f| owner.applies(f.view))
+                        .map(|f| {
+                            samples
+                                .iter()
+                                .map(|&s| distance_to(&f.poly, view_of(f.view, s)))
+                                .fold(0.0, f64::max)
+                        })
+                        .fold(f64::INFINITY, f64::min);
+                    let (kp, kq) = (key(p), key(q));
+                    out.push(Drawn {
+                        from: p,
+                        to: q,
+                        off: grid.min(contour),
+                        border: borders.contains(&(kp.min(kq), kp.max(kq))),
+                        cell,
+                    });
+                }
+            }
+        }
+        out
+    }
+
+    /// Las celdas plegadas del casco: sus dos triángulos miran a lados
+    /// opuestos (dos columnas que se cruzan entre dos niveles).
+    fn folded(hull: &Hull) -> HashSet<usize> {
+        let (_, cells, _) = hull.cells();
+        cells
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| {
+                let [a, b, c2, d] = c.c;
+                let (n1, n2) = (newell(&[a, b, c2]), newell(&[a, c2, d]));
+                n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < 0.0
+            })
+            .map(|(i, _)| i)
+            .collect()
+    }
+
+    /// Celda plana del costado (en y = 1), de `x` por `z`.
+    fn wall(x: [f64; 2], z: [f64; 2]) -> Cell {
+        let y = 1.0;
+        Cell {
+            c: [
+                [x[0], y, z[0]],
+                [x[1], y, z[0]],
+                [x[1], y, z[1]],
+                [x[0], y, z[1]],
+            ],
+            e: [PLAIN; 4],
+            zone: Zone::Side,
+            roof: false,
+            group: WALL,
+        }
+    }
+
+    const BASE: [u8; 3] = [200, 200, 200];
+    const RED: [u8; 3] = [200, 40, 40];
+    const BLUE: [u8; 3] = [40, 40, 200];
+
+    /// Los trozos de la celda recortada por las regiones (de pintura en la
+    /// vista del costado) y el área (m²) de cada color.
+    fn painted(cell: &Cell, regions: &[([u8; 3], Vec<P2>)]) -> HashMap<[u8; 3], f64> {
+        let fields: Vec<Field> = regions
+            .iter()
+            .map(|(rgb, poly)| Field::new(Effect::Paint(*rgb), View::Side, poly.clone(), 0.0))
+            .collect();
+        let mut pieces = Vec::new();
+        cut(&fields, cell, BASE, &mut pieces);
+        let mut out: HashMap<[u8; 3], f64> = HashMap::new();
+        for p in &pieces {
+            *out.entry(p.paint.unwrap()).or_default() += area(&p.v);
+        }
+        out
+    }
+
+    /// Área (m²) del contorno dentro del rectángulo `x` por `z`
+    /// (Sutherland-Hodgman).
+    fn clipped_area(poly: &[P2], x: [f64; 2], z: [f64; 2]) -> f64 {
+        let mut out = poly.to_vec();
+        for (axis, value, above) in [
+            (0, x[0], true),
+            (0, x[1], false),
+            (1, z[0], true),
+            (1, z[1], false),
+        ] {
+            let keep = |p: P2| (p[axis] >= value) == above;
+            let input = std::mem::take(&mut out);
+            for i in 0..input.len() {
+                let (a, b) = (input[i], input[(i + 1) % input.len()]);
+                if keep(a) {
+                    out.push(a);
+                }
+                if keep(a) != keep(b) {
+                    let t = (value - a[axis]) / (b[axis] - a[axis]);
+                    out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+                }
+            }
+        }
+        area2(&out).abs()
+    }
+
+    /// El fin de la esquina redondeada de un faro cae a 3,8 micras bajo el
+    /// borde de arriba de la celda, junto al corte de su costado. Ese punto
+    /// cae en el borde de la celda, pero el tramo del contorno sigue en
+    /// ella: la esquina sigue el contorno, no una cuerda. Del área solo falta
+    /// la astilla entre el corte y ese punto (que es el corte): 4e-9 m².
+    #[test]
+    fn a_contour_point_beside_a_cut_keeps_the_rounded_corner() {
+        let (x, z) = ([0.4856, 0.9711], [0.475, 0.6300038]);
+        let lamp = rounded_rect([0.735, 1.2383], [0.568, 0.812], 0.062);
+        let area = painted(&wall(x, z), &[(RED, lamp.clone())]);
+        let expected = clipped_area(&lamp, x, z);
+        assert!(
+            (area[&RED] - expected).abs() < 1e-8,
+            "{} m², no {expected} m²",
+            area[&RED]
+        );
+    }
+
+    /// Una región entra a la celda por una arista y sale por la misma, con
+    /// las dos puntas de la arista fuera (y las cuatro esquinas de la celda
+    /// fuera): también la corta.
+    #[test]
+    fn a_region_that_pokes_through_one_edge_is_cut_there() {
+        let (x, z) = ([0.0, 1.0], [0.0, 1.0]);
+        let frame = rounded_rect([0.3, 1.2], [0.2, 0.6], 0.05);
+        let area = painted(&wall(x, z), &[(RED, frame.clone())]);
+        let expected = clipped_area(&frame, x, z);
+        let red = area.get(&RED).copied().unwrap_or(0.0);
+        assert!((red - expected).abs() < 1e-9, "{red} m², no {expected} m²");
+    }
+
+    /// Dos contornos en una celda: el segundo se corta contra el trozo que
+    /// dejó el primero. Su tramo que pasa por la región del primero cae en
+    /// la celda, pero no en ese trozo.
+    #[test]
+    fn a_second_outline_is_cut_against_the_piece_the_first_left() {
+        let (x, z) = ([0.0, 1.0], [0.0, 1.0]);
+        let first = rounded_rect([0.4, 2.0], [0.4, 2.0], 0.0);
+        let second = rounded_rect([0.2, 0.6], [0.2, 0.6], 0.0);
+        let area = painted(&wall(x, z), &[(RED, first), (BLUE, second)]);
+        for (rgb, expected) in [(BLUE, 0.16), (RED, 0.32), (BASE, 0.52)] {
+            assert!(
+                (area[&rgb] - expected).abs() < 1e-9,
+                "{rgb:?}: {} m², no {expected}",
+                area[&rgb]
+            );
+        }
+    }
+
+    /// El borde de arriba de una región va justo por el borde de arriba de
+    /// la celda y su esquina cae en él: la esquina queda, `MARGIN` dentro de
+    /// la celda (la vecina no tiene ese punto en su borde), y no una cuerda.
+    /// Lo pintado es el rectángulo de 0,6 m² menos el triángulo entre la
+    /// esquina metida y el borde.
+    #[test]
+    fn a_region_edge_along_the_cell_border_keeps_its_corner() {
+        let (x, z) = ([0.0, 1.0], [0.0, 1.0]);
+        let band = rounded_rect([-0.5, 0.6], [-0.5, 1.0], 0.0);
+        let area = painted(&wall(x, z), &[(RED, band)]);
+        let expected = 0.6 - 0.5 * 0.6 * MARGIN;
+        assert!(
+            (area[&RED] - expected).abs() < 1e-9,
+            "{} m², no {expected} m²",
+            area[&RED]
+        );
+    }
+
+    /// Un contorno que entra y sale por el borde de arriba de la celda y se
+    /// mete 5 mm en ella la corta por el contorno, aunque sus cruces no
+    /// salgan del lado de las esquinas (todas quedan fuera).
+    #[test]
+    fn a_shallow_dip_through_one_edge_is_cut_by_the_contour() {
+        let (x, z) = ([0.0, 1.0], [0.0, 1.0]);
+        let poly = vec![[0.3, 1.2], [0.5, 0.995], [0.7, 1.2], [0.7, 1.5], [0.3, 1.5]];
+        let area = painted(&wall(x, z), &[(RED, poly.clone())]);
+        let expected = clipped_area(&poly, x, z);
+        let red = area.get(&RED).copied().unwrap_or(0.0);
+        assert!(
+            expected > 2e-5 && (red - expected).abs() < 1e-11,
+            "{red} m², no {expected} m²"
+        );
+    }
+
+    /// El borde de abajo de un panel de esquinas redondeadas va bajo el borde
+    /// que comparten dos celdas: 0,05 mm (un roce largo, como el de un panel
+    /// sobre un parachoques) o 5 mm. Las dos celdas lo cortan igual, en
+    /// cualquier lugar del borde: tienen los mismos puntos en él (ningún
+    /// vértice suelto) y la de arriba se pinta hasta él (lo del panel en
+    /// ella, exacto). La de abajo pinta lo del panel en ella: exacto a 5 mm;
+    /// del roce, una astilla que no pasa del borde ni de los dos cruces (su
+    /// hondo, que pone `MARGIN`, la prueba no lo mira).
+    #[test]
+    fn a_contour_that_grazes_a_shared_edge_is_cut_alike_in_both_cells() {
+        let below = wall([0.0, 1.0], [0.0, 1.0]);
+        let above = wall([0.0, 1.0], [1.0, 2.0]);
+        let total = |pieces: &[Vec<Point3>]| pieces.iter().map(|v| area(v)).sum::<f64>();
+        for (depth, cx) in [
+            (0.5 * FAITHFUL, 0.5),
+            (0.5 * FAITHFUL, 0.25),
+            (0.005, 0.5),
+            (0.005, 0.25),
+        ] {
+            let case = format!("{depth} m bajo el borde, en x = {cx}");
+            let panel = rounded_rect([cx - 0.2, cx + 0.2], [1.0 - depth, 2.5], 0.05);
+            let field = Field::new(Effect::Paint(RED), View::Side, panel.clone(), 0.0);
+            let (mut red, mut on_edge) = (Vec::new(), Vec::new());
+            for cell in [&below, &above] {
+                let mut pieces = Vec::new();
+                cut(std::slice::from_ref(&field), cell, BASE, &mut pieces);
+                red.push(
+                    pieces
+                        .iter()
+                        .filter(|p| p.paint == Some(RED))
+                        .map(|p| p.v.clone())
+                        .collect::<Vec<_>>(),
+                );
+                let mut xs: Vec<f64> = pieces
+                    .iter()
+                    .flat_map(|p| &p.v)
+                    .filter(|q| q[2] == 1.0)
+                    .map(|q| q[0])
+                    .collect();
+                xs.sort_by(f64::total_cmp);
+                xs.dedup();
+                on_edge.push(xs);
+            }
+            assert_eq!(on_edge[0].len(), 4, "{case}: las esquinas y los dos cruces");
+            assert_eq!(on_edge[0], on_edge[1], "{case}");
+            let expected = clipped_area(&panel, [0.0, 1.0], [1.0, 2.0]);
+            let painted = total(&red[1]);
+            assert!(
+                (painted - expected).abs() < 1e-11,
+                "{case}: {painted} m², no {expected} m²"
+            );
+            let crossings = on_edge[0][1]..=on_edge[0][2];
+            let sliver = total(&red[0]);
+            assert!(
+                sliver > 0.0
+                    && red[0]
+                        .iter()
+                        .flatten()
+                        .all(|q| q[2] <= 1.0 && crossings.contains(&q[0])),
+                "{case}: {sliver} m²"
+            );
+            if depth > FAITHFUL {
+                let expected = clipped_area(&panel, [0.0, 1.0], [0.0, 1.0]);
+                assert!(
+                    (sliver - expected).abs() < 1e-11,
+                    "{case}: {sliver} m², no {expected} m²"
+                );
+            }
+        }
+    }
+
+    /// Un contorno que pasa justo por una esquina de la celda no hace ahí un
+    /// cruce de ninguna de sus dos aristas: la esquina queda del lado que
+    /// dice `Field::contains`, como antes del corte exacto, y el corte no
+    /// pasa al exacto. Un rombo que solo toca la esquina deja la celda tal
+    /// cual; un triángulo cuyo borde es la diagonal de la celda (por dos
+    /// esquinas) la parte en dos mitades.
+    #[test]
+    fn a_contour_through_a_cell_corner_is_not_a_crossing() {
+        let cell = wall([0.0, 1.0], [0.0, 1.0]);
+        EXACT.with(|e| *e.borrow_mut() = 0);
+        let rhombus = vec![[1.0, 1.0], [1.5, 1.5], [1.0, 2.0], [0.5, 1.5]];
+        let field = Field::new(Effect::Paint(RED), View::Side, rhombus, 0.0);
+        let mut pieces = Vec::new();
+        cut(&[field], &cell, BASE, &mut pieces);
+        assert_eq!(pieces.len(), 1);
+        assert_eq!(pieces[0].paint, Some(BASE));
+        assert_eq!(pieces[0].v, cell.c.to_vec());
+        let half = vec![[-1.0, -1.0], [2.0, 2.0], [2.0, -1.0]];
+        let area = painted(&cell, &[(RED, half)]);
+        assert!((area[&RED] - 0.5).abs() < 1e-9, "{} m²", area[&RED]);
+        assert!((area[&BASE] - 0.5).abs() < 1e-9, "{} m²", area[&BASE]);
+        assert_eq!(EXACT.with(|e| *e.borrow()), 0);
+    }
+
+    /// Una celda de 10 micras de ancho (una astilla) cruzada por una región
+    /// que la entra y sale por sus dos costados se corta sin perder ni
+    /// repetir área.
+    #[test]
+    fn a_sliver_cell_is_cut_without_losing_area() {
+        let (x, z) = ([0.5, 0.50001], [0.0, 1.0]);
+        let lamp = rounded_rect([0.2, 0.8], [0.3, 0.7], 0.05);
+        let area = painted(&wall(x, z), &[(RED, lamp.clone())]);
+        let expected = clipped_area(&lamp, x, z);
+        let red = area.get(&RED).copied().unwrap_or(0.0);
+        assert!((red - expected).abs() < 1e-12, "{red} m², no {expected} m²");
+        assert!((red + area[&BASE] - 1e-5).abs() < 1e-15);
+    }
+
+    /// Un contorno que se cruza consigo mismo (una esquina cóncava agrandada
+    /// por `grow` puede hacerlo) arma trozos que se solapan: `exact` no los
+    /// da y queda el corte de antes, por cuerdas entre los cortes. Sus trozos
+    /// solo tienen puntos del borde de la celda y la cubren una sola vez.
+    #[test]
+    fn a_self_crossing_outline_keeps_the_chord_cut() {
+        let cell = wall([0.0, 1.0], [0.0, 1.0]);
+        let eight = vec![[0.5, -0.5], [0.5, 1.5], [1.5, 0.5], [-0.5, 0.5]];
+        let field = Field::new(Effect::Paint(RED), View::Side, eight, 0.0);
+        let piece = Piece {
+            v: cell.c.to_vec(),
+            e: cell.e.to_vec(),
+            paint: Some(BASE),
+            sink: 0.0,
+            group: WALL,
+        };
+        let inside: Vec<bool> = piece
+            .v
+            .iter()
+            .map(|p| field.contains(view_of(field.view, *p)))
+            .collect();
+        assert!(exact(&piece, &field, &cell, PLAIN, &inside).is_none());
+        let (inner, outer) = clip(&piece, &field, &cell, PLAIN);
+        assert!(!inner.is_empty() && !outer.is_empty());
+        let total: f64 = inner.iter().chain(&outer).map(|p| area(&p.v)).sum();
+        assert!((total - 1.0).abs() < 1e-12, "{total}");
+        let border = |q: &Point3| q[0].min(1.0 - q[0]).min(q[2]).min(1.0 - q[2]) < 1e-12;
+        assert!(inner.iter().chain(&outer).all(|p| p.v.iter().all(border)));
+    }
+
+    /// Un punto de un vidrio que baja justo donde está un punto de otro
+    /// trozo que no se mueve no los confunde: cada trozo guarda sus propios
+    /// puntos de antes.
+    #[test]
+    fn sinking_keeps_each_piece_own_points() {
+        let glass = Piece {
+            v: vec![
+                [0.0, 1.0, 0.0],
+                [0.0, 1.0, 1.0],
+                [1.0, 1.0, 1.0],
+                [1.0, 1.0, 0.0],
+            ],
+            e: vec![PLAIN; 4],
+            paint: Some(BLUE),
+            sink: 0.014,
+            group: WALL,
+        };
+        let mut alone = vec![glass.clone()];
+        sink_pieces(&mut alone);
+        let landing = alone[0].v[0];
+        assert_ne!(landing, glass.v[0]);
+        let plain = Piece {
+            v: vec![landing, [-1.0, landing[1], 1.0], [-1.0, landing[1], 0.0]],
+            e: vec![PLAIN; 3],
+            paint: Some(BASE),
+            sink: 0.0,
+            group: WALL,
+        };
+        let mut pieces = vec![glass.clone(), plain.clone()];
+        let before = sink_pieces(&mut pieces);
+        assert_eq!(pieces[0].v, alone[0].v);
+        assert_eq!(pieces[1].v, plain.v);
+        assert_eq!(before[0].as_deref(), Some(&glass.v[..]));
+        assert_eq!(before[1], None);
+    }
+
+    /// Los vehículos con cascos de regiones (los de ficha pesada).
+    fn heavy() -> Vec<crate::Vehicle> {
+        builtin()
+            .into_iter()
+            .filter(|v| {
+                super::super::spec::for_vehicle(v.catalogue_id()).is_some_and(|s| s.heavy.is_some())
+            })
+            .collect()
+    }
+
+    /// El corte exacto corre solo donde el de siempre no sigue el contorno:
+    /// hoy 134 veces en los 16 vehículos con cascos de regiones. El tope deja
+    /// lugar para fichas nuevas, no para que corra en cada celda (hay miles).
+    #[test]
+    fn exact_cuts_stay_few() {
+        let vehicles = heavy();
+        assert_eq!(vehicles.len(), 16);
+        EXACT.with(|e| *e.borrow_mut() = 0);
+        for v in &vehicles {
+            VehicleModel::new(v).unwrap();
+        }
+        let cuts = EXACT.with(|e| *e.borrow());
+        eprintln!("cortes exactos en los 16 vehículos pesados: {cuts}");
+        assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
+    }
+
+    /// Los modelos de los 16 vehículos con cascos de regiones se arman en
+    /// menos de 1 s (hoy, unos 0,5 s con la máquina ocupada).
+    #[test]
+    #[ignore = "tiempo: correr en release con --ignored"]
+    fn heavy_models_build_fast() {
+        let vehicles = heavy();
+        let mut best = std::time::Duration::MAX;
+        for _ in 0..3 {
+            let t = std::time::Instant::now();
+            for v in &vehicles {
+                VehicleModel::new(v).unwrap();
+            }
+            best = best.min(t.elapsed());
+        }
+        eprintln!("modelos de los 16 vehículos pesados: {best:?}");
+        assert!(best < std::time::Duration::from_secs(1), "{best:?}");
+    }
+
+    /// El burlete de la esquina de un vidrio (un trozo de un casco de la
+    /// biblioteca): su borde de dentro baja 14 mm con el vidrio. Sus caras
+    /// por corte de orejas dejan una casi sin ancho que se tumba, y su
+    /// arista se vería; las caras del trozo no se pliegan. Sin hundir, las
+    /// caras son las de siempre.
+    #[test]
+    fn a_seal_band_around_a_sunk_glass_corner_does_not_fold() {
+        let (outer, inner) = (1.295, 1.281);
+        let band = |sunk: f64| -> Vec<Point3> {
+            let mut pts: Vec<Point3> = [
+                (0.8184, 2.0000, sunk),
+                (0.8184, 2.0200, outer),
+                (0.6884, 2.0200, outer),
+                (0.6683, 2.0168, outer),
+                (0.6487, 2.0068, outer),
+                (0.6332, 1.9913, outer),
+                (0.6232, 1.9717, outer),
+                (0.6200, 1.9516, outer),
+                (0.6200, 1.8250, outer),
+                (0.6400, 1.8250, sunk),
+                (0.6400, 1.9500, sunk),
+                (0.6424, 1.9654, sunk),
+                (0.6495, 1.9794, sunk),
+                (0.6606, 1.9904, sunk),
+                (0.6745, 1.9975, sunk),
+                (0.6900, 2.0000, sunk),
+            ]
+            .map(|(x, z, y)| [x, y, z])
+            .to_vec();
+            // El lado izquierdo, con la normal hacia fuera.
+            pts.reverse();
+            pts
+        };
+        let mut b = Builder::default();
+        let (sunk, flat) = (band(inner), band(outer));
+        let facet = Facet::new(&mut b, BASE, &sunk, &vec![false; sunk.len()], WALL).unwrap();
+        assert!(facet.folded(&faces(&facet.flat)) > 0.0);
+        let plan = || flat.clone();
+        assert_eq!(facet.folded(&piece_faces(&facet, &plan)), 0.0);
+        let facet = Facet::new(&mut b, BASE, &flat, &vec![false; flat.len()], WALL).unwrap();
+        assert_eq!(piece_faces(&facet, &plan), faces(&facet.flat));
+    }
+
+    /// Lo que dibujan los cascos de la biblioteca corre por los bordes de
+    /// sus celdas o por el contorno de una región: el contorno de una región
+    /// a menos de `FAITHFUL` de él; una diagonal de la triangulación que se
+    /// ve, a menos de 2 cm. Esas diagonales quedan donde un punto hundido de
+    /// un burlete o de una costura pasa por encima de otro que no se hunde,
+    /// a menos de un milímetro: ninguna triangulación evita el pliegue. Las
+    /// caras de cada trozo son las de siempre o lo cubren entero, con menos
+    /// aristas plegadas a la vista.
+    /// Quedan fuera las celdas plegadas, donde dos columnas se cruzan porque
+    /// los retiros delantero y trasero de un casco se solapan.
+    #[test]
+    fn hulls_draw_only_their_mesh_lines_and_region_outlines() {
+        for v in builtin() {
+            let hulls = hulls_of(|| {
+                VehicleModel::new(&v).unwrap();
+            });
+            for (k, hull) in hulls
+                .iter()
+                .enumerate()
+                .filter(|(_, h)| !h.fields.is_empty())
+            {
+                let (_, mut pieces, _) = pieces_of(hull);
+                let plans = pieces.clone();
+                sink_pieces(&mut pieces);
+                let mut b = Builder::default();
+                for (p, plan) in pieces.iter().zip(&plans).filter(|(p, _)| p.paint.is_some()) {
+                    let lines = vec![false; p.v.len()];
+                    let Some(facet) = Facet::new(&mut b, BASE, &p.v, &lines, WALL) else {
+                        continue;
+                    };
+                    let layout: Vec<P2> = facet
+                        .from
+                        .iter()
+                        .map(|&k| facet.project(plan.v[k]))
+                        .collect();
+                    let (first, chosen) =
+                        (faces(&facet.flat), piece_faces(&facet, &|| plan.v.clone()));
+                    assert!(
+                        chosen == first
+                            || ((whole(&facet.flat, &chosen) || whole(&layout, &chosen))
+                                && facet.folded(&chosen) < facet.folded(&first)),
+                        "{} casco {k}: {:?}",
+                        v.id,
+                        p.v
+                    );
+                }
+                let folds = folded(hull);
+                for d in drawn_edges(hull)
+                    .iter()
+                    .filter(|d| !folds.contains(&d.cell))
+                {
+                    let limit = if d.border { FAITHFUL } else { 0.02 };
+                    assert!(
+                        d.off <= limit,
+                        "{} casco {k}: {:?} a {:?}, a {:.4} m de una línea{}",
+                        v.id,
+                        d.from,
+                        d.to,
+                        d.off,
+                        if d.border { " (contorno)" } else { "" }
+                    );
+                }
+            }
+        }
+    }
+}

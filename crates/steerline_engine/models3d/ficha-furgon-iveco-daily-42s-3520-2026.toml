@@ -1,0 +1,250 @@
+# IVECO Daily 42S Van 2026, batalla 3,52 m: ficha de forma del modelo 3D.
+# x en fracciones del largo desde el frente, z en fracciones de la altura
+# total, t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-furgon-iveco-daily-42s-3520-2026"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [234, 236, 234]
+paint_note = "color de catálogo del modelo: blanco, en un tono suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[profile]
+upper = [
+    [0.0, 0.288], [0.007, 0.33], [0.014, 0.372], [0.020, 0.405], [0.026, 0.43],
+    [0.047, 0.47], [0.095, 0.522], [0.151, 0.551], [0.20, 0.664], [0.255, 0.791],
+    [0.285, 0.864], [0.319, 0.941], [0.36, 0.984], [0.409, 1.0], [0.97, 1.0],
+    [0.99, 0.995], [1.0, 0.985],
+]
+lower = [
+    [0.0, 0.142], [0.02, 0.135], [0.10, 0.135], [0.17, 0.14], [0.25, 0.155],
+    [0.38, 0.155], [0.62, 0.15], [0.85, 0.145], [0.95, 0.13], [0.975, 0.12],
+    [1.0, 0.12],
+]
+shoulder = [[0.0, 0.25], [0.03, 0.30], [0.15, 0.36], [0.40, 0.40], [1.0, 0.40]]
+belt = [
+    [0.0, 0.285], [0.026, 0.425], [0.06, 0.462], [0.10, 0.495], [0.151, 0.52],
+    [0.19, 0.51], [0.216, 0.505], [0.25, 0.512], [0.29, 0.53], [0.33, 0.565],
+    [0.368, 0.598], [0.40, 0.60], [1.0, 0.60],
+]
+rail = [
+    [0.151, 0.525], [0.20, 0.662], [0.255, 0.784], [0.27, 0.818], [0.285, 0.85],
+    [0.319, 0.905], [0.36, 0.942], [0.409, 0.955], [0.985, 0.955], [1.0, 0.95],
+]
+
+[plan]
+belt = [[0.0, 0.84], [0.026, 0.87], [0.10, 0.92], [0.151, 0.95], [0.22, 0.975], [0.40, 0.99], [1.0, 0.99]]
+rail = [
+    [0.151, 0.92], [0.20, 0.89], [0.255, 0.86], [0.285, 0.89], [0.32, 0.93],
+    [0.36, 0.955], [0.409, 0.96], [1.0, 0.96],
+]
+
+[section]
+rocker = 0.92
+tuck = 0.05
+lower_inset = 0.02
+shoulder_crease = false
+crown = 2.0
+arch = 1.15
+arch_lip = 0.0
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+
+[mirror]
+x = 0.183
+z = 0.505
+length = 0.024
+height = 0.125
+color = "trim"
+width = 0.09
+
+# Bajos oscuros: faldón y guardabarros.
+[[regions]]
+name = "faldón"
+color = "trim"
+sharp = true
+side = [[0.04, -0.1], [0.96, -0.1], [0.96, 0.25], [0.04, 0.25]]
+
+[[regions]]
+name = "guardabarros delantero"
+color = "trim"
+side = [
+    [0.095, -0.05], [0.095, 0.117], [0.106, 0.21], [0.134, 0.278], [0.173, 0.303],
+    [0.212, 0.278], [0.240, 0.21], [0.251, 0.117], [0.251, -0.05],
+]
+
+[[regions]]
+name = "guardabarros trasero"
+color = "trim"
+side = [
+    [0.670, -0.05], [0.670, 0.117], [0.681, 0.21], [0.709, 0.278], [0.748, 0.303],
+    [0.787, 0.278], [0.815, 0.21], [0.826, 0.117], [0.826, -0.05],
+]
+
+[[regions]]
+name = "parachoques delantero"
+color = "trim"
+side = [
+    [-0.1, -0.1], [0.10, -0.1], [0.106, 0.15], [0.10, 0.235], [0.085, 0.272],
+    [0.05, 0.288], [-0.1, 0.29],
+]
+
+[[regions]]
+name = "luces del parachoques"
+color = "headlamp"
+x = [0.0, 0.03]
+front = [[0.66, 0.21], [0.82, 0.213], [0.88, 0.226], [0.82, 0.24], [0.66, 0.238]]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.03]
+sharp = true
+stripes = 3
+front = [[-0.1, 0.27], [0.51, 0.27], [0.64, 0.372], [-0.1, 0.372]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+frame = 0.01
+front = [
+    [0.54, 0.372], [0.70, 0.385], [0.86, 0.40], [0.95, 0.42], [1.05, 0.47],
+    [1.05, 0.34], [0.90, 0.355], [0.74, 0.352], [0.58, 0.352],
+]
+side = [
+    [-0.01, 0.35], [0.03, 0.362], [0.07, 0.385], [0.10, 0.41], [0.122, 0.437],
+    [0.112, 0.45], [0.075, 0.44], [0.035, 0.425], [-0.01, 0.42],
+]
+
+# Costuras: capó, puertas, puerta corrediza (a la derecha) y puertas
+# traseras.
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.146]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.153, 0.254]
+rail_clear = 0.045
+round = 0.05
+frame = 0.025
+
+[[regions]]
+name = "vidrio de la puerta"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+side = [[0.20, 0.40], [0.20, 0.775], [0.366, 0.775], [0.366, 0.40]]
+
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.194, -0.1], [0.383, -0.1], [0.383, 0.70], [0.194, 0.70]]
+
+[[regions]]
+name = "pilar B"
+band = "side"
+sharp = true
+side = [[0.383, 0.3], [1.2, 0.3], [1.2, 1.2], [0.383, 1.2]]
+
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.344, 0.512], [0.372, 0.512], [0.372, 0.53], [0.344, 0.53]]
+
+[[regions]]
+name = "puerta corrediza"
+sides = "right"
+sharp = true
+round = 0.03
+arch_clear = true
+side = [[0.388, -0.1], [0.621, -0.1], [0.621, 0.94], [0.388, 0.94]]
+
+[[regions]]
+name = "manilla de la puerta corrediza"
+color = "trim"
+sides = "right"
+side = [[0.393, 0.512], [0.41, 0.512], [0.41, 0.538], [0.393, 0.538]]
+
+[[regions]]
+name = "riel de la puerta corrediza"
+color = "trim"
+sides = "right"
+sharp = true
+side = [[0.621, 0.505], [0.99, 0.505], [0.99, 0.522], [0.621, 0.522]]
+
+[[regions]]
+name = "parachoques trasero"
+color = "trim"
+sharp = true
+round = 0.02
+side = [[0.952, -0.1], [1.1, -0.1], [1.1, 0.215], [0.958, 0.215], [0.952, 0.19]]
+
+[[regions]]
+name = "puertas traseras"
+cap = true
+sharp = true
+round = 0.03
+splits = [0.0]
+rear = [[-0.1, 0.225], [0.80, 0.225], [0.80, 0.935], [-0.1, 0.935]]
+
+[[regions]]
+name = "vidrios traseros"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+frame = 0.02
+rear = [[0.07, 0.585], [0.66, 0.585], [0.745, 0.62], [0.76, 0.68], [0.76, 0.865], [0.07, 0.865]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+cap = true
+rear = [[0.035, 0.50], [0.065, 0.50], [0.065, 0.54], [0.035, 0.54]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.97, 1.0]
+sharp = true
+round = 0.02
+frame = 0.008
+rear = [[0.875, 0.218], [1.05, 0.218], [1.05, 0.40], [0.875, 0.40]]
+
+[[steps]]
+name = "pisadera de la puerta corrediza"
+x = [0.40, 0.605]
+u = [0.80, 0.96]
+z = [0.122, 0.16]
+sides = "right"
+
+[[steps]]
+name = "peldaño trasero"
+x = [0.972, 0.999]
+u = [-0.40, 0.40]
+z = [0.092, 0.126]
+sides = "left"

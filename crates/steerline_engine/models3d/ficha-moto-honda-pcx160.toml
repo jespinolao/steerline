@@ -1,0 +1,21 @@
+# Honda PCX160 (8BK-KF47, Japón, enero de 2025): ficha de forma del modelo 3D del scooter.
+vehicles = ["ficha-moto-honda-pcx160"]
+style = "scooter"
+
+[colors]
+# Matte Starry Blue Metallic, aclarado y suavizado.
+paint = [138, 158, 186]
+paint_note = "color de catálogo del modelo: Matte Starry Blue Metallic (azul mate), en un azul claro y suave"
+# Gris oscuro de neumáticos, asiento, reposapiés, quilla, escudo, cubierta del manubrio, horquilla y silenciador.
+trim = [66, 70, 77]
+# Parabrisas ahumado y tablero.
+glass = [140, 156, 172]
+# Discos de freno, manetas, contrapesos del manubrio, embellecedores y salida del silenciador.
+chrome = [208, 212, 218]
+# Faros y franjas LED.
+headlamp = [232, 238, 242]
+# Piloto trasero.
+taillamp = [198, 92, 96]
+
+[motocicleta]
+kind = "scooter"

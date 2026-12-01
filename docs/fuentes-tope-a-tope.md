@@ -1,0 +1,100 @@
+# Tiempo de tope a tope del volante
+
+Recopilado el 2026-11-30. El tiempo de tope a tope es lo que tarda el conductor en llevar la dirección de un tope al otro. En **Simular** limita lo rápido que giran las ruedas: a la velocidad v, la dirección va de un tope al otro en ese tiempo (ver [la guía](guia.md#simular)).
+
+Los valores están en el código (`crates/steerline_engine/src/lock_to_lock.rs`), en una tabla por id de vehículo y otra por clase, cada uno con su fuente. No van en los archivos de los vehículos, así que el formato de los vehículos y de las trayectorias no cambia. El orden es este:
+
+1. la norma, la opción por defecto;
+2. el valor del vehículo: el que publica su fabricante o, si no lo publica, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
+
+## 1. La norma: Austroads AP-G34-23, §3.5
+
+Austroads, *Design Vehicles and Turning Path Templates Guide*, AP-G34-23, ed. 4.0 (mayo de 2023), §3.5 «Software Parameters», p. 14. Dice que el tiempo de tope a tope (lo que tarda el conductor en llevar la dirección de un tope al otro en un solo movimiento continuo) se fija en **6 s**, para todos los vehículos. Según §3.1, los giros se trazan a **5 km/h**, la velocidad inicial de **Simular**.
+
+Es la única norma consultada que fija un tiempo:
+
+- el Manual de Carreteras, Vol. 3 (MOP, 2020), y REDEVU (MINVU, 2009) dimensionan la clotoide por la tasa de aceleración transversal, no por el volante;
+- AASHTO (Green Book, 2011) y Caltrans (Highway Design Manual, cap. 400) no fijan un valor;
+- la edición de 2013 de la misma guía (AP-G34-13, igual a la HB 72-2013) tampoco lo daba;
+- la FGSV alemana (RBSV 2020) supone que a velocidad de maniobra el volante gira tan rápido que las transiciones se desprecian.
+
+## 2. El valor de cada vehículo
+
+### Del fabricante
+
+| Vehículo | Tiempo | Fuente |
+|---|---|---|
+| `ficha-dumper-cat-745`, Caterpillar 745 | 4,8 s | Caterpillar, *745 Articulated Truck Technical Specifications* (AEXQ3096-03, 06-2025), p. 5, Steering: «Lock to Lock 4.8 seconds @ 60 rpm». La ficha no dice de qué son las 60 rpm; solo pueden ser del volante (una vuelta por segundo), porque el motor no gira tan lento. Va de 45° de articulación a un lado a 45° al otro. |
+
+Es la misma ficha de sus medidas. Ninguna otra ficha de la biblioteca publica el tiempo. La de la retroexcavadora John Deere 310SL da vueltas del volante (de 2,6 a 3,6 con doble tracción), no segundos.
+
+### De su clase: Auckland Transport (2024)
+
+Auckland Transport, *Transport Design Manual – Vehicle Tracking Envelopes*, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024). Cada lámina trae su tiempo de tope a tope y se traza a 5 km/h, con otra versión a 10 km/h. Es la única fuente oficial que asigna el tiempo por clase.
+
+Los largos de las láminas no se leyeron en la versión 2: se tomaron del índice de láminas del 08-08-2021, un borrador de revisión anterior, con los mismos tiempos: 4,00 s en los autos y el furgón, 6,00 s en los camiones, recolectores, buses y carros de bomberos, y 2,00 s en el scooter de movilidad. Los números de lámina de esta tabla son los de ese índice.
+
+Un vehículo toma el valor de su clase solo si cabe en ella como la definen las láminas: por su tipo (la clase, y si va solo o con remolques, como ellas) y por su largo total recto, entre la lámina más corta y la más larga de ese tipo. Cada tipo usa solo los largos de sus propias láminas, nunca los de otro. Un tipo de una sola lámina, el furgón de reparto o el bus articulado, vale hasta el largo de esa lámina, y los autos, hasta el del percentil 95. Si no cabe, su lista trae solo **Norma** y **Otro**.
+
+| Tipo de las láminas | Clases de la biblioteca | Solo o con remolques | Largo total | Láminas | Tiempo |
+|---|---|---|---|---|---|
+| Autos | Automóvil, Sedán, SUV, Pickup | solo | hasta 5,060 m | VT0010, VT0011 y VT0015: autos de los percentiles 50, 85 y 95, de 4,580, 4,888 y 5,060 m | 4 s |
+| Furgón de reparto | Furgón, Ambulancia | solo | hasta 6,363 m | VT0016 | 4 s |
+| Camiones rígidos | Camión, camión de 2 ejes, camión de 3 ejes | solo | de 8,300 a 12,600 m | VT0050, VT0051 y VT0052, de 8,3, 11,5 y 12,6 m | 6 s |
+| Camiones con remolque | Camión, camión de 2 ejes, camión de 3 ejes | con remolques | de 22,236 a 23,150 m | VT0061, VT0070, VT0062 y VT0063, de 22,236, 22,35, 23,046 y 23,15 m | 6 s |
+| Camiones con semirremolque | Tractocamión, Tracto con cama baja, semirremolque, T2S1, T3S3 | con remolques: las láminas no traen un tracto solo | de 17,900 a 19,380 m | VT0053, VT0071 y VT0060, de 17,9, 17,93 y 19,38 m | 6 s |
+| Buses rígidos | Bus, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0102, bus de 11,3 m, a VT0109, interurbano de 14,5 m | 6 s |
+| Bus articulado | Bus, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0110 | 6 s |
+| Carros de bomberos | Carro escala telescópica, Carro bomba forestal | solo | de 9,050 a 10,700 m | VT0032, VT0030 y VT0031, de 9,05, 9,25 y 10,7 m | 6 s |
+
+Con su clase toman el valor estos vehículos de la biblioteca:
+
+- 4 s: los 7 automóviles Toyota, el Camry, los 4 SUV y el IVECO Daily 42S de batalla 3,52 m (6,118 m);
+- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m) y Mercedes-Benz O 500 U (11,787 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
+
+Las láminas no traen un doble semirremolque, así que esa clase no tiene valor; en la biblioteca solo la usa el WB-20D de AASHTO, que toma la norma.
+
+Estos no caben en su clase y no tienen tiempo publicado:
+
+| Vehículo | Clase | Largo | Por qué |
+|---|---|---|---|
+| Ford F-150 XL Regular Cab 2024 | Pickup | 5,319 m | más largo que el auto del percentil 95 (5,060 m) |
+| Toyota Hilux HL3 | Pickup | 5,255 m | más largo que el auto del percentil 95 |
+| IVECO Daily 42S, batalla 4,10 m | Furgón | 7,283 m | más largo que el furgón de reparto (6,363 m) |
+| Mercedes-Benz Sprinter 419, ambulancia | Ambulancia | 6,967 m | más larga que el furgón de reparto |
+| Hino 300 616, tolva corta | Camión | 4,760 m | más corto que el camión más corto (8,3 m) |
+| Hino 300 717, tolva ancha | Camión | 5,870 m | más corto que el camión más corto |
+| Hino 700 SS 2848 | Tractocamión | 6,885 m | un tracto solo, sin semirremolque |
+| Kenworth T880 con la cama baja Fontaine | Tracto con cama baja | 21,777 m | más largo que el semirremolque más largo (19,38 m) |
+| Fuso Rosa SWB Deluxe | Bus | 6,990 m | más corto que el bus más corto (11,3 m) |
+| Fuso Rosa LWB Standard | Bus | 7,730 m | más corto que el bus más corto |
+| Yutong E9 | A1 | 8,940 m | más corto que el bus más corto |
+| Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
+| Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
+
+Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018 y los 8 de REDEVU) toman la norma, 6 s. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
+
+### Sin un valor publicado
+
+Además de los 13 de la tabla anterior, estos vehículos de la biblioteca no tienen un tiempo publicado, ni de su fabricante ni de una clase de las láminas, así que en **Simular** su lista trae solo **Norma** y **Otro**:
+
+- los camiones mineros Cat 777 y Cat 798;
+- el cargador frontal Cat 950 GC, el cargador subterráneo Epiroc ST14, la motoniveladora Cat 140, la grúa Tadano GR-500EXL y el portacontenedores Kalmar DRG450;
+- las retroexcavadoras CASE 580N y John Deere 310SL, el manipulador Manitou MT 625 H, la grúa horquilla Linde H25 D, la barredora Schmidt Swingo 200+ y el rodillo Dynapac CC1400 VI;
+- el minicargador Bobcat S650 y la excavadora Cat 320, que giran por la diferencia de velocidad entre sus lados;
+- las motos Honda CRF250L, Honda PCX160 y Yamaha MT-03, la bicicleta y el triciclo Honda Gyro Canopy.
+
+### Vehículos propios y del usuario
+
+- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
+- El valor de una clase se juzga por el tipo y el largo de la propia copia: un Yaris alargado a 5,2 m ya no cabe en los autos, y un Hino 300 alargado a 9 m cabe en los camiones.
+- Un vehículo del usuario que no es copia toma el de su clase si cabe en ella, por su tipo y su largo (la clase, sin distinguir mayúsculas). Si no, no tiene tiempo publicado.
+- Un vehículo **(sin remolque)** toma el del fabricante o el de la norma del completo; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
+
+## Lo que queda abierto
+
+- Confirmar en la versión 2 de Auckland Transport los largos de las láminas, tomados del borrador de 2021.
+- Autos con remolque: las láminas VT0012 a VT0014 dan 4 s al auto del percentil 85 con remolque, bote o casa rodante, hasta 14,217 m. Steerline no las usa: ningún vehículo de la biblioteca es así, y un auto con remolque queda sin valor.
+- Recolectores: las láminas VT0040 a VT0043 (de 7,346 a 10,3 m) también dan 6 s. En Steerline son de la clase «Camión», que se juzga con el largo de los camiones, desde 8,3 m.
+- Camiones y buses: no se halló una ficha que publique sus vueltas de tope a tope. Con la relación de las cajas de dirección de pesados (22,2 a 26,2:1, Bosch Servocom) salen unas 5 a 6 vueltas: a una vuelta por segundo, los 6 s de la norma.
+- Máquinas sin dato: el manual del operador o la ficha de otra región a veces trae los tiempos de dirección. La ficha del cargador Cat 992 (AEXQ2899-02), que no está en la biblioteca, da 3,1 s a ralentí alto y 4,9 s a ralentí bajo.

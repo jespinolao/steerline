@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    # Runs only in the public repository.
+    if: github.repository == 'jespinolao/steerline'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build scripts of dependencies run below; they get no token.
+          persist-credentials: false
+
+      # OCS's plugin manager compares the version in the installed plugin.toml
+      # with the release tags to offer updates. The tag is read from the
+      # environment, never pasted into the script.
+      - name: Check the tag against plugin.toml
+        run: |
+          $version = (Select-String -Path plugin.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
+          if ("v$version" -cne $env:GITHUB_REF_NAME) {
+            throw "The tag is $env:GITHUB_REF_NAME, but plugin.toml has version $version."
+          }
+
+      # The toolchain pinned by rust-toolchain.toml.
+      - name: Install Rust
+        run: rustup toolchain install --no-self-update
+
+      # A tag on a commit whose tests fail publishes nothing.
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build
+        run: cargo build --release -p steerline_plugin --locked
+
+      # The C runtime is linked into the library (.cargo/config.toml), as in
+      # OCS: it must not need the Visual C++ Redistributable.
+      - name: Check the library's dependencies
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $dumpbin = & $vswhere -latest -products '*' -find 'VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe' | Select-Object -First 1
+          $dependencies = & $dumpbin /nologo /dependents target/release/steerline_plugin.dll
+          $dependencies
+          if ($dependencies -match 'vcruntime|msvcp') {
+            throw 'The library needs the Visual C++ Redistributable.'
+          }
+
+      - name: Third-party notices
+        run: python tools/avisos_terceros.py --source-tag "$env:GITHUB_REF_NAME"
+
+      # OCS's plugin manager installs a release that has plugin.toml and a
+      # library whose name ends in windows-x86_64.dll.
+      - name: Gather the assets
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item plugin.toml, LICENSE, target/THIRD-PARTY-NOTICES.md, target/THIRD-PARTY-NOTICES-rust-std.html dist/
+          Copy-Item target/release/steerline_plugin.dll dist/cl.steerline-windows-x86_64.dll
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$env:GITHUB_REF_NAME"
+          dist/plugin.toml
+          dist/cl.steerline-windows-x86_64.dll
+          dist/LICENSE
+          dist/THIRD-PARTY-NOTICES.md
+          dist/THIRD-PARTY-NOTICES-rust-std.html
+          --title "Steerline $env:GITHUB_REF_NAME"
+          --generate-notes
+          --verify-tag

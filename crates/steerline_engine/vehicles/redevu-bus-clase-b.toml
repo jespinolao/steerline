@@ -1,0 +1,68 @@
+# Bus clase B 13,72 m, eje trasero doble (REDEVU): vehículo de diseño de la lámina 2.02.402H de REDEVU (2009).
+# vehículo de diseño BUS-14 de AASHTO 2001, métrico (opción B de la lámina). Radios de la lámina: rueda delantera exterior 13,42 m,
+# parachoque exterior 14,60 m, línea interior 7,75 m.
+id = "redevu-bus-clase-b"
+name = "Bus clase B 13,72 m, eje trasero doble (REDEVU)"
+class = "B"
+# atan(8.69 / (sqrt(13.42² - 8.69²) - 1.2950)) = 44.215°
+max_steer = 0.7716969143683226
+silueta = "bus"
+
+[[units]]
+length = 13.720
+width = 2.590
+height = { metres = 3.7, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 4.ª edición (2001)", locator = "Exhibit 2-1 «Design Vehicle Dimensions» (métrico), columna Overall Height, fila BUS-14: 3,7 m; es el vehículo de diseño de la lámina 2.02.402H del Manual de Vialidad Urbana REDEVU (MINVU, edición 2009), que no acota el alto", derived = "La edición 2018 da 3,66 m (Tabla 2-4b, p. 2-57); se toma la mayor (lado seguro)." }
+front_overhang = 1.830
+rear_overhang = 3.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.830
+track = 2.290
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.520
+track = 2.290
+tyre_width = 0.30
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402H, p. 36: ancho 2,59 m, largo 13,72 m, voladizo delantero 1,83 m, entre ejes 8,69 m (centro del eje trasero doble); vehículo de diseño BUS-14 de AASHTO 2001, métrico (opción B de la lámina)"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase"]
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402H, p. 36"
+variant = "Standard"
+fields = ["rear_overhang"]
+derived = "Largo − voladizo delantero − entre ejes = 13,72 − 1,83 − 8,69 = 3,200 m (centro del eje trasero doble)"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402H, p. 36: ancho 2,59 m; la lámina no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la lámina no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,59 − 0,30 = 2,290 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402H, p. 36; radio mínimo de la rueda delantera exterior 13,42 m (rótulo «13,42 min» sobre la trayectoria de las ruedas delanteras)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina no da el ángulo de dirección. Se deriva de su radio mínimo de la rueda delantera exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 13,42 m, L = 8,69 m (entre ejes) y d = 1,295 m (del centro del eje al borde exterior del neumático, en el costado de la carrocería), que da 44,215°"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402H, p. 36: la lámina dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la lámina; es la forma más ancha de la carrocería"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402H, p. 36: «NOTA: EJE TRASERO DOBLE»; la lámina acota el entre ejes al centro del eje doble y no da la separación entre sus ejes"
+variant = "Standard"
+fields = ["wheelbase"]
+derived = "El eje trasero doble se trata como un eje equivalente en su centro (diseño de Steerline, §6)"

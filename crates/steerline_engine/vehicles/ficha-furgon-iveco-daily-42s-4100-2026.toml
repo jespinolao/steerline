@@ -1,0 +1,57 @@
+id = "ficha-furgon-iveco-daily-42s-4100-2026"
+name = "IVECO Daily 42S Van 2026 · batalla 4,10 m (Australia)"
+class = "Furgón"
+max_steer = 0.6701479419918005
+silueta = "camion"
+
+[[units]]
+length = 7.283000
+width = 2.052000
+height = { metres = 2.739, basis = "published", document = "IVECO Trucks Australia · Daily Van 42S, 50C & 70C, ficha técnica (05/2026)", locator = "p. 2, «Specifications 42S Van», «Dimensions (mm)», columna 4100: K Overall height unladen 2739" }
+front_overhang = 1.057000
+rear_overhang = 2.126000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.057000
+track = 1.752000
+tyre_width = 0.235000
+
+[units.rear_axle]
+position = 5.157000
+track = 1.727000
+tyre_width = 0.235000
+
+[[sources]]
+document = "IVECO Trucks Australia · Daily Van 42S, 50C & 70C, ficha técnica (05/2026)"
+locator = "p. 2, «Specifications 42S Van», «Dimensions (mm)», columna 4100: A Wheelbase 4100, C Front overhang 1057, E Overall width (Cab) 2052, M Front track width 1752 y N Rear track 1727"
+variant = { OtherMarket = "Australia" }
+fields = ["width","wheelbase","front_overhang","steer_axle.track","rear_axle.track"]
+
+[[sources]]
+document = "IVECO Trucks Australia · Daily Van 42S, 50C & 70C, ficha técnica (05/2026)"
+locator = "p. 2, «Specifications 42S Van», «Dimensions (mm)», columna 4100: B Overall length 7252 y D Rear overhang 2126"
+variant = { OtherMarket = "Australia" }
+fields = ["length","rear_overhang"]
+derived = "Voladizo trasero: la ficha imprime 2126 mm y se conserva. Largo = voladizo delantero + batalla + voladizo trasero = 1057 + 4100 + 2126 = 7283 mm. El largo total que imprime la ficha es 31 mm menor que la suma de sus partes (7252 mm); el modelo toma la suma, el lado ancho."
+
+[[sources]]
+document = "IVECO Trucks Australia · Daily Van 42S, 50C & 70C, ficha técnica (05/2026)"
+locator = "p. 2, «Specifications 42S Van», «Wheels & Tyres»: Single rear wheel; Tyre Size: 235/65 R16"
+variant = { OtherMarket = "Australia" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 235/65R16: 235 mm por neumático. El eje trasero lleva rueda simple («Single rear wheel»): el mismo ancho en los dos ejes."
+
+[[sources]]
+document = "IVECO Trucks Australia · Daily Van 42S, 50C & 70C, ficha técnica (05/2026)"
+locator = "p. 2, «Specifications 42S Van», «Dimensions (mm)», columna 4100: Turning circle kerb to kerb 14616 (diámetro entre bordillos 14,616 m)"
+variant = { OtherMarket = "Australia" }
+fields = ["max_steer"]
+derived = "Dato de ficha: diámetro entre bordillos 14,616 m, es decir, radio 7,308 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 7,308 m, L = 4,1 m, d = vía / 2 = 1,752 / 2 = 0,876 m. Resultado: 38,396649 grados."
+
+[[sources]]
+document = "IVECO Trucks Australia · Daily Van 42S, 50C & 70C, ficha técnica (05/2026)"
+locator = "p. 2, «Specifications 42S Van», «Dimensions (mm)», columna 4100"
+variant = { OtherMarket = "Australia" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

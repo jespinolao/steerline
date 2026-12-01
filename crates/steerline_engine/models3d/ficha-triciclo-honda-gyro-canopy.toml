@@ -1,0 +1,23 @@
+# Honda Gyro Canopy (2BH-TA03, Japón): ficha de forma del modelo 3D del triciclo de reparto.
+vehicles = ["ficha-triciclo-honda-gyro-canopy"]
+style = "triciclo"
+
+[colors]
+# Shasta White, suavizado.
+paint = [236, 238, 240]
+paint_note = "color de catálogo del modelo: Shasta White (blanco), en un blanco suave"
+# Gris oscuro de neumáticos, asiento, cojín del respaldo, escudo interior, piso, pilares, tubos, limpiaparabrisas y horquilla.
+trim = [72, 76, 82]
+# Parabrisas transparente y tablero.
+glass = [172, 190, 204]
+# Llantas de aluminio, puntas del manubrio y manetas.
+chrome = [212, 215, 219]
+# Lentes de los faros, gris azulado claro.
+headlamp = [196, 210, 222]
+# Pilotos traseros.
+taillamp = [206, 108, 108]
+# Gris plata del techo.
+livery = [192, 197, 204]
+
+[motocicleta]
+kind = "triciclo"

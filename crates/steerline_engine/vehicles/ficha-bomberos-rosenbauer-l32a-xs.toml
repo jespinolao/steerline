@@ -1,0 +1,60 @@
+id = "ficha-bomberos-rosenbauer-l32a-xs"
+name = "Rosenbauer L32A-XS · Escala 32 m sobre MB Econic 2635 L 6×2/4 ENA (Internacional)"
+class = "Carro escala telescópica"
+max_steer = 0.5602676550
+silueta = "camion"
+
+[[units]]
+length = 10.350
+width = 2.500
+height = { metres = 3.300, basis = "published", document = "Rosenbauer Karlsruhe GmbH · Datenblatt L32A-XS 3.2 – A2EA068 – Mercedes – Atego (V 1.0)", locator = "Abmessungen L x B x H: Länge 10050 mm, Breite 2500 mm, Höhe 3300 mm", derived = "Las unidades L32A-XS sobre cabina baja Econic publican 3,08 m (Berufsfeuerwehr Linz). Una altura nunca es menor que la real: se toma la mayor publicada por Rosenbauer para el conjunto L32A-XS de la generación actual, 3,300 m." }
+front_overhang = 3.080
+rear_overhang = 3.370
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 3.080
+track = 2.094
+tyre_width = 0.315
+
+# Eje cinemático: el motriz. El de arrastre direccional (ENA) va 1,350 m
+# detrás de él y gira en contrafase sin mover el centro de giro.
+[units.rear_axle]
+position = 6.980
+track = 1.860
+tyre_width = 0.640
+
+[[sources]]
+document = "Rosenbauer Karlsruhe GmbH · Datenblatt Fahrzeug L32A-XS Flat – A2EA114 – Mercedes Benz – Econic 1830L · Berufsfeuerwehr Linz · Hoja del vehículo DLK (Rosenbauer L32 A-XS sobre MB Econic, 2025)"
+locator = "hoja de Rosenbauer (V 1.0), Fahrgestell MB Econic 1830L; Abmessungen L x B x H: Länge 10350 mm, Breite 2400 mm, Höhe 3000 mm · hoja de Linz: Type: L32 A-XS Rosenbauer, MB Econic 18.360; Länge: 10,30 m; Breite: 2,50 m; Höhe: 3,08 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["length"]
+derived = "Largo del conjunto L32A-XS sobre cabina baja Econic: la hoja de Rosenbauer sobre el Econic 1830L da 10,350 m y la unidad de Linz, también sobre Econic, 10,30 m; se toma el mayor, del lado seguro. No hay ficha publicada del L32A-XS sobre el chasis de tres ejes 2635 6×2/4: este perfil monta el mismo conjunto sobre ese chasis (ver la fuente del chasis), una combinación representativa."
+
+[[sources]]
+document = "Rosenbauer Karlsruhe GmbH · Datenblatt L32A-XS 3.2 – A2EA068 – Mercedes – Atego (V 1.0) · Berufsfeuerwehr Linz · Hoja del vehículo DLK (Rosenbauer L32 A-XS sobre MB Econic, 2025)"
+locator = "hoja de Rosenbauer, Abmessungen L x B x H: Breite 2500 mm · hoja de Linz: Type: L32 A-XS Rosenbauer, MB Econic 18.360; Breite: 2,50 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["width"]
+derived = "Ancho de 2,500 m de la hoja de Rosenbauer, el mismo de la unidad de Linz sobre Econic; la hoja del L32A-XS Flat sobre el Econic 1830L da 2,400 m: se toma el mayor, del lado seguro."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · Technical data Mercedes-Benz Econic 2635 (3-axle), 6 x 2/4 ENA, julio de 2019 · Mercedes-Benz Special Trucks, «The number one in Tokyo», foto lateral del Econic con escala Rosenbauer"
+locator = "hoja de datos, p. 5: Wheelbase 3.45/3.9/4.2/4.5/4.8 m; eje de arrastre direccional a 1350 mm del motriz; Low Cab: largo 2280 mm, alto 2380 mm, frente de la cabina a eje delantero 1880 mm · foto lateral de un Econic 4×2 con la escala: la cesta sobre la cabina y delante de ella"
+variant = { OtherMarket = "Internacional" }
+fields = ["wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Batalla de 3,900 m (una de las de serie) del eje delantero al motriz, y eje de arrastre direccional (ENA, ruedas simples) 1,350 m detrás. La cesta HR-MF 500 viaja sobre la cabina y sobresale de su frente. En la foto lateral de Mercedes-Benz Special Trucks (el Econic 4×2 con escala Rosenbauer de Tokio), el frente de la cesta queda 87 px por delante del frente de la cabina. El neumático delantero, un 315/80 R22,5 de 1,076 m de diámetro, mide 85 px: 87 × 1,076 / 85 = 1,10 m; los 1,880 m de la hoja de datos del frente de la cabina al eje delantero miden 150 px: 87 × 1,880 / 150 = 1,09 m. El frente del camión queda más lejos de la cámara que la cola (el neumático trasero mide 100 px): con la perspectiva ajustada a lo largo del camión, con los dos neumáticos y los 1,880 m, la cesta sobresale 1,13 m. Los 1,00 m que tomaba antes esta ficha salían de una sola escala para todo el camión, la del promedio de los dos neumáticos, que en el frente queda corta. La esquina delantera de la cesta va por dentro del costado y la foto la acorta: se redondea hacia arriba a 1,200 m. front_overhang = 1,200 + 1,880 = 3,080 m. El eje de arrastre gira en contrafase y deja el centro de giro sobre el eje motriz, que es por eso el eje cinemático: x = 3,080 + 3,900 = 6,980 m; el de arrastre se dibuja en x = 8,330 m. rear_overhang = 10,350 − 6,980 = 3,370 m (2,020 m tras el eje de arrastre). Planta rectangular, sin chaflán."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · Econic, equipment packages (2635, 3-axle vehicle)"
+locator = "datos técnicos del Econic, «Equipment packages»: Tyres, front axle/rear axle 315/80 R 22.5"
+variant = { OtherMarket = "Internacional" }
+fields = ["track", "tyre_width"]
+derived = "Neumáticos 315/80 R22,5 (sección 0,315 m). La ficha no publica las vías: el borde exterior del neumático delantero se pone a 1,2045 m del eje (vía 2,094 m), 45 mm dentro del ancho de 2,50 m, como en la planta de la ficha; con el radio publicado, una vía mayor hace girar más cerrado al resto del vehículo, el lado seguro. Ruedas gemelas en el eje motriz con su borde exterior en el ancho del vehículo: vía equivalente 1,860 m y huella 0,640 m (2 × 0,315 m + 10 mm), 1,860 + 0,640 = 2,500 m."
+
+[[sources]]
+document = "Mercedes-Benz Trucks · Econic, technical data (three-axle vehicle)"
+locator = "datos técnicos del Econic de tres ejes, 2635 LL, 6x2/4 trailing axle with single wheels: wheelbase 3.45/3.9/4.2/4.5/4.8 m, turning circle Ø 14,8–19,1 m (tolerancia 0,5 m); 1827/1830/1835 LL 4x2: Ø 14,8–22,0 m para 3,45–5,7 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Con el eje de arrastre direccional, el 6×2/4 ENA gira como un 4×2 de la misma batalla (ambos dan Ø 14,8 m a 3,45 m): el centro de giro queda sobre el eje motriz. La ficha no da la cifra de cada batalla ni dice dónde mide el diámetro. Se lee al centro del neumático delantero exterior, la lectura que gira más abierto (en el borde del neumático el modelo giraría más cerrado, y entre paredes, al frente de la cabina, mucho más). La dirección del eje delantero es la misma en toda la gama, y la cifra de 3,45 m da la menor: con la vía de 2,094 m, δ = atan(3,45 / (√(7,40² − 3,45²) − 1,047)) = 32,10°. A 3,900 m de batalla esa dirección da R = √(3,900² + (3,900 / tan δ + 1,047)²) = 8,2446 m al centro del neumático (Ø 16,49 m), la más abierta de las lecturas: δ = 0,5602677 rad; el borde exterior del neumático pasa a 8,384 m. Es la misma lectura que la del recolector FAUN sobre el Econic 2630 L 6×2/4 ENA. El eje de arrastre llega a atan(1,350 / 6,217) = 12,3° en contrafase."

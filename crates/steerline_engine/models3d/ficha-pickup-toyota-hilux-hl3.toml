@@ -1,0 +1,261 @@
+# Toyota Hilux HL3 4×4 doble cabina (2005): ficha de forma del modelo 3D.
+# x en fracciones del largo desde el frente, z en fracciones de la altura
+# total, t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-pickup-toyota-hilux-hl3"]
+style = "pickup"
+doors = 4
+
+[colors]
+paint = [200, 104, 96]
+paint_note = "color de catálogo del modelo: rojo (Super Red), en un rojo claro y suave"
+trim = [62, 66, 72]
+glass = [172, 190, 204]
+chrome = [206, 210, 215]
+headlamp = [226, 234, 240]
+taillamp = [164, 46, 52]
+
+[profile]
+upper = [
+    [0.0, 0.572], [0.012, 0.580], [0.024, 0.590], [0.0354, 0.597], [0.0588, 0.622],
+    [0.0846, 0.650], [0.111, 0.671], [0.163, 0.685], [0.21, 0.690], [0.248, 0.694],
+    [0.258, 0.712], [0.29, 0.79], [0.3277, 0.864], [0.3636, 0.920], [0.3875, 0.951],
+    [0.405, 0.970], [0.42, 0.983], [0.44, 0.992], [0.47, 0.997], [0.55, 1.0],
+    [0.63, 0.997], [0.655, 0.992], [0.668, 0.985], [0.676, 0.976], [0.680, 0.968],
+    [0.6815, 0.765], [0.98, 0.765], [1.0, 0.765],
+]
+lower = [
+    [0.0, 0.205], [0.06, 0.21], [0.12, 0.235], [0.25, 0.255], [0.45, 0.255],
+    [0.62, 0.258], [0.68, 0.268], [0.70, 0.29], [0.80, 0.30], [0.90, 0.31],
+    [0.94, 0.32], [0.9646, 0.321], [0.965, 0.452], [1.0, 0.452],
+]
+shoulder = [
+    [0.0, 0.44], [0.05, 0.52], [0.15, 0.57], [0.30, 0.60], [0.60, 0.61],
+    [0.70, 0.62], [1.0, 0.63],
+]
+belt = [
+    [0.0, 0.572], [0.0354, 0.585], [0.0588, 0.612], [0.0846, 0.640], [0.111, 0.661],
+    [0.163, 0.675], [0.255, 0.682], [0.4675, 0.691], [0.680, 0.700], [0.6845, 0.726],
+    [0.80, 0.737], [0.975, 0.751],
+    [1.0, 0.751],
+]
+rail = [
+    [0.256, 0.690], [0.27, 0.724], [0.29, 0.770], [0.31, 0.812], [0.33, 0.848],
+    [0.35, 0.878], [0.37, 0.905], [0.39, 0.926], [0.41, 0.941], [0.44, 0.951],
+    [0.48, 0.955], [0.55, 0.957], [0.62, 0.957], [0.66, 0.956], [0.680, 0.954],
+]
+
+[plan]
+belt = [
+    [0.0, 0.86], [0.05, 0.88], [0.15, 0.89], [0.26, 0.90], [0.45, 0.92],
+    [0.68, 0.93], [0.6845, 0.975], [1.0, 0.975],
+]
+rail = [
+    [0.256, 0.90], [0.30, 0.83], [0.35, 0.80], [0.40, 0.79], [0.50, 0.79],
+    [0.60, 0.79], [0.680, 0.79],
+]
+
+# Pasos de rueda redondos, concéntricos con la rueda; su labio es el borde
+# de los refuerzos de plástico.
+[section]
+rocker = 0.97
+tuck = 0.03
+lower_inset = 0.01
+shoulder_crease = false
+crown = 3.0
+arch = 1.10
+arch_lip = 0.09
+
+[wheels]
+rim = "rayos"
+spokes = 6
+
+[mirror]
+x = 0.272
+z = 0.675
+length = 0.036
+height = 0.088
+color = "chrome"
+
+[pickup]
+gap = [0.680, 0.6845]
+tail = 0.975
+walls = [0.04, 0.06]
+inner = 0.875
+floor = 0.47
+wheelhouse = [0.62, 0.555]
+
+[pickup.back_window]
+u = 0.62
+z = [0.765, 0.935]
+round = 0.07
+
+# Refuerzos de plástico sobre las cuatro ruedas.
+[[pickup.flares]]
+color = "trim"
+
+[pickup.bumper]
+from = 0.965
+top = 0.452
+bottom = 0.325
+color = "chrome"
+
+# Manillas: cápsulas cromadas en las puertas y en el portalón.
+[[pickup.handles]]
+x = 0.444
+z = 0.611
+width = 0.19
+height = 0.042
+color = "chrome"
+
+[[pickup.handles]]
+x = 0.624
+z = 0.633
+width = 0.19
+height = 0.042
+color = "chrome"
+
+[[pickup.handles]]
+z = 0.684
+width = 0.25
+height = 0.05
+color = "chrome"
+
+[pickup.frame]
+x = [0.04, 0.985]
+y = 0.50
+width = 0.06
+z = [0.225, 0.285]
+kick = 0.08
+
+[pickup.spare]
+x = 0.875
+z = 0.245
+
+# Vidrios laterales: hundidos bajo la superficie, con un marco negro de
+# 6 cm hasta el borde del techo (pilar A y marco de ancho parejo, sobre una
+# sola línea de cintura). El pilar B, una banda negra de ancho constante
+# entre las dos ventanas.
+# Pilar A: banda negra junto al parabrisas, sobre el techo (los vidrios,
+# pintados después, dejan solo el pilar).
+[[regions]]
+name = "pilar A"
+color = "trim"
+band = "top"
+x = [0.25, 0.368]
+front = [[0.66, 0.69], [1.1, 0.69], [1.1, 1.1], [0.66, 1.1]]
+sharp = true
+
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+band = "side"
+rail_clear = 0.06
+round = 0.05
+frame = 0.06
+sharp = true
+side = [[0.25, 0.60], [0.634, 0.60], [0.634, 1.05], [0.25, 1.05]]
+
+[[regions]]
+name = "pilar B"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.4672, 0.60], [0.4887, 0.60], [0.4887, 1.05], [0.4672, 1.05]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.262, 0.368]
+rail_clear = 0.06
+round = 0.05
+frame = 0.02
+
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.250]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+front = [
+    [0.47, 0.47], [0.62, 0.48], [0.85, 0.50], [1.05, 0.52], [1.05, 0.60],
+    [0.85, 0.595], [0.62, 0.585], [0.50, 0.565],
+]
+side = [
+    [-0.01, 0.47], [0.02, 0.475], [0.05, 0.52], [0.09, 0.575], [0.06, 0.59],
+    [0.02, 0.585], [-0.01, 0.58],
+]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.0]
+front = [[-0.1, 0.47], [0.44, 0.47], [0.48, 0.505], [0.48, 0.555], [0.45, 0.567], [-0.1, 0.567]]
+
+[[regions]]
+name = "barra de la parrilla"
+color = "chrome"
+x = [0.0, 0.0]
+front = [[-0.1, 0.512], [0.44, 0.512], [0.44, 0.528], [-0.1, 0.528]]
+sharp = true
+
+[[regions]]
+name = "toma inferior"
+color = "trim"
+x = [0.0, 0.0]
+front = [[-0.1, 0.30], [0.50, 0.30], [0.55, 0.33], [0.55, 0.37], [0.50, 0.39], [-0.1, 0.39]]
+
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.2604, -0.1], [0.4738, -0.1], [0.4738, 0.80], [0.2604, 0.80]]
+
+[[regions]]
+name = "puerta trasera"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.4738, -0.1], [0.658, -0.1], [0.658, 0.80], [0.4738, 0.80]]
+
+[[regions]]
+name = "parachoques delantero"
+arch_clear = true
+side = [
+    [-0.10, -0.10], [0.12, -0.10], [0.12, 0.22], [0.085, 0.36], [0.06, 0.43],
+    [0.03, 0.465], [0.01, 0.47], [-0.10, 0.47],
+]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+rear = [[0.79, 0.47], [1.05, 0.47], [1.05, 0.69], [0.79, 0.69]]
+side = [
+    [0.9482, 0.48], [0.9482, 0.655], [0.952, 0.675], [0.962, 0.682], [1.01, 0.682],
+    [1.01, 0.475], [0.96, 0.475],
+]
+
+[[regions]]
+name = "luz de retroceso"
+color = "headlamp"
+rear = [[0.79, 0.455], [1.05, 0.455], [1.05, 0.535], [0.79, 0.535]]
+side = [[0.9482, 0.455], [1.01, 0.455], [1.01, 0.535], [0.9482, 0.535]]
+sharp = true
+
+[[regions]]
+name = "portalón"
+x = [0.975, 0.975]
+rear = [[-0.1, 0.47], [0.775, 0.47], [0.775, 0.90], [-0.1, 0.90]]
+sharp = true
+
+[[regions]]
+name = "peldaño"
+color = "trim"
+x = [0.976, 1.0]
+rear = [[-0.1, 0.445], [0.62, 0.445], [0.62, 0.46], [-0.1, 0.46]]
+sharp = true

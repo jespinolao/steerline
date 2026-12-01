@@ -1,0 +1,50 @@
+# Bicicleta estándar de diseño. Largo y giro de la nota LTN 1/20 (Department for Transport, 2020),
+# ancho del manual de vialidad ciclo-inclusiva del MINVU (2015) y distancia
+# entre ejes, neumáticos y alto de una bicicleta de ciudad real, la Trek Verve
+# Equipped en talla L.
+id = "ficha-bicicleta"
+name = "Bicicleta"
+class = "Ciclo"
+# asin(1,103 / 1,65) = 41,950°: el centro de la rueda delantera en el radio
+# exterior de 1,65 m de la nota LTN 1/20.
+max_steer = 0.7321696724702573
+silueta = "auto"
+
+[[units]]
+length = 1.800
+width = 0.750
+height = { metres = 1.165, basis = "published", document = "Trek Bicycle · Verve Equipped (2026), talla L: vista lateral de estudio y geometría", locator = "página del modelo: vista lateral de estudio y tabla Geometry, talla L: A — Seat tube 48.5, B — Seat tube angle 72.0°, K — Wheelbase 110.3", derived = "Ni la nota LTN 1/20 ni el manual MINVU dan el alto de la bicicleta. Se toma el de la bicicleta de ciudad del modelo 3D, la Trek Verve Equipped, que Trek no publica. Su vista lateral de estudio muestra la talla L (el tubo de sillín mide 0,48 m a unos 72°, como los 48,5 cm a 72,0° de la tabla): a la escala de su distancia entre ejes, 1,103 m, lo más alto son los puños del manubrio, a 1,162 m del suelo, y el sillín llega a 1,029 m. Se redondea hacia arriba a 1,165 m. El alto cambia con la potencia y la tija, y el de un ciclista es mayor: el manual MINVU pide un gálibo vertical mínimo de 2,5 m." }
+front_overhang = 0.3485
+rear_overhang = 0.3485
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.3485
+track = 0.0
+tyre_width = 0.040
+
+[units.rear_axle]
+position = 1.4515
+track = 0.0
+tyre_width = 0.040
+
+[[sources]]
+document = "Department for Transport (Reino Unido) · Local Transport Note 1/20, Cycle Infrastructure Design (julio de 2020)"
+locator = "p. 42, Table 5-1 «Size and minimum turning circles of cycles», fila «Solo upright cycle»: largo típico 1,8 m, ancho típico 0,65 m y círculo de giro mínimo de radio exterior 1,65 m y radio interior 0,85 m; 5.4.2: radios para maniobras a baja velocidad, como el acceso a un estacionamiento de bicicletas"
+variant = "Standard"
+fields = ["length", "max_steer"]
+derived = "Bicicleta vertical de un ciclista, de 1,800 m de largo. La tabla no dice en qué punto mide los radios del círculo de giro: el exterior, 1,65 m, se lee en el centro del neumático delantero, la lectura que gira más abierto, como en las demás fichas de una sola huella. Con 1,103 m entre ejes, asin(1,103 / 1,65) = 0,73216967 rad (41,950°): el centro de la rueda delantera recorre 1,650 m, el borde exterior de su neumático 1,665 m y el eje trasero 1,227 m. Leído en el borde exterior del neumático, el perfil giraría 0,47° más cerrado, y en la esquina delantera de la planta, a 69,6°. Por dentro, el costado de la planta de 0,750 m pasa a 0,852 m del centro, a 2 mm del radio interior de la tabla, que da sus radios de 5 en 5 cm; por fuera, la esquina delantera pasa a 2,162 m. Son radios de maniobra lenta: para curvas en movimiento, la misma nota pide 4 m a 10 km/h (Table 5-7), y REDEVU y el manual MINVU, 2,5 m y 5 m en intersecciones. La ficha anterior traía 1,500 m sin fuente, en el borde del neumático y con 1,080 m entre ejes: su rueda delantera giraba 0,164 m más cerrado que esta."
+
+[[sources]]
+document = "MINVU · Vialidad Ciclo-Inclusiva: Recomendaciones de Diseño (versión 1, abril de 2015)"
+locator = "p. 69: «Una persona promedio, en una bicicleta estándar, ocupa un ancho de aproximadamente 75 centímetros entre ambos manillares»; p. 71, figura de la sección libre mínima: 0,75 m de ancho y 0,25 m de vaivén"
+variant = "Standard"
+fields = ["width"]
+derived = "El ancho de cálculo es el que ocupa un ciclista en una bicicleta estándar, 0,750 m, el mayor de los publicados: la nota LTN 1/20 da 0,65 m para la bicicleta sola y la Trek Verve Equipped del modelo 3D lleva un manubrio de 0,630 m. El vaivén al pedalear, 0,25 m en total según el manual, no se suma: es holgura de la ciclovía, no del vehículo."
+
+[[sources]]
+document = "Trek Bicycle · Verve Equipped (2026), especificaciones y geometría de la talla L"
+locator = "página del modelo, Geometry, talla L: K — Wheelbase 110.3; Specs: Tyre Bontrager H2 Comp, 700x40 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["wheelbase", "front_overhang", "rear_overhang", "track", "tyre_width", "corner_chamfer"]
+derived = "Bicicleta de una sola huella: las dos ruedas van en el plano medio (trocha 0 m en ambos ejes), con neumáticos 700x40 (ETRTO 40-622) de 0,040 m de sección. La nota LTN 1/20 y el manual MINVU no dan la distancia entre ejes: se toma la de la bicicleta de ciudad del modelo 3D, la Trek Verve Equipped en talla L, la de su vista lateral de estudio: 1,103 m (la talla M tiene 1,100 m). A esa escala, los neumáticos tienen 0,351 m de radio y la bicicleta mide 1,805 m de neumático a neumático y 1,822 m hasta la punta del guardabarros trasero. Los voladizos reparten por igual lo que queda del largo de diseño: (1,800 − 1,103) / 2 = 0,3485 m, 2,5 mm menos que el radio del neumático. La planta es un rectángulo (chaflán 0), la forma más ancha."

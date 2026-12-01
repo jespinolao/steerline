@@ -1,0 +1,615 @@
+//! Biblioteca de vehículos: los incluidos en el motor y los de la carpeta
+//! del usuario.
+
+use std::fs;
+use std::io;
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
+use crate::vehicle::{Vehicle, VehicleError, UNCOUPLED_ID_SUFFIX};
+
+/// Por qué no se leyó un archivo de vehículo (o la carpeta).
+#[derive(Debug, Clone, PartialEq)]
+pub struct FileError {
+    /// El archivo o la carpeta.
+    pub file: String,
+    pub problem: FileProblem,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum FileProblem {
+    /// El TOML no se lee; `line`, si el lector la da.
+    Toml {
+        line: Option<usize>,
+        what: TomlProblem,
+    },
+    /// Se lee, pero el vehículo no sirve.
+    Invalid(VehicleError),
+    /// La carpeta no se pudo leer.
+    ReadDir(IoProblem),
+    /// El archivo no se pudo leer.
+    Read(IoProblem),
+}
+
+/// Qué tiene un TOML que no se lee, con el nombre del campo si lo da.
+#[derive(Debug, Clone, PartialEq)]
+pub enum TomlProblem {
+    MissingField(String),
+    DuplicateKey(String),
+    /// Un valor no es del tipo esperado: debía ser un número.
+    NotANumber,
+    /// Un valor no es del tipo esperado.
+    WrongType,
+    UnknownValue(String),
+    /// No tiene la forma de un TOML.
+    Malformed,
+}
+
+/// Por qué falló una operación del sistema de archivos, sin el texto del
+/// sistema operativo.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum IoProblem {
+    NotFound,
+    PermissionDenied,
+    AlreadyExists,
+    NotADirectory,
+    IsADirectory,
+    StorageFull,
+    ReadOnly,
+    NotUtf8,
+    /// Otro error, con su código del sistema si lo da.
+    Other(Option<i32>),
+}
+
+/// Por qué no se guardó un vehículo del usuario (`save_user`).
+#[derive(Debug, Clone, PartialEq)]
+pub enum SaveError {
+    /// Windows reserva el id para un dispositivo.
+    ReservedId(String),
+    /// El id tiene algo más que letras ASCII, dígitos, `-` o `_`.
+    InvalidId(String),
+    Invalid {
+        id: String,
+        error: VehicleError,
+    },
+    /// El vehículo no se pudo escribir como TOML.
+    Serialize {
+        id: String,
+        message: String,
+    },
+    /// Ya hay un archivo con ese nombre.
+    Exists(PathBuf),
+    CreateDir {
+        dir: PathBuf,
+        why: IoProblem,
+    },
+    Write {
+        path: PathBuf,
+        why: IoProblem,
+    },
+}
+
+/// Los textos del motor, en castellano y con los nombres de campo de los
+/// archivos: los que leen sus pruebas y sus herramientas. El complemento dice
+/// cada caso en el idioma del usuario.
+impl std::fmt::Display for FileError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.file, self.problem)
+    }
+}
+
+impl std::fmt::Display for FileProblem {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            FileProblem::Toml {
+                line: Some(line),
+                what,
+            } => write!(f, "línea {line}: {what}"),
+            FileProblem::Toml { line: None, what } => write!(f, "{what}"),
+            FileProblem::Invalid(error) => write!(f, "{error}"),
+            FileProblem::ReadDir(why) => write!(f, "no se pudo leer la carpeta ({why})"),
+            FileProblem::Read(why) => write!(f, "no se pudo leer el archivo ({why})"),
+        }
+    }
+}
+
+impl std::fmt::Display for TomlProblem {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            TomlProblem::MissingField(field) => write!(f, "falta el campo «{field}»"),
+            TomlProblem::DuplicateKey(field) => write!(f, "el campo «{field}» está repetido"),
+            TomlProblem::NotANumber => {
+                f.write_str("un valor no es del tipo esperado: debe ser un número")
+            }
+            TomlProblem::WrongType => f.write_str("un valor no es del tipo esperado"),
+            TomlProblem::UnknownValue(value) => write!(f, "el valor «{value}» no se reconoce"),
+            TomlProblem::Malformed => f.write_str("el archivo no tiene la forma de un TOML válido"),
+        }
+    }
+}
+
+impl std::fmt::Display for IoProblem {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            IoProblem::NotFound => f.write_str("no existe"),
+            IoProblem::PermissionDenied => f.write_str("no hay permiso"),
+            IoProblem::AlreadyExists => f.write_str("ya existe un archivo con ese nombre"),
+            IoProblem::NotADirectory => {
+                f.write_str("una parte de la ruta es un archivo, no una carpeta")
+            }
+            IoProblem::IsADirectory => f.write_str("es una carpeta, no un archivo"),
+            IoProblem::StorageFull => f.write_str("el disco está lleno"),
+            IoProblem::ReadOnly => f.write_str("el disco es de solo lectura"),
+            IoProblem::NotUtf8 => f.write_str("no es texto UTF-8"),
+            IoProblem::Other(Some(code)) => write!(f, "error {code} del sistema"),
+            IoProblem::Other(None) => f.write_str("error del sistema"),
+        }
+    }
+}
+
+impl std::fmt::Display for SaveError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            SaveError::ReservedId(id) => {
+                write!(
+                    f,
+                    "id «{id}»: Windows reserva ese nombre para un dispositivo"
+                )
+            }
+            SaveError::InvalidId(id) => {
+                write!(
+                    f,
+                    "id «{id}»: use solo letras sin tilde, dígitos, «-» o «_»"
+                )
+            }
+            SaveError::Invalid { id, error } => write!(f, "{id}: {error}"),
+            SaveError::Serialize { id, message } => write!(f, "{id}: {message}"),
+            SaveError::Exists(path) => write!(f, "ya existe el archivo {}", path.display()),
+            SaveError::CreateDir { dir, why } => {
+                write!(f, "no se pudo crear la carpeta {}: {why}", dir.display())
+            }
+            SaveError::Write { path, why } => {
+                write!(f, "no se pudo escribir {}: {why}", path.display())
+            }
+        }
+    }
+}
+
+/// Archivos incluidos en el binario: (nombre, contenido).
+const BUILTIN_FILES: [(&str, &str); 21] = [
+    (
+        "yutong-e12.toml",
+        include_str!("../vehicles/yutong-e12.toml"),
+    ),
+    ("yutong-e9.toml", include_str!("../vehicles/yutong-e9.toml")),
+    (
+        "mercedes-benz-o500u.toml",
+        include_str!("../vehicles/mercedes-benz-o500u.toml"),
+    ),
+    (
+        "redevu-auto-468.toml",
+        include_str!("../vehicles/redevu-auto-468.toml"),
+    ),
+    (
+        "redevu-auto-579.toml",
+        include_str!("../vehicles/redevu-auto-579.toml"),
+    ),
+    (
+        "redevu-bus-interurbano.toml",
+        include_str!("../vehicles/redevu-bus-interurbano.toml"),
+    ),
+    (
+        "redevu-camion-2-ejes.toml",
+        include_str!("../vehicles/redevu-camion-2-ejes.toml"),
+    ),
+    (
+        "redevu-bus-clase-a.toml",
+        include_str!("../vehicles/redevu-bus-clase-a.toml"),
+    ),
+    (
+        "redevu-bus-clase-b.toml",
+        include_str!("../vehicles/redevu-bus-clase-b.toml"),
+    ),
+    (
+        "redevu-bus-articulado-clase-c.toml",
+        include_str!("../vehicles/redevu-bus-articulado-clase-c.toml"),
+    ),
+    (
+        "aashto-wb-12.toml",
+        include_str!("../vehicles/aashto-wb-12.toml"),
+    ),
+    (
+        "aashto-wb-19.toml",
+        include_str!("../vehicles/aashto-wb-19.toml"),
+    ),
+    (
+        "aashto-wb-20.toml",
+        include_str!("../vehicles/aashto-wb-20.toml"),
+    ),
+    (
+        "aashto-wb-20d.toml",
+        include_str!("../vehicles/aashto-wb-20d.toml"),
+    ),
+    (
+        "redevu-tracto-semirremolque.toml",
+        include_str!("../vehicles/redevu-tracto-semirremolque.toml"),
+    ),
+    (
+        "aashto-bus-12.toml",
+        include_str!("../vehicles/aashto-bus-12.toml"),
+    ),
+    (
+        "aashto-su-12.toml",
+        include_str!("../vehicles/aashto-su-12.toml"),
+    ),
+    ("dg2018-b2.toml", include_str!("../vehicles/dg2018-b2.toml")),
+    (
+        "dg2018-b3-1.toml",
+        include_str!("../vehicles/dg2018-b3-1.toml"),
+    ),
+    (
+        "dg2018-t2s1.toml",
+        include_str!("../vehicles/dg2018-t2s1.toml"),
+    ),
+    (
+        "dg2018-t3s3.toml",
+        include_str!("../vehicles/dg2018-t3s3.toml"),
+    ),
+];
+
+macro_rules! vehicle_files {
+    ($($name:literal),+ $(,)?) => {
+        [$(($name, include_str!(concat!("../vehicles/", $name)))),+]
+    };
+}
+
+/// Fichas comerciales agrupadas por tipo de vehículo.
+const COMMERCIAL_FILES: [(&str, &str); 29] = vehicle_files![
+    "ficha-automovil-toyota-auris.toml",
+    "ficha-automovil-toyota-aygo-x.toml",
+    "ficha-automovil-toyota-corolla-hatch-2023.toml",
+    "ficha-automovil-toyota-corolla-touring-2023.toml",
+    "ficha-automovil-toyota-gt86-2017.toml",
+    "ficha-automovil-toyota-prius-2021.toml",
+    "ficha-automovil-toyota-yaris-2022.toml",
+    "ficha-bicicleta.toml",
+    "ficha-bus-fuso-rosa-lwb-standard.toml",
+    "ficha-bus-fuso-rosa-swb-22.toml",
+    "ficha-bus-marcopolo-paradiso-1800dd.toml",
+    "ficha-camion-hino-300-616-tolva-2525.toml",
+    "ficha-camion-hino-300-717-tolva.toml",
+    "ficha-camion-mixer-arocs-3236.toml",
+    "ficha-camion-recolector-econic-faun.toml",
+    "ficha-furgon-iveco-daily-42s-3520-2026.toml",
+    "ficha-furgon-iveco-daily-42s-4100-2026.toml",
+    "ficha-moto-honda-crf250l.toml",
+    "ficha-moto-honda-pcx160.toml",
+    "ficha-moto-yamaha-mt03.toml",
+    "ficha-pickup-ford-f150-xl-2024.toml",
+    "ficha-pickup-toyota-hilux-hl3.toml",
+    "ficha-sedan-toyota-camry-2002.toml",
+    "ficha-suv-toyota-chr-2024.toml",
+    "ficha-suv-toyota-highlander-2021.toml",
+    "ficha-suv-toyota-land-cruiser-48v-2026.toml",
+    "ficha-suv-toyota-rav4-hybrid.toml",
+    "ficha-tracto-hino-ss-2848.toml",
+    "ficha-triciclo-honda-gyro-canopy.toml",
+];
+
+/// Fichas de vehículos especiales: minería, grúa, bomberos, maquinaria de obra y municipal.
+const SPECIAL_FILES: [(&str, &str); 20] = vehicle_files![
+    "ficha-ambulancia-sprinter-419.toml",
+    "ficha-barredora-schmidt-swingo-200.toml",
+    "ficha-bomberos-rosenbauer-l32a-xs.toml",
+    "ficha-bomberos-unimog-u5023-varus.toml",
+    "ficha-camabaja-tracto-fontaine-55t.toml",
+    "ficha-cargador-cat-950gc.toml",
+    "ficha-dumper-cat-745.toml",
+    "ficha-excavadora-cat-320.toml",
+    "ficha-grua-tadano-gr-500exl.toml",
+    "ficha-horquilla-linde-h25d.toml",
+    "ficha-manipulador-manitou-mt-625-h.toml",
+    "ficha-minero-cat-777-05.toml",
+    "ficha-minero-cat-798-ac.toml",
+    "ficha-minero-epiroc-st14.toml",
+    "ficha-minicargador-bobcat-s650.toml",
+    "ficha-motoniveladora-cat-140.toml",
+    "ficha-portuario-kalmar-drg450.toml",
+    "ficha-retroexcavadora-case-580n-s2.toml",
+    "ficha-retroexcavadora-deere-310sl.toml",
+    "ficha-rodillo-dynapac-cc1400-vi.toml",
+];
+
+/// Lee y valida un vehículo; el error nombra el archivo y el campo.
+fn parse(file_name: &str, text: &str) -> Result<Vehicle, FileError> {
+    let error = |problem| FileError {
+        file: file_name.to_string(),
+        problem,
+    };
+    let vehicle: Vehicle = toml::from_str(text).map_err(|e| error(toml_error(text, &e)))?;
+    vehicle
+        .validate()
+        .map_err(|e| error(FileProblem::Invalid(e)))?;
+    Ok(vehicle)
+}
+
+/// El texto entre `open` y el siguiente `close` de `text`, si empieza por `open`.
+fn quoted<'a>(text: &'a str, open: &str, close: char) -> Option<&'a str> {
+    let rest = text.strip_prefix(open)?;
+    rest.split(close).next()
+}
+
+/// Un error de lectura del TOML de `text`: la línea y qué pasa, con el
+/// nombre del campo cuando el error lo da (el texto del lector no llega al
+/// usuario).
+fn toml_error(text: &str, error: &toml::de::Error) -> FileProblem {
+    let message = error.message();
+    let what = if let Some(field) = quoted(message, "missing field `", '`') {
+        TomlProblem::MissingField(field.to_string())
+    } else if let Some(field) = quoted(message, "duplicate key `", '`') {
+        TomlProblem::DuplicateKey(field.to_string())
+    } else if message.starts_with("invalid type") {
+        if message.contains("expected f64") || message.contains("expected a number") {
+            TomlProblem::NotANumber
+        } else {
+            TomlProblem::WrongType
+        }
+    } else if let Some(value) = quoted(message, "unknown variant `", '`') {
+        TomlProblem::UnknownValue(value.to_string())
+    } else {
+        TomlProblem::Malformed
+    };
+    let line = error
+        .span()
+        .map(|span| text.get(..span.start).unwrap_or(text).matches('\n').count() + 1);
+    FileProblem::Toml { line, what }
+}
+
+/// Vehículos incluidos. Uno inválido se omite en vez de abortar; una prueba
+/// comprueba que todos son válidos.
+pub fn builtin() -> Vec<Vehicle> {
+    BUILTIN_FILES
+        .iter()
+        .chain(&COMMERCIAL_FILES)
+        .chain(&SPECIAL_FILES)
+        .filter_map(|(name, text)| parse(name, text).ok())
+        .collect()
+}
+
+/// Los ids de los vehículos incluidos, leídos una sola vez.
+fn builtin_ids() -> &'static [String] {
+    static IDS: OnceLock<Vec<String>> = OnceLock::new();
+    IDS.get_or_init(|| builtin().into_iter().map(|v| v.id).collect())
+}
+
+/// El id del vehículo incluido del que sale `vehicle`: el suyo si es de la
+/// biblioteca (sin remolques, el del completo) y, en una copia, el que
+/// nombra entre comillas la fuente que agrega cada copia, «copia de «id» …»
+/// o `copy of "id" …`, desde la copia más reciente. La copia de una copia
+/// nombra también el incluido, así que la cadena no se corta aunque una copia
+/// posterior quite la fuente de una anterior. `None` si no sale de ninguno.
+pub fn origin(vehicle: &Vehicle) -> Option<&'static str> {
+    let included = |name: &str| {
+        let name = name.strip_suffix(UNCOUPLED_ID_SUFFIX).unwrap_or(name);
+        builtin_ids()
+            .iter()
+            .find(|id| *id == name)
+            .map(String::as_str)
+    };
+    included(&vehicle.id).or_else(|| {
+        vehicle
+            .sources
+            .iter()
+            .rev()
+            .flat_map(|source| quoted_names(&source.locator))
+            .find_map(included)
+    })
+}
+
+/// Los textos entre comillas de `text`, angulares o rectas.
+fn quoted_names(text: &str) -> impl Iterator<Item = &str> {
+    let angled = text
+        .split('«')
+        .skip(1)
+        .filter_map(|rest| rest.split_once('»').map(|(inside, _)| inside));
+    let straight = text.split('"').skip(1).step_by(2);
+    angled.chain(straight)
+}
+
+/// Vehículos válidos de `dir` (archivos `.toml`, en orden alfabético), cada
+/// uno con el nombre de su archivo, y un error por cada archivo rechazado.
+/// Una carpeta inexistente es una biblioteca vacía.
+pub fn load_dir_named(dir: &Path) -> (Vec<(String, Vehicle)>, Vec<FileError>) {
+    let mut vehicles = Vec::new();
+    let mut errors = Vec::new();
+    let entries = match fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return (vehicles, errors),
+        Err(e) => {
+            errors.push(FileError {
+                file: dir.display().to_string(),
+                problem: FileProblem::ReadDir(io_why(&e)),
+            });
+            return (vehicles, errors);
+        }
+    };
+    let mut files: Vec<PathBuf> = entries
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| {
+            p.extension()
+                .is_some_and(|x| x.eq_ignore_ascii_case("toml"))
+        })
+        .collect();
+    files.sort();
+    for path in files {
+        let name = path.file_name().map_or_else(
+            || path.display().to_string(),
+            |n| n.to_string_lossy().into_owned(),
+        );
+        match fs::read_to_string(&path) {
+            Ok(text) => match parse(&name, &text) {
+                Ok(v) => vehicles.push((name.clone(), v)),
+                Err(e) => errors.push(e),
+            },
+            Err(e) => errors.push(FileError {
+                file: name,
+                problem: FileProblem::Read(io_why(&e)),
+            }),
+        }
+    }
+    (vehicles, errors)
+}
+
+/// Carpeta de vehículos del usuario: `%LOCALAPPDATA%\steerline-ocs\vehicles`
+/// o `~/.local/share/steerline-ocs/vehicles`.
+pub fn user_dir() -> Option<PathBuf> {
+    let base = match std::env::var_os("LOCALAPPDATA").filter(|v| !v.is_empty()) {
+        Some(local) => PathBuf::from(local),
+        None => PathBuf::from(std::env::var_os("HOME").filter(|v| !v.is_empty())?)
+            .join(".local")
+            .join("share"),
+    };
+    Some(base.join("steerline-ocs").join("vehicles"))
+}
+
+/// Un id sirve de nombre de archivo si tiene letras ASCII, dígitos, `-` o `_`
+/// y no es un nombre que Windows reserva para un dispositivo (`con`, `nul`,
+/// `com1`…), con el que no se puede crear un archivo.
+pub fn is_valid_id(id: &str) -> bool {
+    !id.is_empty()
+        && id
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        && !is_reserved_on_windows(id)
+}
+
+/// Si Windows reserva `id` para un dispositivo (`con`, `prn`, `aux`, `nul`,
+/// `com0`…`com9`, `lpt0`…`lpt9`), sin importar mayúsculas.
+pub fn is_reserved_on_windows(id: &str) -> bool {
+    let id = id.to_ascii_lowercase();
+    match id.as_str() {
+        "con" | "prn" | "aux" | "nul" => true,
+        _ => {
+            (id.starts_with("com") || id.starts_with("lpt"))
+                && id.len() == 4
+                && id.as_bytes()[3].is_ascii_digit()
+        }
+    }
+}
+
+/// Por qué falló una operación del sistema de archivos (el texto del
+/// sistema operativo, con su «(os error N)», no llega al usuario).
+fn io_why(e: &io::Error) -> IoProblem {
+    match e.kind() {
+        io::ErrorKind::NotFound => IoProblem::NotFound,
+        io::ErrorKind::PermissionDenied => IoProblem::PermissionDenied,
+        io::ErrorKind::AlreadyExists => IoProblem::AlreadyExists,
+        io::ErrorKind::NotADirectory => IoProblem::NotADirectory,
+        io::ErrorKind::IsADirectory => IoProblem::IsADirectory,
+        io::ErrorKind::StorageFull => IoProblem::StorageFull,
+        io::ErrorKind::ReadOnlyFilesystem => IoProblem::ReadOnly,
+        io::ErrorKind::InvalidData => IoProblem::NotUtf8,
+        _ => IoProblem::Other(e.raw_os_error()),
+    }
+}
+
+/// Deja `temp` también como `path` sin reemplazar nunca un archivo que ya
+/// exista, aunque haya aparecido después de comprobarlo: un enlace nuevo
+/// falla con `AlreadyExists`. Donde el disco no admite enlaces se renombra,
+/// sin esa garantía. Quitar `temp` queda a quien llama.
+fn place(temp: &Path, path: &Path) -> io::Result<()> {
+    match fs::hard_link(temp, path) {
+        Err(e) if e.kind() != io::ErrorKind::AlreadyExists => fs::rename(temp, path),
+        linked => linked,
+    }
+}
+
+/// Guarda `v` en `dir` como `<id>.toml` y devuelve la ruta. Valida antes de
+/// escribir, crea la carpeta si falta y no reemplaza un archivo existente. Se
+/// escribe a un archivo temporal que se renombra al final, así que un corte
+/// nunca deja un archivo a medias entre los vehículos.
+pub fn save_user(dir: &Path, v: &Vehicle) -> Result<PathBuf, SaveError> {
+    if is_reserved_on_windows(&v.id) {
+        return Err(SaveError::ReservedId(v.id.clone()));
+    }
+    if !is_valid_id(&v.id) {
+        return Err(SaveError::InvalidId(v.id.clone()));
+    }
+    v.validate().map_err(|error| SaveError::Invalid {
+        id: v.id.clone(),
+        error,
+    })?;
+    let text = toml::to_string_pretty(v).map_err(|e| SaveError::Serialize {
+        id: v.id.clone(),
+        message: e.to_string(),
+    })?;
+    let path = dir.join(format!("{}.toml", v.id));
+    if path.exists() {
+        return Err(SaveError::Exists(path));
+    }
+    fs::create_dir_all(dir).map_err(|e| SaveError::CreateDir {
+        dir: dir.to_path_buf(),
+        why: io_why(&e),
+    })?;
+    // Sin extensión `.toml`: `load_dir_named` no lo toma por un vehículo.
+    let temp = dir.join(format!(".{}.tmp", v.id));
+    if let Err(e) = fs::write(&temp, text) {
+        let _ = fs::remove_file(&temp);
+        return Err(SaveError::Write {
+            path: temp,
+            why: io_why(&e),
+        });
+    }
+    let placed = place(&temp, &path);
+    let _ = fs::remove_file(&temp);
+    placed.map_err(|e| match e.kind() {
+        io::ErrorKind::AlreadyExists => SaveError::Exists(path.clone()),
+        _ => SaveError::Write {
+            path: path.clone(),
+            why: io_why(&e),
+        },
+    })?;
+    Ok(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `place` nunca reemplaza un archivo que ya existe, aunque haya
+    /// aparecido después de comprobarlo, y deja el temporal a quien llama.
+    #[test]
+    fn placing_never_replaces_an_existing_file() {
+        let dir = std::env::temp_dir().join(format!("steerline-place-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let (temp, path) = (dir.join(".v.tmp"), dir.join("v.toml"));
+        fs::write(&temp, "nuevo").unwrap();
+        fs::write(&path, "de otro").unwrap();
+        let error = place(&temp, &path).unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(fs::read_to_string(&path).unwrap(), "de otro");
+        fs::remove_file(&path).unwrap();
+        place(&temp, &path).unwrap();
+        assert_eq!(fs::read_to_string(&path).unwrap(), "nuevo");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn no_builtin_file_is_dropped() {
+        for (name, text) in BUILTIN_FILES
+            .iter()
+            .chain(&COMMERCIAL_FILES)
+            .chain(&SPECIAL_FILES)
+        {
+            if let Err(e) = parse(name, text) {
+                panic!("{e}");
+            }
+        }
+        assert_eq!(
+            builtin().len(),
+            BUILTIN_FILES.len() + COMMERCIAL_FILES.len() + SPECIAL_FILES.len()
+        );
+    }
+}

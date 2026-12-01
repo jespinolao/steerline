@@ -1,0 +1,179 @@
+# Vehicle prompt
+
+This prompt turns a manufacturer's specification sheet into a vehicle file for Steerline's library, with any AI assistant.
+
+## How to use it
+
+1. Open this file's raw view and copy everything under **Prompt**, down to the end of the file.
+2. Paste it into your AI assistant, then give it the manufacturer's sheet: a link, or the PDF itself. The PDF stays with you: never add it to the repository or to an issue.
+3. Check every value in the answer against the sheet yourself. An AI can misread a table. Check also that every `document` names the sheet and every `locator` says where on it the value is, and that no source holds a link or the name of a website.
+4. Try the file in Open CAD Studio: save it in your vehicles folder (`%LOCALAPPDATA%\steerline-ocs\vehicles` on Windows, `~/.local/share/steerline-ocs/vehicles` on Linux and macOS) and open Steerline's library. A file with a missing or inconsistent value is rejected, and Steerline names the file and the field.
+5. Send it with the **New vehicle** issue form or in a pull request, as [CONTRIBUTING.md](../../CONTRIBUTING.md) explains.
+
+## Prompt
+
+You are helping me add a vehicle to the library of Steerline, a swept-path plugin for Open CAD Studio. Steerline draws the area a vehicle sweeps as it turns, so every dimension must be the real one and must come from a published source. I will give you the manufacturer's specification sheet. Write the vehicle file in Steerline's format, following every rule below.
+
+Never guess. A value that the sheet does not give, and that cannot be calculated from values it does give, goes in the list of missing values. Do not fill it from memory or from another vehicle.
+
+### What to give back
+
+1. The vehicle file, `<id>.toml`, in a single TOML block.
+2. The vehicle's English name, as a line for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, which keeps its ids in alphabetical order: `    .<id> = <English name>`. English names write decimals with a point. If the sheet's market is not yet in the `market` message of the same file, add a line for it too: `    .<market in lower case, without accents, words joined by hyphens> = <English name>`.
+3. **Missing or uncertain**: each value you could not find or calculate, and each value you are unsure of, with the reason.
+4. If the sheet gives the time the steering wheel takes to turn from lock to lock, that time and where the sheet gives it. It is not part of the file.
+
+### Sources
+
+- The only valid sources are official documents: the manufacturer's own specification sheets, manuals, price lists and press technical specifications; published standards and design manuals; and government documents. Blogs, reviews, magazines, trade press, forums, Wikipedia, course notes, photos and a dealer's own text are not sources.
+- The one exception to photos: a measurement on an image the maker itself published (in its brochure, press kit, sheet or site) is a derived value. Its `derived` names the image, the known dimension used as scale and the rounding to the safe side. A third party's photo does not count.
+- Use the manufacturer's original sheet first: its global sheet, or the one for its home market.
+- A copy of the manufacturer's sheet that a dealer or another website hosts is cited as the manufacturer's sheet. Name the manufacturer's document, never the website that hosts the copy, and say nothing about the copy or how you got it.
+- No links. A source names its document and where in it the value is: page, table, figure, row or column. It never holds a URL, a web address or the name of a website.
+- The market in `variant`, and in the parentheses of `name`, is the market of the sheet you used. Turning data rarely changes between markets.
+- Every value is backed by a `[[sources]]` entry. One entry backs several fields when they come from the same place in the same way:
+  - `document`: the maker or publisher and the document's title, with its edition, date or code when it has one.
+  - `locator`: where the value is in the document: page, then table, figure, row or column, as the example below does (`p. 2, 616 AT/MT 2525 STD TIPPER`). When a value is calculated from a published figure, quote that figure. No link.
+  - `variant`: `{ OtherMarket = "Internacional" }` for a global sheet; `{ OtherMarket = "<country or region>" }`, in Spanish, for a sheet of one market (`"Australia"`, `"Reino Unido"`, `"Japón"`, `"Estados Unidos"`); `"Chile"` for a sheet of the Chilean market; `"Standard"` for a design vehicle of a standard.
+  - `fields`: the fields the entry backs. Use the per-axle names (`steer_axle.track`, `rear_axle.tyre_width`) when the two axles come from different figures.
+  - `derived`: only when a value is calculated or assumed. It gives the rule and the calculation in Spanish. Every number in it, also inside a formula, has a decimal comma (`1,255 m`, never `1.255 m`).
+- Between them, the sources must back these nine fields: `length`, `width`, `front_overhang`, `rear_overhang`, `wheelbase`, `track`, `tyre_width`, `max_steer` and `corner_chamfer`.
+  - `wheelbase` is claimed by that name, although the file stores it as the positions of the two axles.
+  - `track` and `tyre_width` are claimed either by those names, for both axles, or axle by axle (`steer_axle.track` and `rear_axle.track`).
+
+### The safe side
+
+The swept area must never be smaller than the real one. Between two possible values, take the one that makes the vehicle larger or its turn wider: the larger length, width, overhang or height, and the smaller steering angle. Say so in `derived` whenever you choose this way; for the height, in the `derived` inside its braces.
+
+### Fields
+
+| Field | What it holds |
+|---|---|
+| `id` | `ficha-<kind>-<make>-<model>`, plus the variant when needed, in lower-case ASCII letters, digits and hyphens. Example: `ficha-camion-hino-300-616-tolva-2525`. The kind word puts the vehicle in its library category (see below). |
+| `name` | In Spanish: make, model and variant, then the market of the sheet in parentheses: `(Internacional)` for a global sheet, `(Australia)` for an Australian one. Decimals with a comma. |
+| `class` | The kind of vehicle, in Spanish: one of the library's classes (see below). |
+| `max_steer` | The low-speed equivalent steering angle, in radians, with at least six decimals, calculated from the published turning radius (see below). |
+| `silueta` | The side view Steerline draws, which follows from `class` (see below). |
+| `[[units]]` | One per unit: the vehicle or the tractor first, then each trailer. |
+| `length`, `width` | The unit's overall length and width, without mirrors. |
+| `height` | `{ metres = …, basis = "published", document = "…", locator = "…" }`: the total height, from the ground to the highest point, from the manufacturer's sheet, with the page and the dimension or row that gives it in `locator`, and no link. (`basis = "design"` is only for a design vehicle of a standard.) When the sheet gives only part of the height, such as the cab's, use it if nothing on the vehicle stands higher, and say so in a `derived` inside the braces. If a body or equipment may stand higher, look for the overall height in the maker's other documents; if none gives it, leave the height out and list it under **Missing or uncertain**. |
+| `front_overhang`, `rear_overhang` | From the front axle to the front end, and from the rear axle (the centre of a group of rear axles, see below) to the rear end. When the sheet does not give one of them, calculate it from the length, the wheelbase and the other overhang, in `derived`. |
+| `corner_chamfer` | The chamfer of the plan's corners; `0.0` for a rectangle, as almost every sheet is drawn. |
+| `[units.steer_axle]`, `[units.rear_axle]` | `position`: the distance behind the unit's front end, which is the front overhang for the front axle and the front overhang plus the wheelbase for the rear axle. The sources of `front_overhang` and `wheelbase` back the two positions, which need no `derived` of their own. `track`: from the centre of one tyre to the centre of the other. `tyre_width`: one tyre's section width, from its size (`185/85R16` gives 0.185 m). |
+
+Lengths are in metres. TOML numbers use a point.
+
+Dual rear tyres count as one wide tyre on each side. When the sheet gives no spacing for the pair, follow the example: `tyre_width` is the overall width minus the rear track, so the wheels reach the body's width.
+
+A unit has one rear axle in the file. With two or three rear axles (a tandem or a tridem), `rear_axle` is the equivalent axle at the centre of the group: the wheelbase runs to that centre, and `rear_overhang` starts there. Check which axle the sheet's wheelbase and rear overhang refer to, and convert them in `derived`. For example, the rear overhang from the centre is the rear overhang from the last axle plus half the distance between the first and the last rear axles.
+
+The kind word of the `id` and the `class` must be ones the library has:
+
+| Kind word in the `id` | Library category |
+|---|---|
+| `automovil`, `sedan` | Cars |
+| `suv`, `pickup`, `furgon`, `camion`, `tracto`, `bus` | SUVs, pickups, vans, trucks, tractors, buses |
+| `moto`, `triciclo`, `bicicleta` | Motorcycles and cycles |
+| `ambulancia`, `bomberos`, `portuario`, `camabaja`, `minero`, `grua` | Emergency, fire, port, heavy haulage, mining, mobile cranes |
+| `cargador`, `dumper`, `excavadora`, `motoniveladora`, `retroexcavadora`, `minicargador`, `manipulador`, `horquilla`, `rodillo`, `barredora` | Construction machinery |
+
+| `silueta` | `class` |
+|---|---|
+| `auto` | `Automóvil`, `Sedán`, `SUV`, `Pickup`, `Motocicleta`, `Triciclo de reparto` |
+| `bus` | `Bus` |
+| `camion` | `Camión`, `Furgón`, `Ambulancia`, `Carro escala telescópica`, `Carro bomba forestal`, `Camión minero`, `Camión articulado`, `Cargador frontal`, `Cargador subterráneo LHD`, `Motoniveladora`, `Excavadora sobre orugas`, `Retroexcavadora`, `Minicargador`, `Manipulador telescópico`, `Grúa móvil`, `Grúa horquilla`, `Portacontenedores reach stacker`, `Rodillo compactador`, `Barredora compacta` |
+| `semirremolque` | `Tractocamión`, `Tracto con cama baja` |
+
+A vehicle that fits none of these needs the maintainers: say so under **Missing or uncertain**.
+
+Trailers, articulated frames, twin steering axles, steering rear axles and tracked machines need more fields. For those, ask me for the most similar file in the folder `crates/steerline_engine/vehicles/` of the Steerline repository, and keep its structure.
+
+### The steering angle
+
+Sheets publish the turning circle in one of three ways. Find which one the sheet uses and calculate `max_steer` with its formula, where L is the wheelbase and R the published radius (half of a published diameter). Most sheets do not say where on the tyre they measure it: then use the first row, and list the radius under **Missing or uncertain**. In `derived`, write the formula, the values and the result, giving the result in degrees too; the field itself is in radians.
+
+| Published as | Where R is measured | Formula |
+|---|---|---|
+| Kerb-to-kerb (curb-to-curb), turning circle or turning radius, SAE or ISO 7457, unless the sheet says otherwise | The centre of the outer front tyre's contact | δ = atan(L / (√(R² − L²) − t / 2)), with t = front track |
+| A radius the sheet says is measured at the tyre's outer edge | The outer edge of the outer front tyre | δ = atan(L / (√(R² − L²) − d)), with d = (front track + front tyre width) / 2 |
+| Wall-to-wall | The outer front corner of the body | δ = atan(L / (√(R² − (L + a)²) − w / 2)), with a = front overhang and w = width |
+
+The first row is where ISO 7457, SAE J695 and the Japanese type test measure the radius, and the reading that turns widest; the second turns half a tyre tighter, so use it only when the sheet says so. If the sheet gives both a kerb-to-kerb and a wall-to-wall figure, calculate the angle with each and keep the smaller one; show both calculations in `derived`.
+
+### Example
+
+A vehicle from Steerline's library: the Hino 300 616 tipper, from Hino Australia's sheet.
+
+```toml
+# Example from Steerline's library: crates/steerline_engine/vehicles/ficha-camion-hino-300-616-tolva-2525.toml
+id = "ficha-camion-hino-300-616-tolva-2525"
+name = "Hino 300 616 tolva corta · batalla 2,525 m (Australia)"
+class = "Camión"
+max_steer = 0.6412926639894445
+silueta = "camion"
+
+[[units]]
+length = 4.760000
+width = 1.880000
+height = { metres = 2.1, basis = "published", document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)", locator = "p. 2, 616 AT/MT 2525 STD TIPPER: «Overall height (OH)» 2,100" }
+front_overhang = 0.980000
+rear_overhang = 1.255000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.980000
+track = 1.400000
+tyre_width = 0.185000
+
+[units.rear_axle]
+position = 3.505000
+track = 1.435000
+tyre_width = 0.445000
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 2, 616 AT/MT 2525 STD TIPPER: «Overall length (OL)» 4,760, «Overall width (OW)» 1,880, «Wheelbase (WB)» 2,525, «Front Overhang (FOH)» 980, «Front Track (FT)» 1,400 y «Rear Track (RT)» 1,435"
+variant = { OtherMarket = "Australia" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track"]
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 2, 616 AT/MT 2525 STD TIPPER: «Overall length (OL)» 4,760, «Front Overhang (FOH)» 980 y «Wheelbase (WB)» 2,525"
+variant = { OtherMarket = "Australia" }
+fields = ["rear_overhang"]
+derived = "Voladizo trasero = largo − voladizo delantero − batalla = 1255 mm. La ficha no publica esta cota por separado."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 2, 616 AT/MT 2525 STD TIPPER: «Wheels & Tyres» 185/85R16"
+variant = { OtherMarket = "Australia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 185/85R16: 185 mm por neumático."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 2, 616 AT/MT 2525 STD TIPPER: «Wheels & Tyres» 185/85R16, «Overall width (OW)» 1,880 y «Rear Track (RT)» 1,435"
+variant = { OtherMarket = "Australia" }
+fields = ["rear_axle.tyre_width"]
+derived = "Ruedas gemelas 185/85R16 (185 mm por neumático). Steerline representa el par por una sola huella en cada lado. Sin separación publicada, su ancho efectivo se aproxima por ancho total − trocha trasera = 445 mm. Se usa el ancho exterior de la carrocería como límite de la huella trasera."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 2, 616 AT/MT 2525 STD TIPPER: «Turning circle», «Kerb to Kerb» 9,600 (diámetro entre bordillos 9,6 m) y «Wall to Wall» 10,800 (diámetro entre paredes 10,8 m)"
+variant = { OtherMarket = "Australia" }
+fields = ["max_steer"]
+derived = "Dato de ficha: diámetro entre bordillos 9,6 m, es decir, radio 4,8 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 4,8 m, L = 2,525 m, d = vía / 2 = 1,4 / 2 = 0,7 m. Resultado: 36,743363 grados. Con él, la esquina delantera exterior de la planta pasa a 5,565 m del centro de giro, por fuera de los 5,4 m del diámetro entre paredes."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 2, 616 AT/MT 2525 STD TIPPER"
+variant = { OtherMarket = "Australia" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."
+```
+
+Its English name, for `en-US/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 short tipper · wheelbase 2.525 m (Australia)
+```

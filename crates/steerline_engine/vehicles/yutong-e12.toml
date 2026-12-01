@@ -1,0 +1,68 @@
+# Yutong E12 (ZK6128BEVG), clase B2. Medidas de docs/fuentes-buses-red.md.
+id = "yutong-e12"
+name = "Yutong E12 (ZK6128BEVG)"
+class = "B2"
+# Del diámetro de giro publicado (20 m, radio 10.0): el centro de la rueda
+# delantera exterior pasa por él a giro máximo (ver la fuente de max_steer).
+# atan(6.0 / (sqrt(10.0² - 6.0²) - 2.153 / 2)) = 40.913°
+max_steer = 0.7140604543207772
+silueta = "bus"
+
+[[units]]
+length = 12.170
+width = 2.550
+height = { metres = 3.35, basis = "published", document = "Yutong · ficha en línea del xE12, «E12(ZK6128BEVG)»", locator = "«Specifications»: «Length * Width * Height (mm)» 12170*2550*3350", derived = "El catálogo «Modelo E12 de Yutong» (mayo, edición 2020, p. 18) y la ficha en línea del E12 dan 3300 mm de alto, y la declaración ambiental EPD S-P-11376 (p. 4), 3250 mm. La ficha del xE12, del mismo código de modelo (ZK6128BEVG), da 3350 mm: se toma la mayor, 3,350 m (lado seguro)." }
+front_overhang = 2.740
+rear_overhang = 3.430
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.740
+track = 2.153
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.740
+track = 1.874
+# Ruedas dobles: ancho del par = ancho - vía trasera (ver su fuente).
+tyre_width = 0.676
+
+[[sources]]
+document = "Yutong · ficha en línea del E12 (ZK6128BEVG) y declaración ambiental de producto EPD S-P-11376 (20-12-2023)"
+locator = "ficha en línea, «Parámetros»: «Length * Width * Height (mm)» 12170*2550*3300 y «Wheelbase (mm)» 6000; EPD S-P-11376, p. 4, Table 1 «Technical description of the vehicle»: «Front overhang» 2740mm, «Rear overhang» 3430mm"
+variant = { OtherMarket = "ficha del fabricante; batería distinta a la chilena" }
+fields = ["length", "width", "front_overhang", "rear_overhang", "wheelbase"]
+
+[[sources]]
+document = "Yutong · declaración ambiental de producto EPD S-P-11376 (20-12-2023)"
+locator = "p. 4, Table 1 «Technical description of the vehicle»: la tabla rotula «Wheel base 2153/1874mm», que son las vías delantera y trasera (la tabla las rotula mal)"
+variant = { OtherMarket = "ficha del fabricante; batería distinta a la chilena" }
+fields = ["track"]
+
+[[sources]]
+document = "Yutong Bus Co., Ltd. · catálogo «Modelo E12 de Yutong» (mayo, edición 2020) · Yutong · declaración ambiental de producto EPD S-P-11376 (20-12-2023) y ficha en línea del E12 (ZK6128BEVG)"
+locator = "catálogo, p. 18, tabla «E12 Parámetros»: Diámetro de giro Min (m) 20 · EPD S-P-11376, p. 4, Table 1 «Technical description of the vehicle»: «Maximum wheel lock» 53°/43°, es decir, ángulo de ruedas 53° / 43°, y «Minimum diameter of turning circle» 19m · ficha en línea, «Parámetros»: «Minimum turning diameter (m)» 19 (ninguno dice a qué se refiere)"
+variant = { OtherMarket = "ficha del fabricante; batería distinta a la chilena" }
+fields = ["max_steer"]
+derived = "El catálogo de mayo de 2020 da un diámetro de giro mínimo de 20 m; la ficha en línea, de la misma configuración (12170 × 2550 × 3300 mm, 422,87 kWh), y la declaración ambiental de diciembre de 2023 dan 19 m. Son ediciones distintas: se toma el mayor, 20 m, el que gira más abierto (lado seguro). El eje delantero se dirige por su centro. Los ángulos de rueda de la declaración, 53° (interior) y 43° (exterior), dan el ángulo equivalente de Ackermann cot δ = (cot δo + cot δi) / 2, que es 47,605°; con él, a giro máximo, el centro de la huella de la rueda delantera exterior del modelo pasaría a 8,89 m del centro, por dentro de los dos radios publicados. Por eso el ángulo se deriva del radio publicado R, leído en el centro de la huella de la rueda delantera exterior: ningún documento dice a qué se refiere su diámetro, y esa es la lectura que gira más abierto (si fuera el borde exterior del neumático o la carrocería, el bus real giraría más cerrado que el modelo). A giro máximo el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 10,0 m, L = 6,0 m (entre ejes) y d = 2,153 / 2 = 1,0765 m (del centro del eje al centro del neumático delantero): √(10,0² − 6,0²) − 1,0765 = 6,9235 m y δ = atan(6,0 / 6,9235) = 40,913°. Las ruedas giran entonces 45,74° la interior y 36,87° la exterior, por debajo de los 53° y 43° de la declaración. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Yutong · ficha en línea del E12 (ZK6128BEVG) y declaración ambiental de producto EPD S-P-11376 (20-12-2023)"
+locator = "ficha en línea, «Parámetros», y EPD S-P-11376, p. 4, Table 1 «Technical description of the vehicle»: ninguna indica ancho de neumático ni medida de neumático"
+variant = { OtherMarket = "ficha del fabricante; batería distinta a la chilena" }
+fields = ["steer_axle.tyre_width"]
+derived = "Supuesto del complemento: la ficha de este modelo no indica neumático; 0,30 m redondea hacia arriba el ancho nominal de sección de 295 mm que lleva la designación 295/80R22.5, la medida de neumático de bus urbano que nombra la hoja del Volvo B8RLE (docs/fuentes-buses-red.md); un neumático más ancho solo ensancha la huella de las ruedas"
+
+[[sources]]
+document = "Yutong · declaración ambiental de producto EPD S-P-11376 (20-12-2023)"
+locator = "p. 4, Table 1 «Technical description of the vehicle»: ancho 2550 mm («Dimension» 12170*2550*3250mm) y vía trasera 1874 mm (rotulada «Wheel base 2153/1874mm»); no indica neumático"
+variant = { OtherMarket = "ficha del fabricante; batería distinta a la chilena" }
+fields = ["rear_axle.tyre_width"]
+derived = "Supuesto del complemento: el eje trasero lleva ruedas dobles, y con la vía trasera de la ficha (1,874 m) un solo neumático de 0,30 m dejaría el borde exterior de la rueda a 0,19 m por dentro del costado del bus (ancho 2,550 m). Para quedar del lado seguro, el par de ruedas se toma de ancho igual al ancho menos la vía trasera: 2,550 − 1,874 = 0,676 m, que pone el borde exterior de la traza en el costado de la carrocería; la traza real queda igual o por dentro de esa"
+
+[[sources]]
+document = "Yutong · ficha en línea del E12 (ZK6128BEVG)"
+locator = "«Parámetros»: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "ficha del fabricante; batería distinta a la chilena" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

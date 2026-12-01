@@ -1,0 +1,50 @@
+id = "ficha-suv-toyota-rav4-hybrid"
+name = "Toyota RAV4 híbrido · aro 17 (Reino Unido)"
+class = "SUV"
+max_steer = 0.5929250631442582
+silueta = "auto"
+
+[[units]]
+length = 4.600000
+width = 1.855000
+height = { metres = 1.685, basis = "published", document = "Toyota (GB) PLC, RAV4 Technical Specifications, edición 221026M (octubre de 2022)", locator = "p. 2, «Dimensions – exterior», «Overall height (mm)»: 1685" }
+front_overhang = 0.910000
+rear_overhang = 1.000000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.910000
+track = 1.610000
+tyre_width = 0.225000
+
+[units.rear_axle]
+position = 3.600000
+track = 1.640000
+tyre_width = 0.225000
+
+[[sources]]
+document = "Toyota (GB) PLC, RAV4 Technical Specifications, edición 221026M (octubre de 2022)"
+locator = "p. 2, «Dimensions – exterior»: «Overall length (mm)» 4600, «Overall width (mm)» 1855, «Wheelbase (mm)» 2690, «Front track (mm)» 1610, «Rear track (mm)» 1640, «Front overhang (mm)» 910 y «Rear overhang (mm)» 1000"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota (GB) PLC, RAV4 Technical Specifications, edición 221026M (octubre de 2022)"
+locator = "p. 2, «Tyres and wheels», «Tyre size», rueda de 17 pulgadas: 225/65R17"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 225/65R17: 225 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, RAV4 Technical Specifications, edición 221026M (octubre de 2022)"
+locator = "p. 2, «Steering»: radio de rueda 5,5 m («Min. turning radius – tyre/body (m)» 5.5/5.9)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 5,5 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,5 m, L = 2,69 m, d = vía / 2 = 1,61 / 2 = 0,805 m. Resultado: 33,972104 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, RAV4 Technical Specifications, edición 221026M (octubre de 2022)"
+locator = "p. 2, «Dimensions – exterior»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

@@ -1,0 +1,3 @@
+/target
+*.dwg.ocs.lock
+__pycache__/

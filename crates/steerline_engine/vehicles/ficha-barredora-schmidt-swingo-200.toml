@@ -1,0 +1,56 @@
+id = "ficha-barredora-schmidt-swingo-200"
+name = "Schmidt Swingo 200+ · 2 cepillos (Internacional)"
+class = "Barredora compacta"
+max_steer = 0.722398
+silueta = "camion"
+
+[[units]]
+length = 4.580
+width = 1.300
+height = { metres = 1.990, basis = "published", document = "Aebi Schmidt · Swingo 200+, ficha técnica 126_TFS_swingo-200 (10 JUL 2026)", locator = "p. 2, Dimensions: Height (without beacon) 1,990 mm" }
+front_overhang = 1.627
+rear_overhang = 1.133
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.627
+track = 1.073
+tyre_width = 0.225
+
+[units.rear_axle]
+position = 3.447
+track = 1.073
+tyre_width = 0.225
+
+[units.rear_steering]
+kind = "counter-phase"
+front_lock = 0.730025
+rear_lock = 0.344473
+
+[[sources]]
+document = "Aebi Schmidt · Swingo 200+, ficha técnica 126_TFS_swingo-200 (10 JUL 2026)"
+locator = "p. 2, Dimensions, columna Swingo 200+ | 2-Brush: Length with brush 4,580 mm; Width without brush 1,300 mm; Wheelbase 1,820 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "corner_chamfer"]
+derived = "Sistema de 2 cepillos empujados. De las dos versiones de la ficha es la de giro más abierto: sus diámetros entre muros son 8,400 y 7,100 m, frente a 8,300 y 6,800 m con 3 cepillos, y los diámetros entre soleras son iguales. Largo con los cepillos 4,580 m, ancho sin cepillos 1,300 m y batalla 1,820 m. Planta rectangular a todo el ancho (corner_chamfer = 0)."
+
+[[sources]]
+document = "Aebi Schmidt · Swingo 200+, folleto de producto 126_PFS_swingo-200 (10 JUL 2026)"
+locator = "p. 5, Gallery, foto central: vista lateral derecha de la versión de 2 cepillos"
+variant = { OtherMarket = "Internacional" }
+fields = ["front_overhang", "rear_overhang"]
+derived = "La ficha no acota los voladizos. En la vista lateral del folleto, con la batalla de 1,820 m como escala, el frente de los cepillos queda 1,632 m delante del eje delantero y la punta de la tapa de la tolva, el punto más trasero, 1,136 m detrás del eje trasero: 4,588 m en total, frente a los 4,580 m de la ficha. Con el largo publicado repartido en esa proporción, el voladizo delantero es 1,627 m y el trasero 1,133 m. El reparto anterior (1,685 y 1,075 m) acortaba la cola 0,058 m: con dirección delantera, su esquina pasaba 0,023 m por dentro de la de la máquina."
+
+[[sources]]
+document = "Aebi Schmidt · Swingo 200+, ficha técnica 126_TFS_swingo-200 (10 JUL 2026)"
+locator = "p. 2, Tires: Standard front / rear tire size 225/70 R15; Dimensions: Track width front 1,073 mm, Track width rear 1,073 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Trocha de 1,073 m y neumáticos 225/70 R15 en ambos ejes (ancho nominal 0,225 m, diámetro 0,696 m). Sobre los neumáticos el ancho es 1,298 m, dentro de los 1,300 m de la ficha."
+
+[[sources]]
+document = "Aebi Schmidt · Swingo 200+, ficha técnica 126_TFS_swingo-200 (10 JUL 2026)"
+locator = "p. 2, Steering, columna Swingo 200+ | 2-Brush: Steering angle front axle 48°, rear axle 24°; dos ruedas directrices (2-wheel st.): diámetro entre soleras 6,350 m (kerb/kerb) y diámetro entre muros 8,400 m (wall/wall); cuatro ruedas directrices (4-wheel st.): diámetro entre soleras 4,750 m y diámetro entre muros 7,100 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer", "rear_steering.front_lock", "rear_steering.rear_lock"]
+derived = "La ficha no dice en qué punto del neumático se miden los diámetros entre soleras: se leen al centro del neumático delantero exterior, la lectura que abre el giro. Dos ruedas directrices: el centro de giro está en la línea del eje trasero, a 2,0651 m del eje longitudinal, para que el centro del neumático delantero exterior pase a 3,175 m (6,350/2); max_steer = atan(1,820/2,0651) = 0,722398 rad (41,3904°), redondeado hacia abajo. El flanco de ese neumático pasa a 3,268 m y la esquina delantera del rectángulo a 4,388 m, por fuera del radio entre muros de 4,200 m. Cuatro ruedas directrices: con los topes de 48° y 24° de la ficha, las ruedas de ambos ejes apuntan a un mismo centro de giro, a 1,820·tan 48°/(tan 48° + tan 24°) = 1,2992 m detrás del eje delantero y 0,5208 m delante del trasero. El modelo usa esa relación, tan(rear_lock)/tan(front_lock) = tan 24°/tan 48° = 0,4009: el centro del neumático delantero exterior pasa a 2,375 m (4,750/2) con front_lock = 0,730025 rad (41,8274°) y rear_lock = 0,344473 rad (19,7368°), redondeados hacia abajo. El flanco pasa a 2,486 m, la esquina delantera a 3,603 m, por fuera del radio entre muros de 3,550 m, y el costado interior a 0,802 m del centro de giro. Con ese centro de giro la planta recorre, para una misma trayectoria del eje delantero, la huella de la máquina con sus topes publicados. Los topes anteriores (42,99° y 22,72°) leían los diámetros al flanco: el centro de los neumáticos pasaba a 3,083 y 2,264 m, por dentro de los radios publicados, y el centro de giro quedaba 0,043 m más adelante, con el costado interior 0,042 m por fuera del de la máquina. Leídos en las ruedas interiores, los 48° y 24° darían giros más abiertos (3,266 y 2,592 m al centro del neumático exterior); gobiernan los diámetros publicados."

@@ -1,0 +1,13 @@
+[workspace]
+members = ["crates/steerline_engine", "crates/steerline_plugin"]
+resolver = "2"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[profile.release]
+debug = 0
+strip = true

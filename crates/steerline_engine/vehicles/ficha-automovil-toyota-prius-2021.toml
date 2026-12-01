@@ -1,0 +1,50 @@
+id = "ficha-automovil-toyota-prius-2021"
+name = "Toyota Prius 2021 · aro 15 (Reino Unido)"
+class = "Automóvil"
+max_steer = 0.6486479389761244
+silueta = "auto"
+
+[[units]]
+length = 4.540000
+width = 1.760000
+height = { metres = 1.47, basis = "published", document = "Toyota (GB) PLC, Prius Technical Specifications, ref. 210222M (febrero de 2021)", locator = "p. 2, «Exterior dimensions», «Overall height (mm)»: 1470" }
+front_overhang = 0.950000
+rear_overhang = 0.890000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.950000
+track = 1.530000
+tyre_width = 0.195000
+
+[units.rear_axle]
+position = 3.650000
+track = 1.520000
+tyre_width = 0.195000
+
+[[sources]]
+document = "Toyota (GB) PLC, Prius Technical Specifications, ref. 210222M (febrero de 2021)"
+locator = "p. 2, «Exterior dimensions», columna 15in wheel: «Overall length (mm)» 4540, «Overall width (mm)» 1760, «Wheelbase (mm)» 2700, «Front track (mm)» 1530, «Rear track (mm)» 1520 y «Front overhang (mm)» 950; p. 3, «Rear overhang (mm)» 890"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota (GB) PLC, Prius Technical Specifications, ref. 210222M (febrero de 2021)"
+locator = "p. 2, «Tyres», 15in wheel: 195/65 R15"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 195/65R15: 195 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, Prius Technical Specifications, ref. 210222M (febrero de 2021)"
+locator = "p. 2, «Steering»: radio de rueda 5,1 m («Turning radius – tyre (m)», 15in wheel: 5.1)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 5,1 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,1 m, L = 2,7 m, d = vía / 2 = 1,53 / 2 = 0,765 m. Resultado: 37,164789 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, Prius Technical Specifications, ref. 210222M (febrero de 2021)"
+locator = "p. 2, «Exterior dimensions», columna 15in wheel"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

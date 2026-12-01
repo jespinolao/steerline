@@ -1,0 +1,299 @@
+# Hino 300 717 tolva ancha (Australia): ficha de forma del modelo 3D.
+# Vehículo pesado: cascos y piezas en [heavy]. x en fracciones del largo
+# desde el frente, z en fracciones de la altura total, u en fracciones del
+# semiancho del vehículo; radios y retiros en metros. Forma ilustrativa
+# dentro de la envolvente de cálculo.
+vehicles = ["ficha-camion-hino-300-717-tolva"]
+style = "tolva"
+
+[colors]
+paint = [170, 194, 220]
+paint_note = "color de catálogo: azul de la carta de pinturas de cabina de Hino (código 8PO), aclarado en un tono suave"
+trim = [84, 88, 94]
+glass = [160, 176, 190]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.colors]
+cargo = [222, 225, 227]
+cargo_note = "tolva de fábrica blanca, en un gris muy claro para separarla de la cabina"
+chassis = [98, 102, 108]
+metal = [198, 202, 206]
+
+# Cabina ancha: parachoques al frente, faros en las esquinas, parabrisas
+# inclinado y techo con el borde trasero redondeado; paso de rueda bajo la
+# puerta, con una sola línea de borde y el forro oscuro detrás (la puerta
+# baja por dentro del paso). Termina en su cara trasera real (1,665 m del
+# frente).
+[[heavy.shells]]
+name = "cabina"
+outline = 0
+x = [0.0, 0.2836]
+corners = [0.0, 0.19]
+z = [0.16, 0.995]
+shoulder = 0.24
+front = [[0.16, 0.0], [0.30, 0.0], [0.335, 0.016], [0.58, 0.026], [0.62, 0.04], [0.655, 0.105], [0.69, 0.165], [0.83, 0.322], [0.97, 0.487], [0.99, 0.51]]
+width = [[0.16, 1.0], [0.58, 1.0], [0.74, 0.982], [0.87, 0.962], [0.96, 0.94], [0.995, 0.935]]
+round = [0.08, 0.07, 0.17]
+crown = 0.015
+arch = 1.166
+flare = 0.0
+
+[[heavy.shells.regions]]
+name = "peldaño bajo la puerta"
+color = "trim"
+view = "side"
+rect = [0.046, 0.125, -0.1, 0.207]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "guardabarros tras la rueda"
+color = "trim"
+view = "side"
+rect = [0.2445, 0.30, -0.1, 0.377]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+outline = [[0.0474, 0.2142], [0.0470, 0.2143], [0.0465, 0.2145], [0.0461, 0.2149], [0.0457, 0.2154], [0.0453, 0.2161], [0.0450, 0.2168], [0.0447, 0.2177], [0.0445, 0.2187], [0.0443, 0.2197], [0.0441, 0.2208], [0.0440, 0.2220], [0.0440, 0.2232], [0.0440, 0.6359], [0.0442, 0.6453], [0.0448, 0.6545], [0.0458, 0.6635], [0.0472, 0.6720], [0.1000, 0.9497], [0.1008, 0.9534], [0.1018, 0.9568], [0.1030, 0.9598], [0.1044, 0.9623], [0.1058, 0.9643], [0.1074, 0.9658], [0.1090, 0.9667], [0.1106, 0.9670], [0.2385, 0.9670], [0.2393, 0.9669], [0.2401, 0.9665], [0.2408, 0.9658], [0.2415, 0.9649], [0.2422, 0.9638], [0.2428, 0.9624], [0.2433, 0.9609], [0.2437, 0.9592], [0.2440, 0.9573], [0.2443, 0.9554], [0.2444, 0.9534], [0.2445, 0.9513], [0.2445, 0.4409], [0.2444, 0.4356], [0.2441, 0.4303], [0.2435, 0.4251], [0.2428, 0.4201], [0.2267, 0.3291], [0.2266, 0.3286], [0.2264, 0.3282], [0.2263, 0.3278], [0.2262, 0.3275], [0.2260, 0.3272], [0.2258, 0.3271], [0.2256, 0.3269], [0.2254, 0.3269], [0.2252, 0.3269], [0.2250, 0.3270], [0.2248, 0.3272], [0.2246, 0.3274], [0.2230, 0.3300], [0.2199, 0.3342], [0.2167, 0.3380], [0.2135, 0.3414], [0.2102, 0.3444], [0.2068, 0.3469], [0.2034, 0.3489], [0.2000, 0.3505], [0.1965, 0.3516], [0.1930, 0.3523], [0.1895, 0.3525], [0.1860, 0.3522], [0.1825, 0.3514], [0.1791, 0.3502], [0.1756, 0.3485], [0.1722, 0.3463], [0.1689, 0.3437], [0.1656, 0.3406], [0.1624, 0.3371], [0.1592, 0.3332], [0.1561, 0.3288], [0.1531, 0.3241], [0.1503, 0.3189], [0.1475, 0.3134], [0.1448, 0.3074], [0.1422, 0.3012], [0.1398, 0.2946], [0.1375, 0.2876], [0.1353, 0.2804], [0.1333, 0.2729], [0.1315, 0.2651], [0.1297, 0.2571], [0.1282, 0.2489], [0.1268, 0.2405], [0.1256, 0.2319], [0.1245, 0.2231], [0.1240, 0.2182], [0.1239, 0.2175], [0.1238, 0.2169], [0.1237, 0.2163], [0.1235, 0.2158], [0.1233, 0.2153], [0.1231, 0.2149], [0.1228, 0.2146], [0.1226, 0.2144], [0.1223, 0.2142], [0.1220, 0.2142]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+outline = [[0.0649, 0.5911], [0.0641, 0.5906], [0.0633, 0.5905], [0.0626, 0.5906], [0.0618, 0.5909], [0.0611, 0.5915], [0.0604, 0.5924], [0.0597, 0.5935], [0.0591, 0.5948], [0.0586, 0.5963], [0.0581, 0.5979], [0.0578, 0.5997], [0.0575, 0.6016], [0.0573, 0.6036], [0.0572, 0.6056], [0.0565, 0.6633], [0.0567, 0.6798], [0.0577, 0.6962], [0.0594, 0.7121], [0.0618, 0.7273], [0.0649, 0.7417], [0.1107, 0.9249], [0.1113, 0.9269], [0.1120, 0.9287], [0.1127, 0.9303], [0.1135, 0.9316], [0.1144, 0.9326], [0.1153, 0.9334], [0.1162, 0.9338], [0.1171, 0.9340], [0.2226, 0.9340], [0.2233, 0.9339], [0.2239, 0.9335], [0.2245, 0.9330], [0.2251, 0.9322], [0.2257, 0.9312], [0.2262, 0.9301], [0.2266, 0.9287], [0.2270, 0.9273], [0.2273, 0.9257], [0.2275, 0.9240], [0.2277, 0.9223], [0.2277, 0.9205], [0.2277, 0.7244], [0.2277, 0.7227], [0.2275, 0.7210], [0.2273, 0.7193], [0.2270, 0.7178], [0.2267, 0.7163], [0.2262, 0.7150], [0.2258, 0.7139], [0.2252, 0.7129], [0.2246, 0.7121], [0.2240, 0.7115]]
+sharp = true
+frame = 0.025
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "trim"
+view = "side"
+rect = [0.2015, 0.2350, 0.512, 0.548]
+round = 0.015
+
+[[heavy.shells.regions]]
+name = "parachoques"
+view = "front"
+outline = [[-0.927, -0.2], [0.927, -0.2], [0.927, 0.3417], [0.9, 0.3398], [0.8, 0.3333], [0.7, 0.3276], [0.6, 0.3227], [0.5, 0.3185], [0.4, 0.3151], [0.3, 0.3124], [0.2, 0.3105], [0.1, 0.3094], [0.0, 0.309], [-0.1, 0.3094], [-0.2, 0.3105], [-0.3, 0.3124], [-0.4, 0.3151], [-0.5, 0.3185], [-0.6, 0.3227], [-0.7, 0.3276], [-0.8, 0.3333], [-0.9, 0.3398], [-0.927, 0.3417]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "labio inferior"
+color = "trim"
+view = "front"
+rect = [-1.2, 1.2, -0.2, 0.18]
+
+[[heavy.shells.regions]]
+name = "insertos del parachoques"
+color = "trim"
+view = "front"
+rect = [0.22, 0.58, 0.225, 0.278]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "porta patente"
+color = "trim"
+view = "front"
+rect = [-0.18, 0.18, 0.232, 0.28]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "neblineros"
+color = "headlamp"
+view = "front"
+rect = [0.78, 0.852, 0.248, 0.282]
+round = 0.038
+frame = 0.008
+
+[[heavy.shells.regions]]
+name = "rejilla inferior"
+color = "trim"
+view = "front"
+rect = [-0.48, 0.48, 0.318, 0.359]
+round = 0.012
+bars = 3
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+outline = [[-0.60, 0.4586], [0.60, 0.4586], [0.51, 0.3969], [-0.51, 0.3969]]
+sharp = true
+bars = 3
+
+[[heavy.shells.regions]]
+name = "emblema"
+color = "chrome"
+view = "front"
+outline = [[-0.165, 0.441], [-0.117, 0.476], [0.0, 0.489], [0.117, 0.476], [0.165, 0.441], [0.117, 0.406], [0.0, 0.393], [-0.117, 0.406]]
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+outline = [[0.525, 0.333], [0.56, 0.3265], [0.90, 0.343], [0.90, 0.479], [0.68, 0.457], [0.65, 0.448]]
+sharp = true
+frame = 0.012
+inset = 0.006
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.79, 0.79, 0.66, 0.948]
+round = 0.07
+frame = 0.025
+
+[[heavy.shells.regions]]
+name = "bajos de la cabina"
+color = "trim"
+view = "rear"
+rect = [-1.2, 1.2, -0.1, 0.377]
+
+[[heavy.shells.regions]]
+name = "luneta"
+color = "glass"
+view = "rear"
+rect = [-0.41, 0.41, 0.787, 0.90]
+round = 0.05
+frame = 0.02
+
+# La planta dibuja la cabina hasta 1,97 m del frente; tras la cabina real,
+# una plataforma delgada sobre el bastidor cubre ese tramo de la planta.
+[[heavy.shells]]
+name = "plataforma tras la cabina"
+color = "chassis"
+outline = 0
+x = [0.2853, 1.0]
+corners = [0.01, 0.0]
+z = [0.315, 0.322]
+edges = false
+
+# Piso de la tolva: sigue el contorno de la planta.
+[[heavy.shells]]
+name = "piso de la tolva"
+color = "cargo"
+outline = 1
+z = [0.383, 0.418]
+edges = false
+
+# Protector de cabina: frontal alto con su cara trasera inclinada.
+[[heavy.shells]]
+name = "protector de cabina"
+color = "cargo"
+x = [0.3675, 0.4221]
+half = 1.0
+corners = [0.015, 0.015]
+z = [0.647, 1.0]
+rear = [[0.647, 0.0], [1.0, 0.1368]]
+
+[[heavy.parts]]
+kind = "tolva"
+x = [0.3675, 1.0]
+z = [0.418, 0.647]
+u = 1.0
+posts = 3
+
+[[heavy.parts]]
+kind = "caja"
+name = "visera del protector"
+color = "cargo"
+x = [0.3154, 0.3700]
+u = [-0.997, 0.997]
+z = [0.957, 0.998]
+round = 0.006
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.27, 0.955]
+z = [0.228, 0.315]
+half = 0.43
+web = 0.06
+
+[[heavy.parts]]
+kind = "caja"
+name = "apoyos de la tolva"
+x = [0.372, 0.392]
+u = [0.345, 0.41]
+z = [0.315, 0.383]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "bisagras de volteo"
+x = [0.925, 0.945]
+u = [0.345, 0.41]
+z = [0.315, 0.383]
+pair = true
+
+[[heavy.parts]]
+kind = "volteo"
+x = [0.395, 0.455]
+z = [0.25, 0.383]
+radius = 0.06
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.3325, 0.5015]
+u = 0.601
+z = 0.222
+radius = 0.185
+side = "derecha"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.3606, 0.4292]
+u = [0.36, 0.70]
+z = [0.163, 0.278]
+round = 0.01
+
+# Toma de aire tras la cabina, a la derecha.
+[[heavy.parts]]
+kind = "filtro"
+color = "trim"
+x = 0.341
+u = 0.75
+z = [0.315, 0.76]
+radius = 0.10
+side = "derecha"
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+clear = 0.055
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.07
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.100
+z = 0.69
+u = 1.0
+size = [0.12, 0.07, 0.52]
+arm = 0.88
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño trasero"
+x = [0.945, 0.958]
+u = [-0.90, 0.90]
+z = [0.255, 0.31]
+
+[[heavy.parts]]
+kind = "caja"
+name = "pilotos"
+color = "taillamp"
+x = [0.958, 0.962]
+u = [0.60, 0.86]
+z = [0.262, 0.302]
+pair = true

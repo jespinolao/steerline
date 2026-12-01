@@ -1,0 +1,15 @@
+vehicles = ["ficha-minero-epiroc-st14"]
+style = "underground-lhd"
+
+[colors]
+paint = [240, 212, 112]
+paint_note = "color de catálogo Epiroc: amarillo Epiroc, aclarado y desaturado para dibujo técnico con aristas negras; bastidores, guardabarros, llantas y protección trasera en gris pizarra"
+livery = [100, 106, 114]
+trim = [62, 65, 70]
+glass = [172, 194, 210]
+chrome = [208, 214, 220]
+headlamp = [246, 250, 254]
+taillamp = [204, 60, 60]
+
+[generador]
+familia = "tierra-mineria"

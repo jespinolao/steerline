@@ -1,0 +1,24 @@
+# Vistas en planta de Steerline
+
+La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 70 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
+
+La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
+
+Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de cada cúspide de la marcha atrás, las que **Estilo** agrega cada cierta distancia, las de **Simular** y las de la vista previa. El estilo de las siluetas (color, tipo de línea y grosor) se aplica a todas sus líneas, y las posturas que pasan el límite de articulación o en que el vehículo se pliega siguen en rojo. La huella y las trazas de las ruedas salen siempre de la geometría de cálculo, no del dibujo.
+
+## Geometría del dibujo
+
+- El frente, la cola y el ancho máximo de cada unidad coinciden con su ficha. Las ruedas toman la posición, vía y ancho de neumático del eje que genera las trazas de giro.
+- Para un tándem o trídem se dibuja la disposición indicada en [Vistas laterales](siluetas-laterales.md). El centro del grupo coincide con el eje equivalente que usa el cálculo. El largo gráfico del neumático se toma de su diámetro nominal cuando la ficha publica su medida.
+- Las curvas y detalles de carrocería son trazados gráficos. La huella de cálculo conserva el contorno conservador del motor, con el ancho, largo y los chaflanes declarados por unidad. Para evaluar holguras se usa esa huella. El ancho de carrocería de las fichas comerciales excluye los espejos.
+- En nueve vehículos de norma (`aashto-bus-12`, `aashto-su-12`, `dg2018-b2`, `dg2018-b3-1`, los tracto-semirremolques `aashto-wb-12`, `aashto-wb-19`, `aashto-wb-20` y `redevu-tracto-semirremolque` y el doble semirremolque `aashto-wb-20d`) y, por 5 mm, en el Toyota RAV4 Hybrid, las ruedas dibujadas quedan por fuera del costado de la carrocería. Así son los datos de cálculo: la vía y el ancho de neumático ponen el borde exterior de la rueda donde se cumplen los radios publicados, y la planta no los acomoda dentro de la carrocería.
+- Un vehículo propio con **chaflán de las esquinas** mayor que 0 se dibuja con su contorno de cálculo achaflanado, en vez del dibujo genérico de su tipo de carrocería; las ruedas y el enganche se dibujan igual.
+- En los vehículos normativos, el dibujo representa la clase de carrocería. En el Mercedes-Benz O 500 U, la carrocería urbana se ilustra sobre las medidas de la ficha del chasis.
+
+## Referencias
+
+- [Fichas comerciales](fuentes-vehiculos-comerciales.md) y [vehículos de norma](fuentes-vehiculos-norma.md).
+- Toyota Corolla Hatchback y Touring Sports: Toyota (GB) PLC, *Toyota Corolla Technical Specifications*, edición 230120M (enero de 2023). Toyota Hilux: Toyota (GB) PLC, nota de prensa «Bigger and Better: The Toyota Hilux Moves ‘One Size Up’» (29-09-2005). Ford F-150 2024: Ford Motor Company, *2024 Ford F-150 Technical Specifications*, p. 4.
+- Hino 300: Hino Motor Sales Australia, *300 Series Tipper Range* (HSMY20BTGTIPPERRANGE-0225), pp. 2 y 3, con medidas de cabina y caja. IVECO Daily E6 42S: IVECO Trucks Australia, *Daily Van 42S, 50C & 70C*, ficha técnica (05/2026), con diagrama superior de la variante.
+
+`PlanView::aligned` entrega las líneas en metros con el frente en el origen. Para una postura de giro, `PlanView::at` recibe las posturas de los ejes traseros de cada unidad y aplica su rumbo.

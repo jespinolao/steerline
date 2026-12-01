@@ -1,0 +1,86 @@
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="README.es.md">Español</a>
+</p>
+
+<h1 align="center">Steerline</h1>
+
+<p align="center">
+  Análisis de trayectorias de giro de vehículos para Open CAD Studio.
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
+    <img src="img/barrido-2d.gif" alt="Un bus urbano de 12 m gira a la izquierda en un cruce en T sobre un plano de calles. Steerline dibuja su huella, las trazas de sus ruedas y su silueta al inicio y en cada clic." width="100%">
+  </picture>
+</p>
+
+## Descripción general
+
+Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudio.com) (OCS) que muestra cómo se mueve un vehículo por un dibujo. Conduzca un bus, un camión o una máquina sobre el plano con unos pocos clics, y Steerline dibuja el área que barre su carrocería, las trazas de sus ruedas y su silueta, calculadas con las medidas reales del vehículo. Está hecho para quienes diseñan y necesitan comprobar si buses, camiones y maquinaria caben en calles, cruces, rampas y patios.
+
+## Características destacadas
+
+- **Unos 70 vehículos**: vehículos de diseño de normas publicadas (AASHTO, REDEVU, DG-2018) y vehículos comerciales, buses, camiones y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
+- **Cada medida tiene su fuente**: cada valor dice de qué documento viene.
+- **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
+- **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.
+- **Modos de conducción**: libre, arco de radio fijo y recto, hacia adelante o en marcha atrás, además de plantillas de giro y giros en esquina.
+- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de una tabla que se elige en cada dibujo, basada en el Manual de Carreteras del MOP (Chile), en A Policy on Geometric Design of Highways and Streets de AASHTO, 2018 (EE. UU.) o en la Norma 3.1-IC (España).
+- **Planta, vista lateral y 3D**: una ficha del vehículo con su planta, su vista lateral y sus cotas, y modelos 3D a lo largo de la trayectoria.
+- **Unidades por dibujo**: según el dibujo o elegidas para él entre las unidades que ofrece OCS (milímetros, centímetros, metros, kilómetros, pulgadas, pies, millas y yardas).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
+    <img src="img/barrido-3d.gif" alt="El mismo giro en 3D: el modelo del bus recorre la calle y deja su huella sobre la calzada, y sobre la vereda en el lado interior de la esquina." width="100%">
+  </picture>
+</p>
+
+## Cómo funciona
+
+1. Elija un vehículo con **Biblioteca**, en la pestaña **Steerline** de la cinta.
+2. Haga clic en su recorrido sobre el plano: el punto inicial, la dirección y luego cada punto siguiente. En el modo libre, el vehículo puede detenerse en cada clic y girar el volante, y va con el volante fijo hasta el siguiente; el camino arrastrado con el cursor se sigue tal como se dibujó. Ctrl+Z deshace el último clic, y el botón **Marcha atrás** cambia entre marcha adelante y atrás.
+3. Steerline dibuja la huella, las trazas de las ruedas y las siluetas del vehículo como entidades comunes de OCS, en capas propias.
+4. Edite los puntos, reproduzca la trayectoria a una velocidad o mírela en 3D. La trayectoria se guarda en el dibujo.
+
+La guía de uso completa está en [docs/guia.md](../guia.md).
+
+## Instalación
+
+Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows x86_64, la única plataforma en que se ha probado.
+
+1. En OCS, abra el administrador de complementos: **Complementos** en la página de inicio, o el comando `PLUGINS`.
+2. En **Añadir desde GitHub**, pegue `https://github.com/jespinolao/steerline` y elija **Añadir repositorio**.
+3. Elija **Instalar** en Steerline.
+4. Reinicie OCS. Steerline aparece como una pestaña propia de la cinta.
+
+## Idiomas
+
+Steerline habla el idioma elegido en OCS: español o inglés. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
+
+## Compilar desde el código fuente
+
+Solo para desarrollo. Compilar requiere [Rust](https://rustup.rs); rustup instala solo la versión fijada. Desde la raíz del repositorio:
+
+- Windows: `powershell -ExecutionPolicy Bypass -File tools\instalar.ps1`
+- Linux y macOS: `sh tools/instalar.sh`
+
+El instalador compila el complemento y lo copia a la carpeta de complementos de OCS; después, reinicie OCS. Las carpetas y las opciones están en [la guía](../guia.md#compilar-desde-el-código-fuente).
+
+## Cómo aportar
+
+Se reciben fuentes, correcciones, vehículos nuevos y modelos 3D, cada medida con su fuente publicada. La guía para aportar está en inglés: [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Apoyar el proyecto
+
+Si Steerline le sirve en su trabajo, puede apoyar su desarrollo en [GitHub Sponsors](https://github.com/sponsors/jespinolao).
+
+## Licencia
+
+GPL-3.0-only, como `ocs_plugin_api`. Ver [`LICENSE`](../../LICENSE).
+
+Los nombres de vehículos y fabricantes, y los colores de los modelos 3D, pertenecen a sus respectivos titulares; Steerline no tiene vínculo con ellos.
+
+El ícono de borrar es una adaptación del de Open CAD Studio (GPL-3.0), modificado en 2026.

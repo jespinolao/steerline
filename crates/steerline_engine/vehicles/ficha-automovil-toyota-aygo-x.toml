@@ -1,0 +1,50 @@
+id = "ficha-automovil-toyota-aygo-x"
+name = "Toyota Aygo X 1,0 · aro 17 (Reino Unido)"
+class = "Automóvil"
+max_steer = 0.6415696585957845
+silueta = "auto"
+
+[[units]]
+length = 3.700000
+width = 1.740000
+height = { metres = 1.525, basis = "published", document = "Toyota (GB) PLC, nota de prensa «The All-new Toyota Aygo X – a New Generation of Accessible Style and Fun» (05-11-2021)", locator = "«Toyota Aygo X – technical specifications», «Exterior dimensions», «Overall height (mm)»: 1525" }
+front_overhang = 0.730000
+rear_overhang = 0.540000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.730000
+track = 1.540000
+tyre_width = 0.175000
+
+[units.rear_axle]
+position = 3.160000
+track = 1.520000
+tyre_width = 0.175000
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The All-new Toyota Aygo X – a New Generation of Accessible Style and Fun» (05-11-2021)"
+locator = "«Toyota Aygo X – technical specifications», «Exterior dimensions»: «Overall length (mm)» 3700, «Overall width (mm)» 1740, «Front track (mm)» 1540, «Rear track (mm)» 1520, «Wheelbase (mm)» 2430, «Front overhang (mm)» 730 y «Rear overhang (mm)» 540"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The All-new Toyota Aygo X – a New Generation of Accessible Style and Fun» (05-11-2021)"
+locator = "«Toyota Aygo X – technical specifications», «Wheels & tyres», «Tyre sizes»: 175/65R17 or 175/60R18"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 175/65R17: 175 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The All-new Toyota Aygo X – a New Generation of Accessible Style and Fun» (05-11-2021)"
+locator = "«Toyota Aygo X – technical specifications», «Steering»: radio de rueda 4,7 m («Min. turning radius – tyre (m)» 4.7)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 4,7 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 4,7 m, L = 2,43 m, d = vía / 2 = 1,54 / 2 = 0,77 m. Resultado: 36,759234 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, nota de prensa «The All-new Toyota Aygo X – a New Generation of Accessible Style and Fun» (05-11-2021)"
+locator = "«Toyota Aygo X – technical specifications», «Exterior dimensions»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

@@ -1,0 +1,15 @@
+vehicles = ["ficha-portuario-kalmar-drg450"]
+style = "reach-stacker"
+
+[colors]
+paint = [214, 100, 92]
+paint_note = "color de catálogo Kalmar: chasis, estanques y guardabarros rojo RAL 3000, aclarado; la pluma, el spreader y los ejes, gris negro RAL 7021, y la cabina y las llantas, gris hierro RAL 7011, van aclarados en el generador; el contenedor, azul acero claro"
+livery = [146, 170, 196]
+trim = [62, 66, 72]
+glass = [146, 166, 182]
+chrome = [204, 208, 212]
+headlamp = [244, 248, 252]
+taillamp = [214, 104, 96]
+
+[generador]
+familia = "logistica-especial"

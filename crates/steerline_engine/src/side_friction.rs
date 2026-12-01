@@ -1,0 +1,146 @@
+//! Fricción lateral máxima por velocidad, según la norma de diseño.
+//!
+//! La fricción lateral (transversal) f fija, con el peralte e, el radio mínimo
+//! por velocidad, R = v² / (127 · (e + f)) con v en km/h. Cada norma la da en
+//! una tabla por velocidad; aquí, pares (km/h, f) con f como fracción. Entre
+//! dos filas se interpola en línea recta; bajo la primera fila rige la
+//! primera y sobre la última, la última. En las tres tablas f baja con la
+//! velocidad.
+
+use serde::{Deserialize, Serialize};
+
+/// La norma de la tabla de fricción lateral.
+///
+/// Se guarda con los ajustes de cada simulación y de cada perfil de
+/// velocidad. Los que se guardaron antes de que hubiera normas se leen como
+/// `Mop`, la única tabla que había.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum Standard {
+    /// Basada en el Manual de Carreteras, Vol. 3, del MOP (Chile).
+    #[default]
+    #[serde(rename = "mop")]
+    Mop,
+    /// Basada en AASHTO, *A Policy on Geometric Design of Highways and
+    /// Streets*, 7.ª ed. (2018).
+    #[serde(rename = "aashto")]
+    Aashto,
+    /// Basada en la Norma 3.1-IC Trazado (Orden FOM/273/2016, España).
+    #[serde(rename = "3.1-ic")]
+    Es31Ic,
+}
+
+/// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
+/// Tabla 3.504.203(3).A, fila «tmax». Sus valores de 25 a 65 km/h coinciden
+/// con la Tabla 3.404.304.A y los de 70 a 100 km/h vienen de la Tabla
+/// 3.203.302.B; la fila de la 3.504.203(3).A reproduce ambas. Las tablas se
+/// dan en %; aquí, como fracción. No cubre sobre 100 km/h ni bajo 25 km/h.
+const MOP: &[(f64, f64)] = &[
+    (25.0, 0.310),
+    (30.0, 0.280),
+    (35.0, 0.250),
+    (40.0, 0.230),
+    (45.0, 0.210),
+    (50.0, 0.190),
+    (55.0, 0.180),
+    (60.0, 0.170),
+    (65.0, 0.160),
+    (70.0, 0.149),
+    (80.0, 0.122),
+    (90.0, 0.114),
+    (100.0, 0.105),
+];
+
+/// Basada en AASHTO, *A Policy on Geometric Design of Highways and Streets*,
+/// 7.ª ed. (2018): Tabla 3-7 «Minimum Radius Using Limiting Values of e and f»,
+/// pp. 3-34 y 3-35, columna métrica «Maximum f» por velocidad de diseño. La
+/// tabla da la misma f con cada peralte máximo (4, 6, 8, 10 y 12 %). No cubre
+/// sobre 130 km/h ni bajo 15 km/h.
+const AASHTO: &[(f64, f64)] = &[
+    (15.0, 0.40),
+    (20.0, 0.35),
+    (30.0, 0.28),
+    (40.0, 0.23),
+    (50.0, 0.19),
+    (60.0, 0.17),
+    (70.0, 0.15),
+    (80.0, 0.14),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (110.0, 0.11),
+    (120.0, 0.09),
+    (130.0, 0.08),
+];
+
+/// Basada en la Norma 3.1-IC Trazado, de la Instrucción de Carreteras (Orden
+/// FOM/273/2016), BOE núm. 55, de 4 de marzo de 2016, pág. 17693: Tabla 4.3
+/// «Coeficiente de rozamiento transversal máximo movilizado» (ft máx) por
+/// velocidad específica. No cubre sobre 140 km/h ni bajo 40 km/h.
+const ES_3_1_IC: &[(f64, f64)] = &[
+    (40.0, 0.180),
+    (50.0, 0.166),
+    (60.0, 0.151),
+    (70.0, 0.137),
+    (80.0, 0.122),
+    (90.0, 0.113),
+    (100.0, 0.104),
+    (110.0, 0.096),
+    (120.0, 0.087),
+    (130.0, 0.078),
+    (140.0, 0.069),
+];
+
+impl Standard {
+    /// Las normas, en el orden en que se ofrecen.
+    pub const ALL: [Standard; 3] = [Standard::Mop, Standard::Aashto, Standard::Es31Ic];
+
+    /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
+    pub fn table(self) -> &'static [(f64, f64)] {
+        match self {
+            Standard::Mop => MOP,
+            Standard::Aashto => AASHTO,
+            Standard::Es31Ic => ES_3_1_IC,
+        }
+    }
+
+    /// El texto con que se guarda: el mismo que en los ajustes guardados.
+    pub fn id(self) -> &'static str {
+        match self {
+            Standard::Mop => "mop",
+            Standard::Aashto => "aashto",
+            Standard::Es31Ic => "3.1-ic",
+        }
+    }
+
+    /// La norma guardada como `id`, si es una.
+    pub fn from_id(id: &str) -> Option<Standard> {
+        Standard::ALL.into_iter().find(|s| s.id() == id)
+    }
+
+    /// La mayor f de la tabla, la de su primera fila.
+    pub fn highest(self) -> f64 {
+        self.table()[0].1
+    }
+}
+
+/// Fricción lateral de la tabla de `standard` a `speed_kmh`, interpolada en
+/// línea recta.
+///
+/// Bajo la menor velocidad de la tabla da la f de la menor; sobre la mayor da
+/// la f de la mayor y `true`, para avisar que la velocidad pasa la tabla.
+pub fn table_friction(standard: Standard, speed_kmh: f64) -> (f64, bool) {
+    let table = standard.table();
+    let (first, last) = (table[0], table[table.len() - 1]);
+    if speed_kmh <= first.0 {
+        return (first.1, false);
+    }
+    if speed_kmh > last.0 {
+        return (last.1, true);
+    }
+    for pair in table.windows(2) {
+        let ((v0, f0), (v1, f1)) = (pair[0], pair[1]);
+        if speed_kmh <= v1 {
+            return (f0 + (f1 - f0) * (speed_kmh - v0) / (v1 - v0), false);
+        }
+    }
+    (last.1, false)
+}

@@ -1,0 +1,62 @@
+# Yutong E9 (ZK6890BEVG), clase A1. Medidas de docs/fuentes-buses-red.md.
+id = "yutong-e9"
+name = "Yutong E9 (ZK6890BEVG)"
+class = "A1"
+# Del radio publicado (< 8 m): el centro de la rueda delantera exterior
+# pasa por él a giro máximo con la vía más angosta razonable, la del E12
+# a igual distancia del costado (ver la fuente de max_steer).
+# atan(4.85 / (sqrt(8.0² - 4.85²) - 2.023 / 2)) = 42.190°
+max_steer = 0.7363533095256123
+silueta = "bus"
+
+[[units]]
+length = 8.940
+width = 2.420
+height = { metres = 3.31, basis = "published", document = "Yutong · ficha en línea del E9 (ZK6890BEVG)", locator = "«Parámetros básicos»: «Alto (mm)» 3310; la ficha para Chile da lo mismo: «Largo*Ancho*Alto (mm)» 8940*2420*3310" }
+front_overhang = 2.000
+rear_overhang = 2.090
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.000
+track = 2.12
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.850
+track = 2.12
+tyre_width = 0.30
+
+[[sources]]
+document = "Yutong · ficha en línea del E9 (ZK6890BEVG); certificado 3CV N°568 (confirma el largo)"
+locator = "ficha en línea, «Parámetros básicos»: «Largo (mm)» 8940, «Ancho (mm)» 2420, «Distancia entre ejes (mm)» 4850, «Voladizo delantero/trasero (mm)» 2000/2090"
+variant = { OtherMarket = "ficha del fabricante; largo confirmado en certificado 3CV N°568" }
+fields = ["length", "width", "front_overhang", "rear_overhang", "wheelbase"]
+
+[[sources]]
+document = "Yutong · ficha en línea del E9 (ZK6890BEVG)"
+locator = "«Parámetros básicos»: la ficha no publica la vía"
+variant = { OtherMarket = "ficha del fabricante; largo confirmado en certificado 3CV N°568" }
+fields = ["track"]
+derived = "ancho menos 0,30 m: 2,420 - 0,30 = 2,12 m, vía delantera y trasera"
+
+[[sources]]
+document = "Yutong · ficha en línea del E9 (ZK6890BEVG)"
+locator = "«Parámetros básicos»: «Diámetro mínimo de giro (m)» ≤16, es decir, diámetro de giro ≤ 16 m, radio < 8 m (la ficha no indica a qué se refiere)"
+variant = { OtherMarket = "ficha del fabricante; largo confirmado en certificado 3CV N°568" }
+fields = ["max_steer"]
+derived = "La ficha no da ángulos de rueda. El ángulo se deriva del radio publicado R, leído en el centro de la huella de la rueda delantera exterior: la ficha no dice a qué se refiere su radio, y esa es la lectura que gira más abierto (si fuera el borde exterior del neumático o la carrocería, el bus real giraría más cerrado que el modelo). La ficha tampoco publica la vía: el archivo la supone a ras del costado (2,120 m), la más ancha, para que las rodadas no queden más angostas que las reales; el ángulo, en cambio, sale menor con una vía más angosta, así que se calcula con la más angosta razonable, la del E12, el único bus de la Red con vía publicada, a la misma distancia del costado: 2,420 − (2,55 − 2,153) = 2,023 m. A giro máximo el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 8,0 m, L = 4,85 m (entre ejes) y d = 2,023 / 2 = 1,0115 m (del centro del eje al centro del neumático delantero), que da 42,190°. Con la vía del archivo, el centro de la rueda pasa a 8,039 m, 3,9 cm por fuera del radio publicado. El modelo nunca gira más cerrado que lo publicado. Además el radio publicado es una cota (< 8 m): el bus real puede girar más cerrado, no más abierto"
+
+[[sources]]
+document = "Yutong · ficha en línea del E9 (ZK6890BEVG)"
+locator = "«Parámetros básicos»: «Neumáticos» 265/70R19.5"
+variant = { OtherMarket = "ficha del fabricante; largo confirmado en certificado 3CV N°568" }
+fields = ["tyre_width"]
+derived = "La ficha da neumáticos 265/70R19,5, de 265 mm de sección nominal. Se conservan 0,30 m, más anchos: un neumático más ancho solo ensancha la huella de las ruedas (lado seguro)"
+
+[[sources]]
+document = "Yutong · ficha en línea del E9 (ZK6890BEVG)"
+locator = "«Parámetros básicos»: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "ficha del fabricante; largo confirmado en certificado 3CV N°568" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

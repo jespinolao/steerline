@@ -1,0 +1,49 @@
+id = "ficha-manipulador-manitou-mt-625-h"
+name = "Manitou MT 625 H · manipulador telescópico (Internacional)"
+class = "Manipulador telescópico"
+max_steer = 0.446947
+silueta = "camion"
+
+[[units]]
+length = 5.094
+width = 1.813
+height = { metres = 2.054, basis = "published", document = "Manitou, ficha técnica MT 625 H, FT026EN_C_1014 (10-2014)", locator = "lámina 15, cota U2 = 2054 mm, altura total con la baliza giratoria; ficha vigente de Manitou «MT 625 H», p. 2, h17 Overall height 1.92 m; p. 3, Beacon S", derived = "Altura con la baliza giratoria, que la ficha vigente da de serie. El techo de la cabina queda a 1,920 m (cota U1; h17 = 1,92 m en la ficha vigente)." }
+front_overhang = 2.191
+rear_overhang = 0.603
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.191
+track = 1.492
+tyre_width = 0.321
+
+[units.rear_axle]
+position = 4.491
+track = 1.492
+tyre_width = 0.321
+
+[units.rear_steering]
+kind = "counter-phase"
+front_lock = 0.446947
+rear_lock = 0.446947
+
+[[sources]]
+document = "Manitou, ficha técnica MT 625 H, FT026EN_C_1014 (10-2014)"
+locator = "lámina 15, cotas A = 1200, B = 2300, C = 991, D = 3894, E = 5094, I = 603 y W = 1813 mm; pluma retraída y horquillas estándar 1200 x 125 x 45 mm. Ficha vigente de Manitou «MT 625 H», p. 2, Weight and dimensions: l2 Length to face of forks 3.90 m, b1 Overall width 1.81 m, y Wheelbase 2.30 m; Forks length / width / section 1200 mm x 125 mm x 45 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Largo hasta las puntas de las horquillas 5,094 m (cota E; hasta la cara de las horquillas 3,894 m, cota D), ancho total sobre los neumáticos 1,813 m (cota W) y batalla 2,300 m (cota B). Voladizo delantero: del eje delantero al portahorquillas 0,991 m (cota C) más las horquillas de 1,200 m (cota A), 2,191 m. Voladizo trasero 0,603 m (cota I). La ficha vigente del fabricante da las mismas medidas al centímetro (l2 = 3,90 m, b1 = 1,81 m, y = 2,30 m, horquillas de 1200 mm). Las cotas al milímetro y los voladizos solo figuran en la ficha FT026EN_C_1014 de 2014. Rectángulo a todo el ancho sobre las puntas de las horquillas (corner_chamfer = 0)."
+
+[[sources]]
+document = "Manitou, ficha técnica MT 625 H, FT026EN_C_1014 (10-2014)"
+locator = "lámina 15, vistas frontal y trasera: F = 1492 mm, F1 = 1492 mm y W = 1813 mm; neumáticos 12-16.5 12PR SKS CL TUBELESS. Ficha vigente de Manitou «MT 625 H», p. 2, Standard tires CAMSO SKS532 12-16.5"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Vía de 1,492 m entre centros de rueda en ambos ejes (cotas F y F1). El cuadro abreviado llama a F «Inside tyre width», pero las vistas la acotan entre los centros de las ruedas. La cota W, de 1,813 m, va de flanco a flanco de los neumáticos: ancho de neumático W − F = 0,321 m, el mismo medio ancho de 0,1605 m que separa los radios V2 y R de la planta de giro. Neumáticos 12-16,5 de 12 telas en ambos ejes (CAMSO SKS532 en la ficha vigente), de 0,831 m de diámetro nominal."
+
+[[sources]]
+document = "Manitou, ficha técnica MT 625 H, FT026EN_C_1014 (10-2014)"
+locator = "lámina 15, planta de giro con las cuatro ruedas directrices y cuadro de cotas: V2 = 3310,5 mm, radio exterior sobre neumáticos 3,3105 m (Turning radius (over tyres) 3.31 m); V = 4700 mm, radio exterior a horquilla 4,700 m; R = 3150 mm; V1 = 765 mm; S = 6651,5 mm; T = 3935 mm; Steering mode 4 wheel steer - 3 Steering Modes. Ficha vigente de Manitou «MT 625 H», p. 2, External turning radius (over tyres) Wa1 3.31 m; Steering wheels (front / rear) 2 / 2"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer", "rear_steering.front_lock", "rear_steering.rear_lock"]
+derived = "La planta da V2 = 3,3105 m sobre los neumáticos (la ficha vigente, Wa1 = 3,31 m), R = 3,150 m al centro de la rueda exterior (V2 − R = 0,1605 m, medio neumático), V = 4,700 m a la punta de la horquilla y V1 = 0,765 m por dentro. Las cuatro ruedas giran por igual, los ejes en sentidos opuestos, y el centro de giro cae a media batalla, 1,150 m detrás del eje delantero: lo confirma la cota S = 2,191 + 1,150 + 3,3105 = 6,6515 m. Con ese giro las cotas no concuerdan entre sí: con los neumáticos en V2, la punta de la horquilla pasaría a 4,29 m y el costado interior a 1,28 m. Se toma la lectura que abre la huella exterior. Topes iguales en ambos ejes, front_lock = rear_lock = 0,446947 rad (25,6082°), redondeados hacia abajo: con el centro de giro a 2,3994 m del eje longitudinal, la esquina delantera del rectángulo, a todo el ancho sobre las puntas de las horquillas, pasa a 4,7001 m. Los neumáticos exteriores pasan a 3,5088 m, 0,198 m por fuera de V2, y el costado interior a 1,493 m. Con los neumáticos en V2 (27,73°) la esquina quedaría a 4,554 m, por dentro de V. V1 corresponde a un giro más cerrado que el que permite V2, y el modelo no lo alcanza. Con dos ruedas directrices el eje trasero va recto y se conserva el tope delantero, max_steer = 0,446947 rad: el flanco del neumático delantero exterior pasa a 6,163 m, radio que la ficha no publica."

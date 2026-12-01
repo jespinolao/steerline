@@ -1,0 +1,53 @@
+id = "ficha-camion-recolector-econic-faun"
+name = "Mercedes-Benz Econic 2630 L 6×2/4 ENA · Recolector FAUN Variopress 22 m³ (Alemania)"
+class = "Camión"
+max_steer = 0.5585142370
+silueta = "camion"
+
+[[units]]
+length = 10.680
+width = 2.550
+height = { metres = 3.500, basis = "published", document = "FAUN Umwelttechnik · Prospekt VARIOPRESS (VP 04/2014), Technische Daten", locator = "Aufbau 522, Beispiel Gesamtfahrzeug: Höhe, unbeladen ca. bei 1000 mm RH 3500 mm", derived = "Altura del conjunto con la caja de 22 m³ y el bastidor a 1,000 m del suelo. El bastidor del Econic es más bajo (la foto lateral de Mercedes-Benz del Econic 6×2/4 con caja VARIOPRESS mide unos 3,3 m), así que el conjunto real no pasa de 3,500 m. Una altura nunca es menor que la real: se toma 3,500 m." }
+front_overhang = 1.880
+rear_overhang = 4.900
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.880
+track = 2.051
+tyre_width = 0.315
+
+# Eje cinemático: el motriz. El de arrastre direccional (ENA) va 1,350 m
+# detrás de él y gira en contrafase sin mover el centro de giro.
+[units.rear_axle]
+position = 5.780
+track = 1.834
+tyre_width = 0.716
+
+[[sources]]
+document = "FAUN Umwelttechnik · Prospekt VARIOPRESS (VP 04/2014) y Technische Daten VARIOPRESS II (09/2011) · Mercedes-Benz Special Trucks, foto lateral del Econic 6×2/4 con caja VARIOPRESS"
+locator = "Prospekt VARIOPRESS, Technische Daten, Aufbau 522 (22 m³): Länge (L) ca. 7042 mm, Breite (B) ca. 2550 mm, Höhe (H) ca. 2443 mm, Überhang (LH) 2184 mm, Gesamtlänge ca. ohne Schüttung 9050 mm; Technische Daten VARIOPRESS II, Typ 522: Länge (L) ca. 7065 mm, Breite ca. 2500 mm, Aufbauüberhang (LH) 2300 mm, Radstand 3900 + 1350 mm · foto lateral de Mercedes-Benz Special Trucks: comienzo de la caja y fin del alzacontenedores"
+variant = { OtherMarket = "Alemania" }
+fields = ["length", "width", "rear_overhang", "corner_chamfer"]
+derived = "Caja de 22 m³ de 7,065 m de largo y 2,550 m de ancho, los mayores de las dos hojas de FAUN (el eje trasero del Econic mide 2,490 m sobre neumáticos). FAUN acota el largo sin el alzacontenedores y su voladizo LH sobre un chasis de cabina normal. En el Econic la caja empieza 0,610 m detrás del eje delantero (foto lateral de Mercedes-Benz Special Trucks del Econic 6×2/4 con caja VARIOPRESS; el plano del chasis da 0,590 m como mínimo): el portón termina en x = 1,880 + 0,610 + 7,065 = 9,555 m, 2,425 m detrás del eje de arrastre (LH de FAUN: 2,184 a 2,300 m). En esa foto el alzacontenedores y su tope de goma terminan 1,120 m detrás del portón, medidos a la escala de los 1,350 m entre los ejes traseros: 9,555 + 1,120 = 10,675 m, que se redondea hacia arriba a 10,680 m. rear_overhang = 10,680 − 5,780 = 4,900 m desde el eje motriz (3,550 m detrás del de arrastre). Planta rectangular, sin chaflán: nunca más angosta que la real."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · Technical data Mercedes-Benz Econic 2630 (3-axle), 6 x 2/4 ENA, julio de 2019"
+locator = "p. 2: Wheelbase 3,45/3,9/4,2/4,5/4,8 m; eje de arrastre a 1350 mm del motriz; Low Cab 2380 mm y High Cab 2830 mm de alto; frente de la cabina a eje delantero 1880 mm"
+variant = { OtherMarket = "Alemania" }
+fields = ["wheelbase", "front_overhang"]
+derived = "Batalla de 3,900 m del eje delantero al motriz: la que FAUN indica para la caja 522 y la de la foto lateral de Mercedes-Benz, donde la separación de los ejes traseros mide 0,346 de la batalla (1,350 / 3,900). El eje de arrastre direccional (ENA, ruedas simples) va 1,350 m detrás del motriz y gira en contrafase: deja el centro de giro sobre el eje motriz, que es por eso el eje cinemático (x = 1,880 + 3,900 = 5,780 m); el de arrastre se dibuja en x = 7,130 m. front_overhang = 1,880 m, del frente de la cabina al eje delantero."
+
+[[sources]]
+document = "Mercedes-Benz Trucks · Econic, technical data: plano del 26xx 6×2/4 visto de frente y de atrás; Econic, equipment packages (2630, 3-axle vehicle)"
+locator = "datos técnicos del Econic, plano «Viewed from the front and from the back» del 6×2/4: vía delantera 2051 mm; ruedas gemelas a 1804 mm entre pares, 350 mm entre neumáticos de un par y 2490 mm sobre neumáticos; «Equipment packages», 2630 6 x 2/4 ENA: Tyres, front axle/rear axle 315/60 R22,5; tabla de neumáticos con 315/70 y 315/80 R22,5"
+variant = { OtherMarket = "Internacional" }
+fields = ["track", "tyre_width"]
+derived = "Neumáticos de 315 mm de sección en todas las medidas de la ficha (315/60, 315/70 y 315/80 R22,5). Eje delantero: vía 2,051 m, con el borde exterior del neumático a 1,183 m del eje. Eje motriz de ruedas gemelas: con 0,336 m de neumático cargado (2,490 − 1,804 − 0,350), su borde interior queda a (1,804 − 0,350 − 0,336) / 2 = 0,559 m del eje. La huella se lleva desde ese borde hasta el costado de la caja, a 1,275 m: vía equivalente 1,834 m y huella 0,716 m, nunca más angosta que la real."
+
+[[sources]]
+document = "Mercedes-Benz Special Trucks · Technical data Mercedes-Benz Econic 2630 (3-axle), 6 x 2/4 ENA, julio de 2019; Mercedes-Benz Trucks · Econic, technical data"
+locator = "hoja de Special Trucks, p. 2: Wheelbase 3,45/3,9/4,2/4,5/4,8 m, Turning circle Ø 14,8–19,1 m (tolerancia 0,5 m); datos técnicos del Econic, 2630 LL 6x2/4: Ø 14,8–19,1 m; 1827/1830/1835 LL 4x2: Ø 14,8–22,0 m para 3,45–5,7 m"
+variant = { OtherMarket = "Alemania" }
+fields = ["max_steer"]
+derived = "Con el eje de arrastre direccional, el 6×2/4 ENA gira como un 4×2 de la misma batalla (ambos dan Ø 14,8 m a 3,45 m): el centro de giro queda sobre el eje motriz. La ficha no da la cifra de cada batalla ni dice dónde mide el diámetro. Se lee al centro del neumático delantero exterior, la lectura que gira más abierto: en el borde del neumático el modelo giraría 0,16 m más cerrado y entre paredes, más de 1 m. La dirección del eje delantero es la misma en toda la gama, y la cifra de 3,45 m da la menor: con la vía de 2,051 m, δ = atan(3,45 / (√(7,40² − 3,45²) − 1,0255)) = 32,00°. A 3,900 m de batalla esa dirección da R = √(3,900² + (3,900 / tan δ + 1,0255)²) = 8,2471 m al centro del neumático (Ø 16,49 m), la más abierta de las lecturas (la cifra de 4,8 m da Ø 15,85 m y la interpolación lineal, 16,23 m). Con R = 8,2471 m: δ = atan(3,900 / (√(8,2471² − 3,900²) − 1,0255)) = 0,5585142 rad (32,00°); el borde exterior del neumático pasa a 8,386 m. El eje de arrastre llega a atan(1,350 / 6,241) = 12,2° en contrafase."

@@ -1,0 +1,48 @@
+id = "ficha-minero-epiroc-st14"
+name = "Epiroc Scooptram ST14 · Cargador minero subterráneo LHD (Internacional)"
+class = "Cargador subterráneo LHD"
+max_steer = 0.433582
+silueta = "camion"
+
+[[units]]
+length = 10.825
+width = 2.800
+height = { metres = 2.550, basis = "published", document = "Atlas Copco (hoy Epiroc) · Scooptram ST14 Technical specification 9851 2350 01 o (08/2010)", locator = "Measurements, «Side view»: altura total sobre el techo de la cabina 2 550 mm (capó trasero 1 960 mm)" }
+front_overhang = 3.585
+rear_overhang = 3.385
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 3.585
+track = 1.967
+tyre_width = 0.673
+
+[units.rear_axle]
+position = 7.440
+track = 1.967
+tyre_width = 0.673
+
+[units.rear_steering]
+kind = "articulated-symmetric"
+joint = 1.835
+
+[[sources]]
+document = "Atlas Copco (hoy Epiroc) · Scooptram ST14 Technical specification 9851 2350 01 o (08/2010)"
+locator = "Measurements, «Side view», «Top view» y «Bucket data» (balde estándar de 6,4 m³): largo 10 825 mm, voladizo trasero 3 385 mm, eje trasero a articulación 2 020 mm, articulación a eje delantero 1 835 mm (batalla 3 855 mm), eje delantero a labio del balde T1 = 3 585 mm y ancho del balde W = 2 800 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer", "rear_steering.joint"]
+derived = "Posición de acarreo con el balde estándar de 6,4 m³ (material de 2,2 t/m³): largo total 10,825 m = voladizo trasero 3,385 m + batalla 3,855 m + 3,585 m del eje delantero al labio del balde (T1). La batalla se reparte en 1,835 m del eje delantero a la articulación central (joint) y 2,020 m de la articulación al eje trasero, que queda a 3,585 + 3,855 = 7,440 m del labio. El ancho máximo es el del balde, W = 2,800 m, y sus esquinas se toman a escuadra (chaflán 0), del lado seguro."
+
+[[sources]]
+document = "Atlas Copco (hoy Epiroc) · Scooptram ST14 Technical specification 9851 2350 01 o (08/2010)"
+locator = "Tyres: 26.5 x 25 32 Ply L5S; Measurements, «Top view»: 2 640 mm sobre neumáticos"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Neumáticos lisos de minería subterránea 26,5 × 25 L5S de 32 lonas en ambos ejes: sección nominal de 26,5 pulgadas = 0,673 m. Con los 2,640 m sobre neumáticos de la vista en planta, la trocha entre centros es 2,640 − 0,673 = 1,967 m. El radio interior publicado lo confirma: con 44° de articulación el centro del eje trasero gira a (2,020 × cos 44° + 1,835) / sen 44° = 4,733 m y el flanco interior de sus neumáticos pasa a 4,733 − 1,320 = 3,413 m (R3 414 en la ficha). El dibujo usa 1,798 m de diámetro, el Ø 1 798 mm con 27 mm de deflexión que acota la ficha 9869 0234 01b de la sucesora ST14 S para el mismo neumático y que la vista lateral de 2010 mide a escala."
+
+[[sources]]
+document = "Atlas Copco (hoy Epiroc) · Scooptram ST14 Technical specification 9851 2350 01 o (08/2010)"
+locator = "Measurements, «Left and right turn»: articulación de 44° a ambos lados, radio exterior de giro 7,106 m (R7 106, esquina del balde) y radio interior 3,414 m (R3 414); galería de 3 806 mm (4 464 mm) con chaflán de 2 000 mm × 45°"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "La máquina son dos bastidores unidos por la articulación central, a = 1,835 m detrás del eje delantero y b = 2,020 m delante del trasero, que se pliegan hasta γ = 44° a cada lado. En giro estable el centro del eje delantero recorre Rd = (a × cos γ + b) / sen γ = 4,808 m y el del trasero Rt = (b × cos γ + a) / sen γ = 4,733 m. Con la unión declarada (joint = 1,835 m), el cuerpo equivalente del motor dirige el eje delantero a δ y el trasero a atan((a / b) × tan δ), y δ = asen(b / Rd) = 0,433582 rad (24,84°) hace que cada eje recorra el radio de la máquina real: el flanco exterior del neumático delantero pasa a 4,808 + 1,320 = 6,128 m y el interior del trasero a 3,413 m. La huella se dibuja con los dos bastidores de todo el ancho: la esquina a escuadra del balde de 2,800 m barre √((4,808 + 1,400)² + 3,585²) = 7,169 m, 63 mm por fuera del R7 106 publicado (la ficha mide la esquina real, más recogida), y el bastidor trasero llega por dentro a 4,733 − 1,400 = 3,333 m, 81 mm más adentro que el R3 414: la huella nunca resulta más angosta que la real. La ficha vigente de la sucesora Scooptram ST14 S (Epiroc 9869 0234 01b) conserva los 2 020 + 1 835 mm y los 44°."

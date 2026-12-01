@@ -1,0 +1,64 @@
+id = "ficha-camion-hino-300-717-tolva"
+name = "Hino 300 717 tolva ancha · batalla 3,43 m (Australia)"
+class = "Camión"
+max_steer = 0.7448632409327713
+silueta = "camion"
+
+[[units]]
+length = 5.870000
+width = 2.130000
+height = { metres = 2.23, basis = "published", document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)", locator = "p. 3, 717 MT WIDE TIPPER: «Overall height (OH)» 2,230" }
+front_overhang = 1.115000
+rear_overhang = 1.325000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.115000
+track = 1.665000
+tyre_width = 0.215000
+
+[units.rear_axle]
+position = 4.545000
+track = 1.520000
+tyre_width = 0.610000
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 3, 717 MT WIDE TIPPER: «Overall length (OL)» 5,870, «Overall width (OW)» 2,130, «Wheelbase (WB)» 3,430, «Front Overhang (FOH)» 1,115, «Front Track (FT)» 1,665 y «Rear Track (RT)» 1,520"
+variant = { OtherMarket = "Australia" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track"]
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 3, 717 MT WIDE TIPPER: «Overall length (OL)» 5,870, «Front Overhang (FOH)» 1,115 y «Wheelbase (WB)» 3,430"
+variant = { OtherMarket = "Australia" }
+fields = ["rear_overhang"]
+derived = "Voladizo trasero = largo − voladizo delantero − batalla = 1325 mm. La ficha no publica esta cota por separado."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 3, 717 MT WIDE TIPPER: «Wheels & Tyres» 215/85R16"
+variant = { OtherMarket = "Australia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 215/85R16: 215 mm por neumático."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 3, 717 MT WIDE TIPPER: «Wheels & Tyres» 215/85R16, «Overall width (OW)» 2,130 y «Rear Track (RT)» 1,520"
+variant = { OtherMarket = "Australia" }
+fields = ["rear_axle.tyre_width"]
+derived = "Ruedas gemelas 215/85R16 (215 mm por neumático). Steerline representa el par por una sola huella en cada lado. Sin separación publicada, su ancho efectivo se aproxima por ancho total − trocha trasera = 610 mm. Se usa el ancho exterior de la carrocería como límite de la huella trasera."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 3, 717 MT WIDE TIPPER: «Turning circle», «Kerb to Kerb» 11,400 (diámetro entre bordillos 11,4 m) y «Wall to Wall» 12,800 (diámetro entre paredes 12,8 m)"
+variant = { OtherMarket = "Australia" }
+fields = ["max_steer"]
+derived = "Dato de ficha: diámetro entre bordillos 11,4 m, es decir, radio 5,7 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,7 m, L = 3,43 m, d = vía / 2 = 1,665 / 2 = 0,8325 m. Resultado: 42,677520 grados. Con él, la esquina delantera exterior de la planta pasa a 6,599 m del centro de giro, por fuera de los 6,4 m del diámetro entre paredes."
+
+[[sources]]
+document = "Hino Motor Sales Australia · 300 Series Tipper Range (HSMY20BTGTIPPERRANGE-0225)"
+locator = "p. 3, 717 MT WIDE TIPPER"
+variant = { OtherMarket = "Australia" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

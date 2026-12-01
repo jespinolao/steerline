@@ -1,0 +1,51 @@
+id = "ficha-retroexcavadora-case-580n-s2"
+name = "CASE 580N Series 2 · 4×4 (Latinoamérica)"
+class = "Retroexcavadora"
+max_steer = 0.606215
+silueta = "camion"
+
+[[units]]
+length = 7.119
+width = 2.392
+height = { metres = 3.368, basis = "published", document = "CASE, 580N Series 2, folleto CCEEO296 (07/2023)", locator = "p. 4, C. Altura máxima de transporte con brazo de penetración estándar 3.368 mm (eje delantero estándar con neumáticos 12 x 16,5)" }
+front_overhang = 2.080
+rear_overhang = 2.893
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.080
+track = 1.720
+tyre_width = 0.340
+
+[units.rear_axle]
+position = 4.226
+track = 1.564
+tyre_width = 0.513
+
+[[sources]]
+document = "CASE, 580N Series 2, folleto CCEEO296 (07/2023)"
+locator = "p. 3, Cucharón – cargadora: 2.392 mm (93\") de uso general con lámina atornillada y 2.382 mm con dientes atornillados; p. 4, D. Longitud total con balde delantero en el suelo, con brazo de penetración estándar, 7.119 mm, y P. Distancia entre ejes 2.146 mm; p. 5, N. Distancia entre el centro de giro y el eje trasero 1.115 mm; p. 7, L. Alcance desde el centro del eje delantero – cuchara apoyada en el suelo 2.080 mm"
+variant = { OtherMarket = "Latinoamérica" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Láminas de dimensiones de CASE: tracción 4×4, neumáticos traseros 19,5L × 24, cucharón delantero de uso general de 93″, brazo de penetración estándar y eje delantero estándar con neumáticos 12 × 16,5 (las cotas con un asterisco). Largo total con el cucharón apoyado en el suelo 7,119 m y batalla 2,146 m. Voladizo delantero: el alcance desde el centro del eje delantero hasta el filo del cucharón apoyado, 2,080 m. Voladizo trasero, hasta la retroexcavadora plegada: 7,119 − 2,146 − 2,080 = 2,893 m; el centro de giro de la pluma queda a 1,115 m detrás del eje trasero. Ancho: el del cucharón de 93″ con lámina atornillada, 2,392 m, el mayor de sus dos filos intercambiables (con dientes atornillados mide 2,382 m). La ficha no dice con cuál de los dos filos midió el largo."
+
+[[sources]]
+document = "CASE, 580N Series 2, folleto CCEEO296 (07/2023)"
+locator = "p. 4, Anchura total para transporte (medida en los neumáticos traseros) 2.077 mm; p. 8, Neumáticos y ruedas: delanteros 12 x 16,5 (solo eje delantero estándar) y traseros 19,5L x 24"
+variant = { OtherMarket = "Latinoamérica" }
+fields = ["rear_axle.track"]
+derived = "La vía trasera sale del ancho sobre los neumáticos traseros de esta ficha, 2,077 m, menos el ancho del neumático trasero, 0,513 m (fuente siguiente): 2,077 − 0,513 = 1,564 m. La 580N de Norteamérica imprime una vía trasera de 61,2 in = 1,554 m y un ancho sobre esos neumáticos de 81,4 in = 2,068 m: con su vía, el borde exterior de las ruedas traseras quedaría por dentro del ancho de esta ficha, el mayor."
+
+[[sources]]
+document = "CASE · 580N Backhoe Loader (Tier 4 Final), especificaciones, Form No. CCE202012580N (2020)"
+locator = "p. 4, Dimensions: Front wheel tread 12.0 L x 16.5 67.7 in (1.72 m); Width over tires 12.0 L x 16.5 81.1 in (2.06 m); Rear wheel tread 19.5 L x 24.0 61.2 in (1.55 m); Width over tires 19.5 L x 24.0 81.4 in (2.07 m); O. Wheelbase 4WD 84.5 in (2.15 m)"
+variant = { OtherMarket = "Norteamérica" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.tyre_width"]
+derived = "La ficha de la 580N Series 2 no publica la vía delantera ni el ancho de sus neumáticos: se toman de la 580N de Norteamérica, de la misma batalla (84,5 in = 2,146 m) y casi el mismo ancho sobre los neumáticos traseros 19,5L × 24 (81,4 in = 2,068 m, frente a 2,077 m), con el eje 4×4 de neumáticos 12,0 L × 16,5. Vía delantera: 67,7 in = 1,720 m. Ancho de cada neumático, el ancho sobre los neumáticos menos la vía: delantero (81,1 − 67,7) in = 13,4 in = 0,340 m y trasero (81,4 − 61,2) in = 20,2 in = 0,513 m, más que sus secciones nominales de 12″ (0,305 m) y 19,5″ (0,495 m). Con el radio de giro puesto en el neumático delantero exterior, una vía menor deja el eje trasero más lejos del centro de giro: el lado seguro."
+
+[[sources]]
+document = "CASE, 580N Series 2, folleto CCEEO296 (07/2023)"
+locator = "p. 8, Radio de giro, 4x4 con tracción aplicada, neumáticos delanteros 12 x 16,5 / 12,5 x 18: freno aplicado 3.800 / 4.350 mm; freno no aplicado 4.250 / 4.500 mm; 4x4 con tracción no aplicada: freno aplicado 3.450 / 3.850 mm, freno no aplicado 3.825 / 4.000 mm; p. 2, Eje delantero 4x4: Standard (disponible solo en la versión 580N series 2) / HD; CASE, 580N Series 2, folleto en inglés CCEIO163 (10/2023), p. 7, Heavy-duty front axle: el eje 4x4 HD con neumáticos 12.5/80x18 es de serie en la 580N Series 2 y el eje Standard con neumáticos 12x16.5, opcional"
+variant = { OtherMarket = "Latinoamérica" }
+fields = ["max_steer"]
+derived = "Se toma el radio con la tracción 4×4 aplicada y sin freno, el mayor de los sin freno. CASE lo da para sus dos ejes delanteros: 4,250 m con el eje estándar (neumáticos 12 × 16,5), el de las cotas de este perfil, y 4,500 m con el eje HD (12,5/80 × 18), que el folleto da de serie. Para que el perfil no gire más cerrado que la máquina con ninguno de los dos ejes, se usa 4,500 m. La ficha no dice en qué punto del neumático lo mide: se lee en el centro del neumático delantero exterior, la lectura que abre más el giro. Centro del neumático exterior a sqrt(4,500² − 2,146²) = 3,9553 m del centro de giro, a lo largo del eje trasero. Radio del centro del eje trasero: 3,9553 − 1,720 / 2 = 3,0953 m. Dirección equivalente a baja velocidad: δ = atan(2,146 / 3,0953) = 0,6062159 rad, redondeado hacia abajo a 0,606215 rad (34,73°), que abre el giro. El borde exterior del neumático pasa a 4,6501 m y la esquina exterior del cucharón a 6,023 m. Con el eje estándar la máquina real gira más cerrado: su eje trasero pasa a 2,808 m del centro de giro, o a 2,656 m si los 4,250 m se miden en el borde del neumático."

@@ -1,0 +1,23 @@
+# Bobcat S650 (folleto B-1963): ficha de forma del minicargador, con brazos de elevación vertical, cucharón estándar de 1,880 m y cabina ROPS/FOPS.
+vehicles = ["ficha-minicargador-bobcat-s650"]
+style = "minicargador"
+
+[colors]
+# Blanco Bobcat en brazos, torres, panel frontal y compartimento trasero.
+paint = [238, 239, 240]
+paint_note = "color de catálogo del modelo: blanco Bobcat con portalón y llantas en naranja Bobcat (la librea), ambos en tonos suaves"
+# Naranja Bobcat suavizado: portalón trasero, llantas y franjas.
+livery = [228, 124, 76]
+# Gris oscuro (no negro) para cabina, chasis, neumáticos y parachoques.
+trim = [58, 62, 68]
+# Vidrio claro de la puerta frontal, ventana trasera, lucarna y fondo de las rejillas.
+glass = [172, 192, 206]
+# Vástagos de los cilindros, pasadores y tuercas de rueda.
+chrome = [214, 218, 222]
+# Focos de trabajo y segmento blanco de los pilotos.
+headlamp = [236, 240, 244]
+# Pilotos traseros.
+taillamp = [196, 70, 64]
+
+[minicargador]
+lift_path = "vertical"

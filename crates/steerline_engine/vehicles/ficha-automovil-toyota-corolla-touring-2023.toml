@@ -1,0 +1,57 @@
+id = "ficha-automovil-toyota-corolla-touring-2023"
+name = "Toyota Corolla Touring Sports 2023 · aro 16 (Reino Unido)"
+class = "Automóvil"
+max_steer = 0.6331014319202697
+silueta = "auto"
+
+[[units]]
+length = 4.650000
+width = 1.790000
+height = { metres = 1.435, basis = "published", document = "Toyota (GB) PLC, Toyota Corolla Technical Specifications, edición 230120M (enero de 2023)", locator = "p. 3, «Exterior dimensions», «Overall height (mm)», Touring Sports estándar: 1435" }
+front_overhang = 0.935000
+rear_overhang = 1.015000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.935000
+track = 1.530000
+tyre_width = 0.205000
+
+[units.rear_axle]
+position = 3.635000
+track = 1.544000
+tyre_width = 0.205000
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Corolla Technical Specifications, edición 230120M (enero de 2023)"
+locator = "p. 3, «Exterior dimensions», columna Touring Sports: «Overall length (mm)» 4650 y «Overall width (mm)» 1790; p. 4, columna Touring Sports: «Wheelbase (mm)» 2700, «Front track (mm)» y «Rear track (mm)», 16in wheel, 1530 y 1544, y «Front overhang (mm)» 935"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track"]
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Corolla Technical Specifications, edición 250305 (marzo de 2025)"
+locator = "p. 3, «Exterior dimensions», columna Touring Sports: «Rear overhang (mm)» 1015"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["rear_overhang"]
+derived = "La edición de enero de 2023 (230120M, p. 4) imprime 1018 mm, que no cuadra con su propio largo total: 935 + 2700 + 1018 = 4653 mm, no los 4650 mm que imprime. Las ediciones de 2025 (250305) y de 2026 (260120) imprimen 1015 mm, que sí cuadra: 935 + 2700 + 1015 = 4650 mm. Se toma 1,015 m."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Corolla Technical Specifications, edición 230120M (enero de 2023)"
+locator = "p. 4, «Wheels & tyres», «Tyres», 16in wheel: 205/55R16 91V"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 205/55R16: 205 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Corolla Technical Specifications, edición 230120M (enero de 2023)"
+locator = "p. 3, «Steering»: radio de rueda 5,2 m («Min. turning radius – tyre», 16in wheel: 5.2; «Min. turning radius – body», 16in wheel: 5.6)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 5,2 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,2 m, L = 2,7 m, d = vía / 2 = 1,53 / 2 = 0,765 m. Resultado: 36,274040 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota Corolla Technical Specifications, edición 230120M (enero de 2023)"
+locator = "p. 3, «Exterior dimensions», columna Touring Sports"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

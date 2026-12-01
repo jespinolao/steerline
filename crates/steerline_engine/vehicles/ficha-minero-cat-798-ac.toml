@@ -1,0 +1,58 @@
+id = "ficha-minero-cat-798-ac"
+name = "Cat 798 AC · estándar con deflectores (Indonesia)"
+class = "Camión minero"
+max_steer = 0.5355403974952520
+silueta = "camion"
+
+[[units]]
+length = 15.679
+width = 10.103
+height = { metres = 7.928, basis = "published", document = "Caterpillar · 798 AC Mining Truck, Technical Specifications, AEXQ3749-01 (02-2025)", locator = "p. 4, Dimensions: 13 Front Canopy Height – Empty 7928 mm" }
+front_overhang = 4.107
+rear_overhang = 4.898
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 4.107
+track = 7.028
+tyre_width = 1.495
+
+[units.rear_axle]
+position = 10.781
+track = 5.943
+tyre_width = 3.283
+
+[[sources]]
+document = "Caterpillar · 798 AC Mining Truck, Technical Specifications, AEXQ3749-01 (02-2025)"
+locator = "p. 4, Dimensions: 2 Overall Length 15 679 mm; 3 Wheelbase 6674 mm; 4 Rear Axle to Tail 4898 mm; 8 Centerline Front Tire Width 7028 mm; 10 Overall Canopy Width (with rock deflectors) 10 103 mm; 15 Centerline Rear Dual Tire Width 5943 mm"
+variant = { OtherMarket = "Indonesia" }
+fields = ["length", "width", "wheelbase", "rear_overhang", "steer_axle.track", "rear_axle.track", "corner_chamfer"]
+derived = "Ancho de canopy con deflectores de roca (10,103 m). Se modela el rectángulo exterior. Trocha delantera de 7,028 m y trocha trasera de 5,943 m. Batalla de 6,674 m y distancia del centro del eje trasero al extremo de la cola de 4,898 m."
+
+[[sources]]
+document = "Caterpillar · 798 AC Mining Truck, Technical Specifications, AEXQ3749-01 (02-2025)"
+locator = "p. 4, Dimensions: 2 Overall Length 15 679 mm, 3 Wheelbase 6674 mm y 4 Rear Axle to Tail 4898 mm"
+variant = { OtherMarket = "Indonesia" }
+fields = ["front_overhang"]
+derived = "Voladizo delantero = largo total (15,679 m) − batalla (6,674 m) − eje trasero a cola (4,898 m) = 4,107 m."
+
+[[sources]]
+document = "Caterpillar · 798 AC Mining Truck, Technical Specifications, AEXQ3749-01 (02-2025)"
+locator = "p. 4, Dimensions: 15 Centerline Rear Dual Tire Width 5943 mm y 16 Overall Tire Width – Empty 9226 mm; p. 2, Tires and Rims: 59/80 R63"
+variant = { OtherMarket = "Indonesia" }
+fields = ["steer_axle.tyre_width", "rear_axle.tyre_width"]
+derived = "Neumáticos 59/80R63. Huella equivalente del par de ruedas gemelas traseras por lado = ancho exterior de neumáticos traseros (9,226 m) − trocha trasera (5,943 m) = 3,283 m. Ancho de sección delantera de 1,495 m."
+
+[[sources]]
+document = "Michelin · Earthmover Solutions, Data & Advice, 2026 Edition"
+locator = "p. 204, 63″: XDR2 S 59/80R63: Section width 1495 mm, Outer diameter 4029 mm"
+variant = { OtherMarket = "Indonesia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Sección de 1,495 m y diámetro exterior de 4,029 m según catálogo técnico de Michelin para neumático 59/80R63."
+
+[[sources]]
+document = "Caterpillar · 798 AC Mining Truck, Technical Specifications, AEXQ3749-01 (02-2025)"
+locator = "p. 3, Steering: Steer Angle 39 degrees y Turning Diameter (ISO 7457:1997) 32.4 m (diámetro delantero 32,4 m)"
+variant = { OtherMarket = "Indonesia" }
+fields = ["max_steer"]
+derived = "Dato de catálogo: diámetro de giro delantero de 32,4 m según ISO 7457:1997 (radio 16,2 m). Esa norma mide el diámetro de giro al centro de la huella del neumático exterior, no a su borde. Radio del eje trasero: sqrt(16,2² − 6,674²) − 7,028 / 2 = 11,2473592 m. Dirección equivalente a baja velocidad: δ = atan(6,674 / 11,2473592) = 0,53554040 rad (30,6842 grados). El borde exterior de ese neumático pasa a 16,8839 m del centro de giro. La ficha también indica 39 grados nominales."

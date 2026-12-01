@@ -1,0 +1,51 @@
+id = "ficha-retroexcavadora-deere-310sl"
+name = "John Deere 310SL · MFWD (Internacional)"
+class = "Retroexcavadora"
+max_steer = 0.707159
+silueta = "camion"
+
+[[units]]
+length = 7.280
+width = 2.200
+height = { metres = 3.480, basis = "published", document = "John Deere · L-Series Backhoes 310L / 310SL / 410L, ficha global en inglés DKALBHLAP_EN (04-20-21)", locator = "p. 20, O Transport Height 3.48 m (11 ft. 5 in.), With Standard Backhoe" }
+front_overhang = 1.960
+rear_overhang = 3.130
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.960
+track = 1.617
+tyre_width = 0.318
+
+[units.rear_axle]
+position = 4.150
+track = 1.705
+tyre_width = 0.495
+
+[[sources]]
+document = "John Deere · L-Series Backhoes 310L / 310SL / 410L, ficha global en inglés DKALBHLAP_EN (04-20-21)"
+locator = "p. 20, Overall Dimensions: B Overall Length, Transport 7.28 m; C Width Over Tires 2.20 m; E Length From Axle to Axle, MFWD Axle 2.19 m; K Stabilizer Width, Transport 2.18 m; p. 21, Loader Dimensions and Performance, Heavy-duty 0.86 m3: Width 2184 mm; V Length From Front Axle Centerline to Bucket Cutting Edge 1.96 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Ficha global de Deere; la de Norteamérica (DKALBHL, 03-30-21, motor Final Tier 4) da las mismas cotas y el mismo giro. Postura de la lámina de dimensiones: balde cargador apoyado en el suelo, retroexcavadora estándar plegada para el transporte y estabilizadores recogidos. Largo 7,280 m (B) y batalla con eje delantero MFWD 2,190 m (E). Voladizo delantero: del centro del eje delantero a la cuchilla del balde reforzado de 0,86 m³, 1,960 m (V). Voladizo trasero, hasta la retroexcavadora plegada: 7,280 − 2,190 − 1,960 = 3,130 m. Ancho: 2,200 m sobre los neumáticos traseros (C), que cubre el balde de 2,184 m y los estabilizadores recogidos (2,18 m, K). Con los baldes de 1,00 m³ (2,337 m de ancho) o con el de labio largo (V = 2,10 m) la máquina es más ancha o más larga que este perfil. Rectángulo sin esquinas biseladas."
+
+[[sources]]
+document = "John Deere · L-Series Backhoes 310L / 310SL / 410L, ficha global en inglés DKALBHLAP_EN (04-20-21)"
+locator = "p. 19, Tires/Wheels, With MFWD: 12.5/80-18 R4 (10) delanteros y 19.5L-24 R4 (12) traseros; p. 20, C Width Over Tires 2.20 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Neumáticos delanteros 12,5/80-18 (sección nominal de 12,5″ = 0,318 m; diámetro 0,966 m) y traseros 19,5L-24 (sección de 19,5″ = 0,495 m; diámetro 1,314 m). La vía trasera sale del ancho sobre los neumáticos (C): 2,200 − 0,495 = 1,705 m."
+
+[[sources]]
+document = "John Deere · L-Series Backhoes 310L / 310SL / 410L, ficha global en inglés DKALBHLAP_EN (04-20-21)"
+locator = "p. 18, Steering (ISO 5010), Axle MFWD: Curb-Turning Radius, Without Brakes 4.02 m; Bucket-Clearance Circle, Without Brakes 10.81 m; p. 21, Heavy-duty 0.86 m3: Width 2184 mm y V 1.96 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track"]
+derived = "Deere no publica la vía delantera. Se toma la que hace concordar sus dos cifras de giro sin freno si el radio entre soleras de 4,02 m se mide en el flanco del neumático delantero exterior y el diámetro libre de 10,81 m en la esquina del balde de 2,184 m, 1,960 m delante del eje (cota V): centro del eje trasero a √(5,405² − 4,150²) − 1,092 = 2,3709 m del centro de giro, centro del neumático a 4,020 − 0,159 = 3,861 m y vía 2 × (√(3,861² − 2,190²) − 2,3709) = 1,6179 m, redondeada hacia abajo a 1,617 m. Con el radio en el centro del neumático, como lo usa este perfil, una vía menor deja el eje trasero más lejos del centro de giro: el lado seguro."
+
+[[sources]]
+document = "John Deere · L-Series Backhoes 310L / 310SL / 410L, ficha global en inglés DKALBHLAP_EN (04-20-21)"
+locator = "p. 18, Steering (ISO 5010), Axle MFWD / Non-Powered Front: Curb-Turning Radius, With Brakes 3.52 m / 3.56 m, Without Brakes 4.02 m / 4.17 m; Bucket-Clearance Circle, With Brakes 10.05 m / 10.22 m, Without Brakes 10.81 m / 11.13 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Se toman las cifras del eje MFWD sin freno, el giro de la dirección sola: radio entre soleras de 4,02 m y diámetro libre del balde de 10,81 m (radio 5,405 m). La ficha no dice en qué punto del neumático mide el radio: se lee en el centro del neumático delantero exterior, la lectura que abre más el giro. Centro del neumático a √(4,020² − 2,190²) = 3,3711 m del centro de giro, a lo largo del eje trasero; centro del eje trasero a 3,3711 − 1,617 / 2 = 2,5626 m. Dirección equivalente a baja velocidad: δ = atan(2,190 / 2,5626) = 0,7071594 rad, redondeado hacia abajo a 0,707159 rad (40,52°), que abre el giro. El flanco del neumático pasa a 4,154 m y la esquina del balde a 5,535 m, por fuera del radio libre publicado. Con freno (3,52 m y 10,05 m) la máquina gira más cerrado: el perfil no frena ruedas. Con el eje delantero no motriz, de batalla 2,16 m, Deere publica 4,17 m y 11,13 m: gira más abierto y no es este perfil."

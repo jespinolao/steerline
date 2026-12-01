@@ -1,0 +1,239 @@
+# Toyota Land Cruiser 48V Invincible 2026 (serie 250): ficha de forma del
+# modelo 3D. x en fracciones del largo desde el frente, z en fracciones de la
+# altura total, t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-suv-toyota-land-cruiser-48v-2026"]
+style = "suv"
+doors = 4
+
+[colors]
+# Tonos claros y poco saturados (vista sombreada con aristas negras).
+paint = [208, 196, 168]
+paint_note = "color de catálogo del modelo: Sand (arena metalizado, lista de precios de Toyota Reino Unido 2026), en un tono claro y suave"
+trim = [84, 86, 90]
+glass = [172, 190, 204]
+chrome = [190, 194, 198]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[profile]
+upper = [
+    [0.0, 0.5168], [0.0061, 0.5199], [0.0106, 0.5271], [0.013, 0.5685], [0.0158, 0.6072],
+    [0.0203, 0.6279], [0.0284, 0.6408], [0.0447, 0.6491], [0.0812, 0.6625], [0.1421, 0.678],
+    [0.203, 0.6873], [0.2538, 0.6925], [0.2843, 0.6951], [0.2985, 0.6987], [0.3147, 0.7261],
+    [0.3452, 0.8], [0.3756, 0.8744], [0.4, 0.9344], [0.4162, 0.9716], [0.4305, 0.9912],
+    [0.4508, 0.999], [0.4873, 1.0], [0.6904, 1.0], [0.9137, 1.0], [0.9239, 0.9995],
+    [0.932, 0.9948], [0.9391, 0.9742], [0.9462, 0.9302], [0.9584, 0.8475], [0.9706, 0.77],
+    [0.9807, 0.6977], [0.9878, 0.6408], [0.9929, 0.584], [0.9965, 0.5323], [1.0, 0.4755],
+]
+lower = [
+    [0.0, 0.2532], [0.0122, 0.2491], [0.0406, 0.245], [0.0914, 0.2408], [0.2437, 0.2388],
+    [0.4873, 0.2367], [0.6904, 0.2367], [0.8731, 0.2367], [0.9543, 0.2336], [1.0, 0.2326],
+]
+shoulder = [
+    [0.0, 0.5013], [0.0203, 0.5426], [0.0812, 0.5788], [0.1624, 0.584], [0.934, 0.584],
+    [0.9848, 0.5478], [1.0, 0.4651],
+]
+belt = [
+    [0.0, 0.509], [0.0061, 0.5116], [0.0106, 0.5168], [0.013, 0.5581], [0.0158, 0.5995],
+    [0.0203, 0.6202], [0.0284, 0.6315], [0.0447, 0.6388], [0.0812, 0.6522], [0.1421, 0.6677],
+    [0.203, 0.677], [0.2538, 0.6822], [0.2802, 0.6832], [0.2964, 0.6744], [0.3107, 0.6636],
+    [0.3249, 0.6594], [0.3655, 0.6594], [0.599, 0.6594], [0.6254, 0.662], [0.6497, 0.6734],
+    [0.6721, 0.6894], [0.6904, 0.6977], [0.7107, 0.7003], [0.8934, 0.7003], [0.934, 0.6997],
+    [0.9746, 0.6987], [1.0, 0.4651],
+]
+rail = [
+    [0.3157, 0.6625], [0.3249, 0.6832], [0.333, 0.708], [0.3462, 0.7426], [0.3594, 0.7804],
+    [0.3736, 0.8165], [0.3868, 0.8486], [0.4, 0.8786], [0.4132, 0.9121], [0.4264, 0.9432],
+    [0.4406, 0.9664], [0.4589, 0.9788], [0.4873, 0.9819], [0.6904, 0.9819], [0.8934, 0.9819],
+    [0.9178, 0.9798], [0.9299, 0.9742], [0.9391, 0.9612], [0.9462, 0.9199], [0.9584, 0.8372],
+    [0.9706, 0.7597], [0.9766, 0.7158],
+]
+
+[plan]
+belt = [
+    [0.0, 0.9534], [0.0102, 0.9417], [0.0305, 0.9641], [0.0812, 0.9608], [0.1624, 0.9399],
+    [0.2437, 0.9556], [0.2944, 0.9684], [0.3249, 0.9733], [0.4873, 0.9753], [0.6904, 0.9597],
+    [0.8528, 0.9418], [0.934, 0.9543], [0.9746, 0.9423], [1.0, 0.9699],
+]
+rail = [
+    [0.3157, 0.971], [0.3452, 0.9541], [0.3756, 0.9384], [0.4061, 0.9194], [0.4365, 0.9047],
+    [0.467, 0.8983], [0.6904, 0.8839], [0.8731, 0.8716], [0.9137, 0.878], [0.9381, 0.8875],
+    [0.9543, 0.9025], [0.9726, 0.916],
+]
+
+[section]
+rocker = 0.92
+tuck = 0.06
+lower_inset = 0.02
+shoulder_crease = false
+crown = 3.5
+arch = 1.25
+arch_lip = 0.0
+
+[wheels]
+rim = "rayos"
+spokes = 12
+
+[mirror]
+x = 0.3533
+z = 0.6563
+length = 0.0345
+height = 0.1034
+color = "trim"
+
+[spoiler]
+from = 0.9299
+to = 0.9543
+lift = 0.9391
+top = 0.9933
+bottom = 0.9798
+color = "paint"
+
+# Vidrios: con su burlete oscuro de 2 cm, hundidos bajo la superficie. El
+# pilar A queda a distancia constante del borde del techo (ancho parejo);
+# el borde superior es recto, bajo la franja del techo, y la esquina
+# trasera del vidrio de custodia es una curva amplia.
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+band = "side"
+rail_clear = 0.07
+round = 0.04
+frame = 0.02
+side = [[0.2944, 0.5685], [0.2944, 0.9225], [0.467, 0.9225], [0.6294, 0.9225], [0.7919, 0.9225], [0.8386, 0.9173], [0.8579, 0.9018], [0.8701, 0.8682], [0.8768, 0.8217], [0.88, 0.7649], [0.881, 0.7028], [0.8812, 0.6202], [0.731, 0.5426]]
+
+# Pilares negros de ancho constante; arriba llegan al marco del vidrio.
+[[regions]]
+name = "pilar B"
+color = "trim"
+band = "side"
+sharp = true
+rail_clear = 0.096
+side = [[0.536, 0.5685], [0.5574, 0.5685], [0.5594, 1.0336], [0.5381, 1.0336]]
+
+# Pilar negro entre la puerta trasera y el vidrio de custodia.
+[[regions]]
+name = "pilar C"
+color = "trim"
+band = "side"
+sharp = true
+rail_clear = 0.096
+side = [[0.6792, 0.5685], [0.7228, 0.5685], [0.7249, 1.0336], [0.6812, 1.0336]]
+
+# Base negra del espejo en la esquina delantera de la puerta, bajo la
+# cintura: une la carcasa con la puerta.
+[[regions]]
+name = "base del espejo"
+color = "trim"
+sharp = true
+side = [[0.3523, 0.615], [0.3858, 0.615], [0.3787, 0.6822], [0.3604, 0.6822]]
+
+# Rejilla negra entre el capó y el parabrisas.
+[[regions]]
+name = "torpedo"
+color = "trim"
+band = "top"
+sharp = true
+side = [[0.2802, 0.6615], [0.3046, 0.8786], [0.3178, 0.8786], [0.3178, 0.6398]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+x = [0.2995, 0.4102]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+band = "top"
+rail_clear = 0.18
+round = 0.04
+frame = 0.02
+x = [0.9405, 0.9807]
+
+# Frente: banda de faros y parrilla, retrasada sobre el parachoques.
+[[regions]]
+name = "banda de faros"
+color = "trim"
+sharp = true
+x = [0.0, 0.0325]
+front = [[-0.101, 0.523], [1.1111, 0.523], [1.1111, 0.616], [-0.101, 0.616]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+sharp = true
+x = [0.0, 0.0305]
+front = [[0.6364, 0.5349], [1.1111, 0.5349], [1.1111, 0.6036], [0.6364, 0.6036]]
+
+# Plástico negro de los bajos: parachoques delantero bajo las esquinas
+# del color de la carrocería, pasos de rueda trapezoidales, zócalo y
+# parachoques trasero, en una sola pieza.
+[[regions]]
+name = "revestimiento inferior"
+color = "trim"
+sharp = true
+side = [[-0.0203, 0.4083], [0.0, 0.4083], [0.067, 0.4444], [0.0954, 0.5452], [0.1178, 0.5643], [0.2579, 0.5643], [0.2782, 0.5452], [0.3025, 0.3127], [0.6599, 0.3127], [0.6843, 0.509], [0.7046, 0.5266], [0.8325, 0.5266], [0.8528, 0.509], [0.8772, 0.4341], [0.9421, 0.4341], [0.9543, 0.3928], [1.0355, 0.3928], [1.0355, 0.1034], [-0.0203, 0.1034]]
+
+[[regions]]
+name = "centro del parachoques"
+color = "trim"
+sharp = true
+x = [0.0, 0.0122]
+front = [[-0.101, 0.155], [0.6061, 0.155], [0.6061, 0.5271], [-0.101, 0.5271]]
+
+[[regions]]
+name = "protector delantero"
+color = "chrome"
+sharp = true
+x = [0.0, 0.0122]
+front = [[-0.101, 0.2274], [0.5657, 0.2274], [0.6061, 0.292], [-0.101, 0.292]]
+
+[[regions]]
+name = "protector trasero"
+color = "chrome"
+sharp = true
+x = [0.9746, 1.0]
+rear = [[-0.101, 0.2429], [0.5051, 0.2429], [0.5051, 0.2791], [-0.101, 0.2791]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+rear = [[0.7879, 0.4625], [1.1111, 0.4625], [1.1111, 0.6253], [0.7879, 0.6253]]
+side = [[0.9523, 0.4625], [1.0152, 0.4625], [1.0152, 0.6253], [0.9523, 0.6253]]
+
+# Manillas negras en cápsula.
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.4822, 0.5953], [0.4796, 0.5926], [0.4785, 0.5858], [0.4796, 0.579], [0.4822, 0.5762], [0.5005, 0.5762], [0.5188, 0.5762], [0.5214, 0.579], [0.5225, 0.5858], [0.5214, 0.5926], [0.5188, 0.5953], [0.5005, 0.5953]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+side = [[0.6731, 0.5917], [0.6704, 0.5889], [0.6693, 0.5822], [0.6704, 0.5754], [0.6731, 0.5726], [0.6914, 0.5726], [0.7096, 0.5726], [0.7123, 0.5754], [0.7134, 0.5822], [0.7123, 0.5889], [0.7096, 0.5917], [0.6914, 0.5917]]
+
+# Costuras: piezas sin color, solo su línea (puertas y capó). Los
+# cierres de las puertas bajan hasta el zócalo.
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+side = [[0.3157, 0.0], [0.536, 0.0], [0.5371, 0.8786], [0.3178, 0.8786]]
+
+[[regions]]
+name = "costado trasero"
+band = "lower"
+sharp = true
+side = [[0.7371, 0.0], [1.0355, 0.0], [1.0355, 0.8786], [0.735, 0.8786]]
+
+[[regions]]
+name = "capó"
+sharp = true
+side = [[-0.0203, 0.616], [0.0325, 0.616], [0.067, 0.6382], [0.2171, 0.6574], [0.2802, 0.6615], [0.3046, 0.8786], [-0.0203, 0.8786]]

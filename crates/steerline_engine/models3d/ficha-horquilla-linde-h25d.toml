@@ -1,0 +1,26 @@
+# Linde H25 D (Serie 1202): ficha de forma del modelo 3D. El generador propio
+# (`model_3d/horquilla.rs`) sigue la vista lateral y la planta acotadas de la
+# ficha de Linde: horquillas de 1,000 m bajadas, mástil con su cabezal (h1),
+# cilindros de inclinación sobre el techo, techo protector de tubo curvado
+# (h6) que baja en dos montantes al contrapeso y carrocería roja con el
+# contrapeso redondeado en planta.
+vehicles = ["ficha-horquilla-linde-h25d"]
+style = "horquilla"
+
+[colors]
+paint = [204, 96, 88]
+paint_note = "color de catálogo del modelo: rojo Linde, en un rojo claro y suave"
+# Gris antracita del mástil, el techo protector, el capó, el bastidor y los
+# neumáticos, más claro que el negro para que se lean las aristas.
+trim = [74, 78, 84]
+# Pantalla del tablero.
+glass = [170, 192, 208]
+# Vástagos, peldaño, molduras, tuercas y bulón del enganche.
+chrome = [206, 210, 215]
+# Focos de trabajo delanteros.
+headlamp = [244, 246, 248]
+# Pilotos traseros redondos.
+taillamp = [204, 62, 60]
+
+[horquilla]
+fork_length = 1.000

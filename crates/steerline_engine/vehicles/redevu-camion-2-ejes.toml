@@ -1,0 +1,61 @@
+# Camión de 2 ejes 9,15 m (REDEVU): vehículo de diseño de la lámina 2.02.402D de REDEVU (2009).
+# vehículo de diseño SU de AASHTO 2001, métrico. Radios de la lámina: rueda delantera exterior 12,62 m,
+# parachoque exterior 13,28 m, línea interior 8,63 m.
+id = "redevu-camion-2-ejes"
+name = "Camión de 2 ejes 9,15 m (REDEVU)"
+class = "camión de 2 ejes"
+# atan(6.1 / (sqrt(12.62² - 6.1²) - 1.2200)) = 31.827°
+max_steer = 0.555491659135437
+silueta = "camion"
+
+[[units]]
+length = 9.150
+width = 2.440
+height = { metres = 4.11, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 4.ª edición (2001)", locator = "Exhibit 2-1 «Design Vehicle Dimensions» (métrico), columna Overall Height, fila SU: 3,4–4,1 m; es el vehículo de diseño de la lámina 2.02.402D del Manual de Vialidad Urbana REDEVU (MINVU, edición 2009), que no acota el alto", derived = "La edición 2001 da un rango de 3,4 a 4,1 m y la de 2018, de 3,35 a 4,11 m para el SU-9 (Tabla 2-4b, p. 2-57); se toma el mayor extremo, 4,11 m (lado seguro)." }
+front_overhang = 1.220
+rear_overhang = 1.830
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.220
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.320
+track = 2.140
+tyre_width = 0.30
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402D, p. 32: ancho 2,44 m, largo 9,15 m, voladizo delantero 1,22 m, entre ejes 6,10 m; vehículo de diseño SU de AASHTO 2001, métrico"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase"]
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402D, p. 32"
+variant = "Standard"
+fields = ["rear_overhang"]
+derived = "Largo − voladizo delantero − entre ejes = 9,15 − 1,22 − 6,10 = 1,830 m"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402D, p. 32: ancho 2,44 m; la lámina no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la lámina no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,44 − 0,30 = 2,140 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402D, p. 32; radio mínimo de la rueda delantera exterior 12,62 m (rótulo «12,62 min» sobre la trayectoria de las ruedas delanteras)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina no da el ángulo de dirección. Se deriva de su radio mínimo de la rueda delantera exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 12,62 m, L = 6,10 m (entre ejes) y d = 1,220 m (del centro del eje al borde exterior del neumático, en el costado de la carrocería), que da 31,827°"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402D, p. 32: la lámina dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la lámina; es la forma más ancha de la carrocería"

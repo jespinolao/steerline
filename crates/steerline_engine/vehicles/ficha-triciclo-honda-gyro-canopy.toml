@@ -1,0 +1,51 @@
+id = "ficha-triciclo-honda-gyro-canopy"
+name = "Honda Gyro Canopy · 2BH-TA03 (Japón)"
+class = "Triciclo de reparto"
+max_steer = 0.782423145843429
+silueta = "auto"
+
+[[units]]
+length = 1.895
+width = 0.660
+height = { metres = 1.690, basis = "published", document = "Honda · Gyro Canopy (2BH-TA03, julio de 2022)", locator = "hoja de especificaciones principales de Honda, p. 1: alto total 1,690 m (canto superior del techo)" }
+front_overhang = 0.253
+rear_overhang = 0.232
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.253
+track = 0.0
+tyre_width = 0.100
+
+[units.rear_axle]
+position = 1.663
+track = 0.495
+tyre_width = 0.130
+
+[[sources]]
+document = "Honda · Gyro Canopy (2BH-TA03, julio de 2022)"
+locator = "hoja de especificaciones principales de Honda, p. 1 (los mismos valores en el catálogo Gyro Canopy y Gyro X de Honda de abril de 2025, p. 8)"
+variant = { OtherMarket = "Japón" }
+fields = ["length", "width", "wheelbase", "corner_chamfer"]
+derived = "Triciclo de reparto código 2BH-TA03: largo total 1,895 m, ancho total 0,660 m, alto total 1,690 m y distancia entre ejes 1,410 m (suma de voladizos 0,485 m), valores de la solicitud de certificación de tipo japonesa; el despeje de 0,085 m y la altura de asiento de 0,700 m son datos de Honda. El ancho de 0,660 m es el de la carrocería trasera sobre las dos ruedas: los espejos, que abren más de 0,7 m, quedan fuera, como en los demás vehículos. La planta de cálculo es un rectángulo (chaflán 0) que contiene toda la planta salvo los espejos."
+
+[[sources]]
+document = "Honda, nota de prensa del 22-08-2017 sobre la Gyro X y la Gyro Canopy, foto lateral de la Gyro Canopy"
+locator = "foto lateral de la Gyro Canopy del mismo tipo: el frente es la banda del neumático delantero y la cola, el borde de la plataforma de carga; largo total 1,895 m y distancia entre ejes 1,410 m de la hoja de especificaciones principales, p. 1"
+variant = { OtherMarket = "Japón" }
+fields = ["front_overhang", "rear_overhang"]
+derived = "En la foto lateral de prensa de Honda el frente es la banda del neumático delantero (el pico del guardabarros queda unos 5 cm detrás y el carenado, unos 21 cm) y la cola, el borde de la plataforma de carga de serie, con la barra de luces debajo. El voladizo delantero es el radio nominal del neumático 100/100-12, 0,3048 / 2 + 0,100 = 0,2524 m, redondeado hacia arriba a 0,253 m, y el trasero es el resto de los 0,485 m: 0,485 − 0,253 = 0,232 m."
+
+[[sources]]
+document = "Honda · Gyro Canopy (2BH-TA03, julio de 2022)"
+locator = "hoja de especificaciones principales de Honda, p. 1: trocha 495 mm (la de las ruedas traseras) y neumáticos 100/100-12 62J (del.) y 130/70-8 42L (tras.)"
+variant = { OtherMarket = "Japón" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Tres ruedas: una delantera directriz en el plano medio longitudinal (trocha 0 m), con neumático de 0,100 m de sección en llanta de 12 pulgadas (diámetro exterior nominal 0,505 m), y dos traseras en un eje con diferencial y sin dirección, con neumáticos de 0,130 m de sección en llantas de 8 pulgadas (diámetro exterior nominal 0,385 m), separadas por la trocha publicada de 0,495 m entre centros."
+
+[[sources]]
+document = "Honda · Gyro Canopy (2BH-TA03, julio de 2022)"
+locator = "hoja de especificaciones principales de Honda, p. 1: radio mínimo de giro 2,0 m (valor de la solicitud de certificación de tipo); NALTEC, método de ensayo TRIAS 06-001-01, apartados 2.1, 3.1 y 4.3"
+variant = { OtherMarket = "Japón" }
+fields = ["max_steer"]
+derived = "La hoja de Honda da el radio mínimo de 2,0 m como valor de la solicitud de certificación de tipo japonesa. El ensayo japonés del radio mínimo (TRIAS 06-001-01) mide un vehículo de tres o más ruedas con el conductor a bordo, a paso lento y con la dirección a tope, en el centro de la huella del neumático que queda más afuera, y redondea el radio hacia arriba a la décima de metro: el radio real no pasa de 2,0 m. En el Gyro Canopy ese neumático es el delantero: su centro pasa a 2,0 m y el del trasero exterior, a 1,666 m. Es también la lectura que da el giro más amplio: medido en el borde exterior del neumático daría 45,86° y en la esquina delantera del contorno, 61,02°. Con una sola rueda delantera y 1,410 m entre ejes, el ángulo equivalente es asin(1,410 / 2,0) = 0,78242315 rad (44,8295°): el centro de la rueda delantera recorre 2,0 m, su borde exterior 2,036 m y el centro del eje trasero 1,418 m. Honda no publica el giro del manubrio. El cálculo queda del lado seguro: por fuera, la esquina delantera del contorno de 0,660 m llega a 2,413 m, más afuera que el carenado y los espejos (unos 2,18 y 2,19 m) y que la punta del neumático delantero girado (unos 2,07 m); por dentro, el contorno baja a 1,088 m del centro, más adentro que el borde interior de la rueda trasera (1,106 m)."

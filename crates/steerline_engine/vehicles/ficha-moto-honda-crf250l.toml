@@ -1,0 +1,44 @@
+id = "ficha-moto-honda-crf250l"
+name = "Honda CRF250L · JBK-MD38 (Japón)"
+class = "Motocicleta"
+max_steer = 0.6793158102027015
+silueta = "auto"
+
+[[units]]
+length = 2.195
+width = 0.815
+height = { metres = 1.195, basis = "published", document = "Honda · CRF250L (JBK-MD38, abril de 2012)", locator = "nota de prensa «Honda to Launch the New CRF250L On/Off-Road Model» (13-04-2012), «Specifications»: alto total 1,195 m (borde superior de la careta del faro, sin espejos: plano acotado del Fact Book del CRF250L de Honda (abril de 2012), p. 9)" }
+front_overhang = 0.339
+rear_overhang = 0.411
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.339
+track = 0.0
+tyre_width = 0.076
+
+[units.rear_axle]
+position = 1.784
+track = 0.0
+tyre_width = 0.120
+
+[[sources]]
+document = "Honda · CRF250L (JBK-MD38, abril de 2012)"
+locator = "nota de prensa «Honda to Launch the New CRF250L On/Off-Road Model» (13-04-2012), «Specifications», y el Fact Book del CRF250L de Honda (abril de 2012), p. 21 (especificaciones) y p. 9 (plano acotado)"
+variant = { OtherMarket = "Japón" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Motocicleta de doble propósito código JBK-MD38: largo total 2,195 m, ancho total 0,815 m (extremos del manillar), alto total 1,195 m, despeje al suelo 0,255 m y distancia entre ejes 1,445 m (suma de voladizos 0,750 m). En el plano acotado de la p. 9 el frente es el neumático delantero de 21 pulgadas (el pico del guardabarros queda detrás) y la cola es la punta inferior del portapatente, a 0,411 m del eje trasero medido a la escala de la distancia entre ejes; queda un voladizo delantero de 0,339 m, el radio nominal del neumático delantero. Sin chaflán: el rectángulo de 2,195 × 0,815 m contiene la planta entera."
+
+[[sources]]
+document = "Honda · CRF250L (JBK-MD38, abril de 2012)"
+locator = "nota de prensa «Honda to Launch the New CRF250L On/Off-Road Model» (13-04-2012), «Specifications»: neumáticos 3.00-21 51P y 120/80-18 M/C 62P"
+variant = { OtherMarket = "Japón" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Motocicleta de dos ruedas alineadas sobre el plano medio longitudinal (trocha 0 m en ambos ejes), con neumático delantero de 3,00 pulgadas de sección nominal (0,076 m) en llanta de rayos de 21 pulgadas (diámetro exterior nominal 0,678 m) y neumático trasero de 0,120 m de sección en llanta de 18 pulgadas (diámetro exterior nominal 0,650 m)."
+
+[[sources]]
+document = "Honda · CRF250L (JBK-MD38, abril de 2012)"
+locator = "nota de prensa «Honda to Launch the New CRF250L On/Off-Road Model» (13-04-2012), «Specifications»: radio mínimo de giro 2,3 m; Fact Book del CRF250L de Honda (abril de 2012), p. 9 (lanzamiento 27°35′ y avance 113 mm) y p. 19 (giro de manubrio de 45° por lado); NALTEC, método de ensayo TRIAS 06-001-01, apartados 3.2 y 4.3"
+variant = { OtherMarket = "Japón" }
+fields = ["max_steer"]
+derived = "El ensayo japonés TRIAS 06-001-01 mide el radio mínimo de una motocicleta en el centro de la huella del neumático delantero, con el manubrio a tope y la rueda trasera vertical, y lo redondea hacia arriba a la décima de metro: el radio real no pasa de 2,3 m. Con una sola huella por eje y 1,445 m entre ejes, el ángulo equivalente es asin(1,445 / 2,3) = 0,67931581 rad (38,9219°): el centro de la rueda delantera recorre 2,3 m, su borde exterior 2,330 m y el eje trasero 1,789 m. Es coherente con el tope de 45° sobre un eje de dirección inclinado a 27°35′ con 113 mm de avance, que da en planta 41,7° y unos 2,26 m en la huella delantera, redondeados a 2,3 m. El cálculo queda del lado seguro: por fuera la rueda pasa más ancha que la real y la esquina delantera del contorno de 0,815 m llega a 2,830 m; por dentro el contorno baja a 1,382 m del centro, más adentro que el borde interior de la rueda trasera real (unos 1,59 m)."

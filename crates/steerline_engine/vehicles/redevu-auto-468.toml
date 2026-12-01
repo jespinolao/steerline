@@ -1,0 +1,61 @@
+# Automóvil 4,68 m (REDEVU): vehículo de diseño de la lámina 2.02.402A de REDEVU (2009).
+# vehículo de diseño de automóvil de Nueva Zelanda (90-CAR). Radios de la lámina: rueda delantera exterior 7,55 m,
+# parachoque exterior 7,94 m, línea interior 5,32 m.
+id = "redevu-auto-468"
+name = "Automóvil 4,68 m (REDEVU)"
+class = "automóvil"
+# atan(2.61 / (sqrt(7.55² - 2.61²) - 0.8750)) = 22.798°
+max_steer = 0.39790206455826327
+silueta = "auto"
+
+[[units]]
+length = 4.680
+width = 1.750
+height = { metres = 1.5, basis = "reference", document = "Toyota (GB) PLC, «The All-New Toyota Camry», nota de prensa con especificaciones técnicas (2 de noviembre de 2001)", locator = "Technical Specifications, «DIMENSIONS», «Overall height»: 1500 mm (un solo valor para las versiones 2.4 VVT-i y 3.0 V6)", derived = "La lámina del Manual de Vialidad Urbana REDEVU (MINVU, 2009) para este automóvil no acota el alto. Se toma la altura de un sedán de largo parecido, el Toyota Camry 2002 (1,50 m), mayor que la del automóvil P de AASHTO (1,30 m). Un automóvil más alto, como un SUV, puede pasar de ella: para uno así, use un vehículo propio con su altura." }
+front_overhang = 1.000
+rear_overhang = 1.070
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.000
+track = 1.450
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.610
+track = 1.450
+tyre_width = 0.30
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402A, p. 29: ancho 1,75 m, largo 4,68 m, voladizo delantero 1,00 m, entre ejes 2,61 m; vehículo de diseño de automóvil de Nueva Zelanda (90-CAR)"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase"]
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402A, p. 29"
+variant = "Standard"
+fields = ["rear_overhang"]
+derived = "Largo − voladizo delantero − entre ejes = 4,68 − 1,00 − 2,61 = 1,070 m"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402A, p. 29: ancho 1,75 m; la lámina no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la lámina no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 1,75 − 0,30 = 1,450 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402A, p. 29; radio mínimo de la rueda delantera exterior 7,55 m (rótulo «7,55 min» sobre la trayectoria de las ruedas delanteras)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina no da el ángulo de dirección. Se deriva de su radio mínimo de la rueda delantera exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: el eje trasero gira con radio √(R² − L²) − d y δ = atan(L / (√(R² − L²) − d)), con R = 7,55 m, L = 2,61 m (entre ejes) y d = 0,875 m (del centro del eje al borde exterior del neumático, en el costado de la carrocería), que da 22,798°"
+
+[[sources]]
+document = "MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "lámina 2.02.402A, p. 29: la lámina dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la lámina; es la forma más ancha de la carrocería"

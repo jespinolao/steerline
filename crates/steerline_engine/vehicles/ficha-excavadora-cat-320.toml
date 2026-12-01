@@ -1,0 +1,47 @@
+id = "ficha-excavadora-cat-320"
+name = "Caterpillar 320 · Excavadora hidráulica sobre orugas (Internacional)"
+class = "Excavadora sobre orugas"
+max_steer = 0.992977
+silueta = "camion"
+
+[[units]]
+length = 9.530
+width = 2.980
+height = { metres = 3.160, basis = "published", document = "Caterpillar · 320 Hydraulic Excavator Technical Specifications, AEXQ3755-01 (11-2025)", locator = "p. 5, Dimensions, pluma HD Reach de 5,7 m y brazo HD R2.9B1: 1 Machine Height With Boom/Stick/Bucket Installed 3160 mm (techo de la cabina 2960 mm)" }
+front_overhang = 4.875
+rear_overhang = 1.005
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 4.875
+track = 2.380
+tyre_width = 0.600
+
+[units.rear_axle]
+position = 8.525
+track = 2.380
+tyre_width = 0.600
+
+[units.rear_steering]
+kind = "skid-steer"
+
+[[sources]]
+document = "Caterpillar · 320 Hydraulic Excavator Technical Specifications, AEXQ3755-01 (11-2025)"
+locator = "p. 5, Dimensions, pluma HD Reach de 5,7 m, brazo HD R2.9B1 y balde HD de 1,19 m³: 2 Machine Length With Boom/Stick/Bucket Installed 9530 mm, 4 Tail Swing Radius 2830 mm, 7 Track Length 4450 mm, 8 Length to Center of Rollers 3650 mm y 10 Undercarriage Width 600 mm Shoes 2980 mm; en la vista lateral acotada el eje de giro de la superestructura cae a media distancia entre los centros de rodillos"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Postura de transporte de la ficha: pluma bajada hacia adelante, brazo plegado bajo ella y balde recogido delante del carro de orugas; lo más adelantado es el pie del brazo. Largo 9,530 m del pie del brazo a la cola del contrapeso; ancho sobre las zapatas de 600 mm 2,980 m, lo más ancho de la máquina (la superestructura mide 2,780 m). En la vista lateral acotada de la ficha el eje de giro de la superestructura cae a media distancia entre las ruedas guía y motriz, y la cola del contrapeso está a 2,830 m de él (radio de giro de cola). Los ejes del cálculo van en la rueda guía y en la rueda motriz, a 3,650 m: voladizo trasero 2,830 − 3,650 / 2 = 1,005 m y delantero 9,530 − 2,830 − 1,825 = 4,875 m (rueda guía a 4,875 m y rueda motriz a 8,525 m del frente; el eje de giro, a 6,700 m). La oruga, de 4,450 m, va de 4,475 a 8,925 m. Así la cola del rectángulo de cálculo es la del contrapeso y su frente, el pie del brazo. La ficha para Australia y Nueva Zelanda (AEXQ3756-01) trae las mismas cotas."
+
+[[sources]]
+document = "Caterpillar · 320 Hydraulic Excavator Technical Specifications, AEXQ3755-01 (11-2025)"
+locator = "p. 5, Dimensions: 9 Track Gauge 2380 mm y 10 Undercarriage Width 600 mm (24\") Shoes 2980 mm; p. 2, Track: Track Shoes Width 600 mm"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Trocha entre centros de oruga 2,380 m y zapatas de triple garra de 0,600 m: 2,380 + 0,600 = 2,980 m, el ancho publicado del carro. Cada oruga se calcula como una rueda en la rueda guía y otra en la rueda motriz, del ancho de la zapata."
+
+[[sources]]
+document = "Caterpillar · 320 Hydraulic Excavator Technical Specifications, AEXQ3755-01 (11-2025)"
+locator = "p. 5, Dimensions: 8 Length to Center of Rollers 3650 mm y 9 Track Gauge 2380 mm; la ficha no publica radio de giro en traslado"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "La excavadora gira con la diferencia de velocidad de sus orugas, sin ruedas orientables: en pivote, con la oruga interior detenida, o en contrarrotación, con las orugas en sentidos opuestos alrededor del eje de giro. El motor pone el centro de giro en la transversal a media distancia entre las ruedas guía y motriz, a (3,650 / 2) / tan δ del eje longitudinal, y admite δ menor que 80°: no representa la contrarrotación, que necesitaría 90°. Se modela el pivote, el más abierto de los dos y el más cerrado sin contrarrotación: centro de giro en el eje de la oruga interior, a 2,380 / 2 = 1,190 m. δ = atan(1,825 / 1,190) = 0,9929780 rad, redondeado hacia abajo a 0,992977 rad (56,8934°), que abre el giro 0,003 mm. El borde exterior de la oruga exterior pasa en la rueda guía a √(1,825² + 2,680²) = 3,2424 m; la esquina delantera exterior del rectángulo, a √(6,700² + 2,680²) = 7,216 m, y la trasera exterior, a √(2,830² + 2,680²) = 3,898 m, por fuera del contrapeso real (3,568 m). En contrarrotación la máquina gira sobre su eje de giro: el pie del brazo describe 6,703 m, el rectángulo un círculo de 6,864 m y el contrapeso uno de 2,830 m; esa maniobra se revisa aparte. El centro de giro real se corre con el reparto de la carga: 0,1 m más atrás lleva el lado interior del barrido unos 0,06 m hacia adentro con la rueda guía en un giro de 3,5 m de radio, y hasta 0,11 m en uno de 2,5 m."

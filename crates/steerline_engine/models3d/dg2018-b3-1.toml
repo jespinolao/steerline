@@ -1,0 +1,270 @@
+# Ómnibus de tres ejes B3-1 del DG-2018: ficha de forma del modelo 3D.
+# Vehículo de diseño con la forma de un bus de dos pisos real que circula en
+# Perú y en Chile, el Marcopolo Paradiso G8 1800 DD, ajustada a la envolvente
+# de cálculo (largo, ancho, alto y ejes de la tabla). x en fracciones del
+# largo desde el frente, z en fracciones de la altura total, t en fracciones
+# del semiancho del contorno en planta y u en fracciones del semiancho del
+# vehículo.
+vehicles = ["dg2018-b3-1"]
+style = "bus interurbano de dos pisos"
+doors = 1
+
+[colors]
+paint = [240, 240, 237]
+paint_note = "color de catálogo: blanco de flota (los buses de dos pisos se piden en el blanco de la carrocería con las franjas del operador), en un tono suave; franja en violeta suave bajo las ventanas del piso alto, sin logos"
+livery = [150, 132, 180]
+trim = [72, 76, 82]
+glass = [112, 124, 138]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [212, 118, 114]
+
+[profile]
+upper = [
+    [0.0, 0.33], [0.0043, 0.408], [0.0086, 0.485], [0.0129, 0.56], [0.0172, 0.632],
+    [0.0205, 0.664], [0.0245, 0.6875], [0.0294, 0.7155], [0.039, 0.7675], [0.0486, 0.8185],
+    [0.0582, 0.868], [0.0678, 0.9145], [0.0745, 0.9395], [0.0838, 0.958], [0.1, 0.974],
+    [0.125, 0.9878], [0.15, 0.9958], [0.18, 1.0], [0.982, 1.0], [1.0, 0.982],
+]
+lower = [[0.0, 0.1], [0.02, 0.088], [0.95, 0.088], [0.985, 0.098], [1.0, 0.11]]
+shoulder = [[0.0, 0.344], [1.0, 0.344]]
+belt = [[0.0, 0.29], [0.03, 0.37], [0.07, 0.5], [0.11, 0.65], [0.145, 0.740122], [1.0, 0.740122]]
+rail = [
+    [0.0, 0.31], [0.0043, 0.388], [0.0086, 0.465], [0.0129, 0.54], [0.0172, 0.612],
+    [0.0205, 0.644], [0.0245, 0.6675], [0.0294, 0.6955], [0.039, 0.7475], [0.0486, 0.7985],
+    [0.0582, 0.848], [0.0678, 0.8945], [0.0745, 0.9195], [0.0838, 0.935], [0.1, 0.944],
+    [0.125, 0.9475], [0.15, 0.948], [0.982, 0.948], [1.0, 0.94],
+]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.985], [1.0, 0.985]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.20
+belt_line = false
+rail_line = false
+roof_line = false
+
+[wheels]
+rim = "acero"
+spokes = 10
+cover = false
+
+# Espejos de brazo largo: nacen del costado bajo la primera ventana del piso
+# alto y cuelgan delante de las esquinas del parabrisas alto.
+[mirror]
+x = 0.0005
+z = 0.69
+length = 0.015
+height = 0.11
+color = "paint"
+width = 0.07
+arm = [[0.07, 0.97, 0.755], [0.035, 1.0, 0.77], [0.014, 1.0, 0.80], [0.008, 1.0, 0.80]]
+
+# Franja del operador bajo las ventanas del piso alto: su borde alto es la
+# cintura, al pie del burlete de las ventanas; delante la corta la zona
+# vidriada siguiendo el «swoosh» y atrás termina donde empieza la esquina
+# redondeada de la cola.
+[[regions]]
+name = "franja"
+color = "livery"
+sharp = true
+side = [[0.2122, 0.70], [0.965, 0.70], [0.965, 0.740122], [0.2122, 0.740122]]
+
+# Bodegas de equipaje: juntas (líneas) bajo las ventanas del piso bajo.
+[[regions]]
+name = "juntas de las bodegas"
+color = "paint"
+sharp = true
+mullions = [0.225, 0.2983, 0.4126, 0.5269, 0.618]
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.344], [-0.1, 0.344]]
+
+# Rejillas del motor tras el eje trasero: una a la derecha, junto a la cola,
+# y dos a la izquierda.
+[[regions]]
+name = "rejilla derecha del motor"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.911, 0.922, 0.933, 0.944]
+side = [[0.90, 0.344], [0.955, 0.344], [0.955, 0.507], [0.90, 0.507]]
+
+[[regions]]
+name = "rejilla izquierda baja"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.911, 0.922, 0.933, 0.944]
+side = [[0.90, 0.1732], [0.955, 0.1732], [0.955, 0.33], [0.90, 0.33]]
+
+[[regions]]
+name = "rejilla izquierda alta"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.911, 0.922, 0.933, 0.944]
+side = [[0.90, 0.344], [0.955, 0.344], [0.955, 0.52], [0.90, 0.52]]
+
+# Zona vidriada: banda de ventanas del piso bajo (del «swoosh» a su remate
+# redondo sobre el eje trasero) y, delante del «swoosh», el vidrio oscuro
+# que sube hasta el piso alto. Va en dos piezas iguales, bajo y sobre la
+# cintura. Su burlete alto es la línea de la sección del medio, y el
+# «swoosh» termina romo donde ya cruza esa línea (más adelante quedaría
+# entre dos líneas de la sección y no se podría recortar limpio).
+[[regions]]
+name = "vidrios del piso bajo"
+color = "glass"
+band = "lower"
+sharp = true
+frame = 0.02
+side = [
+    [-0.1, 0.344], [0.7213, 0.344], [0.7245, 0.3449], [0.7283, 0.3482], [0.7324, 0.3548],
+    [0.7369, 0.3667], [0.7417, 0.3875], [0.7466, 0.4405], [0.7466, 0.4605], [0.7417, 0.5135],
+    [0.7369, 0.5343], [0.7324, 0.5462], [0.7283, 0.5528], [0.7245, 0.5561], [0.7213, 0.557],
+    [0.2356, 0.557], [0.224, 0.5525], [0.2122, 0.5388], [0.1933, 0.5094], [0.184, 0.4948],
+    [0.1791, 0.4873], [0.1791, 0.5776], [0.184, 0.5952], [0.1933, 0.627], [0.2012, 0.6523],
+    [0.2072, 0.6702], [0.2122, 0.684], [0.224, 0.7121], [0.2356, 0.7322], [0.2536, 0.745],
+    [-0.1, 0.745],
+]
+
+[[regions]]
+name = "vidrios del piso bajo, arriba"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+rail_clear = 0.02
+side = [
+    [-0.1, 0.344], [0.7213, 0.344], [0.7245, 0.3449], [0.7283, 0.3482], [0.7324, 0.3548],
+    [0.7369, 0.3667], [0.7417, 0.3875], [0.7466, 0.4405], [0.7466, 0.4605], [0.7417, 0.5135],
+    [0.7369, 0.5343], [0.7324, 0.5462], [0.7283, 0.5528], [0.7245, 0.5561], [0.7213, 0.557],
+    [0.2356, 0.557], [0.224, 0.5525], [0.2122, 0.5388], [0.1933, 0.5094], [0.184, 0.4948],
+    [0.1791, 0.4873], [0.1791, 0.5776], [0.184, 0.5952], [0.1933, 0.627], [0.2012, 0.6523],
+    [0.2072, 0.6702], [0.2122, 0.684], [0.224, 0.7121], [0.2356, 0.7322], [0.2536, 0.745],
+    [-0.1, 0.745],
+]
+
+# Banda de ventanas del piso alto, de punta a punta, con montantes oscuros
+# (en estaciones que ya existen); arriba llega al borde del techo y delante,
+# al pilar del parabrisas.
+[[regions]]
+name = "ventanas del piso alto"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+rail_clear = 0.02
+mullion = 0.04
+mullions = [0.184, 0.2875, 0.3891, 0.4908, 0.5924, 0.6932, 0.7951, 0.90]
+side = [
+    [-0.1, 0.745], [0.9, 0.745], [0.955, 0.7794], [0.965, 0.7962], [0.9708, 0.8089],
+    [0.9767, 0.8254], [0.9825, 0.8484], [0.9855, 0.8694], [0.9875, 0.9], [0.9875, 0.97],
+    [-0.1, 0.97],
+]
+
+# Puerta delantera a la derecha, delante del eje: hoja oscura dentro de la
+# zona vidriada.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+side = [[0.0286, -0.1], [0.0943, -0.1], [0.0943, 0.56], [0.0286, 0.56]]
+
+# Frente: parabrisas del conductor, banda oscura de los espejos, parabrisas
+# del piso alto y visera del techo.
+[[regions]]
+name = "parabrisas del conductor"
+color = "glass"
+band = "top"
+x = [0.0, 0.0286]
+sharp = true
+frame = 0.02
+rail_clear = 0.08
+front = [[-0.1, 0.35], [1.1, 0.35], [1.1, 0.645], [-0.1, 0.645]]
+
+[[regions]]
+name = "banda de los espejos"
+color = "trim"
+band = "top"
+x = [0.0, 0.0429]
+sharp = true
+rail_clear = 0.06
+front = [[-0.1, 0.645], [1.1, 0.645], [1.1, 0.70], [-0.1, 0.70]]
+
+[[regions]]
+name = "parabrisas del piso alto"
+color = "glass"
+band = "top"
+x = [0.0, 0.1306]
+sharp = true
+frame = 0.02
+rail_clear = 0.08
+front = [[-0.1, 0.70], [1.1, 0.70], [1.1, 0.945], [-0.1, 0.945]]
+
+[[regions]]
+name = "visera"
+color = "trim"
+band = "top"
+x = [0.0, 0.1306]
+sharp = true
+rail_clear = 0.06
+front = [[-0.1, 0.945], [1.1, 0.945], [1.1, 0.975], [-0.1, 0.975]]
+
+# Tapa del frente: faros delgados que suben hacia las esquinas, moldura
+# cromada al medio y el labio bajo del parachoques.
+[[regions]]
+name = "faros"
+color = "headlamp"
+cap = true
+sharp = true
+front = [[0.42, 0.205], [1.05, 0.285], [1.05, 0.318], [0.42, 0.226]]
+
+[[regions]]
+name = "moldura del frente"
+color = "chrome"
+cap = true
+sharp = true
+front = [[-0.1, 0.255], [0.30, 0.255], [0.34, 0.265], [0.30, 0.276], [-0.1, 0.276]]
+
+# Cola: luneta del piso alto, rejilla del motor, pilotos verticales en las
+# esquinas y el labio bajo.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+frame = 0.02
+rear = [[-0.1, 0.775], [0.70, 0.775], [0.84, 0.81], [0.88, 0.86], [0.88, 0.935], [-0.1, 0.935]]
+
+[[regions]]
+name = "rejilla del motor"
+color = "trim"
+cap = true
+sharp = true
+stripes = 4
+rear = [[-0.1, 0.35], [0.62, 0.35], [0.62, 0.568], [-0.1, 0.568]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+cap = true
+sharp = true
+rear = [[0.66, 0.19], [0.84, 0.19], [0.84, 0.42], [0.76, 0.42], [0.66, 0.30]]
+
+[[regions]]
+name = "labio del parachoques trasero"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.13], [-0.1, 0.13]]

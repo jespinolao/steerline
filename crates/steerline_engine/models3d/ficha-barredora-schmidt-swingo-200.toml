@@ -1,0 +1,20 @@
+# Schmidt Swingo 200+ con el sistema de 2 cepillos: ficha de forma de su generador propio (model_3d/barredora.rs).
+vehicles = ["ficha-barredora-schmidt-swingo-200"]
+style = "barredora"
+
+[colors]
+# Tolva blanca.
+paint = [236, 238, 237]
+paint_note = "color de catálogo del modelo: tolva blanca con cabina y bajos gris antracita, en tonos suaves"
+# Bajos gris antracita, más claros que el marco de la cabina.
+livery = [104, 109, 116]
+# Marco de la cabina, techo, franja bajo la tolva, parachoques y neumáticos: gris oscuro.
+trim = [70, 74, 80]
+glass = [172, 194, 210]
+# Tapa de aluminio de la tolva y llantas de acero plateadas.
+chrome = [206, 210, 214]
+headlamp = [240, 244, 248]
+taillamp = [204, 60, 60]
+
+[barredora]
+brushes = 2

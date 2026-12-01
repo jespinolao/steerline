@@ -1,0 +1,606 @@
+//! El idioma de Steerline: el que muestra Open CAD Studio (OCS), con
+//! catálogos Fluent como los de OCS, uno por idioma
+//! (`locales/<idioma>/steerline.ftl`), incluidos en el binario.
+//!
+//! El castellano (`es-ES`) es el texto original. El inglés (`en-US`) es el
+//! respaldo, como en OCS: cualquier otro idioma muestra inglés. El idioma se
+//! decide una vez, al iniciarse el complemento, y todo lo que Steerline
+//! muestra se arma en él. Al cambiar de idioma, OCS inicia de nuevo sus
+//! complementos con el idioma nuevo (OCS #3852, desde la versión que sigue a
+//! la 2026.48); en la 2026.48, el cambio llega al reiniciar OCS.
+
+use std::sync::OnceLock;
+
+use i18n_embed::fluent::{fluent_language_loader, FluentLanguageLoader};
+use i18n_embed::{DesktopLanguageRequester, LanguageLoader};
+use rust_embed::RustEmbed;
+
+#[derive(RustEmbed)]
+#[folder = "locales/"]
+struct Localizations;
+
+/// Los idiomas de Steerline.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Language {
+    Spanish,
+    English,
+}
+
+impl Language {
+    #[cfg(test)]
+    pub const ALL: [Language; 2] = [Language::Spanish, Language::English];
+
+    /// La etiqueta de su catálogo.
+    pub fn tag(self) -> &'static str {
+        match self {
+            Language::Spanish => "es-ES",
+            Language::English => "en-US",
+        }
+    }
+
+    /// El idioma de una etiqueta BCP 47: castellano para `es` en cualquier
+    /// región (`es-ES`, `es-CL`, `es-419`), inglés para las demás.
+    pub fn of_tag(tag: &str) -> Language {
+        let primary = tag.trim().split(['-', '_']).next().unwrap_or_default();
+        if primary.eq_ignore_ascii_case("es") {
+            Language::Spanish
+        } else {
+            Language::English
+        }
+    }
+
+    /// El idioma de OCS: el de `host`, la etiqueta que da OCS, o, si OCS no
+    /// la da (vacía cuenta como no dada, como en `host_language()`), el
+    /// primero de los del sistema, `system`, los que OCS lee para su idioma
+    /// «Sistema». Sin ninguno, el inglés de respaldo.
+    pub fn choose(host: Option<&str>, system: &[String]) -> Language {
+        match host.map(str::trim).filter(|tag| !tag.is_empty()) {
+            Some(tag) => Language::of_tag(tag),
+            None => system
+                .first()
+                .map_or(Language::English, |tag| Language::of_tag(tag)),
+        }
+    }
+
+    /// El separador decimal de sus números.
+    fn decimal_separator(self) -> &'static str {
+        match self {
+            Language::Spanish => ",",
+            Language::English => ".",
+        }
+    }
+}
+
+/// Los idiomas de la interfaz del sistema, en su orden de preferencia, como
+/// los lee OCS para su idioma «Sistema».
+fn system_languages() -> Vec<String> {
+    DesktopLanguageRequester::requested_languages()
+        .iter()
+        .map(ToString::to_string)
+        .collect()
+}
+
+/// El idioma de la interfaz que OCS da al iniciar el proceso del complemento
+/// (`ocs_plugin_api::host_language()`). En las pruebas lo dan solo los
+/// procesos que inicia `started_by_ocs`: una `OCS_LANGUAGE` que quede en el
+/// entorno de quien las corre no cambia sus textos.
+fn given_language() -> Option<String> {
+    // En las pruebas, solo un proceso de `started_by_ocs` sigue adelante.
+    #[cfg(test)]
+    expected_language()?;
+    ocs_plugin_api::host_language()
+}
+
+/// El idioma de OCS: el que da al iniciar el complemento o, si no lo da, el
+/// que decide `fallback`.
+fn ocs_language(fallback: &[String]) -> Language {
+    Language::choose(given_language().as_deref(), fallback)
+}
+
+/// El idioma en que se decide hablar al iniciarse el complemento: el de OCS
+/// o, si no lo da, el del sistema. Las pruebas comparan los textos
+/// originales, así que en lugar del idioma de la máquina hablan castellano,
+/// salvo dentro de `speaking`.
+fn detect() -> Language {
+    if cfg!(test) {
+        ocs_language(&[Language::Spanish.tag().to_string()])
+    } else {
+        ocs_language(&system_languages())
+    }
+}
+
+/// El idioma de Steerline, decidido la primera vez que se pide.
+pub fn language() -> Language {
+    #[cfg(test)]
+    if let Some(language) = SPEAKING.with(std::cell::Cell::get) {
+        return language;
+    }
+    static CHOSEN: OnceLock<Language> = OnceLock::new();
+    *CHOSEN.get_or_init(detect)
+}
+
+/// El catálogo de `language`, con el inglés de respaldo para un mensaje que
+/// le falte.
+fn catalog(language: Language) -> &'static FluentLanguageLoader {
+    static CATALOGS: [OnceLock<FluentLanguageLoader>; 2] = [const { OnceLock::new() }; 2];
+    CATALOGS[language as usize].get_or_init(|| {
+        let loader: FluentLanguageLoader = fluent_language_loader!();
+        let id = language.tag().parse().expect("etiqueta de idioma válida");
+        loader
+            .load_languages(&Localizations, &[id])
+            .expect("los catálogos van incluidos en el binario");
+        // Sin las marcas Unicode de aislamiento alrededor de cada valor: un
+        // texto del dibujo o un nombre lleva solo lo que se ve.
+        loader.set_use_isolating(false);
+        loader
+    })
+}
+
+/// El catálogo del idioma de Steerline, el que usa `tr!`.
+pub fn loader() -> &'static FluentLanguageLoader {
+    catalog(language())
+}
+
+/// Un texto del catálogo en el idioma de Steerline: `tr!("mensaje")`,
+/// `tr!("mensaje", "atributo")`, y con valores
+/// `tr!("mensaje", "atributo", nombre = valor)`. `fl!` comprueba al compilar
+/// que el mensaje, el atributo y los valores están en el catálogo de respaldo.
+macro_rules! tr {
+    ($($args:tt)+) => {
+        i18n_embed_fl::fl!($crate::i18n::loader(), $($args)+)
+    };
+}
+
+/// `text`, un número escrito por Rust (con punto decimal), con el separador
+/// decimal del idioma: coma en castellano, punto en inglés. Todos los números
+/// que se muestran pasan por aquí.
+fn localized(text: String) -> String {
+    match language().decimal_separator() {
+        "." => text,
+        separator => text.replace('.', separator),
+    }
+}
+
+/// `x` con `decimals` decimales, en el idioma de Steerline.
+pub fn fixed(x: f64, decimals: usize) -> String {
+    localized(format!("{x:.decimals$}"))
+}
+
+/// `x` en su forma más corta que se lee igual (la de `{}`), en el idioma de
+/// Steerline.
+pub fn shortest(x: f64) -> String {
+    localized(x.to_string())
+}
+
+/// Un número como se escribe en un cuadro, con el separador decimal del
+/// idioma: en castellano, la coma o también el punto, por costumbre del CAD;
+/// en inglés, solo el punto. Con más de un separador no es un número: un
+/// separador de miles no se toma nunca por el decimal.
+pub fn parse_number(text: &str) -> Option<f64> {
+    let text = text.trim();
+    if text.chars().filter(|c| matches!(c, ',' | '.')).count() > 1 {
+        return None;
+    }
+    match language() {
+        Language::English if text.contains(',') => None,
+        _ => text.replace(',', ".").parse().ok(),
+    }
+}
+
+#[cfg(test)]
+thread_local! {
+    /// El idioma que fija `speaking` en este hilo.
+    static SPEAKING: std::cell::Cell<Option<Language>> = const { std::cell::Cell::new(None) };
+}
+
+/// Lo que da `f` con Steerline hablando `language`, solo en este hilo: las
+/// pruebas corren en paralelo.
+#[cfg(test)]
+pub fn speaking<T>(language: Language, f: impl FnOnce() -> T) -> T {
+    struct Restore(Option<Language>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            SPEAKING.with(|speaking| speaking.set(self.0));
+        }
+    }
+    let _restore = Restore(SPEAKING.with(|speaking| speaking.replace(Some(language))));
+    f()
+}
+
+/// En un proceso que inició `started_by_ocs`, la etiqueta del idioma que
+/// debe hablar.
+#[cfg(test)]
+const EXPECTED_ENV: &str = "STEERLINE_TEST_EXPECTED_LANGUAGE";
+
+/// OCS da su idioma en el entorno del proceso del complemento, y las pruebas
+/// corren en hilos de un mismo proceso. Así que la prueba `test` (su ruta,
+/// `módulo::prueba`) corre en un proceso nuevo de las pruebas, iniciado como
+/// OCS inicia el complemento: con `OCS_LANGUAGE` como la da `given` (o sin
+/// ella), sin tocar el entorno de las demás. Allí `expected_language` da
+/// `expected`, el idioma que la prueba comprueba. Falla si la prueba no pasa
+/// en ese proceso.
+#[cfg(test)]
+pub fn started_by_ocs(test: &str, given: Option<&str>, expected: Language) {
+    let mut child = std::process::Command::new(std::env::current_exe().unwrap());
+    child
+        .args(["--exact", test])
+        .env(EXPECTED_ENV, expected.tag());
+    match given {
+        Some(tag) => child.env(ocs_plugin_api::HOST_LANGUAGE_ENV, tag),
+        None => child.env_remove(ocs_plugin_api::HOST_LANGUAGE_ENV),
+    };
+    let output = child.output().unwrap();
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(
+        output.status.success() && stdout.contains("1 passed"),
+        "{given:?}: {stdout}"
+    );
+}
+
+/// En un proceso que inició `started_by_ocs`, el idioma que debe hablar.
+#[cfg(test)]
+pub fn expected_language() -> Option<Language> {
+    std::env::var(EXPECTED_ENV)
+        .ok()
+        .map(|tag| Language::of_tag(&tag))
+}
+
+#[cfg(test)]
+mod stray;
+
+/// Los atributos del mensaje `message` en el catálogo de `language` mismo,
+/// sin el respaldo.
+#[cfg(test)]
+pub fn catalog_attributes(language: Language, message: &str) -> Vec<String> {
+    let id = language.tag().parse().expect("etiqueta de idioma válida");
+    catalog(language).with_message_iter(&id, |messages| {
+        messages
+            .filter(|m| m.id.name == message)
+            .flat_map(|m| m.attributes.iter().map(|a| a.id.name.to_string()))
+            .collect()
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fluent_syntax::ast;
+    use std::collections::{BTreeMap, BTreeSet};
+
+    fn system(tags: &[&str]) -> Vec<String> {
+        tags.iter().map(|t| t.to_string()).collect()
+    }
+
+    #[test]
+    fn ocs_language_in_spanish_gives_spanish() {
+        for tag in ["es-ES", "es-CL", "es-419", "es", "ES-mx", " es-AR "] {
+            assert_eq!(
+                Language::choose(Some(tag), &system(&["en-US"])),
+                Language::Spanish,
+                "{tag}"
+            );
+        }
+    }
+
+    #[test]
+    fn any_other_ocs_language_gives_english() {
+        for tag in [
+            "en-US", "en-GB", "fr-FR", "de-DE", "pt-BR", "et-EE", "zh-TW",
+        ] {
+            assert_eq!(
+                Language::choose(Some(tag), &system(&["es-ES"])),
+                Language::English,
+                "{tag}"
+            );
+        }
+    }
+
+    #[test]
+    fn without_ocs_language_the_system_language_decides() {
+        assert_eq!(
+            Language::choose(None, &system(&["es-CL", "en-US"])),
+            Language::Spanish
+        );
+        assert_eq!(
+            Language::choose(None, &system(&["de-DE", "es-ES"])),
+            Language::English
+        );
+        // Vacío, como lo trata `host_language()`, es no darlo.
+        assert_eq!(
+            Language::choose(Some(""), &system(&["es-ES"])),
+            Language::Spanish
+        );
+        assert_eq!(Language::choose(None, &[]), Language::English);
+    }
+
+    /// Cada caso corre la prueba `name` de este módulo en un proceso iniciado
+    /// como lo inicia OCS (`started_by_ocs`), con `OCS_LANGUAGE` como la da el
+    /// caso (o sin ella). Allí se comprueba que `ocs_language` da el idioma
+    /// del caso.
+    fn each_in_its_own_process(name: &str, cases: &[(Option<&str>, Language)]) {
+        if let Some(expected) = expected_language() {
+            assert_eq!(ocs_language(&system_languages()), expected);
+            return;
+        }
+        for (given, expected) in cases {
+            started_by_ocs(&format!("i18n::tests::{name}"), *given, *expected);
+        }
+    }
+
+    /// El idioma del sistema, el que queda cuando OCS no da el suyo.
+    fn system_language() -> Language {
+        Language::choose(None, &system_languages())
+    }
+
+    /// El idioma es el que OCS da al iniciar el complemento; vacío o sin
+    /// darlo, el del sistema.
+    #[test]
+    fn the_language_is_the_one_ocs_starts_the_plugin_with() {
+        each_in_its_own_process(
+            "the_language_is_the_one_ocs_starts_the_plugin_with",
+            &[
+                (Some("de-DE"), Language::English),
+                (Some(""), system_language()),
+                (None, system_language()),
+            ],
+        );
+    }
+
+    /// `OCS_LANGUAGE` del proceso, como la deja OCS al iniciar el complemento.
+    /// En las pruebas solo la dan los procesos que inicia `started_by_ocs`.
+    #[test]
+    fn the_environment_variable_of_ocs_decides_and_unset_falls_back_to_the_system() {
+        each_in_its_own_process(
+            "the_environment_variable_of_ocs_decides_and_unset_falls_back_to_the_system",
+            &[
+                (Some("es-ES"), Language::Spanish),
+                (Some("es-CL"), Language::Spanish),
+                (Some("en-US"), Language::English),
+                (Some("fr-FR"), Language::English),
+                (None, system_language()),
+            ],
+        );
+    }
+
+    /// Una `OCS_LANGUAGE` en el entorno de quien corre las pruebas no cambia
+    /// sus textos: solo la leen los procesos que inicia `started_by_ocs`. La
+    /// prueba se corre a sí misma en un proceso con `OCS_LANGUAGE=en-US`, que
+    /// sigue hablando castellano.
+    #[test]
+    fn an_ocs_language_left_in_the_environment_does_not_change_the_tests() {
+        const NAME: &str =
+            "i18n::tests::an_ocs_language_left_in_the_environment_does_not_change_the_tests";
+        if std::env::var_os(ocs_plugin_api::HOST_LANGUAGE_ENV).is_some() {
+            assert_eq!(language(), Language::Spanish);
+            return;
+        }
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", NAME])
+            .env(ocs_plugin_api::HOST_LANGUAGE_ENV, "en-US")
+            .env_remove(EXPECTED_ENV)
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            output.status.success() && stdout.contains("1 passed"),
+            "{stdout}"
+        );
+    }
+
+    #[test]
+    fn tests_speak_spanish_unless_asked_and_only_on_their_thread() {
+        assert_eq!(language(), Language::Spanish);
+        speaking(Language::English, || {
+            assert_eq!(language(), Language::English);
+            let other = std::thread::spawn(language).join().unwrap();
+            assert_eq!(other, Language::Spanish);
+        });
+        assert_eq!(language(), Language::Spanish);
+    }
+
+    #[test]
+    fn numbers_use_the_decimal_separator_of_each_language() {
+        assert_eq!(fixed(1.5, 2), "1,50");
+        assert_eq!(fixed(-0.25, 1), "-0,2");
+        assert_eq!(fixed(12.0, 0), "12");
+        assert_eq!(shortest(2.5), "2,5");
+        assert_eq!(shortest(3.0), "3");
+        speaking(Language::English, || {
+            assert_eq!(fixed(1.5, 2), "1.50");
+            assert_eq!(fixed(-0.25, 1), "-0.2");
+            assert_eq!(fixed(12.0, 0), "12");
+            assert_eq!(shortest(2.5), "2.5");
+            assert_eq!(shortest(3.0), "3");
+        });
+    }
+
+    /// En castellano se lee la coma decimal y también el punto, por costumbre
+    /// del CAD; en inglés, solo el punto. Con más de un separador no es un
+    /// número: nunca se lee uno mil veces más chico.
+    #[test]
+    fn typed_numbers_read_the_decimal_separator_of_each_language() {
+        assert_eq!(parse_number("2,5"), Some(2.5));
+        assert_eq!(parse_number(" 2.5 "), Some(2.5));
+        assert_eq!(parse_number("-12"), Some(-12.0));
+        assert_eq!(parse_number("1,500"), Some(1.5));
+        for text in ["1.500,5", "1,500.5", "1.500.000", "1,2,3", "12 m", ""] {
+            assert_eq!(parse_number(text), None, "{text}");
+        }
+        speaking(Language::English, || {
+            assert_eq!(parse_number(" 2.5 "), Some(2.5));
+            assert_eq!(parse_number("-12"), Some(-12.0));
+            for text in ["2,5", "1,5", "1,500", "1,500.5", "1.500.000", "12 m", ""] {
+                assert_eq!(parse_number(text), None, "{text}");
+            }
+        });
+    }
+
+    /// Las claves (mensaje y atributo; `""` es el valor del mensaje) de un
+    /// catálogo, cada una con los valores (`$nombre`) que usa.
+    type Keys = BTreeMap<(String, String), BTreeSet<String>>;
+
+    fn source(language: Language) -> String {
+        let file = Localizations::get(&format!("{}/steerline.ftl", language.tag()))
+            .unwrap_or_else(|| panic!("falta el catálogo {}", language.tag()));
+        // Como lo lee `load_languages`: un clon de Windows puede traer CRLF.
+        String::from_utf8(file.data.to_vec())
+            .expect("el catálogo es UTF-8")
+            .replace("\r\n", "\n")
+    }
+
+    fn variables(pattern: &ast::Pattern<&str>, out: &mut BTreeSet<String>) {
+        for element in &pattern.elements {
+            if let ast::PatternElement::Placeable { expression } = element {
+                expression_variables(expression, out);
+            }
+        }
+    }
+
+    fn expression_variables(expression: &ast::Expression<&str>, out: &mut BTreeSet<String>) {
+        match expression {
+            ast::Expression::Select { selector, variants } => {
+                inline_variables(selector, out);
+                for variant in variants {
+                    variables(&variant.value, out);
+                }
+            }
+            ast::Expression::Inline(inline) => inline_variables(inline, out),
+        }
+    }
+
+    fn inline_variables(inline: &ast::InlineExpression<&str>, out: &mut BTreeSet<String>) {
+        match inline {
+            ast::InlineExpression::VariableReference { id } => {
+                out.insert(id.name.to_string());
+            }
+            ast::InlineExpression::FunctionReference { arguments, .. } => {
+                for argument in &arguments.positional {
+                    inline_variables(argument, out);
+                }
+                for argument in &arguments.named {
+                    inline_variables(&argument.value, out);
+                }
+            }
+            ast::InlineExpression::Placeable { expression } => {
+                expression_variables(expression, out)
+            }
+            _ => {}
+        }
+    }
+
+    fn keys(language: Language) -> Keys {
+        let text = source(language);
+        let resource = match fluent_syntax::parser::parse(text.as_str()) {
+            Ok(resource) => resource,
+            Err((_, errors)) => panic!("{}: Fluent no válido: {errors:?}", language.tag()),
+        };
+        let mut keys = Keys::new();
+        let mut add = |message: &str, attribute: &str, pattern: &ast::Pattern<&str>| {
+            let mut used = BTreeSet::new();
+            variables(pattern, &mut used);
+            let key = (message.to_string(), attribute.to_string());
+            assert!(
+                keys.insert(key.clone(), used).is_none(),
+                "{}: {key:?} repetido",
+                language.tag()
+            );
+        };
+        for entry in &resource.body {
+            match entry {
+                ast::Entry::Message(message) => {
+                    if let Some(value) = &message.value {
+                        add(message.id.name, "", value);
+                    }
+                    for attribute in &message.attributes {
+                        add(message.id.name, attribute.id.name, &attribute.value);
+                    }
+                }
+                ast::Entry::Junk { content } => {
+                    panic!("{}: texto que no es Fluent: {content}", language.tag())
+                }
+                _ => {}
+            }
+        }
+        keys
+    }
+
+    /// Los nombres de los vehículos incluidos y de sus mercados
+    /// (`names::TRANSLATED_DATA`) solo están en inglés: el castellano los lee
+    /// de las fichas. Todo lo demás está en los dos catálogos.
+    #[test]
+    fn both_catalogs_have_the_same_messages_with_the_same_values() {
+        let data = |key: &(String, String)| crate::names::TRANSLATED_DATA.contains(&key.0.as_str());
+        let spanish = keys(Language::Spanish);
+        let mut english = keys(Language::English);
+        assert!(!spanish.keys().any(data), "datos traducidos en es-ES");
+        let translated_data = english.keys().filter(|k| data(k)).count();
+        assert!(translated_data > 70, "{translated_data}");
+        english.retain(|key, _| !data(key));
+        assert!(!spanish.is_empty());
+        let only_spanish: Vec<_> = spanish
+            .keys()
+            .filter(|k| !english.contains_key(*k))
+            .collect();
+        let only_english: Vec<_> = english
+            .keys()
+            .filter(|k| !spanish.contains_key(*k))
+            .collect();
+        assert!(only_spanish.is_empty(), "solo en es-ES: {only_spanish:?}");
+        assert!(only_english.is_empty(), "solo en en-US: {only_english:?}");
+        for (key, used) in &spanish {
+            assert_eq!(used, &english[key], "valores distintos en {key:?}");
+        }
+    }
+
+    /// Cada texto se forma sin errores en los dos idiomas, sin marcas de
+    /// aislamiento y sin quedar vacío, y nunca cae al respaldo inglés. Ninguna
+    /// línea suya empieza con `#`: un comentario sangrado dentro de un mensaje
+    /// sería, para Fluent, texto del atributo de arriba y se vería en OCS.
+    #[test]
+    fn every_message_renders_in_both_languages() {
+        for language in Language::ALL {
+            let loader = catalog(language);
+            let keys = keys(language);
+            for ((message, attribute), used) in &keys {
+                let text = loader
+                    .with_fluent_message_and_bundle(message, |found, bundle| {
+                        assert_eq!(
+                            bundle.locales.first().map(ToString::to_string).as_deref(),
+                            Some(language.tag()),
+                            "{message}.{attribute} cae a otro idioma"
+                        );
+                        let pattern = if attribute.is_empty() {
+                            found.value()
+                        } else {
+                            found.get_attribute(attribute).map(|a| a.value())
+                        }
+                        .expect("la clave existe");
+                        let args = used.iter().map(|name| (name.as_str(), 2)).collect();
+                        let mut errors = Vec::new();
+                        let text = bundle.format_pattern(pattern, Some(&args), &mut errors);
+                        assert!(errors.is_empty(), "{message}.{attribute}: {errors:?}");
+                        text.into_owned()
+                    })
+                    .expect("el mensaje existe");
+                assert!(!text.trim().is_empty(), "{message}.{attribute} vacío");
+                assert!(
+                    !text.contains(['\u{2068}', '\u{2069}']),
+                    "{message}.{attribute}: {text:?}"
+                );
+                assert!(
+                    !text.lines().any(|line| line.trim_start().starts_with('#')),
+                    "{}: {message}.{attribute}: {text:?}",
+                    language.tag()
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn tr_reads_the_catalog_of_the_language_spoken() {
+        let spanish = tr!("plugin", "description");
+        let english = speaking(Language::English, || tr!("plugin", "description"));
+        assert!(spanish.starts_with("Trayectorias de giro"), "{spanish}");
+        assert!(english.starts_with("Vehicle"), "{english}");
+    }
+}

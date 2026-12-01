@@ -1,0 +1,259 @@
+# Mercedes-Benz Sprinter 419 CDI L3H2 (W907) ambulancia: ficha de forma del
+# modelo 3D. x en fracciones del largo desde el frente, z en fracciones de la
+# altura total (hasta la barra de balizas delantera), t en fracciones del
+# semiancho del contorno en planta y u en fracciones del semiancho del
+# vehículo. Forma ilustrativa dentro de la envolvente de cálculo.
+vehicles = ["ficha-ambulancia-sprinter-419"]
+style = "furgón ambulancia techo alto"
+doors = 3
+
+[colors]
+paint = [238, 240, 240]
+paint_note = "color de catálogo: blanco ártico de Mercedes-Benz, con franja roja y lentes de balizas azul claro, en tonos suaves"
+livery = [212, 116, 108]
+trim = [76, 80, 86]
+glass = [168, 190, 210]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[profile]
+# Frente del parachoques, morro y capó, parabrisas, frente del techo alto H2
+# y techo (la barra de balizas delantera llega a la altura total).
+upper = [
+    [0.0, 0.215], [0.0029, 0.298], [0.0049, 0.36], [0.0072, 0.392], [0.0146, 0.416],
+    [0.034, 0.439], [0.0534, 0.455], [0.0729, 0.470], [0.0923, 0.487], [0.1118, 0.5045],
+    [0.1283, 0.529], [0.1506, 0.5964], [0.1701, 0.646], [0.1954, 0.7206], [0.2167, 0.770],
+    [0.240, 0.820], [0.2653, 0.8697], [0.2789, 0.8944], [0.2964, 0.9192], [0.308, 0.9318],
+    [0.3207, 0.939], [0.3353, 0.944], [0.36, 0.945], [0.965, 0.945], [0.982, 0.940],
+    [0.994, 0.925], [1.0, 0.905],
+]
+lower = [
+    [0.0, 0.135], [0.012, 0.115], [0.04, 0.11], [0.10, 0.11], [0.20, 0.10],
+    [0.70, 0.10], [0.85, 0.105], [0.95, 0.118], [0.975, 0.122], [1.0, 0.125],
+]
+shoulder = [[0.0, 0.19], [0.01, 0.25], [0.03, 0.30], [0.08, 0.37], [0.12, 0.40], [1.0, 0.40]]
+belt = [
+    [0.0, 0.21], [0.0029, 0.29], [0.0049, 0.35], [0.0072, 0.38], [0.0146, 0.40],
+    [0.034, 0.415], [0.06, 0.43], [0.09, 0.448], [0.1118, 0.468], [0.1283, 0.488],
+    [0.15, 0.49], [0.18, 0.492], [0.22, 0.50], [0.27, 0.508], [0.327, 0.517],
+    [0.36, 0.52], [0.96, 0.52], [0.985, 0.55], [1.0, 0.58],
+]
+rail = [
+    [0.1283, 0.49], [0.1506, 0.558], [0.1701, 0.6176], [0.1954, 0.6948], [0.2167, 0.760],
+    [0.240, 0.808], [0.2653, 0.852], [0.2789, 0.872], [0.2964, 0.889], [0.308, 0.896],
+    [0.3207, 0.900], [0.3353, 0.902], [0.36, 0.902], [0.965, 0.902], [0.982, 0.898],
+    [0.994, 0.89], [1.0, 0.87],
+]
+
+[plan]
+belt = [[0.0, 0.88], [0.02, 0.90], [0.06, 0.93], [0.1283, 0.955], [0.20, 0.975], [0.34, 0.99], [1.0, 0.99]]
+rail = [
+    [0.1283, 0.93], [0.17, 0.91], [0.2167, 0.90], [0.26, 0.92], [0.30, 0.94],
+    [0.345, 0.955], [1.0, 0.96],
+]
+
+[section]
+rocker = 0.92
+tuck = 0.05
+lower_inset = 0.02
+shoulder_crease = false
+crown = 2.0
+arch = 1.15
+arch_lip = 0.0
+arch_step = 0.10
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+
+[mirror]
+x = 0.178
+z = 0.50
+length = 0.03
+height = 0.125
+color = "trim"
+width = 0.09
+
+# Equipo del techo: barra de balizas delantera al borde del frente del techo
+# (lentes azul claro), climatizador del módulo sanitario y barra trasera.
+[[pods]]
+name = "barra de balizas delantera"
+x = [0.300, 0.342]
+width = 0.80
+top = 1.0
+round = 0.06
+edge = 0.04
+color = "glass"
+
+[[pods]]
+name = "climatizador"
+x = [0.51, 0.665]
+width = 0.46
+top = 0.99
+round = 0.12
+edge = 0.05
+vents = [[0.565, 0.61]]
+
+[[pods]]
+name = "balizas traseras"
+x = [0.93, 0.985]
+width = 0.80
+top = 0.985
+round = 0.05
+edge = 0.03
+color = "glass"
+
+# Bajos oscuros: faldón del parachoques delantero, zócalo y parachoques
+# trasero, una sola pieza (sus bordes caen en filas de la sección).
+[[regions]]
+name = "zócalo y parachoques"
+color = "trim"
+sharp = true
+side = [
+    [-0.1, -0.1], [1.1, -0.1], [1.1, 0.225], [0.072, 0.225], [0.066, 0.17],
+    [-0.1, 0.17],
+]
+
+# Franja roja de la librea alrededor del furgón, entre el hombro y la fila
+# siguiente de la sección (sin cortes extra a lo largo).
+[[regions]]
+name = "franja roja"
+color = "livery"
+sharp = true
+side = [[0.115, 0.40], [1.1, 0.40], [1.1, 0.4661], [0.115, 0.4661]]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.03]
+sharp = true
+stripes = 3
+front = [[-0.1, 0.225], [0.44, 0.225], [0.47, 0.25], [0.49, 0.375], [-0.1, 0.375]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+frame = 0.01
+front = [
+    [0.50, 0.33], [0.66, 0.34], [0.82, 0.355], [0.92, 0.37], [1.05, 0.40],
+    [1.05, 0.32], [0.90, 0.315], [0.72, 0.31], [0.55, 0.315],
+]
+side = [
+    [-0.01, 0.31], [0.012, 0.32], [0.025, 0.345], [0.036, 0.375], [0.04, 0.395],
+    [0.03, 0.40], [0.012, 0.385], [-0.01, 0.37],
+]
+
+# Costuras: capó, puertas de la cabina, puerta corrediza (a la derecha) y
+# puertas traseras.
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.122]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.1305, 0.2145]
+rail_clear = 0.045
+round = 0.05
+frame = 0.025
+
+[[regions]]
+name = "vidrio de la puerta"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+side = [[0.16, 0.48], [0.20, 0.487], [0.26, 0.503], [0.325, 0.518], [0.325, 0.755], [0.15, 0.755]]
+
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.183, -0.1], [0.334, -0.1], [0.334, 0.70], [0.183, 0.70]]
+
+[[regions]]
+name = "pilar B"
+band = "side"
+sharp = true
+side = [[0.334, 0.3], [1.2, 0.3], [1.2, 1.2], [0.334, 1.2]]
+
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.283, 0.435], [0.307, 0.435], [0.307, 0.452], [0.283, 0.452]]
+
+[[regions]]
+name = "puerta corrediza"
+sides = "right"
+sharp = true
+round = 0.03
+arch_clear = true
+side = [[0.340, -0.1], [0.530, -0.1], [0.530, 0.885], [0.340, 0.885]]
+
+[[regions]]
+name = "ventanas del módulo sanitario"
+color = "glass"
+band = "side"
+sharp = true
+round = 0.04
+frame = 0.02
+side = [[0.352, 0.56], [0.518, 0.56], [0.518, 0.80], [0.352, 0.80]]
+
+[[regions]]
+name = "puertas traseras"
+cap = true
+sharp = true
+round = 0.03
+splits = [0.0]
+rear = [[-0.1, 0.226], [0.84, 0.226], [0.84, 0.885], [-0.1, 0.885]]
+
+# Vidrios traseros entre dos filas de la tapa (cintura alzada en la cola) y
+# junto a la columna de la manilla: esquinas limpias.
+[[regions]]
+name = "vidrios traseros"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+frame = 0.02
+rear = [[0.07, 0.499], [0.74, 0.499], [0.74, 0.725], [0.07, 0.725]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+cap = true
+rear = [[0.035, 0.425], [0.065, 0.425], [0.065, 0.455], [0.035, 0.455]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.984, 1.0]
+sharp = true
+round = 0.02
+rear = [[0.86, 0.328], [1.05, 0.328], [1.05, 0.499], [0.86, 0.499]]
+
+[[steps]]
+name = "pisadera de la puerta corrediza"
+x = [0.348, 0.522]
+u = [0.80, 0.96]
+z = [0.105, 0.14]
+sides = "right"
+
+[[steps]]
+name = "peldaño trasero"
+x = [0.976, 0.999]
+u = [-0.40, 0.40]
+z = [0.09, 0.12]
+sides = "left"

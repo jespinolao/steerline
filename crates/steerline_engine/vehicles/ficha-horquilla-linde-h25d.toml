@@ -1,0 +1,47 @@
+id = "ficha-horquilla-linde-h25d"
+name = "Linde H25 D · Serie 1202 (Internacional)"
+class = "Grúa horquilla"
+max_steer = 1.237745
+silueta = "camion"
+
+[[units]]
+length = 3.699
+width = 1.180
+height = { metres = 2.288, basis = "published", document = "Linde Material Handling · H20–H35 Serie 1202, ficha técnica VDI 2198, índice C (10/2020)", locator = "p. 2, columna H25 D, fila 4.2: altura con el mástil retraído h1 = 2,288 m (fila 4.7: techo protector h6 = 2,275 m)" }
+front_overhang = 1.4165
+rear_overhang = 0.3775
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.4165
+track = 0.972
+tyre_width = 0.208
+
+[units.rear_axle]
+position = 3.3215
+track = 0.961
+tyre_width = 0.165
+
+[units.rear_steering]
+kind = "rear-only"
+
+[[sources]]
+document = "Linde Material Handling · H20–H35 Serie 1202, ficha técnica VDI 2198, índice C (10/2020)"
+locator = "p. 2, columna H25 D, filas 1.8, 1.9 y 4.19 a 4.22, horquillas de 1,000 m"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "corner_chamfer"]
+derived = "Largo hasta las puntas de las horquillas l1 = 3,699 m (largo hasta la cara de las horquillas l2 = 2,699 m más las horquillas de serie s/e/l = 45 × 100 × 1 000 mm), ancho delantero b1 = 1,180 m (trasero b2 = 1,176 m) y batalla y = 1,905 m. El voladizo delantero suma la distancia del centro del eje delantero a la cara de las horquillas (x = 0,4165 m) y el largo de las horquillas (1,000 m): 1,4165 m. El voladizo trasero es l2 − x − y = 2,699 − 0,4165 − 1,905 = 0,3775 m. La planta es un rectángulo de esquinas vivas (sin chaflán): cubre el contrapeso redondeado y las horquillas en cualquier separación."
+
+[[sources]]
+document = "Linde Material Handling · H20–H35 Serie 1202, ficha técnica VDI 2198, índice C (10/2020)"
+locator = "p. 2, columna H25 D, filas 3.1 a 3.7, neumáticos superelásticos 225/75-10 (23 × 9-10) delante y 6,50-10 detrás"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width", "rear_axle.track", "rear_axle.tyre_width"]
+derived = "Trocha delantera b10 = 0,972 m y trasera b11 = 0,961 m. El ancho total b1 = 1,180 m pasa por los flancos exteriores de los neumáticos delanteros: con la trocha b10 queda un ancho de 0,208 m por neumático (1,180 − 0,972), el que se usa (diámetro exterior aproximado del 23 × 9-10: 0,584 m). Los neumáticos traseros directrices 6,50-10 tienen 6,50 pulgadas de sección nominal (0,165 m; diámetro aproximado 0,580 m)."
+
+[[sources]]
+document = "Linde Material Handling · H20–H35 Serie 1202, ficha técnica VDI 2198, índice C (10/2020)"
+locator = "p. 2, columna H25 D, filas 4.35 y 4.36: radio de giro Wa = 2,415 m y distancia mínima al centro de giro b13 = 0,659 m; planta de giro de la p. 6"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "El eje delantero es motriz y fijo y solo giran las ruedas traseras: el centro de giro yace sobre la recta del eje delantero, y la planta de la p. 6 acota b13 desde el eje longitudinal hasta él. Con la batalla y = 1,905 m, el ángulo equivalente en el centro del eje trasero es atan(1,905 / 0,659) = 1,2377504 rad (70,918°). Se guarda 1,237745 rad (70,9176°), redondeado hacia abajo: el centro de giro queda a 0,65901 m, un giro apenas más abierto que el de la ficha. Con la trocha b11 = 0,961 m, las ruedas traseras quedan a unos 84,6° la interior y 59,1° la exterior. El flanco exterior del neumático delantero exterior pasa a 0,659 + 0,590 = 1,249 m del centro de giro y el centro del eje trasero, a 1,905 / sen 70,918° = 2,016 m. Wa es el radio del punto más alejado del contrapeso redondeado: el contorno en planta de la p. 6, girando alrededor de ese mismo centro, llega a unos 2,42 m, lo que confirma la lectura de b13. La esquina trasera exterior de la planta rectangular barre 2,602 m, 0,187 m más que Wa, y la esquina delantera exterior, 1,889 m, por fuera de las puntas de las horquillas aun separadas hasta los extremos del portahorquillas (b3 = 1,150 m: 1,879 m). Los anchos de pasillo publicados cumplen Ast = Wa + x + l6 + a: 2,415 + 0,4165 + 1,000 + 0,200 = 4,032 m (palé de 1 000 × 1 200 mm transversal) y 4,232 m con l6 = 1,200 m (palé de 800 × 1 200 mm a lo largo de las horquillas)."

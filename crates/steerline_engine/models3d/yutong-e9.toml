@@ -1,0 +1,229 @@
+# Yutong E9 (ZK6890BEVG), bus eléctrico urbano de 9 m de la Red: ficha de
+# forma del modelo 3D. x en fracciones del largo desde el frente, z en
+# fracciones de la altura total (con los equipos del techo), t en
+# fracciones del semiancho del contorno en planta y u en fracciones del
+# semiancho del vehículo. Forma ilustrativa dentro de la envolvente de
+# cálculo.
+vehicles = ["yutong-e9"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [196, 64, 62]
+paint_note = "color de catálogo: librea de la Red, rojo con faldón blanco y vidrios oscuros, en tonos suaves (la del Yutong E12 de la biblioteca)"
+livery = [236, 238, 238]
+trim = [70, 74, 80]
+glass = [92, 100, 110]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+# La cintura sube en la cola hasta el pie de la tapa trasera.
+[profile]
+upper = [
+    [0.0, 0.822], [0.006, 0.843], [0.014, 0.86], [0.026, 0.872], [0.045, 0.882],
+    [0.958, 0.884], [0.978, 0.878], [0.99, 0.862], [1.0, 0.838],
+]
+lower = [[0.0, 0.092], [0.03, 0.074], [0.95, 0.074], [1.0, 0.112]]
+shoulder = [[0.0, 0.34], [1.0, 0.34]]
+belt = [[0.0, 0.40], [0.975, 0.40], [1.0, 0.53]]
+rail = [[0.0, 0.81], [0.02, 0.845], [0.045, 0.858], [0.96, 0.86], [0.985, 0.85], [1.0, 0.825]]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 1.0], [1.0, 1.0]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+cover = true
+
+# Espejos en un brazo que sale del pilar delantero, sobre la puerta.
+[mirror]
+x = 0.002
+z = 0.56
+length = 0.011
+height = 0.11
+color = "trim"
+width = 0.07
+arm = [[0.016, 0.95, 0.705], [0.006, 0.97, 0.705], [0.007, 0.97, 0.67]]
+
+# Equipos del techo: climatizador adelante, más bajo, y baterías atrás.
+[[pods]]
+name = "climatizador"
+x = [0.203, 0.499]
+width = 0.78
+top = 0.936
+round = 0.25
+edge = 0.12
+vents = [[0.25, 0.33], [0.37, 0.45]]
+
+[[pods]]
+name = "baterías"
+x = [0.575, 0.946]
+width = 0.80
+top = 1.0
+round = 0.25
+edge = 0.18
+
+# Librea: faldón blanco alrededor de todo el bus, rojo arriba.
+[[regions]]
+name = "faldón blanco"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.25], [-0.1, 0.25]]
+
+# Banda de ventanas de vidrio oscuro con sus pilares negros.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.124, 0.278, 0.484, 0.644, 0.742, 0.843]
+side = [[0.02237136, 0.39], [0.973, 0.39], [0.973, 0.842], [0.02237136, 0.842]]
+
+# Frente: contorno negro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros inclinados de tres
+# secciones. El pilar A, la banda de ventanas y la puerta delantera
+# empiezan en x = 0,02237 (0,2 m), un punto del contorno en planta, y los
+# faros llegan a x = 0,01119 (0,1 m), otro: sus esquinas caen en una
+# estación. El corte interior de los faros (u = 0,636) deja una columna
+# de la tapa justo dentro del borde del letrero.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.02237136]
+sharp = true
+front = [[-0.1, 0.31], [1.1, 0.31], [1.1, 0.848], [-0.1, 0.848]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.35], [0.82, 0.35], [0.90, 0.43], [0.90, 0.69], [-0.1, 0.69]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.735], [0.64, 0.735], [0.64, 0.80], [-0.1, 0.80]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.0111856823]
+frame = 0.012
+splits = [0.636, -0.636, 0.74, -0.74]
+front = [
+    [0.56, 0.158], [0.67, 0.155], [0.80, 0.16], [0.915, 0.185], [0.975, 0.235],
+    [1.0, 0.305], [0.86, 0.275], [0.76, 0.239], [0.66, 0.198],
+]
+
+# Puertas a la derecha: la delantera, de una hoja, delante del eje; la
+# central, de dos hojas. Marco oscuro y vidrio casi hasta el piso, con un
+# travesaño a media altura.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+side = [[0.02237136, 0.074], [0.124, 0.074], [0.124, 0.727], [0.02237136, 0.727]]
+
+[[regions]]
+name = "vidrio alto de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+side = [[0.0275, 0.355], [0.119, 0.355], [0.119, 0.69], [0.0275, 0.69]]
+
+[[regions]]
+name = "vidrio bajo de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+side = [[0.0275, 0.14], [0.119, 0.14], [0.119, 0.325], [0.0275, 0.325]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.564]
+side = [[0.484, 0.074], [0.644, 0.074], [0.644, 0.727], [0.484, 0.727]]
+
+[[regions]]
+name = "vidrios altos de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.564]
+side = [[0.489, 0.355], [0.639, 0.355], [0.639, 0.69], [0.489, 0.69]]
+
+[[regions]]
+name = "vidrios bajos de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.564]
+side = [[0.489, 0.14], [0.639, 0.14], [0.639, 0.325], [0.489, 0.325]]
+
+# Cola cerrada: letrero trasero, tapa del compartimento, moldura, pilotos
+# verticales en las esquinas redondeadas y parachoques.
+[[regions]]
+name = "letrero trasero"
+color = "glass"
+cap = true
+sharp = true
+rear = [[-0.1, 0.72], [0.345, 0.72], [0.345, 0.79], [-0.1, 0.79]]
+
+[[regions]]
+name = "tapa trasera"
+cap = true
+sharp = true
+rear = [[-0.1, 0.516], [1.1, 0.516], [1.1, 0.812], [-0.1, 0.812]]
+
+[[regions]]
+name = "moldura trasera"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, 0.338], [0.855, 0.338], [0.855, 0.35], [-0.1, 0.35]]
+
+[[regions]]
+name = "parachoques trasero"
+cap = true
+sharp = true
+rear = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.216], [-0.1, 0.216]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.98833333, 1.0]
+stripes = 4
+rear = [[0.85, 0.215], [1.05, 0.215], [1.05, 0.436], [0.85, 0.436]]

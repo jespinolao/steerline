@@ -1,0 +1,2 @@
+# Los instaladores para Linux y macOS deben conservar LF aunque el clon sea de Windows.
+*.sh text eol=lf

@@ -1,0 +1,50 @@
+id = "ficha-suv-toyota-chr-2024"
+name = "Toyota C-HR 1,8 híbrido 2024 · aro 17 (Reino Unido)"
+class = "SUV"
+max_steer = 0.5776785819527691
+silueta = "auto"
+
+[[units]]
+length = 4.362000
+width = 1.832000
+height = { metres = 1.564, basis = "published", document = "Toyota (GB) PLC, Toyota C-HR Technical Specifications, edición 231109 (noviembre de 2023)", locator = "p. 2, «Exterior dimensions», «Overall height (mm)»: 1564" }
+front_overhang = 0.911000
+rear_overhang = 0.811000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.911000
+track = 1.550000
+tyre_width = 0.215000
+
+[units.rear_axle]
+position = 3.551000
+track = 1.565000
+tyre_width = 0.215000
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota C-HR Technical Specifications, edición 231109 (noviembre de 2023)"
+locator = "p. 2, «Exterior dimensions»: «Overall length (mm)» 4362, «Overall width (mm)» 1832, «Wheelbase (mm)» 2640, «Front track (mm)» 1550, «Rear track (mm)» 1565, «Front overhang (mm)» 911 y «Rear overhang (mm)» 811"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["length","width","wheelbase","front_overhang","steer_axle.track","rear_axle.track","rear_overhang"]
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota C-HR Technical Specifications, edición 231109 (noviembre de 2023)"
+locator = "p. 2, «Wheels & tyres», «Tyres», 1.8 HEV: 215/60R17"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["steer_axle.tyre_width","rear_axle.tyre_width"]
+derived = "Ancho nominal de sección de 215/60R17: 215 mm por neumático."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota C-HR Technical Specifications, edición 231109 (noviembre de 2023)"
+locator = "p. 2, «Steering»: radio de rueda 5,5 m («Min turning radius – tyre (m)» 5.5; «Min turning radius – body (m)» 5.8)"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["max_steer"]
+derived = "Dato de ficha: radio de rueda 5,5 m. La ficha no dice en qué punto del neumático se mide: se toma en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (sqrt(R² − L²) − d)), R = 5,5 m, L = 2,64 m, d = vía / 2 = 1,55 / 2 = 0,775 m. Resultado: 33,098545 grados."
+
+[[sources]]
+document = "Toyota (GB) PLC, Toyota C-HR Technical Specifications, edición 231109 (noviembre de 2023)"
+locator = "p. 2, «Exterior dimensions»"
+variant = { OtherMarket = "Reino Unido" }
+fields = ["corner_chamfer"]
+derived = "La planta de cálculo aproxima la carrocería sin espejos por un rectángulo exterior (chaflán 0)."

@@ -1,0 +1,86 @@
+# Tracto con semirremolque WB-19 21,03 m (AASHTO): vehículo de diseño WB-19 [WB-62] de AASHTO (2018), métrico.
+# Radios publicados: radio mínimo de diseño 13,66 m (rueda delantera exterior),
+# línea central 12,50 m, interior 2,25 m, en un giro de 180°.
+# El voladizo trasero del tracto (1,35 m) es un supuesto: AASHTO no lo tabula.
+# AASHTO no fija un ángulo máximo de articulación: no se fija.
+id = "aashto-wb-19"
+name = "Tracto con semirremolque WB-19 21,03 m (AASHTO)"
+class = "semirremolque"
+# atan(5.94 / (sqrt(13.66² - 5.94²) - 1.3025)) = 28.373°
+max_steer = 0.49519430042983315
+silueta = "semirremolque"
+
+[[units]]
+length = 8.510
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, columna Overall Height, fila WB-19: 4,11 m", derived = "Altura total del conjunto según la norma, aplicada también al tracto (lado seguro): la tabla da una sola altura para el conjunto y no desglosa la del tracto. El modelo 3D dibuja la cabina hasta esa altura." }
+front_overhang = 1.220
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 1.220
+track = 2.305
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.160
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 14.630
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, columna Overall Height, fila WB-19: 4,11 m", derived = "Altura total del conjunto según la norma, aplicada a la caja del semirremolque." }
+front_overhang = 0.760
+rear_overhang = 1.370
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 13.260
+track = 2.322
+tyre_width = 0.30
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila WB-19: ancho 2,59 m, largo 21,03 m, voladizo delantero 1,22 m, voladizo trasero 1,37 m, WB1 5,94 m, WB2 12,50 m, del pivote al centro del tándem trasero 12,50 m"
+variant = "Standard"
+fields = ["width", "wheelbase", "towed_from_hitch"]
+derived = "WB1 es la distancia entre ejes del tracto, hasta el centro de su eje trasero (o tándem); WB2, del pivote al centro del eje trasero (o tándem) del semirremolque. Cada grupo de ejes se trata con un eje equivalente en su centro. Ancho de la tabla en las dos unidades."
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila WB-19: ancho 2,59 m, largo 21,03 m, voladizo delantero 1,22 m, voladizo trasero 1,37 m, WB1 5,94 m, WB2 12,50 m, del pivote al centro del tándem trasero 12,50 m; Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76 (19,05 m del eje delantero al último eje)"
+variant = "Standard"
+fields = ["hitch_from_rear_axle"]
+derived = "La tabla da del pivote al centro del tándem trasero lo mismo que WB2: el pivote queda sobre el centro del eje trasero del tracto (desplazamiento 0). La figura del WB-62 cierra igual: 5,94 + 12,50 + 0,61 = 19,05 m, la cota del eje delantero al último eje"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila WB-19: ancho 2,59 m, largo 21,03 m, voladizo delantero 1,22 m, voladizo trasero 1,37 m, WB1 5,94 m, WB2 12,50 m, del pivote al centro del tándem trasero 12,50 m; Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76 (cota de 1,35 m [4,4 ft] junto al tándem del tracto; 19,05 m del eje delantero al último eje); SCT, Manual de Proyecto Geométrico de Carreteras 2018, Figura III.11; Orden FOM/273/2016 (norma española de trazado), Tabla A3.1"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Tracto: voladizo delantero 1,22 m (tabla) y voladizo trasero 1,35 m detrás del centro de su eje trasero, supuesto del complemento: AASHTO no tabula cuánto sobresale el bastidor del tracto detrás de su eje motriz. Es la cota de 1,35 m [4,4 ft] que la figura del WB-62 rotula junto al tándem del tracto, leída como el fin del bastidor desde el centro del tándem (la figura no lo dice; el Manual de Proyecto Geométrico de Carreteras de la SCT, 2018, la repite en su Figura III.11). Es mayor que el 1,00 m de la norma española de trazado (Orden FOM/273/2016), así que da una huella más ancha. Largo del tracto 1,22 + 5,94 + 1,35 = 8,510 m. Semirremolque: el semirremolque mide 14,63 m (48 ft, nota de la tabla); su frente queda 14,63 − 12,50 − 1,37 = 0,76 m por delante del pivote, la cota de 0,76 m que la figura rotula en el frente del semirremolque; su voladizo trasero es el de la tabla, 1,37 m desde el centro del tándem (con ese valor cierra el largo total, aunque la nota de la tabla diga que se mide desde el último eje); largo 0,76 + 12,50 + 1,37 = 14,630 m; semirremolque de 14,63 m (48,0 ft, nota de la tabla). Una unidad arrastrada mide su voladizo delantero desde el enganche"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila WB-19: ancho 2,59 m, largo 21,03 m, voladizo delantero 1,22 m, voladizo trasero 1,37 m, WB1 5,94 m, WB2 12,50 m, del pivote al centro del tándem trasero 12,50 m: la tabla no da vías ni neumáticos; Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, WB-19: radio mínimo de diseño 13,66 m, radio de la línea central (CTR) 12,50 m, radio interior mínimo 2,25 m; Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76: ángulo máximo de dirección 28,4°, ángulo de articulación 65,0°, radio exterior barrido «46.3 ft max. [14.11 m]». Los mismos radios en pies (44,8, 41,0 y 7,4 ft) en la Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: AASHTO no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,59 − 0,30 = 2,290 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La rueda delantera es la excepción: la tabla da el radio mínimo de diseño R = 13,66 m, medido en la rueda delantera exterior, y el radio de la línea central CTR = 12,50 m, medido en el centro del eje delantero; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,302 m del centro del eje (L = 5,94 m), 0,007 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en CTR a la vez: vía delantera = 2 × 1,3025 − 0,30 = 2,305 m. Las ruedas del semirremolque también van más afuera: con el borde en el costado, el modelo pasaría 15 mm por fuera del radio interior publicado en el giro mínimo de 180° (el interior se toma como el de la tabla, 2,25 m). Su vía se abre 16 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,59 − 0,30 + 2 × 0,016 = 2,322 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, WB-19: radio mínimo de diseño 13,66 m, radio de la línea central (CTR) 12,50 m, radio interior mínimo 2,25 m; Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76: ángulo máximo de dirección 28,4°, ángulo de articulación 65,0°, radio exterior barrido «46.3 ft max. [14.11 m]». Los mismos radios en pies (44,8, 41,0 y 7,4 ft) en la Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de diseño R, que AASHTO mide en la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 13,66 m, L = 5,94 m (WB1) y d = 1,302 m (del centro del eje al borde exterior del neumático delantero; ver la fuente de las vías), que da 28,373°, el 28,4° de la figura. El centro del eje delantero gira entonces con radio L / sen δ = 12,500 m (CTR publicado: 12,50 m)"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76: dibuja las carrocerías en planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la figura; es la forma más ancha de la carrocería"

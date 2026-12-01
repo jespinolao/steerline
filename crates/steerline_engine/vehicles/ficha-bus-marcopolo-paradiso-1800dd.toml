@@ -1,0 +1,68 @@
+# Marcopolo Paradiso G8 1800 DD de 15 m sobre chasis Scania K 8x2: doble eje
+# delantero direccional y, detrás, eje motriz y eje auxiliar sin dirección.
+# El eje direccional del modelo es el primero de los dos delanteros y el
+# trasero, el centro del grupo trasero (ver la fuente de los ejes).
+# Del ángulo máximo de giro del chasis (52°, rueda interior del primer eje):
+# atan(8.789 / (8.789 / tan 52° + 2.188 / 2)) = 47.831°; la rueda delantera
+# exterior pasa a 12.725 m (ver la fuente de max_steer).
+id = "ficha-bus-marcopolo-paradiso-1800dd"
+name = "Marcopolo Paradiso G8 1800 DD · Bus 2 pisos 15 m 8×2 (Internacional)"
+class = "Bus"
+max_steer = 0.8348083329340071
+silueta = "bus"
+
+[[units]]
+length = 15.000
+width = 2.600
+height = { metres = 4.100, basis = "published", document = "Marcopolo · Paradiso G8 1800 DD, catálogo (español, digital) · Scania CV AB, hoja de producto «Scania Marcopolo: Audace, Paradiso and Viaggio» (edición 2022.04, XX21MC282)", locator = "catálogo de Marcopolo, p. 3, «Dimensiones»: «Longitudes: 14.000 mm a 15.000 mm», «Ancho: 2.600 mm», «Altura exterior: 4.100 mm» · hoja de producto de Scania, p. 2, Dimensions: «Height: … Paradiso 1800 DD: 4.1 m»" }
+front_overhang = 2.683
+rear_overhang = 3.528
+corner_chamfer = 0.0
+
+[units.steer_axle]
+# Primer eje delantero: su rueda exterior traza la huella exterior.
+position = 2.683
+track = 2.188
+tyre_width = 0.295
+
+[units.rear_axle]
+# Eje equivalente en el centro del grupo trasero (motriz y auxiliar).
+position = 11.472
+track = 1.920
+# Ruedas dobles: el borde exterior en el costado (ver su fuente).
+tyre_width = 0.680
+
+[[sources]]
+document = "Marcopolo · Paradiso G8 1800 DD, catálogo (español, digital) · Scania CV AB, folleto «Scania Marcopolo: Audace, Paradiso and Viaggio»"
+locator = "catálogo de Marcopolo, p. 3, «Dimensiones»: «Longitudes: 14.000 mm a 15.000 mm», «Ancho: 2.600 mm», «Altura exterior: 4.100 mm» (altura interna 1.800 mm el piso inferior y 1.780 mm el superior); p. 2: «una carrocería que permite el uso de chasis 6x2 y 8x2». El catálogo no da distancia entre ejes, voladizos ni diámetro de giro · folleto de Scania, edición 2022.05 (XX21MC283), p. 6: Paradiso 1800 DD «14.0 to 15.0 m», «Width: 2.60 m» y «4-axle with double front axles» (la versión de cuatro ejes es la 8x2)"
+variant = { OtherMarket = "Internacional (catálogo en español)" }
+fields = ["length", "width"]
+derived = "Se toma el largo mayor de la gama, 15,000 m: el de la versión de cuatro ejes (8×2), con dos ejes delanteros, según Scania. Las cifras de Marcopolo coinciden con las de Scania: no hay diferencia entre mercados"
+
+[[sources]]
+document = "Scania CV AB, folleto «Scania Marcopolo: Audace, Paradiso and Viaggio» (edición 2022.05, XX21MC283) · Scania Brasil, chasis K 400 IB8x2 para buses de carretera (edición 2019.06)"
+locator = "folleto, p. 3, «Axles, doors and lengths»: vista lateral a escala del «Paradiso 1800 DD», «6x2 and 8x2, 14.0 – 15.0 m», dibujado con cuatro ejes · hoja del chasis, p. 2, plano del chasis: 1.400 mm entre los ejes delanteros y 1.300 mm entre el eje motriz y el auxiliar, con el motriz delante"
+variant = { OtherMarket = "Internacional; chasis Scania K 8x2" }
+fields = ["front_overhang", "wheelbase", "rear_overhang"]
+derived = "La vista lateral del folleto dibuja el bus de cuatro ejes a escala. Medida con las distancias entre ejes de la hoja del chasis como escala (1,400 m entre los delanteros y 1,300 m entre el motriz y el auxiliar, que el dibujo respeta), la carrocería mide 15,018 m: la versión de 15,000 m, con 0,12 % de diferencia. El dibujo se escala al largo publicado, 15,000 m, que manda: con la escala de los ejes, el voladizo delantero, la distancia entre ejes y el voladizo trasero saldrían de 3 a 11 mm mayores, dentro de la precisión del dibujo. Desde el frente: primer eje a 2,683 m (el voladizo delantero), segundo eje a 4,081 m, eje motriz a 10,823 m y eje auxiliar a 12,122 m; el centro del grupo trasero queda a 11,472 m. El eje auxiliar no tiene dirección (la hoja no la ofrece), y el eje trasero equivalente va en el centro del grupo trasero: el eje motriz, de ruedas dobles y más cargado, se agarra más que el auxiliar, así que el punto sin deriva del bus real queda en ese centro o delante de él, con un barrido interior igual o menor que el del modelo. El eje direccional del modelo es el primero de los dos delanteros: su rueda exterior traza la huella exterior y, con el centro de giro en el mismo eje trasero, la carrocería se mueve como la real; el segundo eje gira menos y pasa por dentro de esa huella. Un eje direccional equivalente en el centro del grupo delantero dejaría el barrido interior más angosto que el real. Entre ejes del modelo: 11,472 − 2,683 = 8,789 m; voladizo trasero: 15,000 − 11,472 = 3,528 m"
+
+[[sources]]
+document = "Scania Brasil, chasis K 400 IB8x2 para buses de carretera (edición 2019.06)"
+locator = "p. 2, Dimensões: «Largura dianteira» 2.483 mm y «Largura traseira» 2.467 mm; Pneus: 295/80 R22,5"
+variant = { OtherMarket = "Brasil; chasis Scania K 8x2" }
+fields = ["track", "tyre_width"]
+derived = "Los anchos de la hoja van por fuera de las ruedas: como vía entre centros de neumático, 2,483 m dejaría las ruedas delanteras por fuera del ancho de 2,600 m. Primer eje: neumático 295/80 R22,5 de 0,295 m y vía 2,483 − 0,295 = 2,188 m, con el borde exterior de la rueda a 1,2415 m del eje del bus, el publicado. Eje trasero, de ruedas dobles: con el ancho publicado (2,467 m) la traza de la rueda quedaría 0,067 m por dentro del costado. Para quedar del lado seguro, el borde exterior se lleva al costado de la carrocería, con un par de 0,680 m, algo más ancho que el real (dos neumáticos de 0,295 m y su separación), y vía 2,600 − 0,680 = 1,920 m: la traza modelada queda igual o por fuera de la real"
+
+[[sources]]
+document = "Scania Brasil, chasis K 400 IB8x2 para buses de carretera (edición 2019.06)"
+locator = "p. 2, Dimensões: ángulo máximo de giro 52° («Ângulo máximo de giro» 52°); la hoja no publica diámetro de giro"
+variant = { OtherMarket = "Brasil; chasis Scania K 8x2" }
+fields = ["max_steer"]
+derived = "Las fuentes consultadas no publican un diámetro de giro de este bus. Se usa el ángulo máximo de giro del chasis, 52°, que la hoja no dice de qué rueda es; se lee como el de la rueda interior del primer eje, la lectura que da el giro más abierto (como ángulo medio del eje, el modelo giraría más cerrado). A giro máximo, el centro de giro queda en la línea del eje trasero equivalente, a R0 = L / tan 52° + v / 2 del centro de ese eje, con L = 8,789 m (del primer eje al eje trasero equivalente) y v = 2,188 m (vía del primer eje): R0 = 6,8667 + 1,094 = 7,9607 m, y el ángulo equivalente del eje es δ = atan(L / R0) = 47,831°. El borde exterior de la rueda delantera exterior pasa entonces a √((R0 + 1,2415)² + L²) = 12,725 m del centro de giro (diámetro entre bordillos de 25,45 m), y la esquina delantera exterior de la carrocería, a 14,743 m. El modelo no gira más cerrado que el chasis"
+
+[[sources]]
+document = "Marcopolo · Paradiso G8 1800 DD, catálogo (español, digital)"
+locator = "catálogo de Marcopolo, p. 3 (el catálogo no publica esquinas biseladas)"
+variant = { OtherMarket = "Internacional (catálogo en español)" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

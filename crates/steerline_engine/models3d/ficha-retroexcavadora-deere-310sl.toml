@@ -1,0 +1,27 @@
+# John Deere 310SL MFWD: ficha de forma del modelo 3D, en la postura de la
+# lámina de dimensiones de la ficha (balde apoyado, retroexcavadora plegada
+# para el transporte, estabilizadores recogidos).
+vehicles = ["ficha-retroexcavadora-deere-310sl"]
+style = "retroexcavadora"
+
+[colors]
+# Amarillo construcción de John Deere suavizado: capó, chasis, torres y
+# cilindros de levante, baldes, torre de giro, estabilizadores, techo y llantas.
+paint = [240, 204, 86]
+paint_note = "color de catálogo: amarillo construcción de John Deere, suavizado y poco saturado para el dibujo técnico con aristas negras; brazos de la cargadora, pluma, brazo, cabina, guardabarros, cubierta y parrilla del capó y neumáticos en gris oscuro"
+# Gris oscuro (no negro): brazos, pluma, brazo, cabina, guardabarros,
+# cubierta del capó, parrilla, zapatas, cilindros y neumáticos.
+trim = [62, 65, 70]
+# Vidrio gris azulado claro.
+glass = [172, 194, 210]
+# Vástagos y pasadores.
+chrome = [218, 222, 226]
+# Focos de trabajo del techo.
+headlamp = [240, 244, 248]
+# Pilotos traseros del techo y traba de servicio de la cargadora.
+taillamp = [204, 60, 60]
+# Luces ámbar de las esquinas delanteras del techo.
+livery = [238, 168, 74]
+
+[retroexcavadora]
+brand = "deere"

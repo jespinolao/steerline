@@ -1,0 +1,25 @@
+# CASE 580N Series 2 4×4: ficha de forma del modelo 3D, en la postura de las
+# láminas de dimensiones de la ficha (cucharón apoyado, retroexcavadora plegada).
+vehicles = ["ficha-retroexcavadora-case-580n-s2"]
+style = "retroexcavadora"
+
+[colors]
+# Power Tan de CASE suavizado: brazos, capó, torre de giro, pluma y brazo.
+paint = [226, 176, 100]
+paint_note = "color de catálogo: Power Tan de CASE, suavizado y poco saturado para el dibujo técnico con aristas negras; cabina, techo, guardabarros, chasis, cucharones, estabilizadores y neumáticos en gris oscuro, llantas en gris acero"
+# Gris oscuro (no negro): cabina, techo, guardabarros, chasis, cucharones,
+# estabilizadores, cilindros y neumáticos.
+trim = [62, 66, 72]
+# Vidrio gris azulado claro.
+glass = [172, 194, 210]
+# Vástagos y pasadores.
+chrome = [218, 222, 226]
+# Focos de trabajo del techo y de los pilares.
+headlamp = [240, 244, 248]
+# Pilotos traseros y franja reflectante del capó.
+taillamp = [204, 60, 60]
+# Baliza ámbar del techo.
+livery = [238, 168, 74]
+
+[retroexcavadora]
+brand = "case"
