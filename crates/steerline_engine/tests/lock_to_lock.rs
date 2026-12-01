@@ -26,7 +26,7 @@ fn is_design(v: &Vehicle) -> bool {
 /// mineros, las máquinas sin dato del fabricante, las motos, la bicicleta y
 /// el triciclo, y los que no caben, por su tipo o por su largo, en las
 /// clases de las láminas de Auckland Transport.
-const WITHOUT_A_TIME: [&str; 33] = [
+const WITHOUT_A_TIME: [&str; 39] = [
     "ficha-camion-hino-300-616-tolva-2525",
     "ficha-camion-hino-300-717-tolva",
     "ficha-tracto-hino-ss-2848",
@@ -35,6 +35,13 @@ const WITHOUT_A_TIME: [&str; 33] = [
     "ficha-bus-fuso-rosa-lwb-standard",
     "ficha-bus-marcopolo-paradiso-1800dd",
     "yutong-e9",
+    // Buses más cortos que el bus rígido más corto de las láminas (11,3 m).
+    "ficha-bus-alexander-dennis-enviro400ev-londres",
+    "ficha-bus-alexander-dennis-enviro400ev",
+    "ficha-bus-alexander-dennis-enviro200-108",
+    "ficha-bus-alexander-dennis-enviro200-89",
+    "ficha-bus-menarini-citymood-10",
+    "ficha-bus-mercedes-benz-citaro-k",
     "ficha-bomberos-unimog-u5023-varus",
     "ficha-pickup-ford-f150-xl-2024",
     "ficha-pickup-toyota-hilux-hl3",
@@ -132,6 +139,9 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bus-iveco-urbanway-12-gnc", 6.0),
         ("ficha-bus-heuliez-gx-337-elec", 6.0),
         ("ficha-bus-bluebus-12", 6.0),
+        ("ficha-bus-alexander-dennis-enviro400-115", 6.0),
+        ("ficha-bus-menarini-citymood-12", 6.0),
+        ("ficha-bus-menarini-citymood-12e", 6.0),
         // Buses articulados de la clase «Bus articulado», hasta 19 m.
         ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
         ("ficha-bus-irizar-ie-tram-18", 6.0),

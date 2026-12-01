@@ -1,0 +1,199 @@
+# Alexander Dennis Enviro400 de 11,5 m: ficha de forma del modelo 3D. Bus
+# urbano de dos pisos, a partir de la forma del Marcopolo Paradiso 1800 DD de
+# la biblioteca, con el frente casi vertical de un bus urbano: el parabrisas
+# del conductor en la tapa del frente y el del piso alto en la cara inclinada
+# sobre ella. Una puerta a la izquierda, delante del eje; el motor diésel,
+# detrás de la rejilla de la cola. x en fracciones del largo desde el frente
+# y z en fracciones de la altura total.
+vehicles = ["ficha-bus-alexander-dennis-enviro400-115"]
+style = "bus urbano de dos pisos"
+doors = 1
+
+[colors]
+paint = [104, 120, 176]
+paint_note = "color de catálogo del modelo: la librea de Alexander Dennis de la foto de su ficha, azul oscuro con faldón azul claro, en tonos suaves"
+livery = [150, 176, 222]
+trim = [70, 74, 80]
+glass = [92, 100, 110]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.5233], [0.00261, 0.5698], [0.00609, 0.6279], [0.00957, 0.686], [0.01304, 0.7442],
+    [0.01652, 0.7977], [0.02087, 0.8465], [0.02609, 0.8884], [0.03304, 0.9256], [0.04174, 0.9558],
+    [0.05391, 0.9791], [0.06957, 0.993], [0.0913, 1.0], [0.97391, 1.0], [0.98957, 0.993],
+    [1.0, 0.9767],
+]
+lower = [[0.0, 0.0977], [0.0087, 0.0791], [0.94783, 0.0791], [1.0, 0.1047]]
+shoulder = [[0.0, 0.3256], [1.0, 0.3256]]
+belt = [[0.0, 0.493], [0.00348, 0.5581], [0.0087, 0.5953], [0.01739, 0.6047], [1.0, 0.6047]]
+rail = [
+    [0.0, 0.507], [0.00261, 0.5535], [0.00609, 0.6093], [0.00957, 0.6674], [0.01304, 0.7256],
+    [0.01652, 0.7791], [0.02087, 0.8279], [0.02609, 0.8698], [0.03304, 0.9047], [0.04174, 0.9279],
+    [0.05391, 0.9442], [0.07391, 0.9512], [0.09565, 0.9535], [0.98261, 0.9535], [1.0, 0.9442],
+]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.985], [1.0, 0.985]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.20
+belt_line = false
+rail_line = false
+roof_line = false
+
+[wheels]
+rim = "acero"
+spokes = 10
+cover = false
+
+# Espejos de brazo: nacen sobre el parabrisas del conductor y cuelgan
+# delante de sus esquinas.
+[mirror]
+x = 0.00174
+z = 0.3767
+length = 0.0122
+height = 0.0977
+color = "trim"
+width = 0.07
+arm = [[0.01739, 0.97, 0.5349], [0.0087, 1.0, 0.5349], [0.00609, 1.0, 0.493], [0.00783, 1.0, 0.4744]]
+
+# Librea: faldón azul claro, azul oscuro arriba.
+[[regions]]
+name = "faldón"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.1442], [-0.1, 0.1442]]
+
+# Ventanas del piso bajo, bajo la cintura, con sus pilares.
+[[regions]]
+name = "ventanas del piso bajo"
+color = "glass"
+band = "lower"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.13043, 0.29565, 0.42348, 0.5513, 0.67913, 0.80696]
+side = [[0.01739, 0.2372], [0.93478, 0.2372], [0.93478, 0.4698], [0.01739, 0.4698]]
+
+# Ventanas del piso alto, de la cintura al borde del techo, con sus
+# pilares.
+[[regions]]
+name = "ventanas del piso alto"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+rail_clear = 0.02
+mullion = 0.06
+mullions = [0.18534, 0.31677, 0.4482, 0.57963, 0.71106, 0.84248]
+side = [[0.05391, 0.6233], [0.97391, 0.6233], [0.97391, 0.9256], [0.05391, 0.9256]]
+
+# Frente: parabrisas del piso alto, en la cara inclinada, letrero de
+# destino, parabrisas del conductor con su contorno oscuro y faros.
+[[regions]]
+name = "parabrisas del piso alto"
+color = "glass"
+band = "top"
+x = [0.0, 0.05391]
+sharp = true
+frame = 0.02
+rail_clear = 0.08
+front = [[-0.1, 0.5628], [1.1, 0.5628], [1.1, 0.9186], [-0.1, 0.9186]]
+
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.01217]
+sharp = true
+front = [[-0.1, 0.214], [1.1, 0.214], [1.1, 0.5465], [-0.1, 0.5465]]
+
+[[regions]]
+name = "parabrisas del conductor"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.2326], [0.8, 0.2326], [0.85, 0.2558], [0.85, 0.4512], [-0.1, 0.4512]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.4698], [0.72, 0.4698], [0.72, 0.5116], [-0.1, 0.5116]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.01217]
+frame = 0.012
+splits = [0.7, -0.7, 0.78, -0.78]
+front = [
+    [0.6, 0.1442], [0.75, 0.1477], [0.9, 0.1535], [1.05, 0.1581], [1.05, 0.186],
+    [0.9, 0.1837], [0.75, 0.1779], [0.62, 0.1744],
+]
+
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.0713]
+side = [[0.01913, 0.0814], [0.12348, 0.0814], [0.12348, 0.4791], [0.01913, 0.4791]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.0713]
+side = [[0.02261, 0.186], [0.12, 0.186], [0.12, 0.4605], [0.02261, 0.4605]]
+
+# Cola: luneta del piso alto, tapa del compartimento trasero con su
+# rejilla y pilotos verticales en las esquinas.
+[[regions]]
+name = "luneta del piso alto"
+color = "glass"
+cap = true
+sharp = true
+round = 0.05
+frame = 0.02
+rear = [[-0.1, 0.6628], [0.74, 0.6628], [0.8, 0.686], [0.8, 0.8953], [-0.1, 0.8953]]
+
+[[regions]]
+name = "tapa trasera"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.1279], [0.66, 0.1279], [0.68, 0.1512], [0.68, 0.407], [-0.1, 0.407]]
+
+[[regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 4
+rear = [[-0.1, 0.2907], [0.55, 0.2907], [0.55, 0.3767], [-0.1, 0.3767]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.98783, 1.0]
+stripes = 3
+rear = [[0.8, 0.1279], [1.05, 0.1279], [1.05, 0.3605], [0.8, 0.3605]]

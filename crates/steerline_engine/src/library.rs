@@ -292,7 +292,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 39] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 48] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -301,6 +301,11 @@ const COMMERCIAL_FILES: [(&str, &str); 39] = vehicle_files![
     "ficha-automovil-toyota-prius-2021.toml",
     "ficha-automovil-toyota-yaris-2022.toml",
     "ficha-bicicleta.toml",
+    "ficha-bus-alexander-dennis-enviro200-108.toml",
+    "ficha-bus-alexander-dennis-enviro200-89.toml",
+    "ficha-bus-alexander-dennis-enviro400-115.toml",
+    "ficha-bus-alexander-dennis-enviro400ev.toml",
+    "ficha-bus-alexander-dennis-enviro400ev-londres.toml",
     "ficha-bus-bluebus-12.toml",
     "ficha-bus-fuso-rosa-lwb-standard.toml",
     "ficha-bus-fuso-rosa-swb-22.toml",
@@ -311,6 +316,10 @@ const COMMERCIAL_FILES: [(&str, &str); 39] = vehicle_files![
     "ficha-bus-iveco-urbanway-12-gnc.toml",
     "ficha-bus-iveco-urbanway-18-gnc.toml",
     "ficha-bus-marcopolo-paradiso-1800dd.toml",
+    "ficha-bus-menarini-citymood-10.toml",
+    "ficha-bus-menarini-citymood-12.toml",
+    "ficha-bus-menarini-citymood-12e.toml",
+    "ficha-bus-mercedes-benz-citaro-k.toml",
     "ficha-bus-mercedes-benz-ecitaro.toml",
     "ficha-bus-mercedes-benz-ecitaro-g.toml",
     "ficha-bus-volvo-7900-electric-articulated-18.toml",

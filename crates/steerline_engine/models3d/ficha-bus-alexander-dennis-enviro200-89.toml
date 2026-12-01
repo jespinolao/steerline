@@ -1,0 +1,159 @@
+# Alexander Dennis Enviro200 de 8,9 m: ficha de forma del modelo 3D. Bus
+# urbano de un piso, de la misma clase que el Yutong E12 de la biblioteca,
+# con su puerta a la izquierda, delante del eje. x en fracciones del largo
+# desde el frente, z en fracciones de la altura total, t en fracciones del
+# semiancho del contorno en planta y u en fracciones del semiancho del
+# vehículo. Forma ilustrativa dentro de la envolvente de cálculo.
+vehicles = ["ficha-bus-alexander-dennis-enviro200-89"]
+style = "bus urbano de piso bajo"
+doors = 1
+
+[colors]
+paint = [236, 238, 240]
+paint_note = "color de catálogo del modelo: el blanco de la foto de la ficha de Alexander Dennis, con la banda de ventanas oscura, en un tono suave"
+trim = [70, 74, 80]
+glass = [92, 100, 110]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.9755], [0.00556, 0.9843], [0.01333, 0.9923], [0.02667, 0.9976], [0.05444, 1.0],
+    [0.94556, 1.0], [0.98, 0.9955], [1.0, 0.985],
+]
+lower = [[0.0, 0.1119], [0.05444, 0.0979], [0.93222, 0.0979], [1.0, 0.1294]]
+shoulder = [[0.0, 0.3322], [1.0, 0.3322]]
+belt = [[0.0, 0.3916], [1.0, 0.3916]]
+rail = [[0.0, 0.9388], [0.02667, 0.95], [0.97333, 0.951], [1.0, 0.9423]]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.99], [1.0, 0.99]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 6
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.00278
+z = 0.5804
+length = 0.0133
+height = 0.1678
+color = "trim"
+width = 0.07
+arm = [[0.02111, 0.93, 0.972], [0.01111, 0.955, 0.979], [0.00778, 0.965, 0.9301], [0.00944, 0.968, 0.7483]]
+
+# Banda de ventanas de vidrio oscuro con sus pilares.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.02444, 0.15778, 0.32267, 0.48756, 0.65244, 0.81733]
+side = [[0.01778, 0.3846], [0.98222, 0.3846], [0.98222, 0.9021], [0.01778, 0.9021]]
+
+# Frente: contorno oscuro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.01667]
+sharp = true
+front = [[-0.1, 0.3916], [1.1, 0.3916], [1.1, 0.9388], [-0.1, 0.9388]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.3846], [0.8, 0.3846], [0.84, 0.4196], [0.84, 0.8462], [-0.1, 0.8462]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.8671], [0.66, 0.8671], [0.66, 0.9301], [-0.1, 0.9301]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.01667]
+frame = 0.012
+splits = [0.7, -0.7, 0.78, -0.78]
+front = [
+    [0.6, 0.2168], [0.75, 0.222], [0.9, 0.2308], [1.05, 0.2378], [1.05, 0.2727],
+    [0.9, 0.2692], [0.75, 0.2587], [0.62, 0.2552],
+]
+
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.09111]
+side = [[0.02444, 0.1014], [0.15778, 0.1014], [0.15778, 0.8322], [0.02444, 0.8322]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.09111]
+side = [[0.02889, 0.2552], [0.15333, 0.2552], [0.15333, 0.8112], [0.02889, 0.8112]]
+
+# Cola: luneta, tapa del motor con su rejilla y pilotos.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+frame = 0.025
+rear = [[-0.1, 0.6189], [0.7, 0.6189], [0.74, 0.6608], [0.74, 0.9441], [-0.1, 0.9441]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.2972], [0.66, 0.2972], [0.68, 0.3322], [0.68, 0.5664], [-0.1, 0.5664]]
+
+[[regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 2
+rear = [[-0.1, 0.4965], [0.45, 0.4965], [0.45, 0.542], [-0.1, 0.542]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.98444, 1.0]
+stripes = 3
+rear = [[0.8, 0.3322], [1.05, 0.3322], [1.05, 0.507], [0.8, 0.507]]

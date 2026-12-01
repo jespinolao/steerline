@@ -1554,7 +1554,6 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         id,
         "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard"
     );
-    let electric = matches!(id, "yutong-e9" | "yutong-e12");
     let interurban = matches!(
         id,
         "redevu-bus-interurbano" | "aashto-bus-12" | "dg2018-b2" | "dg2018-b3-1"
@@ -1606,25 +1605,31 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             (0.979, 0.78),
         ]);
     }
-    let (equipment_from, equipment_to) = if electric {
-        if id == "yutong-e12" {
-            (0.45, 0.84)
-        } else {
-            (0.39, 0.74)
-        }
-    } else if interurban {
-        (0.38, 0.62)
-    } else {
-        (0.35, 0.57)
+    // Los equipos del techo, donde los pone el modelo 3D de cada bus con
+    // ficha de forma: los de Alexander Dennis, de dos pisos o de un piso, no
+    // llevan ninguno, y la tapa de las baterías del Citymood 12e cubre casi
+    // todo el techo y sus escotillas.
+    let equipment = match id {
+        "yutong-e12" => Some((0.45, 0.84)),
+        "yutong-e9" => Some((0.39, 0.74)),
+        "ficha-bus-menarini-citymood-10" => Some((0.226, 0.461)),
+        "ficha-bus-menarini-citymood-12" => Some((0.215, 0.446)),
+        "ficha-bus-menarini-citymood-12e" => Some((0.157, 0.901)),
+        "ficha-bus-mercedes-benz-citaro-k" => Some((0.282, 0.527)),
+        _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
+        _ if interurban => Some((0.38, 0.62)),
+        _ => Some((0.35, 0.57)),
     };
-    sketch.rect(equipment_from, equipment_to, -0.58, 0.58);
-    for x in [0.0, 0.21, 0.42, 0.63, 0.84] {
-        let x = equipment_from + (equipment_to - equipment_from) * (0.1 + x * 0.88);
-        sketch.line(&[(x, -0.48), (x, 0.48)]);
+    if let Some((equipment_from, equipment_to)) = equipment {
+        sketch.rect(equipment_from, equipment_to, -0.58, 0.58);
+        for x in [0.0, 0.21, 0.42, 0.63, 0.84] {
+            let x = equipment_from + (equipment_to - equipment_from) * (0.1 + x * 0.88);
+            sketch.line(&[(x, -0.48), (x, 0.48)]);
+        }
     }
     if is_rosa {
         sketch.rect(0.67, 0.77, -0.32, 0.32);
-    } else {
+    } else if id != "ficha-bus-menarini-citymood-12e" {
         sketch.rect(0.18, 0.22, -0.34, 0.34);
         sketch.rect(0.82, 0.85, -0.34, 0.34);
     }

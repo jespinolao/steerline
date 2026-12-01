@@ -32,7 +32,7 @@ Ejecute `STLN BIBLIOTECA` para listar los perfiles y `STLN BIBLIOTECA <id>` para
 | Bus | Fuso Rosa SWB Deluxe · 22 plazas | Australia | 6,99 | 3,995 | 205/85R16LT | 12,6 m · diámetro entre bordillos | Fuso Australia, ficha técnica del Rosa SWB Deluxe |
 | Bus | Fuso Rosa LWB Standard · batalla 4,55 m | Australia | 7,73 | 4,55 | 205/85R16LT | 14,2 m · diámetro entre bordillos | Fuso Australia, ficha técnica del Rosa LWB Standard |
 
-Los buses urbanos homologados en la UE, de Irizar, Mercedes-Benz, IVECO, Heuliez, Bluebus y Volvo, tienen su documento: [fuentes-buses-ue.md](fuentes-buses-ue.md).
+Los buses urbanos homologados en la UE, de Irizar, Mercedes-Benz, IVECO, Heuliez, Bluebus y Volvo, tienen su documento: [fuentes-buses-ue.md](fuentes-buses-ue.md). También los del Reino Unido, de Alexander Dennis y de Mercedes-Benz, [fuentes-buses-reino-unido.md](fuentes-buses-reino-unido.md), y los de Italia, de Menarini, [fuentes-buses-italia.md](fuentes-buses-italia.md).
 
 ## Interpretación de las fichas
 
