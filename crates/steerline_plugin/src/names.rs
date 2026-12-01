@@ -133,74 +133,120 @@ mod tests {
             .collect()
     }
 
-    /// Cada vehículo incluido tiene su nombre en inglés, con el mismo
-    /// esqueleto que en castellano: la norma o el mercado entre paréntesis al
-    /// final (el mercado, traducido como en la ficha de la biblioteca) y las
-    /// mismas cifras con punto decimal.
+    /// Los idiomas que traducen los nombres: todos menos el castellano.
+    fn translating() -> impl Iterator<Item = Language> {
+        Language::ALL
+            .into_iter()
+            .filter(|&language| language != Language::Spanish)
+    }
+
+    /// Cada vehículo incluido tiene su nombre en cada idioma que traduce, en
+    /// el catálogo de ese idioma mismo (sin el respaldo inglés), con el mismo
+    /// esqueleto que en castellano: el modelo y su detalle separados por « · »,
+    /// la norma o el mercado entre paréntesis al final (el mercado, traducido
+    /// como en la ficha de la biblioteca) y las mismas cifras, con el
+    /// separador decimal del idioma: punto en inglés y coma en los demás.
     #[test]
-    fn every_included_vehicle_has_its_english_name() {
+    fn every_included_vehicle_has_its_name_in_every_language() {
         let vehicles = builtin();
-        speaking(Language::English, || {
-            for v in &vehicles {
-                let english = localized(v);
-                assert!(
-                    translated("vehicle", &v.id).is_some(),
-                    "{}: falta su nombre en inglés",
-                    v.id
-                );
-                assert!(!english.trim().is_empty(), "{}", v.id);
-                assert_eq!(decimals(&v.name, ','), decimals(&english, '.'), "{}", v.id);
-                for standard in ["(AASHTO)", "(REDEVU)", "(DG-2018)"] {
+        for language in translating() {
+            let tag = language.tag();
+            let separator = match language {
+                Language::English => '.',
+                _ => ',',
+            };
+            let names = crate::i18n::catalog_attributes(language, "vehicle");
+            let markets = crate::i18n::catalog_attributes(language, "market");
+            speaking(language, || {
+                for v in &vehicles {
+                    let name = localized(v);
+                    assert!(names.contains(&v.id), "{}: falta su nombre en {tag}", v.id);
+                    assert!(!name.trim().is_empty(), "{tag} {}", v.id);
                     assert_eq!(
-                        v.name.ends_with(standard),
-                        english.ends_with(standard),
-                        "{}: {english}",
+                        decimals(&v.name, ','),
+                        decimals(&name, separator),
+                        "{tag} {}",
                         v.id
                     );
-                }
-                let spanish_market = v.sources.iter().find_map(|s| match &s.variant {
-                    steerline_engine::Variant::Chile => Some("Chile".to_string()),
-                    steerline_engine::Variant::OtherMarket(name) => Some(name.clone()),
-                    steerline_engine::Variant::Standard => None,
-                });
-                if let Some(spanish_market) = spanish_market {
-                    let tail = format!(" ({spanish_market})");
-                    if v.id.starts_with("ficha-") && v.name.ends_with(&tail) {
-                        let english_tail = format!(" ({})", market(&spanish_market));
-                        assert!(english.ends_with(&english_tail), "{}: {english}", v.id);
+                    assert_eq!(
+                        v.name.contains(" · "),
+                        name.contains(" · "),
+                        "{tag} {}: {name}",
+                        v.id
+                    );
+                    for standard in ["(AASHTO)", "(REDEVU)", "(DG-2018)"] {
+                        assert_eq!(
+                            v.name.ends_with(standard),
+                            name.ends_with(standard),
+                            "{tag} {}: {name}",
+                            v.id
+                        );
+                    }
+                    let spanish_market = v.sources.iter().find_map(|s| match &s.variant {
+                        steerline_engine::Variant::Chile => Some("Chile".to_string()),
+                        steerline_engine::Variant::OtherMarket(name) => Some(name.clone()),
+                        steerline_engine::Variant::Standard => None,
+                    });
+                    if let Some(spanish_market) = spanish_market {
+                        let tail = format!(" ({spanish_market})");
+                        if v.id.starts_with("ficha-") && v.name.ends_with(&tail) {
+                            let translated_tail = format!(" ({})", market(&spanish_market));
+                            assert!(name.ends_with(&translated_tail), "{tag} {}: {name}", v.id);
+                            assert!(
+                                markets.contains(&key(&spanish_market)),
+                                "{spanish_market}: falta en {tag}"
+                            );
+                        }
+                    }
+                    if let Some(alone) = v.without_trailers() {
+                        let uncoupled = localized(&alone);
                         assert!(
-                            translated("market", &key(&spanish_market)).is_some(),
-                            "{spanish_market}: falta en inglés"
+                            uncoupled.starts_with(&format!("{name} (")) && uncoupled.ends_with(')'),
+                            "{tag} {}: {uncoupled}",
+                            v.id
                         );
                     }
                 }
-                if let Some(alone) = v.without_trailers() {
-                    assert_eq!(localized(&alone), format!("{english} (no trailer)"));
-                }
-            }
+            });
+        }
+        speaking(Language::English, || {
+            let wb19 = vehicles.iter().find(|v| v.id == "aashto-wb-19").unwrap();
+            let alone = wb19.without_trailers().unwrap();
+            assert_eq!(
+                localized(&alone),
+                "Tractor-semitrailer WB-19 21.03 m (AASHTO) (no trailer)"
+            );
         });
     }
 
-    /// Cada nombre inglés es de un vehículo incluido: ninguno queda de uno
+    /// Cada nombre traducido es de un vehículo incluido: ninguno queda de uno
     /// que ya no está.
     #[test]
-    fn every_english_name_belongs_to_an_included_vehicle() {
+    fn every_translated_name_belongs_to_an_included_vehicle() {
         let ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-        let english = crate::i18n::catalog_attributes(Language::English, "vehicle");
-        assert!(!english.is_empty());
-        for id in english {
-            assert!(ids.contains(&id), "{id} no es un vehículo incluido");
+        for language in translating() {
+            let names = crate::i18n::catalog_attributes(language, "vehicle");
+            assert!(!names.is_empty(), "{}", language.tag());
+            for id in names {
+                assert!(
+                    ids.contains(&id),
+                    "{}: {id} no es un vehículo incluido",
+                    language.tag()
+                );
+            }
         }
     }
 
     #[test]
-    fn a_user_vehicle_keeps_its_name_in_english() {
+    fn a_user_vehicle_keeps_its_name_in_every_language() {
         let mut mine = builtin().remove(0);
         mine.id = "propio-mi-bus".into();
         mine.name = "Mi bus".into();
-        speaking(Language::English, || {
-            assert_eq!(localized(&mine), "Mi bus");
-            assert_eq!(localize(vec![mine.clone()])[0].name, "Mi bus");
-        });
+        for language in Language::ALL {
+            speaking(language, || {
+                assert_eq!(localized(&mine), "Mi bus");
+                assert_eq!(localize(vec![mine.clone()])[0].name, "Mi bus");
+            });
+        }
     }
 }

@@ -2,8 +2,9 @@
 //! catálogos Fluent como los de OCS, uno por idioma
 //! (`locales/<idioma>/steerline.ftl`), incluidos en el binario.
 //!
-//! El castellano (`es-ES`) es el texto original. El inglés (`en-US`) es el
-//! respaldo, como en OCS: cualquier otro idioma muestra inglés. El idioma se
+//! El castellano (`es-ES`) es el texto original; el inglés (`en-US`) y el
+//! francés (`fr-FR`) son sus traducciones. El inglés es además el respaldo,
+//! como en OCS: cualquier otro idioma muestra inglés. El idioma se
 //! decide una vez, al iniciarse el complemento, y todo lo que Steerline
 //! muestra se arma en él. Al cambiar de idioma, OCS inicia de nuevo sus
 //! complementos con el idioma nuevo (OCS #3852, desde la versión que sigue a
@@ -24,26 +25,32 @@ struct Localizations;
 pub enum Language {
     Spanish,
     English,
+    French,
 }
 
 impl Language {
-    #[cfg(test)]
-    pub const ALL: [Language; 2] = [Language::Spanish, Language::English];
+    /// Todos, en el orden de su declaración: el de sus catálogos.
+    pub const ALL: [Language; 3] = [Language::Spanish, Language::English, Language::French];
 
     /// La etiqueta de su catálogo.
     pub fn tag(self) -> &'static str {
         match self {
             Language::Spanish => "es-ES",
             Language::English => "en-US",
+            Language::French => "fr-FR",
         }
     }
 
-    /// El idioma de una etiqueta BCP 47: castellano para `es` en cualquier
-    /// región (`es-ES`, `es-CL`, `es-419`), inglés para las demás.
+    /// El idioma de una etiqueta BCP 47 por su subetiqueta principal, en
+    /// cualquier región: castellano para `es` (`es-ES`, `es-CL`, `es-419`) y
+    /// francés para `fr` (`fr-FR`, `fr-CA`); inglés para las demás, también
+    /// para una que solo empieza igual (`frr`, el frisón septentrional).
     pub fn of_tag(tag: &str) -> Language {
         let primary = tag.trim().split(['-', '_']).next().unwrap_or_default();
         if primary.eq_ignore_ascii_case("es") {
             Language::Spanish
+        } else if primary.eq_ignore_ascii_case("fr") {
+            Language::French
         } else {
             Language::English
         }
@@ -62,10 +69,10 @@ impl Language {
         }
     }
 
-    /// El separador decimal de sus números.
+    /// El separador decimal de sus números: el punto solo en inglés.
     fn decimal_separator(self) -> &'static str {
         match self {
-            Language::Spanish => ",",
+            Language::Spanish | Language::French => ",",
             Language::English => ".",
         }
     }
@@ -122,7 +129,8 @@ pub fn language() -> Language {
 /// El catálogo de `language`, con el inglés de respaldo para un mensaje que
 /// le falte.
 fn catalog(language: Language) -> &'static FluentLanguageLoader {
-    static CATALOGS: [OnceLock<FluentLanguageLoader>; 2] = [const { OnceLock::new() }; 2];
+    static CATALOGS: [OnceLock<FluentLanguageLoader>; Language::ALL.len()] =
+        [const { OnceLock::new() }; Language::ALL.len()];
     CATALOGS[language as usize].get_or_init(|| {
         let loader: FluentLanguageLoader = fluent_language_loader!();
         let id = language.tag().parse().expect("etiqueta de idioma válida");
@@ -152,8 +160,8 @@ macro_rules! tr {
 }
 
 /// `text`, un número escrito por Rust (con punto decimal), con el separador
-/// decimal del idioma: coma en castellano, punto en inglés. Todos los números
-/// que se muestran pasan por aquí.
+/// decimal del idioma: coma en castellano y en francés, punto en inglés.
+/// Todos los números que se muestran pasan por aquí.
 fn localized(text: String) -> String {
     match language().decimal_separator() {
         "." => text,
@@ -173,9 +181,9 @@ pub fn shortest(x: f64) -> String {
 }
 
 /// Un número como se escribe en un cuadro, con el separador decimal del
-/// idioma: en castellano, la coma o también el punto, por costumbre del CAD;
-/// en inglés, solo el punto. Con más de un separador no es un número: un
-/// separador de miles no se toma nunca por el decimal.
+/// idioma: en castellano y en francés, la coma o también el punto, por
+/// costumbre del CAD; en inglés, solo el punto. Con más de un separador no es
+/// un número: un separador de miles no se toma nunca por el decimal.
 pub fn parse_number(text: &str) -> Option<f64> {
     let text = text.trim();
     if text.chars().filter(|c| matches!(c, ',' | '.')).count() > 1 {
@@ -237,12 +245,14 @@ pub fn started_by_ocs(test: &str, given: Option<&str>, expected: Language) {
     );
 }
 
-/// En un proceso que inició `started_by_ocs`, el idioma que debe hablar.
+/// En un proceso que inició `started_by_ocs`, el idioma que debe hablar: el
+/// de la etiqueta exacta de su catálogo, sin pasar por `Language::of_tag`,
+/// que es lo que se prueba.
 #[cfg(test)]
 pub fn expected_language() -> Option<Language> {
-    std::env::var(EXPECTED_ENV)
-        .ok()
-        .map(|tag| Language::of_tag(&tag))
+    let tag = std::env::var(EXPECTED_ENV).ok()?;
+    let language = Language::ALL.into_iter().find(|l| l.tag() == tag);
+    Some(language.unwrap_or_else(|| panic!("idioma esperado desconocido: {tag}")))
 }
 
 #[cfg(test)]
@@ -283,9 +293,24 @@ mod tests {
     }
 
     #[test]
+    fn ocs_language_in_french_gives_french() {
+        for tag in [
+            "fr-FR", "fr-CA", "fr-BE", "fr-CH", "fr", "FR-be", " fr-LU ", "fr_FR",
+        ] {
+            assert_eq!(
+                Language::choose(Some(tag), &system(&["en-US"])),
+                Language::French,
+                "{tag}"
+            );
+        }
+    }
+
+    /// Solo la subetiqueta principal decide: `frr` (frisón septentrional) no
+    /// es francés.
+    #[test]
     fn any_other_ocs_language_gives_english() {
         for tag in [
-            "en-US", "en-GB", "fr-FR", "de-DE", "pt-BR", "et-EE", "zh-TW",
+            "en-US", "en-GB", "de-DE", "pt-BR", "et-EE", "zh-TW", "it-IT", "frr-DE",
         ] {
             assert_eq!(
                 Language::choose(Some(tag), &system(&["es-ES"])),
@@ -300,6 +325,10 @@ mod tests {
         assert_eq!(
             Language::choose(None, &system(&["es-CL", "en-US"])),
             Language::Spanish
+        );
+        assert_eq!(
+            Language::choose(None, &system(&["fr-CA", "es-ES"])),
+            Language::French
         );
         assert_eq!(
             Language::choose(None, &system(&["de-DE", "es-ES"])),
@@ -356,7 +385,7 @@ mod tests {
                 (Some("es-ES"), Language::Spanish),
                 (Some("es-CL"), Language::Spanish),
                 (Some("en-US"), Language::English),
-                (Some("fr-FR"), Language::English),
+                (Some("fr-FR"), Language::French),
                 (None, system_language()),
             ],
         );
@@ -412,6 +441,14 @@ mod tests {
             assert_eq!(shortest(2.5), "2.5");
             assert_eq!(shortest(3.0), "3");
         });
+        // El francés escribe la coma decimal, como el castellano.
+        speaking(Language::French, || {
+            assert_eq!(fixed(1.5, 2), "1,50");
+            assert_eq!(fixed(-0.25, 1), "-0,2");
+            assert_eq!(fixed(12.0, 0), "12");
+            assert_eq!(shortest(2.5), "2,5");
+            assert_eq!(shortest(3.0), "3");
+        });
     }
 
     /// En castellano se lee la coma decimal y también el punto, por costumbre
@@ -430,6 +467,15 @@ mod tests {
             assert_eq!(parse_number(" 2.5 "), Some(2.5));
             assert_eq!(parse_number("-12"), Some(-12.0));
             for text in ["2,5", "1,5", "1,500", "1,500.5", "1.500.000", "12 m", ""] {
+                assert_eq!(parse_number(text), None, "{text}");
+            }
+        });
+        // En francés, como en castellano: la coma o el punto.
+        speaking(Language::French, || {
+            assert_eq!(parse_number("2,5"), Some(2.5));
+            assert_eq!(parse_number(" 2.5 "), Some(2.5));
+            assert_eq!(parse_number("1,500"), Some(1.5));
+            for text in ["1.500,5", "1,500.5", "1.500.000", "12 m", ""] {
                 assert_eq!(parse_number(text), None, "{text}");
             }
         });
@@ -525,39 +571,58 @@ mod tests {
     }
 
     /// Los nombres de los vehículos incluidos y de sus mercados
-    /// (`names::TRANSLATED_DATA`) solo están en inglés: el castellano los lee
-    /// de las fichas. Todo lo demás está en los dos catálogos.
+    /// (`names::TRANSLATED_DATA`) no están en castellano, que los lee de las
+    /// fichas; cada uno de los otros catálogos los tiene todos, con las mismas
+    /// claves. Todo lo demás está en los cuatro catálogos, con los mismos
+    /// valores.
     #[test]
-    fn both_catalogs_have_the_same_messages_with_the_same_values() {
+    fn the_catalogs_have_the_same_messages_with_the_same_values() {
         let data = |key: &(String, String)| crate::names::TRANSLATED_DATA.contains(&key.0.as_str());
         let spanish = keys(Language::Spanish);
-        let mut english = keys(Language::English);
-        assert!(!spanish.keys().any(data), "datos traducidos en es-ES");
-        let translated_data = english.keys().filter(|k| data(k)).count();
-        assert!(translated_data > 70, "{translated_data}");
-        english.retain(|key, _| !data(key));
         assert!(!spanish.is_empty());
-        let only_spanish: Vec<_> = spanish
-            .keys()
-            .filter(|k| !english.contains_key(*k))
+        assert!(!spanish.keys().any(data), "datos traducidos en es-ES");
+        let english_data: Vec<_> = keys(Language::English)
+            .into_keys()
+            .filter(|k| data(k))
             .collect();
-        let only_english: Vec<_> = english
-            .keys()
-            .filter(|k| !spanish.contains_key(*k))
-            .collect();
-        assert!(only_spanish.is_empty(), "solo en es-ES: {only_spanish:?}");
-        assert!(only_english.is_empty(), "solo en en-US: {only_english:?}");
-        for (key, used) in &spanish {
-            assert_eq!(used, &english[key], "valores distintos en {key:?}");
+        assert!(english_data.len() > 70, "{}", english_data.len());
+        for language in Language::ALL {
+            if language == Language::Spanish {
+                continue;
+            }
+            let tag = language.tag();
+            let mut translated = keys(language);
+            let translated_data: Vec<_> = translated.keys().filter(|k| data(k)).cloned().collect();
+            assert_eq!(translated_data, english_data, "{tag}: vehículos y mercados");
+            translated.retain(|key, _| !data(key));
+            let only_spanish: Vec<_> = spanish
+                .keys()
+                .filter(|k| !translated.contains_key(*k))
+                .collect();
+            let only_translated: Vec<_> = translated
+                .keys()
+                .filter(|k| !spanish.contains_key(*k))
+                .collect();
+            assert!(only_spanish.is_empty(), "falta en {tag}: {only_spanish:?}");
+            assert!(
+                only_translated.is_empty(),
+                "solo en {tag}: {only_translated:?}"
+            );
+            for (key, used) in &spanish {
+                assert_eq!(
+                    used, &translated[key],
+                    "{tag}: valores distintos en {key:?}"
+                );
+            }
         }
     }
 
-    /// Cada texto se forma sin errores en los dos idiomas, sin marcas de
+    /// Cada texto se forma sin errores en los cuatro idiomas, sin marcas de
     /// aislamiento y sin quedar vacío, y nunca cae al respaldo inglés. Ninguna
     /// línea suya empieza con `#`: un comentario sangrado dentro de un mensaje
     /// sería, para Fluent, texto del atributo de arriba y se vería en OCS.
     #[test]
-    fn every_message_renders_in_both_languages() {
+    fn every_message_renders_in_every_language() {
         for language in Language::ALL {
             let loader = catalog(language);
             let keys = keys(language);
@@ -600,7 +665,9 @@ mod tests {
     fn tr_reads_the_catalog_of_the_language_spoken() {
         let spanish = tr!("plugin", "description");
         let english = speaking(Language::English, || tr!("plugin", "description"));
+        let french = speaking(Language::French, || tr!("plugin", "description"));
         assert!(spanish.starts_with("Trayectorias de giro"), "{spanish}");
         assert!(english.starts_with("Vehicle"), "{english}");
+        assert!(french.starts_with("Épures de giration"), "{french}");
     }
 }

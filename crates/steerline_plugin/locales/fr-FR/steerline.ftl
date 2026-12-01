@@ -1,0 +1,896 @@
+# Steerline en français, traduit du catalogue espagnol (es-ES), qui est
+# l'original. Une langue que Steerline n'a pas affiche l'anglais, comme
+# Open CAD Studio.
+#
+# Les clés (à gauche du « = ») ne se traduisent pas, pas plus que les noms
+# de commande (STLN …), de calque (STEERLINE-…) ou d'enregistrement. Chaque
+# { $valeur } garde le même nom. Les nombres arrivent déjà écrits, avec la
+# virgule décimale.
+#
+# Terminologie : celle des guides du Cerema et du Sétra (épure de giration,
+# empattement, porte-à-faux, rayon de braquage, dévers, frottement
+# transversal, tracteur routier, semi-remorque).
+
+## L'extension
+
+plugin =
+    .description = Épures de giration de véhicules : la surface balayée par les bus et les poids lourds sur le plan.
+
+## Textes communs
+
+common =
+    .ok = OK
+    .close = Fermer
+    .cancel = Annuler
+    .apply = Appliquer
+    .point-not-valid = Le point n'est pas valide.
+    .pick-an-entity = Sélectionnez une entité d'une trajectoire.
+    .pick-the-path = Sélectionnez la trajectoire :
+
+## Le ruban : groupes et boutons. Un saut de ligne coupe une étiquette en deux.
+
+ribbon =
+    .vehicle = Véhicule
+    .library = Bibliothèque
+    .create-vehicle =
+        Créer un
+        véhicule
+    .path = Trajectoire
+    .drive = Conduire
+    .continue = Continuer
+    .continue-as-new = Continuer comme nouvelle
+    .copy-and-continue = Copier et continuer
+    .corner = Carrefour
+    .free = Libre
+    .straight = Tout droit
+    .arc = Arc
+    .reverse = Marche arrière
+    .edit = Modifier
+    .remove-segment = Retirer un tronçon
+    .change-vehicle =
+        Changer de
+        véhicule
+    .uncouple = Dételer
+    .sheet = Fiche
+    .simulate = Simuler
+    .profile = Profil
+    .view-3d = Vue 3D
+    .delete = Supprimer
+    .settings = Paramètres
+    .commands = Commandes
+
+## La ligne de commande
+
+commands =
+    .extra-word = « { $word } » en trop.
+    .unknown = Commande inconnue : { $command }.
+
+## La boîte « Commandes de Steerline » (STLN COMANDOS) : ce que fait chaque
+## commande, en une ligne. L'extension ajoute la commande, non traduite.
+
+help =
+    .drive = Conduit le véhicule courant sur le plan.
+    .continue = Poursuit une trajectoire là où elle s'est arrêtée.
+    .continue-new = Nouvelle trajectoire depuis la fin d'une autre, qui ne change pas.
+    .copy = Duplique une trajectoire et poursuit la copie.
+    .edit = Modifie les clics d'une trajectoire.
+    .remove-segment = Retire le dernier tronçon d'une trajectoire dessinée.
+    .change-vehicle = Refait une trajectoire avec ce véhicule ou un de la bibliothèque.
+    .uncouple = Refait une trajectoire articulée avec le seul tracteur.
+    .free = Mode par défaut : le véhicule suit le curseur.
+    .straight = En conduisant, chaque point garde la direction actuelle.
+    .arc = Arc de rayon fixe ; le point fixe son angle.
+    .reverse = En conduisant, alterne entre marche arrière et marche avant.
+    .steering = Réglage avancé : rayon de braquage des modes Libre et Arc.
+    .sheet = Fiche du véhicule à côté de la trajectoire.
+    .simulate = Simule une trajectoire à une vitesse et la dessine par-dessus.
+    .profile = Vitesse pratiquée le long d'une trajectoire.
+    .view-3d = Affiche ou masque les véhicules 3D sur la trajectoire.
+    .template = Giration type du véhicule, avec ses rayons cotés.
+    .corner = Giration de tout angle avec entrée, sortie et étiquettes.
+    .style = Couleur, type de ligne, épaisseur et remplissage des trajectoires.
+    .delete = Supprime une trajectoire dessinée.
+    .library = Liste les véhicules ou choisit le véhicule courant.
+    .custom = Définit un véhicule personnalisé à partir de ce véhicule ou du courant.
+    .settings = Unités du dessin, norme du frottement transversal et style des trajectoires.
+    .commands = Liste ces commandes.
+
+commands-dialog =
+    .title = Commandes de Steerline
+    .prompt = Fermez la boîte de dialogue « Commandes de Steerline » :
+
+## Le véhicule courant et la conduite en cours
+
+steerline =
+    .no-drive = Aucune conduite en cours.
+    .other-drawing = La conduite était dans un autre dessin.
+    .not-found-with-rejected = { $error } Véhicules personnalisés refusés : { $reasons }
+    .no-such-vehicle = Aucun véhicule n'a l'identifiant « { $id } ».
+    .rejected = Véhicule personnalisé refusé : { $reason }
+    .current-vehicle-missing = Le véhicule courant « { $id } » est introuvable.
+
+## STLN TERMINAR
+
+mailbox =
+    .nothing = Steerline n'a rien à terminer.
+    .superseded = Rien n'a été dessiné : une autre commande a commencé avant.
+    .other-drawing = Rien n'a été dessiné : la trajectoire était dans un autre dessin.
+
+## Ce qui est mémorisé d'une session à l'autre
+
+remember =
+    .not-saved = Le véhicule courant n'a pas pu être mémorisé dans { $path }.
+
+## Bibliothèque : les colonnes de la liste
+
+columns =
+    .name = Nom
+    .source = Norme ou source
+    .category = Catégorie
+    .length = Longueur
+    .width = Largeur
+    .wheelbase = Empattement
+    .turning-radius = Rayon au bord du pneu avant extérieur
+    .steer = Angle de braquage
+    .units = Unités
+    .not-saved = Les colonnes n'ont pas pu être mémorisées dans { $path }.
+
+## Unités du dessin : les noms d'OCS (son catalogue fr-FR), sauf
+## Kilomètres, qu'OCS écrit « Kilométrages »
+
+units =
+    .from-drawing = Selon le dessin
+    .millimeters = Millimètres
+    .centimeters = Centimètres
+    .meters = Mètres
+    .kilometers = Kilomètres
+    .inches = Pouces
+    .feet = Pieds
+    .miles = Milles
+    .yards = Yards
+
+## Pourquoi un enregistrement sauvegardé ne se lit pas (paramètres ou style)
+
+record =
+    .unknown-format = son format est inconnu
+    .cut-or-invalid = son texte est tronqué ou n'est pas valide
+    .newer = il a été enregistré par un Steerline plus récent (format { $version } ; cette version lit jusqu'au { $known })
+    .missing-data = une valeur manque ou n'a pas le format attendu
+    .no-version = il n'indique pas sa version
+
+## D'où vient la hauteur d'un élément
+
+height =
+    .published = constructeur
+    .design = norme
+    .reference = référence
+    .declared = déclarée
+    .no-source = sans source
+
+## STLN CONFIGURACION et STLN ESTILO : la boîte de dialogue, avec ses trois
+## sections
+
+settings =
+    .title = Paramètres de Steerline
+    .units = Unités
+    .drawing-units = Unités de dessin :
+    .standard = Norme
+    .side-friction-table = Table de frottement transversal :
+    .style = Style
+    .prompt = Remplissez la boîte de dialogue « Paramètres de Steerline » :
+
+## La norme du frottement transversal : son nom dans la liste des Paramètres
+## et son nom court dans la note des boîtes de dialogue, la fiche et le
+## profil. Les noms des normes ne se traduisent pas.
+
+standard =
+    .mop = MOP (Chili)
+    .aashto = AASHTO (États-Unis)
+    .es-3-1-ic = Norma 3.1-IC (Espagne)
+    .mop-short = MOP
+    .aashto-short = AASHTO
+    .es-3-1-ic-short = 3.1-IC
+
+## STLN BIBLIOTECA : la boîte de la bibliothèque de véhicules
+
+library =
+    .title = Bibliothèque de véhicules — Sélectionner le véhicule courant
+    .change-title = Bibliothèque de véhicules — Changer de véhicule
+    .select = Sélectionner le véhicule
+    .prompt = Sélectionnez un véhicule dans la boîte de dialogue :
+    .no-vehicles = Aucun véhicule disponible.
+    .category = Catégorie / Norme
+    .vehicle = Véhicule
+    .columns = Colonnes…
+    .view = Vue
+    .view-side = Côté
+    .view-plan = Plan
+    .view-3d = 3D
+    .columns-title = Bibliothèque de véhicules — Colonnes de la liste
+    .back = Retour
+    .position = Position :
+    .dimensions = Dimensions
+    .turning-and-configuration = Giration et configuration
+    .overall-length = Longueur hors tout
+    .width = Largeur
+    .max-width = Largeur maximale
+    .wheelbase = Empattement
+    .wheelbase-unit-1 = Empattement · élément 1
+    .front-overhang = Porte-à-faux avant
+    .front-overhang-unit-1 = Porte-à-faux av. · élément 1
+    .rear-overhang = Porte-à-faux arrière
+    .rear-overhang-unit-1 = Porte-à-faux arr. · élément 1
+    .overall-height = Hauteur hors tout
+    .height-of-unit = Hauteur · élément { $unit }
+    .no-data = Pas de donnée
+    .min-front-axle-radius = Rayon min. à l'essieu avant
+    .max-steer = Braquage maximal
+    .steering = Direction
+    .rear-only = Essieu arrière seul
+    .skid-steer = Direction par ripage
+    .articulated = Articulation centrale
+    .front-steer-articulated = Roues avant et articulation
+    .outer-front-wheel-radius = Rayon au centre de la roue avant extérieure
+    .rear-lock = Braquage arrière maximal
+    .max-articulation = Articulation maximale
+    .variant = Variante
+    .market = Marché
+
+## Bibliothèque : les catégories de la liste. « Série » : les véhicules du
+## commerce, avec les données du constructeur.
+
+category =
+    .all = Toutes les catégories
+    .redevu = Chili — REDEVU
+    .red-urban = Chili — Bus urbains RED
+    .aashto = AASHTO
+    .dg2018 = DG-2018
+    .car = Série — Voiture / Berline
+    .suv = Série — SUV
+    .pickup = Série — Pick-up
+    .van = Série — Fourgon
+    .truck = Série — Camion
+    .tractor = Série — Tracteur routier
+    .bus = Série — Bus
+    .motorcycle = Série — Moto
+    .cycles = Série — Cycles
+    .commercial = Série
+    .emergency = Spécial — Secours
+    .fire = Spécial — Pompiers
+    .port = Spécial — Portuaire
+    .heavy-haulage = Spécial — Transport exceptionnel
+    .mining = Spécial — Mines
+    .mobile-crane = Spécial — Grue mobile
+    .construction = Spécial — Engins de chantier
+    .custom = Personnalisés
+
+## Les noms des véhicules : un attribut de `vehicle` par id de véhicule
+## (l'espagnol lit le nom de chaque fichier de véhicule). Un véhicule sans ses
+## remorques porte cette marque.
+
+names =
+    .uncoupled = { $name } (sans remorque)
+
+## Les véhicules inclus, par id. Les noms des normes et des constructeurs
+## restent ; la variante entre parenthèses se traduit, et le marché qu'elle
+## contient doit être celui de `market`, que la bibliothèque affiche à part.
+## Les nombres décimaux s'écrivent avec une virgule.
+
+vehicle =
+    .aashto-bus-12 = Autocar interurbain BUS-12 12,36 m (AASHTO)
+    .aashto-su-12 = Camion à 3 essieux SU-12 12,04 m (AASHTO)
+    .aashto-wb-12 = Tracteur avec semi-remorque WB-12 13,87 m (AASHTO)
+    .aashto-wb-19 = Tracteur avec semi-remorque WB-19 21,03 m (AASHTO)
+    .aashto-wb-20 = Tracteur avec semi-remorque WB-20 22,40 m (AASHTO)
+    .aashto-wb-20d = Double semi-remorque WB-20D 22,04 m (AASHTO)
+    .dg2018-b2 = Autobus à deux essieux B2 13,20 m (DG-2018)
+    .dg2018-b3-1 = Autobus à trois essieux B3-1 14,00 m (DG-2018)
+    .dg2018-t2s1 = Semi-remorque simple T2S1 20,50 m (DG-2018)
+    .dg2018-t3s3 = Semi-remorque simple T3S3 20,50 m (DG-2018)
+    .ficha-ambulancia-sprinter-419 = Mercedes-Benz Sprinter 419 CDI · Ambulance L3H2 (International)
+    .ficha-automovil-toyota-auris = Toyota Auris T2 · jantes 15 pouces (Royaume-Uni)
+    .ficha-automovil-toyota-aygo-x = Toyota Aygo X 1,0 · jantes 17 pouces (Royaume-Uni)
+    .ficha-automovil-toyota-corolla-hatch-2023 = Toyota Corolla Hatchback 2023 · jantes 16 pouces (Royaume-Uni)
+    .ficha-automovil-toyota-corolla-touring-2023 = Toyota Corolla Touring Sports 2023 · jantes 16 pouces (Royaume-Uni)
+    .ficha-automovil-toyota-gt86-2017 = Toyota GT86 2017 · jantes 17 pouces (Europe)
+    .ficha-automovil-toyota-prius-2021 = Toyota Prius 2021 · jantes 15 pouces (Royaume-Uni)
+    .ficha-automovil-toyota-yaris-2022 = Toyota Yaris Hybrid 2022 · jantes 16 pouces (Royaume-Uni)
+    .ficha-barredora-schmidt-swingo-200 = Schmidt Swingo 200+ · 2 balais (International)
+    .ficha-bicicleta = Vélo
+    .ficha-bomberos-rosenbauer-l32a-xs = Rosenbauer L32A-XS · Échelle de 32 m sur MB Econic 2635 L 6×2/4 ENA (International)
+    .ficha-bomberos-unimog-u5023-varus = Mercedes-Benz Unimog U 5023 · Schlingmann VARUS TLF-W (porte-à-faux estimés)
+    .ficha-bus-fuso-rosa-lwb-standard = Fuso Rosa LWB Standard · empattement 4,55 m (Australie)
+    .ficha-bus-fuso-rosa-swb-22 = Fuso Rosa SWB Deluxe · 22 places (Australie)
+    .ficha-bus-marcopolo-paradiso-1800dd = Marcopolo Paradiso G8 1800 DD · Autocar à deux niveaux 15 m 8×2 (International)
+    .ficha-camabaja-tracto-fontaine-55t = Kenworth T880 6×4 + Porte-engins surbaissé Fontaine Magnitude 55H à 3 essieux (États-Unis)
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 benne courte · empattement 2,525 m (Australie)
+    .ficha-camion-hino-300-717-tolva = Hino 300 717 benne large · empattement 3,43 m (Australie)
+    .ficha-camion-mixer-arocs-3236 = Mercedes-Benz Arocs 3236 B 8×4/4 · Malaxeur Liebherr HTM 905 (International)
+    .ficha-camion-recolector-econic-faun = Mercedes-Benz Econic 2630 L 6×2/4 ENA · Benne à ordures FAUN Variopress 22 m³ (Allemagne)
+    .ficha-cargador-cat-950gc = Caterpillar 950 GC · Chargeuse sur pneus articulée (International)
+    .ficha-dumper-cat-745 = Caterpillar 745 · Tombereau articulé 6×6 (International)
+    .ficha-excavadora-cat-320 = Caterpillar 320 · Pelle hydraulique sur chenilles (International)
+    .ficha-furgon-iveco-daily-42s-3520-2026 = IVECO Daily 42S Van 2026 · empattement 3,52 m (Australie)
+    .ficha-furgon-iveco-daily-42s-4100-2026 = IVECO Daily 42S Van 2026 · empattement 4,10 m (Australie)
+    .ficha-grua-tadano-gr-500exl = Tadano GR-500EXL · flèche rentrée (International)
+    .ficha-horquilla-linde-h25d = Linde H25 D · Série 1202 (International)
+    .ficha-manipulador-manitou-mt-625-h = Manitou MT 625 H · chariot télescopique (International)
+    .ficha-minero-cat-777-05 = Cat 777 (05) · benne Dual Slope (Australie)
+    .ficha-minero-cat-798-ac = Cat 798 AC · standard avec déflecteurs (Indonésie)
+    .ficha-minero-epiroc-st14 = Epiroc Scooptram ST14 · Chargeuse minière souterraine LHD (International)
+    .ficha-minicargador-bobcat-s650 = Bobcat S650 · chargeuse compacte (International)
+    .ficha-moto-honda-crf250l = Honda CRF250L · JBK-MD38 (Japon)
+    .ficha-moto-honda-pcx160 = Honda PCX160 · 8BK-KF47 (Japon)
+    .ficha-moto-yamaha-mt03 = Yamaha New MT-03 (Chili)
+    .ficha-motoniveladora-cat-140 = Caterpillar 140 · Niveleuse (International)
+    .ficha-pickup-ford-f150-xl-2024 = Ford F-150 XL Regular Cab 2024 · benne de 6,5 pieds (États-Unis)
+    .ficha-pickup-toyota-hilux-hl3 = Toyota Hilux HL3 4×4 double cabine · jantes 15 pouces (Royaume-Uni)
+    .ficha-portuario-kalmar-drg450 = Kalmar DRG450-60S5 · Reach stacker avec conteneur ISO 40' (International)
+    .ficha-retroexcavadora-case-580n-s2 = CASE 580N Series 2 · 4×4 (Amérique latine)
+    .ficha-retroexcavadora-deere-310sl = John Deere 310SL · MFWD (International)
+    .ficha-rodillo-dynapac-cc1400-vi = Dynapac CC1400 VI · rouleau tandem (International)
+    .ficha-sedan-toyota-camry-2002 = Toyota Camry 2,4 VVT-i · modèle 2002 (Royaume-Uni)
+    .ficha-suv-toyota-chr-2024 = Toyota C-HR 1,8 Hybrid 2024 · jantes 17 pouces (Royaume-Uni)
+    .ficha-suv-toyota-highlander-2021 = Toyota Highlander Hybrid 2021 · jantes 20 pouces (Royaume-Uni)
+    .ficha-suv-toyota-land-cruiser-48v-2026 = Toyota Land Cruiser 48V Invincible 2026 (Royaume-Uni)
+    .ficha-suv-toyota-rav4-hybrid = Toyota RAV4 Hybrid · jantes 17 pouces (Royaume-Uni)
+    .ficha-tracto-hino-ss-2848 = Hino 700 SS 2848 6×4 · empattement 3,988 m (Australie)
+    .ficha-triciclo-honda-gyro-canopy = Honda Gyro Canopy · 2BH-TA03 (Japon)
+    .mercedes-benz-o500u = Mercedes-Benz O 500 U
+    .redevu-auto-468 = Voiture 4,68 m (REDEVU)
+    .redevu-auto-579 = Voiture 5,79 m (REDEVU)
+    .redevu-bus-articulado-clase-c = Bus articulé classe C 18,29 m (REDEVU)
+    .redevu-bus-clase-a = Bus classe A 10,91 m (REDEVU)
+    .redevu-bus-clase-b = Bus classe B 13,72 m, essieu arrière tandem (REDEVU)
+    .redevu-bus-interurbano = Autocar interurbain 12,20 m (REDEVU)
+    .redevu-camion-2-ejes = Camion à 2 essieux 9,15 m (REDEVU)
+    .redevu-tracto-semirremolque = Tracteur avec semi-remorque 16,70 m (REDEVU)
+    .yutong-e12 = Yutong E12 (ZK6128BEVG)
+    .yutong-e9 = Yutong E9 (ZK6890BEVG)
+
+## Les marchés des fichiers de véhicules, par leur nom espagnol en
+## minuscules, sans accents et avec des tirets (« Reino Unido » donne
+## reino-unido)
+
+market =
+    .alemania = Allemagne
+    .australia = Australie
+    .austria = Autriche
+    .chile = Chili
+    .ee-uu = États-Unis
+    .estados-unidos = États-Unis
+    .europa = Europe
+    .indonesia = Indonésie
+    .internacional = International
+    .internacional-catalogo-en-espanol = International (catalogue en espagnol)
+    .japon = Japon
+    .latinoamerica = Amérique latine
+    .mexico = Mexique
+    .norteamerica = Amérique du Nord
+    .reino-unido = Royaume-Uni
+
+## Les vues du véhicule dans la bibliothèque
+
+preview =
+    .title-side = Vue de côté cotée
+    .title-plan = Vue en plan cotée
+    .title-3d = Vue tridimensionnelle
+    .side-length = Longueur hors tout : { $value } m
+    .plan-length = Longueur hors tout { $value } m
+    .plan-width = Largeur { $value } m
+    .hitch-to-axle = Attelage à essieu : { $value } m
+
+## La direction arrière dans la bibliothèque : contre-phase et bogie
+
+rear-steering =
+    .steering = Direction
+    .front-only = Avant seule
+    .counter-phase = Avant et arrière en contre-phase
+    .bogie-angle = Braquage du bogie · élément { $unit } (° ; + gauche)
+    .choose-mode = Choisissez un mode de direction valide.
+    .bogie-degrees = Saisissez l'angle du bogie en degrés.
+    .bad-setting = Réglage de direction non valide « { $token } ».
+    .no-such-unit = Le véhicule n'a pas d'élément { $unit }.
+    .no-bogie = L'élément { $unit } n'a pas de bogie directeur.
+    .bogie-error = Bogie de l'élément { $unit } : { $error }.
+
+## STLN VOLANTE et ce que partagent les boîtes de nombres. Chaque $what est
+## le sujet de la phrase : « Le rayon de braquage », « La vitesse maximale ».
+
+steering =
+    .title = Braquage
+    .prompt = Remplissez la boîte de dialogue « Braquage » :
+    .radius = Rayon de braquage (m) :
+    .not-saved = Non enregistré : { $error }
+    .the-radius = Le rayon de braquage
+    .the-speed = La vitesse
+    .the-lock-to-lock = Le temps de butée à butée
+    .not-a-number = { $what } doit être un nombre.
+    .not-positive = { $what } doit dépasser zéro.
+    .below-minimum = Le rayon de braquage ({ $radius } m) est inférieur au minimum ({ $minimum } m).
+    .superelevation-not-a-number = Le dévers doit être un nombre (ou vide).
+    .superelevation-range = Le dévers ({ $value } %) doit être compris entre { $low } et { $high } %.
+    .friction-not-a-number = Le frottement transversal doit être un nombre (ou vide).
+    .friction-range = Le frottement transversal ({ $value }) doit être compris entre { $low } et { $high }.
+    .no-curve = La somme du dévers ({ $superelevation } %) et du frottement ({ $friction }) est nulle ou négative.
+
+## STLN SIMULAR
+
+simulate =
+    .title = Simuler
+    .submit = Simuler
+    .prompt = Remplissez la boîte de dialogue « Simuler » :
+    .not-simulated = Non simulé : { $error }
+    .speed = Vitesse (km/h) :
+    .lock-to-lock = Temps de butée à butée du volant (s) :
+    .lock-to-lock-basis = Source :
+    .lock-to-lock-standard = Norme : { $seconds } s
+    .lock-to-lock-vehicle = Véhicule : { $seconds } s
+    .lock-to-lock-other = Autre
+    .superelevation = Dévers (%) :
+    .side-friction = Frottement transversal :
+    .table-friction = { $friction } ({ $standard }, { $speed } km/h)
+    .table-friction-from = { $friction } ({ $standard }, à partir de { $speed } km/h)
+    .miss-tolerance = Marge d'atteinte (m) :
+    .miss-tolerance-not-a-number = La marge d'atteinte doit être un nombre.
+    .miss-tolerance-range = La marge d'atteinte ({ $value } m) doit être comprise entre { $low } et { $high } m.
+
+## STLN PERFIL : la boîte de dialogue et le graphique qu'elle dessine
+
+profile =
+    .title = Profil de vitesse
+    .prompt = Remplissez la boîte de dialogue « Profil de vitesse » :
+    .graph-point = Point du graphique :
+    .pick-an-entity = Sélectionnez une entité d'une trajectoire Steerline.
+    .reverse = Pas de profil de vitesse en marche arrière.
+    .not-drawn = Non dessiné : { $error }
+    .max-speed = Vitesse maximale (km/h) :
+    .start-speed = Vitesse initiale (km/h) :
+    .acceleration = Accélération (m/s²) :
+    .deceleration = Décélération (m/s²) :
+    .marks-every = Repères tous les (m) :
+    .the-max-speed = La vitesse maximale
+    .the-start-speed = La vitesse initiale
+    .the-acceleration = L'accélération
+    .the-deceleration = La décélération
+    .the-marks-spacing = L'espacement des repères
+    .negative-start = La vitesse initiale ne peut pas être négative.
+    .start-above-max = La vitesse initiale ({ $start } km/h) ne peut pas dépasser la vitesse maximale ({ $max } km/h).
+    .marks-minimum = Les repères doivent être espacés d'au moins 1 m.
+    .settings-out-of-range = ses réglages sont hors des plages de la boîte de dialogue
+    .marks-too-close = ses repères ne sont pas espacés d'au moins 1 m
+    .point-not-a-number = le point de son graphique n'est pas un nombre
+    .axis-distance = Distance (m)
+    .axis-speed = Vitesse (km/h)
+    .graph-title = Profil de vitesse – { $vehicle }
+    .table-max = Vmax : { $value } km/h
+    .table-min = Vmin : { $value } km/h
+    .table-acceleration = Accélération : { $value } m/s²
+    .table-deceleration = Décélération : { $value } m/s²
+    .table-superelevation = Dévers : { $value } %
+    .table-friction = Frottement : { $value }
+    .table-friction-from-table = Frottement : selon la table { $standard }
+
+## Dessiner, refaire et choisir des trajectoires. $path est l'id de la
+## trajectoire.
+
+edit =
+    .no-paths = Le dessin n'a pas de trajectoires Steerline.
+    .no-such-path = Le dessin n'a pas de trajectoire { $path }.
+    .not-steerline = Ce n'est pas une trajectoire Steerline.
+    .pasted-copy = Cette entité est une copie collée de la trajectoire { $path }.
+    .template-not-simulated = Les gabarits ne sont pas simulés.
+    .reverse-not-simulated = La marche arrière n'est pas simulée.
+    .missing-height = Un élément n'a pas de hauteur : il n'est pas dessiné en 3D.
+    .no-trailer = Le véhicule n'a pas de remorque.
+    .invalid-vehicle = Le véhicule « { $vehicle } » n'est pas valide ({ $reason }).
+    .invalid-vehicle-of-path = Le véhicule « { $vehicle } » de la trajectoire { $path } n'est pas valide ({ $reason }).
+    .segment-too-long-in-path = Trajectoire { $path } : le tronçon jusqu'au point { $point } mesure { $travel } m ; le maximum est de 2 km.
+    .segment-would-be-too-long = Le tronçon jusqu'au point { $point } mesurerait { $travel } m ; le maximum est de 2 km.
+    .not-all-added = OCS a accepté { $added } des { $count } entités ; rien n'a été dessiné.
+    .added-entities-left = OCS n'a pas retiré { $left } des entités qu'il a ajoutées.
+    .appid-not-registered = L'application STEERLINE n'a pas pu être enregistrée.
+    .path-not-saved = La trajectoire { $path } n'a pas pu être enregistrée ({ $error }) ; rien n'a été dessiné.
+    .old-entities-left = OCS n'a pas retiré { $refused } des { $count } entités précédentes de la trajectoire { $path }.
+    .entities-left = OCS n'a pas retiré { $refused } des { $count } entités de la trajectoire { $path }.
+    .record-not-removed = L'enregistrement de la trajectoire { $path } n'a pas été retiré ({ $error }).
+    .settings-not-saved = Les paramètres n'ont pas pu être enregistrés ({ $error }).
+    .style-not-applied = Le style n'a pas été appliqué : { $problem }.
+    .style-not-saved = Le style n'a pas pu être enregistré ({ $error }).
+    .not-redrawn = La trajectoire « { $path } » n'a pas été redessinée : { $reason }
+    .path-changed = La trajectoire { $path } a changé dans le dessin.
+    .path-unreadable = La trajectoire { $path } ne peut pas être lue ({ $error }).
+    .path-unreadable-because = La trajectoire « { $path } » ne peut pas être lue : { $reason }
+    .pick-path-to-edit = Sélectionnez la trajectoire à modifier :
+    .pick-point-to-move = Sélectionnez le point à déplacer :
+    .new-start-position = Nouvelle position du point de départ :
+    .new-point-position = Nouvelle position du point { $point } :
+    .point-behind = Ce point est derrière le véhicule.
+    .point-too-close = Ce point est trop près du véhicule.
+    .point-no-longer-reached = Ce point n'est plus atteint.
+    .point-inside-circle = Ce point est à l'intérieur du cercle de braquage.
+    .point-ahead-of-rear-axle = Ce point est devant l'essieu arrière.
+    .point-inside-rear-circle = Ce point est à l'intérieur du cercle de braquage de l'essieu arrière.
+    .point-unreachable = Ce point ne peut pas être atteint.
+    .no-segment-left = Avec le point à cet endroit, il ne reste aucun tronçon.
+    .no-segment-with-vehicle = Avec { $vehicle }, la trajectoire { $path } n'a aucun tronçon.
+    .pick-path-to-redo-with = Sélectionnez la trajectoire à refaire avec { $vehicle } ({ $id }) :
+    .pick-path-to-uncouple = Sélectionnez la trajectoire à refaire sans remorque :
+    .pick-path-to-delete = Sélectionnez la trajectoire à supprimer :
+    .single-segment = La trajectoire { $path } n'a qu'un seul tronçon.
+    .sheet-point = Point de la fiche :
+
+## STLN : conduire. Entre crochets, le mode et le rayon en vigueur.
+
+drive =
+    .no-paths = Le dessin n'a pas de trajectoires.
+    .pick-path-to-continue = Sélectionnez la trajectoire à continuer :
+    .pick-path-to-branch = Sélectionnez la trajectoire à continuer depuis sa fin :
+    .pick-path-to-copy = Sélectionnez la trajectoire à copier :
+    .start-point = Point de départ (Entrée pour terminer) :
+    .start-direction = Direction de départ (Entrée pour terminer) :
+    .next-free = Point suivant [mode libre, { $radius }] (Entrée pour terminer) :
+    .next-arc = Point suivant [mode arc, { $arc }] (Entrée pour terminer) :
+    .next-straight = Point suivant [mode tout droit] (Entrée pour terminer) :
+    .next-reverse-free = Point suivant de l'essieu arrière, en marche arrière [mode libre, { $radius }] (Entrée pour terminer) :
+    .next-reverse-arc = Point suivant de l'essieu arrière, en marche arrière [mode arc, { $arc }] (Entrée pour terminer) :
+    .next-reverse-straight = Point suivant de l'essieu arrière, en marche arrière [mode tout droit] (Entrée pour terminer) :
+    .radius = rayon { $value } m
+    .min-radius = rayon minimal { $value } m
+    .rear-radius = rayon de l'essieu arrière { $value } m
+    .min-rear-radius = rayon minimal de l'essieu arrière { $value } m
+    .arc-of = arc de { $degrees }°, rayon { $value } m
+    .rear-arc-of = arc de { $degrees }°, rayon de l'essieu arrière { $value } m
+    .radius-last-arc = rayon { $value } m ; dernier arc : { $degrees }°
+    .rear-radius-last-arc = rayon de l'essieu arrière { $value } m ; dernier arc : { $degrees }°
+    .point-behind = Point derrière le véhicule.
+    .point-too-close = Point trop près du véhicule.
+    .point-inside-circle = Point à l'intérieur du cercle de braquage.
+    .cannot-drive-there = Impossible de conduire jusqu'à ce point.
+    .point-ahead-of-rear-axle = Point devant l'essieu arrière.
+    .point-too-close-to-rear-axle = Point trop près de l'essieu arrière.
+    .point-inside-rear-circle = Point à l'intérieur du cercle de braquage de l'essieu arrière.
+    .cannot-reverse-there = Impossible de reculer jusqu'à ce point.
+    .too-close-to-start = Point trop près du point de départ.
+
+## La trajectoire parcourue et sa simulation
+
+geometry =
+    .segment-too-long = Le tronçon mesurerait { $travel } m ; le maximum est de 2 km.
+    .no-curve = La somme du dévers et du frottement doit dépasser 0.
+    .invalid-settings = La vitesse et le temps de butée à butée doivent dépasser 0.
+    .clicks-do-not-match = La trajectoire n'a pas pu être simulée : ses clics ne correspondent pas au tracé dessiné.
+    .not-simulated = La trajectoire n'a pas pu être simulée.
+
+## STLN FICHA : le tableau qu'elle dessine, « Étiquette : valeur ». La
+## source est celle des données du véhicule, non traduite.
+
+stamp =
+    .name = Nom : { $value }
+    .source = Source : { $value }
+    .width = Largeur : { $value } m
+    .height = Hauteur : { $value }
+    .height-of-unit = Hauteur de l'élément { $unit } : { $value }
+    .track = Voie : { $value } m
+    .steering-angle = Angle de braquage : { $value }°
+    .rear-only = Direction : arrière seule
+    .skid-steer = Direction : par ripage
+    .articulated = Direction : articulation centrale
+    .front-steer-articulated = Direction : avant et articulation
+    .articulation = Articulation maximale : { $value }°
+    .counter-phase = Direction : contre-phase
+    .front-only = Direction : avant seule
+    .bogie = Bogie de l'élément { $unit } : { $value }°
+    .min-radius = Rayon minimal : { $value } m
+    .speed = Vitesse : { $value } km/h
+    .lock-to-lock = Temps de butée à butée : { $value } s
+    .superelevation = Dévers : { $value } %
+    .friction = Frottement : { $value }
+    .friction-table = Frottement : selon la table { $standard }
+
+## Gabarits et carrefours : les étiquettes qu'ils dessinent et pourquoi un
+## gabarit enregistré n'est pas valide
+
+template =
+    .outer-wheel = R roue ext.
+    .outer-body = R carrosserie ext.
+    .inner = R intérieur
+    .radius-label = { $name } { $value } m
+    .turn-of = Giration de { $angle }°
+    .front-axle = R essieu avant { $value } m
+    .inner-rear-wheel = R roue arr. int. { $value } m
+    .entry = Entrée { $value } m
+    .exit = Sortie { $value } m
+    .bad-angle = l'angle de son gabarit ({ $angle }°) n'est pas compris entre { $low } et 180°
+    .bad-radius = le rayon de son gabarit n'est pas un nombre positif
+    .bad-length = une longueur d'entrée ou de sortie de son gabarit n'est pas un nombre de 0 m ou plus
+
+## STLN PLANTILLA et STLN ESQUINA : les boîtes de dialogue
+
+template-dialog =
+    .template-title = Gabarit de giration
+    .corner-title = Giration en carrefour
+    .template-prompt = Remplissez la boîte de dialogue « Gabarit de giration » :
+    .corner-prompt = Remplissez la boîte de dialogue « Giration en carrefour » :
+    .start-point = Point de départ :
+    .start-direction = Direction de départ :
+    .not-drawn = Non dessiné : { $error }
+    .angle = Angle (°) :
+    .turn-angle = Angle de giration (°) :
+    .side = Côté :
+    .left = Gauche
+    .right = Droite
+    .radius = Rayon (m) :
+    .entry = Distance d'entrée (m) :
+    .exit = Distance de sortie (m) :
+    .labels = Étiquettes :
+    .yes = Oui
+    .no = Non
+    .the-entry = La distance d'entrée
+    .the-exit = La distance de sortie
+    .angle-not-listed = L'angle ({ $angle }°) doit être l'un de ceux-ci : { $angles }.
+    .angle-listed = L'angle doit être l'un de ceux-ci : { $angles }.
+    .angle-not-whole = L'angle ({ $angle }°) doit être un nombre entier de degrés.
+    .angle-range = L'angle ({ $angle }°) doit être compris entre { $low }° et 180°.
+    .angle-not-a-number = L'angle doit être un nombre entre { $low }° et 180°.
+    .bad-side = Le côté doit être gauche ou droite.
+    .radius-not-a-number = Le rayon doit être un nombre.
+    .bad-labels = Les étiquettes doivent être oui ou non.
+    .leg-too-short = { $what } ({ $value } m) doit être d'au moins { $min } m.
+    .too-long = Avec un rayon de { $radius } m, un tronçon parcourt { $travel } m ; le maximum est de 2 km.
+    .corner-too-long = Avec ce rayon ({ $radius } m) et ces longueurs, un tronçon parcourt { $travel } m ; le maximum est de 2 km.
+
+## Le style des trajectoires : ses composants et pourquoi l'un n'est pas
+## valide (phrases qui suivent « Le style n'a pas été appliqué : »)
+
+style =
+    .path = Trajectoire (essieu avant)
+    .body = Carrosserie (épure de giration)
+    .front-wheels = Roues avant
+    .rear-wheels = Roues arrière
+    .silhouettes = Silhouettes
+    .simulation = Simulation
+    .bad-color = la couleur de « { $name } » doit être un indice de 1 à 255 ou ParLayer
+    .bad-weight = l'épaisseur de « { $name } » n'est pas l'une des épaisseurs de ligne d'OCS
+    .unnamed-linetype = le type de ligne de « { $name } » n'a pas de nom
+    .unknown-hatch = la hachure « { $pattern } » n'est pas l'une de celles que Steerline connaît ({ $known })
+    .transparency-range = la transparence du remplissage doit aller de 0 à { $max } %
+    .spacing-range = l'espacement des hachures doit aller de { $low } à { $high } m
+    .every-range = les silhouettes par distance vont tous les { $low } à { $high } m, ou 0 pour n'en ajouter aucune
+    .default-not-saved = Le style par défaut n'a pas pu être enregistré dans { $path }.
+    .no-default = Aucun style par défaut n'est enregistré ({ $path }).
+    .default-unreadable = Le style par défaut de { $path } ne peut pas être lu : { $why }.
+
+## La section du style de la boîte des paramètres. « ParLayer » et les
+## épaisseurs s'écrivent comme dans OCS.
+
+style-dialog =
+    .not-applied = Non appliqué : { $error }
+    .component = { $name } :
+    .color = Couleur :
+    .linetype = Type de ligne :
+    .lineweight = Épaisseur de ligne :
+    .by-layer = ParLayer
+    .continuous = Continu
+    .body-fill = Remplissage de l'épure :
+    .fill = Remplissage :
+    .no-fill = Aucun
+    .solid = Plein
+    .hatch = Hachures { $pattern }
+    .transparency = Transparence (%) :
+    .hatch-spacing = Espacement des hachures (m) :
+    .silhouettes-every = Silhouettes tous les (m) :
+    .save-default = Enregistrer comme défaut
+    .load-default = Utiliser le défaut
+    .pick-linetype = Choisissez un type de ligne dans la liste pour « { $name } ».
+    .pick-lineweight = Choisissez une épaisseur dans la liste pour « { $name } ».
+    .pick-fill = Choisissez un remplissage dans la liste.
+    .the-transparency = La transparence
+    .the-hatch-spacing = L'espacement des hachures
+    .the-silhouettes-spacing = L'espacement des silhouettes
+    .no-user-folder = Le dossier de l'utilisateur est introuvable.
+
+## Les trajectoires enregistrées dans le dessin et pourquoi l'une ne peut pas
+## s'ouvrir (phrases qui suivent « … est endommagée : »)
+
+store =
+    .unknown-format = La trajectoire enregistrée dans le dessin a un format inconnu.
+    .newer = La trajectoire a été enregistrée par un Steerline plus récent (format { $version } ; cette version lit jusqu'au { $known }).
+    .no-version = La trajectoire enregistrée dans le dessin n'indique pas sa version.
+    .damaged = La trajectoire enregistrée dans le dessin est endommagée : { $why }.
+    .path-damaged = La trajectoire { $path } enregistrée dans le dessin est endommagée : { $problem }.
+    .other-path = L'enregistrement « { $record } » du dessin contient la trajectoire « { $path } » ; il n'est pas utilisé.
+    .bad-scale = l'échelle du dessin (mètres par unité) n'est pas un nombre positif
+    .bad-start = le point de départ ou sa direction n'est pas un nombre
+    .steering-count = elle a { $modes } modes de conduite pour { $points } points
+    .node-count = elle a { $marks } marques de clic pour { $points } points
+    .initial-units = elle a { $poses } positions initiales d'éléments pour { $units } éléments du véhicule, ou l'une n'est pas un nombre
+    .trail-count = elle a { $trails } tracés de glissement pour { $points } points
+    .trail-not-dragged = le point { $point } a un tracé de glissement mais n'est pas un clic glissé
+    .bad-trail = le tracé de glissement du point { $point } a un point qui n'est pas un nombre ou qui dépasse 2 km
+    .open-last-click = le dernier point ne termine pas un clic
+    .bad-point = le point { $point } n'est pas un nombre
+    .bad-free-steering = la conduite libre du point { $point } a un rayon, une vitesse, un temps ou un frottement non positif, ou un frottement ou un dévers hors des plages de la boîte Braquage
+    .bad-arc-radius = l'arc du point { $point } a un rayon qui n'est pas un nombre positif
+    .bad-simulation = les réglages de sa simulation ont une vitesse, un temps ou un frottement non positif, un frottement ou un dévers hors des plages de la boîte Simuler, ou un dévers et un frottement dont la somme est nulle ou négative
+    .bad-miss-tolerance = la marge d'atteinte de sa simulation n'est pas comprise entre { $low } et { $high } m
+    .rear-steering-format = la direction arrière nécessite le format 11 ou ultérieur
+    .format-12 = la direction arrière seule, par ripage ou par articulation centrale, et la roue centrale (voie 0) nécessitent le format 12 ou ultérieur
+    .format-13 = les clics Libre sans glissement et les glissements qui suivent le curseur nécessitent le format 13 ou ultérieur
+    .format-14 = la direction avant avec articulation du châssis nécessite le format 14 ou ultérieur
+    .format-15 = le plan en rectangles d'un élément nécessite le format 15 ou ultérieur
+    .bad-profile = son profil de vitesse n'est pas valide : { $why }
+
+## STLN PROPIO : la boîte « Créer un véhicule »
+
+# .suggested-name : le nom proposé, celui du véhicule de base suivi de la marque.
+# .own-vehicle-of et .copy-* : ce qui s'écrit dans le fichier du véhicule personnalisé, sa source.
+# .copy-* : l'id entre guillemets sans espaces, «id» : Steerline le relit pour retrouver le véhicule d'origine.
+custom =
+    .title = Créer un véhicule
+    .save = Enregistrer
+    .prompt = Remplissez la boîte de dialogue « Créer un véhicule » :
+    .name = Nom du véhicule :
+    .suggested-name = { $base } (personnalisé)
+    .suggested-name-numbered = { $base } (personnalisé { $n })
+    .measures-metres = Dimensions (mètres)
+    .measures-metres-degrees = Dimensions (mètres et degrés)
+    .unit-metres = Élément { $unit } (mètres)
+    .unit-metres-degrees = Élément { $unit } (mètres et degrés)
+    .angles = Angles (degrés)
+    .length = Longueur hors tout (m) :
+    .width = Largeur de carrosserie (m) :
+    .height = Hauteur hors tout (m, 0 si inconnue) :
+    .front-overhang = Porte-à-faux avant (pare-chocs à essieu) (m) :
+    .front-of-hitch = Avant devant l'attelage (m ; négatif s'il commence derrière) :
+    .wheelbase = Empattement (m) :
+    .front-to-rear-axle = De l'avant à l'essieu arrière (m) :
+    .rear-overhang = Porte-à-faux arrière (essieu à pare-chocs) (m) :
+    .corner-chamfer = Arrondi / chanfrein des coins (m) :
+    .front-track = Voie avant (m) :
+    .front-tyre = Largeur du pneu avant (m) :
+    .rear-track = Voie arrière (m) :
+    .rear-tyre = Largeur du pneu arrière (m) :
+    .counter-phase-front-lock = Braquage avant en contre-phase (°) :
+    .counter-phase-rear-lock = Braquage arrière en contre-phase (°) :
+    .bogie-lock = Braquage du bogie directeur (°) :
+    .articulation-joint = Articulation, derrière l'essieu avant (m) :
+    .frame-articulation = Angle maximal d'articulation du châssis (°) :
+    .hitch = Attelage derrière l'essieu arrière (m) :
+    .towed = De l'attelage à l'essieu (m) :
+    .max-steer = Angle de braquage maximal (°)
+    .two-wheel-front-lock = Braquage avant en mode deux roues (°)
+    .max-rear-steer = Angle de braquage arrière maximal (°)
+    .skid-steer-angle = Angle cinématique équivalent en direction par ripage (°)
+    .articulated-steer-angle = Angle cinématique de l'essieu avant en articulation centrale (°)
+    .front-wheel-steer = Braquage maximal des roues avant sur leur châssis (°)
+    .max-articulation = Angle d'articulation maximal (°)
+    .unit-label = Élément { $unit } : { $label }
+    .unit-prefix = Élément { $unit } :
+    .reserved-id = L'identifiant « { $id } » n'est pas utilisable : Windows réserve ce nom à un périphérique.
+    .invalid-id = L'identifiant « { $id } » n'est pas utilisable : n'utilisez que des lettres sans accent, des chiffres, « - » ou « _ », sans espaces.
+    .taken-id = Un véhicule avec l'identifiant « { $id } » existe déjà (dans la bibliothèque ou personnalisé).
+    .name-missing = Saisissez un nom pour le véhicule.
+    .not-text = « { $key } » doit être un texte.
+    .measure-not-a-number = La dimension « { $measure } » n'est pas un nombre.
+    .measures-do-not-fit = Les dimensions ne concordent pas : { $reason }
+    .no-folder = Le dossier des véhicules personnalisés est introuvable.
+    .not-saved = Le véhicule n'a pas été enregistré : { $error }.
+    .own-vehicle-of = Véhicule personnalisé de { $base }
+    .copy-unchanged = copie de «{ $id }» sans changement de dimensions
+    .copy-changed = copie de «{ $id }» avec des dimensions changées par l'utilisateur
+    .copy-unchanged-of = copie de «{ $id }» (de «{ $origin }») sans changement de dimensions
+    .copy-changed-of = copie de «{ $id }» (de «{ $origin }») avec des dimensions changées par l'utilisateur
+    .height-rule = Dérivée du véhicule de base « { $base } » : c'est sa hauteur, inchangée dans Créer un véhicule, bien que la longueur ou la largeur de l'élément ait changé.
+
+## Ce que dit le moteur d'un véhicule qui n'est pas valide, de sa direction
+## arrière et des fichiers de véhicules. Chaque $field arrive déjà nommé :
+## avec sa clé, « porte-à-faux arrière (rear_overhang) », pour un fichier ;
+## avec sa seule étiquette dans la boîte « Créer un véhicule ». Les nombres
+## arrivent écrits.
+
+engine =
+    .unit-in-file = élément { $unit } :
+    .not-a-number = pas un nombre
+    .infinity = l'infini
+    .minus-infinity = moins l'infini
+    .missing = manque
+    .is = vaut { $value }
+    .no-units = le véhicule n'a pas d'éléments
+    .max-steer = { $field } : { $value } hors de la plage (0°, 80°)
+    .max-articulation = { $field } : doit être un nombre fini et non négatif (vaut { $value })
+    .rear-steering = { $field } : { $error }
+    .not-finite = { $field } doit être un nombre fini (vaut { $value })
+    .not-positive = { $field } doit être un nombre positif (vaut { $value })
+    .negative = { $field } doit être un nombre fini et non négatif (vaut { $value })
+    .height = { $field } doit être un nombre positif (vaut { $value })
+    .height-source = la hauteur exige une source et un emplacement ({ $document } et { $locator })
+    .height-rule = une hauteur de référence exige sa règle ({ $rule })
+    .missing-steer-axle = { $field } est obligatoire
+    .steer-axle-at-front = { $position_field } ({ $position }) doit valoir { $front_field } ({ $front })
+    .wheelbase = { $field } doit être un nombre positif (vaut { $value })
+    .joint = { $field } : { $joint_field } doit se trouver entre les deux essieux, à plus de 0 m et à moins de { $wheelbase } m derrière l'essieu avant (vaut { $value })
+    .steer-axle-on-towed = { $field } n'est admis que sur l'élément 1
+    .towed-front = { $front_field } ({ $front }) doit valoir { $axle_field } − { $towed_field } ({ $from_hitch })
+    .towed-from-hitch = { $field } est obligatoire et doit être un nombre positif sur un élément remorqué ({ $given })
+    .hitch = { $field } est obligatoire et doit être un nombre fini quand l'élément tire l'élément { $next } ({ $given })
+    .length = { $sum } = { $total } ne correspond pas à { $length_field } = { $length }
+    .body = { $field } : { $error }
+    .body-part = le rectangle { $part } doit rester dans la longueur, commencer avant sa fin et avoir une largeur positive (il va de { $from } à { $to } m et mesure { $width } m de large)
+    .body-gap = aucun rectangle ne couvre l'élément à { $at } m derrière son avant
+    .body-width = le rectangle le plus large mesure { $widest } m et doit valoir { $width_field } ({ $width } m)
+    .body-chamfer = a des coins vifs : { $chamfer } doit valoir 0
+    .body-wheels = au niveau de l'{ $axle }, il mesure { $width } m de large, moins que ses roues ({ $wheels } m)
+    .rear-only-needs-rigid = la direction arrière seule exige un véhicule rigide à une seule caisse
+    .skid-steer-needs-rigid = la direction par ripage exige un véhicule rigide à une seule caisse
+    .articulation-needs-one-body = l'articulation centrale exige un véhicule représenté en une seule caisse
+    .counter-phase-needs-rigid = la contre-phase exige un véhicule rigide à une seule caisse
+    .front-lock-range = { $field } doit se situer entre 0° et 80°, bornes exclues
+    .rear-lock-range = { $field } doit se situer entre 0° et 90°, bornes exclues
+    .lock-ratio = le rapport entre les braquages maximaux est hors de la plage
+    .articulation-range = { $field } doit se situer entre 0° et { $limit }, bornes exclues
+    .manual-needs-towed-unit = la commande manuelle du bogie exige un élément remorqué
+    .max-angle-range = { $field } doit se situer entre 0° et 90°, bornes exclues
+    .angle-over-limit = l'angle { $angle } dépasse la limite de ±{ $limit }
+    .no-counter-phase = Cet élément n'a pas de direction arrière en contre-phase.
+    .no-manual = Cet élément n'a pas de commande manuelle de l'essieu arrière.
+    .at-line = ligne { $line } : { $what }
+    .missing-field = le champ « { $field } » manque
+    .duplicate-key = le champ « { $field } » est répété
+    .not-a-number-value = une valeur n'a pas le type attendu : elle doit être un nombre
+    .wrong-type = une valeur n'a pas le type attendu
+    .unknown-value = la valeur « { $value } » n'est pas reconnue
+    .malformed = le fichier n'est pas un TOML valide
+    .folder-unreadable = le dossier n'a pas pu être lu ({ $why })
+    .file-unreadable = le fichier n'a pas pu être lu ({ $why })
+    .io-not-found = il n'existe pas
+    .io-permission-denied = permission refusée
+    .io-already-exists = un fichier de ce nom existe déjà
+    .io-not-a-directory = une partie du chemin est un fichier, pas un dossier
+    .io-is-a-directory = c'est un dossier, pas un fichier
+    .io-storage-full = le disque est plein
+    .io-read-only = le disque est en lecture seule
+    .io-not-utf8 = ce n'est pas du texte UTF-8
+    .io-code = erreur système { $code }
+    .io-other = erreur système
+    .reserved-id = identifiant « { $id } » : Windows réserve ce nom à un périphérique
+    .invalid-id = identifiant « { $id } » : n'utilisez que des lettres sans accent, des chiffres, « - » ou « _ »
+    .file-exists = le fichier { $path } existe déjà
+    .folder-not-created = le dossier { $path } n'a pas pu être créé : { $why }
+    .file-not-written = { $path } n'a pas pu être écrit : { $why }
+
+## Les champs d'un véhicule, tels qu'un message les nomme
+
+field =
+    .height-metres = hauteur hors tout
+    .height-document = source de la hauteur
+    .height-locator = emplacement de la hauteur
+    .height-derived = règle de la hauteur
+    .length-sum = porte-à-faux avant + empattement + porte-à-faux arrière
+    .wheelbase = empattement
+    .steer-axle-position = position de l'essieu avant
+    .rear-axle-position = position de l'essieu arrière
+    .steer-axle-tyre = pneu de l'essieu avant
+    .rear-axle-tyre = pneu de l'essieu arrière
+    .steer-axle-track = voie de l'essieu avant
+    .rear-axle-track = voie de l'essieu arrière
+    .tyre-width = largeur de pneu
+    .track = voie
+    .position = position
+    .hitch = attelage derrière l'essieu arrière
+    .towed = distance de l'attelage à l'essieu
+    .front-overhang = porte-à-faux avant
+    .rear-overhang = porte-à-faux arrière
+    .corner-chamfer = chanfrein des coins
+    .max-articulation = angle d'articulation maximal
+    .max-steer = angle de braquage maximal
+    .rear-steering = direction arrière
+    .front-lock = braquage avant en contre-phase
+    .rear-lock = braquage arrière en contre-phase
+    .max-angle = braquage du bogie directeur
+    .joint = articulation
+    .steer-axle = essieu avant
+    .rear-axle = essieu arrière
+    .length = longueur hors tout
+    .width = largeur de carrosserie
+    .body = plan en rectangles
