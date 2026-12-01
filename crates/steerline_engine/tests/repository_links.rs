@@ -24,7 +24,13 @@ struct Permitido {
     enlace: &'static str,
 }
 
-const README: &[&str] = &["README.md", "docs/readme/README.es.md"];
+/// Los README, uno por idioma.
+const README: &[&str] = &[
+    "README.md",
+    "docs/readme/README.es.md",
+    "docs/readme/README.fr.md",
+    "docs/readme/README.de.md",
+];
 
 /// Lista corta a propósito: un enlace nuevo se agrega aquí con su razón.
 const PERMITIDOS: &[Permitido] = &[
@@ -47,7 +53,13 @@ const PERMITIDOS: &[Permitido] = &[
     // ... y el repositorio público, que se pega en el administrador de
     // complementos de OCS para instalar Steerline. La guía lo da también.
     Permitido {
-        rutas: &["README.md", "docs/readme/README.es.md", "docs/guia.md"],
+        rutas: &[
+            "README.md",
+            "docs/readme/README.es.md",
+            "docs/readme/README.fr.md",
+            "docs/readme/README.de.md",
+            "docs/guia.md",
+        ],
         enlace: "github.com/jespinolao/steerline",
     },
     // Rust se instala con rustup: lo enlazan las instrucciones para compilar,
@@ -56,6 +68,8 @@ const PERMITIDOS: &[Permitido] = &[
         rutas: &[
             "README.md",
             "docs/readme/README.es.md",
+            "docs/readme/README.fr.md",
+            "docs/readme/README.de.md",
             "docs/guia.md",
             "CONTRIBUTING.md",
             "tools/instalar.ps1",

@@ -1,6 +1,8 @@
 <p align="center">
   <a href="../../README.md">English</a> ·
-  <a href="README.es.md">Español</a>
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.de.md">Deutsch</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -58,7 +60,7 @@ Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows x86_64, l
 
 ## Idiomas
 
-Steerline habla el idioma elegido en OCS: español o inglés. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
+Steerline habla el idioma elegido en OCS: español, inglés, francés o alemán. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
 
 ## Cómo aportar
 

@@ -1,0 +1,77 @@
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.de.md">Deutsch</a>
+</p>
+
+<h1 align="center">Steerline</h1>
+
+<p align="center">
+  Schleppkurven von Fahrzeugen für Open CAD Studio.
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
+    <img src="img/barrido-2d.gif" alt="Ein 12 m langer Stadtbus biegt an einer T-Kreuzung auf einem Straßenplan links ab. Steerline zeichnet seine Schleppkurve, die Spuren seiner Räder und seinen Umriss am Start und bei jedem Klick." width="100%">
+  </picture>
+</p>
+
+## Überblick
+
+Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudio.com) (OCS), das zeigt, wie sich ein Fahrzeug durch eine Zeichnung bewegt. Fahren Sie einen Bus, einen Lkw oder eine Maschine mit wenigen Klicks über den Plan, und Steerline zeichnet die Fläche, die seine Karosserie überstreicht, die Spuren seiner Räder und seinen Umriss, berechnet aus den realen Abmessungen des Fahrzeugs. Es richtet sich an Planerinnen und Planer, die prüfen müssen, ob Busse, Lkw und Maschinen durch Straßen, Kreuzungen, Rampen und Höfe passen.
+
+## Höhepunkte
+
+- **Rund 70 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
+- **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
+- **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
+- **Fahrmodi**: frei, Bogen mit festem Radius und geradeaus, vorwärts oder rückwärts, dazu Schleppkurvenschablonen und Abbiegevorgänge an Ecken.
+- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus einer Tabelle, die je Zeichnung gewählt wird, nach dem Manual de Carreteras des MOP (Chile), A Policy on Geometric Design of Highways and Streets der AASHTO, 2018 (USA) oder der Norma 3.1-IC (Spanien).
+- **Draufsicht, Seitenansicht und 3D**: ein Fahrzeugdatenblatt mit Draufsicht, Seitenansicht und Maßen sowie 3D-Modelle entlang der Schleppkurve.
+- **Einheiten je Zeichnung**: aus der Zeichnung übernommen oder für sie aus den Einheiten von OCS gewählt (Millimeter, Zentimeter, Meter, Kilometer, Zoll, Fuß, Meilen und Yards).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
+    <img src="img/barrido-3d.gif" alt="Dieselbe Kurve in 3D: Das Busmodell fährt durch die Straße und hinterlässt seine Schleppkurve auf der Fahrbahn und auf dem Gehweg an der Innenseite der Ecke." width="100%">
+  </picture>
+</p>
+
+## So funktioniert es
+
+1. Wählen Sie ein Fahrzeug mit **Bibliothek** auf der Registerkarte **Steerline** der Multifunktionsleiste.
+2. Klicken Sie seinen Weg auf dem Plan: den Startpunkt, die Richtung und dann jeden weiteren Punkt. Im freien Modus kann das Fahrzeug bei jedem Klick anhalten und die Räder einschlagen und fährt dann mit festgehaltenem Lenkrad bis zum nächsten Klick; ein mit dem Cursor gezogener Weg wird so gefahren, wie er gezeichnet ist. Strg+Z nimmt den letzten Klick zurück, und die Schaltfläche **Rückwärts** wechselt zwischen Vorwärts- und Rückwärtsfahrt.
+3. Steerline zeichnet die Schleppkurve, die Radspuren und die Fahrzeugumrisse als gewöhnliche OCS-Objekte auf eigenen Ebenen.
+4. Bearbeiten Sie die Punkte, simulieren Sie die Schleppkurve mit einer Geschwindigkeit oder betrachten Sie sie in 3D. Die Schleppkurve wird in der Zeichnung gespeichert.
+
+Die vollständige Bedienungsanleitung, auf Spanisch, steht in [docs/guia.md](../guia.md).
+
+## Installation
+
+Steerline benötigt **OCS 2026.48** (Plugin-API 33) unter Windows x86_64, der einzigen Plattform, auf der es getestet wurde.
+
+1. Öffnen Sie in OCS die Plug-in-Verwaltung: **Plug-ins** auf der Startseite oder der Befehl `PLUGINS`.
+2. Fügen Sie unter **Add von GitHub** `https://github.com/jespinolao/steerline` ein und wählen Sie **Repository hinzufügen**.
+3. Wählen Sie bei Steerline **Installieren**.
+4. Starten Sie OCS neu. Steerline erscheint als eigene Registerkarte der Multifunktionsleiste.
+
+## Sprachen
+
+Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch oder Deutsch. Jede andere Sprache zeigt Englisch, wie OCS. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung, [docs/guia.md](../guia.md), ist auf Spanisch.
+
+## Mitwirken
+
+Quellen, Korrekturen, neue Fahrzeuge und 3D-Modelle sind willkommen, jedes Maß mit seiner veröffentlichten Quelle. Die Anleitung zum Mitwirken ist auf Englisch: [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Unterstützen
+
+Wenn Steerline Ihnen bei der Arbeit hilft, können Sie seine Entwicklung über [GitHub Sponsors](https://github.com/sponsors/jespinolao) unterstützen.
+
+## Lizenz
+
+GPL-3.0-only, wie `ocs_plugin_api`. Siehe [`LICENSE`](../../LICENSE).
+
+Fahrzeug- und Herstellernamen sowie die Farben der 3D-Modelle gehören ihren jeweiligen Inhabern; Steerline ist mit ihnen weder verbunden noch wird es von ihnen unterstützt.
