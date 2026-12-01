@@ -17,9 +17,6 @@ if ($env:OCS_PLUGINS_DIR) {
 # limpieza de abajo usan así la misma carpeta, aunque la ruta sea relativa.
 $complementos = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($complementos)
 $destino = Join-Path $complementos 'cl.steerline'
-# El nombre de la biblioteca en las versiones publicadas, el que busca el
-# administrador de complementos de OCS.
-$nombre = 'cl.steerline-windows-x86_64.dll'
 
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
     throw 'No se encontró cargo, el compilador de Rust. Instale Rust desde https://rustup.rs, abra una consola nueva y vuelva a ejecutar este instalador.'
@@ -30,6 +27,12 @@ Push-Location $raiz
 try {
     cargo build --locked --release -p steerline_plugin --lib
     if ($LASTEXITCODE -ne 0) { throw 'La compilación falló.' }
+    # El nombre de la biblioteca en las versiones publicadas, el que busca el
+    # administrador de complementos de OCS, con la arquitectura del
+    # compilador: OCS llama aarch64 a la ARM de 64 bits y x86_64 a la otra.
+    $anfitrion = rustc -vV | Where-Object { $_ -like 'host: *' }
+    $arquitectura = if ($anfitrion -like 'host: aarch64-*') { 'aarch64' } else { 'x86_64' }
+    $nombre = "cl.steerline-windows-$arquitectura.dll"
 } finally {
     Pop-Location
 }

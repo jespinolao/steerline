@@ -16,7 +16,7 @@ Complemento nativo de Open CAD Studio (OCS) para analizar la **trayectoria de gi
 
 ## Instalación
 
-Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se compila y se prueba en los tres sistemas. En OCS mismo se ha usado en Windows x86_64; Linux se probará a continuación, y macOS aún no se ha probado.
+Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se prueba en Windows, Linux y macOS. Cada versión compila una biblioteca para cada sistema y arquitectura, y prueba cada una antes de publicarla. En OCS mismo se ha usado en Windows x86_64; Linux se probará a continuación, y macOS aún no se ha probado.
 
 1. En OCS, abra el administrador de complementos: **Complementos** en la página de inicio, o el comando `PLUGINS`.
 2. En **Añadir desde GitHub**, pegue `https://github.com/jespinolao/steerline` y elija **Añadir repositorio**.
@@ -41,7 +41,7 @@ El instalador compila con `cargo build --locked --release -p steerline_plugin --
 | macOS | `~/Library/Application Support/OpenCADStudio/plugins` |
 | Linux | `$XDG_CONFIG_HOME/OpenCADStudio/plugins` o `~/.config/OpenCADStudio/plugins` |
 
-La biblioteca lleva el nombre que tiene en las versiones publicadas, el que busca el administrador de complementos de OCS: `cl.steerline-windows-x86_64.dll`, `cl.steerline-linux-<arquitectura>.so` o `cl.steerline-macos-<arquitectura>.dylib`, con `aarch64` o `x86_64` como arquitectura. Antes de copiarla, el instalador quita las demás bibliotecas de la carpeta `cl.steerline`, porque OCS carga la primera que encuentra: así una compilación propia reemplaza una versión instalada desde el administrador de complementos, y al revés.
+La biblioteca lleva el nombre que tiene en las versiones publicadas, el que busca el administrador de complementos de OCS: `cl.steerline-windows-<arquitectura>.dll`, `cl.steerline-linux-<arquitectura>.so` o `cl.steerline-macos-<arquitectura>.dylib`, con `aarch64` o `x86_64` como arquitectura. Antes de copiarla, el instalador quita las demás bibliotecas de la carpeta `cl.steerline`, porque OCS carga la primera que encuentra: así una compilación propia reemplaza una versión instalada desde el administrador de complementos, y al revés.
 
 **Reinicie OCS** después de instalar. Para probar sin tocar su instalación, defina `OCS_PLUGINS_DIR` con una carpeta de prueba antes de correr el instalador. Las primeras versiones se instalaban en una carpeta con otro nombre: el instalador quita al terminar cualquier otra carpeta de complementos que tenga una de esas versiones (la reconoce por su `plugin.toml`) y su biblioteca, porque con las dos OCS cargaría Steerline dos veces. Nunca quita una carpeta con `Cargo.toml` o `.git`, que es código fuente. Si OCS está abierto y no puede quitarla, lo avisa: ciérrelo y bórrela.
 

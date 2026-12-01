@@ -49,7 +49,7 @@ La guía de uso completa está en [docs/guia.md](../guia.md).
 
 ## Instalación
 
-Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se compila y se prueba en los tres sistemas. En OCS mismo se ha usado en Windows x86_64; Linux se probará a continuación, y macOS aún no se ha probado.
+Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se prueba en Windows, Linux y macOS. Cada versión compila una biblioteca para cada sistema y arquitectura, y prueba cada una antes de publicarla. En OCS mismo se ha usado en Windows x86_64; Linux se probará a continuación, y macOS aún no se ha probado.
 
 1. En OCS, abra el administrador de complementos: **Complementos** en la página de inicio, o el comando `PLUGINS`.
 2. En **Añadir desde GitHub**, pegue `https://github.com/jespinolao/steerline` y elija **Añadir repositorio**.

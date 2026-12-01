@@ -1320,6 +1320,7 @@ dependencies = [
  "fluent-syntax",
  "i18n-embed",
  "i18n-embed-fl",
+ "libloading",
  "ocs_plugin_api",
  "opencaddocument",
  "rust-embed",
