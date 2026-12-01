@@ -12,10 +12,11 @@ use steerline_engine::kinematics::UnitPose;
 use steerline_engine::sweep::unit_outline;
 use steerline_engine::Unit;
 
-/// (vehículo, ρ en metros, cómo cita la cifra de la que sale el `locator` de
-/// una de sus fuentes). El `derived` de `max_steer` despeja cada ρ y lo
-/// redondea hacia arriba al centímetro, el lado que da el ángulo menor.
-pub const FRONT_CORNERS: [(&str, f64, &str); 7] = [
+/// (vehículo, ρ en metros, cómo cita la cifra o el plano de los que sale el
+/// `locator` de una de sus fuentes). El `derived` de `max_steer` despeja o
+/// mide cada ρ y lo redondea hacia arriba al centímetro, el lado que da el
+/// ángulo menor.
+pub const FRONT_CORNERS: [(&str, f64, &str); 8] = [
     // Su ancho de corona BOKraft, con el frente guiado sobre 12,50 m:
     // 0,3985 m.
     (
@@ -57,6 +58,13 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 7] = [
         "ficha-bus-volvo-7900-electric-articulated-18",
         0.38,
         "vía de 2 107 mm",
+    ),
+    // Medido en el plano de butacas vectorial y a escala de su ficha, por la
+    // diagonal a 45° de la esquina: 0,4034 m.
+    (
+        "ficha-bus-irizar-ie-tram-18",
+        0.41,
+        "contorno vectorial del bus y sus esquinas delanteras",
     ),
 ];
 

@@ -593,9 +593,10 @@ const EU_RING: f64 = 12.50;
 /// at the body; the wheel is not checked against it.
 const RING_CAP: [(&str, &str); 2] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
-    // the square corner at 12,577 and 13,634 m. Irizar gives no radius for
-    // the front corners (ρ = 0): with 0,185 m or more, the ie bus would need
-    // no cap.
+    // the square corner at 12,577 and 13,634 m. The ie tram's rounded front,
+    // measured on the seat plan of its sheet (`FRONT_CORNERS`), passes on
+    // 12,50 m; the ie bus's seat plans are not to scale, so its corner
+    // stays square (ρ = 0): with 0,185 m or more, it would need no cap.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
 ];

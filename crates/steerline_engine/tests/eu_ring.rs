@@ -56,11 +56,11 @@ const EU_TYPE_APPROVED: [&str; 10] = [
 /// drawing and rounded to the safe side, comes inside 5,30 m with its
 /// outermost front point guided on 12,50 m. The measurement stands and only
 /// the outer circle is checked; the test fails if one of them stops coming
-/// inside, so the list cannot outlive its reason. The Irizar ie tram 18 m:
-/// its articulation, 1,88 m behind the middle axle on Irizar's seat plan,
-/// with the square corner its sheet leaves it (ρ = 0); front corners of
-/// 0,379 m of radius or more would take it out.
-const MEASURED_INSIDE: [&str; 1] = ["ficha-bus-irizar-ie-tram-18"];
+/// inside, so the list cannot outlive its reason. None today: the Irizar ie
+/// tram 18 m, with its articulation measured 1,88 m behind the middle axle
+/// on Irizar's seat plan, came inside with a square corner (5,037 m), and
+/// stays outside with the rounded front measured on the same plan (5,321 m).
+const MEASURED_INSIDE: [&str; 0] = [];
 
 /// A settled left turn of `v` whose front axle centre runs on `radius`:
 /// the frames after two whole turns. The centre of the turn is (0, radius).
