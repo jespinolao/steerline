@@ -6,16 +6,19 @@
 //! in the EU pass it: at full lock their outermost front point stays within
 //! 12,50 m, and with that point guided on 12,50 m no point of the vehicle
 //! comes inside 5,30 m. That point is the arc of the rounded front corners
-//! where the maker's own figures give their radius (`FRONT_CORNERS`), else
-//! the plan's square corner. The ring caps the safe side of their turn: a
-//! reading that would turn wider than the law allows is limited to it. It
-//! never moves a dimension: where the radius of the front corners is not
-//! known, the model guides a sharp corner on 12,50 m, while the real bus
-//! guides its rounded front there, a wider turn, so a model built on a
-//! dimension measured on the maker's drawing may come inside 5,30 m; the
-//! measurement stands, and only the outer circle is checked
-//! (`MEASURED_INSIDE`). The design vehicles of the standards are design
-//! envelopes, not homologated vehicles, and stay out.
+//! where the maker's own figures or plan drawing give their radius
+//! (`FRONT_CORNERS`), else the plan's square corner. The ring caps the safe
+//! side of their turn: a reading that would turn wider than the law allows
+//! is limited to it. It never moves a dimension: where the radius of the
+//! front corners is not known, the model guides a sharp corner on 12,50 m,
+//! while the real bus guides its rounded front there, a wider turn, so a
+//! model built on a dimension measured on the maker's drawing may come
+//! inside 5,30 m; the measurement stands, and only the outer circle is
+//! checked (`MEASURED_INSIDE`). A radius measured on a drawing is taken at
+//! the drawn corner that stands farther back, the smaller angle, even when
+//! the other corner would bring the model inside 5,30 m. The design
+//! vehicles of the standards are design envelopes, not homologated
+//! vehicles, and stay out.
 
 mod common;
 
@@ -60,6 +63,11 @@ const EU_TYPE_APPROVED: [&str; 10] = [
 /// tram 18 m, with its articulation measured 1,88 m behind the middle axle
 /// on Irizar's seat plan, came inside with a square corner (5,037 m), and
 /// stays outside with the rounded front measured on the same plan (5,321 m).
+/// That radius, 0,41 m, comes from the upper drawn corner, the larger
+/// set-back and so the smaller angle. The lower drawn corner stands back 28 %
+/// less, on a front that should be symmetric: its radius, 0,290 m (0,30 m
+/// rounded up), would give a cap of 37,51° and put the rear unit at
+/// 5,246 m, inside 5,30 m.
 const MEASURED_INSIDE: [&str; 0] = [];
 
 /// A settled left turn of `v` whose front axle centre runs on `radius`:

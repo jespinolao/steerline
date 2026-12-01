@@ -19,9 +19,9 @@
 //! ambiguous diameter would put its outermost front point beyond the legal
 //! ring (`RING_CAP`) has that point on R = 12,50 m, and the diameter is read
 //! at the body. The outermost front point is the plan's square corner or,
-//! where the maker's own figures give the radius of the front corners
-//! (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of those corners;
-//! the swept outline keeps its square corners.
+//! where the maker's own figures or plan drawing give the radius of the
+//! front corners (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of
+//! those corners; the swept outline keeps its square corners.
 
 mod common;
 
