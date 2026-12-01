@@ -188,9 +188,13 @@ standard =
     .mop = MOP (Chile)
     .aashto = AASHTO (USA)
     .es-3-1-ic = Norma 3.1-IC (Spanien)
+    .it-dm-2001-extraurbane = DM 2001 extraurbane (Italien)
+    .it-dm-2001-urbane = DM 2001 urbane (Italien)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
+    .it-dm-2001-extraurbane-short = DM 2001 extraurbane
+    .it-dm-2001-urbane-short = DM 2001 urbane
 
 ## STLN BIBLIOTECA: das Dialogfeld der Fahrzeugbibliothek
 

@@ -112,22 +112,27 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 }
 
 /// Cómo se nombra en la lista de Configuración: «MOP (Chile)», «AASHTO
-/// (EE. UU.)» o «Norma 3.1-IC (España)».
+/// (EE. UU.)», «Norma 3.1-IC (España)», «DM 2001 extraurbane (Italia)» o
+/// «DM 2001 urbane (Italia)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
         Standard::Aashto => tr!("standard", "aashto"),
         Standard::Es31Ic => tr!("standard", "es-3-1-ic"),
+        Standard::ItExtraurban => tr!("standard", "it-dm-2001-extraurbane"),
+        Standard::ItUrban => tr!("standard", "it-dm-2001-urbane"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
-/// «MOP», «AASHTO» o «3.1-IC».
+/// «MOP», «AASHTO», «3.1-IC», «DM 2001 extraurbane» o «DM 2001 urbane».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
         Standard::Aashto => tr!("standard", "aashto-short"),
         Standard::Es31Ic => tr!("standard", "es-3-1-ic-short"),
+        Standard::ItExtraurban => tr!("standard", "it-dm-2001-extraurbane-short"),
+        Standard::ItUrban => tr!("standard", "it-dm-2001-urbane-short"),
     }
 }
 
@@ -190,6 +195,53 @@ mod tests {
         }
     }
 
+    /// Cada norma, las de Italia incluidas, se guarda en el dibujo y como
+    /// predeterminada, y se lee igual.
+    #[test]
+    fn every_standard_is_saved_and_read_back() {
+        let dir = scratch("todas");
+        let file = dir.join(FILE);
+        for standard in Standard::ALL {
+            let mut doc = FakeDoc::with_insunits(6);
+            save(&mut doc, standard).unwrap();
+            assert_eq!(load(&doc), Ok(Some(standard)));
+            write_default(&file, standard).unwrap();
+            assert_eq!(read_default(&file), Some(standard));
+        }
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Lo guardado antes de las normas de Italia se lee como antes.
+    #[test]
+    fn a_standard_saved_before_italy_reads_as_before() {
+        for (text, standard) in [
+            (r#"{"version":1,"standard":"mop"}"#, Standard::Mop),
+            (r#"{"version":1,"standard":"aashto"}"#, Standard::Aashto),
+            (r#"{"version":1,"standard":"3.1-ic"}"#, Standard::Es31Ic),
+        ] {
+            let mut doc = FakeDoc::with_insunits(6);
+            doc.create(
+                &DICTIONARY,
+                RECORD,
+                vec![XRecordEntry::string(TEXT_CODE, text)],
+            )
+            .unwrap();
+            assert_eq!(load(&doc), Ok(Some(standard)), "{text}");
+        }
+        for (line, standard) in [
+            ("mop", Standard::Mop),
+            ("aashto", Standard::Aashto),
+            ("3.1-ic", Standard::Es31Ic),
+        ] {
+            let dir = scratch(line);
+            let file = dir.join(FILE);
+            fs::create_dir_all(&dir).unwrap();
+            fs::write(&file, format!("{line}\n")).unwrap();
+            assert_eq!(read_default(&file), Some(standard), "{line}");
+            let _ = fs::remove_dir_all(&dir);
+        }
+    }
+
     #[test]
     fn the_default_is_written_and_read_back() {
         let dir = scratch("default");
@@ -204,28 +256,74 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
     }
 
+    /// Los nombres de las normas no se traducen; el país, sí.
     #[test]
-    fn each_standard_is_named_in_both_languages() {
+    fn each_standard_is_named_in_every_language() {
+        use crate::i18n::Language;
         let names = |language| {
             crate::i18n::speaking(language, || {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
+        let named = |options: [&str; 5]| {
+            let short = [
+                "MOP",
+                "AASHTO",
+                "3.1-IC",
+                "DM 2001 extraurbane",
+                "DM 2001 urbane",
+            ];
+            std::array::from_fn::<_, 5, _>(|i| (options[i].to_string(), short[i].to_string()))
+        };
         assert_eq!(
-            names(crate::i18n::Language::Spanish),
-            [
-                ("MOP (Chile)".to_string(), "MOP".to_string()),
-                ("AASHTO (EE. UU.)".to_string(), "AASHTO".to_string()),
-                ("Norma 3.1-IC (España)".to_string(), "3.1-IC".to_string()),
-            ]
+            names(Language::Spanish),
+            named([
+                "MOP (Chile)",
+                "AASHTO (EE. UU.)",
+                "Norma 3.1-IC (España)",
+                "DM 2001 extraurbane (Italia)",
+                "DM 2001 urbane (Italia)",
+            ])
         );
         assert_eq!(
-            names(crate::i18n::Language::English),
-            [
-                ("MOP (Chile)".to_string(), "MOP".to_string()),
-                ("AASHTO (USA)".to_string(), "AASHTO".to_string()),
-                ("Norma 3.1-IC (Spain)".to_string(), "3.1-IC".to_string()),
-            ]
+            names(Language::English),
+            named([
+                "MOP (Chile)",
+                "AASHTO (USA)",
+                "Norma 3.1-IC (Spain)",
+                "DM 2001 extraurbane (Italy)",
+                "DM 2001 urbane (Italy)",
+            ])
+        );
+        assert_eq!(
+            names(Language::French),
+            named([
+                "MOP (Chili)",
+                "AASHTO (États-Unis)",
+                "Norma 3.1-IC (Espagne)",
+                "DM 2001 extraurbane (Italie)",
+                "DM 2001 urbane (Italie)",
+            ])
+        );
+        assert_eq!(
+            names(Language::German),
+            named([
+                "MOP (Chile)",
+                "AASHTO (USA)",
+                "Norma 3.1-IC (Spanien)",
+                "DM 2001 extraurbane (Italien)",
+                "DM 2001 urbane (Italien)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Italian),
+            named([
+                "MOP (Cile)",
+                "AASHTO (USA)",
+                "Norma 3.1-IC (Spagna)",
+                "DM 2001 extraurbane (Italia)",
+                "DM 2001 urbane (Italia)",
+            ])
         );
     }
 }

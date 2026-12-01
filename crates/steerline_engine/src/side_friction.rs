@@ -4,7 +4,7 @@
 //! por velocidad, R = v² / (127 · (e + f)) con v en km/h. Cada norma la da en
 //! una tabla por velocidad; aquí, pares (km/h, f) con f como fracción. Entre
 //! dos filas se interpola en línea recta; bajo la primera fila rige la
-//! primera y sobre la última, la última. En las tres tablas f baja con la
+//! primera y sobre la última, la última. En todas las tablas f baja con la
 //! velocidad.
 
 use serde::{Deserialize, Serialize};
@@ -27,6 +27,13 @@ pub enum Standard {
     /// Basada en la Norma 3.1-IC Trazado (Orden FOM/273/2016, España).
     #[serde(rename = "3.1-ic")]
     Es31Ic,
+    /// Basada en el DM 5 novembre 2001 (Italia), fila de las vías
+    /// extraurbanas.
+    #[serde(rename = "dm-2001-extraurbane")]
+    ItExtraurban,
+    /// Basada en el DM 5 novembre 2001 (Italia), fila de las vías urbanas.
+    #[serde(rename = "dm-2001-urbane")]
+    ItUrban,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -89,9 +96,35 @@ const ES_3_1_IC: &[(f64, f64)] = &[
     (140.0, 0.069),
 ];
 
+/// Basada en el DM 5 novembre 2001, n. 6792, «Norme funzionali e geometriche
+/// per la costruzione delle strade» (Italia), Gazzetta Ufficiale n. 3 del
+/// 4-1-2002, suplemento ordinario n. 5, pág. 72, apartado 5.2.4: tabla de la
+/// «quota limite del coefficiente di aderenza impegnabile trasversalmente»
+/// (ft max) por velocidad, fila de las «strade tipo A, B, C, F extra urbane,
+/// e relative strade di servizio». No cubre sobre 140 km/h ni bajo 40 km/h.
+const IT_EXTRAURBAN: &[(f64, f64)] = &[
+    (40.0, 0.21),
+    (60.0, 0.17),
+    (80.0, 0.13),
+    (100.0, 0.11),
+    (120.0, 0.10),
+    (140.0, 0.09),
+];
+
+/// La misma tabla del DM 5 novembre 2001 (pág. 72), fila de las «strade tipo
+/// D, E, F urbane, e relative strade di servizio». No cubre sobre 80 km/h ni
+/// bajo 25 km/h.
+const IT_URBAN: &[(f64, f64)] = &[(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.0, 0.16)];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 3] = [Standard::Mop, Standard::Aashto, Standard::Es31Ic];
+    pub const ALL: [Standard; 5] = [
+        Standard::Mop,
+        Standard::Aashto,
+        Standard::Es31Ic,
+        Standard::ItExtraurban,
+        Standard::ItUrban,
+    ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
     pub fn table(self) -> &'static [(f64, f64)] {
@@ -99,6 +132,8 @@ impl Standard {
             Standard::Mop => MOP,
             Standard::Aashto => AASHTO,
             Standard::Es31Ic => ES_3_1_IC,
+            Standard::ItExtraurban => IT_EXTRAURBAN,
+            Standard::ItUrban => IT_URBAN,
         }
     }
 
@@ -108,6 +143,8 @@ impl Standard {
             Standard::Mop => "mop",
             Standard::Aashto => "aashto",
             Standard::Es31Ic => "3.1-ic",
+            Standard::ItExtraurban => "dm-2001-extraurbane",
+            Standard::ItUrban => "dm-2001-urbane",
         }
     }
 

@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30.
+Recopilado el 2026-11-30; la tabla de Italia, el 2026-12-01.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -57,6 +57,26 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 | km/h | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 | 140 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,180 | 0,166 | 0,151 | 0,137 | 0,122 | 0,113 | 0,104 | 0,096 | 0,087 | 0,078 | 0,069 |
+
+## DM 2001 extraurbane y DM 2001 urbane (Italia)
+
+**Basadas en** el Decreto Ministeriale 5 novembre 2001, n. 6792, *Norme funzionali e geometriche per la costruzione delle strade*, del Ministero delle Infrastrutture e dei Trasporti, *Gazzetta Ufficiale* Serie generale n. 3, de 4 de enero de 2002, Supplemento ordinario n. 5, pág. 72, apartado 5.2.4: la tabla, sin número, de la «quota limite del coefficiente di aderenza impegnabile trasversalmente» f<sub>t max</sub>, por velocidad de proyecto.
+
+- La tabla tiene dos filas, y Steerline ofrece cada una como una norma:
+  - **DM 2001 extraurbane (Italia)**: la fila «per strade tipo A, B, C, F extra urbane, e relative strade di servizio», de 40 a 140 km/h. La tabla de radios mínimos de la misma página toma de ella también la autopista urbana (tipo A: 0,130 a 80 km/h).
+  - **DM 2001 urbane (Italia)**: la fila «per strade tipo D, E, F urbane, e relative strade di servizio», de 25 a 80 km/h.
+- El decreto pide interpolar en línea recta entre las velocidades de la tabla, como Steerline hace con todas.
+- Según el decreto, los valores dejan, por seguridad, una parte de la adherencia para el esfuerzo longitudinal en la curva.
+- En las vías extraurbanas, la tabla de radios mínimos de la misma página usa 0,147 a 70 km/h y 0,118 a 90 km/h, algo menos que la interpolación lineal de la fila (0,150 y 0,120). Steerline interpola la fila, como pide el texto.
+- El DM 22 aprile 2004 (*Gazzetta Ufficiale* n. 147, de 25 de junio de 2004) cambió solo los artículos 2 y 3 del decreto, sobre su ámbito de aplicación, no la tabla.
+
+| km/h | 40 | 60 | 80 | 100 | 120 | 140 |
+|---|---|---|---|---|---|---|
+| f, vías extraurbanas | 0,21 | 0,17 | 0,13 | 0,11 | 0,10 | 0,09 |
+
+| km/h | 25 | 40 | 60 | 80 |
+|---|---|---|---|---|
+| f, vías urbanas | 0,22 | 0,21 | 0,20 | 0,16 |
 
 ## Lo que falta
 
