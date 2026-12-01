@@ -188,10 +188,14 @@ standard =
     .aashto = AASHTO (États-Unis)
     .es-3-1-ic = Norma 3.1-IC (Espagne)
     .fr-setra-2006 = Sétra 2006, confort (France)
+    .it-dm-2001-extraurbane = DM 2001 extraurbane (Italie)
+    .it-dm-2001-urbane = DM 2001 urbane (Italie)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
     .fr-setra-2006-short = Sétra 2006
+    .it-dm-2001-extraurbane-short = DM 2001 extraurbane
+    .it-dm-2001-urbane-short = DM 2001 urbane
 
 ## STLN BIBLIOTECA : la boîte de la bibliothèque de véhicules
 

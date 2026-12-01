@@ -110,12 +110,35 @@ fn setra_2006_is_derived_from_its_comfort_radii() {
     );
 }
 
+/// DM 5 novembre 2001 (Italia; GU n. 3 del 4-1-2002, s. o. n. 5, pág. 72),
+/// apartado 5.2.4: las dos filas de ft max, cada una su norma.
+#[test]
+fn dm_2001_is_its_two_rows_of_ft_max() {
+    let extraurban = [
+        (40.0, 0.21),
+        (60.0, 0.17),
+        (80.0, 0.13),
+        (100.0, 0.11),
+        (120.0, 0.10),
+        (140.0, 0.09),
+    ];
+    let urban = [(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.0, 0.16)];
+    assert_eq!(Standard::ItExtraurban.table(), &extraurban);
+    assert_eq!(Standard::ItUrban.table(), &urban);
+    // Entre dos velocidades, en línea recta, como pide el decreto: a
+    // 50 km/h, la urbana da el 0,205 de la vía D de su tabla de radios.
+    assert!(close(table_friction(Standard::ItExtraurban, 50.0).0, 0.19));
+    assert!(close(table_friction(Standard::ItUrban, 50.0).0, 0.205));
+}
+
 #[test]
 fn below_its_table_the_first_row_rules() {
     assert_eq!(table_friction(Standard::FrSetra2006, 30.0), (0.199, false));
     assert_eq!(table_friction(Standard::Es31Ic, 5.0), (0.180, false));
     assert_eq!(table_friction(Standard::Aashto, 10.0), (0.40, false));
     assert_eq!(table_friction(Standard::Mop, 5.0), (0.310, false));
+    assert_eq!(table_friction(Standard::ItExtraurban, 25.0), (0.21, false));
+    assert_eq!(table_friction(Standard::ItUrban, 10.0), (0.22, false));
 }
 
 #[test]
@@ -124,6 +147,8 @@ fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::Es31Ic, 141.0), (0.069, true));
     assert_eq!(table_friction(Standard::FrSetra2006, 140.0), (0.105, true));
     assert_eq!(table_friction(Standard::Mop, 120.0), (0.105, true));
+    assert_eq!(table_friction(Standard::ItExtraurban, 150.0), (0.09, true));
+    assert_eq!(table_friction(Standard::ItUrban, 100.0), (0.16, true));
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
@@ -178,6 +203,38 @@ fn each_standard_is_saved_by_its_id() {
     }
     assert_eq!(Standard::from_id("otra"), None);
     assert_eq!(Standard::default(), Standard::Mop);
+}
+
+/// Las normas de antes de Italia se guardan y se leen como antes: el mismo
+/// id, el mismo lugar en la lista y la misma de por defecto. Las de Italia
+/// van al final.
+#[test]
+fn the_standards_saved_before_italy_read_as_they_did() {
+    for (id, standard) in [
+        ("mop", Standard::Mop),
+        ("aashto", Standard::Aashto),
+        ("3.1-ic", Standard::Es31Ic),
+        ("setra-2006", Standard::FrSetra2006),
+    ] {
+        assert_eq!(Standard::from_id(id), Some(standard));
+        let saved: Saved = toml::from_str(&format!("standard = \"{id}\"")).unwrap();
+        assert_eq!(saved, Saved { standard });
+    }
+    assert_eq!(
+        Standard::ALL[..4],
+        [
+            Standard::Mop,
+            Standard::Aashto,
+            Standard::Es31Ic,
+            Standard::FrSetra2006
+        ]
+    );
+    assert_eq!(
+        Standard::ALL[4..],
+        [Standard::ItExtraurban, Standard::ItUrban]
+    );
+    assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
+    assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

@@ -31,6 +31,13 @@ pub enum Standard {
     /// conception géométrique des routes* (2006, Francia), umbral *confort*.
     #[serde(rename = "setra-2006")]
     FrSetra2006,
+    /// Basada en el DM 5 novembre 2001 (Italia), fila de las vías
+    /// extraurbanas.
+    #[serde(rename = "dm-2001-extraurbane")]
+    ItExtraurban,
+    /// Basada en el DM 5 novembre 2001 (Italia), fila de las vías urbanas.
+    #[serde(rename = "dm-2001-urbane")]
+    ItUrban,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -110,13 +117,35 @@ const FR_SETRA_2006: &[(f64, f64)] = &[
     (130.0, 0.105),
 ];
 
+/// Basada en el DM 5 novembre 2001, n. 6792, «Norme funzionali e geometriche
+/// per la costruzione delle strade» (Italia), Gazzetta Ufficiale n. 3 del
+/// 4-1-2002, suplemento ordinario n. 5, pág. 72, apartado 5.2.4: tabla de la
+/// «quota limite del coefficiente di aderenza impegnabile trasversalmente»
+/// (ft max) por velocidad, fila de las «strade tipo A, B, C, F extra urbane,
+/// e relative strade di servizio». No cubre sobre 140 km/h ni bajo 40 km/h.
+const IT_EXTRAURBAN: &[(f64, f64)] = &[
+    (40.0, 0.21),
+    (60.0, 0.17),
+    (80.0, 0.13),
+    (100.0, 0.11),
+    (120.0, 0.10),
+    (140.0, 0.09),
+];
+
+/// La misma tabla del DM 5 novembre 2001 (pág. 72), fila de las «strade tipo
+/// D, E, F urbane, e relative strade di servizio». No cubre sobre 80 km/h ni
+/// bajo 25 km/h.
+const IT_URBAN: &[(f64, f64)] = &[(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.0, 0.16)];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 4] = [
+    pub const ALL: [Standard; 6] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
         Standard::FrSetra2006,
+        Standard::ItExtraurban,
+        Standard::ItUrban,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -126,6 +155,8 @@ impl Standard {
             Standard::Aashto => AASHTO,
             Standard::Es31Ic => ES_3_1_IC,
             Standard::FrSetra2006 => FR_SETRA_2006,
+            Standard::ItExtraurban => IT_EXTRAURBAN,
+            Standard::ItUrban => IT_URBAN,
         }
     }
 
@@ -136,6 +167,8 @@ impl Standard {
             Standard::Aashto => "aashto",
             Standard::Es31Ic => "3.1-ic",
             Standard::FrSetra2006 => "setra-2006",
+            Standard::ItExtraurban => "dm-2001-extraurbane",
+            Standard::ItUrban => "dm-2001-urbane",
         }
     }
 
