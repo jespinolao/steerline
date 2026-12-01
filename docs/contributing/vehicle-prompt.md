@@ -90,15 +90,16 @@ Trailers, articulated frames, twin steering axles, steering rear axles and track
 
 ### The steering angle
 
-Sheets publish the turning circle in one of three ways. Find which one the sheet uses and calculate `max_steer` with its formula, where L is the wheelbase and R the published radius (half of a published diameter). Most sheets do not say where on the tyre they measure it: then use the first row, and list the radius under **Missing or uncertain**. In `derived`, write the formula, the values and the result, giving the result in degrees too; the field itself is in radians.
+Documents publish the turning circle in one of four ways. Find which one the document uses and calculate `max_steer` with its formula, where L is the wheelbase (to the centre of a rear group) and R the published radius (half of a published diameter). Most sheets do not say where on the tyre they measure it: then use the first row, and list the radius under **Missing or uncertain**. In `derived`, write the formula, the values and the result, giving the result in degrees too; the field itself is in radians.
 
 | Published as | Where R is measured | Formula |
 |---|---|---|
 | Kerb-to-kerb (curb-to-curb), turning circle or turning radius, SAE or ISO 7457, unless the sheet says otherwise | The centre of the outer front tyre's contact | δ = atan(L / (√(R² − L²) − t / 2)), with t = front track |
 | A radius the sheet says is measured at the tyre's outer edge | The outer edge of the outer front tyre | δ = atan(L / (√(R² − L²) − d)), with d = (front track + front tyre width) / 2 |
 | Wall-to-wall | The outer front corner of the body | δ = atan(L / (√(R² − (L + a)²) − w / 2)), with a = front overhang and w = width |
+| A radius the document says is measured at the centre of the steering axle, as the minimum radius of a standard's design vehicle «referred to the centre of the steering axle» | The centre of the front (steering) axle | δ = asin(L / R) |
 
-The first row is where ISO 7457, SAE J695 and the Japanese type test measure the radius, and the reading that turns widest; the second turns half a tyre tighter, so use it only when the sheet says so. If the sheet gives both a kerb-to-kerb and a wall-to-wall figure, calculate the angle with each and keep the smaller one; show both calculations in `derived`.
+The first row is where ISO 7457, SAE J695 and the Japanese type test measure the radius, and the reading that turns widest; the second turns half a tyre tighter, so use it only when the sheet says so. The fourth is for a document that says so, such as Spain's *Guía de nudos viarios*, whose design vehicles turn their steering axle's centre on the radius of its Table 2.3-D. If the sheet gives both a kerb-to-kerb and a wall-to-wall figure, calculate the angle with each and keep the smaller one; show both calculations in `derived`.
 
 ### Example
 

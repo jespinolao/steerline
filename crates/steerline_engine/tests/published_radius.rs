@@ -6,10 +6,12 @@
 //! does not say where on the tyre it measures it (`AT_TYRE_CENTRE`), puts
 //! that centre on it: the outer edge passes half a tyre wider. This is where
 //! ISO 7457, SAE J695 and the Japanese type test measure, and the reading
-//! that turns widest. The others put the outer edge of the outer front tyre
-//! on the published radius: the sheets that say so and the design vehicles
-//! of the standards. A diameter is checked at half of it. A sheet that also
-//! gives a wall-to-wall diameter the rectangular plan would cut inside
+//! that turns widest. A document that measures its radius at the centre of
+//! the steering axle (`AT_STEER_AXLE_CENTRE`) puts that centre on it. The
+//! others put the outer edge of the outer front tyre on the published
+//! radius: the sheets that say so and the design vehicles of the standards
+//! that measure there. A diameter is checked at half of it. A sheet that
+//! also gives a wall-to-wall diameter the rectangular plan would cut inside
 //! (`WALL`) is checked at the outer front corner instead, and its wheel only
 //! for not turning tighter. A sheet that also gives a clearance diameter
 //! (`CLEARANCE`) has the outer front corner on or outside it.
@@ -20,6 +22,7 @@ use steerline_engine::kinematics::simulate;
 use steerline_engine::library::builtin;
 use steerline_engine::path::{Path, Pose, Segment};
 use steerline_engine::sweep::{sweep, unit_outline};
+use steerline_engine::Vehicle;
 
 /// Slack, in metres, on the safe side only: how far outside the published
 /// radius the outer front wheel may pass (the model turning wider).
@@ -491,6 +494,16 @@ const AT_TYRE_CENTRE: [&str; 40] = [
     "mercedes-benz-o500u",
 ];
 
+/// The fourth reading: a radius measured at the centre of the steering
+/// axle, as a standard that gives the minimum radius of the path «referred
+/// to the centre of the steering axle» measures it. The angle is
+/// asin(L / R), with L the wheelbase to the rear axle (the centre of a rear
+/// group), and the outer edge of the outer front tyre passes at
+/// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
+/// tyre width. Its own test puts the centre of the steering axle on R
+/// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
+const AT_STEER_AXLE_CENTRE: [&str; 0] = [];
+
 #[test]
 fn every_builtin_has_its_published_radius_checked() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
@@ -517,6 +530,13 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             let steer = unit.steer_axle.as_ref().unwrap();
             let wheelbase = unit.rear_axle.position - steer.position;
             ((published * published - wheelbase * wheelbase).sqrt() + steer.tyre_width / 2.0)
+                .hypot(wheelbase)
+        } else if AT_STEER_AXLE_CENTRE.contains(&id) {
+            let unit = &v.units[0];
+            let steer = unit.steer_axle.as_ref().unwrap();
+            let wheelbase = unit.rear_axle.position - steer.position;
+            ((published * published - wheelbase * wheelbase).sqrt()
+                + (steer.track + steer.tyre_width) / 2.0)
                 .hypot(wheelbase)
         } else {
             published
@@ -603,6 +623,100 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
 "
         )
     );
+}
+
+/// The radius at which the centre of the steering axle of `v` passes, at
+/// full lock and settled, measured from the centre of the turn: the point
+/// `L` ahead of the rear axle of the first unit, on its axis.
+fn steering_axle_centre_radius(v: &Vehicle) -> f64 {
+    let radius = v.min_front_axle_radius();
+    let path = Path {
+        start: Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![Segment::Arc {
+            radius,
+            sweep: 3.0 * 2.0 * PI,
+        }],
+    };
+    let frames = simulate(v, &path, 0.01);
+    let unit = &v.units[0];
+    let wheelbase = unit.rear_axle.position - unit.steer_axle.as_ref().unwrap().position;
+    let from = frames
+        .iter()
+        .position(|f| f.s > 2.0 * 2.0 * PI * radius)
+        .expect("path long enough");
+    frames[from..]
+        .iter()
+        .map(|f| {
+            let (x, y) = f.units[0].world_point(wheelbase, 0.0);
+            x.hypot(y - radius)
+        })
+        .fold(0.0, f64::max)
+}
+
+/// The fourth reading: the centre of the steering axle passes on the
+/// published radius, or at most `TOLERANCE` outside it.
+fn check_steering_axle_centre(v: &Vehicle, published: f64) -> Result<(), String> {
+    let centre = steering_axle_centre_radius(v);
+    if centre < published {
+        Err(format!(
+            "{}: the centre of the steering axle passes at {centre:.4} m, inside the published {published:.3} m: the model turns tighter than the document",
+            v.id
+        ))
+    } else if centre > published + TOLERANCE {
+        Err(format!(
+            "{}: the centre of the steering axle passes at {centre:.4} m, more than {TOLERANCE} m outside the published {published:.3} m",
+            v.id
+        ))
+    } else {
+        Ok(())
+    }
+}
+
+/// Every vehicle whose document measures its radius at the centre of the
+/// steering axle puts that centre on it at full lock.
+#[test]
+fn the_centre_of_the_steering_axle_turns_on_the_published_radius() {
+    let library = builtin();
+    let mut failures = Vec::new();
+    for id in AT_STEER_AXLE_CENTRE {
+        let &(_, published, quoted) = PUBLISHED.iter().find(|p| p.0 == id).unwrap();
+        let v = library.iter().find(|v| v.id == id).unwrap();
+        assert!(
+            v.sources.iter().any(|s| s.locator.contains(quoted)),
+            "{id}: no source quotes «{quoted}»"
+        );
+        if let Err(failure) = check_steering_axle_centre(v, published) {
+            failures.push(failure);
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// The check of the fourth reading follows the steering axle: a truck whose
+/// angle is asin(L / R) puts the centre of its steering axle on R, and one
+/// steered 0,01 rad more or less turns it inside R or more than the
+/// tolerance outside it.
+#[test]
+fn the_steering_axle_check_flags_a_turn_tighter_or_wider_than_the_radius() {
+    let mut v = builtin()
+        .into_iter()
+        .find(|v| v.id == "redevu-camion-2-ejes")
+        .unwrap();
+    let published = 12.0;
+    let exact = (v.wheelbase() / published).asin();
+    v.max_steer = (exact * 1e12).floor() / 1e12;
+    assert_eq!(check_steering_axle_centre(&v, published), Ok(()));
+    for offset in [0.01, -0.01] {
+        v.max_steer = exact + offset;
+        assert!(
+            check_steering_axle_centre(&v, published).is_err(),
+            "{offset}"
+        );
+    }
 }
 
 /// The Caterpillar 140 at full lock, wheels and frame on their stops: the

@@ -68,6 +68,7 @@ Paths below are inside `crates/steerline_engine/`, except those that start with 
    - `WALL`, when the wall-to-wall diameter governs: the angle calculated from it is the smaller one;
    - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outer front corner must pass on it or outside it;
    - `AT_TYRE_CENTRE`, when the radius is measured at the centre of the outer front tyre's contact (ISO 7457, SAE J695, the Japanese type test), or the sheet does not say where on the tyre, as most kerb-to-kerb and turning-radius figures. Only a sheet that says it measures at the tyre's outer edge, and the design vehicles of the standards, stay out of it.
+   - `AT_STEER_AXLE_CENTRE`, when the document says the radius is measured at the centre of the steering axle, as Spain's *Guía de nudos viarios* does for its design vehicles: the angle is asin(L / R), and the test `the_centre_of_the_steering_axle_turns_on_the_published_radius` puts that centre on R.
 
    If the radius test fails, check the source and the list first. Change `max_steer` only to correct its own calculation, never to make the test pass.
 4. **The drawings.**
