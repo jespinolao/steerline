@@ -47,7 +47,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 3. Steerline zeichnet die Schleppkurve, die Radspuren und die Fahrzeugumrisse als gewöhnliche OCS-Objekte auf eigenen Ebenen.
 4. Bearbeiten Sie die Punkte, simulieren Sie die Schleppkurve mit einer Geschwindigkeit oder betrachten Sie sie in 3D. Die Schleppkurve wird in der Zeichnung gespeichert.
 
-Die vollständige Bedienungsanleitung, auf Spanisch, steht in [docs/guia.md](../guia.md).
+Die vollständige Bedienungsanleitung steht in [docs/guide.md](../guide.md) (auf Englisch) und in [docs/guia.md](../guia.md) (auf Spanisch).
 
 ## Installation
 
@@ -60,7 +60,7 @@ Steerline benötigt **OCS 2026.48** (Plugin-API 33) unter Windows, Linux oder ma
 
 ## Sprachen
 
-Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch oder Deutsch. Jede andere Sprache zeigt Englisch, wie OCS. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung, [docs/guia.md](../guia.md), ist auf Spanisch.
+Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch oder Deutsch. Jede andere Sprache zeigt Englisch, wie OCS. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
 
 ## Mitwirken
 

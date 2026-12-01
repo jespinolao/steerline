@@ -51,7 +51,8 @@ const PERMITIDOS: &[Permitido] = &[
         enlace: "github.com/sponsors/jespinolao",
     },
     // ... y el repositorio público, que se pega en el administrador de
-    // complementos de OCS para instalar Steerline. La guía lo da también.
+    // complementos de OCS para instalar Steerline. La guía, en castellano y en
+    // inglés, lo da también.
     Permitido {
         rutas: &[
             "README.md",
@@ -59,6 +60,7 @@ const PERMITIDOS: &[Permitido] = &[
             "docs/readme/README.fr.md",
             "docs/readme/README.de.md",
             "docs/guia.md",
+            "docs/guide.md",
         ],
         enlace: "github.com/jespinolao/steerline",
     },
@@ -71,6 +73,7 @@ const PERMITIDOS: &[Permitido] = &[
             "docs/readme/README.fr.md",
             "docs/readme/README.de.md",
             "docs/guia.md",
+            "docs/guide.md",
             "CONTRIBUTING.md",
             "tools/instalar.ps1",
             "tools/instalar.sh",

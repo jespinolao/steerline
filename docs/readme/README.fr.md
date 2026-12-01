@@ -47,7 +47,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 3. Steerline dessine l'épure de giration, les traces des roues et les silhouettes du véhicule comme des entités ordinaires d'OCS, sur des calques propres.
 4. Modifiez les points, simulez la trajectoire à une vitesse ou affichez-la en 3D. La trajectoire est enregistrée dans le dessin.
 
-Le guide d'utilisation complet, en espagnol, se trouve dans [docs/guia.md](../guia.md).
+Le guide d'utilisation complet se trouve dans [docs/guide.md](../guide.md) (en anglais) et dans [docs/guia.md](../guia.md) (en espagnol).
 
 ## Installation
 
@@ -60,7 +60,7 @@ Steerline nécessite **OCS 2026.48** (API d'extensions 33) sous Windows, Linux o
 
 ## Langues
 
-Steerline parle la langue choisie dans OCS : espagnol, anglais, français ou allemand. Toute autre langue affiche l'anglais, comme OCS. Avec OCS 2026.48, un changement de langue atteint Steerline au redémarrage d'OCS. À partir de la version d'OCS qui suit la 2026.48 (PR #3852 d'OCS), un Steerline compilé pour elle suit le changement sans redémarrer OCS : OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation, [docs/guia.md](../guia.md), est en espagnol.
+Steerline parle la langue choisie dans OCS : espagnol, anglais, français ou allemand. Toute autre langue affiche l'anglais, comme OCS. Avec OCS 2026.48, un changement de langue atteint Steerline au redémarrage d'OCS. À partir de la version d'OCS qui suit la 2026.48 (PR #3852 d'OCS), un Steerline compilé pour elle suit le changement sans redémarrer OCS : OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
 
 ## Contribuer
 

@@ -47,7 +47,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 3. Steerline draws the swept path, the wheel tracks and the vehicle outlines as ordinary OCS entities on their own layers.
 4. Edit the points, simulate the path at a speed or view it in 3D. The path is saved in the drawing.
 
-The full user guide, in Spanish, is in [docs/guia.md](docs/guia.md).
+The full user guide is in [docs/guide.md](docs/guide.md) (English) and [docs/guia.md](docs/guia.md) (Spanish).
 
 ## Install
 
@@ -60,7 +60,7 @@ Steerline needs **OCS 2026.48** (plugin API 33) on Windows, Linux or macOS, on x
 
 ## Languages
 
-Steerline speaks the language chosen in OCS: Spanish, English, French or German. Any other language shows English, as OCS does. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide, [docs/guia.md](docs/guia.md), is in Spanish.
+Steerline speaks the language chosen in OCS: Spanish, English, French or German. Any other language shows English, as OCS does. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
 
 ## Contributing
 
