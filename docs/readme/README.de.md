@@ -51,7 +51,7 @@ Die vollständige Bedienungsanleitung, auf Spanisch, steht in [docs/guia.md](../
 
 ## Installation
 
-Steerline benötigt **OCS 2026.48** (Plugin-API 33) unter Windows x86_64, der einzigen Plattform, auf der es getestet wurde.
+Steerline benötigt **OCS 2026.48** (Plugin-API 33) unter Windows, Linux oder macOS, auf x86_64 oder ARM. Jede Änderung wird unter Windows, Linux und macOS getestet. Jede Version erstellt eine Bibliothek für jedes System und jede Architektur und testet jede vor der Veröffentlichung. In OCS selbst wurde es unter Windows x86_64 verwendet; Linux wird als Nächstes erprobt, macOS wurde noch nicht erprobt.
 
 1. Öffnen Sie in OCS die Plug-in-Verwaltung: **Plug-ins** auf der Startseite oder der Befehl `PLUGINS`.
 2. Fügen Sie unter **Add von GitHub** `https://github.com/jespinolao/steerline` ein und wählen Sie **Repository hinzufügen**.
