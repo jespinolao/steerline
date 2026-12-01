@@ -1,0 +1,73 @@
+# Bluebus 12 m, bus urbano eléctrico de 2 ejes, de la ficha técnica de
+# Bluebus. La ficha da los radios entre bordillos («entre trottoirs») y entre
+# paredes («entre murs»), pero no las vías: manda el de entre paredes, leído
+# en la esquina delantera exterior, que da el ángulo menor con cualquier vía
+# posible (ver la fuente de max_steer).
+id = "ficha-bus-bluebus-12"
+name = "Bluebus 12 m (Francia)"
+class = "Bus"
+# Esquina en 11,218 m: atan(5.925 / (sqrt(11.218² - 8.638²) - 2.566 / 2)) = 45.245667°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.789685
+silueta = "bus"
+
+[[units]]
+length = 12.068
+width = 2.566
+height = { metres = 3.291, basis = "published", document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)", locator = "p. 2, «Dimensions et poids»: «Hauteur (à vide)» 3 291 mm" }
+front_overhang = 2.713
+rear_overhang = 3.430
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.713
+track = 2.291
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 8.638
+track = 1.926
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)"
+locator = "p. 2, «Dimensions et poids»: «Longueur» 12 068 mm, «Largeur hors rétroviseurs» 2 566 mm («Largeur rétroviseurs inclus» 2 915 mm), «Porte-à-faux» AV 2 713 mm/AR 3 430 mm y «Empattement» 5 925 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["length", "width", "front_overhang", "rear_overhang", "wheelbase"]
+derived = "Ancho sin espejos de la tabla, 2,566 m, el mayor: el dibujo acotado de la misma página da 2,55 m (lado seguro)."
+
+[[sources]]
+document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)"
+locator = "p. 2, «Liaisons au sol»: «Dimensions des pneumatiques AV-AR» 275/70R22.5 y «Type d’essieu» AV : ZF RL82EC; la ficha no publica las vías"
+variant = { OtherMarket = "Francia" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático. La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,566 − 0,275 = 2,291 m. El ángulo de dirección no depende de ella (ver la fuente de max_steer)."
+
+[[sources]]
+document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Bluebus, p. 2, «Liaisons au sol»: «Type d’essieu» AR : ZF AV133 y «Dimensions des pneumatiques AV-AR» 275/70R22.5; la ficha no publica las vías ni dice si el eje trasero lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Francia" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía trasera ni dice si el eje trasero lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, el bus urbano cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería: vía trasera = 2,566 − 0,640 = 1,926 m."
+
+[[sources]]
+document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)"
+locator = "p. 2, «Dimensions et poids»: «Rayon de braquage entre trottoirs» 8 813 mm y «Rayon de braquage entre murs» 11 218 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "La ficha da dos radios de giro: entre bordillos («entre trottoirs») 8,813 m y entre paredes («entre murs») 11,218 m. El de entre paredes se lee en la esquina delantera exterior de la planta: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con R = 11,218 m, L = 5,925 m, a = 2,713 m (voladizo delantero) y w = 2,566 m: δ = atan(5,925 / (7,157407 − 1,283)) = 45,245667°, que el archivo guarda redondeado hacia abajo, 0,789685 rad (45,245618°): la esquina pasa 0,006 mm por fuera de los 11,218 m. El de entre bordillos no dice en qué punto del neumático se mide: leído en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, δ = atan(L / (√(R² − L²) − t / 2)) = atan(5,925 / (6,524059 − t / 2)), que con la vía del archivo (2,291 m) da 47,768°, y solo bajaría de 45,246° con una vía de menos de 1,30 m, imposible en un bus de 2,566 m de ancho: manda el radio entre paredes, que da el ángulo menor con cualquier vía. Con él, el centro de la huella de la rueda delantera exterior pasa a 9,186 m del centro de giro y el borde exterior de esa rueda a 9,292 m, por fuera del radio entre bordillos de 8,813 m. El radio entre paredes lo traza el punto más exterior del frente, y la planta pone ahí su esquina viva. Si el frente es redondeado, ese punto pasa más adentro y el ángulo real es menor: 44,630° con esquinas delanteras de 0,20 m de radio y 44,032° con 0,40 m, el radio que dan las cifras de Daimler para el frente del eCitaro; la rueda delantera exterior pasaría entonces 0,10 y 0,20 m más afuera. La ficha no da con qué medir ese frente, y sus dos radios no cuadran con uno de carrocería: leído el de entre bordillos en el centro de la huella con cualquier vía de 2,129 m o más, la esquina viva pasaría de 0,26 a 0,31 m por dentro de los 11,218 m entre paredes, que solo trazaría un punto por fuera de ella, como un espejo (la ficha da 2,915 m de ancho con espejos). Mientras Bluebus no diga si su radio entre paredes incluye los espejos, se conserva la esquina viva (ρ = 0); si los incluye, esta lectura ya gira más abierto que el bus."
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · Bluebus, p. 1: «ÉCO-CONÇU EN FRANCE»"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "Comprobación del anillo legal de la UE, que todo autobús homologado en ella respeta. La ficha no nombra su homologación: se infiere, porque es la del bus urbano de un fabricante francés para su mercado. Con este ángulo, la esquina delantera exterior pasa por el radio entre paredes, 11,218 m, dentro del radio exterior de 12,50 m, y con esa esquina guiada sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 6,469 m."
+
+[[sources]]
+document = "Bluebus · ficha técnica del Bluebus 12 m (dos páginas, sin fecha impresa)"
+locator = "pp. 1 y 2: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Francia" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."

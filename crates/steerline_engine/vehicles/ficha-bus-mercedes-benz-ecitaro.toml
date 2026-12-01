@@ -1,0 +1,73 @@
+# Mercedes-Benz eCitaro (12 m, de 2 y 3 puertas), bus urbano eléctrico de 2
+# ejes, de la ficha internacional de Daimler Buses. Del círculo de la huella
+# publicado («Track circle minimal» 17.058 mm): el centro de la rueda
+# delantera exterior pasa por él, con la vía más angosta razonable (ver la
+# fuente de max_steer); su frente redondeado, con esquinas de 0,40 m de
+# radio, pasa por fuera del círculo de giro de la carrocería («Turning
+# circle» 21.214 mm) y dentro del anillo legal de la UE.
+id = "ficha-bus-mercedes-benz-ecitaro"
+name = "Mercedes-Benz eCitaro (Internacional)"
+class = "Bus"
+# atan(5.900 / (sqrt(8.529² - 5.900²) - 2.129 / 2)) = 49.190°
+max_steer = 0.858526990669
+silueta = "bus"
+
+[[units]]
+length = 12.135
+width = 2.550
+height = { metres = 3.4, basis = "published", document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)", locator = "p. 4, «Dimensions», eCitaro 2 doors y 3 doors: «Height [mm]» 3.400" }
+front_overhang = 2.805
+rear_overhang = 3.430
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.805
+track = 2.230
+tyre_width = 0.32
+
+[units.rear_axle]
+position = 8.705
+track = 1.910
+# Ruedas dobles: el par del O 500 U a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)"
+locator = "p. 4, «Dimensions», eCitaro 2 doors y 3 doors: «Length [mm]» 12.135, «Width [mm]» 2.550 («Width incl. mirrors» 2.950), «Wheelbase front axle-drive axle [mm]» 5.900, «Overhang at front [mm]» 2.805 y «Overhang at rear [mm]» 3.430"
+variant = { OtherMarket = "Internacional" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)"
+locator = "p. 4, «Dimensions»: «Tyre size» 275/70 R 22,5 y «Tyre size as per selection» 315/60 R 22,5; la ficha no publica las vías; p. 6: eje delantero «ZF RL 82 EC», de ruedas independientes"
+variant = { OtherMarket = "Internacional" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumático delantero de la opción más ancha, 315/60 R 22,5: 0,32 m redondea hacia arriba sus 315 mm de sección nominal (lado seguro). La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,55 − 0,32 = 2,230 m"
+
+[[sources]]
+document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "eCitaro, p. 4: «Tyre size» 275/70 R 22,5; p. 6: eje motriz «ZF AxTrax 2 LF»; la ficha no publica las vías ni dice si el eje motriz lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Internacional" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía del eje motriz ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma como el del O 500 U de la biblioteca, el bus urbano de Mercedes-Benz cuya ficha acota su par de ruedas dobles, con neumáticos del mismo ancho de sección (275 mm): 2,464 − 1,824 = 0,640 m de ancho, con su borde exterior en el costado de la carrocería, el lado seguro: vía trasera = 2,55 − 0,64 = 1,910 m. La traza trasera cubre así de 0,635 a 1,275 m del eje del bus"
+
+[[sources]]
+document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "eCitaro, p. 4, «Dimensions», eCitaro 2 doors y 3 doors: «Track circle minimal [mm]» 17.058 (círculo de la huella), «Turning circle [mm]» 21.214 (círculo de giro de la carrocería) y «Wheel impact front axle max. [°]» 53 · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "La ficha da dos círculos: el de la huella (Track circle), de 17,058 m, y el de giro de la carrocería (Turning circle), de 21,214 m. El de la huella se lee en el centro de la huella de la rueda delantera exterior, donde lo mide la definición alemana del Spurkreis y la lectura que gira más abierto: R = 8,529 m, L = 5,900 m. La ficha no publica la vía delantera, y el ángulo sale menor con una vía más angosta: se calcula con la más angosta razonable, la del O 500 U de Mercedes-Benz de la biblioteca a la misma distancia del costado, 2,55 − (2,515 − 2,094) = 2,129 m. A giro máximo el eje trasero gira con radio √(R² − L²) − 2,129 / 2 = 5,0945 m y δ = atan(L / 5,0945) = 49,190°. Con la vía del archivo (2,23 m), el centro de esa rueda pasa a 8,566 m, 3,7 cm por fuera del publicado. El círculo de la carrocería lo traza el punto más exterior del frente, que es redondeado: su ancho de corona BOKraft pone sus esquinas delanteras en arcos de 0,40 m de radio (ver la fuente del anillo). Con este ángulo, ese punto pasa a 10,628 m (la esquina viva de la planta, a 10,786 m), por fuera del radio del círculo de la carrocería (10,607 m): manda el círculo de la huella, que da el ángulo menor (de la carrocería, leída en ese frente, saldrían 49,390°, y en la esquina viva, 50,954°). El ángulo de rueda de 53° es el tope mecánico del eje, mayor que este. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · eCitaro, p. 4: «Turning circle BOKraft [mm]» 25.000, «Ring width BOKraft [mm]» 5.851 y «Ring width max. permissible according to BOKraft [mm]» 7.200"
+variant = { OtherMarket = "Internacional" }
+fields = ["max_steer"]
+derived = "Comprobación del anillo legal de la UE, que todo bus homologado en ella respeta. La ficha da también el giro según la reglamentación alemana BOKraft, con el mismo anillo: 25 m de diámetro, un ancho de corona de 5,851 m y el máximo permitido de 7,20 m, que es 12,50 − 5,30. Ese ancho mide el frente del bus, guiado sobre 12,50 m: su lado interior pasa a 12,50 − 5,851 = 6,649 m, el eje trasero gira con radio 6,649 + 1,275 = 7,924 m y la esquina viva de la planta pasaría a √(8,705² + 9,199²) = 12,665 m, 0,165 m por fuera. El punto más exterior del frente real es, pues, el arco de unas esquinas delanteras redondeadas de radio ρ, con √((8,705 − ρ)² + (9,199 − ρ)²) + ρ = 12,50 m: ρ = 0,3985 m, que se toma de 0,40 m, redondeado hacia arriba (el lado que da el ángulo menor). Con este ángulo, ese punto pasa a 10,628 m, dentro del radio exterior de 12,50 m, y con él guiado sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: su lado interior pasa a 6,650 m, junto a los 6,649 m de la BOKraft (con la esquina viva guiada, pasaría a 6,421 m). El tope del anillo no cambia la lectura de la ficha"
+
+[[sources]]
+document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)"
+locator = "pp. 2 y 4: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Internacional" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

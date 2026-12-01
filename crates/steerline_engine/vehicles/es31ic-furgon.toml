@@ -1,0 +1,55 @@
+# Furgón 6,35 m (3.1-IC): vehículo patrón de la Norma 3.1-IC «Trazado»
+# (Orden FOM/273/2016), Tabla A3.1 y Figura A3.1. Radio mínimo de giro de la
+# Guía de nudos viarios (Orden Circular 32/12), Tabla 2.3-D: 7,50 m, en el
+# centro del eje director.
+id = "es31ic-furgon"
+name = "Furgón 6,35 m (3.1-IC)"
+class = "furgón"
+# asin(4.00 / 7.50) = 32.231°
+max_steer = 0.562536244543
+silueta = "camion"
+
+[[units]]
+length = 6.350
+width = 2.050
+height = { metres = 2.76, basis = "design", document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)", locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Furgón», fila «Altura»: 2,76", derived = "La Guía de nudos viarios (Orden Circular 32/12), en su tabla de dimensiones de la p. 27, da la misma altura, 2,76 m." }
+front_overhang = 0.950
+rear_overhang = 1.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.950
+track = 1.750
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.950
+track = 1.750
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Furgón»: anchura 2,05, longitud 6,35, voladizo delantero 0,95, distancia entre ejes N.º 1 4,00 y voladizo trasero 1,40; Figura A3.1 «Furgón patrón», p. 17885: 1,40, 4,00 y 0,95 m, 6,35 m en total"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Furgón»: anchura 2,05; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,05 − 0,30 = 1,750 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Furgón»: radio mínimo 7,50 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2); Fig. 2.3-C, p. 32: «Radio de giro : 7,50 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 7,50 m y L = 4,00 m (entre ejes), que da 32,231°. El borde exterior de la rueda delantera exterior pasa entonces a 8,385 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

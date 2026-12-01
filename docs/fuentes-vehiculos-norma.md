@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO y DG-2018)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018 y Norma 3.1-IC)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -257,6 +257,43 @@ La prueba exige:
 - que el interior no quede por fuera del publicado, ni más de 3 mm por dentro donde se ajustó una medida para alcanzarlo (la vía trasera de los ómnibus, el pivote de los semirremolques);
 - que el ángulo de la rueda exterior quede a menos de 0,1° del impreso, salvo en el B2 y el B3-1, donde debe quedar por encima;
 - que la articulación no quede más de 1° por debajo de la publicada.
+
+## Vehículos patrón de España (Norma 3.1-IC)
+
+Recopilado el 2026-12-01. Fuentes, leídas en sus PDF oficiales:
+- Ministerio de Fomento, Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; *BOE* núm. 55, de 4 de marzo de 2016), anexo 3: la Tabla A3.1 «Dimensiones (m) de los vehículos patrón» (p. 17884) y las Figuras A3.1 a A3.6, sus vistas laterales acotadas (pp. 17885 a 17887);
+- Ministerio de Fomento, Dirección General de Carreteras, *Guía de nudos viarios* (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012), §2.3: la Tabla 2.3-A «Dimensiones (m) de los vehículos» (p. 27), la Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos» (p. 30) y las plantillas de giro de las Figs. 2.3-B a 2.3-H (pp. 31 a 37).
+
+La Norma es la vigente y sus cotas suman la longitud de cada vehículo; la Guía da el radio mínimo de giro, que la Norma no tabula. Ese radio es el de la trayectoria a velocidad de maniobra, «referida al centro del eje director del vehículo» (Tabla 2.3-D, nota 2).
+
+| Id | Vehículo | Ancho | Largo | Vol. del. | Entre ejes | Vol. tras. | Pivote | Radio mínimo | Altura |
+|---|---|---|---|---|---|---|---|---|---|
+| `es31ic-turismo` | Turismo | 1,80 | 4,80 | 1,00 | 2,80 | 1,00 | — | 6,80 | 1,62 (medida en la Fig. 2.3-B) |
+| `es31ic-furgon` | Furgón | 2,05 | 6,35 | 0,95 | 4,00 | 1,40 | — | 7,50 | 2,76 |
+| `es31ic-autobus-rigido` | Autobús rígido, de 3 ejes | 2,55 | 15,00 | 2,65 | 7,45 + 1,40 | 3,50 | — | 10,50 | 4,20 (Guía; Norma 3,27) |
+| `es31ic-autobus-articulado` | Autobús articulado | 2,55 | 18,75 | 2,75 | 6,15 + 7,20 | 2,65 | 2,00 / 5,20 | 11,35 | 4,20 (Guía; Norma 3,21) |
+| `es31ic-camion-ligero` | Camión ligero | 2,45 / 2,55 | 10,55 | 1,40 | 6,25 | 2,90 | — | 9,10 | 4,50 (Guía; Norma 4,04) |
+| `es31ic-vehiculo-articulado` | Vehículo (camión) articulado: tractora y semirremolque | 2,44 y 2,55 | 6,30 y 13,60 (16,50) | 1,40 | 3,90 + 5,65 + 1,30 + 1,30 | 2,95 | 3,20 / 0,70 | 10,30 | 2,79 y 4,50 (Guía; Norma 4,04) |
+| `es31ic-tren-de-carretera` | Tren de carretera: camión y remolque | 2,45 y 2,55 | 10,50 y 7,25 (18,75) | 1,40 | 5,00 + 1,40 + 6,70 + 1,30 | 2,95 | 1,40 / 5,30 | 10,35 | 4,50 y 4,50 (Guía; Norma 4,04) |
+
+Medidas en metros. Las distancias entre ejes van en orden, del primer eje al último; la posición del pivote da su distancia al eje de delante y al de detrás (nota 49 de la tabla). El ancho y la altura con barra son los de la cabina y la caja.
+
+### Lo que la biblioteca deriva o supone
+
+- **Ángulo de dirección: asen(L / R).** Ningún documento lo da. Como la Tabla 2.3-D mide el radio en el centro del eje director, a giro máximo ese centro gira con radio R = L / sen δ, con L la distancia del eje delantero al eje trasero o al centro del grupo trasero: 24,316° en el turismo, 32,231° en el furgón, 50,913° en el autobús rígido, 32,810° en el articulado, 43,378° en el camión ligero, 22,250° en la tractora y 33,417° en el camión del tren. Es la cuarta lectura de un radio publicado (ver [la instrucción de los archivos de vehículo](contributing/vehicle-prompt.md)).
+- **Ejes múltiples:** cada grupo (el tándem del autobús rígido, el del camión del tren y el del remolque, y el trídem del semirremolque) se trata con un eje equivalente en su centro. Las plantillas de la Guía usan esas mismas distancias: 8,15 m al centro del tándem del autobús (Fig. 2.3-D), 7,65 m del pivote al centro del trídem (Fig. 2.3-G), 5,70 m al centro del tándem del camión del tren y 2,10 m de ese centro al enganche (Fig. 2.3-H). La vista lateral dibuja cada eje del grupo.
+- **Semirremolque:** su frente queda 1,70 m delante del pivote, como acotan la Figura A3.5 de la Norma y la Fig. 2.3-G de la Guía. Lleva los tres ejes en el suelo, como la Fig. 2.3-G; la nota 46 de la tabla dice que puede circular con el más adelantado izado, configuración que no se modela.
+- **Autobús articulado:** la Tabla A3.1 no dice dónde terminan sus carrocerías; la Fig. 2.3-E de la Guía da 10,30 m a la delantera, 7,25 m a la trasera y 0,60 m del pivote a la trasera, así que cada carrocería queda a 0,60 m del pivote. La huella cubre el fuelle con la envolvente de las caras de las dos carrocerías.
+- **Tren de carretera:** el remolque es el de la tabla, de dos ejes centrados en la caja (nota 47), con lanza rígida, y la Figura A3.6 de la Norma acota su caja y la del camión: el enganche 1,30 m delante del final del camión y 1,00 m entre las cajas. La plantilla de la Guía (Fig. 2.3-H) dibuja otro remolque, con los ejes en los extremos, y sus cotas no suman su longitud (1,30 + 6,70 + 2,95 = 10,95 m frente a 7,25 m): se siguen la Tabla A3.1 y la Figura A3.6.
+- **Camión ligero:** la planta toma el ancho mayor, el de la caja (2,55 m), en todo el largo.
+- **Alturas:** donde los dos documentos difieren, la mayor (la Guía: 4,20 m en los autobuses y 4,50 m en las cajas). Ninguno da la del turismo: se mide a escala en la vista lateral de la Fig. 2.3-B, con su longitud acotada de 4,80 m como escala (98 px), y da de 1,57 a 1,62 m; se toma 1,62 m.
+- **Vías y neumáticos:** ninguna tabla los da. Con la regla de los vehículos de REDEVU, el borde exterior de cada rueda va en el costado de su carrocería, con un neumático de 0,30 m (vía = ancho − 0,30).
+- **Esquinas:** vivas (chaflán 0). **Articulación:** ningún documento da un tope, así que no se fija.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje director de cada uno en su radio de la Tabla 2.3-D, con hasta 1 mm por fuera (la lista `AT_STEER_AXLE_CENTRE`), y el borde exterior de la rueda delantera exterior en hypot(√(R² − L²) + (vía + neumático) / 2, L).
+- `crates/steerline_engine/tests/norma_31ic.rs` comprueba la longitud, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, a las distancias de la Tabla A3.1, y la posición de cada pivote.
 
 ## Fricción lateral
 

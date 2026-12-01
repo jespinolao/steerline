@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30.
+Recopilado el 2026-11-30; Francia, el 2026-12-01.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -58,7 +58,25 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,180 | 0,166 | 0,151 | 0,137 | 0,122 | 0,113 | 0,104 | 0,096 | 0,087 | 0,078 | 0,069 |
 
+## Sétra 2006, confort (Francia)
+
+**Derivada de** Sétra, *Comprendre les principaux paramètres de conception géométrique des routes*, colección «Les rapports», enero de 2006, p. 16: la tabla de radios mínimos por velocidad y peralte, umbral *confort*. Recopilada el 2026-12-01.
+
+- **Por qué derivada.** Francia no publica una tabla de fricción lateral por velocidad. No la traen la ARP 2022 (Cerema, *Aménagement des routes principales*, 30/08/2022), que se leyó completa, ni la ICTAAL.
+- **El umbral.** El Sétra da los radios mínimos de dos umbrales: *confort*, la mitad del de estabilidad, y *sécurité*, dos tercios. Se toma *confort*: da fricciones del orden de las otras tablas, y una fricción menor da una velocidad menor en curva, del lado seguro.
+- **La cuenta.** De cada radio R, con su peralte e, sale f = v² / (127 · R) − e. Las cinco filas de peralte dan casi la misma f; por velocidad se toma la menor, redondeada hacia abajo a la milésima.
+
+| Radio *confort* (m), por peralte | 50 km/h | 70 km/h | 90 km/h | 110 km/h | 130 km/h |
+|---|---|---|---|---|---|
+| −2,5 % | 112 | 286 | 580 | 1 024 | 1 662 |
+| 0 % | 98 | 242 | 473 | 808 | 1 267 |
+| 2,5 % | 87 | 209 | 399 | 666 | 1 023 |
+| 5 % | 78 | 184 | 345 | 567 | 858 |
+| 7 % | 73 | 168 | 311 | 507 | 760 |
+| **f, la menor** | **0,199** | **0,159** | **0,134** | **0,117** | **0,105** |
+
 ## Lo que falta
 
 - **Austroads** (Australia y Nueva Zelanda), el **DG-2018** (Perú), el manual del **DNER** (Brasil) y el de la **SCT** (México): no están, porque no se leyeron sus tablas de fricción lateral en los documentos oficiales.
-- **Reino Unido, Alemania y Francia:** sus normas no publican una tabla de fricción lateral por velocidad.
+- **Alemania:** sus directrices de trazado (RAL 2012, RAA 2008 y RASt 06, de la FGSV) son de pago y no se leyeron. No se sabe si traen la fricción, explícita o implícita.
+- **Reino Unido:** el CD 109 del DMRB no publica fricción lateral. La que se deduce de sus radios y peraltes depende del escalón de radio, no de la velocidad, así que no sirve como tabla por velocidad.

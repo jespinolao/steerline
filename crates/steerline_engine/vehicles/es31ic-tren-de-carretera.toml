@@ -1,0 +1,86 @@
+# Tren de carretera 18,75 m (3.1-IC): camión con remolque de ejes centrales,
+# vehículo patrón de la Norma 3.1-IC «Trazado» (Orden FOM/273/2016), Tabla
+# A3.1 y Figura A3.6. Radio mínimo de giro de la Guía de nudos viarios
+# (Orden Circular 32/12), Tabla 2.3-D: 10,35 m, en el centro del eje
+# director. Ninguno de los dos documentos da el ángulo máximo de
+# articulación: no se fija.
+id = "es31ic-tren-de-carretera"
+name = "Tren de carretera 18,75 m (3.1-IC)"
+class = "tren de carretera"
+# asin(5.70 / 10.35) = 33.417°
+max_steer = 0.583232144472
+silueta = "camion"
+
+[[units]]
+length = 10.500
+width = 2.450
+height = { metres = 4.5, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Tren de carretera», «Camión», fila «Altura»: 2,79 / 4,50 (cabina / caja)", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 2,79 / 4,04 m de cabina y caja, y la Guía de nudos viarios, 2,79 / 4,50 m: se toma la mayor, la de la caja de la Guía (lado seguro)." }
+front_overhang = 1.400
+rear_overhang = 3.400
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.100
+
+[units.steer_axle]
+position = 1.400
+track = 2.150
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.100
+track = 2.150
+tyre_width = 0.30
+
+[[units]]
+length = 7.250
+width = 2.550
+height = { metres = 4.5, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Tabla 2.3-A «Dimensiones (m) de los vehículos», p. 27, columna «Tren de carretera», «Remolque», fila «Altura»: 4,50", derived = "La Norma, en su tabla de dimensiones de la p. 17884, da 4,04 m y la Guía de nudos viarios, 4,50 m: se toma la mayor (lado seguro)." }
+front_overhang = -2.300
+rear_overhang = 3.600
+corner_chamfer = 0.0
+towed_from_hitch = 5.950
+
+[units.rear_axle]
+position = 3.650
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Tren de carretera»: camión, anchura 2,45, longitud 10,50, voladizo delantero 1,40 y distancia entre ejes N.º 1 5,00 y N.º 2 1,40; remolque, anchura 2,55 y longitud 7,25; longitud total 18,75"
+variant = "Standard"
+fields = ["width"]
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016) · Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "Norma 3.1-IC, anexo 3, Tabla A3.1, p. 17884, columna «Tren de carretera»: distancia entre ejes N.º 1 5,00, N.º 2 1,40, N.º 3 6,70 (del último eje del camión al primero del remolque) y N.º 4 1,30; posición del pivote 1,40 / 5,30 (nota 49); nota 47: «El seleccionado tiene dos ejes centrados en la caja» · Guía, Fig. 2.3-H «Tren de carretera», p. 37: 1,40, 5,70 y 2,10 m en el camión y 5,30 m del enganche al primer eje del remolque"
+variant = "Standard"
+fields = ["wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada pareja de ejes, la del camión a 1,40 m y la del remolque a 1,30 m, se trata como un eje equivalente en su centro. Camión: del eje delantero al centro de su tándem hay 5,00 + 1,40 / 2 = 5,70 m, y el enganche queda 1,40 m detrás de su último eje, 0,70 + 1,40 = 2,10 m detrás de ese centro: las cotas «5,70» y «2,10» de la plantilla del tren de carretera de la Guía (p. 37). Remolque, de ejes centrales y lanza rígida, como dice la nota 47: del enganche al centro de sus ejes hay 5,30 + 1,30 / 2 = 5,95 m. La vista lateral dibuja los cuatro ejes, a 0,70 y 0,65 m de cada equivalente"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016) · Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "Norma 3.1-IC, anexo 3, Tabla A3.1, p. 17884, columna «Tren de carretera»: camión de longitud 10,50 y voladizo delantero 1,40; remolque de longitud 7,25 y voladizo trasero 2,95; longitud total 18,75; Figura A3.6 «Tren de carretera patrón», p. 17887: 2,95, 1,30, 3,00, 1,00, 2,70, 1,40, 5,00 y 1,40 m, con el enganche 1,30 m delante del final del camión, y 7,25, 1,00 y 10,50 m, 18,75 m en total · Guía, Fig. 2.3-H, p. 37: remolque dibujado con un eje cerca de cada extremo, con cotas 1,30, 6,70 y 2,95"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Camión: voladizo delantero 1,40 m (tabla) y voladizo trasero, desde el centro de su tándem, 0,70 + 2,70 = 3,40 m (10,50 − 1,40 − 5,70): el enganche queda 1,30 m delante de su final, como acota la figura del tren de carretera de la Norma (p. 17887). Remolque: su voladizo trasero, desde el centro de sus ejes, es 2,95 + 1,30 / 2 = 3,60 m, y su caja empieza 3,00 + 0,65 = 3,65 m delante de ese centro, es decir, 5,95 − 3,65 = 2,30 m detrás del enganche (los 1,30 m del enganche al final del camión y el 1,00 m entre las cajas de la figura): su voladizo delantero, medido desde el enganche, vale −2,30 m. 1,40 + 5,70 + 2,10 + 5,95 + 3,60 = 18,75 m, la longitud total de la tabla. La plantilla de la Guía (p. 37) dibuja otro remolque, con los ejes en los extremos, y sus cotas no suman su longitud (1,30 + 6,70 + 2,95 = 10,95 m frente a 7,25 m): se siguen la tabla y la figura de la Norma"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Tren de carretera»: camión de anchura 2,45 y remolque de anchura 2,55; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,45 − 0,30 = 2,150 m en el camión y 2,55 − 0,30 = 2,250 m en el remolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Tren de carretera»: radio mínimo 10,35 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2); Fig. 2.3-H, p. 37: «Radio de giro : 10,35 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 10,35 m y L = 5,70 m (del eje delantero al centro del tándem del camión), que da 33,417°. El borde exterior de la rueda delantera exterior pasa entonces a 11,393 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura de cada unidad"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

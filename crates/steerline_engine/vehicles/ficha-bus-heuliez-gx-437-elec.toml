@@ -1,0 +1,96 @@
+# Heuliez GX 437 ELEC, bus urbano eléctrico articulado de 18 m y 3 ejes, de
+# la ficha técnica de IVECO France. Manda su radio entre bordillos («entre
+# trottoirs»), leído en el centro de la huella de la rueda delantera
+# exterior, que da el ángulo menor (ver la fuente de max_steer). La
+# articulación se mide a escala en las vistas laterales acotadas de la
+# ficha. La ficha no da el ángulo máximo de articulación: no se fija.
+id = "ficha-bus-heuliez-gx-437-elec"
+name = "Heuliez GX 437 ELEC (Francia)"
+class = "Bus articulado"
+# atan(5.355 / (sqrt(9.891² - 5.355²) - 2.087 / 2)) = 36.365535°, con la vía
+# de la vista frontal, la más angosta (ver la fuente de max_steer).
+max_steer = 0.634698324325
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.260
+width = 2.550
+height = { metres = 3.318, basis = "published", document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)", locator = "p. 1: «Hauteur (avec et sans pantographe)» 3 234 mm / 3 318 mm", derived = "La ficha da dos alturas, con y sin pantógrafo, 3,234 y 3,318 m: se toma la mayor (lado seguro)." }
+front_overhang = 2.705
+rear_overhang = 1.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.950
+
+[units.steer_axle]
+position = 2.705
+track = 2.090
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 8.060
+track = 1.872
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.678
+
+[[units]]
+length = 7.100
+width = 2.550
+height = { metres = 3.318, basis = "published", document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)", locator = "p. 1: «Hauteur (avec et sans pantographe)» 3 234 mm / 3 318 mm", derived = "La ficha da dos alturas, con y sin pantógrafo, 3,234 y 3,318 m: se toma la mayor (lado seguro)." }
+front_overhang = -0.850
+rear_overhang = 3.225
+corner_chamfer = 0.0
+towed_from_hitch = 4.725
+
+[units.rear_axle]
+position = 3.875
+track = 1.872
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.678
+
+[[sources]]
+document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "p. 1: «Longueur» 17 960 mm, «Largeur» 2 550 mm, «Empattement» 5 355 mm / 6 675 mm, «Porte-à-faux avant / arrière» 2 705 / 3 225 mm y «Voie avant / arrière» 2 090 / 1 872 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["width", "wheelbase", "steer_axle.track"]
+
+[[sources]]
+document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "p. 1: «Longueur» 17 960 mm, «Empattement» 5 355 mm / 6 675 mm y «Porte-à-faux avant / arrière» 2 705 / 3 225 mm; tres vistas laterales acotadas (imagen de 618 × 387 px), con las cotas «3225», «6675», «5355» y «2705» y el fuelle"
+variant = { OtherMarket = "Francia" }
+fields = ["length", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La ficha no publica dónde está la articulación ni dónde terminan las carrocerías: se miden a escala en las tres vistas laterales acotadas de la p. 1, con el frente a la derecha. Escala de cada vista: las líneas de referencia de sus cotas en los tres ejes, con las dos batallas publicadas, 25,86 a 25,98 px por metro; a esa escala, los voladizos de las dos primeras vistas miden 2,706 y 2,730 m adelante y 3,207 m atrás (ficha: 2,705 y 3,225 m); la tercera dibuja un frente más largo. El fuelle mide 1,62 m y, detrás del eje medio, va de 1,183 a 1,199 m hasta 2,807 a 2,822 m según la vista, con su centro a 1,995 a 2,011 m (una cota corta, ilegible a esa resolución, va de su borde delantero al eje medio). La articulación, en el centro del fuelle, se toma a 1,95 m del eje medio, redondeada hacia él: una articulación más cerca del eje medio cierra más la unidad trasera hacia el centro del giro (lado seguro). La carrocería delantera se toma hasta 1,20 m detrás del eje medio y la trasera desde 2,80 m, que alargan las dos carrocerías (lado seguro). Unidad delantera: voladizo delantero 2,705 m (ficha) y trasero 1,20 m, 2,705 + 5,355 + 1,20 = 9,260 m. Unidad trasera: su eje queda a 6,675 − 1,95 = 4,725 m de la articulación; su carrocería empieza 2,80 − 1,95 = 0,85 m detrás de ella (voladizo delantero −0,85 m, medido desde el enganche) y su voladizo trasero es el de la ficha, 3,225 m: 4,725 − 0,85 + 3,225 = 7,100 m. 9,260 + 1,60 + 7,100 = 17,960 m, el largo de la ficha. El fuelle de 1,60 m queda cubierto por la envolvente de las caras de las dos carrocerías."
+
+[[sources]]
+document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "p. 2, «ROUES ET PNEUMATIQUES»: «Pneumatiques 275/70 R 22.5 - Jumelés sur essieu arrière»"
+variant = { OtherMarket = "Francia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
+
+[[sources]]
+document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "p. 1: «Largeur» 2 550 mm y «Voie avant / arrière» 2 090 / 1 872 mm; p. 2: «PONT ARRIÈRE» «Pont portique inversé ZF AV 133» y «Pneumatiques 275/70 R 22.5 - Jumelés sur essieu arrière»"
+variant = { OtherMarket = "Francia" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "Ruedas dobles 275/70 R 22,5 en el eje trasero; la ficha no da la vía del eje medio ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro), y el eje medio toma la vía trasera, 1,872 m. Steerline representa cada par por una sola huella en cada lado. Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,550 − 1,872 = 0,678 m, con el borde exterior en el costado de la carrocería, en los dos ejes."
+
+[[sources]]
+document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "p. 1: «Rayon de braquage entre trottoirs» 9 891 mm, «Rayon de braquage entre murs» 11 405 mm y «Rayon de braquage intérieur» 4 420 mm; «Voie avant / arrière» 2 090 / 1 872 mm en la tabla y «2087» bajo la vista frontal acotada"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "La ficha da tres radios de giro: entre bordillos («entre trottoirs») 9,891 m, entre paredes («entre murs») 11,405 m e interior 4,420 m. No dice en qué punto del neumático mide el radio entre bordillos: se toma en el centro de la huella de la rueda delantera exterior, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, la lectura que gira más abierto (lado seguro). La vía delantera figura dos veces: 2,090 m en la tabla y 2,087 m bajo la vista frontal acotada. El ángulo sale menor con la más angosta y se calcula con ella, mientras el archivo guarda la más ancha para la traza de las ruedas (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 9,891 m, L = 5,355 m (del eje delantero al eje medio) y t = 2,087 m: δ = atan(5,355 / (8,316 − 1,0435)) = 36,365535° (con 2,090 m saldrían 36,371178°). Con la vía del archivo, el centro de la huella de la rueda delantera exterior pasa a 9,892 m, 1,3 mm por fuera del radio publicado. La esquina delantera exterior de la planta pasa a 11,748 m del centro de giro. El radio entre paredes lo traza el punto más exterior del frente, que es redondeado, y el radio interior lo mide: con el frente guiado sobre los 11,405 m entre paredes, el lado interior de la unidad trasera pasa por los 4,420 m publicados con su eje a 4,420 + 1,275 = 5,695 m del centro y el eje medio a √(5,695² − h² + d²) = 7,138 m, con h = 1,95 m y d = 4,725 m, las distancias de la articulación del archivo a los dos ejes; ahí la esquina viva pasaría a √(8,06² + 8,413²) = 11,651 m, 0,246 m por fuera. El punto más exterior del frente es, pues, el arco de unas esquinas delanteras redondeadas de radio ρ, con √((8,06 − ρ)² + (8,413 − ρ)²) + ρ = 11,405 m: ρ = 0,5946 m, que se toma de 0,60 m, redondeado hacia arriba (el lado que da el ángulo menor). Con este ángulo, ese punto pasa a 11,500 m, por fuera del radio entre paredes: manda el radio entre bordillos, que da el ángulo menor (del radio entre paredes, leído en ese frente, saldrían 36,864°, y en la esquina viva, 38,245°). A giro máximo, con el ángulo menor, el lado interior de la unidad trasera pasa a 4,587 m, por fuera del radio interior publicado; con el frente guiado sobre los 11,405 m, pasaría a 4,424 m, en los 4,420 m publicados salvo el redondeo de ρ."
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · GX 437 ELEC, p. 2, «CARROSSERIE ET EQUIPEMENTS EXTERIEURS»: «Type véhicule M3 Class 1 (homologation Européenne)»"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "Comprobación del anillo legal de la UE, que todo autobús homologado en ella respeta, un articulado con sus dos secciones; la ficha declara un vehículo M3 de clase I con homologación europea. Con este ángulo, el punto más exterior del frente pasa a 11,500 m (la esquina viva de la planta, a 11,748 m), dentro del radio exterior de 12,50 m, y con él guiado sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: el lado interior de la unidad trasera pasa a 6,166 m (con la esquina viva guiada, a 5,798 m). El anillo no cambia la lectura de la ficha ni la articulación medida."
+
+[[sources]]
+document = "IVECO France · Heuliez GX 437 ELEC, fiche technique «18m - Autobus Electrique – GSR» (Réf, Novembre 2023, DTFRGX437E1123)"
+locator = "pp. 1 y 2: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Francia" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."

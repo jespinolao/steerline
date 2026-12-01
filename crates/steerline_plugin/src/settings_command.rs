@@ -471,7 +471,12 @@ mod tests {
         assert_eq!(label, "Tabla de fricción lateral:");
         assert_eq!(
             options,
-            ["MOP (Chile)", "AASHTO (EE. UU.)", "Norma 3.1-IC (España)"]
+            [
+                "MOP (Chile)",
+                "AASHTO (EE. UU.)",
+                "Norma 3.1-IC (España)",
+                "Sétra 2006, confort (Francia)"
+            ]
         );
         assert_eq!(index, 0);
         assert_eq!(

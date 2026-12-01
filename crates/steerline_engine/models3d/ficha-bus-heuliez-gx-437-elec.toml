@@ -1,0 +1,12 @@
+# Heuliez GX 437 ELEC: ficha de forma del modelo 3D. La forma del bus
+# articulado urbano de piso bajo de la biblioteca, en dos unidades unidas por
+# un fuelle, a las medidas de cada unidad de su archivo. Cambian los colores.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["ficha-bus-heuliez-gx-437-elec"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [236, 238, 240]
+paint_note = "color de catálogo del modelo: blanco con banda de ventanas oscura y techo gris claro, en tonos suaves"
+livery = [214, 218, 222]

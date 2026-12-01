@@ -648,47 +648,84 @@ mod tests {
         out
     }
 
-    /// La cinta se arma en castellano y en inglés con los mismos comandos e
-    /// íconos; cambian los rótulos, que conservan su salto de línea.
+    /// La cinta se arma en cada idioma con los mismos comandos e íconos;
+    /// cambian los rótulos, que conservan su salto de línea.
     #[test]
-    fn the_ribbon_builds_in_both_languages() {
+    fn the_ribbon_builds_in_every_language() {
         use crate::i18n::{speaking, Language};
-        let spanish = groups();
-        let english = speaking(Language::English, groups);
         let titles = |groups: &[RibbonGroup]| groups.iter().map(|g| g.title).collect::<Vec<_>>();
         assert_eq!(
-            titles(&spanish),
+            titles(&groups()),
             ["Vehículo", "Trayectoria", "Configuración"]
         );
+        let english = speaking(Language::English, groups);
         assert_eq!(titles(&english), ["Vehicle", "Path", "Settings"]);
-        let (spanish, english) = (tools(&spanish), tools(&english));
-        assert_eq!(spanish.len(), english.len());
-        for ((id, es, icon), (id_en, en, icon_en)) in spanish.iter().zip(&english) {
-            assert_eq!((id, icon), (id_en, icon_en));
-            assert!(!en.trim().is_empty(), "{id}");
-            assert_eq!(
-                es.lines().count(),
-                en.lines().count(),
-                "{id}: {es:?} / {en:?}"
-            );
-            // «Libre» y «3D» son las únicas que podrían coincidir: no lo hacen.
-            assert_ne!(es, en, "{id}");
-        }
+        let spanish = tools(&groups());
         let label = |tools: &[(&str, &'static str, &[u8])], id: &str| {
             tools.iter().find(|t| t.0 == id).unwrap().1
         };
-        for (id, es, en) in [
-            ("STLN PROPIO", "Crear\nvehículo", "Create\nvehicle"),
+        // Los rótulos de algunos botones, en el orden de `Language::ALL`.
+        let expected = [
+            (
+                "STLN PROPIO",
+                [
+                    "Crear\nvehículo",
+                    "Create\nvehicle",
+                    "Créer un\nvéhicule",
+                    "Fahrzeug\nerstellen",
+                ],
+            ),
             // Un ítem de menú, en una sola línea.
-            ("STLN QUITAR", "Quitar tramo", "Remove segment"),
-            ("STLN VEHICULO", "Cambiar\nvehículo", "Change\nvehicle"),
-            ("STLN", "Conducir", "Drive"),
-            ("STLN 3D", "Vista 3D", "3D view"),
-            ("STLN CONFIGURACION", "Configuración", "Settings"),
-            ("STLN COMANDOS", "Comandos", "Commands"),
-        ] {
-            assert_eq!(label(&spanish, id), es);
-            assert_eq!(label(&english, id), en);
+            (
+                "STLN QUITAR",
+                [
+                    "Quitar tramo",
+                    "Remove segment",
+                    "Retirer un tronçon",
+                    "Abschnitt entfernen",
+                ],
+            ),
+            (
+                "STLN VEHICULO",
+                [
+                    "Cambiar\nvehículo",
+                    "Change\nvehicle",
+                    "Changer de\nvéhicule",
+                    "Fahrzeug\nwechseln",
+                ],
+            ),
+            ("STLN", ["Conducir", "Drive", "Conduire", "Fahren"]),
+            ("STLN 3D", ["Vista 3D", "3D view", "Vue 3D", "3D-Ansicht"]),
+            (
+                "STLN CONFIGURACION",
+                ["Configuración", "Settings", "Paramètres", "Einstellungen"],
+            ),
+            (
+                "STLN COMANDOS",
+                ["Comandos", "Commands", "Commandes", "Befehle"],
+            ),
+        ];
+        for (i, language) in Language::ALL.into_iter().enumerate() {
+            let tag = language.tag();
+            let built = tools(&speaking(language, groups));
+            assert_eq!(spanish.len(), built.len(), "{tag}");
+            for ((id, es, icon), (built_id, text, built_icon)) in spanish.iter().zip(&built) {
+                assert_eq!((id, icon), (built_id, built_icon), "{tag}");
+                assert!(!text.trim().is_empty(), "{tag} {id}");
+                assert_eq!(
+                    es.lines().count(),
+                    text.lines().count(),
+                    "{tag} {id}: {es:?} / {text:?}"
+                );
+            }
+            for (id, labels) in &expected {
+                assert_eq!(label(&built, id), labels[i], "{tag} {id}");
+            }
+        }
+        // «Libre» y «3D» son las únicas que podrían coincidir entre el
+        // castellano y el inglés: no lo hacen.
+        for ((id, es, _), (_, en, _)) in spanish.iter().zip(&tools(&english)) {
+            assert_ne!(es, en, "{id}");
         }
     }
 
@@ -737,12 +774,17 @@ mod tests {
     /// Libre y Recto van en una columna, y Arco y Marcha atrás en la
     /// siguiente: entre Recto y Arco, un corte de columna (una grilla sin
     /// columnas, que OCS toma por un ítem grande y no dibuja), sin espacio
-    /// libre bajo Marcha atrás sola. En los dos idiomas.
+    /// libre bajo Marcha atrás sola. En cada idioma.
     #[test]
     fn the_mode_buttons_go_in_two_columns_of_two() {
         use crate::i18n::{speaking, Language};
-        let english = speaking(Language::English, groups);
-        for groups in [SteerlineRibbon.ribbon_groups(), english.as_slice()] {
+        let translated: Vec<_> = Language::ALL
+            .into_iter()
+            .map(|language| speaking(language, groups))
+            .collect();
+        let built = std::iter::once(SteerlineRibbon.ribbon_groups())
+            .chain(translated.iter().map(Vec::as_slice));
+        for groups in built {
             let trajectory = &groups[1];
             let free = trajectory
                 .tools

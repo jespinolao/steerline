@@ -209,6 +209,11 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12", 0) => TANDEM,
         ("redevu-tracto-semirremolque" | "aashto-wb-19" | "aashto-wb-20", 0 | 1) => TANDEM,
         ("aashto-wb-12", 1) => TANDEM,
+        // Vehículos patrón de la Norma 3.1-IC (Tabla A3.1): los ejes del
+        // tándem a 1,40 m y los del remolque y del trídem a 1,30 m.
+        ("es31ic-autobus-rigido" | "es31ic-tren-de-carretera", 0) => &[-0.70, 0.70],
+        ("es31ic-tren-de-carretera", 1) => &[-0.65, 0.65],
+        ("es31ic-vehiculo-articulado", 1) => &[-1.30, 0.0, 1.30],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1350,7 +1355,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 70);
+        assert_eq!(vehicles.len(), 87);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
@@ -1397,7 +1402,7 @@ mod tests {
                     || v.id == "mercedes-benz-o500u"
             })
             .collect();
-        assert_eq!(models.len(), 52);
+        assert_eq!(models.len(), 62);
         for vehicle in models {
             assert!(side_view(vehicle).model_specific, "{}", vehicle.id);
         }

@@ -1,0 +1,55 @@
+# Turismo 4,80 m (3.1-IC): vehículo patrón de la Norma 3.1-IC «Trazado»
+# (Orden FOM/273/2016), Tabla A3.1. Radio mínimo de giro de la Guía de nudos
+# viarios (Orden Circular 32/12), Tabla 2.3-D: 6,80 m, en el centro del eje
+# director.
+id = "es31ic-turismo"
+name = "Turismo 4,80 m (3.1-IC)"
+class = "turismo"
+# asin(2.80 / 6.80) = 24.316°
+max_steer = 0.424389708593
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.800
+height = { metres = 1.62, basis = "design", document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)", locator = "Fig. 2.3-B «Turismo», p. 31: vista lateral acotada con su longitud de 4,80 m; ni la Tabla A3.1 de la Norma 3.1-IC (p. 17884) ni la Tabla 2.3-A de la Guía (p. 27) dan la altura del turismo", derived = "Medida a escala en la vista lateral de la plantilla del turismo de la Guía (p. 31), con su longitud acotada como escala: 4,80 m son 98 px de la imagen de la página, y del techo al apoyo de las ruedas hay de 32 a 33 px, de 1,57 a 1,62 m. Se toma 1,62 m, la mayor (lado seguro)." }
+front_overhang = 1.000
+rear_overhang = 1.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.000
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.800
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Turismo»: anchura 1,80, longitud 4,80, voladizo delantero 1,00, distancia entre ejes N.º 1 2,80 y voladizo trasero 1,00"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884, columna «Turismo»: anchura 1,80; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la tabla no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 1,80 − 0,30 = 1,500 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Fomento, Dirección General de Carreteras · Guía de nudos viarios (Orden Circular 32/12, de 14 de diciembre; diciembre de 2012)"
+locator = "§2.3.2.1, p. 30, Tabla 2.3-D «Radio mínimo de giro (m) de los vehículos», fila «Turismo»: radio mínimo 6,80 m de la trayectoria a velocidad de maniobra, «Referida al centro del eje director del vehículo» (nota 2)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La Guía no da el ángulo de dirección. Su radio mínimo es el de la trayectoria del centro del eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 6,80 m y L = 2,80 m (entre ejes), que da 24,316°. El borde exterior de la rueda delantera exterior pasa entonces a 7,629 m del centro de giro"
+
+[[sources]]
+document = "Ministerio de Fomento · Norma 3.1-IC «Trazado», de la Instrucción de Carreteras (Orden FOM/273/2016, de 19 de febrero; BOE núm. 55, de 4 de marzo de 2016)"
+locator = "anexo 3, Tabla A3.1 «Dimensiones (m) de los vehículos patrón», p. 17884: la tabla da la longitud y la anchura del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

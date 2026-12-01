@@ -705,7 +705,9 @@ pub fn dialog(base: &Vehicle, draft: &Draft, error: Option<&str>) -> DialogDef {
                 }
                 field.label(unit == 0)
             }
-            Measure::MaxSteer | Measure::MaxArticulation => format!("{}:", label(base, measure)),
+            Measure::MaxSteer | Measure::MaxArticulation => {
+                tr!("custom", "field-label", label = label(base, measure))
+            }
         };
         if matches!(measure, Measure::MaxSteer) {
             def = flush(def, &mut pending);

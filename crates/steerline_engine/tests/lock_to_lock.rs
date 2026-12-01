@@ -17,7 +17,7 @@ fn vehicle(id: &str) -> Vehicle {
 
 /// Los vehículos de diseño de las normas de la biblioteca.
 fn is_design(v: &Vehicle) -> bool {
-    ["(AASHTO)", "(REDEVU)", "(DG-2018)"]
+    ["(AASHTO)", "(REDEVU)", "(DG-2018)", "(3.1-IC)"]
         .iter()
         .any(|norm| v.name.ends_with(norm))
 }
@@ -91,8 +91,8 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
     assert_eq!(without, expected);
 }
 
-/// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018) toman la
-/// norma: los 6 s de Austroads AP-G34-23, §3.5.
+/// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC)
+/// toman la norma: los 6 s de Austroads AP-G34-23, §3.5.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin().into_iter().filter(is_design).collect();
@@ -127,6 +127,17 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bomberos-rosenbauer-l32a-xs", 6.0),
         ("yutong-e12", 6.0),
         ("mercedes-benz-o500u", 6.0),
+        ("ficha-bus-mercedes-benz-ecitaro", 6.0),
+        ("ficha-bus-irizar-ie-bus-12", 6.0),
+        ("ficha-bus-iveco-urbanway-12-gnc", 6.0),
+        ("ficha-bus-heuliez-gx-337-elec", 6.0),
+        ("ficha-bus-bluebus-12", 6.0),
+        // Buses articulados de la clase «Bus articulado», hasta 19 m.
+        ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
+        ("ficha-bus-irizar-ie-tram-18", 6.0),
+        ("ficha-bus-iveco-urbanway-18-gnc", 6.0),
+        ("ficha-bus-heuliez-gx-437-elec", 6.0),
+        ("ficha-bus-volvo-7900-electric-articulated-18", 6.0),
     ] {
         let t = for_vehicle(&vehicle(id)).unwrap_or_else(|| panic!("{id} sin tiempo"));
         assert_eq!((t.seconds, t.basis), (seconds, Basis::Class), "{id}");

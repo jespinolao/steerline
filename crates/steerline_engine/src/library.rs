@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 21] = [
+const BUILTIN_FILES: [(&str, &str); 28] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -255,6 +255,34 @@ const BUILTIN_FILES: [(&str, &str); 21] = [
         "dg2018-t3s3.toml",
         include_str!("../vehicles/dg2018-t3s3.toml"),
     ),
+    (
+        "es31ic-turismo.toml",
+        include_str!("../vehicles/es31ic-turismo.toml"),
+    ),
+    (
+        "es31ic-furgon.toml",
+        include_str!("../vehicles/es31ic-furgon.toml"),
+    ),
+    (
+        "es31ic-autobus-rigido.toml",
+        include_str!("../vehicles/es31ic-autobus-rigido.toml"),
+    ),
+    (
+        "es31ic-autobus-articulado.toml",
+        include_str!("../vehicles/es31ic-autobus-articulado.toml"),
+    ),
+    (
+        "es31ic-camion-ligero.toml",
+        include_str!("../vehicles/es31ic-camion-ligero.toml"),
+    ),
+    (
+        "es31ic-vehiculo-articulado.toml",
+        include_str!("../vehicles/es31ic-vehiculo-articulado.toml"),
+    ),
+    (
+        "es31ic-tren-de-carretera.toml",
+        include_str!("../vehicles/es31ic-tren-de-carretera.toml"),
+    ),
 ];
 
 macro_rules! vehicle_files {
@@ -264,7 +292,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 29] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 39] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -273,9 +301,19 @@ const COMMERCIAL_FILES: [(&str, &str); 29] = vehicle_files![
     "ficha-automovil-toyota-prius-2021.toml",
     "ficha-automovil-toyota-yaris-2022.toml",
     "ficha-bicicleta.toml",
+    "ficha-bus-bluebus-12.toml",
     "ficha-bus-fuso-rosa-lwb-standard.toml",
     "ficha-bus-fuso-rosa-swb-22.toml",
+    "ficha-bus-heuliez-gx-337-elec.toml",
+    "ficha-bus-heuliez-gx-437-elec.toml",
+    "ficha-bus-irizar-ie-bus-12.toml",
+    "ficha-bus-irizar-ie-tram-18.toml",
+    "ficha-bus-iveco-urbanway-12-gnc.toml",
+    "ficha-bus-iveco-urbanway-18-gnc.toml",
     "ficha-bus-marcopolo-paradiso-1800dd.toml",
+    "ficha-bus-mercedes-benz-ecitaro.toml",
+    "ficha-bus-mercedes-benz-ecitaro-g.toml",
+    "ficha-bus-volvo-7900-electric-articulated-18.toml",
     "ficha-camion-hino-300-616-tolva-2525.toml",
     "ficha-camion-hino-300-717-tolva.toml",
     "ficha-camion-mixer-arocs-3236.toml",

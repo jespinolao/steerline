@@ -13,10 +13,11 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  check:
+  # The format does not depend on the system: it is checked once.
+  fmt:
     # Runs only in the public repository.
     if: github.repository == 'jespinolao/steerline'
-    runs-on: windows-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,7 +27,33 @@ jobs:
       - name: Install Rust
         run: |
           rustup toolchain install --no-self-update
-          rustup component add rustfmt clippy
+          rustup component add rustfmt
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+  check:
+    # Runs only in the public repository.
+    if: github.repository == 'jespinolao/steerline'
+    strategy:
+      # A failure on one system does not hide the result on the others.
+      fail-fast: false
+      matrix:
+        # The systems Steerline is released for, on the runners its release
+        # builds on: Linux on Ubuntu 22.04 (the glibc of OCS's own Linux
+        # builds), macOS on Apple silicon.
+        os: [windows-latest, ubuntu-22.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The toolchain pinned by rust-toolchain.toml.
+      - name: Install Rust
+        run: |
+          rustup toolchain install --no-self-update
+          rustup component add clippy
 
       - name: Cache cargo
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -36,16 +63,15 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          # A target/ from another toolchain or other build flags is never
-          # restored: it would only grow the cache.
-          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', '.cargo/config.toml') }}-${{ hashFiles('Cargo.lock') }}
-          restore-keys: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', '.cargo/config.toml') }}-
-
-      - name: Format
-        run: cargo fmt --all -- --check
+          # One cache per system and architecture. A target/ from another
+          # toolchain or other build flags is never restored: it would only
+          # grow the cache.
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('rust-toolchain.toml', '.cargo/config.toml') }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('rust-toolchain.toml', '.cargo/config.toml') }}-
 
       - name: Clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
+      # Every test binary runs, so a failure lists all the failing tests.
       - name: Test
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --locked --no-fail-fast

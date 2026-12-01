@@ -6,27 +6,40 @@
 //! does not say where on the tyre it measures it (`AT_TYRE_CENTRE`), puts
 //! that centre on it: the outer edge passes half a tyre wider. This is where
 //! ISO 7457, SAE J695 and the Japanese type test measure, and the reading
-//! that turns widest. The others put the outer edge of the outer front tyre
-//! on the published radius: the sheets that say so and the design vehicles
-//! of the standards. A diameter is checked at half of it. A sheet that also
-//! gives a wall-to-wall diameter the rectangular plan would cut inside
-//! (`WALL`) is checked at the outer front corner instead, and its wheel only
-//! for not turning tighter. A sheet that also gives a clearance diameter
-//! (`CLEARANCE`) has the outer front corner on or outside it.
+//! that turns widest. A document that measures its radius at the centre of
+//! the steering axle (`AT_STEER_AXLE_CENTRE`) puts that centre on it. The
+//! others put the outer edge of the outer front tyre on the published
+//! radius: the sheets that say so and the design vehicles of the standards
+//! that measure there. A diameter is checked at half of it. A sheet that
+//! also gives a wall-to-wall diameter, or a radius of the outer front
+//! corner, that governs (`WALL`) is checked at the outermost front point
+//! instead, and its wheel only for not turning tighter. A sheet that also
+//! gives a clearance diameter (`CLEARANCE`) has the outermost front point on
+//! or outside it. A bus homologated in the EU whose widest reading of an
+//! ambiguous diameter would put its outermost front point beyond the legal
+//! ring (`RING_CAP`) has that point on R = 12,50 m, and the diameter is read
+//! at the body. The outermost front point is the plan's square corner or,
+//! where the maker's own figures or plan drawing give the radius of the
+//! front corners (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of
+//! those corners; the swept outline keeps its square corners.
+
+mod common;
 
 use std::f64::consts::PI;
 
-use steerline_engine::kinematics::simulate;
+use common::front_corners::{farthest, front_corner, FRONT_CORNERS};
+use steerline_engine::kinematics::{simulate, UnitPose};
 use steerline_engine::library::builtin;
 use steerline_engine::path::{Path, Pose, Segment};
 use steerline_engine::sweep::{sweep, unit_outline};
+use steerline_engine::Vehicle;
 
 /// Slack, in metres, on the safe side only: how far outside the published
 /// radius the outer front wheel may pass (the model turning wider).
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 70] = [
+const PUBLISHED: [(&str, f64, &str); 87] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -193,6 +206,82 @@ const PUBLISHED: [(&str, f64, &str); 70] = [
     // hypot(sqrt(R² − L²) − narrow/2 + track/2 + w/2, L), about 4 cm wider.
     ("yutong-e9", 8.1587, "radio < 8 m"),
     ("mercedes-benz-o500u", 10.5, "«Ø 21,0 m»"),
+    // Irizar publishes a single turning diameter without saying what it
+    // traces: read at the body, its corner turns capped by the EU ring
+    // (`RING_CAP`).
+    (
+        "ficha-bus-irizar-ie-bus-12",
+        10.687,
+        "«Diámetro de giro» 21.374 mm",
+    ),
+    (
+        "ficha-bus-irizar-ie-tram-18",
+        11.89,
+        "«Diámetro de giro» 23.780 mm",
+    ),
+    // The eCitaro's sheet does not publish its front track. Its angle is
+    // taken from the track circle at the centre of the outer front tyre with
+    // the narrowest plausible track, the O 500 U's distance from the side
+    // (2,129 m), while the file keeps the widest one, flush with the side
+    // (2,23 m), for the wheel traces: the tyre centre then passes at
+    // hypot(sqrt(R² − L²) − narrow / 2 + track / 2, L), 3,7 cm wider than
+    // R = 8,529 m.
+    (
+        "ficha-bus-mercedes-benz-ecitaro",
+        8.5655,
+        "«Track circle minimal [mm]» 17.058",
+    ),
+    // The eCitaro G's rounded front (`FRONT_CORNERS`) puts its body circle
+    // in command (`WALL`): its track circle, read at the centre of the outer
+    // front tyre, only bounds its wheel.
+    (
+        "ficha-bus-mercedes-benz-ecitaro-g",
+        9.58,
+        "«Track circle minimal [mm]» 19.160",
+    ),
+    // IVECO France's sheets give the radii «entre trottoirs» (kerb to kerb)
+    // and «entre murs» (wall to wall): the kerb radius, read at the centre
+    // of the outer front tyre, governs.
+    (
+        "ficha-bus-iveco-urbanway-12-gnc",
+        8.982,
+        "«Rayon de braquage entre trottoirs» 8 982 mm",
+    ),
+    (
+        "ficha-bus-iveco-urbanway-18-gnc",
+        9.891,
+        "«Rayon de braquage entre trottoirs» 9 891 mm",
+    ),
+    // The GX sheets give the front track as 2 090 mm in the table and as
+    // «2087» under the front view: the angle is taken with the narrower (the
+    // smaller angle) and the files keep the wider for the wheel traces, so
+    // the tyre centre passes at hypot(sqrt(R² − L²) − 2,087 / 2 + 2,090 / 2,
+    // L), 1,1 and 1,3 mm wider than R = 8,982 and 9,891 m.
+    (
+        "ficha-bus-heuliez-gx-337-elec",
+        8.983,
+        "«Rayon de braquage entre trottoirs» 8 982 mm",
+    ),
+    (
+        "ficha-bus-heuliez-gx-437-elec",
+        9.8922,
+        "«Rayon de braquage entre trottoirs» 9 891 mm",
+    ),
+    // Bluebus publishes no track: its wall-to-wall radius governs (`WALL`).
+    (
+        "ficha-bus-bluebus-12",
+        8.813,
+        "«Rayon de braquage entre trottoirs» 8 813 mm",
+    ),
+    // Volvo's wheel radius, read at the centre of the outer front tyre with
+    // the track of its RFS-L axle, and its corner radius put its rounded
+    // front at ρ = 0,38 m (`FRONT_CORNERS`): the corner radius governs
+    // (`WALL`), and the wheel passes outside its own radius.
+    (
+        "ficha-bus-volvo-7900-electric-articulated-18",
+        10.725,
+        "«Turning radius (outer front wheel) (mm)» 10725",
+    ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -246,6 +335,15 @@ const PUBLISHED: [(&str, f64, &str); 70] = [
         "radio mínimo de la rueda exterior 13,70 m",
     ),
     ("dg2018-t3s3", 13.70, "radio mínimo de giro 13,70 m"),
+    // Guía de nudos viarios, Tabla 2.3-D: at the centre of the steering
+    // axle (`AT_STEER_AXLE_CENTRE`).
+    ("es31ic-turismo", 6.80, "radio mínimo 6,80 m"),
+    ("es31ic-furgon", 7.50, "radio mínimo 7,50 m"),
+    ("es31ic-autobus-rigido", 10.50, "radio mínimo 10,50 m"),
+    ("es31ic-autobus-articulado", 11.35, "radio mínimo 11,35 m"),
+    ("es31ic-camion-ligero", 9.10, "radio mínimo 9,10 m"),
+    ("es31ic-vehiculo-articulado", 10.30, "radio mínimo 10,30 m"),
+    ("es31ic-tren-de-carretera", 10.35, "radio mínimo 10,35 m"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -329,10 +427,12 @@ const PUBLISHED: [(&str, f64, &str); 70] = [
     ),
 ];
 
-/// Sheets whose wall-to-wall diameter governs: (vehicle id, half of it, how
-/// a source locator quotes it). The outer front corner of the plan passes on
-/// it; the wheel passes on or outside its kerb radius.
-const WALL: [(&str, f64, &str); 2] = [
+/// Sheets whose wall-to-wall diameter, or radius of the outer front corner,
+/// governs: (vehicle id, half of it, how a source locator quotes it). The
+/// outermost front point passes on it: the arc of the front corners of a
+/// vehicle in `FRONT_CORNERS`, else the plan's square corner. The wheel
+/// passes on or outside its kerb radius.
+const WALL: [(&str, f64, &str); 5] = [
     // Round steer, both axles alike: with the tyres on V2 the front corner
     // would pass at 4,554 m, so the fork radius V governs and the tyres pass
     // wider, at 3,509 m.
@@ -343,14 +443,44 @@ const WALL: [(&str, f64, &str); 2] = [
     ),
     // With the centre of its tyre on the tyre circle (Ø 21,0 m) the front
     // corner would pass at 12,236 m, inside the corner's Ø 24,8 m: the corner
-    // circle governs, and the tyre's centre passes wider, at 10,686 m.
+    // circle governs, and the tyre's centre passes wider, at 10,686 m. Its
+    // own figures put that circle on or outside the square corner, so its
+    // front is not rounded (ρ = 0).
     ("mercedes-benz-o500u", 12.4, "«Ø 24,8 m»"),
+    // The kerb radius, read at the centre of the outer front tyre, would
+    // turn tighter than the wall radius with any track over 1,30 m: the wall
+    // radius governs, and the tyre's centre passes at 9,186 m. The square
+    // corner stays (ρ = 0) until Bluebus says whether its wall radius
+    // includes the mirrors.
+    (
+        "ficha-bus-bluebus-12",
+        11.218,
+        "«Rayon de braquage entre murs» 11 218 mm",
+    ),
+    // Its BOKraft ring width puts its rounded front at ρ = 0,44 m: on the
+    // body circle, that front gives a smaller angle than the track circle,
+    // and its tyre's centre passes outside the track circle, at 9,587 m with
+    // the narrowest plausible track.
+    (
+        "ficha-bus-mercedes-benz-ecitaro-g",
+        11.485,
+        "«Turning circle [mm]» 22.970",
+    ),
+    // Its corner radius, traced by its rounded front (ρ = 0,38 m), gives a
+    // smaller angle than its wheel radius read at the centre of the tyre with
+    // the track of its RFS-L axle (37,057°). It is also the outer radius of
+    // the EU legal ring.
+    (
+        "ficha-bus-volvo-7900-electric-articulated-18",
+        12.5,
+        "«Turning radius (outer front corner) (mm)» 12500",
+    ),
 ];
 
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
-/// how a source locator quotes it). The outer front corner of the plan
-/// passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 14] = [
+/// how a source locator quotes it). The outermost front point (as in
+/// `WALL`) passes on or outside it.
+const CLEARANCE: [(&str, f64, &str); 19] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -419,6 +549,56 @@ const CLEARANCE: [(&str, f64, &str); 14] = [
         2.106,
         "radio con cucharón estándar 2,106 m",
     ),
+    // The eCitaro's turning circle (Wendekreis), traced by its rounded front
+    // (`FRONT_CORNERS`): its track circle governs, and that front passes
+    // 2,1 cm outside the turning circle.
+    (
+        "ficha-bus-mercedes-benz-ecitaro",
+        10.607,
+        "«Turning circle [mm]» 21.214",
+    ),
+    // IVECO France's wall-to-wall radii: the kerb radius governs, and their
+    // rounded fronts (`FRONT_CORNERS`) pass 7,5 to 13,6 cm outside them.
+    (
+        "ficha-bus-iveco-urbanway-12-gnc",
+        10.785,
+        "«Rayon de braquage entre murs» 10 785 mm",
+    ),
+    (
+        "ficha-bus-iveco-urbanway-18-gnc",
+        11.405,
+        "«Rayon de braquage entre murs» 11 405 mm",
+    ),
+    (
+        "ficha-bus-heuliez-gx-337-elec",
+        10.785,
+        "«Rayon de braquage entre murs» 10 785 mm",
+    ),
+    (
+        "ficha-bus-heuliez-gx-437-elec",
+        11.405,
+        "«Rayon de braquage entre murs» 11 405 mm",
+    ),
+];
+
+/// Radius (m) of the outer circle of the EU legal ring (`eu_ring.rs`).
+const EU_RING: f64 = 12.50;
+
+/// Buses homologated in the EU whose safe-side reading of an ambiguous
+/// published diameter, at the centre of the outer front tyre, would put the
+/// outermost front point (as in `WALL`) beyond the legal ring: their turn is
+/// capped so that point passes on R = 12,50 m (vehicle id, how a source
+/// locator quotes the ring). That point passes on 12,50 m, or at most
+/// `TOLERANCE` outside it, and on or outside the published radius, then read
+/// at the body; the wheel is not checked against it.
+const RING_CAP: [(&str, &str); 2] = [
+    // Read at the centre of the tyre, Irizar's single diameter would put
+    // the square corner at 12,577 and 13,634 m. The ie tram's rounded front,
+    // measured on the seat plan of its sheet (`FRONT_CORNERS`), passes on
+    // 12,50 m; the ie bus's seat plans are not to scale, so its corner
+    // stays square (ρ = 0): with 0,185 m or more, it would need no cap.
+    ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
+    ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
@@ -431,7 +611,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// circle that does not say where on the tyre it is measured, read where it
 /// turns widest. With a published radius R, a wheelbase L and a tyre width w
 /// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 40] = [
+const AT_TYRE_CENTRE: [&str; 48] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -489,6 +669,38 @@ const AT_TYRE_CENTRE: [&str; 40] = [
     "yutong-e12",
     // Nor where on the tyre its tyre circle falls.
     "mercedes-benz-o500u",
+    // The track circle (Spurkreis) of the eCitaros: the German definition
+    // puts it at the contact centre of the outer front tyre.
+    "ficha-bus-mercedes-benz-ecitaro",
+    "ficha-bus-mercedes-benz-ecitaro-g",
+    // The French «entre trottoirs» radii do not say where on the tyre.
+    "ficha-bus-iveco-urbanway-12-gnc",
+    "ficha-bus-iveco-urbanway-18-gnc",
+    "ficha-bus-heuliez-gx-337-elec",
+    "ficha-bus-heuliez-gx-437-elec",
+    "ficha-bus-bluebus-12",
+    // Nor Volvo's radius of the outer front wheel.
+    "ficha-bus-volvo-7900-electric-articulated-18",
+];
+
+/// The fourth reading: a radius measured at the centre of the steering
+/// axle, as a standard that gives the minimum radius of the path «referred
+/// to the centre of the steering axle» measures it. The angle is
+/// asin(L / R), with L the wheelbase to the rear axle (the centre of a rear
+/// group), and the outer edge of the outer front tyre passes at
+/// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
+/// tyre width. Its own test puts the centre of the steering axle on R
+/// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
+const AT_STEER_AXLE_CENTRE: [&str; 7] = [
+    // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
+    // the minimum radius of the path «referida al centro del eje director».
+    "es31ic-turismo",
+    "es31ic-furgon",
+    "es31ic-autobus-rigido",
+    "es31ic-autobus-articulado",
+    "es31ic-camion-ligero",
+    "es31ic-vehiculo-articulado",
+    "es31ic-tren-de-carretera",
 ];
 
 #[test]
@@ -517,6 +729,13 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             let steer = unit.steer_axle.as_ref().unwrap();
             let wheelbase = unit.rear_axle.position - steer.position;
             ((published * published - wheelbase * wheelbase).sqrt() + steer.tyre_width / 2.0)
+                .hypot(wheelbase)
+        } else if AT_STEER_AXLE_CENTRE.contains(&id) {
+            let unit = &v.units[0];
+            let steer = unit.steer_axle.as_ref().unwrap();
+            let wheelbase = unit.rear_axle.position - steer.position;
+            ((published * published - wheelbase * wheelbase).sqrt()
+                + (steer.track + steer.tyre_width) / 2.0)
                 .hypot(wheelbase)
         } else {
             published
@@ -549,13 +768,15 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             .iter()
             .map(from_centre)
             .fold(0.0, f64::max);
+        // The outermost front point: the arc of a rounded front
+        // (`FRONT_CORNERS`), else the square corner of the plan.
+        let rho = front_corner(id);
         let wall = frames[from..]
             .iter()
-            .flat_map(|f| unit_outline(&v.units[0], &f.units[0]))
-            .map(|p| from_centre(&p))
+            .map(|f| farthest(&v.units[0], &f.units[0], rho, (0.0, radius)))
             .fold(0.0, f64::max);
         println!(
-            "{id}: outer front wheel {kerb:.4} m, outer front corner {wall:.3} m, published {published:.3} m"
+            "{id}: outer front wheel {kerb:.4} m, outermost front point {wall:.3} m, published {published:.3} m"
         );
         if let Some(&(_, clearance, quoted)) = CLEARANCE.iter().find(|c| c.0 == id) {
             assert!(
@@ -564,9 +785,26 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             );
             if wall < clearance {
                 failures.push(format!(
-                    "{id}: the outer front corner passes at {wall:.4} m, inside the published clearance radius {clearance:.3} m"
+                    "{id}: the outermost front point passes at {wall:.4} m, inside the published clearance radius {clearance:.3} m"
                 ));
             }
+        }
+        if let Some(&(_, quoted)) = RING_CAP.iter().find(|r| r.0 == id) {
+            assert!(
+                v.sources.iter().any(|s| s.locator.contains(quoted)),
+                "{id}: no source quotes «{quoted}»"
+            );
+            if !(EU_RING..=EU_RING + TOLERANCE).contains(&wall) {
+                failures.push(format!(
+                    "{id}: the outermost front point passes at {wall:.4} m; capped by the ring, it passes on {EU_RING:.2} m"
+                ));
+            }
+            if wall < published {
+                failures.push(format!(
+                    "{id}: the outermost front point passes at {wall:.4} m, inside the published {published:.3} m read at the body"
+                ));
+            }
+            continue;
         }
         if let Some(&(_, between_walls, quoted)) = WALL.iter().find(|w| w.0 == id) {
             assert!(
@@ -580,7 +818,7 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             }
             if wall < between_walls || wall > between_walls + TOLERANCE {
                 failures.push(format!(
-                    "{id}: the outer front corner passes at {wall:.4} m; the published wall-to-wall radius is {between_walls:.3} m"
+                    "{id}: the outermost front point passes at {wall:.4} m; the published wall-to-wall radius is {between_walls:.3} m"
                 ));
             }
             continue;
@@ -603,6 +841,205 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
 "
         )
     );
+}
+
+/// Every rounded front comes from figures a source of its vehicle quotes,
+/// and only places the outermost front point of a figure read at the body:
+/// its vehicle is in `WALL`, `RING_CAP` or `CLEARANCE`, and its plan is a
+/// rectangle with square corners, wider than its two arcs.
+#[test]
+fn every_rounded_front_quotes_its_figure_and_places_a_body_figure() {
+    let library = builtin();
+    for (id, rho, quoted) in FRONT_CORNERS {
+        let v = library
+            .iter()
+            .find(|v| v.id == id)
+            .unwrap_or_else(|| panic!("{id} is not in the library"));
+        assert!(
+            v.sources.iter().any(|s| s.locator.contains(quoted)),
+            "{id}: no source quotes «{quoted}»"
+        );
+        let unit = &v.units[0];
+        assert!(
+            rho > 0.0
+                && 2.0 * rho < unit.width
+                && unit.body.is_empty()
+                && unit.corner_chamfer == 0.0,
+            "{id}: a rounded front of {rho} m needs a rectangular plan wider than its two arcs"
+        );
+        assert!(
+            WALL.iter().any(|w| w.0 == id)
+                || RING_CAP.iter().any(|r| r.0 == id)
+                || CLEARANCE.iter().any(|c| c.0 == id),
+            "{id}: its rounded front places no figure read at the body"
+        );
+    }
+}
+
+/// The wall-to-wall formula with a rounded front (AGENTS.md, «Rounded
+/// fronts»), δ = atan(L / (√((R − ρ)² − (L + a − ρ)²) − w / 2 + ρ)), puts the
+/// arc of the outer front corner on R; with ρ = 0 it is the square corner's,
+/// δ = atan(L / (√(R² − (L + a)²) − w / 2)).
+#[test]
+fn the_wall_formula_puts_the_arc_of_a_rounded_front_on_the_radius() {
+    let v = builtin()
+        .into_iter()
+        .find(|v| v.id == "ficha-bus-bluebus-12")
+        .unwrap();
+    let unit = &v.units[0];
+    let (l, a, w, radius) = (v.wheelbase(), unit.front_overhang, unit.width, 11.218);
+    let steer = |rho: f64| {
+        (l / (((radius - rho).powi(2) - (l + a - rho).powi(2)).sqrt() - w / 2.0 + rho)).atan()
+    };
+    let square = (l / ((radius * radius - (l + a).powi(2)).sqrt() - w / 2.0)).atan();
+    assert!((steer(0.0) - square).abs() < 1e-12);
+    let pose = UnitPose {
+        axle: (0.0, 0.0),
+        heading: 0.0,
+    };
+    for rho in [0.0, 0.2, 0.4, 0.6] {
+        // A steady left turn, its centre on the line of the rear axle.
+        let centre = (0.0, l / steer(rho).tan());
+        let front = farthest(unit, &pose, rho, centre);
+        assert!(
+            (front - radius).abs() < 1e-9,
+            "ρ = {rho} m: the outermost front point passes at {front} m"
+        );
+    }
+}
+
+/// On the same figure read at the body, a rounded front turns wider than
+/// the square corner: a smaller angle, with the outer front wheel and the
+/// inner side of the first unit farther from the centre, while the swept
+/// outline, which keeps its square corners, passes outside the figure (the
+/// safe side).
+#[test]
+fn a_rounded_front_on_the_same_figure_turns_wider_than_a_square_corner() {
+    let v = builtin()
+        .into_iter()
+        .find(|v| v.id == "ficha-bus-volvo-7900-electric-articulated-18")
+        .unwrap();
+    let unit = &v.units[0];
+    let axle = unit.steer_axle.as_ref().unwrap();
+    let (l, a, w, radius) = (v.wheelbase(), unit.front_overhang, unit.width, 12.5);
+    let pose = UnitPose {
+        axle: (0.0, 0.0),
+        heading: 0.0,
+    };
+    // Angle, outer front wheel, inner side and square corner of the steady
+    // turn whose outermost front point passes on the figure.
+    let turn = |rho: f64| {
+        let steer =
+            (l / (((radius - rho).powi(2) - (l + a - rho).powi(2)).sqrt() - w / 2.0 + rho)).atan();
+        let rear = l / steer.tan();
+        (
+            steer,
+            l.hypot(rear + (axle.track + axle.tyre_width) / 2.0),
+            rear - w / 2.0,
+            farthest(unit, &pose, 0.0, (0.0, rear)),
+        )
+    };
+    let rho = front_corner(&v.id);
+    assert!(rho > 0.0, "{}: no rounded front", v.id);
+    let (square_steer, square_wheel, square_inside, square_corner) = turn(0.0);
+    let (round_steer, round_wheel, round_inside, round_corner) = turn(rho);
+    assert!(round_steer < square_steer);
+    assert!(round_wheel > square_wheel && round_inside > square_inside);
+    assert!((square_corner - radius).abs() < 1e-9 && round_corner > radius);
+}
+
+/// The radius at which the centre of the steering axle of `v` passes, at
+/// full lock and settled, measured from the centre of the turn: the point
+/// `L` ahead of the rear axle of the first unit, on its axis.
+fn steering_axle_centre_radius(v: &Vehicle) -> f64 {
+    let radius = v.min_front_axle_radius();
+    let path = Path {
+        start: Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![Segment::Arc {
+            radius,
+            sweep: 3.0 * 2.0 * PI,
+        }],
+    };
+    let frames = simulate(v, &path, 0.01);
+    let unit = &v.units[0];
+    let wheelbase = unit.rear_axle.position - unit.steer_axle.as_ref().unwrap().position;
+    let from = frames
+        .iter()
+        .position(|f| f.s > 2.0 * 2.0 * PI * radius)
+        .expect("path long enough");
+    frames[from..]
+        .iter()
+        .map(|f| {
+            let (x, y) = f.units[0].world_point(wheelbase, 0.0);
+            x.hypot(y - radius)
+        })
+        .fold(0.0, f64::max)
+}
+
+/// The fourth reading: the centre of the steering axle passes on the
+/// published radius, or at most `TOLERANCE` outside it.
+fn check_steering_axle_centre(v: &Vehicle, published: f64) -> Result<(), String> {
+    let centre = steering_axle_centre_radius(v);
+    if centre < published {
+        Err(format!(
+            "{}: the centre of the steering axle passes at {centre:.4} m, inside the published {published:.3} m: the model turns tighter than the document",
+            v.id
+        ))
+    } else if centre > published + TOLERANCE {
+        Err(format!(
+            "{}: the centre of the steering axle passes at {centre:.4} m, more than {TOLERANCE} m outside the published {published:.3} m",
+            v.id
+        ))
+    } else {
+        Ok(())
+    }
+}
+
+/// Every vehicle whose document measures its radius at the centre of the
+/// steering axle puts that centre on it at full lock.
+#[test]
+fn the_centre_of_the_steering_axle_turns_on_the_published_radius() {
+    let library = builtin();
+    let mut failures = Vec::new();
+    for id in AT_STEER_AXLE_CENTRE {
+        let &(_, published, quoted) = PUBLISHED.iter().find(|p| p.0 == id).unwrap();
+        let v = library.iter().find(|v| v.id == id).unwrap();
+        assert!(
+            v.sources.iter().any(|s| s.locator.contains(quoted)),
+            "{id}: no source quotes «{quoted}»"
+        );
+        if let Err(failure) = check_steering_axle_centre(v, published) {
+            failures.push(failure);
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// The check of the fourth reading follows the steering axle: a truck whose
+/// angle is asin(L / R) puts the centre of its steering axle on R, and one
+/// steered 0,01 rad more or less turns it inside R or more than the
+/// tolerance outside it.
+#[test]
+fn the_steering_axle_check_flags_a_turn_tighter_or_wider_than_the_radius() {
+    let mut v = builtin()
+        .into_iter()
+        .find(|v| v.id == "redevu-camion-2-ejes")
+        .unwrap();
+    let published = 12.0;
+    let exact = (v.wheelbase() / published).asin();
+    v.max_steer = (exact * 1e12).floor() / 1e12;
+    assert_eq!(check_steering_axle_centre(&v, published), Ok(()));
+    for offset in [0.01, -0.01] {
+        v.max_steer = exact + offset;
+        assert!(
+            check_steering_axle_centre(&v, published).is_err(),
+            "{offset}"
+        );
+    }
 }
 
 /// The Caterpillar 140 at full lock, wheels and frame on their stops: the

@@ -1,0 +1,11 @@
+# Furgón 6,35 m (3.1-IC): ficha de forma del modelo 3D. Vehículo de diseño:
+# la forma del furgón de techo alto IVECO Daily de la biblioteca, a las
+# medidas de su archivo. Solo cambia el color.
+base = "ficha-furgon-iveco-daily-42s-3520-2026"
+vehicles = ["es31ic-furgon"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [226, 228, 222]
+paint_note = "color de catálogo: blanco roto (vehículo de diseño, sin catálogo), en un tono suave"

@@ -1,0 +1,95 @@
+# IVECO Urbanway 18 m GNC (Cursor 9 GNC), bus urbano articulado de 3 ejes, de
+# la ficha técnica de IVECO France. Manda su radio entre bordillos («entre
+# trottoirs»), leído en el centro de la huella de la rueda delantera
+# exterior, que da el ángulo menor (ver la fuente de max_steer). La
+# articulación se mide a escala en los planos de implantación de la ficha.
+# La ficha no da el ángulo máximo de articulación: no se fija.
+id = "ficha-bus-iveco-urbanway-18-gnc"
+name = "IVECO Urbanway 18 m GNC (Francia)"
+class = "Bus articulado"
+# atan(5.355 / (sqrt(9.891² - 5.355²) - 2.087 / 2)) = 36.365535°
+max_steer = 0.634698324325
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.125
+width = 2.500
+height = { metres = 3.327, basis = "published", document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)", locator = "p. 1: «Hauteur (CNG3 / CNG4)» 3 300 / 3 327 mm", derived = "La ficha da 3,300 m con los depósitos CNG3 y 3,327 m con los CNG4: se toma la mayor (lado seguro)." }
+front_overhang = 2.720
+rear_overhang = 1.050
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.900
+
+[units.steer_axle]
+position = 2.720
+track = 2.087
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 8.075
+track = 1.870
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.630
+
+[[units]]
+length = 7.175
+width = 2.500
+height = { metres = 3.327, basis = "published", document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)", locator = "p. 1: «Hauteur (CNG3 / CNG4)» 3 300 / 3 327 mm", derived = "La ficha da 3,300 m con los depósitos CNG3 y 3,327 m con los CNG4: se toma la mayor (lado seguro)." }
+front_overhang = -0.850
+rear_overhang = 3.250
+corner_chamfer = 0.0
+towed_from_hitch = 4.775
+
+[units.rear_axle]
+position = 3.925
+track = 1.870
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.630
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "p. 1: «Longueur» 18 000 mm, «Largeur» 2 500 mm, «Empattement» 5 355 /6 675 mm, «Porte-à-faux avant / arrière» 2 720 / 3 250 mm y «Voie avant / arrière» 2 087 / 1 870 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["width", "wheelbase", "steer_axle.track"]
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "p. 1: «Longueur» 18 000 mm, «Empattement» 5 355 /6 675 mm y «Porte-à-faux avant / arrière» 2 720 / 3 250 mm; planos «Implantation 18 m 4p GNC» y «Implantation 18 m 3p GNC» (imágenes de 599 × 109 y 605 × 108 px), con el contorno del bus y la plataforma de la articulación"
+variant = { OtherMarket = "Francia" }
+fields = ["length", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La ficha no publica dónde está la articulación ni dónde terminan las carrocerías: se miden a escala, a lo largo, en los dos planos de implantación de la p. 1, con el frente a la derecha. Escala: el largo de la ficha, 18,000 m, que el contorno cubre en 595 px (33,06 px por metro); el plano no está a escala en el ancho (a esa escala mide 2,78 a 2,81 m), así que solo se toman medidas a lo largo. La plataforma de la articulación, el rectángulo gris entre las dos carrocerías, empieza 1,031 m detrás del eje medio (a 2,720 + 5,355 = 8,075 m del frente) y termina 2,786 m (3 puertas) y 2,816 m (4 puertas) detrás de él, con su centro a 1,908 y 1,923 m. La articulación, en el centro de la plataforma, se toma a 1,90 m del eje medio, redondeada hacia él: una articulación más cerca del eje medio cierra más la unidad trasera hacia el centro del giro (lado seguro). El eje medio no se mide en el plano: se ubica por la suma de las cotas de la ficha. Redondear 1,908 m a 1,90 m mueve la articulación menos de un píxel del plano, unos 3 cm, y la deja más cerca del eje medio que la del Heuliez GX 437 ELEC de la biblioteca, medida entre 1,995 y 2,011 m sobre las mismas batallas. La carrocería delantera se toma hasta 1,05 m detrás del eje medio y la trasera desde 2,75 m, que alargan las dos carrocerías (lado seguro). Unidad delantera: voladizo delantero 2,720 m (ficha) y trasero 1,05 m, 2,720 + 5,355 + 1,05 = 9,125 m. Unidad trasera: su eje queda a 6,675 − 1,90 = 4,775 m de la articulación; su carrocería empieza 2,75 − 1,90 = 0,85 m detrás de ella (voladizo delantero −0,85 m, medido desde el enganche) y su voladizo trasero es el de la ficha, 3,250 m: 4,775 − 0,85 + 3,250 = 7,175 m. 9,125 + 1,70 + 7,175 = 18,000 m, el largo de la ficha. La plataforma de 1,70 m queda cubierta por la envolvente de las caras de las dos carrocerías."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "p. 2, «ROUES ET PNEUMATIQUES»: «Pneumatique 275/70 R22.5, 148/145J» y «Pneus 275/70 R22.5 (avant 7500kg)»"
+variant = { OtherMarket = "Francia" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "p. 1: «Largeur» 2 500 mm y «Voie avant / arrière» 2 087 / 1 870 mm; p. 2: «PONT ARRIÈRE» «Portique inverse avec double réduction ZF AV 133 EP», «Pont milieu ZF AVN 132» y neumáticos 275/70 R22.5"
+variant = { OtherMarket = "Francia" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha da la vía trasera, 1,870 m, y no la del eje medio, ni dice si los ejes medio y trasero llevan ruedas dobles: se suponen dobles, la huella más ancha (lado seguro), y el eje medio toma la vía trasera. Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,500 − 1,870 = 0,630 m, con el borde exterior en el costado de la carrocería, en los dos ejes."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "p. 1: «Rayon de braquage entre trottoirs» 9 891 mm, «Rayon de braquage entre murs» 11 405 mm y «Rayon de braquage intérieur» 4 420 mm"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "La ficha da tres radios de giro: entre bordillos («entre trottoirs») 9,891 m, entre paredes («entre murs») 11,405 m e interior 4,420 m. No dice en qué punto del neumático mide el radio entre bordillos: se toma en el centro de la huella de la rueda delantera exterior, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, la lectura que gira más abierto (lado seguro). Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 9,891 m, L = 5,355 m (del eje delantero al eje medio) y t = 2,087 m, la vía delantera de la ficha: δ = atan(5,355 / (8,316 − 1,0435)) = 36,365535°. Con él, la esquina delantera exterior de la planta pasa a 11,741 m del centro de giro. El radio entre paredes lo traza el punto más exterior del frente, que es redondeado, y el radio interior lo mide: con el frente guiado sobre los 11,405 m entre paredes, el lado interior de la unidad trasera pasa por los 4,420 m publicados con su eje a 4,420 + 1,25 = 5,67 m del centro y el eje medio a √(5,67² − h² + d²) = 7,165 m, con h = 1,90 m y d = 4,775 m, las distancias de la articulación del archivo a los dos ejes; ahí la esquina viva pasaría a √(8,075² + 8,415²) = 11,663 m, 0,258 m por fuera. El punto más exterior del frente es, pues, el arco de unas esquinas delanteras redondeadas de radio ρ, con √((8,075 − ρ)² + (8,415 − ρ)²) + ρ = 11,405 m: ρ = 0,6228 m, que se toma de 0,63 m, redondeado hacia arriba (el lado que da el ángulo menor). Con este ángulo, ese punto pasa a 11,480 m, por fuera del radio entre paredes: manda el radio entre bordillos, que da el ángulo menor (del radio entre paredes, leído en ese frente, saldrían 36,757°, y en la esquina viva, 38,204°). A giro máximo, con el ángulo menor, el lado interior de la unidad trasera pasa a 4,555 m, por fuera del radio interior publicado; con el frente guiado sobre los 11,405 m, pasaría a 4,425 m, en los 4,420 m publicados salvo el redondeo de ρ."
+
+[[sources]]
+document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 17.9.1996) · Reglamento de Ejecución (UE) 2021/535 de la Comisión, de 31 de marzo de 2021 (DO L 117 de 6.4.2021) · Reglamento n.º 107 de la CEPE [2018/237] (DO L 52 de 23.2.2018) · IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · Urbanway, p. 2, «CARROSSERIE ET EQUIPEMENTS EXTERIEURS»: «Type véhicule M3 Class 1 (homologation Européenne)»"
+variant = { OtherMarket = "Francia" }
+fields = ["max_steer"]
+derived = "Comprobación del anillo legal de la UE, que todo autobús homologado en ella respeta, un articulado con sus dos secciones; la ficha declara un vehículo M3 de clase I con homologación europea. Con este ángulo, el punto más exterior del frente pasa a 11,480 m (la esquina viva de la planta, a 11,741 m), dentro del radio exterior de 12,50 m, y con él guiado sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m: el lado interior de la unidad trasera pasa a 6,180 m (con la esquina viva guiada, a 5,790 m). El anillo no cambia la lectura de la ficha ni la articulación medida."
+
+[[sources]]
+document = "IVECO France · Urbanway, fiche technique «18 m - AUTOBUS - CURSOR 9 GNC - EURO VI/E2 - GSR» (DTFRBG8L0123)"
+locator = "pp. 1 y 2: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Francia" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."

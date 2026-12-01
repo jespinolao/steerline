@@ -75,8 +75,44 @@ fn norma_3_1_ic_is_its_table_4_3() {
     assert!(close(table_friction(Standard::Es31Ic, 45.0).0, 0.173));
 }
 
+/// Francia no publica una tabla de fricción lateral: la de Steerline sale de
+/// los radios mínimos del umbral *confort* del Sétra 2006 (p. 16), por
+/// velocidad y peralte, con f = v² / (127 · R) − e. Por velocidad, la menor f
+/// de las cinco filas de peralte, redondeada hacia abajo a la milésima.
+#[test]
+fn setra_2006_is_derived_from_its_comfort_radii() {
+    let speeds = [50.0, 70.0, 90.0, 110.0, 130.0];
+    let radii: [(f64, [f64; 5]); 5] = [
+        (-0.025, [112.0, 286.0, 580.0, 1024.0, 1662.0]),
+        (0.0, [98.0, 242.0, 473.0, 808.0, 1267.0]),
+        (0.025, [87.0, 209.0, 399.0, 666.0, 1023.0]),
+        (0.05, [78.0, 184.0, 345.0, 567.0, 858.0]),
+        (0.07, [73.0, 168.0, 311.0, 507.0, 760.0]),
+    ];
+    let table = Standard::FrSetra2006.table();
+    assert_eq!(table.len(), speeds.len());
+    for (i, &v) in speeds.iter().enumerate() {
+        let least = radii
+            .iter()
+            .map(|(e, r)| v * v / (127.0 * r[i]) - e)
+            .fold(f64::INFINITY, f64::min);
+        assert_eq!(table[i], (v, (least * 1000.0).floor() / 1000.0), "{v} km/h");
+    }
+    assert_eq!(
+        table,
+        &[
+            (50.0, 0.199),
+            (70.0, 0.159),
+            (90.0, 0.134),
+            (110.0, 0.117),
+            (130.0, 0.105)
+        ]
+    );
+}
+
 #[test]
 fn below_its_table_the_first_row_rules() {
+    assert_eq!(table_friction(Standard::FrSetra2006, 30.0), (0.199, false));
     assert_eq!(table_friction(Standard::Es31Ic, 5.0), (0.180, false));
     assert_eq!(table_friction(Standard::Aashto, 10.0), (0.40, false));
     assert_eq!(table_friction(Standard::Mop, 5.0), (0.310, false));
@@ -86,6 +122,7 @@ fn below_its_table_the_first_row_rules() {
 fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::Aashto, 150.0), (0.08, true));
     assert_eq!(table_friction(Standard::Es31Ic, 141.0), (0.069, true));
+    assert_eq!(table_friction(Standard::FrSetra2006, 140.0), (0.105, true));
     assert_eq!(table_friction(Standard::Mop, 120.0), (0.105, true));
 }
 

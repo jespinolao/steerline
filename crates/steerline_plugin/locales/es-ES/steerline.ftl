@@ -180,9 +180,11 @@ standard =
     .mop = MOP (Chile)
     .aashto = AASHTO (EE. UU.)
     .es-3-1-ic = Norma 3.1-IC (España)
+    .fr-setra-2006 = Sétra 2006, confort (Francia)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
+    .fr-setra-2006-short = Sétra 2006
 
 ## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
 
@@ -237,6 +239,7 @@ category =
     .red-urban = Chile — RED Urbano
     .aashto = AASHTO
     .dg2018 = DG-2018
+    .es-3-1-ic = España — 3.1-IC
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta
@@ -656,6 +659,7 @@ custom =
     .articulated-steer-angle = Ángulo cinemático del eje delantero en articulación central (°)
     .front-wheel-steer = Ángulo máximo de las ruedas delanteras en su bastidor (°)
     .max-articulation = Ángulo máximo de articulación (°)
+    .field-label = { $label }:
     .unit-label = Unidad { $unit }: { $label }
     .unit-prefix = Unidad { $unit }:
     .reserved-id = El id «{ $id }» no sirve: Windows reserva ese nombre para un dispositivo.
@@ -725,6 +729,7 @@ engine =
     .no-counter-phase = Esta unidad carece de dirección trasera en contrafase.
     .no-manual = Esta unidad carece de mando manual del eje trasero.
     .at-line = línea { $line }: { $what }
+    .prefixed = { $subject }: { $detail }
     .missing-field = falta el campo «{ $field }»
     .duplicate-key = el campo «{ $field }» está repetido
     .not-a-number-value = un valor no es del tipo esperado: debe ser un número

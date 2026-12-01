@@ -13,7 +13,7 @@ Steerline is a native swept-path plugin for Open CAD Studio (OCS). It draws the 
   - the 3D models, built from the shape sheets in `models3d/*.toml`.
 - **`crates/steerline_plugin`** holds:
   - the OCS commands, dialogs and ribbon;
-  - the interface text, in `locales/es-ES/steerline.ftl` and `locales/en-US/steerline.ftl`.
+  - the interface text, in four catalogs: `locales/es-ES/steerline.ftl`, the original, and its translations `locales/en-US/steerline.ftl`, `locales/fr-FR/steerline.ftl` and `locales/de-DE/steerline.ftl`.
 - **Versions:**
   - the plugin is built for OCS 2026.48, plugin API 33;
   - `plugin.toml` holds the plugin id, `cl.steerline`, and its `api_version`;
@@ -45,7 +45,13 @@ cargo test --workspace
 - **Photos.** The one exception to photos: a measurement on an image the maker itself published (in its brochure, press kit, sheet or site) is a derived value, whose `derived` names the image, the known dimension used as scale and the rounding to the safe side. A third party's photo does not count.
 - **Nothing invented.** Never invent a value.
 - **The safe side.** Never make a footprint or a height smaller than the real one. Between two possible values, take the larger, or the smaller steering angle.
+- **Rounded fronts.** A wall-to-wall diameter, a radius of the outer front corner and the ring's 12,50 m are traced by the real bus's outermost front point, which a rounded front puts inside the plan's square corner: the square corner on such a figure turns tighter than the bus. When the maker's own figures (a second circle, a ring width, an inner radius) or its own plan drawing give the radius ρ of the front corners, take it as a derived value, rounded up to the centimetre, and put the corners' arc on the figure: δ = atan(L / (√((R − ρ)² − (L + a − ρ)²) − w / 2 + ρ)). Then list the vehicle in `FRONT_CORNERS` in `tests/common/front_corners.rs`, with ρ and how a source locator quotes the figure it comes from. Without such figures, keep the square corner (ρ = 0), and say in `derived`, in degrees, how much smaller the real angle may be. ρ only places that point: the swept outline keeps its square corners.
 - **Heights.** A manufacturer's vehicle takes its height from its own sheet: `basis = "published"`, with the sheet's page or table in `locator`.
+- **The EU legal ring.** A maker's bus homologated in the EU turns within an outer radius of 12,50 m and an inner radius of 5,30 m (Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII; UN Regulation No 107, Annex 11, §3.4). The ring caps the safe side of the turn:
+  - if the safe-side reading of an ambiguous published diameter puts the outermost front point (see «Rounded fronts») beyond 12,50 m, cap the turn so that point passes on 12,50 m, the smaller angle (reading the diameter at the body gives a larger one), and say so in `derived`;
+  - the ring never moves a dimension: a value measured on the maker's drawing, such as an articulation, stays at its measurement rounded to the safe side.
+
+  Such a bus goes in `EU_TYPE_APPROVED` in `tests/eu_ring.rs`, which checks the ring. If its model comes inside 5,30 m only because of a measured value (guided on 12,50 m by a square corner where ρ is not known, the model turns tighter than the real bus's rounded front), it also goes in `MEASURED_INSIDE`, which checks only the outer circle; say so in `derived`. The design vehicles of the standards are exempt.
 
 To run the library's checks on one file, given by a path from the repository root or a full path:
 
@@ -63,11 +69,13 @@ Paths below are inside `crates/steerline_engine/`, except those that start with 
    - `SPECIAL_FILES`, for machinery and other special vehicles.
 
    The arrays have a fixed length: raise it by one.
-2. **The English name.** Add it to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`. The Spanish name is the file's `name`. A market that the `market` message of that file does not have yet needs its English name there too.
+2. **The English, French and German names.** Add them to the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl` and `de-DE/steerline.ftl`. They translate the file's `name`, which is the Spanish one: the make and model stay as they are, English writes decimals with a point, and French and German with a comma. A market that the `market` message of those files does not have yet needs its name there too.
 3. **The published turning radius.** Add it to `PUBLISHED` in `tests/published_radius.rs`, quoted as the vehicle's `locator` quotes it. Then add it to the list that matches how the sheet measures its radius:
-   - `WALL`, when the wall-to-wall diameter governs: the angle calculated from it is the smaller one;
-   - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outer front corner must pass on it or outside it;
+   - `WALL`, when the wall-to-wall diameter, or a radius of the outer front corner, governs: the outermost front point (see «Rounded fronts») passes on it, and the angle calculated from it is the smaller one;
+   - `CLEARANCE`, when the sheet also gives a wall-to-wall (clearance) diameter that does not govern: the outermost front point must pass on it or outside it;
    - `AT_TYRE_CENTRE`, when the radius is measured at the centre of the outer front tyre's contact (ISO 7457, SAE J695, the Japanese type test), or the sheet does not say where on the tyre, as most kerb-to-kerb and turning-radius figures. Only a sheet that says it measures at the tyre's outer edge, and the design vehicles of the standards, stay out of it.
+   - `AT_STEER_AXLE_CENTRE`, when the document says the radius is measured at the centre of the steering axle, as Spain's *Guía de nudos viarios* does for its design vehicles: the angle is asin(L / R), and the test `the_centre_of_the_steering_axle_turns_on_the_published_radius` puts that centre on R.
+   - `RING_CAP`, for a bus homologated in the EU whose turn the legal ring caps (see «Vehicle data»): its outermost front point passes on R = 12,50 m, and the published diameter, read at the body, passes inside it.
 
    If the radius test fails, check the source and the list first. Change `max_steer` only to correct its own calculation, never to make the test pass.
 4. **The drawings.**
@@ -84,7 +92,7 @@ For example, registering a copy of a car under a new id, and changing nothing el
 - in `src/side_view.rs`: `every_library_vehicle_has_drawable_geometry_in_metres`, `the_manufacturer_models_have_their_own_side_view`, `the_single_unit_manufacturer_views_preserve_dimensions_axles_and_vector_detail` and `the_library_side_views_come_from_their_3d_models`;
 - `builtin_ids_are_unique_and_none_is_dropped`, in `tests/library.rs`;
 - `every_builtin_has_its_published_radius_checked`, in `tests/published_radius.rs`;
-- `every_included_vehicle_has_its_english_name`, in `crates/steerline_plugin/src/names.rs`.
+- `every_included_vehicle_has_its_name_in_every_language`, in `crates/steerline_plugin/src/names.rs`.
 
 Each failure names what is missing. Fill it in from the vehicle's sources; never copy a value from a test's output.
 
@@ -106,9 +114,10 @@ Development tools, not part of the plugin. The Python renderers need Python 3 wi
 
 ## Interface text
 
-- **Both languages.** Every string the user sees lives in both `.ftl` files, with the same message ids. Tests check the parity, and flag any user text left in the code.
+- **The four catalogs.** Every string the user sees lives in the four `.ftl` files (`es-ES`, `en-US`, `fr-FR` and `de-DE`), with the same message ids, attributes and values. The vehicle and market names are only in `en-US`, `fr-FR` and `de-DE`: Spanish reads them from the vehicle files. Tests check the parity, and flag any user text left in the code.
 - **Short text only.** The interface shows short prompts, errors, labels, option names and the commands list (the «Comandos» dialog). It shows no explanatory messages, notes or summaries.
-- **Decimals.** Spanish text writes decimals with a comma.
+- **Decimals.** Spanish, French and German text write decimals with a comma; English, with a point.
+- **Terminology.** French follows the Cerema and Sétra guides (épure de giration, empattement, porte-à-faux, rayon de braquage, dévers, frottement transversal). German follows the FGSV glossary BBSV 2020 (Schleppkurve, Hüllkurve, Spurkreis, Hüllkreis, Radstand, Überhang, Spurweite, Lenkeinschlag, Querneigung, Seitenreibungsbeiwert); Wendekreis is the outer diameter at full lock, never a radius or the circle of a turn (Kurvenkreis).
 - **Untranslated.** Command names (`STLN …`), layer names (`STEERLINE-…`) and source citations are not translated.
 
 ## Repository rules

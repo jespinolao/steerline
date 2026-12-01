@@ -32,6 +32,8 @@ Ejecute `STLN BIBLIOTECA` para listar los perfiles y `STLN BIBLIOTECA <id>` para
 | Bus | Fuso Rosa SWB Deluxe · 22 plazas | Australia | 6,99 | 3,995 | 205/85R16LT | 12,6 m · diámetro entre bordillos | Fuso Australia, ficha técnica del Rosa SWB Deluxe |
 | Bus | Fuso Rosa LWB Standard · batalla 4,55 m | Australia | 7,73 | 4,55 | 205/85R16LT | 14,2 m · diámetro entre bordillos | Fuso Australia, ficha técnica del Rosa LWB Standard |
 
+Los buses urbanos homologados en la UE, de Irizar, Mercedes-Benz, IVECO, Heuliez, Bluebus y Volvo, tienen su documento: [fuentes-buses-ue.md](fuentes-buses-ue.md).
+
 ## Interpretación de las fichas
 
 - Los ángulos son equivalentes cinemáticos derivados a partir del giro publicado. Ninguna de estas fichas dice en qué punto del neumático mide su radio de rueda o su diámetro entre bordillos (el radio es la mitad), así que ese radio se pone en el centro de la huella del neumático delantero exterior, a vía / 2 del eje del vehículo: ahí lo miden ISO 7457, SAE J695 y el ensayo japonés, y es la lectura que gira más abierto. Así el modelo puede girar más abierto que la ficha, nunca más cerrado. Las cifras europeas de Toyota repiten las de su catálogo japonés, medidas en ese punto (GT86 5,4 m, Land Cruiser 250 6,0 m, Prius 5,1 m), y el diámetro entre bordillos australiano del Hino 300 de cabina ancha, 11,4 m, es el doble de su radio japonés de 5,7 m. SAE distingue ambas mediciones del giro entre muros (SAE J695, *Turning Ability and Off-Tracking – Motor Vehicles*, revisión de enero de 2024).

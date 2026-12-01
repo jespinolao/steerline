@@ -1085,12 +1085,6 @@ mod tests {
         }
     }
 
-    /// El nombre de la biblioteca en una versión publicada para Windows. El
-    /// administrador de complementos de OCS busca el sufijo
-    /// `<sistema>-<arquitectura>.<extensión>` y la deja con ese nombre en la
-    /// carpeta del complemento.
-    const RELEASE_LIBRARY: &str = "cl.steerline-windows-x86_64.dll";
-
     /// La única línea de `script` que contiene `needle`, y su posición.
     fn only_line<'a>(name: &str, script: &'a str, needle: &str) -> (usize, &'a str) {
         let mut found = script
@@ -1111,12 +1105,17 @@ mod tests {
     /// el administrador de complementos, y al revés.
     #[test]
     fn the_installers_use_the_release_library_name_and_clear_only_their_folder() {
-        let release = include_str!("../../../.github/workflows/release.yml");
-        assert!(release.contains(RELEASE_LIBRARY));
-
         let windows = String::from_utf8_lossy(include_bytes!("../../../tools/instalar.ps1"));
         let ps1 = "instalar.ps1";
-        only_line(ps1, &windows, &format!("$nombre = '{RELEASE_LIBRARY}'"));
+        // Los nombres de `platform_suffix` y `external_lib_ext` de OCS, con la
+        // arquitectura del compilador que hizo la biblioteca.
+        for piece in [
+            "$nombre = \"cl.steerline-windows-$arquitectura.dll\"",
+            "$anfitrion -like 'host: aarch64-*'",
+            "{ 'aarch64' } else { 'x86_64' }",
+        ] {
+            only_line(ps1, &windows, piece);
+        }
         let (listed, listing) = only_line(
             ps1,
             &windows,
@@ -1159,6 +1158,72 @@ mod tests {
         let (copied, copy) = only_line(sh, unix, "cp -f \"$raiz/target/release/$biblioteca\"");
         assert!(copy.contains("\"$destino/$nombre\""), "{copy}");
         assert!(listed < copied, "{sh}: quita las otras antes de copiar");
+    }
+
+    /// Una versión publicada trae una biblioteca para cada plataforma que
+    /// conoce el administrador de complementos de OCS (`platform_suffix` y
+    /// `external_lib_ext`): Windows, Linux y macOS, en x86_64 y en aarch64.
+    /// Sin la de su plataforma, OCS tomaría cualquiera con la extensión de su
+    /// sistema, la de otra arquitectura. Cada entrada de la matriz de
+    /// `release.yml` compila un objetivo y da a su biblioteca el nombre del
+    /// sistema y la arquitectura de ese objetivo, y la carga con ese nombre
+    /// (`tests/release_library.rs`). La publicación sube cada biblioteca por
+    /// su ruta, en la carpeta de su artefacto, y los avisos de terceros
+    /// comprueban los crates que enlaza cada objetivo.
+    #[test]
+    fn the_release_has_a_library_for_every_platform_of_ocs() {
+        let release = include_str!("../../../.github/workflows/release.yml");
+        let entries: Vec<(&str, &str, &str)> = release
+            .split("- runner: ")
+            .skip(1)
+            .map(|entry| {
+                let value = |key: &str| {
+                    entry
+                        .lines()
+                        .find_map(|line| line.trim().strip_prefix(key))
+                        .unwrap_or_else(|| panic!("release.yml: falta «{key}» en {entry}"))
+                };
+                (value("target: "), value("library: "), value("asset: "))
+            })
+            .collect();
+        assert_eq!(entries.len(), 6, "{entries:?}");
+        let notices = include_str!("../../../tools/avisos_terceros.py");
+        let mut assets = Vec::new();
+        for (target, library, asset) in entries {
+            let arch = target.split('-').next().unwrap();
+            let (os, extension, built) = if target.ends_with("-windows-msvc") {
+                ("windows", "dll", "steerline_plugin.dll")
+            } else if target.ends_with("-linux-gnu") {
+                ("linux", "so", "libsteerline_plugin.so")
+            } else if target.ends_with("-apple-darwin") {
+                ("macos", "dylib", "libsteerline_plugin.dylib")
+            } else {
+                panic!("release.yml: {target}")
+            };
+            assert_eq!(
+                asset,
+                format!("cl.steerline-{os}-{arch}.{extension}"),
+                "{target}"
+            );
+            assert_eq!(library, built, "{target}");
+            assert!(notices.contains(&format!("\"{target}\",")), "{target}");
+            only_line("release.yml", release, &format!("dist/{asset}/{asset}"));
+            assets.push(asset);
+        }
+        for (os, extension) in [("windows", "dll"), ("linux", "so"), ("macos", "dylib")] {
+            for arch in ["x86_64", "aarch64"] {
+                let name = format!("cl.steerline-{os}-{arch}.{extension}");
+                assert!(assets.contains(&name.as_str()), "release.yml: falta {name}");
+            }
+        }
+        // Cada artefacto queda en su carpeta: uno con otro nombre no puede
+        // reemplazar una biblioteca.
+        only_line("release.yml", release, "merge-multiple: false");
+        only_line(
+            "release.yml",
+            release,
+            "--test release_library -- --ignored",
+        );
     }
 
     /// Si el instalador de Windows no puede quitar una instalación anterior,
@@ -2896,8 +2961,8 @@ mod tests {
     }
 
     /// Cada cuadro escribe sus decimales con el separador del idioma: coma
-    /// en castellano y punto en inglés. La casilla numérica de OCS los
-    /// escribe siempre con punto (y lee solo el punto), así que ninguna
+    /// en castellano, francés y alemán, y punto en inglés. La casilla numérica de
+    /// OCS los escribe siempre con punto (y lee solo el punto), así que ninguna
     /// casilla numérica trae un decimal: los números van en casillas de
     /// texto que Steerline escribe y lee.
     #[test]
@@ -3058,7 +3123,7 @@ mod tests {
 
         for language in Language::ALL {
             let (separator, other) = match language {
-                Language::Spanish => (',', '.'),
+                Language::Spanish | Language::French | Language::German => (',', '.'),
                 Language::English => ('.', ','),
             };
             for (name, def) in speaking(language, dialogs) {
@@ -3170,9 +3235,9 @@ mod tests {
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
     /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
     /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés y se vuelve al castellano:
-    /// cada vez, Steerline muestra todo en el idioma nuevo, como en su
-    /// catálogo, la cinta y los cuadros incluidos.
+    /// empieza en castellano, se cambia a inglés, luego a francés y a alemán,
+    /// y se vuelve al castellano: cada vez, Steerline muestra todo en el
+    /// idioma nuevo, como en su catálogo, la cinta y los cuadros incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3180,6 +3245,8 @@ mod tests {
             for (tag, language) in [
                 ("es-ES", Language::Spanish),
                 ("en-US", Language::English),
+                ("fr-FR", Language::French),
+                ("de-DE", Language::German),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3205,11 +3272,7 @@ mod tests {
                 )
             })
         };
-        let other = match language {
-            Language::Spanish => Language::English,
-            Language::English => Language::Spanish,
-        };
-        let (expected, other) = (catalog(language), catalog(other));
+        let expected = catalog(language);
         let tag = language.tag();
         assert_eq!(started.manifest, expected.manifest, "{tag}: el manifiesto");
         assert_eq!(started.ribbon, expected.ribbon, "{tag}: la cinta");
@@ -3220,13 +3283,21 @@ mod tests {
             assert_eq!(dialog.title, expected.title, "{tag}: un cuadro");
             assert!(dialog == expected, "{tag}: el cuadro {}", dialog.title);
         }
-        // Los dos catálogos difieren en cada parte: nada queda en el otro.
-        assert_ne!(started.manifest, other.manifest);
-        assert_ne!(started.ribbon, other.ribbon);
-        assert_ne!(started.errors, other.errors);
-        assert_ne!(started.prompts, other.prompts);
-        for (dialog, other) in started.dialogs.iter().zip(&other.dialogs) {
-            assert_ne!(dialog.title, other.title);
+        // Cada catálogo difiere de los otros en cada parte: nada queda en
+        // otro idioma.
+        for other in Language::ALL {
+            if other == language {
+                continue;
+            }
+            let pair = format!("{tag} / {}", other.tag());
+            let other = catalog(other);
+            assert_ne!(started.manifest, other.manifest, "{pair}");
+            assert_ne!(started.ribbon, other.ribbon, "{pair}");
+            assert_ne!(started.errors, other.errors, "{pair}");
+            assert_ne!(started.prompts, other.prompts, "{pair}");
+            for (dialog, other) in started.dialogs.iter().zip(&other.dialogs) {
+                assert_ne!(dialog.title, other.title, "{pair}");
+            }
         }
         let groups: Vec<_> = module.ribbon_groups().iter().map(|g| g.title).collect();
         let (want, settings) = match language {
@@ -3235,6 +3306,14 @@ mod tests {
                 "Configuración de Steerline",
             ),
             Language::English => (["Vehicle", "Path", "Settings"], "Steerline settings"),
+            Language::French => (
+                ["Véhicule", "Trajectoire", "Paramètres"],
+                "Paramètres de Steerline",
+            ),
+            Language::German => (
+                ["Fahrzeug", "Schleppkurve", "Einstellungen"],
+                "Steerline-Einstellungen",
+            ),
         };
         assert_eq!(groups, want);
         assert_eq!(started.dialogs[0].title, settings);

@@ -3213,23 +3213,23 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// hoy 134 veces en los 16 vehículos con cascos de regiones. El tope deja
+    /// hoy 143 veces en los 19 vehículos con cascos de regiones. El tope deja
     /// lugar para fichas nuevas, no para que corra en cada celda (hay miles).
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 16);
+        assert_eq!(vehicles.len(), 19);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();
         }
         let cuts = EXACT.with(|e| *e.borrow());
-        eprintln!("cortes exactos en los 16 vehículos pesados: {cuts}");
+        eprintln!("cortes exactos en los 19 vehículos pesados: {cuts}");
         assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
     }
 
-    /// Los modelos de los 16 vehículos con cascos de regiones se arman en
-    /// menos de 1 s (hoy, unos 0,5 s con la máquina ocupada).
+    /// Los modelos de los 19 vehículos con cascos de regiones se arman en
+    /// menos de 1 s (hoy, unos 0,8 s con la máquina ocupada).
     #[test]
     #[ignore = "tiempo: correr en release con --ignored"]
     fn heavy_models_build_fast() {
@@ -3242,7 +3242,7 @@ mod tests {
             }
             best = best.min(t.elapsed());
         }
-        eprintln!("modelos de los 16 vehículos pesados: {best:?}");
+        eprintln!("modelos de los 19 vehículos pesados: {best:?}");
         assert!(best < std::time::Duration::from_secs(1), "{best:?}");
     }
 

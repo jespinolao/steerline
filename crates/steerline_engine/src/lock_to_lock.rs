@@ -12,7 +12,7 @@
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
 //!   camiones, buses y carros de bomberos. Los vehículos de diseño de las
-//!   normas (AASHTO, REDEVU, DG-2018) toman el de la norma.
+//!   normas (AASHTO, REDEVU, DG-2018, 3.1-IC) toman el de la norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
@@ -133,7 +133,7 @@ const CAT_745: LockToLock = LockToLock {
 /// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
 /// el de la norma (su clase, como «automóvil» o «semirremolque», podría
 /// darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 19] = [
+const BY_ID: [(&str, LockToLock); 26] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
     ("aashto-su-12", STANDARD),
@@ -153,6 +153,13 @@ const BY_ID: [(&str, LockToLock); 19] = [
     ("redevu-bus-interurbano", STANDARD),
     ("redevu-camion-2-ejes", STANDARD),
     ("redevu-tracto-semirremolque", STANDARD),
+    ("es31ic-turismo", STANDARD),
+    ("es31ic-furgon", STANDARD),
+    ("es31ic-autobus-rigido", STANDARD),
+    ("es31ic-autobus-articulado", STANDARD),
+    ("es31ic-camion-ligero", STANDARD),
+    ("es31ic-vehiculo-articulado", STANDARD),
+    ("es31ic-tren-de-carretera", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de
@@ -180,6 +187,7 @@ const TRACTORS: &[&str] = &[
 ];
 const BUSES: &[&str] = &[
     "Bus",
+    "Bus articulado",
     "bus interurbano",
     "A",
     "A1",

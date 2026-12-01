@@ -1,6 +1,6 @@
 [package]
 name = "steerline_plugin"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.99"
 description = "Steerline: trayectorias de giro de vehículos dentro de Open CAD Studio."
@@ -28,3 +28,6 @@ rust-embed = { version = "8", features = ["debug-embed"] }
 
 [dev-dependencies]
 fluent-syntax = "0.12"
+# Abre la biblioteca publicada como el ejecutor de OCS (tests/release_library.rs).
+# Es la misma versión que ya enlaza ocs_plugin_api.
+libloading = "0.9"

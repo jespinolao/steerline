@@ -219,14 +219,14 @@ mod tests {
     /// Los comandos van en una columna y lo que hace cada uno en la de al
     /// lado, a la misma altura, como en la ayuda de antes. Quedan alineadas
     /// mientras ninguna línea se parta: cada una cabe en el ancho del cuadro,
-    /// en los dos idiomas. Con la letra de Windows a 12 px, los comandos
+    /// en cada idioma. Con la letra de Windows a 12 px, los comandos
     /// ocupan 175 px y la línea más larga (80 caracteres a lo sumo) unos 400,
     /// de los cerca de 670 útiles.
     #[test]
     fn the_commands_and_what_they_do_stand_in_two_aligned_columns() {
         use crate::i18n::{speaking, Language};
         let open = || CommandsDialog::default().modal_dialog().unwrap();
-        for def in [open(), speaking(Language::English, open)] {
+        for def in Language::ALL.map(|language| speaking(language, open)) {
             assert_eq!(def.width, Some(720.0));
             let listed = listed_commands(&def);
             assert_eq!(listed.len(), crate::commands::help().len());

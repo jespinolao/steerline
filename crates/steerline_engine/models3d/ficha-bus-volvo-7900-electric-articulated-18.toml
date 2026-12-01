@@ -1,0 +1,13 @@
+# Volvo 7900 Electric Articulated de 18,0 m: ficha de forma del modelo 3D. La
+# forma del bus articulado urbano de piso bajo de la biblioteca, en dos
+# unidades unidas por un fuelle, a las medidas de cada unidad de su archivo.
+# Cambian los colores.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["ficha-bus-volvo-7900-electric-articulated-18"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [178, 204, 206]
+paint_note = "color de catálogo del modelo: verde agua con la banda de ventanas y el techo gris oscuro, en tonos suaves"
+livery = [196, 216, 218]

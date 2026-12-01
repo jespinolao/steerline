@@ -43,14 +43,14 @@ Un vehículo toma el valor de su clase solo si cabe en ella como la definen las 
 | Camiones rígidos | Camión, camión de 2 ejes, camión de 3 ejes | solo | de 8,300 a 12,600 m | VT0050, VT0051 y VT0052, de 8,3, 11,5 y 12,6 m | 6 s |
 | Camiones con remolque | Camión, camión de 2 ejes, camión de 3 ejes | con remolques | de 22,236 a 23,150 m | VT0061, VT0070, VT0062 y VT0063, de 22,236, 22,35, 23,046 y 23,15 m | 6 s |
 | Camiones con semirremolque | Tractocamión, Tracto con cama baja, semirremolque, T2S1, T3S3 | con remolques: las láminas no traen un tracto solo | de 17,900 a 19,380 m | VT0053, VT0071 y VT0060, de 17,9, 17,93 y 19,38 m | 6 s |
-| Buses rígidos | Bus, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0102, bus de 11,3 m, a VT0109, interurbano de 14,5 m | 6 s |
-| Bus articulado | Bus, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0110 | 6 s |
+| Buses rígidos | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0102, bus de 11,3 m, a VT0109, interurbano de 14,5 m | 6 s |
+| Bus articulado | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0110 | 6 s |
 | Carros de bomberos | Carro escala telescópica, Carro bomba forestal | solo | de 9,050 a 10,700 m | VT0032, VT0030 y VT0031, de 9,05, 9,25 y 10,7 m | 6 s |
 
 Con su clase toman el valor estos vehículos de la biblioteca:
 
 - 4 s: los 7 automóviles Toyota, el Camry, los 4 SUV y el IVECO Daily 42S de batalla 3,52 m (6,118 m);
-- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m) y Mercedes-Benz O 500 U (11,787 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
+- 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m), Irizar ie bus 12 m (12,16 m), IVECO Urbanway 12 m GNC (12,09 m), Heuliez GX 337 ELEC (12,05 m) y Bluebus 12 m (12,068 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m), Irizar ie tram 18 m (18,73 m), IVECO Urbanway 18 m GNC (18,00 m), Heuliez GX 437 ELEC (17,96 m) y Volvo 7900 Electric Articulated de 18,0 m (17,952 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
 
 Las láminas no traen un doble semirremolque, así que esa clase no tiene valor; en la biblioteca solo la usa el WB-20D de AASHTO, que toma la norma.
 
@@ -72,7 +72,7 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
-Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018 y los 8 de REDEVU) toman la norma, 6 s. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
+Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018, los 8 de REDEVU y los 7 de la Norma 3.1-IC española) toman la norma, 6 s. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
 
 ### Sin un valor publicado
 

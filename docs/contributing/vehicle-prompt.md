@@ -19,7 +19,7 @@ Never guess. A value that the sheet does not give, and that cannot be calculated
 ### What to give back
 
 1. The vehicle file, `<id>.toml`, in a single TOML block.
-2. The vehicle's English name, as a line for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, which keeps its ids in alphabetical order: `    .<id> = <English name>`. English names write decimals with a point. If the sheet's market is not yet in the `market` message of the same file, add a line for it too: `    .<market in lower case, without accents, words joined by hyphens> = <English name>`.
+2. The vehicle's names in English, French and German, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl` and `de-DE/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English names write decimals with a point; French and German names, with a comma. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
 3. **Missing or uncertain**: each value you could not find or calculate, and each value you are unsure of, with the reason.
 4. If the sheet gives the time the steering wheel takes to turn from lock to lock, that time and where the sheet gives it. It is not part of the file.
 
@@ -81,6 +81,7 @@ The kind word of the `id` and the `class` must be ones the library has:
 |---|---|
 | `auto` | `Automóvil`, `Sedán`, `SUV`, `Pickup`, `Motocicleta`, `Triciclo de reparto` |
 | `bus` | `Bus` |
+| `bus-articulado` | `Bus articulado` |
 | `camion` | `Camión`, `Furgón`, `Ambulancia`, `Carro escala telescópica`, `Carro bomba forestal`, `Camión minero`, `Camión articulado`, `Cargador frontal`, `Cargador subterráneo LHD`, `Motoniveladora`, `Excavadora sobre orugas`, `Retroexcavadora`, `Minicargador`, `Manipulador telescópico`, `Grúa móvil`, `Grúa horquilla`, `Portacontenedores reach stacker`, `Rodillo compactador`, `Barredora compacta` |
 | `semirremolque` | `Tractocamión`, `Tracto con cama baja` |
 
@@ -90,15 +91,28 @@ Trailers, articulated frames, twin steering axles, steering rear axles and track
 
 ### The steering angle
 
-Sheets publish the turning circle in one of three ways. Find which one the sheet uses and calculate `max_steer` with its formula, where L is the wheelbase and R the published radius (half of a published diameter). Most sheets do not say where on the tyre they measure it: then use the first row, and list the radius under **Missing or uncertain**. In `derived`, write the formula, the values and the result, giving the result in degrees too; the field itself is in radians.
+Documents publish the turning circle in one of four ways. Find which one the document uses and calculate `max_steer` with its formula, where L is the wheelbase (to the centre of a rear group) and R the published radius (half of a published diameter). Most sheets do not say where on the tyre they measure it: then use the first row, and list the radius under **Missing or uncertain**. In `derived`, write the formula, the values and the result, giving the result in degrees too; the field itself is in radians.
 
 | Published as | Where R is measured | Formula |
 |---|---|---|
 | Kerb-to-kerb (curb-to-curb), turning circle or turning radius, SAE or ISO 7457, unless the sheet says otherwise | The centre of the outer front tyre's contact | δ = atan(L / (√(R² − L²) − t / 2)), with t = front track |
 | A radius the sheet says is measured at the tyre's outer edge | The outer edge of the outer front tyre | δ = atan(L / (√(R² − L²) − d)), with d = (front track + front tyre width) / 2 |
-| Wall-to-wall | The outer front corner of the body | δ = atan(L / (√(R² − (L + a)²) − w / 2)), with a = front overhang and w = width |
+| Wall-to-wall, or a radius of the outer front corner | The outermost front point of the body: the arc of its front corners, of radius ρ, when the maker's own figures or plan drawing give it; else the square corner (ρ = 0) | δ = atan(L / (√((R − ρ)² − (L + a − ρ)²) − w / 2 + ρ)), with a = front overhang and w = width |
+| A radius the document says is measured at the centre of the steering axle, as the minimum radius of a standard's design vehicle «referred to the centre of the steering axle» | The centre of the front (steering) axle | δ = asin(L / R) |
 
-The first row is where ISO 7457, SAE J695 and the Japanese type test measure the radius, and the reading that turns widest; the second turns half a tyre tighter, so use it only when the sheet says so. If the sheet gives both a kerb-to-kerb and a wall-to-wall figure, calculate the angle with each and keep the smaller one; show both calculations in `derived`.
+The first row is where ISO 7457, SAE J695 and the Japanese type test measure the radius, and the reading that turns widest; the second turns half a tyre tighter, so use it only when the sheet says so. The fourth is for a document that says so, such as Spain's *Guía de nudos viarios*, whose design vehicles turn their steering axle's centre on the radius of its Table 2.3-D. If the sheet gives both a kerb-to-kerb and a wall-to-wall figure, calculate the angle with each and keep the smaller one; show both calculations in `derived`.
+
+For a bus, the third row needs ρ, the radius of its rounded front corners. A rounded front passes inside the plan's square corner, so with ρ = 0 the angle comes out larger than the real one. Take ρ from the maker's own figures when the sheet gives a second figure that fixes the real turn, such as a second circle, a ring width with the front guided on 12,50 m or an inner radius: solve for the ρ that puts the corners' arc on the body figure, √((L + a − ρ)² + (r + w / 2 − ρ)²) + ρ = R, with r the radius of the rear axle in that turn. Or measure it on a plan drawing the maker published to scale, with a published length or width as the scale: take how far the outline stands back from the square corner along its 45° diagonal, s, and ρ = s / (√2 − 1); if its two front corners differ, take the one that stands farther back. Round ρ up to the centimetre, which gives the smaller angle, show the calculation in `derived`, and list the bus in `FRONT_CORNERS` in `tests/common/front_corners.rs`, with ρ and how a source locator quotes the figure or drawing it comes from. Without either, use ρ = 0, and say in `derived` how much smaller the real angle may be: for example, with ρ = 0,20 and 0,40 m. A corner that is really sharp, such as the tips of a forklift's or a telehandler's forks, keeps ρ = 0 and needs no such statement. ρ only places the outermost front point: the swept outline keeps its square corners.
+
+### The EU legal ring
+
+A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outermost front point passes within 12,50 m, and with that point guided on 12,50 m no point of the bus comes inside 5,30 m.
+
+For such a bus, the ring caps the safe side of its turn:
+
+- If the safe-side reading of an ambiguous published diameter (the first row of the table above) puts the outermost front point (the third row's) beyond 12,50 m, cap the turn so that point passes on 12,50 m: the widest turn the law allows for that point, and a smaller angle than reading the diameter at the body. With a square corner (ρ = 0) the cap turns a little tighter than the law requires, because the real bus guides its rounded front on 12,50 m. Say so in `derived`, and cite the three documents in a source of `max_steer`.
+- The ring never moves a dimension. A value measured on the maker's drawing, such as an articulation, stays at its measurement rounded to the safe side. Where ρ is not known, the model guides a sharp corner on 12,50 m, while the real bus guides its rounded front there, a wider turn; so a model built on such a measurement may come inside 5,30 m with its corner guided on 12,50 m. Then say so in `derived`, and list the bus in `MEASURED_INSIDE` in `tests/eu_ring.rs`, which checks only the outer circle for it.
+- The design vehicles of the standards are design envelopes, not homologated vehicles: the ring does not apply to them.
 
 ### Example
 
@@ -176,4 +190,16 @@ Its English name, for `en-US/steerline.ftl`:
 
 ```text
     .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 short tipper · wheelbase 2.525 m (Australia)
+```
+
+Its French name, for `fr-FR/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 benne courte · empattement 2,525 m (Australie)
+```
+
+Its German name, for `de-DE/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 kurzer Kipper · Radstand 2,525 m (Australien)
 ```
