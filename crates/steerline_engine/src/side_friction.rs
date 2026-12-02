@@ -145,6 +145,7 @@ const IT_EXTRAURBAN: &[(f64, f64)] = &[
 /// D, E, F urbane, e relative strade di servizio». No cubre sobre 80 km/h ni
 /// bajo 25 km/h.
 const IT_URBAN: &[(f64, f64)] = &[(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.0, 0.16)];
+
 /// La del 道路構造令 (Japón), «Kozorei» en Steerline. Del MLIT,
 /// «道路構造令について（３）～道路構造の各規定～», sección «４ 線形»,
 /// «４－１－１ 曲線半径», p. 77: el «表 最小曲線半径の算定値», columna

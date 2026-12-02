@@ -85,6 +85,7 @@ const GB_TYPE_APPROVED: [&str; 8] = [
     "ficha-bus-wrightbus-streetdeck-106",
     "ficha-bus-wrightbus-new-routemaster",
 ];
+
 /// The maker buses of the library type-approved in Korea, from their Korean
 /// sheets. Each cites, in a source of its steering, the vehicle rules whose
 /// art. 9 ② sets the ring (자동차 및 자동차부품의 성능과 기준에 관한 규칙)

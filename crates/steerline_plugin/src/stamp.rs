@@ -1153,35 +1153,29 @@ mod tests {
         }
     }
 
-    /// Las letras con diacríticos que usan los cinco catálogos, en minúscula:
-    /// solo las de la escritura latina.
-    fn catalog_letters() -> std::collections::BTreeSet<char> {
-        let locales = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("locales");
-        let mut letters = std::collections::BTreeSet::new();
-        for entry in std::fs::read_dir(&locales).unwrap() {
-            let dir = entry.unwrap().path();
-            if !dir.is_dir() {
-                continue;
-            }
-            let text = std::fs::read_to_string(dir.join("steerline.ftl")).unwrap();
-            letters.extend(
-                text.chars()
-                    .filter(|&c| {
-                        c.is_alphabetic()
-                            && matches!(c, '\u{c0}'..='\u{24f}' | '\u{1e00}'..='\u{1eff}')
-                    })
-                    .flat_map(char::to_lowercase),
-            );
-        }
-        letters
+    /// Las letras con diacríticos de los alfabetos de los idiomas de la
+    /// interfaz, en minúscula: castellano, francés, alemán e italiano (el
+    /// inglés no tiene). Es una lista fija, no las letras que traigan los
+    /// catálogos: así un nombre traducido con una letra ajena, como la «ō» de
+    /// una transcripción con macrones, no se permite a sí mismo. Un idioma
+    /// nuevo suma su alfabeto.
+    const INTERFACE_ALPHABETS: [&str; 4] = [
+        "áéíñóúü",          // castellano
+        "àâæçèéêëîïôœùûüÿ", // francés
+        "äöüß",             // alemán
+        "àèéìíîòóùú",       // italiano
+    ];
+
+    fn interface_letters() -> std::collections::BTreeSet<char> {
+        INTERFACE_ALPHABETS.iter().flat_map(|a| a.chars()).collect()
     }
 
     /// Si un carácter se dibuja con las fuentes de dibujo: el latín básico,
-    /// las letras con diacríticos que ya usan los catálogos (`letters`), los
-    /// ordinales «ª» y «º» y la puntuación común. Esas fuentes pueden no
-    /// tener los glifos CJK, que se verían como cuadros, ni letras que ningún
-    /// catálogo usa, como la «ō» de una transcripción con macrones (AGENTS.md,
-    /// «Vehicle data», «Sources»).
+    /// las letras con diacríticos de los alfabetos de la interfaz (`letters`),
+    /// los ordinales «ª» y «º» y la puntuación común. Esas fuentes pueden no
+    /// tener los glifos CJK, que se verían como cuadros, ni letras ajenas a
+    /// esos alfabetos, como la «ō» de una transcripción con macrones
+    /// (AGENTS.md, «Vehicle data», «Sources»).
     fn latin(c: char, letters: &std::collections::BTreeSet<char>) -> bool {
         if c.is_alphabetic() && !c.is_ascii() && !matches!(c, 'ª' | 'º') {
             return c.to_lowercase().all(|l| letters.contains(&l));
@@ -1198,17 +1192,31 @@ mod tests {
         )
     }
 
+    /// La lista es fija: deja pasar las letras de los alfabetos de la
+    /// interfaz que ningún catálogo usa todavía, como la «ë» de «Citroën», y
+    /// rechaza las demás, aunque un catálogo las escriba.
+    #[test]
+    fn drawn_letters_are_those_of_the_interface_alphabets() {
+        let letters = interface_letters();
+        for c in ['ë', 'Œ', 'ß', 'Ñ', 'ì'] {
+            assert!(latin(c, &letters), "{c}");
+        }
+        for c in ['ō', 'š', 'α', 'あ', '가'] {
+            assert!(!latin(c, &letters), "{c}");
+        }
+    }
+
     /// Ningún texto que se dibuja de un vehículo de la biblioteca lleva letras
-    /// fuera de la escritura latina, ni letras con diacríticos que no usen ya
-    /// los catálogos, en ningún idioma: las líneas de la ficha (su nombre, su
-    /// primera fuente y la tabla de fricción de cada norma), su categoría, los
-    /// nombres de las normas y la línea de fricción del perfil.
+    /// fuera de la escritura latina, ni letras con diacríticos ajenas a los
+    /// alfabetos de la interfaz, en ningún idioma: las líneas de la ficha (su
+    /// nombre, su primera fuente y la tabla de fricción de cada norma), su
+    /// categoría, los nombres de las normas y la línea de fricción del perfil.
     #[test]
     fn drawn_texts_use_latin_script() {
         use crate::i18n::{speaking, Language};
         use steerline_engine::side_friction::Standard;
         let vehicles = library::builtin();
-        let letters = catalog_letters();
+        let letters = interface_letters();
         for language in Language::ALL {
             let tag = language.tag();
             let failures: Vec<String> = speaking(language, || {

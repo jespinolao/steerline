@@ -94,6 +94,7 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 | km/h | 25 | 40 | 60 | 80 |
 |---|---|---|---|---|
 | f, vías urbanas | 0,22 | 0,21 | 0,20 | 0,16 |
+
 ## Kozorei (Japón)
 
 **Basada en** el MLIT (国土交通省), «道路構造令について（３）～道路構造の各規定～», sección «４ 線形», «４－１－１ 曲線半径», p. 77: el «表 最小曲線半径の算定値», columna «設計上の横すべり摩擦係数 f», por velocidad de proyecto, de 20 a 120 km/h.
