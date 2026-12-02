@@ -75,7 +75,7 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
     ),
     // Medidos en la planta de asientos vectorial de la p. 3 de sus fichas
     // británicas, por la diagonal a 45° de la esquina, con el ancho como
-    // escala: 0,575 m en los Enviro400EV, de 0,507 a 0,517 m en el Enviro400
+    // escala: 0,575 m en los Enviro400EV, de 0,507 a 0,514 m en el Enviro400
     // y 0,379 m en los Enviro200.
     (
         "ficha-bus-alexander-dennis-enviro400ev-londres",
@@ -103,9 +103,10 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
         "«Sample seating layout»",
     ),
     // Medidos en las plantas de asientos de sus fichas, por la diagonal a 45°
-    // de la esquina: la imagen de la del Citymood 10, de 0,465 a 0,485 m; el
-    // dibujo vectorial del Citymood 12 en el folleto de Karsan, 0,451 m; la
-    // imagen de la del Citymood 12e, de 0,430 a 0,439 m.
+    // de la esquina: la imagen de la del Citymood 10, de 0,465 a 0,485 m, y
+    // el dibujo vectorial del Citymood 12 en el folleto de Karsan, 0,451 m.
+    // El 12e y el 18 tienen el frente del 12 y toman su ρ, mayor que el que
+    // dan las imágenes de sus fichas (de 0,430 a 0,439 m y 0,427 m).
     (
         "ficha-bus-menarini-citymood-10",
         0.49,
@@ -118,12 +119,14 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
     ),
     (
         "ficha-bus-menarini-citymood-12e",
-        0.44,
-        "«CNG: 29 POSTI A SEDERE - 2 PORTE»",
+        0.46,
+        "«Diesel: 21 Fixed + 2 Foldable Seats»",
     ),
-    // Medido en la planta de asientos de su ficha, la de Karsan, por la
-    // diagonal a 45° de la esquina: 0,427 m.
-    ("ficha-bus-menarini-citymood-18", 0.43, "«40 Fixed Seats»"),
+    (
+        "ficha-bus-menarini-citymood-18",
+        0.46,
+        "«Diesel: 21 Fixed + 2 Foldable Seats»",
+    ),
 ];
 
 /// ρ del vehículo `id`, o 0 (la esquina viva) si no está en `FRONT_CORNERS`.

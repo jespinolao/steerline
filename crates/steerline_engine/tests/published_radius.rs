@@ -23,14 +23,14 @@
 //! type-approved in Great Britain whose widest reading of an ambiguous
 //! diameter would put its outermost front point beyond the legal ring
 //! (`RING_CAP`) has that point on R = 12,50 m, and the diameter is read at
-//! the body. A bus whose sheet names the ZF RL 82 EC front axle never turns
-//! beyond the equivalent angle of the stop Daimler publishes for that axle
-//! (`AXLE_STOP`); where that cap governs, it passes its published figures on
-//! or outside them. The outermost front
-//! point is the plan's square corner or, where the maker's own figures or
-//! plan drawing give the radius of the front corners (`FRONT_CORNERS`,
-//! AGENTS.md «Rounded fronts»), the arc of those corners; the swept outline
-//! keeps its square corners.
+//! the body. Every bus whose own sheet names the ZF RL 82 EC front axle
+//! never turns beyond the equivalent angle of the stop Daimler publishes for
+//! that axle (`AXLE_STOP`); where that cap governs, it passes its published
+//! figures on or outside them. The outermost front point is the plan's
+//! square corner or, where the maker's own figures or plan drawing give the
+//! radius of the front corners (`FRONT_CORNERS`, AGENTS.md «Rounded
+//! fronts»), the arc of those corners; the swept outline keeps its square
+//! corners.
 
 mod common;
 
@@ -301,9 +301,10 @@ const PUBLISHED: [(&str, f64, &str); 99] = [
     ),
     // Alexander Dennis's «Turning radius» does not say where it is measured.
     // The maintainer reads it at the body, for the diesel and the electric
-    // buses alike (`BODY_ONLY`): read so, the inner front wheel turns ADL's
-    // published axle stops (55° and 53°), and ADL calls its Enviro500's
-    // circle a «swept turning circle».
+    // buses alike (`BODY_ONLY`): read so, at their rounded fronts and with
+    // the narrowest plausible track, the inner front wheel stays 0,1–3,1°
+    // below ADL's published axle stops (55° and 53°), and ADL calls its
+    // Enviro500's circle a «swept turning circle».
     (
         "ficha-bus-alexander-dennis-enviro400ev-londres",
         10.1,
@@ -715,40 +716,63 @@ const BODY_ONLY: [&str; 9] = [
     "ficha-bus-wrightbus-new-routemaster",
 ];
 
-/// Buses whose own sheet names the ZF RL 82 EC front axle, for which Daimler
-/// publishes a stop of 53° at the inner wheel and 46° at the outer one on its
-/// Citaro sheet (vehicle id, how a source locator quotes the stop, whether
-/// the stop governs). By the maintainer's decision of 2026-12-02, their turn
-/// never goes beyond that stop, taken as the equivalent angle of its two
+/// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,
+/// how a source of its front axle quotes that sheet naming the axle, whether
+/// the stop governs). Daimler publishes the stop of that axle on its Citaro
+/// sheet, 53° at the inner wheel and 46° at the outer one
+/// (`ZF_RL_82_EC_STOP`). By the maintainer's decision of 2026-12-02, their
+/// turn never goes beyond that stop, taken as the equivalent angle of its two
 /// wheels, cot δ = (cot δo + cot δi) / 2, as the library converts a published
 /// pair of wheel angles: `max_steer` is the smaller of its reading and that
 /// cap. Where the cap governs, `max_steer` is the cap rounded down to six
 /// decimals, and the published figures are passed on or outside, never
 /// inside; elsewhere a published figure gives a smaller angle.
-const AXLE_STOP: [(&str, &str, bool); 5] = [
+const AXLE_STOP: [(&str, &str, bool); 9] = [
     (
         "ficha-bus-menarini-citymood-10",
-        "«Wheel impact front axle max. [°]» 53°/46°",
+        "«Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC»",
         true,
     ),
     (
         "ficha-bus-menarini-citymood-12",
-        "«Wheel impact front axle max. [°]» 53°/46°",
+        "«Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC»",
         false,
     ),
     (
         "ficha-bus-menarini-citymood-12e",
-        "«Wheel impact front axle max. [°]» 53°/46°",
+        "«Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC»",
         false,
     ),
     (
         "ficha-bus-menarini-citymood-18",
-        "«Wheel impact front axle max. [°]» 53°/46°",
+        "«Front Axle» «ZF RL 82 EC Independent»",
         false,
     ),
     (
         "ficha-bus-wrightbus-streetdeck-106",
-        "«Wheel impact front axle max. [°]» 53°/46°",
+        "«Front axle ZF RL 82 EC (4 Cylinder)»",
+        false,
+    ),
+    // Daimler's own buses: the Citaro sheet gives the Citaro K's stop at both
+    // wheels, and the eCitaro sheet gives 53° only.
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        "«Front axle, type» «ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-mercedes-benz-ecitaro",
+        "eje delantero «ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-mercedes-benz-ecitaro-g",
+        "eje delantero «ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-bluebus-12",
+        "«Type d’essieu» AV : ZF RL82EC",
         false,
     ),
 ];
@@ -756,6 +780,13 @@ const AXLE_STOP: [(&str, &str, bool); 5] = [
 /// The stop of the ZF RL 82 EC on Daimler's Citaro sheet, in degrees: the
 /// inner front wheel and the outer one.
 const ZF_RL_82_EC_STOP: (f64, f64) = (53.0, 46.0);
+
+/// Daimler's Citaro sheet, which publishes that stop.
+const CITARO_SHEET: &str =
+    "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.»";
+
+/// How a source locator quotes that stop from the Citaro sheet.
+const ZF_RL_82_EC_STOP_QUOTE: &str = "«Wheel impact front axle max. [°]» 53°/46°";
 
 /// Radius (m) of the outer circle of the legal ring of the EU and of Great
 /// Britain (`eu_ring.rs`).
@@ -911,10 +942,12 @@ fn a_body_only_figure_has_no_other_reading() {
     }
 }
 
-/// The ZF RL 82 EC stop caps its buses: each cites the stop and the axle in
-/// a source of its steering, and its angle is the stop's equivalent angle,
-/// cot δ = (cot δo + cot δi) / 2, rounded down to six decimals, where the
-/// cap governs, and smaller elsewhere.
+/// The ZF RL 82 EC stop caps every bus whose own sheet names that axle: a
+/// source of its front axle, from the sheet of its first source, quotes the
+/// axle; a source of its steering cites the stop from Daimler's Citaro sheet
+/// and gives its equivalent angle, cot δ = (cot δo + cot δi) / 2; and its
+/// angle is that cap, rounded down to six decimals, where the cap governs,
+/// and smaller elsewhere.
 #[test]
 fn the_zf_rl_82_ec_stop_caps_its_buses() {
     let library = builtin();
@@ -927,16 +960,30 @@ fn the_zf_rl_82_ec_stop_caps_its_buses() {
         cap.to_degrees()
     );
     let cap = (cap * 1e6).floor() / 1e6;
-    for (id, quoted, governs) in AXLE_STOP {
+    for (id, axle, governs) in AXLE_STOP {
         let v = library
             .iter()
             .find(|v| v.id == id)
             .unwrap_or_else(|| panic!("{id} is not in the library"));
         assert!(
-            v.sources.iter().any(|s| s.locator.contains(quoted)
-                && s.locator.contains("ZF RL 82 EC")
-                && s.fields.iter().any(|f| f == "max_steer")),
-            "{id}: no source of max_steer quotes «{quoted}» and the ZF RL 82 EC"
+            axle.replace(' ', "").contains("ZFRL82EC"),
+            "{id}: «{axle}» does not name the ZF RL 82 EC"
+        );
+        let own_sheet = v.sources[0].document.as_str();
+        assert!(
+            v.sources.iter().any(|s| s.document.starts_with(own_sheet)
+                && s.fields.iter().any(|f| f.starts_with("steer_axle."))
+                && s.locator.contains(axle)),
+            "{id}: no source of its front axle quotes its own sheet naming the axle, «{axle}»"
+        );
+        assert!(
+            v.sources.iter().any(|s| s.fields.iter().any(|f| f == "max_steer")
+                && s.document.contains(CITARO_SHEET)
+                && s.locator.contains(ZF_RL_82_EC_STOP_QUOTE)
+                && s.derived.as_deref().is_some_and(|d| {
+                    d.contains("(cot 46° + cot 53°) / 2") && d.contains("49,317°")
+                })),
+            "{id}: no source of max_steer cites the stop from the Citaro sheet with its equivalent angle"
         );
         if governs {
             assert!(

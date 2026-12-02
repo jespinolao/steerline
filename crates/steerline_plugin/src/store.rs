@@ -1052,7 +1052,7 @@ mod tests {
             })
             .collect();
         let value: serde_json::Value = serde_json::from_str(&json).unwrap();
-        assert_eq!(value["version"], FORMAT_VERSION);
+        assert_eq!(value["version"], u64::from(FORMAT_VERSION));
         assert_eq!(value["simulation"]["standard"], "setra-2006");
         let back = decode(&entries).unwrap();
         assert_eq!(back, t);
@@ -1060,9 +1060,9 @@ mod tests {
     }
 
     /// Las dos tablas del DM 2001 de Italia llegaron con el formato 18: un
-    /// registro que guarda una, en la simulación o en el perfil, dice 18, que
-    /// un Steerline del formato 17 (la versión 1.0.1) rechaza como más nuevo,
-    /// en vez de tomar por dañada la norma que no conoce.
+    /// registro que guarda una, en la simulación o en el perfil, dice 18 o
+    /// más, que un Steerline del formato 17 (la versión 1.0.1) rechaza como
+    /// más nuevo, en vez de tomar por dañada la norma que no conoce.
     #[test]
     fn the_italian_tables_are_written_as_format_18() {
         use steerline_engine::side_friction::Standard;
@@ -1094,7 +1094,7 @@ mod tests {
                 })
                 .collect();
             let value: serde_json::Value = serde_json::from_str(&json).unwrap();
-            assert_eq!(value["version"], 18);
+            assert_eq!(value["version"], u64::from(FORMAT_VERSION));
             assert_eq!(value["simulation"]["standard"], id);
             assert_eq!(value["profile"]["settings"]["standard"], id);
             let back = decode(&entries).unwrap();
