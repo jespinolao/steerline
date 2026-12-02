@@ -1,0 +1,11 @@
+# Vehículo pequeño 6,00 m (道路構造令): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del furgón de techo alto IVECO Daily de la
+# biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-furgon-iveco-daily-42s-3520-2026"
+vehicles = ["jp-kozorei-vehiculo-pequeno"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [230, 228, 218]
+paint_note = "color de catálogo: blanco marfil (vehículo de diseño, sin catálogo), en un tono suave"

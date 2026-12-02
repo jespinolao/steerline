@@ -1266,6 +1266,14 @@ mod tests {
                 "Fricción: según la tabla DM 2001 extraurbane",
             ),
             (Standard::ItUrban, "Fricción: según la tabla DM 2001 urbane"),
+            (
+                Standard::JpKozorei,
+                "Fricción: según la tabla 道路構造令の解説",
+            ),
+            (
+                Standard::KrGujo,
+                "Fricción: según la tabla 도로구조규칙 해설",
+            ),
         ] {
             let settings = SpeedSettings {
                 standard,

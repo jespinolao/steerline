@@ -131,9 +131,74 @@ fn dm_2001_is_its_two_rows_of_ft_max() {
     assert!(close(table_friction(Standard::ItUrban, 50.0).0, 0.205));
 }
 
+/// Japón: la tabla del MLIT, «道路構造令について（３）», p. 77, columna
+/// «設計上の横すべり摩擦係数 f», que reproduce la del comentario de la Japan
+/// Road Association (2021). Llana de 20 a 40 km/h.
+#[test]
+fn kozorei_is_the_mlit_table() {
+    let rows = [
+        (20.0, 0.15),
+        (30.0, 0.15),
+        (40.0, 0.15),
+        (50.0, 0.14),
+        (60.0, 0.13),
+        (80.0, 0.12),
+        (100.0, 0.11),
+        (120.0, 0.10),
+    ];
+    assert_eq!(Standard::JpKozorei.table(), &rows);
+    assert!(close(table_friction(Standard::JpKozorei, 35.0).0, 0.15));
+    assert!(close(table_friction(Standard::JpKozorei, 70.0).0, 0.125));
+}
+
+/// Corea: el 해설 de MOLIT (diciembre de 2021), tabla 5-1, p. 225. Llana de
+/// 20 a 50 km/h, de 90 a 100 km/h y de 110 a 120 km/h.
+#[test]
+fn gujo_is_its_commentary_table_5_1() {
+    let rows = [
+        (20.0, 0.16),
+        (30.0, 0.16),
+        (40.0, 0.16),
+        (50.0, 0.16),
+        (60.0, 0.14),
+        (70.0, 0.13),
+        (80.0, 0.12),
+        (90.0, 0.11),
+        (100.0, 0.11),
+        (110.0, 0.10),
+        (120.0, 0.10),
+    ];
+    assert_eq!(Standard::KrGujo.table(), &rows);
+    assert!(close(table_friction(Standard::KrGujo, 55.0).0, 0.15));
+    assert!(close(table_friction(Standard::KrGujo, 95.0).0, 0.11));
+    // Hasta su última fila, la tabla cubre la velocidad.
+    assert_eq!(table_friction(Standard::KrGujo, 115.0), (0.10, false));
+}
+
+/// Las tablas de Japón y de Corea son de comodidad: a velocidad de
+/// maniobra dan la menor velocidad de todas. En una curva de 15 m sin
+/// peralte, 16,9 km/h con la japonesa y 17,5 km/h con la coreana, frente a
+/// 18,5 km/h con la 3.1-IC y unos 24 km/h con AASHTO y el MOP.
+#[test]
+fn japan_and_korea_give_the_lowest_speed_at_manoeuvring_radii() {
+    let at = |standard| curve_speed(15.0, 0.0, None, standard);
+    assert!((at(Standard::JpKozorei) - (127.0 * 15.0 * 0.15_f64).sqrt()).abs() < 1e-6);
+    assert!((at(Standard::KrGujo) - (127.0 * 15.0 * 0.16_f64).sqrt()).abs() < 1e-6);
+    assert!((16.85..16.95).contains(&at(Standard::JpKozorei)));
+    assert!((17.4..17.5).contains(&at(Standard::KrGujo)));
+    for standard in Standard::ALL {
+        if !matches!(standard, Standard::JpKozorei | Standard::KrGujo) {
+            assert!(at(standard) > at(Standard::KrGujo), "{standard:?}");
+        }
+    }
+    assert!(at(Standard::JpKozorei) < at(Standard::KrGujo));
+}
+
 #[test]
 fn below_its_table_the_first_row_rules() {
     assert_eq!(table_friction(Standard::FrSetra2006, 30.0), (0.199, false));
+    assert_eq!(table_friction(Standard::JpKozorei, 10.0), (0.15, false));
+    assert_eq!(table_friction(Standard::KrGujo, 5.0), (0.16, false));
     assert_eq!(table_friction(Standard::Es31Ic, 5.0), (0.180, false));
     assert_eq!(table_friction(Standard::Aashto, 10.0), (0.40, false));
     assert_eq!(table_friction(Standard::Mop, 5.0), (0.310, false));
@@ -146,24 +211,29 @@ fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::Aashto, 150.0), (0.08, true));
     assert_eq!(table_friction(Standard::Es31Ic, 141.0), (0.069, true));
     assert_eq!(table_friction(Standard::FrSetra2006, 140.0), (0.105, true));
+    assert_eq!(table_friction(Standard::JpKozorei, 130.0), (0.10, true));
+    assert_eq!(table_friction(Standard::KrGujo, 121.0), (0.10, true));
     assert_eq!(table_friction(Standard::Mop, 120.0), (0.105, true));
     assert_eq!(table_friction(Standard::ItExtraurban, 150.0), (0.09, true));
     assert_eq!(table_friction(Standard::ItUrban, 100.0), (0.16, true));
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
-/// bisección: hace falta que f baje con la velocidad.
+/// bisección: hace falta que f no suba con la velocidad. Baja, salvo en los
+/// tramos llanos de las tablas de Japón y de Corea, que la publican igual en
+/// varias velocidades; ninguna sube, y cada una baja en total.
 #[test]
-fn every_table_rises_in_speed_and_falls_in_friction() {
+fn every_table_rises_in_speed_and_never_rises_in_friction() {
     for standard in Standard::ALL {
         let table = standard.table();
         assert!(table.len() >= 2, "{standard:?}");
         for pair in table.windows(2) {
             assert!(
-                pair[0].0 < pair[1].0 && pair[0].1 > pair[1].1,
+                pair[0].0 < pair[1].0 && pair[0].1 >= pair[1].1,
                 "{standard:?}: {pair:?}"
             );
         }
+        assert!(table[0].1 > table[table.len() - 1].1, "{standard:?}");
         assert_eq!(standard.highest(), table[0].1);
     }
 }
@@ -205,11 +275,12 @@ fn each_standard_is_saved_by_its_id() {
     assert_eq!(Standard::default(), Standard::Mop);
 }
 
-/// Las normas de antes de Italia se guardan y se leen como antes: el mismo
-/// id, el mismo lugar en la lista y la misma de por defecto. Las de Italia
-/// van al final.
+/// Las normas de antes de Italia, Japón y Corea se guardan y se leen como
+/// antes: el mismo id, el mismo lugar en la lista y la misma de por defecto.
+/// Las nuevas van al final: primero las de Italia y luego las de Japón y de
+/// Corea.
 #[test]
-fn the_standards_saved_before_italy_read_as_they_did() {
+fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [
         ("mop", Standard::Mop),
         ("aashto", Standard::Aashto),
@@ -231,10 +302,17 @@ fn the_standards_saved_before_italy_read_as_they_did() {
     );
     assert_eq!(
         Standard::ALL[4..],
-        [Standard::ItExtraurban, Standard::ItUrban]
+        [
+            Standard::ItExtraurban,
+            Standard::ItUrban,
+            Standard::JpKozorei,
+            Standard::KrGujo
+        ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
     assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
+    assert_eq!(Standard::JpKozorei.id(), "kozorei-2021");
+    assert_eq!(Standard::KrGujo.id(), "gujo-2021");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.
@@ -293,7 +371,7 @@ fn the_curve_speed_is_the_fixed_point_of_its_standard() {
     assert!(at(Standard::Es31Ic) < at(Standard::Mop));
 }
 
-/// Con la fricción de la tabla, que sube al bajar la velocidad, un perfil
+/// Con la fricción de la tabla, que no baja al bajar la velocidad, un perfil
 /// no recorre ninguna curva solo si el peralte y la mayor fricción de la
 /// tabla, la de su primera fila, no suman más que cero: un contraperalte
 /// que la menor fricción no compensa solo baja la velocidad en las curvas.

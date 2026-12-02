@@ -106,7 +106,7 @@ impl SpeedSettings {
             return Some(INVALID_SETTINGS);
         }
         // La fricción más alta que puede tocar: la fijada o la primera de la
-        // tabla, que sube al bajar la velocidad. Si con ella e + f > 0, toda
+        // tabla, que no baja al bajar la velocidad. Si con ella e + f > 0, toda
         // curva se recorre, a la velocidad en que la tabla da f > −e
         // (`curve_speed`).
         let highest = self.friction.unwrap_or(self.standard.highest());
@@ -165,7 +165,7 @@ pub fn curve_speed(
     match friction {
         Some(f) => at(f),
         None => {
-            // v − √(127 · R · (e + f(v))) crece con v (f baja con v): una
+            // v − √(127 · R · (e + f(v))) crece con v (f no sube con v): una
             // sola raíz entre 0 y la velocidad con la mayor f de la tabla.
             let (mut low, mut high) = (0.0, at(standard.highest()));
             for _ in 0..BISECTIONS {

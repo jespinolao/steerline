@@ -1,0 +1,89 @@
+# Tracto con semirremolque de 4 ejes 16,70 m (도로구조규칙): el vehículo de
+# diseño 세미트레일러 del 도로의 구조·시설 기준에 관한 규칙 coreano
+# (국토교통부령 제1588호), art. 5, apartado 2: tracto de dos ejes con el pivote
+# sobre su eje trasero y semirremolque con un tándem (해설, pp. 47–48 y
+# 262–263). Radio mínimo de giro: 12,0 m, en el centro de la rueda delantera
+# exterior (해설, p. 51). El voladizo trasero del tracto (1,35 m) y el frente
+# del semirremolque (1,30 m) son supuestos. Ningún documento da el ángulo
+# máximo de articulación: no se fija.
+id = "kr-gujo-semirremolque"
+name = "Tracto con semirremolque de 4 ejes 16,70 m (도로구조규칙)"
+class = "세미트레일러"
+# atan(4.2 / (sqrt(12² - 4.2²) - 1.9 / 2)) = 22.202°
+max_steer = 0.387489929633
+silueta = "semirremolque"
+
+[[units]]
+length = 6.850
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026)", locator = "art. 5, apartado 2, tabla «제원(미터)», fila «세미트레일러», columna «높이»: 4,0; el 해설 de diciembre de 2021 reproduce la tabla igual, p. 46", derived = "La tabla da una sola altura para el conjunto; se aplica también al tracto (lado seguro), como en los semirremolques del DG-2018. El modelo 3D dibuja la cabina hasta esa altura." }
+front_overhang = 1.300
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 1.300
+track = 1.900
+tyre_width = 0.60
+
+[units.rear_axle]
+position = 5.500
+track = 1.900
+tyre_width = 0.60
+
+[[units]]
+length = 12.500
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026)", locator = "art. 5, apartado 2, tabla «제원(미터)», fila «세미트레일러», columna «높이»: 4,0; el 해설 de diciembre de 2021 reproduce la tabla igual, p. 46", derived = "La tabla da una sola altura para el conjunto: la del semirremolque." }
+front_overhang = 1.300
+rear_overhang = 2.200
+corner_chamfer = 0.0
+towed_from_hitch = 9.000
+
+[units.rear_axle]
+position = 10.300
+track = 1.900
+tyre_width = 0.60
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026) · MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
+locator = "규칙, art. 5, apartado 2, tabla «제원(미터)», fila «세미트레일러»: 폭 2,5, 길이 16,7, 축간거리 «앞축간거리 4.2» y «뒤축간거리 9.0», 앞내민길이 1,3 y 뒷내민길이 2,2 · 해설, pp. 262–263, figura 5-21 y ecuación 5-25: «a : 견인차의 축간거리» 4,2, «a2 : 피견인차의 축간거리» 9,0 y «as : 연결판에서 견인차의 뒤축까지의 거리» 0"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle"]
+derived = "El comentario de la norma da los parámetros de su semirremolque de diseño al deducir el sobreancho: el tracto tiene 4,2 m entre ejes y el pivote (연결판) queda a 0 m de su eje trasero (as = 0): hitch_from_rear_axle vale 0. Ancho de la tabla en las dos unidades"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
+locator = "p. 47: «세미트레일러는 4축을 갖는 자동차를 가정»; p. 48, figura 1-3 «설계기준자동차의 제원(단위 : m)», el «세미트레일러 연결차»: 1,3 + 4,2 + 9,0 + 2,2 = 16,7, con un tracto de un eje delantero y uno motriz de ruedas gemelas, y los 9,0 y 2,2 m hasta el centro y desde el centro del tándem del semirremolque; pp. 262–263: «a2 : 피견인차의 축간거리» 9,0"
+variant = "Standard"
+fields = ["towed_from_hitch"]
+derived = "El conjunto tiene cuatro ejes: dos del tracto y el tándem del semirremolque, que se trata como un eje equivalente en su centro, donde la figura 1-3 lleva los 9,0 m desde el pivote y desde donde mide los 2,2 m del 뒷내민길이: towed_from_hitch vale 9,0 m, el a2 del comentario. La vista lateral dibuja los dos ejes del tándem a 1,05 m uno del otro, como en el camión de la misma figura, que se dibuja a escala (13,0 m en 331,4 px, 25,5 px por metro; los ejes de su tándem a 26,8 px): la figura dibuja los dos tándems igual, a 27,0 px en el semirremolque, pero no a escala en el semirremolque, cuyos 9,0 y 2,2 m miden 8,0 y 3,2 m. Es solo el dibujo: la huella se calcula con el eje equivalente"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026) · MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009) · AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "규칙, art. 5, apartado 2, tabla, fila «세미트레일러»: 길이 16,7, 앞내민길이 1,3, «앞축간거리 4.2», «뒤축간거리 9.0» y 뒷내민길이 2,2; ni la tabla ni el 해설 dan cuánto sobresale el bastidor del tracto detrás de su eje ni el frente del semirremolque · REDEVU, lámina 2.02.402G, p. 35 (del frente del semirremolque al pivote 1,30 m) · AASHTO 2018, Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76 (cota de 1,35 m [4,4 ft] junto al tándem del tracto)"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Tracto: voladizo delantero 1,30 m (tabla) y voladizo trasero 1,35 m detrás de su eje, supuesto del complemento: ni la tabla ni su comentario dan cuánto sobresale el bastidor del tracto. Es el mismo supuesto de los tractos con semirremolque de AASHTO, REDEVU y el DG-2018 de la biblioteca: la cota de 1,35 m [4,4 ft] que la figura del WB-62 de AASHTO 2018 rotula junto al tándem del tracto. Largo del tracto 1,30 + 4,20 + 1,35 = 6,850 m. Semirremolque: ni la tabla ni la figura 1-3 dan su largo ni cuánto sobresale su frente por delante del pivote. Se supone 1,30 m, el frente del semirremolque de la lámina G de REDEVU, como en el T3S3 del DG-2018: mayor que los 0,76 y 0,91 m de los semirremolques de AASHTO 2018, y un frente más largo solo ensancha la huella. Su voladizo trasero es el 뒷내민길이 de la tabla, 2,20 m desde el centro de su tándem. Largo del semirremolque 1,30 + 9,00 + 2,20 = 12,500 m. Del frente del tracto al final del semirremolque: 1,30 + 4,20 + 9,00 + 2,20 = 16,70 m, el largo de la tabla. Una unidad arrastrada mide su voladizo delantero desde el enganche"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
+locator = "p. 48, figura 1-3 «설계기준자동차의 제원(단위 : m)», el «세미트레일러 연결차»: a lo ancho, 0,3 + 1,9 + 0,3 = 2,5 junto al tándem del semirremolque, con las líneas de cota entre las dos ruedas de cada par de gemelas, y 0,3 de cada costado al centro de las ruedas del tracto; la figura dibuja ruedas simples en el eje delantero y gemelas en los demás, y no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Vías: la figura acota, a lo ancho, 0,3 + 1,9 + 0,3 = 2,5 m en el semirremolque y 0,3 m de cada costado al centro de las ruedas del tracto: los 1,9 m se leen como la vía entre centros de rueda (en las gemelas, entre los centros de cada par), en los tres ejes del modelo. La figura no dice qué mide: es la lectura probable. Neumáticos: la figura no da su ancho. Supuesto del complemento, del lado seguro: el borde exterior de cada rueda en el costado de la carrocería de su unidad, como en los demás vehículos de diseño de la biblioteca, con un ancho de ancho − vía = 2,5 − 1,9 = 0,60 m; cada par de gemelas cuenta como una sola huella de ese ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026) · MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
+locator = "규칙, art. 5, apartado 2, tabla, fila «세미트레일러»: «최소회전 반지름» 12,0 · 해설, p. 51, §1-4-3: «바깥쪽 앞바퀴 중심선의 최소 회전반지름», medido a 15 km/h o menos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. Su comentario dice que el radio mínimo es el de la línea central de la rueda delantera exterior (해설, p. 51): ese centro de la huella gira con radio R, y el eje trasero del tracto, con √(R² − L²) − t / 2. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 12,0 m, L = 4,2 m (앞축간거리, la distancia entre ejes del tracto) y t = 1,9 m (vía), que da 22,202°. El borde exterior de la rueda delantera exterior pasa entonces a 12,281 m del centro de giro y la esquina delantera exterior, a 12,785 m"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026)"
+locator = "art. 5, apartado 2, tabla «제원(미터)»: la tabla da el largo y el ancho del conjunto"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

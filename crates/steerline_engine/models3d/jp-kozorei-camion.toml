@@ -1,0 +1,14 @@
+# Camión 12,00 m (道路構造令): ficha de forma del modelo 3D. Vehículo de
+# diseño: la forma del camión de 2 ejes de REDEVU, de cabina avanzada con
+# furgón, a las medidas de su archivo. Cambian los colores.
+base = "redevu-camion-2-ejes"
+vehicles = ["jp-kozorei-camion"]
+style = "furgon"
+
+[colors]
+paint = [184, 208, 194]
+paint_note = "color de catálogo: verde claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [224, 226, 228]
+cargo_note = "furgón gris muy claro (vehículo de diseño, sin catálogo)"

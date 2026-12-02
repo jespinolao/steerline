@@ -38,7 +38,13 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             "ficha-pickup-toyota-hilux-hl3" => return commercial::pickup(sketch, true),
             "ficha-furgon-iveco-daily-42s-3520-2026"
             | "ficha-furgon-iveco-daily-42s-4100-2026"
-            | "es31ic-furgon" => return commercial::van(sketch),
+            | "es31ic-furgon"
+            | "jp-kozorei-vehiculo-pequeno"
+            | "kr-gujo-vehiculo-pequeno" => return commercial::van(sketch),
+            // Su eje delantero va a 2,5 m del frente: la cabina llega 0,82 m
+            // detrás de él, como la del camión de 2 ejes de REDEVU (2,04 m
+            // de cabina y 1,22 m de voladizo), y no se queda delante del eje.
+            "kr-gujo-camion" => return commercial::truck_with_cab(sketch, 3.32),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha

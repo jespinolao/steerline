@@ -25,12 +25,12 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 
 ## Points forts
 
-- **Environ 100 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC espagnole) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
+- **Environ 110 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC espagnole, le 道路構造令 japonais (Kozorei) et le 도로구조규칙 coréen (Gujo Gyuchik)) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
 - **Chaque dimension a sa source** : chaque valeur indique le document dont elle provient.
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.
 - **Modes de conduite** : libre, arc de rayon fixe et tout droit, en marche avant ou arrière, plus des gabarits de giration et des girations en carrefour.
-- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis), la Norma 3.1-IC (Espagne), le DM 5 novembre 2001 (Italie) ou, déduite de ses rayons minimaux, le rapport Sétra 2006 (France).
+- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis), la Norma 3.1-IC (Espagne), le DM 5 novembre 2001 (Italie), les commentaires du 道路構造令 (Kozorei, Japon) et du 도로구조규칙 (Gujo Gyuchik, Corée) ou, déduite de ses rayons minimaux, le rapport Sétra 2006 (France).
 - **Plan, vue de côté et 3D** : une fiche du véhicule avec son plan, sa vue de côté et ses cotes, et des modèles 3D le long de la trajectoire.
 - **Unités par dessin** : celles du dessin, ou choisies pour lui parmi les unités qu'offre OCS (millimètres, centimètres, mètres, kilomètres, pouces, pieds, milles et yards).
 

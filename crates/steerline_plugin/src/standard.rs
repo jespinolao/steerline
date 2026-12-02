@@ -113,7 +113,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 
 /// Cómo se nombra en la lista de Configuración: «MOP (Chile)», «AASHTO
 /// (EE. UU.)», «Norma 3.1-IC (España)», «Sétra 2006, confort (Francia)»,
-/// «DM 2001 extraurbane (Italia)» o «DM 2001 urbane (Italia)».
+/// «DM 2001 extraurbane (Italia)», «DM 2001 urbane (Italia)», «Kozorei
+/// (Japón)» o «Gujo Gyuchik (Corea)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -122,12 +123,14 @@ pub fn option_name(standard: Standard) -> String {
         Standard::FrSetra2006 => tr!("standard", "fr-setra-2006"),
         Standard::ItExtraurban => tr!("standard", "it-dm-2001-extraurbane"),
         Standard::ItUrban => tr!("standard", "it-dm-2001-urbane"),
+        Standard::JpKozorei => tr!("standard", "jp-kozorei"),
+        Standard::KrGujo => tr!("standard", "kr-gujo"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
-/// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane» o
-/// «DM 2001 urbane».
+/// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
+/// «DM 2001 urbane», «Kozorei» o «Gujo Gyuchik».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -136,6 +139,8 @@ pub fn short_name(standard: Standard) -> String {
         Standard::FrSetra2006 => tr!("standard", "fr-setra-2006-short"),
         Standard::ItExtraurban => tr!("standard", "it-dm-2001-extraurbane-short"),
         Standard::ItUrban => tr!("standard", "it-dm-2001-urbane-short"),
+        Standard::JpKozorei => tr!("standard", "jp-kozorei-short"),
+        Standard::KrGujo => tr!("standard", "kr-gujo-short"),
     }
 }
 
@@ -273,7 +278,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 6]| {
+        let named = |options: [&str; 8]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -281,8 +286,10 @@ mod tests {
                 "Sétra 2006",
                 "DM 2001 extraurbane",
                 "DM 2001 urbane",
+                "Kozorei",
+                "Gujo Gyuchik",
             ];
-            std::array::from_fn::<_, 6, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 8, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -293,6 +300,8 @@ mod tests {
                 "Sétra 2006, confort (Francia)",
                 "DM 2001 extraurbane (Italia)",
                 "DM 2001 urbane (Italia)",
+                "Kozorei (Japón)",
+                "Gujo Gyuchik (Corea)",
             ])
         );
         assert_eq!(
@@ -304,6 +313,8 @@ mod tests {
                 "Sétra 2006, confort (France)",
                 "DM 2001 extraurbane (Italy)",
                 "DM 2001 urbane (Italy)",
+                "Kozorei (Japan)",
+                "Gujo Gyuchik (Korea)",
             ])
         );
         assert_eq!(
@@ -315,6 +326,8 @@ mod tests {
                 "Sétra 2006, confort (France)",
                 "DM 2001 extraurbane (Italie)",
                 "DM 2001 urbane (Italie)",
+                "Kozorei (Japon)",
+                "Gujo Gyuchik (Corée)",
             ])
         );
         assert_eq!(
@@ -326,6 +339,8 @@ mod tests {
                 "Sétra 2006, confort (Frankreich)",
                 "DM 2001 extraurbane (Italien)",
                 "DM 2001 urbane (Italien)",
+                "Kozorei (Japan)",
+                "Gujo Gyuchik (Korea)",
             ])
         );
         assert_eq!(
@@ -337,6 +352,8 @@ mod tests {
                 "Sétra 2006, confort (Francia)",
                 "DM 2001 extraurbane (Italia)",
                 "DM 2001 urbane (Italia)",
+                "Kozorei (Giappone)",
+                "Gujo Gyuchik (Corea)",
             ])
         );
     }

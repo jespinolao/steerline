@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 28] = [
+const BUILTIN_FILES: [(&str, &str); 36] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -282,6 +282,38 @@ const BUILTIN_FILES: [(&str, &str); 28] = [
     (
         "es31ic-tren-de-carretera.toml",
         include_str!("../vehicles/es31ic-tren-de-carretera.toml"),
+    ),
+    (
+        "jp-kozorei-turismo.toml",
+        include_str!("../vehicles/jp-kozorei-turismo.toml"),
+    ),
+    (
+        "jp-kozorei-vehiculo-pequeno.toml",
+        include_str!("../vehicles/jp-kozorei-vehiculo-pequeno.toml"),
+    ),
+    (
+        "jp-kozorei-camion.toml",
+        include_str!("../vehicles/jp-kozorei-camion.toml"),
+    ),
+    (
+        "jp-kozorei-semirremolque.toml",
+        include_str!("../vehicles/jp-kozorei-semirremolque.toml"),
+    ),
+    (
+        "kr-gujo-turismo.toml",
+        include_str!("../vehicles/kr-gujo-turismo.toml"),
+    ),
+    (
+        "kr-gujo-vehiculo-pequeno.toml",
+        include_str!("../vehicles/kr-gujo-vehiculo-pequeno.toml"),
+    ),
+    (
+        "kr-gujo-camion.toml",
+        include_str!("../vehicles/kr-gujo-camion.toml"),
+    ),
+    (
+        "kr-gujo-semirremolque.toml",
+        include_str!("../vehicles/kr-gujo-semirremolque.toml"),
     ),
 ];
 

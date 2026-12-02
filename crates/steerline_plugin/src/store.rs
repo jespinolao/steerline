@@ -28,11 +28,11 @@ use steerline_engine::Vehicle;
 /// no el rectángulo de su largo por su ancho; el 16, la norma de la fricción
 /// lateral de la simulación y del perfil (`Standard`), con cuya tabla se
 /// calculan (sin ella, la del MOP); el 17, la tabla derivada del Sétra 2006
-/// (`Standard::FrSetra2006`), que el formato 16 no conoce; el 18, las dos
-/// tablas del DM 5 novembre 2001 de Italia (`Standard::ItExtraurban` y
-/// `Standard::ItUrban`), que el formato 17 no conoce. Un Steerline anterior
-/// rechaza un formato más nuevo en vez de dejar caer esos campos o de tomar
-/// el registro por dañado.
+/// (`Standard::FrSetra2006`), que el formato 16 no conoce; el 18, las tablas
+/// de Italia, de Japón y de Corea (`Standard::ItExtraurban`,
+/// `Standard::ItUrban`, `Standard::JpKozorei` y `Standard::KrGujo`), que el
+/// formato 17 no conoce. Un Steerline anterior rechaza un formato más nuevo
+/// en vez de dejar caer esos campos o de tomar el registro por dañado.
 pub const FORMAT_VERSION: u32 = 18;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -1059,17 +1059,19 @@ mod tests {
         assert_eq!(back.simulation.unwrap().standard, Standard::FrSetra2006);
     }
 
-    /// Las dos tablas del DM 2001 de Italia llegaron con el formato 18: un
-    /// registro que guarda una, en la simulación o en el perfil, dice 18 o
+    /// Las tablas de Italia, de Japón y de Corea llegaron con el formato 18:
+    /// un registro que guarda una, en la simulación o en el perfil, dice 18 o
     /// más, que un Steerline del formato 17 (la versión 1.0.1) rechaza como
     /// más nuevo, en vez de tomar por dañada la norma que no conoce.
     #[test]
-    fn the_italian_tables_are_written_as_format_18() {
+    fn the_tables_of_italy_japan_and_korea_are_written_as_format_18() {
         use steerline_engine::side_friction::Standard;
         const _: () = assert!(FORMAT_VERSION >= 18);
         for (standard, id) in [
             (Standard::ItExtraurban, "dm-2001-extraurbane"),
             (Standard::ItUrban, "dm-2001-urbane"),
+            (Standard::JpKozorei, "kozorei-2021"),
+            (Standard::KrGujo, "gujo-2021"),
         ] {
             let mut t = trajectory("T-32", 2);
             t.simulation = Some(FreeSteer {

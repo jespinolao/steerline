@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018 y Norma 3.1-IC)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令 y 도로구조규칙)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -295,11 +295,102 @@ Medidas en metros. Las distancias entre ejes van en orden, del primer eje al úl
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje director de cada uno en su radio de la Tabla 2.3-D, con hasta 1 mm por fuera (la lista `AT_STEER_AXLE_CENTRE`), y el borde exterior de la rueda delantera exterior en hypot(√(R² − L²) + (vía + neumático) / 2, L).
 - `crates/steerline_engine/tests/norma_31ic.rs` comprueba la longitud, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, a las distancias de la Tabla A3.1, y la posición de cada pivote.
 
+## Vehículos de diseño de Japón (道路構造令)
+
+Recopilado el 2026-12-01. Fuentes, leídas en sus textos oficiales:
+- 道路構造令 (昭和45年政令第320号), texto vigente, con la última modificación del 令和2年政令第329号: art. 4, apartado 1, qué vehículo rige en cada vía, y apartado 2, la tabla «諸元（単位　メートル）» de los cuatro vehículos de diseño (設計車両) y sus tres notas;
+- MLIT, «道路構造令について（３）～道路構造の各規定～», p. 30: la misma tabla, con la nota «※重要物流道路では高さ4.1m»;
+- MLIT, 道路運送車両の保安基準 (昭和26年運輸省令第67号), art. 6, y NALTEC, 審査事務規程, 7-7 «最小回転半径» (最終改正: 第13次), 7-7-1 (3) ①: dónde mide la ley japonesa el radio mínimo de un vehículo.
+
+El turismo y el semirremolque rigen en las vías de los tipos 1 y 2, en las de primera clase de los tipos 3 y 4 y en las vías de logística prioritaria (重要物流道路); el turismo y el camión, en las demás vías normales; el vehículo pequeño, en las vías para vehículos pequeños (小型道路). Las notas de la tabla miden los voladizos y el 軸距 desde el centro de los ejes; la tabla no define el 前軸距 ni el 後軸距 del semirremolque, ni dice dónde va el pivote, ni da vías, ángulos o el punto en que se mide el radio mínimo. Lo que falta está, probablemente, en el comentario de pago de la Japan Road Association, «道路構造令の解説と運用» (marzo de 2021, §1-6, p. 173), que no se leyó.
+
+| Id | Vehículo | Ancho | Largo | Vol. del. | Entre ejes | Vol. tras. | Radio mínimo | Altura |
+|---|---|---|---|---|---|---|---|---|
+| `jp-kozorei-turismo` | Turismo (小型自動車) | 1,7 | 4,7 | 0,8 | 2,7 | 1,2 | 6 | 2 |
+| `jp-kozorei-vehiculo-pequeno` | Vehículo pequeño (小型自動車等) | 2 | 6 | 1 | 3,7 | 1,3 | 7 | 2,8 |
+| `jp-kozorei-camion` | Camión (普通自動車) | 2,5 | 12 | 1,5 | 6,5 | 4 | 12 | 3,8 |
+| `jp-kozorei-semirremolque` | Tracto con semirremolque (セミトレーラ連結車) | 2,5 | 16,5 | 1,3 | 前軸距 4 + 後軸距 9 | 2,2 | 12 | 3,8; 4,1 en los 重要物流道路 |
+
+Medidas en metros, como las da la tabla.
+
+### Lo que la biblioteca deriva o supone
+
+- **Radio mínimo, en el centro de la huella del neumático delantero exterior.** El 道路構造令 no dice dónde lo mide. Se lee donde la ley japonesa mide el tope de 12 m de todo vehículo, «最外側のわだち» (保安基準, art. 6), en el centro de la huella del neumático exterior (la norma de inspección de NALTEC), y donde la biblioteca lee un radio que no dice dónde se mide: la lectura que gira más abierto. Con δ = atan(L / (√(R² − L²) − t / 2)) salen 30,098° en el turismo, 36,002° en el vehículo pequeño, 35,877° en el camión y 21,387° en el tracto. No se suma margen por el truncado de la inspección japonesa, que anota el radio a la décima y corta la segunda: es un valor de diseño, no una medida.
+- **Vías y neumáticos:** la tabla no los da. Con la regla de los vehículos de REDEVU, el borde exterior de cada rueda va en el costado de su carrocería, con un neumático de 0,30 m (vía = ancho − 0,30).
+- **Ejes:** la tabla da un solo 軸距 por vehículo, así que cada unidad lleva un solo eje trasero.
+- **Semirremolque:**
+  - **Pivote sobre el eje trasero del tracto, supuesto.** La tabla no dice dónde va. Es la única posición en que coinciden las dos lecturas posibles de sus cotas, con el 前軸距 del eje delantero al pivote o al eje trasero del tracto: las dos dan un tracto de 4 m entre ejes y 9 m del pivote al eje del semirremolque, y la cadena suma el largo, 1,3 + 4 + 9 + 2,2 = 16,5 m. Es la disposición que el comentario coreano declara para su semirremolque de diseño (abajo) y la de la cota 0,00 de la lámina G de REDEVU.
+  - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques del DG-2018.
+  - **Altura: 4,1 m en las dos unidades.** La tabla da 3,8 m y 4,1 m en los 重要物流道路, los del contenedor de 40 pies de techo alto: se toma la mayor, y en el tracto también, porque la tabla da una sola altura para el conjunto.
+  - **Articulación:** la tabla no da un tope, así que no se fija.
+- **Esquinas:** vivas (chaflán 0).
+- **Dibujos:** el turismo, de 2,0 m de alto, toma la forma del Toyota Land Cruiser de la biblioteca, en planta y en 3D; el vehículo pequeño, la del furgón de techo alto IVECO Daily; el camión, la del camión de 2 ejes de REDEVU, y el semirremolque, la del vehículo articulado de la Norma 3.1-IC. Cambian los colores.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro de la huella del neumático delantero exterior de cada uno en su radio, con hasta 1 mm por fuera (la lista `AT_TYRE_CENTRE`).
+- `crates/steerline_engine/tests/kozorei.rs` comprueba la longitud, el ancho y la altura de cada unidad, que cada uno cite su fila de la tabla, los ejes que dibuja la vista lateral y el pivote del semirremolque.
+
+## Vehículos de diseño de Corea (도로구조규칙)
+
+Recopilado el 2026-12-01. Fuentes, leídas en sus textos oficiales:
+- 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026): art. 5, apartado 1, qué vehículo rige según la función de la vía, y apartado 2, la tabla «제원(미터)» de los cuatro vehículos de diseño (설계기준자동차) y sus tres notas (비고);
+- MOLIT, «도로의 구조·시설 기준에 관한 규칙 해설» (diciembre de 2021), el comentario del reglamento:
+  - p. 46: la tabla del art. 5, igual;
+  - pp. 47–48: el camión (대형자동차) es un camión con dos ejes traseros, y el semirremolque (세미트레일러), un vehículo de cuatro ejes; la figura 1-3 «설계기준자동차의 제원» los acota en planta;
+  - p. 51, §1-4-3: el radio mínimo es el de la línea central de la rueda delantera exterior, «바깥쪽 앞바퀴 중심선의 최소 회전반지름», medido a 15 km/h o menos;
+  - pp. 259–267: el sobreancho, deducido del vehículo de diseño en régimen, con los parámetros del semirremolque (a = 4,2, a2 = 9,0 y as = 0, del pivote al eje trasero del tracto) y la tabla 5-11 de sus valores calculados.
+
+El semirremolque rige en las arterias principales; el semirremolque o el camión, en las secundarias y colectoras; el camión o el turismo, en las locales. El vehículo pequeño (소형자동차) rige, como el camión o el turismo, sea cual sea la función de la vía, donde exista un desvío de igual o mayor función.
+
+| Id | Vehículo | Ancho | Largo | Vol. del. | Entre ejes | Vol. tras. | Vías (figura 1-3) | Radio mínimo | Altura |
+|---|---|---|---|---|---|---|---|---|---|
+| `kr-gujo-turismo` | Turismo (승용자동차) | 1,7 | 4,7 | 0,8 | 2,7 | 1,2 | 1,3 | 6,0 | 2,0 |
+| `kr-gujo-vehiculo-pequeno` | Vehículo pequeño (소형자동차) | 2,0 | 6,0 | 1,0 | 3,7 | 1,3 | 1,6 | 7,0 | 2,8 |
+| `kr-gujo-camion` | Camión de 3 ejes (대형자동차) | 2,5 | 13,0 | 2,5 | 6,5, al centro del tándem | 4,0 | 1,9 | 12,0 | 4,0 |
+| `kr-gujo-semirremolque` | Tracto con semirremolque de 4 ejes (세미트레일러) | 2,5 | 16,7 | 1,3 | 앞축간거리 4,2 + 뒤축간거리 9,0, al centro del tándem | 2,2 | 1,9 | 12,0 | 4,0 |
+
+Medidas en metros. La figura 1-3 dibuja el tracto con un eje delantero de ruedas simples y un eje motriz de ruedas gemelas, y el camión y el semirremolque con un tándem de ruedas gemelas.
+
+### Lo que la biblioteca deriva o supone
+
+- **Radio mínimo, en el centro de la rueda delantera exterior,** donde lo mide el comentario (p. 51): con δ = atan(L / (√(R² − L²) − t / 2)) salen 29,833° en el turismo, 35,736° en el vehículo pequeño, 35,427° en el camión y 22,202° en el tracto. Es también donde mide la ley coreana el tope de 12 m de todo vehículo (자동차 및 자동차부품의 성능과 기준에 관한 규칙, art. 9 ①).
+- **Vías: las de la figura 1-3, en su lectura probable.** La figura acota, a lo ancho, 0,2 + 1,3 + 0,2 m en el turismo, 0,2 + 1,6 + 0,2 m en el vehículo pequeño y 0,3 + 1,9 + 0,3 m en el camión y el semirremolque, con 0,3 m de cada costado al centro de las ruedas delanteras del camión y del tracto. Sus líneas de cota pasan por los centros de las ruedas (en las gemelas, entre las dos de cada par), así que se leen como vías entre centros de rueda; la figura no dice qué miden.
+- **Neumáticos: ancho − vía, supuesto.** La figura no da su ancho. El borde exterior de cada rueda se pone en el costado de la carrocería, como en los demás vehículos de diseño: 0,40 m en el turismo y el vehículo pequeño y 0,60 m en el camión y el semirremolque, donde cada par de gemelas cuenta como una sola huella.
+- **Tándems:** el del camión y el del semirremolque se tratan con un eje equivalente en su centro, al que la figura lleva el 축간거리 y desde donde mide el 뒷내민길이. La vista lateral dibuja sus dos ejes a 1,05 m, medidos a escala en la figura 1-3, en el camión, que la figura dibuja a escala (13,0 m en 331,4 px; sus ejes traseros, a 26,8 px). La figura dibuja el tándem del semirremolque igual, pero el semirremolque no está a escala: sus 9,0 y 2,2 m miden 8,0 y 3,2 m.
+- **Semirremolque:**
+  - **Pivote sobre el eje trasero del tracto,** el «as = 0» del comentario (pp. 262–263).
+  - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques del DG-2018: ni la tabla ni la figura los dan.
+  - **Altura: 4,0 m en las dos unidades,** la del conjunto.
+  - **Articulación:** ningún documento da un tope, así que no se fija.
+- **Esquinas:** vivas (chaflán 0).
+- **Dibujos:** como los de Japón. El camión, con su eje delantero a 2,5 m del frente, lleva la cabina hasta 0,82 m detrás de él, como la del camión de REDEVU (2,04 m de cabina y 1,22 m de voladizo), con la puerta sobre la rueda y las piezas del chasis puestas respecto de sus ejes; la cabina de 2,04 m de los demás camiones lo dejaría fuera de ella.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro de la huella del neumático delantero exterior de cada uno en su radio, con hasta 1 mm por fuera (la lista `AT_TYRE_CENTRE`).
+- `crates/steerline_engine/tests/gujo.rs` comprueba la longitud, el ancho y la altura de cada unidad, que cada uno cite su fila de la tabla, los ejes que dibuja la vista lateral y el pivote del semirremolque. Comprueba además el sobreancho del art. 22 del reglamento: las fórmulas cerradas del comentario (ecuaciones 5-23 a 5-25), con los parámetros de los vehículos de la biblioteca, dan los valores calculados de su tabla 5-11 al centímetro, y en un giro estable con el centro del frente sobre el eje del carril, como las deduce el comentario, el ancho que barre Steerline es el de esas fórmulas, a menos de 2 mm.
+
+### El anillo de los buses coreanos
+
+La ley coreana limita el radio mínimo de todo vehículo a 12 m, en la línea central de la huella de la rueda delantera exterior, y para los buses (승합자동차) añade el anillo de la UE: al girar entre círculos concéntricos de 5,3 y 12,5 m, la carrocería no toca ninguno (자동차 및 자동차부품의 성능과 기준에 관한 규칙, 국토교통부령 제1602호, vigente desde el 10-07-2026, art. 9). El ensayo da la vuelta entera y limita a 0,6 m lo que el bus sale, al entrar, de la tangente del círculo exterior (자동차 및 자동차부품의 성능과 기준 시행세칙, 국토교통부고시 제2026-359호, anexo 2, n.º 24, 3.2.1 a 3.2.5, con sus figuras 1 y 2; el anexo llama 법선, normal, a esa tangente).
+
+Un bus homologado en Corea va en la lista `KR_TYPE_APPROVED` de `crates/steerline_engine/tests/eu_ring.rs`, que comprueba los dos círculos, como en los de la UE, y que cite esos dos documentos en una fuente de su dirección; el anillo limita el lado seguro de su giro igual que el de la UE (ver `AGENTS.md`). La salida de 0,6 m no se comprueba, como tampoco la de la UE. Hoy la lista está vacía: ningún bus coreano está en la biblioteca. Los vehículos de diseño, que son envolventes de proyecto y no buses homologados, quedan fuera.
+
+### Lo que no se agregó
+
+El comentario agrega tres vehículos sin rango de ley, todos de 2,5 m de ancho y con el radio legal de 12 m (p. 49, figura 1-4; pp. 264–267): el bus de los carriles bus (일반버스, 12,0 m), el bus articulado del BRT (굴절버스, 18,0 m) y el camión con remolque (풀트레일러, 19,0 m). No se agregan, porque no todas sus medidas están publicadas:
+- **ninguno tiene altura;**
+- en el **굴절버스**, el modelo del sobreancho pone la articulación 3,65 m detrás del eje delantero y 2,95 m delante del eje medio, que la figura 1-6 dibuja en la sección trasera: la sección delantera tendría un solo eje, mientras los articulados de la biblioteca llevan dos en ella, con la articulación detrás del medio; hay que aclararlo antes de modelarlo;
+- en el **풀트레일러**, la distancia «as» de 2,8 m se define del enganche al eje trasero del remolque, pero sus cotas solo suman los 19,0 m si llega a su eje delantero.
+
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO y Norma 3.1-IC), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006 y los comentarios del 道路構造令 y del 도로구조규칙), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 
 - **Manual de Carreteras, Volumen 3 (MOP).** REDEVU remite a él para los vehículos tipo, pero no se encontró publicado.
 - **Los demás vehículos del DG-2018** (vehículo ligero, B4-1, BA-1, C2R1, T3S2S2 y T3S2S1S2). El BA-1 repite el A-BUS de AASHTO, que ya está en la biblioteca como el bus articulado de REDEVU.
+- **El comentario japonés de la Japan Road Association** («道路構造令の解説と運用», marzo de 2021, de pago): traería, probablemente, el pivote, las vías y el punto de medida del radio de los vehículos de diseño japoneses, que hoy son supuestos o lecturas de la biblioteca.
+- **Los otros tres vehículos del comentario coreano** (el bus de los carriles bus, el bus articulado del BRT y el camión con remolque): sin altura publicada (ver arriba).

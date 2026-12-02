@@ -1672,7 +1672,14 @@ fn truck_cab(sketch: &mut Sketch<'_>, back: f64, half: f64, sleeper: bool) {
 }
 
 pub(super) fn truck(sketch: &mut Sketch<'_>) {
-    let cab = (2.04 / sketch.unit.length).clamp(0.16, 0.46);
+    truck_with_cab(sketch, 2.04);
+}
+
+/// Camión de cabina avanzada cuya cabina llega hasta `back` metros del
+/// frente, con su caja detrás: la de siempre, de 2,04 m, o una más larga
+/// que cubra un eje delantero más atrasado.
+pub(super) fn truck_with_cab(sketch: &mut Sketch<'_>, back: f64) {
+    let cab = (back / sketch.unit.length).clamp(0.16, 0.46);
     truck_cab(sketch, cab, 0.96, false);
     roof_box(sketch, cab + 0.018);
 }
