@@ -47,7 +47,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 3. Steerline dibuja la huella, las trazas de las ruedas y las siluetas del vehículo como entidades comunes de OCS, en capas propias.
 4. Edite los puntos, reproduzca la trayectoria a una velocidad o mírela en 3D. La trayectoria se guarda en el dibujo.
 
-La guía de uso completa está en [docs/guia.md](../guia.md).
+La guía de uso completa está en [docs/guia.md](../guia.md) (español) y en [docs/guide.md](../guide.md) (inglés).
 
 ## Instalación
 
@@ -60,7 +60,7 @@ Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o 
 
 ## Idiomas
 
-Steerline habla el idioma elegido en OCS: español, inglés, francés o alemán. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso, [docs/guia.md](../guia.md), está en español.
+Steerline habla el idioma elegido en OCS: español, inglés, francés o alemán. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
 
 ## Cómo aportar
 
