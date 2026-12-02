@@ -38,7 +38,7 @@ Un bus homologado en Gran Bretaña cumple el mismo anillo de la UE:
 - Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), texto revisado, reg. 13(1) y (2): todo bus usado por primera vez desde el 1-04-1982 debe poder girar a ambos lados sin que ninguna parte salga de la corona entre dos círculos concéntricos de 12,5 y 5,3 m de radio;
 - Reglamento (UE) n.º 1230/2012 de la Comisión, en la versión para Gran Bretaña modificada por la SI 2022/1273, anexo I, parte B (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2: la homologación británica comprueba el anillo de 12,50 y 5,30 m con el punto delantero más exterior guiado sobre el círculo exterior.
 
-En la biblioteca el anillo **limita el lado seguro** de un bus de fabricante homologado en Gran Bretaña, como el de la UE limita el de los buses homologados en ella ([`fuentes-buses-ue.md`](fuentes-buses-ue.md)): si la lectura del lado seguro de un radio ambiguo deja la esquina delantera exterior más allá de 12,50 m, el giro se limita al anillo, con la esquina sobre 12,50 m, el giro más abierto que la ley permite. Ninguna ficha dice que su bus esté homologado en Gran Bretaña: se infiere de su mercado, el de la ficha («United Kingdom» en las de Alexander Dennis; la edición para el Reino Unido en la del Citaro K).
+En la biblioteca el anillo **limita el lado seguro** de un bus de fabricante homologado en Gran Bretaña, como el de la UE limita el de los buses homologados en ella ([`fuentes-buses-ue.md`](fuentes-buses-ue.md)): si la lectura del lado seguro de un radio ambiguo deja el punto más exterior del frente más allá de 12,50 m, el giro se limita al anillo, con ese punto sobre 12,50 m, el giro más abierto que la ley permite. Ninguna ficha dice que su bus esté homologado en Gran Bretaña: se infiere de su mercado, el de la ficha («United Kingdom» en las de Alexander Dennis; la edición para el Reino Unido en la del Citaro K).
 
 ## La tabla de TfL, por excepción
 
@@ -62,7 +62,7 @@ Por decisión del mantenedor (2-12-2026), el StreetDeck gira como mucho lo que p
 
 ## Lo que la biblioteca deriva o supone
 
-- **El radio de Alexander Dennis, leído en la carrocería.** Sus fichas dan un «Turning radius» por largo y no dicen dónde lo miden. Por decisión del mantenedor (1-12-2026), se lee en la carrocería, en los modelos diésel y en los eléctricos: a giro máximo, la esquina delantera exterior de la planta pasa por él. Lo indican dos cosas:
+- **El radio de Alexander Dennis, leído en la carrocería.** Sus fichas dan un «Turning radius» por largo y no dicen dónde lo miden. Por decisión del mantenedor (1-12-2026), se lee en la carrocería, en los modelos diésel y en los eléctricos: a giro máximo, el punto más exterior de su frente redondeado pasa por él. Lo indican dos cosas:
   - leído así, el radio pide a la rueda delantera interior cerca de lo que ADL publica como tope de sus ejes diésel, sin pasarlo: 52,4° en el Enviro400 de 11,5 m, frente a su tope de 55° (eje Dana NDS80LF), y 49,9° y 52,9° en los Enviro200, frente a su tope de 53° (eje Dana NDS56XLF); los eléctricos piden 52,9° y 52,2°. Leído en el centro de la huella, la rueda interior giraría de 38 a 41°;
   - ADL llama «swept turning circle», el círculo que barre la carrocería, al de su Enviro500 de Suiza.
 
