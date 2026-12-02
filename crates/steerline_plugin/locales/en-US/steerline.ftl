@@ -174,9 +174,9 @@ settings =
     .style = Style
     .prompt = Complete the "Steerline settings" dialog:
 
-## The side friction standard: its name in the Settings list and its short
-## name in the dialogs' note, the sheet and the profile. Standard names are
-## not translated.
+## The side friction standard: its name in the Settings list, its short name
+## in the dialogs' note, the sheet and the profile, and the error for a table
+## saved by a newer version. Standard names are not translated.
 
 standard =
     .mop = MOP (Chile)
@@ -201,6 +201,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .newer = The drawing's side friction table was saved by a newer Steerline.
 
 ## STLN BIBLIOTECA: the vehicle library dialog
 

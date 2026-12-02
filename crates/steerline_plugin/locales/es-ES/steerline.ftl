@@ -172,9 +172,10 @@ settings =
     .style = Estilo
     .prompt = Complete el cuadro «Configuración de Steerline»:
 
-## La norma de la fricción lateral: su nombre en la lista de Configuración y
-## su nombre corto en la nota de los cuadros, en la ficha y en el perfil. Los
-## nombres de las normas no se traducen.
+## La norma de la fricción lateral: su nombre en la lista de Configuración, su
+## nombre corto en la nota de los cuadros, en la ficha y en el perfil, y el
+## error de una tabla que guardó una versión más nueva. Los nombres de las
+## normas no se traducen.
 
 standard =
     .mop = MOP (Chile)
@@ -199,6 +200,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
 

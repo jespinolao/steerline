@@ -3799,6 +3799,38 @@ mod tests {
         assert_eq!(crate::standard::load(&doc), Ok(Some(Standard::Es31Ic)));
     }
 
+    /// Una tabla que guardó una versión más nueva tampoco se toca: ni una
+    /// simulación ni un perfil la reemplazan por la suya.
+    #[test]
+    fn a_simulation_or_profile_leaves_a_table_saved_by_a_newer_steerline() {
+        use crate::standard::Unreadable;
+        use steerline_engine::side_friction::Standard;
+        let newer = r#"{"version":1,"standard":"otra"}"#;
+        let mut doc = FakeDoc::with_insunits(6);
+        crate::standard::save_text(&mut doc, newer);
+        let first = drawn(&mut doc, parking());
+        let aashto = FreeSteer {
+            standard: Standard::Aashto,
+            ..FreeSteer::default()
+        };
+        simulated(&mut doc, &first, aashto);
+        assert_eq!(crate::standard::load(&doc), Err(Unreadable::Newer));
+        let mut doc = FakeDoc::with_insunits(6);
+        crate::standard::save_text(&mut doc, newer);
+        let first = drawn(&mut doc, parking());
+        let before = store::load(&doc, &first.id).unwrap();
+        let profile = crate::profile::Profile {
+            settings: steerline_engine::speed::SpeedSettings {
+                standard: Standard::Es31Ic,
+                ..steerline_engine::speed::SpeedSettings::default()
+            },
+            marks_every: 10.0,
+            at: Click { x: 0.0, y: -20.0 },
+        };
+        apply(&mut doc, Change::Profile { before, profile }).unwrap();
+        assert_eq!(crate::standard::load(&doc), Err(Unreadable::Newer));
+    }
+
     #[test]
     fn deleting_a_simulated_trajectory_leaves_nothing_on_the_simulation_layer() {
         let mut doc = FakeDoc::with_insunits(6);

@@ -179,8 +179,8 @@ settings =
     .style = 样式
     .prompt = 完成“Steerline 设置”对话框：
 
-## 横向力系数的标准：设置列表中的名称，以及对话框说明、参数表和速度
-## 曲线中的简称。标准名称不翻译。
+## 横向力系数的标准：设置列表中的名称，对话框说明、参数表和速度曲线中的
+## 简称，以及由更新版本保存的取值表的错误。标准名称不翻译。
 
 standard =
     .mop = MOP (智利)
@@ -205,6 +205,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
 ## STLN BIBLIOTECA：车辆库对话框
 

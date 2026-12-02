@@ -5,9 +5,11 @@
 //! dibujo, en el registro `STANDARD` del diccionario `STEERLINE/SETTINGS`,
 //! junto al de las unidades, y como predeterminado del usuario en `FILE`,
 //! junto al archivo del vehículo actual. Un dibujo sin norma guardada, o con
-//! una que no se puede leer, toma el predeterminado; sin predeterminado, MOP,
-//! la tabla que había antes de las normas. Cada simulación y cada perfil
-//! guardan su norma: cambiar la del dibujo no cambia lo ya dibujado.
+//! un registro dañado, toma el predeterminado; sin predeterminado, MOP, la
+//! tabla que había antes de las normas. Una tabla que esta versión no conoce,
+//! guardada por una más nueva, no se cambia en silencio por otra: Simular y
+//! Perfil no empiezan y dan un error. Cada simulación y cada perfil guardan
+//! su norma: cambiar la del dibujo no cambia lo ya dibujado.
 use std::fs;
 use std::path::Path;
 
@@ -36,9 +38,19 @@ struct Stored {
     standard: Standard,
 }
 
+/// Por qué no se puede leer la norma guardada en el dibujo.
+#[derive(Debug, PartialEq)]
+pub enum Unreadable {
+    /// La guardó una versión más nueva de Steerline: un formato posterior, o
+    /// una tabla que esta versión no conoce.
+    Newer,
+    /// El registro está dañado.
+    Damaged,
+}
+
 /// La norma guardada en el dibujo: `None` si no hay ninguna, o por qué no
 /// se puede leer.
-pub fn load<S: XRecordStore + ?Sized>(store: &S) -> Result<Option<Standard>, String> {
+pub fn load<S: XRecordStore + ?Sized>(store: &S) -> Result<Option<Standard>, Unreadable> {
     let Ok(entries) = store.read(&DICTIONARY, RECORD) else {
         return Ok(None);
     };
@@ -46,25 +58,19 @@ pub fn load<S: XRecordStore + ?Sized>(store: &S) -> Result<Option<Standard>, Str
     for entry in &entries {
         match &entry.value {
             XRecordValue::String(text) if entry.code == TEXT_CODE => json.push_str(text),
-            _ => return Err(tr!("record", "unknown-format")),
+            _ => return Err(Unreadable::Damaged),
         }
     }
-    let value: serde_json::Value =
-        serde_json::from_str(&json).map_err(|_| tr!("record", "cut-or-invalid"))?;
+    let value: serde_json::Value = serde_json::from_str(&json).map_err(|_| Unreadable::Damaged)?;
     match value.get("version").and_then(serde_json::Value::as_u64) {
-        Some(v) if v > u64::from(VERSION) => Err(tr!(
-            "record",
-            "newer",
-            version = v.to_string(),
-            known = VERSION.to_string()
-        )),
-        Some(_) => value
-            .get("standard")
-            .and_then(serde_json::Value::as_str)
-            .and_then(Standard::from_id)
-            .map(Some)
-            .ok_or_else(|| tr!("record", "missing-data")),
-        None => Err(tr!("record", "no-version")),
+        Some(v) if v > u64::from(VERSION) => Err(Unreadable::Newer),
+        // Las tablas nuevas se agregan sin cambiar el formato: un nombre que
+        // esta versión no conoce lo guardó una más nueva.
+        Some(_) => match value.get("standard").and_then(serde_json::Value::as_str) {
+            Some(id) => Standard::from_id(id).map(Some).ok_or(Unreadable::Newer),
+            None => Err(Unreadable::Damaged),
+        },
+        None => Err(Unreadable::Damaged),
     }
 }
 
@@ -84,10 +90,32 @@ pub fn save<S: XRecordStore + ?Sized>(store: &mut S, standard: Standard) -> Resu
     }
 }
 
-/// La norma del dibujo `store`: la guardada o, si no hay una que se pueda
-/// leer, `default`.
-pub fn of_drawing<S: XRecordStore + ?Sized>(store: &S, default: Standard) -> Standard {
-    load(store).ok().flatten().unwrap_or(default)
+/// Deja `text` tal cual como el registro de la norma del dibujo, como lo
+/// dejaría otra versión de Steerline o un registro dañado.
+#[cfg(test)]
+pub(crate) fn save_text<S: XRecordStore + ?Sized>(store: &mut S, text: &str) {
+    store
+        .create(
+            &DICTIONARY,
+            RECORD,
+            vec![XRecordEntry::string(TEXT_CODE, text)],
+        )
+        .unwrap();
+}
+
+/// La norma del dibujo `store`: la guardada o, si no hay ninguna o su
+/// registro está dañado, `default`. Una tabla que guardó una versión más
+/// nueva es un error: con `default`, se simularía sin aviso con otra
+/// fricción.
+pub fn of_drawing<S: XRecordStore + ?Sized>(
+    store: &S,
+    default: Standard,
+) -> Result<Standard, String> {
+    match load(store) {
+        Ok(saved) => Ok(saved.unwrap_or(default)),
+        Err(Unreadable::Damaged) => Ok(default),
+        Err(Unreadable::Newer) => Err(tr!("standard", "newer")),
+    }
 }
 
 /// El predeterminado guardado en `path`, si dice una norma.
@@ -168,8 +196,8 @@ mod tests {
     fn a_drawing_without_a_standard_takes_the_default() {
         let doc = FakeDoc::with_insunits(6);
         assert_eq!(load(&doc), Ok(None));
-        assert_eq!(of_drawing(&doc, Standard::Aashto), Standard::Aashto);
-        assert_eq!(of_drawing(&doc, Standard::Mop), Standard::Mop);
+        assert_eq!(of_drawing(&doc, Standard::Aashto), Ok(Standard::Aashto));
+        assert_eq!(of_drawing(&doc, Standard::Mop), Ok(Standard::Mop));
     }
 
     #[test]
@@ -180,32 +208,64 @@ mod tests {
         save(&mut doc, Standard::Es31Ic).unwrap();
         assert_eq!(load(&doc), Ok(Some(Standard::Es31Ic)));
         // Lo guardado manda sobre el predeterminado.
-        assert_eq!(of_drawing(&doc, Standard::Mop), Standard::Es31Ic);
+        assert_eq!(of_drawing(&doc, Standard::Mop), Ok(Standard::Es31Ic));
         // Junto a las unidades, sin tocarlas.
         assert_eq!(crate::units::load(&doc), Ok(crate::units::Choice::Drawing));
     }
 
-    /// Un registro que no se puede leer no impide simular: rige el
-    /// predeterminado, como con unas unidades que no se pueden leer.
+    /// Un registro dañado no impide simular: rige el predeterminado, como con
+    /// unas unidades que no se pueden leer.
     #[test]
-    fn an_unreadable_standard_falls_back_to_the_default() {
+    fn a_damaged_standard_falls_back_to_the_default() {
         for text in [
             "{",
             r#"{"standard":"aashto"}"#,
+            r#"{"version":1}"#,
+            r#"{"version":1,"standard":5}"#,
+        ] {
+            let mut doc = FakeDoc::with_insunits(6);
+            save_text(&mut doc, text);
+            assert_eq!(load(&doc), Err(Unreadable::Damaged), "{text}");
+            assert_eq!(
+                of_drawing(&doc, Standard::Aashto),
+                Ok(Standard::Aashto),
+                "{text}"
+            );
+        }
+        // Una entrada con otro código que el del texto.
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.create(
+            &DICTIONARY,
+            RECORD,
+            vec![XRecordEntry::string(
+                TEXT_CODE + 1,
+                r#"{"version":1,"standard":"aashto"}"#,
+            )],
+        )
+        .unwrap();
+        assert_eq!(load(&doc), Err(Unreadable::Damaged));
+        assert_eq!(of_drawing(&doc, Standard::Mop), Ok(Standard::Mop));
+    }
+
+    /// Una tabla que esta versión no conoce la guardó una más nueva: un
+    /// nombre que no está en `Standard::ALL`, como las tablas que agrega una
+    /// versión sin cambiar el formato, o un formato posterior. No se cambia
+    /// en silencio por el predeterminado: es un error.
+    #[test]
+    fn a_table_saved_by_a_newer_steerline_is_an_error() {
+        let newer =
+            "La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.";
+        for text in [
             r#"{"version":1,"standard":"otra"}"#,
+            r#"{"version":2}"#,
             r#"{"version":9,"standard":"aashto"}"#,
         ] {
             let mut doc = FakeDoc::with_insunits(6);
-            doc.create(
-                &DICTIONARY,
-                RECORD,
-                vec![XRecordEntry::string(TEXT_CODE, text)],
-            )
-            .unwrap();
-            assert!(load(&doc).is_err(), "{text}");
+            save_text(&mut doc, text);
+            assert_eq!(load(&doc), Err(Unreadable::Newer), "{text}");
             assert_eq!(
                 of_drawing(&doc, Standard::Aashto),
-                Standard::Aashto,
+                Err(newer.to_string()),
                 "{text}"
             );
         }
@@ -240,12 +300,7 @@ mod tests {
             ),
         ] {
             let mut doc = FakeDoc::with_insunits(6);
-            doc.create(
-                &DICTIONARY,
-                RECORD,
-                vec![XRecordEntry::string(TEXT_CODE, text)],
-            )
-            .unwrap();
+            save_text(&mut doc, text);
             assert_eq!(load(&doc), Ok(Some(standard)), "{text}");
         }
         for (line, standard) in [

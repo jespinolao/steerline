@@ -185,8 +185,9 @@ settings =
     .prompt = Compilare la finestra «Impostazioni di Steerline»:
 
 ## La norma dell'aderenza trasversale: il suo nome nell'elenco delle
-## Impostazioni e il suo nome breve nella nota delle finestre, nella scheda e
-## nel profilo. I nomi delle norme non si traducono.
+## Impostazioni, il suo nome breve nella nota delle finestre, nella scheda e
+## nel profilo, nonché l'errore di una tabella salvata da una versione più
+## recente. I nomi delle norme non si traducono.
 
 standard =
     .mop = MOP (Cile)
@@ -211,6 +212,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .newer = La tabella dell'aderenza trasversale del disegno è stata salvata da uno Steerline più recente.
 
 ## STLN BIBLIOTECA: la finestra della libreria dei veicoli
 

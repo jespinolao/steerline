@@ -708,7 +708,7 @@ impl Steerline {
     ) -> Result<simulate_command::SimulateCommand, String> {
         let ticket = self.pending.open(tab);
         let last = self.simulation_settings.clone();
-        let standard = standard::of_drawing(doc, self.default_standard());
+        let standard = standard::of_drawing(doc, self.default_standard())?;
         match id {
             None => simulate_command::SimulateCommand::start(doc, last, ticket, standard),
             Some(id) => {
@@ -735,7 +735,7 @@ impl Steerline {
         tab: u64,
     ) -> Result<profile::ProfileCommand, String> {
         let ticket = self.pending.open(tab);
-        let standard = standard::of_drawing(doc, self.default_standard());
+        let standard = standard::of_drawing(doc, self.default_standard())?;
         profile::ProfileCommand::start(doc, self.profile_settings.clone(), ticket, standard)
     }
 
@@ -1667,35 +1667,7 @@ mod tests {
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
         let error = plugin.profile_command(&mut doc, 0).err().unwrap();
         assert_eq!(error, "El dibujo no tiene trayectorias de Steerline.");
-        let mut t = store::Trajectory {
-            id: String::new(),
-            version: store::FORMAT_VERSION,
-            vehicle: library::builtin().remove(0),
-            meters_per_unit: 1.0,
-            start: steerline_engine::path::Pose {
-                x: 0.0,
-                y: 50.0,
-                heading: 0.0,
-            },
-            clicks: Vec::new(),
-            steering: Vec::new(),
-            nodes: Vec::new(),
-            frame_every: DEFAULT_FRAME_EVERY,
-            entities: Vec::new(),
-            stamp: None,
-            template: None,
-            simulation: None,
-            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
-            profile: None,
-            initial_units: Vec::new(),
-            trails: Vec::new(),
-            model_3d: false,
-        };
-        t.set_steps(vec![(
-            steerline_engine::path::Click { x: 30.0, y: 50.0 },
-            steerline_engine::free::Steering::Geometric { radius: None },
-        )]);
-        edit::apply(&mut doc, Change::New(t)).unwrap();
+        drawn_trajectory(&mut doc);
         kept_drive(&plugin, &mut doc, &[]);
         let mut c = plugin.profile_command(&mut doc, 0).unwrap();
         assert!(c.modal_dialog().is_some());
@@ -1718,35 +1690,7 @@ mod tests {
         use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
         let plugin = Steerline::default();
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
-        let mut t = store::Trajectory {
-            id: String::new(),
-            version: store::FORMAT_VERSION,
-            vehicle: library::builtin().remove(0),
-            meters_per_unit: 1.0,
-            start: steerline_engine::path::Pose {
-                x: 0.0,
-                y: 50.0,
-                heading: 0.0,
-            },
-            clicks: Vec::new(),
-            steering: Vec::new(),
-            nodes: Vec::new(),
-            frame_every: DEFAULT_FRAME_EVERY,
-            entities: Vec::new(),
-            stamp: None,
-            template: None,
-            simulation: None,
-            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
-            profile: None,
-            initial_units: Vec::new(),
-            trails: Vec::new(),
-            model_3d: false,
-        };
-        t.set_steps(vec![(
-            steerline_engine::path::Click { x: 30.0, y: 50.0 },
-            steerline_engine::free::Steering::Geometric { radius: None },
-        )]);
-        let t = edit::apply(&mut doc, Change::New(t)).unwrap().unwrap();
+        let t = drawn_trajectory(&mut doc);
         kept_drive(&plugin, &mut doc, &[]);
         // Escape al elegir la trayectoria.
         let mut c = plugin.simulate_command(&mut doc, 0, None).unwrap();
@@ -2022,6 +1966,70 @@ mod tests {
                 ..FreeSteer::default()
             })
         );
+    }
+
+    /// Una trayectoria de un tramo recto, dibujada en `doc`.
+    fn drawn_trajectory(doc: &mut doc::fake::FakeDoc) -> store::Trajectory {
+        let mut t = store::Trajectory {
+            id: String::new(),
+            version: store::FORMAT_VERSION,
+            vehicle: library::builtin().remove(0),
+            meters_per_unit: 1.0,
+            start: steerline_engine::path::Pose {
+                x: 0.0,
+                y: 50.0,
+                heading: 0.0,
+            },
+            clicks: Vec::new(),
+            steering: Vec::new(),
+            nodes: Vec::new(),
+            frame_every: DEFAULT_FRAME_EVERY,
+            entities: Vec::new(),
+            stamp: None,
+            template: None,
+            simulation: None,
+            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
+            profile: None,
+            initial_units: Vec::new(),
+            trails: Vec::new(),
+            model_3d: false,
+        };
+        t.set_steps(vec![(
+            steerline_engine::path::Click { x: 30.0, y: 50.0 },
+            steerline_engine::free::Steering::Geometric { radius: None },
+        )]);
+        edit::apply(doc, Change::New(t)).unwrap().unwrap()
+    }
+
+    /// Una tabla de fricción lateral que esta versión no conoce, guardada en
+    /// el dibujo por una más nueva, no se cambia en silencio por la
+    /// predeterminada: «Simular», sin id o con el de una trayectoria, y
+    /// «Perfil» dan el error, no empiezan y no tocan el dibujo.
+    #[test]
+    fn simular_and_perfil_refuse_a_table_saved_by_a_newer_steerline() {
+        let plugin = Steerline::default();
+        let mut host = FakeHost {
+            fake: doc::fake::FakeDoc::with_insunits(6),
+            started: Vec::new(),
+            output: Vec::new(),
+        };
+        let t = drawn_trajectory(&mut host.fake);
+        standard::save_text(&mut host.fake, r#"{"version":1,"standard":"otra"}"#);
+        host.fake.modified = false;
+        let newer =
+            "La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.";
+        for line in [
+            "STLN SIMULAR".to_string(),
+            format!("STLN SIMULAR {}", t.id),
+            "STLN PERFIL".to_string(),
+        ] {
+            assert!(plugin.dispatch(&mut host, &line), "{line}");
+            assert_eq!(host.fake.errors, [newer], "{line}");
+            assert!(host.started.is_empty(), "{line}");
+            host.fake.errors.clear();
+        }
+        assert!(!host.fake.modified);
+        assert_eq!(standard::load(&host.fake), Err(standard::Unreadable::Newer));
     }
 
     /// La antigua ayuda (`STEERLINE AYUDA`) no tiene comando: `STLN AYUDA` da

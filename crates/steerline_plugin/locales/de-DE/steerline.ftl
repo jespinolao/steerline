@@ -180,8 +180,9 @@ settings =
     .style = Stil
     .prompt = Füllen Sie das Dialogfeld „Steerline-Einstellungen“ aus:
 
-## Die Norm der Seitenreibung: ihr Name in der Liste der Einstellungen und
-## ihr Kurzname im Hinweis der Dialogfelder, im Datenblatt und im Profil.
+## Die Norm der Seitenreibung: ihr Name in der Liste der Einstellungen, ihr
+## Kurzname im Hinweis der Dialogfelder, im Datenblatt und im Profil sowie der
+## Fehler einer Tabelle, die von einer neueren Version gespeichert wurde.
 ## Normnamen werden nicht übersetzt.
 
 standard =
@@ -207,6 +208,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .newer = Die Tabelle der Seitenreibungsbeiwerte in der Zeichnung wurde von einem neueren Steerline gespeichert.
 
 ## STLN BIBLIOTECA: das Dialogfeld der Fahrzeugbibliothek
 

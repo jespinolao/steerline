@@ -179,9 +179,10 @@ settings =
     .style = Style
     .prompt = Remplissez la boîte de dialogue « Paramètres de Steerline » :
 
-## La norme du frottement transversal : son nom dans la liste des Paramètres
-## et son nom court dans la note des boîtes de dialogue, la fiche et le
-## profil. Les noms des normes ne se traduisent pas.
+## La norme du frottement transversal : son nom dans la liste des Paramètres,
+## son nom court dans la note des boîtes de dialogue, la fiche et le profil,
+## ainsi que l'erreur d'une table enregistrée par une version plus récente.
+## Les noms des normes ne se traduisent pas.
 
 standard =
     .mop = MOP (Chili)
@@ -206,6 +207,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
 ## STLN BIBLIOTECA : la boîte de la bibliothèque de véhicules
 
