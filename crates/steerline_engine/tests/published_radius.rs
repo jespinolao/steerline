@@ -400,9 +400,10 @@ const PUBLISHED: [(&str, f64, &str); 114] = [
         7.6,
         "«最小回転半径（ｍ）» 7.6",
     ),
-    // The SORA and the Erga EV also publish their wheels' lock, 53° inside
-    // and 39° outside: with the angle from 7,9 m the outer wheel turns
-    // 39,17°.
+    // Toyota's SORA sheet and Isuzu's drawing sheet of the Erga EV (主要図面,
+    // box «アプローチ/デパーチャアングル＆タイヤ切角») also give the wheels'
+    // lock, 53° inside and 39° outside: with the angle from 7,9 m the outer
+    // wheel turns 39,17°.
     (
         "ficha-bus-isuzu-erga-ev-lv828l1",
         7.9,

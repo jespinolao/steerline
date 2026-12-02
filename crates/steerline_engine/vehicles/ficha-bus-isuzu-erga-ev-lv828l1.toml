@@ -14,7 +14,7 @@ silueta = "bus"
 [[units]]
 length = 10.590
 width = 2.500
-height = { metres = 3.330, basis = "published", document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» y «主要図面（mm）» (una página cada uno, sin fecha impresa)", locator = "主要諸元表, p. 1, columna «架装参考例（完成車参考例）»: «車両全高» 3,330 (la columna de los valores declarados no da el alto) · 主要図面, p. 1, vista trasera: «（全高）3330»" }
+height = { metres = 3.330, basis = "published", document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» y «主要図面（mm）» (una página cada uno, sin fecha ni código impresos)", locator = "主要諸元表, p. 1, columna «架装参考例（完成車参考例）»: «車両全高» 3,330 (la columna de los valores declarados no da el alto) · 主要図面, p. 1, vista trasera: «（全高）3330»" }
 front_overhang = 2.370
 rear_overhang = 3.230
 corner_chamfer = 0.0
@@ -38,7 +38,7 @@ fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]
 derived = "La ficha da dos columnas: los valores declarados en la homologación del chasis, con un largo máximo de 10,590 m y un ancho máximo de 2,500 m, y el bus terminado de referencia, de 10,545 × 2,485 m. Se toman los máximos declarados, los mayores (lado seguro). La batalla y las vías son las mismas en las dos columnas."
 
 [[sources]]
-document = "Isuzu Motors · ERGA EV (エルガEV), «主要図面（mm）» (una página, sin fecha impresa)"
+document = "Isuzu Motors · ERGA EV (エルガEV), «主要図面（mm）» (una página, sin fecha ni código impresos)"
 locator = "p. 1, vistas laterales «前乗» y «中乗»: cadena de cotas «40», «2285», «（軸距）4990», «3210» y «20», «（全長）10545»"
 variant = { OtherMarket = "Japón" }
 fields = ["front_overhang", "rear_overhang"]
@@ -52,21 +52,21 @@ fields = ["steer_axle.tyre_width"]
 derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
 
 [[sources]]
-document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» y «主要図面（mm）» (una página cada uno, sin fecha impresa)"
+document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» y «主要図面（mm）» (una página cada uno, sin fecha ni código impresos)"
 locator = "主要諸元表, p. 1: «車両全幅» 最大 2,500, «トレッド» 後 1,860 y «タイヤ» 前後 275/70R22.5 148/145J · 主要図面, p. 1, vista trasera: dos neumáticos a cada lado, «（輪距）1860» entre los centros de los pares"
 variant = { OtherMarket = "Japón" }
 fields = ["rear_axle.tyre_width"]
 derived = "Ruedas dobles 275/70 R 22,5 en el eje trasero, como dibuja la vista trasera del plano. Steerline representa el par por una sola huella en cada lado. Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,500 − 1,860 = 0,640 m, con el borde exterior en el costado de la carrocería."
 
 [[sources]]
-document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» y «主要図面（mm）» (una página cada uno, sin fecha impresa)"
-locator = "主要諸元表, p. 1, «●性能»: «最小回転半径（ｍ）» 7.9 en las dos columnas; nota ※1: «道路運送車両法による共通構造部(多仕様自動車)型式指定申請書の届出値です» · 主要図面, p. 1, «アプローチ/デパーチャアングル＆タイヤ切角»: «最小回転半径» 7.9m, «直角カーブ所要道路幅» 6,000mm y «タイヤ切角（内側/外側）» 53°/39° · NALTEC, método de ensayo TRIAS 06-001-01, apartados 2.1, 3.1 y 4.3"
+document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» y «主要図面（mm）» (una página cada uno, sin fecha ni código impresos)"
+locator = "主要諸元表, p. 1, «●性能»: «最小回転半径（ｍ）» 7.9 en las dos columnas; nota ※1: «道路運送車両法による共通構造部(多仕様自動車)型式指定申請書の届出値です» · 主要図面, p. 1, recuadro «アプローチ/デパーチャアングル＆タイヤ切角», bajo las vistas del bus y sus plantas de asientos, columna «ホイールベース 4,990mm»: «最小回転半径» 7.9m, «直角カーブ所要道路幅» 6,000mm y «タイヤ切角（内側/外側）» 53°/39° · NALTEC, método de ensayo TRIAS 06-001-01, apartados 2.1, 3.1 y 4.3"
 variant = { OtherMarket = "Japón" }
 fields = ["max_steer"]
-derived = "La ficha da el radio mínimo de giro de 7,9 m como valor de la solicitud de homologación de tipo japonesa. Ese ensayo (TRIAS 06-001-01) mide un vehículo de tres o más ruedas a paso lento y con la dirección a tope, en el centro de la huella del neumático que queda más afuera, aquí el delantero exterior, y redondea el radio hacia arriba a la décima de metro: el radio real no pasa de 7,9 m, y la lectura en el centro de la huella es además la que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 7,9 m, L = 4,990 m y t = 2,070 m, la vía delantera de la ficha: δ = atan(4,990 / (6,124533 − 1,035)) = 44,434238°, que el archivo guarda redondeado hacia abajo. Con él, el centro de la huella de la rueda delantera exterior pasa a 7,9 m del centro de giro, su borde exterior a 8,007 m y la esquina delantera exterior de la planta a 9,714 m. El plano publica además las tiradas de las ruedas, 53° la interior y 39° la exterior, en grados enteros. Con este ángulo, la rueda exterior gira atan(4,990 / 6,124533) = 39,17°, los 39° publicados; leídos como 39,0° exactos darían un radio de 4,990 / sen 39° = 7,929 m, que el ensayo redondearía hacia arriba a 8,0 m: el radio de 7,9 m es el que da el ángulo menor compatible con las dos cifras. La rueda interior real gira más que la del giro de Ackermann del modelo (53° frente a 50,91°), lo que no cambia la huella: su borde interior lo trazan el costado y las ruedas traseras interiores. El plano da también el ancho de calzada que pide un giro de 90°, 6,0 m, con la advertencia de sumarle cerca de 1 m por los espejos: no es un radio, y no entra en el cálculo. Isuzu no publica un radio de la carrocería."
+derived = "La ficha da el radio mínimo de giro de 7,9 m como valor de la solicitud de homologación de tipo japonesa. Ese ensayo (TRIAS 06-001-01) mide un vehículo de tres o más ruedas a paso lento y con la dirección a tope, en el centro de la huella del neumático que queda más afuera, aquí el delantero exterior, y redondea el radio hacia arriba a la décima de metro: el radio real no pasa de 7,9 m, y la lectura en el centro de la huella es además la que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 7,9 m, L = 4,990 m y t = 2,070 m, la vía delantera de la ficha: δ = atan(4,990 / (6,124533 − 1,035)) = 44,434238°, que el archivo guarda redondeado hacia abajo. Con él, el centro de la huella de la rueda delantera exterior pasa a 7,9 m del centro de giro, su borde exterior a 8,007 m y la esquina delantera exterior de la planta a 9,714 m. El plano de Isuzu publica además, en su recuadro de ángulos, las tiradas de las ruedas, 53° la interior y 39° la exterior, en grados enteros. Con este ángulo, la rueda exterior gira atan(4,990 / 6,124533) = 39,17°, los 39° publicados; leídos como 39,0° exactos darían un radio de 4,990 / sen 39° = 7,929 m, que el ensayo redondearía hacia arriba a 8,0 m: el radio de 7,9 m es el que da el ángulo menor compatible con las dos cifras. La rueda interior real gira más que la del giro de Ackermann del modelo (53° frente a 50,91°), lo que no cambia la huella: su borde interior lo trazan el costado y las ruedas traseras interiores. El plano da también el ancho de calzada que pide un giro de 90°, 6,0 m, con la advertencia de sumarle cerca de 1 m por los espejos: no es un radio, y no entra en el cálculo. Isuzu no publica un radio de la carrocería."
 
 [[sources]]
-document = "Isuzu Motors · ERGA EV (エルガEV), «主要図面（mm）» (una página, sin fecha impresa)"
+document = "Isuzu Motors · ERGA EV (エルガEV), «主要図面（mm）» (una página, sin fecha ni código impresos)"
 locator = "p. 1: el plano no acota esquinas biseladas"
 variant = { OtherMarket = "Japón" }
 fields = ["corner_chamfer"]
