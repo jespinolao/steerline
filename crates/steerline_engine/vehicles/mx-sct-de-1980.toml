@@ -1,16 +1,17 @@
 # Tracto con semirremolque DE-1980 22,41 m (SCT): el vehículo de proyecto
 # DE-1980 del Manual de Proyecto Geométrico de Carreteras de la SCT (edición
 # 2018), Figura III.12: el tracto del DE-1890 con un semirremolque de 16,15 m.
-# Radio de giro: 13,72 m, leído en el centro de la huella de la rueda
-# delantera externa. El voladizo trasero del tracto es la cota de 1,35 m junto
-# a su tándem. La altura es la máxima de la NOM-012-SCT-2, a la que el manual
+# Radios publicados: radio de giro mínimo 13,72 m (rueda delantera externa) y
+# CTR 12,50 m (centro del eje frontal); máximo 14,16 m y mínimo 1,33 m en el
+# giro de 180°. El voladizo trasero del tracto es la cota de 1,35 m junto a su
+# tándem. La altura es la máxima de la NOM-012-SCT-2, a la que el manual
 # remite. La figura pide considerar 68,5° entre el tracto y el semirremolque,
 # sin decir que sea un tope: no se fija.
 id = "mx-sct-de-1980"
 name = "Tracto con semirremolque DE-1980 22,41 m (SCT)"
 class = "semirremolque"
-# atan(5.95 / (sqrt(13.72² - 5.95²) - 2.14 / 2)) = 27.784°
-max_steer = 0.484927400263
+# asin(5.95 / 12.50) = 28.424°
+max_steer = 0.496092386586
 silueta = "semirremolque"
 
 [[units]]
@@ -24,7 +25,7 @@ hitch_from_rear_axle = 0.0
 
 [units.steer_axle]
 position = 1.220
-track = 2.140
+track = 2.439
 tyre_width = 0.30
 
 [units.rear_axle]
@@ -55,17 +56,17 @@ derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, y ca
 
 [[sources]]
 document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
-locator = "Figura III.12, p. 99: anchos de 2,44 m (tracto) y 2,59 m (semirremolque); la figura no da vías ni llantas; Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»"
+locator = "Figura III.12, p. 99: anchos de 2,44 m (tracto) y 2,59 m (semirremolque); la figura no da vías ni llantas; «Radio de giro mínimo = 13.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha, y «CTR = 12.50 m» («*CTR = Radio de giro al centro del eje frontal»); Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el manual no da las vías ni las llantas de este vehículo, así que el borde exterior de cada rueda va en el costado de la carrocería de su unidad (vía + ancho de llanta = ancho), con una llanta de 0,30 m: vía = 2,44 − 0,30 = 2,140 m en el tracto y 2,59 − 0,30 = 2,290 m en el semirremolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales."
+derived = "Supuesto del complemento, del lado seguro: el manual no da las vías ni las llantas de este vehículo, así que el borde exterior de cada rueda va en el costado de la carrocería de su unidad (vía + ancho de llanta = ancho), con una llanta de 0,30 m: vía = 2,44 − 0,30 = 2,140 m en el tándem del tracto y 2,59 − 0,30 = 2,290 m en el semirremolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La rueda delantera es la excepción, como en los vehículos de diseño de AASHTO: la figura da el radio de giro mínimo R = 13,72 m, medido en la rueda delantera externa, y el CTR = 12,50 m, medido en el centro del eje delantero; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) del centro del eje (L = 5,95 m). Con el ángulo de la fuente de max_steer, δ = 28,424° (asen(L / CTR), redondeado hacia abajo), el centro del eje queda a L / tan δ = 10,9933 m del centro de giro, a lo largo de la línea del eje trasero, y el borde exterior pasa por R a √(R² − L²) − L / tan δ = 12,3627 − 10,9933 = 1,3694 m del centro del eje: vía delantera = 2 × 1,3694 − 0,30 = 2,4388 m, redondeada al milímetro hacia arriba, 2,439 m. Se toma ese valor, que deja la rueda en R y el eje en CTR a la vez: a giro máximo, el borde exterior de la rueda delantera externa pasa a 13,7201 m del centro de giro, 0,1 mm por fuera de R (prueba crates/steerline_engine/tests/published_radius.rs). Ese borde queda a 1,3695 m del centro del eje, 0,1495 m por fuera del costado del tracto. Con la rueda en el costado, el ángulo de la figura la haría pasar a 13,59 m, dentro de R."
 
 [[sources]]
 document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
 locator = "Figura III.12, p. 99: «Radio de giro mínimo = 13.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha; «CTR = 12.50 m» y «*CTR = Radio de giro al centro del eje frontal»; «*Considere el ángulo de viraje de 28.4°»; «*Considere el ángulo del tractor/semirremolque de 68.5°»; «14.16 m máx» y «1.33 m mín»; Glosario, p. 561: «Radio de Giro: Radio de la circunferencia definida por la trayectoria de la rueda delantera externa del vehículo, cuando éste efectúa un giro»"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Se lee en el centro de la huella de esa rueda, la lectura que gira más abierto, como en los vehículos de diseño de Japón y de Corea: δ = atan(L / (√(R² − L²) − t / 2)), con R = 13,72 m, L = 5,95 m (distancia entre ejes del tracto) y t = 2,14 m (vía delantera), que da 27,784°. El 28,4° de la figura es asin(L / CTR) = asin(5,95 / 12,50) = 28,42°, el ángulo con que el centro del eje delantero gira sobre el CTR; con él y el ancho de 2,44 m del tracto, la rueda delantera externa pasaría a 13,59 m del centro por su borde exterior, no a 13,72 m: las cotas de la figura no cierran. Se toma el ángulo menor, 27,784°, del lado seguro. Con él, el centro del eje delantero gira con radio L / sen δ = 12,764 m y la esquina delantera exterior del tracto pasa a 14,42 m del centro (la figura da 14,16 m como máximo), y su trayectoria interior pasa a 1,83 m, 0,50 m por fuera de los 1,33 m mínimos de la figura: el barrido del modelo es 0,24 m más angosto que el de la figura, que gira con el ángulo mayor. Con el CTR de la figura, el giro del modelo pasa a 14,16 y 1,36 m del centro, como el de la figura, y llega a 68,2° entre el tracto y el semirremolque. La figura pide considerar 68,5° entre el tracto y el semirremolque, pero no dice que sea un tope de la articulación: no se fija."
+derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Pero la figura imprime también el CTR, el radio de giro al centro del eje frontal, como la Tabla 2-5b de AASHTO da el de sus vehículos de diseño: se lee como en ellos, con el centro del eje delantero sobre el CTR y el borde exterior de esa rueda sobre el radio de giro mínimo (ver la fuente de las vías). El ángulo se deriva del CTR: δ = asen(L / CTR) = asen(5,95 / 12,50) = 28,424°, redondeado hacia abajo, con L = 5,95 m, la distancia entre ejes del tracto: el 28,4° de viraje que la figura pide considerar. El centro del eje delantero gira entonces con radio L / sen δ = 12,500 m (CTR publicado: 12,50 m), y el borde exterior de la rueda delantera externa, con la vía delantera de su fuente, pasa por el radio de giro mínimo publicado, R = 13,72 m. Con ese ángulo, el modelo traza el giro de 180° de la figura: la esquina delantera exterior del tracto pasa a 14,16 m del centro y la trayectoria interior, a 1,36 m, frente a los 14,16 m máximos y los 1,33 m mínimos de la figura, y llega a 68,2° entre el tracto y el semirremolque (prueba crates/steerline_engine/tests/sct.rs). La figura pide considerar 68,5° entre el tracto y el semirremolque, pero no dice que sea un tope de la articulación: no se fija."
 
 [[sources]]
 document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"

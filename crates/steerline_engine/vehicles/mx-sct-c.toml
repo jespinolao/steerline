@@ -1,15 +1,16 @@
 # Camión de 3 ejes C 12,50 m (SCT): el vehículo de proyecto «C» del Manual de
 # Proyecto Geométrico de Carreteras de la SCT (edición 2018), el de los caminos
-# tipo D: Tabla III.2 y Figura III.9. Radio de giro: 15,72 m, leído en el
-# centro de la huella de la rueda delantera externa. El largo (12,50 m) y el
+# tipo D: Tabla III.2 y Figura III.9. Radios publicados: radio de giro mínimo
+# 15,72 m (rueda delantera externa) y CTR 14,50 m (centro del eje frontal);
+# máximo 16,19 m y mínimo 11,13 m en el giro de 180°. El largo (12,50 m) y el
 # ancho (2,60 m) son los de la tabla, mayores que los de la figura; el voladizo
 # trasero cierra el largo. La altura es la máxima de la NOM-012-SCT-2, a la que
 # el manual remite.
 id = "mx-sct-c"
 name = "Camión de 3 ejes C 12,50 m (SCT)"
 class = "camión de 3 ejes"
-# atan(7.62 / (sqrt(15.72² - 7.62²) - 2.30 / 2)) = 31.165°
-max_steer = 0.543924409048
+# asin(7.62 / 14.50) = 31.703°
+max_steer = 0.553321732759
 silueta = "camion"
 
 [[units]]
@@ -22,7 +23,7 @@ corner_chamfer = 0.0
 
 [units.steer_axle]
 position = 1.270
-track = 2.300
+track = 2.527
 tyre_width = 0.30
 
 [units.rear_axle]
@@ -39,17 +40,17 @@ derived = "La tabla y la figura describen el mismo vehículo C: la tabla da 762 
 
 [[sources]]
 document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
-locator = "Tabla III.2 «Vehículos de proyecto, según el tipo de camino», p. 95, fila «Entrevía del vehículo, en centímetros», columna D: 260; Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»; el manual no da el ancho de las llantas"
+locator = "Tabla III.2 «Vehículos de proyecto, según el tipo de camino», p. 95, fila «Entrevía del vehículo, en centímetros», columna D: 260; Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»; el manual no da el ancho de las llantas ni la vía delantera; Figura III.9, p. 96: «Radio de giro mínimo = 15.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha, y «CTR = 14.50 m» («*CTR = Radio de giro al centro del eje frontal»)"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "La entrevía de la tabla va de cara externa a cara externa de las llantas y es igual al ancho (2,60 m): el borde exterior de cada rueda queda en el costado de la carrocería. Supuesto del complemento, del lado seguro: llantas de 0,30 m, como en los demás vehículos de diseño de la biblioteca, y vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales."
+derived = "La entrevía de la tabla va de cara externa a cara externa de las llantas traseras y es igual al ancho (2,60 m): el borde exterior de cada rueda trasera queda en el costado de la carrocería. Supuesto del complemento, del lado seguro: llantas de 0,30 m, como en los demás vehículos de diseño de la biblioteca, y vía trasera = 2,60 − 0,30 = 2,300 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La rueda delantera es la excepción, como en los vehículos de diseño de AASHTO: la figura da el radio de giro mínimo R = 15,72 m, medido en la rueda delantera externa, y el CTR = 14,50 m, medido en el centro del eje delantero; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) del centro del eje (L = 7,62 m). Con el ángulo de la fuente de max_steer, δ = 31,703° (asen(L / CTR), redondeado hacia abajo), el centro del eje queda a L / tan δ = 12,3364 m del centro de giro, a lo largo de la línea del eje trasero, y el borde exterior pasa por R a √(R² − L²) − L / tan δ = 13,7497 − 12,3364 = 1,4133 m del centro del eje: vía delantera = 2 × 1,4133 − 0,30 = 2,5266 m, redondeada al milímetro hacia arriba, 2,527 m. Se toma ese valor, que deja la rueda en R y el eje en CTR a la vez: a giro máximo, el borde exterior de la rueda delantera externa pasa a 15,7202 m del centro de giro, 0,2 mm por fuera de R (prueba crates/steerline_engine/tests/published_radius.rs). Ese borde queda a 1,4135 m del centro del eje, 0,1135 m por fuera del costado de la carrocería y 0,1935 m por fuera del de la figura, que dibuja 2,44 m de ancho. Con la rueda en el costado, el ángulo de la figura la haría pasar a 15,62 m, dentro de R."
 
 [[sources]]
 document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
 locator = "Figura III.9, p. 96: «Radio de giro mínimo = 15.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha; «CTR = 14.50 m» y «*CTR = Radio de giro al centro del eje frontal»; «*Considere el ángulo de viraje de 31.7°»; «16.19 m máx» y «11.13 m mín»; Glosario, p. 561: «Radio de Giro: Radio de la circunferencia definida por la trayectoria de la rueda delantera externa del vehículo, cuando éste efectúa un giro»"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Se lee en el centro de la huella de esa rueda, la lectura que gira más abierto, como en los vehículos de diseño de Japón y de Corea: δ = atan(L / (√(R² − L²) − t / 2)), con R = 15,72 m, L = 7,62 m y t = 2,30 m (vía delantera), que da 31,165°. El 31,7° de la figura es asin(L / CTR) = asin(7,62 / 14,50) = 31,70°, el ángulo con que el centro del eje delantero gira sobre el CTR; con él, la rueda delantera externa pasaría a 15,55 m del centro por su borde exterior con el ancho de 2,44 m de la figura, y a 15,62 m con los 2,60 m de la tabla, no a 15,72 m: las cotas de la figura no cierran. Se toma el ángulo menor, 31,165°, del lado seguro. Con él, el centro del eje delantero gira con radio L / sen δ = 14,725 m y la esquina delantera exterior pasa a 16,50 m del centro (la figura da 16,19 m como máximo) y su trayectoria interior, a 11,32 m, 0,19 m por fuera de los 11,13 m mínimos de la figura: el barrido del modelo es 0,12 m más ancho que el de la figura. Con el CTR de la figura, el giro del modelo pasa a 16,28 y 11,06 m del centro: el de la figura, ensanchado por los 2,60 m de la tabla (la figura dibuja 2,44 m)."
+derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Pero la figura imprime también el CTR, el radio de giro al centro del eje frontal, como la Tabla 2-5b de AASHTO da el de sus vehículos de diseño: se lee como en ellos, con el centro del eje delantero sobre el CTR y el borde exterior de esa rueda sobre el radio de giro mínimo (ver la fuente de las vías). El ángulo se deriva del CTR: δ = asen(L / CTR) = asen(7,62 / 14,50) = 31,703°, redondeado hacia abajo, el 31,7° de viraje que la figura pide considerar. El centro del eje delantero gira entonces con radio L / sen δ = 14,500 m (CTR publicado: 14,50 m), y el borde exterior de la rueda delantera externa, con la vía delantera de su fuente, pasa por el radio de giro mínimo publicado, R = 15,72 m. Con ese ángulo, el modelo traza el giro de 180° de la figura: su esquina delantera exterior pasa a 16,28 m del centro y su trayectoria interior, a 11,06 m, frente a los 16,19 m máximos y los 11,13 m mínimos de la figura, con los 2,60 m de ancho de la tabla, 0,08 m más por lado que los 2,44 m que dibuja la figura (prueba crates/steerline_engine/tests/sct.rs)."
 
 [[sources]]
 document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
