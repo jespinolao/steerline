@@ -8,7 +8,7 @@
 mod common;
 
 use common::design::{assert_side_view_axles, Design, MM};
-use common::{minimum_turn, vehicle};
+use common::{minimum_turn, rear_track_opened, vehicle};
 use steerline_engine::side_view::straight_length;
 
 /// Each vehicle as the manual gives it: `row`, its designation; the overall
@@ -125,11 +125,17 @@ const FIGURES: [(&str, f64, f64, f64); 5] = [
     ("mx-sct-de-2970", 14.50, 16.06, 3.67),
 ];
 
-/// How far, in metres, the model may pass from the figure's outer and inner
-/// radii. The C and the DE-2970 take the 2,60 m of Tabla III.2, 0,08 m more
-/// on each side than the 2,44 m the figures draw: their corner passes up to
-/// 0,09 m outside the figure's.
+/// How far, in metres, the model's outer front corner may pass outside the
+/// figure's. The C and the DE-2970 take the 2,60 m of Tabla III.2, 0,08 m
+/// more on each side than the 2,44 m the figures draw: their corner passes up
+/// to 0,09 m outside the figure's.
 const FIGURE_FIT: f64 = 0.10;
+
+/// The last unit's rear wheels are opened just enough for the model's inner
+/// path to pass through the figure's or inside it (each vehicle's file says
+/// by how much), as on the AASHTO design vehicles: never outside it, and at
+/// most this far inside, in metres, as in tests/aashto.rs.
+const INNER_FIT: f64 = 0.003;
 
 /// Each steers the angle of its figure's CTR, the radius of the centre of
 /// the front axle, which AASHTO's Table 2-5b also gives for its design
@@ -154,8 +160,10 @@ fn each_steers_the_angle_of_its_figures_ctr() {
 /// Turned at full lock, each model traces its figure's 180° turn: the centre
 /// of its front axle on the figure's CTR (at most 1 mm outside it: the angle
 /// is rounded down), its outer front corner on the figure's «máx» or at most
-/// `FIGURE_FIT` outside it, and its inner path within `FIGURE_FIT` of the
-/// figure's «mín».
+/// `FIGURE_FIT` outside it, and its inner path on the figure's «mín» or
+/// inside it. The four tractors open the rear wheels of their last unit for
+/// it, so their inner path passes at most `INNER_FIT` inside; the C, whose
+/// wheels stay at the body side, passes inside on its own.
 #[test]
 fn each_model_traces_its_figures_turn() {
     let mut failures = Vec::new();
@@ -171,8 +179,16 @@ fn each_model_traces_its_figures_turn() {
         if t.outer < max || t.outer > max + FIGURE_FIT {
             failures.push(format!("{id}: outer {:.4} m against {max} m", t.outer));
         }
-        if (t.inner - min).abs() > FIGURE_FIT {
-            failures.push(format!("{id}: inner {:.4} m against {min} m", t.inner));
+        if t.inner > min {
+            failures.push(format!(
+                "{id}: inner path {:.4} m outside the figure's {min} m",
+                t.inner
+            ));
+        } else if rear_track_opened(id) && t.inner < min - INNER_FIT {
+            failures.push(format!(
+                "{id}: rear wheels opened, but the inner path {:.4} m is more than {INNER_FIT} m inside the figure's {min} m",
+                t.inner
+            ));
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");

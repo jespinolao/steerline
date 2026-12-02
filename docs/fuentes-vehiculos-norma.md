@@ -415,7 +415,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al centro del tándem tra
 - **Tándems: un eje equivalente en su centro.** Las figuras acotan 1,28 m entre los ejes del tándem de los tractos y 1,22 m en los demás: así los dibujan la vista lateral, la planta y el modelo 3D. Los códigos DE cierran con esa separación: la distancia del eje delantero al último eje es la del código, en centímetros (en el DE-1980 y el DE-2970, 19,82 y 29,71 m, que el código redondea).
 - **Tracto: voladizo trasero de 1,35 m y pivote sobre el centro del tándem.** Las figuras III.11 a III.14 rotulan una cota de 1,35 m junto al tándem del tracto, que se lee, como en los tractos de AASHTO, como el fin del bastidor desde el centro del tándem. El pivote va sobre ese centro, donde cae su línea en las figuras y donde cierran sus cotas.
 - **Semirremolque y remolque (DE-2545 y DE-2970), como el WB-20D de AASHTO.** El remolque es un dolly y una caja que se apoya en él. El gancho va en la cola del semirremolque, 1,37 m detrás del centro de su tándem; el ojo de la lanza del dolly, en el gancho, y su eje equivalente, con la quinta rueda, 2,89 m detrás, bajo el pivote de la caja, donde la figura dibuja el centro del tándem del dolly. La figura no acota la separación de los ejes del dolly ni su bastidor: se dibujan con los 1,22 m del remolque y con los 0,55 m de bastidor detrás del último eje que supone el WB-20D, en un dolly de 4,05 m que queda bajo la caja.
-- **Vías y llantas: el borde exterior de cada rueda trasera en el costado.** La Tabla III.2 da una entrevía, de cara externa a cara externa de las llantas traseras, igual al ancho (260 cm), y el manual dice que en sus camiones de diseño el ancho de la carrocería es igual a esa entrevía (p. 110). Las figuras no dan vías: en los cinco, con llantas de 0,30 m, vía = ancho − 0,30 en todos los ejes salvo el delantero, cuya vía se ajusta al radio de giro mínimo (arriba).
+- **Vías y llantas: el borde exterior de cada rueda trasera en el costado, salvo en la última caja de los tractos.** La Tabla III.2 da una entrevía, de cara externa a cara externa de las llantas traseras, igual al ancho (260 cm), y el manual dice que en sus camiones de diseño el ancho de la carrocería es igual a esa entrevía (p. 110). Las figuras no dan vías: en los cinco, con llantas de 0,30 m, vía = ancho − 0,30 en todos los ejes salvo el delantero, cuya vía se ajusta al radio de giro mínimo (arriba), y el de la última caja de los cuatro tractos. Con el borde en el costado, su trayectoria interior en el giro de 180° pasaría de 7,9 a 25,4 mm por fuera del mínimo de la figura. Como en el WB-20 de AASHTO, la vía de esa caja se abre lo justo para que pase por él o por dentro: 15 mm por lado en el semirremolque del DE-1890 (vía 2,320 m), 26 mm en el del DE-1980 (2,342 m), 20 mm en la caja del remolque del DE-2545 (2,330 m) y 8 mm en la del DE-2970 (2,316 m), cuya entrevía queda 16 mm más ancha que la de la tabla. El DE-2970 la abre aunque barra más ancho que su figura, porque rige la trayectoria interior, como en AASHTO. El C pasa 7 cm por dentro de su mínimo sin abrirla.
 - **Altura: 4,25 m, la máxima de la NOM-012-SCT-2-2017 (6.2.1.2),** la norma a la que remite el manual (p. 95), que no acota el alto: en cada caja y también en el tracto. El dolly, que el manual tampoco acota, toma los 1,25 m del antetren del WB-20D (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
 - **Articulación:** las figuras piden considerar 65° (DE-1890), 68,5° (DE-1980) y 45° y 70° (DE-2545 y DE-2970) entre las unidades, pero no dicen que sean topes, así que no se fijan.
 - **Esquinas:** vivas (chaflán 0), como las dibujan las figuras.
@@ -424,17 +424,17 @@ Medidas en metros. «Entre ejes» va del eje delantero al centro del tándem tra
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior del neumático delantero exterior de cada uno en su radio, con hasta 1 mm por fuera, como en los de AASHTO.
-- `crates/steerline_engine/tests/sct.rs` comprueba la longitud, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, a las distancias de las figuras, y dónde va cada enganche. Comprueba además que cada uno gira con el ángulo del CTR de su figura, redondeado hacia abajo, y que traza el giro de 180° de la figura: el centro del eje delantero pasa sobre el CTR (a lo más 1 mm por fuera, por el redondeo), la esquina delantera exterior del modelo no pasa por dentro del máximo de la figura ni más de 10 cm por fuera, y su trayectoria interior pasa a menos de 10 cm del mínimo.
+- `crates/steerline_engine/tests/sct.rs` comprueba la longitud, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, a las distancias de las figuras, y dónde va cada enganche. Comprueba además que cada uno gira con el ángulo del CTR de su figura, redondeado hacia abajo, y que traza el giro de 180° de la figura: el centro del eje delantero pasa sobre el CTR (a lo más 1 mm por fuera, por el redondeo), la esquina delantera exterior del modelo no pasa por dentro del máximo de la figura ni más de 10 cm por fuera, y su trayectoria interior no pasa por fuera del mínimo; en los cuatro tractos, que abren para ello la vía de su última caja, pasa a lo más 3 mm por dentro, como en los de AASHTO.
 
-| Id | Ángulo | Vía delantera | Figura: máx. / mín. | Modelo: máx. / mín. |
-|---|---|---|---|---|
-| `mx-sct-c` | 31,703° | 2,527 | 16,19 / 11,13 | 16,28 / 11,06 |
-| `mx-sct-de-1890` | 28,424° | 2,439 | 14,16 / 2,43 | 14,16 / 2,44 |
-| `mx-sct-de-1980` | 28,424° | 2,439 | 14,16 / 1,33 | 14,16 / 1,36 |
-| `mx-sct-de-2545` | 23,678° | 2,342 | 14,09 / 3,81 | 14,11 / 3,83 |
-| `mx-sct-de-2970` | 20,255° | 2,287 | 16,06 / 3,67 | 16,15 / 3,68 |
+| Id | Ángulo | Vía delantera | Vía de la última caja | Figura: máx. / mín. | Modelo: máx. / mín. |
+|---|---|---|---|---|---|
+| `mx-sct-c` | 31,703° | 2,527 | — | 16,19 / 11,13 | 16,28 / 11,06 |
+| `mx-sct-de-1890` | 28,424° | 2,439 | 2,320 | 14,16 / 2,43 | 14,16 / 2,429 |
+| `mx-sct-de-1980` | 28,424° | 2,439 | 2,342 | 14,16 / 1,33 | 14,16 / 1,329 |
+| `mx-sct-de-2545` | 23,678° | 2,342 | 2,330 | 14,09 / 3,81 | 14,11 / 3,810 |
+| `mx-sct-de-2970` | 20,255° | 2,287 | 2,316 | 16,06 / 3,67 | 16,15 / 3,670 |
 
-Vía delantera y radios exterior / interior del giro de 180°, en metros. El modelo traza el giro de su figura: en el C y el DE-2970, con la esquina más afuera por los 2,60 m de la tabla (la figura dibuja 2,44 m). En los cuatro tractos, su trayectoria interior pasa de 0,8 a 2,5 cm por fuera de la de la figura.
+Vías y radios exterior / interior del giro de 180°, en metros. La vía de la última caja es la abierta (arriba); el C no la abre. El modelo traza el giro de su figura: en el C y el DE-2970, con la esquina más afuera por los 2,60 m de la tabla (la figura dibuja 2,44 m). La trayectoria interior de los cuatro tractos pasa por el mínimo de la figura o a menos de 1 mm por dentro, y la del C, 7 cm por dentro.
 
 ### Lo que no se agregó
 
