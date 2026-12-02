@@ -6,14 +6,12 @@
 //! does not say where on the tyre it measures it (`AT_TYRE_CENTRE`), puts
 //! that centre on it: the outer edge passes half a tyre wider. This is where
 //! ISO 7457, SAE J695 and the Japanese type test measure, and the reading
-//! that turns widest. Three standards' design vehicles are read there too:
+//! that turns widest. Two standards' design vehicles are read there too:
 //! Japan's, where the 保安基準, art. 6, measures every vehicle's turning
-//! radius (the 道路構造令 does not say where it measures); Korea's, where
-//! the 해설 of its rule says it measures; and Mexico's, whose SCT manual
-//! defines the radius by the path of the outer front wheel without saying
-//! where on the wheel. A document that measures its radius at the centre
-//! of the steering axle (`AT_STEER_AXLE_CENTRE`) puts that centre on it.
-//! The others put the outer edge of the outer front tyre
+//! radius (the 道路構造令 does not say where it measures), and Korea's,
+//! where the 해설 of its rule says it measures. A document that measures its
+//! radius at the centre of the steering axle (`AT_STEER_AXLE_CENTRE`) puts
+//! that centre on it. The others put the outer edge of the outer front tyre
 //! on the published radius: the sheets that say so and the design vehicles
 //! of the standards that measure there. A diameter is checked at half of
 //! it. A sheet that also gives a wall-to-wall diameter, or a radius of the
@@ -501,9 +499,10 @@ const PUBLISHED: [(&str, f64, &str); 119] = [
     ("kr-gujo-vehiculo-pequeno", 7.0, "«최소회전 반지름» 7,0"),
     ("kr-gujo-camion", 12.0, "«최소회전 반지름» 12,0"),
     ("kr-gujo-semirremolque", 12.0, "«최소회전 반지름» 12,0"),
-    // SCT manual (2018), Figures III.9 and III.11 to III.14: «la trayectoria
-    // de la rueda delantera externa», by its glossary, without saying where
-    // on the wheel: at the centre of the tyre's contact (`AT_TYRE_CENTRE`).
+    // SCT manual (2018), Figures III.9 and III.11 to III.14: the radius of the
+    // outer front wheel's path. Each figure also prints its CTR, the radius
+    // of the centre of the front axle, as AASHTO's Table 2-5b does: read as
+    // AASHTO's, at the outer edge, with the angle from the CTR (tests/sct.rs).
     ("mx-sct-c", 15.72, "«Radio de giro mínimo = 15.72 m»"),
     ("mx-sct-de-1890", 13.72, "«Radio de giro mínimo = 13.72 m»"),
     ("mx-sct-de-1980", 13.72, "«Radio de giro mínimo = 13.72 m»"),
@@ -893,11 +892,11 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// contact, not at its outer edge: the ISO 7457:1997 turning diameter (the
 /// Cat 798 AC sheet quotes it), the Japanese type test, and every turning
 /// circle that does not say where on the tyre it is measured, read where it
-/// turns widest. Of the standards' design vehicles, only Japan's, Korea's
-/// and Mexico's are read there, for the reasons their comments below give.
-/// With a published radius R, a wheelbase L and a tyre width w the outer
-/// edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 70] = [
+/// turns widest. Of the standards' design vehicles, only Japan's and
+/// Korea's are read there, for the reasons their comments below give. With
+/// a published radius R, a wheelbase L and a tyre width w the outer edge
+/// passes at hypot(sqrt(R² − L²) + w/2, L).
+const AT_TYRE_CENTRE: [&str; 65] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -985,15 +984,6 @@ const AT_TYRE_CENTRE: [&str; 70] = [
     "kr-gujo-vehiculo-pequeno",
     "kr-gujo-camion",
     "kr-gujo-semirremolque",
-    // Mexico's design vehicles (SCT, Manual de Proyecto Geométrico de
-    // Carreteras, 2018): its glossary (p. 561) defines the turning radius by
-    // the path of the outer front wheel, without saying where on the wheel;
-    // read, as Japan's, where it turns widest.
-    "mx-sct-c",
-    "mx-sct-de-1890",
-    "mx-sct-de-1980",
-    "mx-sct-de-2545",
-    "mx-sct-de-2970",
     // Japanese type test (TRIAS 06-001-01, 3.1): the contact centre of the
     // outermost tyre, here the outer front tyre, whose radius the sheets
     // declare.
