@@ -1,4 +1,4 @@
-//! The legal ring of the EU and of Great Britain: a bus type-approved in the
+//! The legal ring of the EU, Great Britain and Korea: a bus type-approved in the
 //! European Union turns within a swept circle of outer radius 12,50 m and
 //! inner radius 5,30 m (Directive 96/53/EC, Annex I, point 1.5; Implementing
 //! Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to
@@ -218,27 +218,14 @@ fn inner_check(v: &Vehicle) -> Result<(), String> {
     Ok(())
 }
 
-/// Every maker bus homologated in the EU or type-approved in Great Britain
-/// passes the ring, and cites it in a source of its steering; one listed in
-/// `MEASURED_INSIDE` passes the outer circle and still comes inside the
-/// inner one.
-#[test]
-fn every_type_approved_bus_in_the_library_passes_the_ring() {
+/// The buses `ids`, homologated under the rules that a source of their
+/// steering must cite (each of `citations`, in its document), against the
+/// ring: each passes it, or, listed in `MEASURED_INSIDE`, passes the outer
+/// circle and still comes inside the inner one. Returns the failures.
+fn ring_failures(ids: &[&str], citations: &[&str]) -> Vec<String> {
     let library = builtin();
     let mut failures = Vec::new();
-    for id in MEASURED_INSIDE {
-        assert!(
-            EU_TYPE_APPROVED.contains(&id)
-                || GB_TYPE_APPROVED.contains(&id)
-                || KR_TYPE_APPROVED.contains(&id),
-            "{id}: not in EU_TYPE_APPROVED, GB_TYPE_APPROVED or KR_TYPE_APPROVED"
-        );
-    }
-    const EU: &[&str] = &["2021/535"];
-    const GB: &[&str] = &["SI 1986/1078", "1230/2012"];
-    let eu = EU_TYPE_APPROVED.map(|id| (id, EU));
-    let gb = GB_TYPE_APPROVED.map(|id| (id, GB));
-    for (id, citations) in eu.into_iter().chain(gb) {
+    for &id in ids {
         let v = library
             .iter()
             .find(|v| v.id == id)
@@ -264,43 +251,46 @@ fn every_type_approved_bus_in_the_library_passes_the_ring() {
             ));
         }
     }
+    failures
+}
+
+/// Every maker bus homologated in the EU passes the ring, and cites the
+/// Implementing Regulation (EU) 2021/535 in a source of its steering; one
+/// listed in `MEASURED_INSIDE` passes the outer circle and still comes
+/// inside the inner one.
+#[test]
+fn every_eu_type_approved_bus_in_the_library_passes_the_ring() {
+    for id in MEASURED_INSIDE {
+        assert!(
+            EU_TYPE_APPROVED.contains(&id)
+                || GB_TYPE_APPROVED.contains(&id)
+                || KR_TYPE_APPROVED.contains(&id),
+            "{id}: not in EU_TYPE_APPROVED, GB_TYPE_APPROVED or KR_TYPE_APPROVED"
+        );
+    }
+    let failures = ring_failures(&EU_TYPE_APPROVED, &["2021/535"]);
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// Every maker bus type-approved in Great Britain passes the ring, and
+/// cites the Construction and Use Regulations (SI 1986/1078) and the GB
+/// version of Regulation (EU) No 1230/2012 in a source of its steering, as
+/// for the EU.
+#[test]
+fn every_gb_type_approved_bus_in_the_library_passes_the_ring() {
+    let failures = ring_failures(&GB_TYPE_APPROVED, &["SI 1986/1078", "1230/2012"]);
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 
 /// Every maker bus type-approved in Korea passes the ring, and cites the
-/// Korean rule and its test method in a source of its steering; one listed
-/// in `MEASURED_INSIDE` passes the outer circle and still comes inside the
-/// inner one.
+/// Korean rule and its test method in a source of its steering, as for the
+/// EU.
 #[test]
 fn every_korean_type_approved_bus_in_the_library_passes_the_ring() {
-    let library = builtin();
-    let mut failures = Vec::new();
-    for id in KR_TYPE_APPROVED {
-        let v = library
-            .iter()
-            .find(|v| v.id == id)
-            .unwrap_or_else(|| panic!("{id} is not in the library"));
-        for citation in ["성능과 기준에 관한 규칙", "성능과 기준 시행세칙"] {
-            assert!(
-                v.sources
-                    .iter()
-                    .any(|s| s.document.contains(citation)
-                        && s.fields.iter().any(|f| f == "max_steer")),
-                "{id}: no source of max_steer cites «{citation}»"
-            );
-        }
-        if let Err(failure) = outer_check(v) {
-            failures.push(failure);
-        } else if !MEASURED_INSIDE.contains(&id) {
-            if let Err(failure) = inner_check(v) {
-                failures.push(failure);
-            }
-        } else if inner_check(v).is_ok() {
-            failures.push(format!(
-                "{id}: no point comes inside 5.30 m any more; take it out of MEASURED_INSIDE"
-            ));
-        }
-    }
+    let failures = ring_failures(
+        &KR_TYPE_APPROVED,
+        &["성능과 기준에 관한 규칙", "성능과 기준 시행세칙"],
+    );
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 

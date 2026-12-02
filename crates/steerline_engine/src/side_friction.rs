@@ -39,11 +39,12 @@ pub enum Standard {
     /// Basada en el DM 5 novembre 2001 (Italia), fila de las vías urbanas.
     #[serde(rename = "dm-2001-urbane")]
     ItUrban,
-    /// La del comentario del 道路構造令 (Japón) que reproduce el MLIT.
+    /// «Kozorei»: la del comentario del 道路構造令 (Japón) que reproduce el
+    /// MLIT.
     #[serde(rename = "kozorei-2021")]
     JpKozorei,
-    /// La del comentario de MOLIT al 도로의 구조·시설 기준에 관한 규칙
-    /// (Corea), el 해설 de 2021.
+    /// «Gujo Gyuchik»: la del comentario de MOLIT (el 해설 de 2021) al
+    /// 도로의 구조·시설 기준에 관한 규칙 (Corea).
     #[serde(rename = "gujo-2021")]
     KrGujo,
 }
@@ -144,13 +145,14 @@ const IT_EXTRAURBAN: &[(f64, f64)] = &[
 /// D, E, F urbane, e relative strade di servizio». No cubre sobre 80 km/h ni
 /// bajo 25 km/h.
 const IT_URBAN: &[(f64, f64)] = &[(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.0, 0.16)];
-/// La del 道路構造令 (Japón), del MLIT, «道路構造令について（３）», sección 4
-/// «線形», p. 77: el «表 最小曲線半径の算定値», columna «設計上の横すべり
-/// 摩擦係数 f», por velocidad de proyecto; la lámina la toma del comentario
-/// de pago de la Japan Road Association, «道路構造令の解説と運用» (marzo de
-/// 2021). Son valores de comodidad, no de adherencia, y llanos bajo 40 km/h:
-/// a velocidad de maniobra, los más bajos de Steerline con los de Corea. No
-/// cubre sobre 120 km/h ni bajo 20 km/h.
+/// La del 道路構造令 (Japón), «Kozorei» en Steerline. Del MLIT,
+/// «道路構造令について（３）～道路構造の各規定～», sección «４ 線形»,
+/// «４－１－１ 曲線半径», p. 77: el «表 最小曲線半径の算定値», columna
+/// «設計上の横すべり摩擦係数 f», por velocidad de proyecto; la lámina la toma
+/// del comentario de pago de la Japan Road Association,
+/// «道路構造令の解説と運用» (marzo de 2021). Son valores de comodidad, no de
+/// adherencia, y llanos bajo 40 km/h: a velocidad de maniobra, los más bajos
+/// de Steerline con los de Corea. No cubre sobre 120 km/h ni bajo 20 km/h.
 const JP_KOZOREI: &[(f64, f64)] = &[
     (20.0, 0.15),
     (30.0, 0.15),
@@ -162,12 +164,13 @@ const JP_KOZOREI: &[(f64, f64)] = &[
     (120.0, 0.10),
 ];
 
-/// La de MOLIT (Corea), «도로의 구조·시설 기준에 관한 규칙 해설» (diciembre
-/// de 2021), p. 225: tabla 5-1 «설계속도에 따른 횡방향미끄럼마찰계수», por
-/// velocidad de proyecto. Es del comentario, no del reglamento, que solo da
-/// los radios que salen de ella (art. 19). Son valores de comodidad (pp.
-/// 224–225), llanos bajo 50 km/h: a velocidad de maniobra, los más bajos de
-/// Steerline con los de Japón. No cubre sobre 120 km/h ni bajo 20 km/h.
+/// La de MOLIT (Corea), «Gujo Gyuchik» en Steerline:
+/// «도로의 구조·시설 기준에 관한 규칙 해설» (diciembre de 2021), p. 225,
+/// tabla 5-1 «설계속도에 따른 횡방향미끄럼마찰계수», por velocidad de
+/// proyecto. Es del comentario, no del reglamento, que solo da los radios que
+/// salen de ella (art. 19). Son valores de comodidad (pp. 224–225), llanos
+/// bajo 50 km/h: a velocidad de maniobra, los más bajos de Steerline con los
+/// de Japón. No cubre sobre 120 km/h ni bajo 20 km/h.
 const KR_GUJO: &[(f64, f64)] = &[
     (20.0, 0.16),
     (30.0, 0.16),

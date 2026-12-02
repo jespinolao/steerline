@@ -131,9 +131,10 @@ fn dm_2001_is_its_two_rows_of_ft_max() {
     assert!(close(table_friction(Standard::ItUrban, 50.0).0, 0.205));
 }
 
-/// Japón: la tabla del MLIT, «道路構造令について（３）», p. 77, columna
-/// «設計上の横すべり摩擦係数 f», que reproduce la del comentario de la Japan
-/// Road Association (2021). Llana de 20 a 40 km/h.
+/// Japón: la tabla del MLIT, «道路構造令について（３）～道路構造の各規定～»,
+/// sección «４ 線形», «４－１－１ 曲線半径», p. 77, «表 最小曲線半径の算定値»,
+/// columna «設計上の横すべり摩擦係数 f», que reproduce la del comentario de
+/// la Japan Road Association (marzo de 2021). Llana de 20 a 40 km/h.
 #[test]
 fn kozorei_is_the_mlit_table() {
     let rows = [

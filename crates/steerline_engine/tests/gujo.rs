@@ -7,27 +7,18 @@
 //! derives for them (pp. 259–267). Their turning radius, at the centre of the
 //! outer front wheel, is checked in tests/published_radius.rs.
 
+mod common;
+
 use std::f64::consts::PI;
 
+use common::design::{
+    assert_keeps_its_table, assert_king_pins_over_the_rear_axle, assert_side_view_axles, Design,
+};
+use common::vehicle;
 use steerline_engine::kinematics::simulate;
-use steerline_engine::library::builtin;
 use steerline_engine::path::{Path, Pose, Segment};
-use steerline_engine::side_view::{side_view, straight_length, Stroke};
 use steerline_engine::sweep::unit_outline;
 use steerline_engine::Vehicle;
-
-/// One design vehicle as its rule gives it: (id, its row in the table,
-/// overall length, width of each unit, height of each unit, the drawn axles
-/// in metres from the front, and the hitches in metres from the front).
-struct Design {
-    id: &'static str,
-    row: &'static str,
-    length: f64,
-    widths: &'static [f64],
-    heights: &'static [f64],
-    axles: &'static [f64],
-    hitches: &'static [f64],
-}
 
 /// The table of art. 5, paragraph 2: 앞내민길이, then 축간거리 (앞축간거리
 /// and 뒤축간거리 in the semi-trailer), to the centre of a rear tandem,
@@ -71,65 +62,18 @@ const DESIGNS: [Design; 4] = [
     },
 ];
 
-const MM: f64 = 0.0005;
-
-fn vehicle(id: &str) -> Vehicle {
-    builtin()
-        .into_iter()
-        .find(|v| v.id == id)
-        .unwrap_or_else(|| panic!("{id} is not in the library"))
-}
-
+/// Their names end with the rule's name in Latin script, «Gujo Gyuchik»,
+/// as the stamp draws it.
 #[test]
 fn the_design_vehicles_keep_the_lengths_widths_and_heights_of_article_5() {
-    for d in &DESIGNS {
-        let v = vehicle(d.id);
-        assert!(v.name.ends_with(" (도로구조규칙)"), "{}: {}", d.id, v.name);
-        assert_eq!(v.class, d.row, "{}", d.id);
-        assert!(
-            v.sources
-                .iter()
-                .any(|s| s.locator.contains(&format!("«{}»", d.row))),
-            "{}: no source quotes its row «{}»",
-            d.id,
-            d.row
-        );
-        assert!((straight_length(&v) - d.length).abs() < MM, "{}", d.id);
-        let widths: Vec<f64> = v.units.iter().map(|u| u.width).collect();
-        assert_eq!(widths, d.widths, "{}", d.id);
-        let heights: Vec<f64> = v
-            .units
-            .iter()
-            .map(|u| u.height.as_ref().unwrap().metres)
-            .collect();
-        assert_eq!(heights, d.heights, "{}", d.id);
-    }
+    assert_keeps_its_table(&DESIGNS, " (Gujo Gyuchik)");
 }
 
 /// The axles of the side view, from the front: a tandem's two axles 1,05 m
 /// apart around its equivalent axle.
 #[test]
 fn the_side_views_draw_the_axles_of_the_commentary() {
-    for d in &DESIGNS {
-        let v = vehicle(d.id);
-        let mut drawn: Vec<f64> = side_view(&v)
-            .strokes
-            .iter()
-            .filter_map(|stroke| match *stroke {
-                Stroke::Circle {
-                    center: (x, y),
-                    radius,
-                } if (y - radius).abs() < 1e-9 => Some(x),
-                _ => None,
-            })
-            .collect();
-        drawn.sort_by(f64::total_cmp);
-        drawn.dedup_by(|a, b| (*a - *b).abs() < MM);
-        assert_eq!(drawn.len(), d.axles.len(), "{}: {drawn:?}", d.id);
-        for (x, expected) in drawn.iter().zip(d.axles) {
-            assert!((x - expected).abs() < MM, "{}: {drawn:?}", d.id);
-        }
-    }
+    assert_side_view_axles(&DESIGNS);
 }
 
 /// The king pin is over the tractor's rear axle («as» = 0, 해설, pp.
@@ -137,23 +81,7 @@ fn the_side_views_draw_the_axles_of_the_commentary() {
 /// behind it («a2»).
 #[test]
 fn the_king_pin_is_over_the_tractors_rear_axle() {
-    for d in &DESIGNS {
-        let v = vehicle(d.id);
-        let mut hitches = Vec::new();
-        let mut front = 0.0;
-        for pair in v.units.windows(2) {
-            let (lead, towed) = (&pair[0], &pair[1]);
-            assert_eq!(lead.hitch_from_rear_axle, Some(0.0), "{}", d.id);
-            let hitch = front + lead.rear_axle.position + lead.hitch_from_rear_axle.unwrap();
-            hitches.push(hitch);
-            assert_eq!(towed.towed_from_hitch, Some(9.0), "{}", d.id);
-            front = hitch - towed.front_overhang;
-        }
-        assert_eq!(hitches.len(), d.hitches.len(), "{}", d.id);
-        for (x, expected) in hitches.iter().zip(d.hitches) {
-            assert!((x - expected).abs() < MM, "{}: {hitches:?}", d.id);
-        }
-    }
+    assert_king_pins_over_the_rear_axle(&DESIGNS, 9.0);
 }
 
 /// The commentary's parameters of a vehicle (해설, pp. 262–264).
@@ -227,40 +155,45 @@ impl Widening {
     }
 }
 
-/// The widening per lane, ε = B − b, that the commentary computes (해설,
-/// table 5-11, pp. 266–267, «계산값»), at the radii that bound the steps of
-/// the table of art. 22: (id, lane radius, ε to the centimetre).
-const TABLE_5_11: [(&str, f64, f64); 22] = [
-    ("kr-gujo-camion", 200.0, 0.20),
-    ("kr-gujo-camion", 110.0, 0.36),
-    ("kr-gujo-camion", 65.0, 0.61),
-    ("kr-gujo-camion", 45.0, 0.88),
-    ("kr-gujo-camion", 35.0, 1.14),
-    ("kr-gujo-camion", 25.0, 1.60),
-    ("kr-gujo-camion", 20.0, 2.01),
-    ("kr-gujo-camion", 18.0, 2.25),
-    ("kr-gujo-camion", 15.0, 2.77),
-    ("kr-gujo-semirremolque", 280.0, 0.20),
-    ("kr-gujo-semirremolque", 150.0, 0.37),
-    ("kr-gujo-semirremolque", 90.0, 0.62),
-    ("kr-gujo-semirremolque", 65.0, 0.86),
-    ("kr-gujo-semirremolque", 50.0, 1.12),
-    ("kr-gujo-semirremolque", 40.0, 1.40),
-    ("kr-gujo-semirremolque", 35.0, 1.61),
-    ("kr-gujo-semirremolque", 30.0, 1.89),
-    ("kr-gujo-semirremolque", 20.0, 2.96),
-    ("kr-gujo-vehiculo-pequeno", 55.0, 0.20),
-    ("kr-gujo-vehiculo-pequeno", 45.0, 0.24),
-    ("kr-gujo-vehiculo-pequeno", 25.0, 0.43),
-    ("kr-gujo-vehiculo-pequeno", 15.0, 0.71),
+/// Table 5-11 of the commentary (해설, pp. 266–267), as it prints it: for
+/// each range of lane radii of a vehicle, the «계산값», the widening per lane
+/// ε = B − b that the commentary computes at the two ends of the range, to
+/// the centimetre. (id, smaller radius, larger radius, ε at the larger
+/// radius, ε at the smaller one): «65 이상 110 미만» and «0.36〜0.61» is
+/// (65, 110, 0.36, 0.61). Every value is printed, none comes from the
+/// formula: the ends of the ranges are the radii that bound the steps of the
+/// table of art. 22, and each inner end is printed twice, as the end of two
+/// ranges. The last four ranges of the semi-trailer print the larger value
+/// first («1.40〜1.12» for 40 to 50 m); the small vehicle's ranges open
+/// p. 267.
+const TABLE_5_11: [(&str, f64, f64, f64, f64); 19] = [
+    ("kr-gujo-camion", 110.0, 200.0, 0.20, 0.36),
+    ("kr-gujo-camion", 65.0, 110.0, 0.36, 0.61),
+    ("kr-gujo-camion", 45.0, 65.0, 0.61, 0.88),
+    ("kr-gujo-camion", 35.0, 45.0, 0.88, 1.14),
+    ("kr-gujo-camion", 25.0, 35.0, 1.14, 1.60),
+    ("kr-gujo-camion", 20.0, 25.0, 1.60, 2.01),
+    ("kr-gujo-camion", 18.0, 20.0, 2.01, 2.25),
+    ("kr-gujo-camion", 15.0, 18.0, 2.25, 2.77),
+    ("kr-gujo-semirremolque", 150.0, 280.0, 0.20, 0.37),
+    ("kr-gujo-semirremolque", 90.0, 150.0, 0.37, 0.62),
+    ("kr-gujo-semirremolque", 65.0, 90.0, 0.62, 0.86),
+    ("kr-gujo-semirremolque", 50.0, 65.0, 0.86, 1.12),
+    ("kr-gujo-semirremolque", 40.0, 50.0, 1.12, 1.40),
+    ("kr-gujo-semirremolque", 35.0, 40.0, 1.40, 1.61),
+    ("kr-gujo-semirremolque", 30.0, 35.0, 1.61, 1.89),
+    ("kr-gujo-semirremolque", 20.0, 30.0, 1.89, 2.96),
+    ("kr-gujo-vehiculo-pequeno", 45.0, 55.0, 0.20, 0.24),
+    ("kr-gujo-vehiculo-pequeno", 25.0, 45.0, 0.24, 0.43),
+    ("kr-gujo-vehiculo-pequeno", 15.0, 25.0, 0.43, 0.71),
 ];
 
 /// The commentary's closed forms, with the parameters of the library's
-/// vehicles, give the widening of its table 5-11, from which art. 22 takes
-/// its steps.
+/// vehicles, give the widening its table 5-11 prints at both ends of every
+/// range, from which art. 22 takes its steps.
 #[test]
 fn the_commentary_formulas_give_its_table_5_11() {
-    for (id, rc, published) in TABLE_5_11 {
+    for (id, smaller, larger, at_larger, at_smaller) in TABLE_5_11 {
         let w = widening(id);
         let v = vehicle(id);
         let unit = &v.units[0];
@@ -276,11 +209,13 @@ fn the_commentary_formulas_give_its_table_5_11() {
             assert_eq!(v.units[1].towed_from_hitch, Some(t.a2), "{id}");
             assert_eq!(v.units[1].width, t.b2, "{id}");
         }
-        let epsilon = w.width(rc) - w.b;
-        assert!(
-            (epsilon - published).abs() <= 0.006,
-            "{id}, R {rc} m: ε = {epsilon:.3} m; table 5-11: {published:.2} m"
-        );
+        for (rc, printed) in [(larger, at_larger), (smaller, at_smaller)] {
+            let epsilon = w.width(rc) - w.b;
+            assert!(
+                (epsilon - printed).abs() <= 0.006,
+                "{id}, R {rc} m: ε = {epsilon:.3} m; table 5-11: {printed:.2} m"
+            );
+        }
     }
 }
 

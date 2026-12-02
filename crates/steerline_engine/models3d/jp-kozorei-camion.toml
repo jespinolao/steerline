@@ -1,4 +1,4 @@
-# Camión 12,00 m (道路構造令): ficha de forma del modelo 3D. Vehículo de
+# Camión 12,00 m (Kozorei): ficha de forma del modelo 3D. Vehículo de
 # diseño: la forma del camión de 2 ejes de REDEVU, de cabina avanzada con
 # furgón, a las medidas de su archivo. Cambian los colores.
 base = "redevu-camion-2-ejes"

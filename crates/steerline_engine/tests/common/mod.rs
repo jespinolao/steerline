@@ -5,6 +5,7 @@
 //! dg2018.rs). Each of them reads only some of the fields.
 #![allow(dead_code)]
 
+pub mod design;
 pub mod front_corners;
 pub mod sources;
 

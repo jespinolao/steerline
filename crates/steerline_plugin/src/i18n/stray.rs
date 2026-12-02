@@ -6,8 +6,10 @@
 use std::path::Path;
 
 /// Lo que sí queda escrito: el nombre del complemento, los comandos con
-/// tilde, el nombre de la tabla de tipos de línea y el mercado de
-/// `Variant::Chile` (un dato que traduce `names::market`).
+/// tilde, el nombre de la tabla de tipos de línea, el mercado de
+/// `Variant::Chile` (un dato que traduce `names::market`) y la norma coreana
+/// que cierra el nombre de sus vehículos de diseño, que la lista quita
+/// (`select_dialog::base_name`): un nombre propio, que no se traduce.
 const ALLOWED: &[&str] = &[
     "Steerline",
     "VEHÍCULO",
@@ -15,6 +17,7 @@ const ALLOWED: &[&str] = &[
     "ATRÁS",
     "Continuous",
     "Chile",
+    " (Gujo Gyuchik)",
 ];
 
 /// Las macros y métodos cuyo texto es para quien programa, no para el
