@@ -393,6 +393,9 @@ mod tests {
                 "DM 2001 urbane (意大利)",
                 "Kozorei (日本)",
                 "Gujo Gyuchik (韩国)",
+                "CJJ 37-2012 (中国)",
+                "NOM-004-SEDATU-2023 (墨西哥)",
+                "SCT 2018, intersecciones (墨西哥)",
             ])
         );
         assert_eq!(
@@ -406,6 +409,9 @@ mod tests {
                 "DM 2001 urbane (イタリア)",
                 "Kozorei (日本)",
                 "Gujo Gyuchik (韓国)",
+                "CJJ 37-2012 (中国)",
+                "NOM-004-SEDATU-2023 (メキシコ)",
+                "SCT 2018, intersecciones (メキシコ)",
             ])
         );
         assert_eq!(
@@ -419,6 +425,9 @@ mod tests {
                 "DM 2001 urbane (이탈리아)",
                 "Kozorei (일본)",
                 "Gujo Gyuchik (한국)",
+                "CJJ 37-2012 (중국)",
+                "NOM-004-SEDATU-2023 (멕시코)",
+                "SCT 2018, intersecciones (멕시코)",
             ])
         );
     }
