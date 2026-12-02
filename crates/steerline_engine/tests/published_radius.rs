@@ -23,9 +23,10 @@
 //! type-approved in Great Britain whose widest reading of an ambiguous
 //! diameter would put its outermost front point beyond the legal ring
 //! (`RING_CAP`) has that point on R = 12,50 m, and the diameter is read at
-//! the body. A bus whose sheet names the ZF RL 82 EC front axle has its turn
-//! capped at the stop Daimler publishes for that axle (`AXLE_STOP`), and
-//! passes its published figures on or outside them. The outermost front
+//! the body. A bus whose sheet names the ZF RL 82 EC front axle never turns
+//! beyond the equivalent angle of the stop Daimler publishes for that axle
+//! (`AXLE_STOP`); where that cap governs, it passes its published figures on
+//! or outside them. The outermost front
 //! point is the plan's square corner or, where the maker's own figures or
 //! plan drawing give the radius of the front corners (`FRONT_CORNERS`,
 //! AGENTS.md «Rounded fronts»), the arc of those corners; the swept outline
@@ -329,9 +330,12 @@ const PUBLISHED: [(&str, f64, &str); 99] = [
         "8.1m (8.9m)",
     ),
     // Menarini publishes only the wall-to-wall diameter, traced by the body
-    // (`BODY_ONLY`); Karsan, which built the Citymood 12, also its kerb-to-kerb
-    // radius, read at the centre of the tyre, with Menarini's diameter as its
-    // clearance. The ZF RL 82 EC stop caps all three (`AXLE_STOP`).
+    // (`BODY_ONLY`); the ZF RL 82 EC stop caps the Citymood 10's turn
+    // (`AXLE_STOP`). Karsan, which built the Citymood 12, also gives its
+    // kerb-to-kerb radius, read as the Citaro K's track circle: with the
+    // narrowest plausible track (2,129 m) for the angle and the file's, flush
+    // with the side (2,275 m), its tyre centre passes 5,3 cm wider than
+    // R = 8,594 m; Menarini's diameter is its clearance.
     (
         "ficha-bus-menarini-citymood-10",
         8.578,
@@ -339,7 +343,7 @@ const PUBLISHED: [(&str, f64, &str); 99] = [
     ),
     (
         "ficha-bus-menarini-citymood-12",
-        8.594,
+        8.6472,
         "«Turning Radius (Kerb to kerb) (mm)» 8.594",
     ),
     (
@@ -358,12 +362,14 @@ const PUBLISHED: [(&str, f64, &str); 99] = [
     // Wrightbus publishes no turning figure for these two London buses: by a
     // declared exception, their turning circle comes from TfL's table of
     // London buses, read at the body (`BODY_ONLY`): read at the tyre, the New
-    // Routemaster would leave the legal ring. The ZF RL 82 EC stop caps the
-    // StreetDeck (`AXLE_STOP`): its outer front corner passes 13,6 cm outside
-    // R = 10,147 m.
+    // Routemaster would leave the legal ring. TfL gives the StreetDeck one
+    // circle for its short front (2,532 m) and its Stealth front (2,607 m, the
+    // maker's sheet): its angle is taken with the short front, the smaller
+    // one, so the model's longer front passes its outer front corner at
+    // hypot(L + 2,607, sqrt(R² − (L + 2,532)²)), 5,9 cm outside R = 10,147 m.
     (
         "ficha-bus-wrightbus-streetdeck-106",
-        10.147,
+        10.2057,
         "«Turning circle» 20,294",
     ),
     (
@@ -711,38 +717,45 @@ const BODY_ONLY: [&str; 9] = [
 
 /// Buses whose own sheet names the ZF RL 82 EC front axle, for which Daimler
 /// publishes a stop of 53° at the inner wheel and 46° at the outer one on its
-/// Citaro sheet: by the maintainer's decision of 2026-12-02, their turn is
-/// capped at that stop, converted with each bus's own track, the smaller
-/// angle (vehicle id, how a source locator quotes the stop). At full lock the
-/// inner front wheel turns the stop, or at most `STOP_SLACK` less, and the
-/// outer one no more than its stop; their published figures are passed on or
-/// outside, never inside.
-const AXLE_STOP: [(&str, &str); 4] = [
+/// Citaro sheet (vehicle id, how a source locator quotes the stop, whether
+/// the stop governs). By the maintainer's decision of 2026-12-02, their turn
+/// never goes beyond that stop, taken as the equivalent angle of its two
+/// wheels, cot δ = (cot δo + cot δi) / 2, as the library converts a published
+/// pair of wheel angles: `max_steer` is the smaller of its reading and that
+/// cap. Where the cap governs, `max_steer` is the cap rounded down to six
+/// decimals, and the published figures are passed on or outside, never
+/// inside; elsewhere a published figure gives a smaller angle.
+const AXLE_STOP: [(&str, &str, bool); 5] = [
     (
         "ficha-bus-menarini-citymood-10",
         "«Wheel impact front axle max. [°]» 53°/46°",
+        true,
     ),
     (
         "ficha-bus-menarini-citymood-12",
         "«Wheel impact front axle max. [°]» 53°/46°",
+        false,
     ),
     (
         "ficha-bus-menarini-citymood-12e",
         "«Wheel impact front axle max. [°]» 53°/46°",
+        false,
+    ),
+    (
+        "ficha-bus-menarini-citymood-18",
+        "«Wheel impact front axle max. [°]» 53°/46°",
+        false,
     ),
     (
         "ficha-bus-wrightbus-streetdeck-106",
         "«Wheel impact front axle max. [°]» 53°/46°",
+        false,
     ),
 ];
 
 /// The stop of the ZF RL 82 EC on Daimler's Citaro sheet, in degrees: the
 /// inner front wheel and the outer one.
 const ZF_RL_82_EC_STOP: (f64, f64) = (53.0, 46.0);
-
-/// Slack, in degrees, below the stop: `max_steer` is rounded down to six
-/// decimals, which turns the inner wheel a hair less than the stop.
-const STOP_SLACK: f64 = 0.001;
 
 /// Radius (m) of the outer circle of the legal ring of the EU and of Great
 /// Britain (`eu_ring.rs`).
@@ -899,15 +912,22 @@ fn a_body_only_figure_has_no_other_reading() {
 }
 
 /// The ZF RL 82 EC stop caps its buses: each cites the stop and the axle in
-/// a source of its steering, and at full lock its inner front wheel turns
-/// the stop (the smaller angle governs) while the outer one stays within its
-/// own. The wheels steer as Ackermann's: tan δ_inner = L / (L / tan δ − t / 2)
-/// and tan δ_outer = L / (L / tan δ + t / 2), with t the front track.
+/// a source of its steering, and its angle is the stop's equivalent angle,
+/// cot δ = (cot δo + cot δi) / 2, rounded down to six decimals, where the
+/// cap governs, and smaller elsewhere.
 #[test]
 fn the_zf_rl_82_ec_stop_caps_its_buses() {
     let library = builtin();
-    let (inner_stop, outer_stop) = ZF_RL_82_EC_STOP;
-    for (id, quoted) in AXLE_STOP {
+    let (inner, outer) = ZF_RL_82_EC_STOP;
+    let cot = |degrees: f64| 1.0 / degrees.to_radians().tan();
+    let cap = ((cot(outer) + cot(inner)) / 2.0).recip().atan();
+    assert!(
+        (cap.to_degrees() - 49.317).abs() < 0.001,
+        "{}",
+        cap.to_degrees()
+    );
+    let cap = (cap * 1e6).floor() / 1e6;
+    for (id, quoted, governs) in AXLE_STOP {
         let v = library
             .iter()
             .find(|v| v.id == id)
@@ -918,20 +938,19 @@ fn the_zf_rl_82_ec_stop_caps_its_buses() {
                 && s.fields.iter().any(|f| f == "max_steer")),
             "{id}: no source of max_steer quotes «{quoted}» and the ZF RL 82 EC"
         );
-        let unit = &v.units[0];
-        let track = unit.steer_axle.as_ref().unwrap().track;
-        let wheelbase = v.wheelbase();
-        let rear = wheelbase / v.max_steer.tan();
-        let inner = (wheelbase / (rear - track / 2.0)).atan().to_degrees();
-        let outer = (wheelbase / (rear + track / 2.0)).atan().to_degrees();
-        assert!(
-            inner <= inner_stop && inner > inner_stop - STOP_SLACK,
-            "{id}: the inner front wheel turns {inner:.4}°, not the stop of {inner_stop}°"
-        );
-        assert!(
-            outer <= outer_stop,
-            "{id}: the outer front wheel turns {outer:.4}°, beyond the stop of {outer_stop}°"
-        );
+        if governs {
+            assert!(
+                (v.max_steer - cap).abs() < 1e-12,
+                "{id}: max_steer {} is not the stop's equivalent angle {cap}",
+                v.max_steer
+            );
+        } else {
+            assert!(
+                v.max_steer < cap,
+                "{id}: max_steer {} reaches the stop's equivalent angle {cap}",
+                v.max_steer
+            );
+        }
     }
 }
 
@@ -1022,7 +1041,7 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             }
         }
         // A turn capped at an axle stop passes its figures on or outside them.
-        let capped = AXLE_STOP.iter().any(|s| s.0 == id);
+        let capped = AXLE_STOP.iter().any(|s| s.0 == id && s.2);
         if BODY_ONLY.contains(&id) {
             if wall < published || (!capped && wall > published + TOLERANCE) {
                 failures.push(format!(

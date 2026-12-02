@@ -1,15 +1,16 @@
 # Menarini Citymood 12, bus urbano diésel de piso bajo y 2 ejes, de la ficha
 # técnica italiana de Industria Italiana Autobus (hoy Menarini) y del folleto
 # de Karsan, que lo fabricó con licencia. Menarini da el diámetro de giro
-# entre paredes y Karsan, además, el radio entre bordillos; manda el tope de
-# su eje ZF RL 82 EC, el que Daimler publica para ese eje en el Citaro, por
-# decisión del mantenedor (ver la fuente de max_steer).
+# entre paredes y Karsan, además, el radio entre bordillos, que manda: leído
+# en el centro de la huella de la rueda delantera exterior, da el ángulo menor
+# (ver la fuente de max_steer).
 id = "ficha-bus-menarini-citymood-12"
 name = "Menarini Citymood 12 (Italia)"
 class = "Bus"
-# Tope de la rueda interior, 53°: atan(5.9 / (5.9 / tan 53° + 2.275 / 2))
-# = 46.579°, redondeado hacia abajo, el lado que gira más abierto.
-max_steer = 0.812955
+# Radio entre bordillos de Karsan, en el centro de la huella, con la vía más
+# angosta razonable: atan(5.9 / (sqrt(8.594² - 5.9²) - 2.129 / 2)) = 48.695°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.849882
 silueta = "bus"
 
 [[units]]
@@ -56,7 +57,7 @@ document = "Industria Italiana Autobus (Menarini) · «Specifiche tecniche Citym
 locator = "Citymood 12, p. 2: «Diametro minimo di volta tra muri (mm)» 20.976, es decir, radio entre paredes 10,488 m, y «Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC» · Citaro, p. 6, Citaro K: «Front axle, type» «ZF RL 82 EC»; p. 4, Citaro K: «Wheel impact front axle max. [°]» 53°/46° · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
 variant = { OtherMarket = "Italia" }
 fields = ["max_steer"]
-derived = "La ficha de Menarini da el diámetro de giro entre paredes, el que barre la carrocería: R = 10,488 m. El folleto de Karsan, que fabricó el Citymood, da el mismo radio entre paredes y además el radio entre bordillos, 8,594 m (ver su fuente). Por decisión del mantenedor (2-12-2026), el giro se limita además al tope del eje: Menarini y Karsan dicen que el bus lleva el eje delantero ZF RL 82 EC, para el que Daimler publica en su ficha del Citaro un tope de 53° en la rueda interior y 46° en la exterior. Es un valor derivado de la ficha de otro fabricante para el mismo eje. Con L = 5,9 m, a = 2,8 m (voladizo delantero) y w = 2,55 m, las tres lecturas dan: entre bordillos, en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, con la vía más angosta razonable, la del O 500 U a la misma distancia del costado (2,55 − (2,515 − 2,094) = 2,129 m), el eje trasero gira con radio √(8,594² − L²) − 2,129 / 2 = 5,1842 m y δ = atan(L / 5,1842) = 48,695°; entre paredes, con el punto más exterior del frente redondeado sobre R (ρ = 0,46 m, ver la fuente de Karsan), √((R − ρ)² − (L + a − ρ)²) − w / 2 + ρ = 4,9002 m y δ = 50,289° (con la esquina viva, 52,165°); y con el tope y la vía del archivo (2,275 m), la rueda interior a 53° pone el eje trasero a L / tan 53° + 2,275 / 2 = 5,5835 m y δ = atan(L / 5,5835) = 46,579° (la exterior a 46° daría 52,300°). Manda el tope, el ángulo menor, que el archivo guarda redondeado hacia abajo: la rueda interior gira 53,000° y la exterior 41,278°, el centro de la huella de la rueda delantera exterior pasa a 8,943 m, por fuera del radio entre bordillos, y el punto más exterior del frente, a 10,893 m, por fuera del radio entre paredes. El modelo nunca gira más cerrado que lo publicado"
+derived = "La ficha de Menarini da el diámetro de giro entre paredes, el que barre la carrocería: R = 10,488 m. El folleto de Karsan, que fabricó el Citymood, da el mismo radio entre paredes y además el radio entre bordillos, 8,594 m (ver su fuente). Con L = 5,9 m, a = 2,8 m (voladizo delantero) y w = 2,55 m, las dos lecturas dan: entre bordillos, en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, con la vía más angosta razonable, la del O 500 U a la misma distancia del costado (2,55 − (2,515 − 2,094) = 2,129 m), el eje trasero gira con radio √(8,594² − L²) − 2,129 / 2 = 5,1842 m y δ = atan(L / 5,1842) = 48,695°; entre paredes, con el punto más exterior del frente redondeado sobre R (ρ = 0,46 m, ver la fuente de Karsan), √((R − ρ)² − (L + a − ρ)²) − w / 2 + ρ = 4,9002 m y δ = 50,289° (con la esquina viva, 52,165°). Por decisión del mantenedor (2-12-2026), el giro no pasa además del tope del eje: Menarini y Karsan dicen que el bus lleva el eje delantero ZF RL 82 EC, para el que Daimler publica en su ficha del Citaro un tope de 53° en la rueda interior y 46° en la exterior, un valor derivado de la ficha de otro fabricante para el mismo eje. Como la biblioteca convierte los ángulos publicados de las dos ruedas, su ángulo equivalente es cot δ = (cot δo + cot δi) / 2 = (cot 46° + cot 53°) / 2 = (0,965689 + 0,753554) / 2 = 0,859621, δ = 49,317°, el mismo para todo bus con ese eje. Manda el radio entre bordillos, el ángulo menor, que el archivo guarda redondeado hacia abajo; el tope no limita. Con la vía del archivo (2,275 m), el centro de la huella de la rueda delantera exterior pasa a 8,647 m, 5,3 cm por fuera del publicado, y el punto más exterior del frente, a 10,653 m, por fuera del radio entre paredes. El modelo nunca gira más cerrado que lo publicado"
 
 [[sources]]
 document = "Karsan · folleto del Menarinibus Citymood 12 («CARRY MORE, CONSUME LESS»), en inglés, sin fecha impresa · Karsan · nota de prensa «Karsan is the Sole Winner in the Tender for an 18-meter-long Bus in Romania» (17-07-2018)"
@@ -70,7 +71,7 @@ document = "Directiva 96/53/CE del Consejo, de 25 de julio de 1996 (DO L 235 de 
 locator = "Directiva 96/53/CE, anexo I, punto 1.5, p. L 235/65: corona circular de radio exterior de 12,50 m y radio interior de 5,30 m · Reglamento 2021/535, anexo XIII, parte 2, sección C (vehículos M2 y M3), puntos 7.1, 7.3.1 y 7.3.2, pp. L 117/140 y L 117/141: el punto extremo delantero guiado por el círculo exterior · Reglamento n.º 107, anexo 11, puntos 3.4.1 y 3.4.1.1, p. L 52/113 · DPR 495/1992, art. 217, «Inscrivibilità in curva dei veicoli - Fascia d'ingombro», c. 1: «corona circolare» de «raggio esterno 12,50 m e raggio interno 5,30 m» · Citymood 12, p. 2: «Categoria M3, Classe I» y «Capacità di trasporto totale (ECE R107)»"
 variant = { OtherMarket = "Italia" }
 fields = ["max_steer"]
-derived = "Comprobación del anillo legal de la UE, que todo bus homologado en ella respeta y que en Italia repite el art. 217 del reglamento del código de la circulación. La ficha no dice que el bus esté homologado en la UE: se infiere. Es una ficha del mercado italiano de un bus de categoría M3, clase I («Categoria M3, Classe I», p. 2), con su capacidad según el Reglamento n.º 107 de la CEPE («Capacità di trasporto totale (ECE R107)», p. 2). Con este ángulo, el punto más exterior del frente pasa a 10,893 m, dentro del radio exterior de 12,50 m, y con ese punto guiado sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m (su lado interior pasa a 6,689 m; con la esquina viva guiada, a 6,426 m). El anillo no cambia la lectura de la ficha"
+derived = "Comprobación del anillo legal de la UE, que todo bus homologado en ella respeta y que en Italia repite el art. 217 del reglamento del código de la circulación. La ficha no dice que el bus esté homologado en la UE: se infiere. Es una ficha del mercado italiano de un bus de categoría M3, clase I («Categoria M3, Classe I», p. 2), con su capacidad según el Reglamento n.º 107 de la CEPE («Capacità di trasporto totale (ECE R107)», p. 2). Con este ángulo, el punto más exterior del frente pasa a 10,653 m, dentro del radio exterior de 12,50 m, y con ese punto guiado sobre 12,50 m ningún punto del bus entra en el radio interior de 5,30 m (su lado interior pasa a 6,689 m; con la esquina viva guiada, a 6,426 m). El anillo no cambia la lectura de la ficha"
 
 [[sources]]
 document = "Industria Italiana Autobus (Menarini) · «Specifiche tecniche Citymood 12», ficha técnica en italiano"
