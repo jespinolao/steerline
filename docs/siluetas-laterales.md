@@ -25,7 +25,7 @@ Armar el modelo toma hasta unas décimas de segundo, así que la vista se genera
 
 ## Grupos de ejes
 
-En la vista lateral de los vehículos de norma con eje doble o triple, cada rueda visible va alrededor del eje equivalente que usa el cálculo, como en la planta. Cuando la separación física no se publica, se representa con 1,22 m según la referencia de dibujo del WB‑62 ([fuentes de los vehículos normativos](fuentes-vehiculos-norma.md)).
+En la vista lateral de los vehículos de norma con eje doble o triple, cada rueda visible va alrededor del eje equivalente que usa el cálculo, como en la planta. Cuando la separación física no se publica, se representa con 1,22 m según la referencia de dibujo del WB‑62 ([fuentes de los vehículos normativos](fuentes-vehiculos-norma.md)). En los de la Norma 3.1-IC va a las distancias de su tabla, y en los de Corea, a 1,05 m, medidos a escala en la figura de su comentario.
 
 Las formas son las de las fichas de forma de los modelos 3D, con sus referencias. En los vehículos de norma son ilustrativas: representan la carrocería de la clase, el largo y la posición de los ejes que indica la norma. El alto es el publicado; la huella y el barrido en planta se calculan con los datos del vehículo, no con el dibujo.
 

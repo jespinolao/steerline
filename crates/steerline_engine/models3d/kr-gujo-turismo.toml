@@ -1,0 +1,11 @@
+# Turismo 4,70 m (도로구조규칙): ficha de forma del modelo 3D. Vehículo de
+# diseño de 2,0 m de alto: la forma del SUV de techo alto Toyota Land Cruiser
+# de la biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["kr-gujo-turismo"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [192, 202, 216]
+paint_note = "color de catálogo: gris azulado claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

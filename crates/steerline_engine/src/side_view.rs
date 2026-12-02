@@ -214,6 +214,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("es31ic-autobus-rigido" | "es31ic-tren-de-carretera", 0) => &[-0.70, 0.70],
         ("es31ic-tren-de-carretera", 1) => &[-0.65, 0.65],
         ("es31ic-vehiculo-articulado", 1) => &[-1.30, 0.0, 1.30],
+        // Vehículos de diseño de Corea (도로구조규칙): los ejes del tándem a
+        // 1,05 m, medidos a escala en la figura 1-3 de su 해설 (p. 48).
+        ("kr-gujo-camion", 0) | ("kr-gujo-semirremolque", 1) => &[-0.525, 0.525],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1355,7 +1358,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 87);
+        assert_eq!(vehicles.len(), 95);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

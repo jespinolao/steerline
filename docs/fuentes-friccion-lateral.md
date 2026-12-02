@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, el 2026-12-01.
+Recopilado el 2026-11-30; Francia, Japón y Corea, el 2026-12-01.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -74,6 +74,34 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 | 5 % | 78 | 184 | 345 | 567 | 858 |
 | 7 % | 73 | 168 | 311 | 507 | 760 |
 | **f, la menor** | **0,199** | **0,159** | **0,134** | **0,117** | **0,105** |
+
+## 道路構造令の解説 (Japón)
+
+**Basada en** el MLIT (国土交通省), «道路構造令について（３）～道路構造の各規定～», sección 4 «線形», p. 77: el «表 最小曲線半径の算定値», columna «設計上の横すべり摩擦係数 f», por velocidad de proyecto, de 20 a 120 km/h.
+
+- **Su origen.** La lámina del Ministerio reproduce la tabla del comentario de pago de la Japan Road Association, «道路構造令の解説と運用» (marzo de 2021), y lo dice: «出典：道路構造令の解説と運用（令和3年3月（公社）日本道路協会）». El 道路構造令 no trae la fricción: solo los radios mínimos que salen de ella (art. 15).
+- **La relación.** La misma de Steerline, R ≥ V² / (127 · (i + f)), con i el peralte (片勾配). La lámina justifica los valores por la adherencia y por la comodidad de los ocupantes (p. 76).
+- **Llana a baja velocidad:** 0,15 de 20 a 40 km/h.
+
+| km/h | 20 | 30 | 40 | 50 | 60 | 80 | 100 | 120 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,15 | 0,15 | 0,15 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
+
+## 도로구조규칙 해설 (Corea)
+
+**Basada en** MOLIT (국토교통부), «도로의 구조·시설 기준에 관한 규칙 해설» (diciembre de 2021), p. 225: la tabla 5-1 «설계속도에 따른 횡방향미끄럼마찰계수», por velocidad de proyecto, de 20 a 120 km/h.
+
+- **Su origen.** Es del comentario del reglamento, no del reglamento, que solo da los radios mínimos que salen de ella (도로의 구조·시설 기준에 관한 규칙, art. 19).
+- **La relación.** La misma de Steerline, R = V² / (127 · (i + f)) (해설, pp. 226–227). El comentario eligió f entre 0,10 y 0,16 por comodidad, siguiendo los estudios de AASHTO, frente a la adherencia medida, de 0,4 a 0,8 sobre asfalto (pp. 223–225).
+- **Llana en tres tramos:** 0,16 de 20 a 50 km/h, 0,11 de 90 a 100 km/h y 0,10 de 110 a 120 km/h.
+
+| km/h | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,16 | 0,16 | 0,16 | 0,16 | 0,14 | 0,13 | 0,12 | 0,11 | 0,11 | 0,10 | 0,10 |
+
+## Japón y Corea, a velocidad de maniobra
+
+Las tablas de Japón y de Corea son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una carretera, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana, frente a 18,5 km/h con la Norma 3.1-IC y unos 24 km/h con AASHTO y con el MOP (prueba `japan_and_korea_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

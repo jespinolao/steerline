@@ -16,9 +16,15 @@
 //! inside 5,30 m; the measurement stands, and only the outer circle is
 //! checked (`MEASURED_INSIDE`). A radius measured on a drawing is taken at
 //! the drawn corner that stands farther back, the smaller angle, even when
-//! the other corner would bring the model inside 5,30 m. The design
-//! vehicles of the standards are design envelopes, not homologated
-//! vehicles, and stay out.
+//! the other corner would bring the model inside 5,30 m. Korea sets the
+//! same ring for every bus (승합자동차) in its vehicle rules (자동차 및
+//! 자동차부품의 성능과 기준에 관한 규칙, art. 9 ②), and its test method
+//! (자동차 및 자동차부품의 성능과 기준 시행세칙, annex 2, n.º 24, 3.2.1 to
+//! 3.2.5) turns the bus through 360° within the two circles, with its
+//! swing-out on entry limited to 0,6 m: a bus type-approved in Korea is held
+//! to the same two circles (`KR_TYPE_APPROVED`). The swing-out is not
+//! measured here, for Korea as for the EU. The design vehicles of the
+//! standards are design envelopes, not homologated vehicles, and stay out.
 
 mod common;
 
@@ -54,6 +60,13 @@ const EU_TYPE_APPROVED: [&str; 10] = [
     "ficha-bus-mercedes-benz-ecitaro-g",
     "ficha-bus-volvo-7900-electric-articulated-18",
 ];
+
+/// The maker buses of the library type-approved in Korea, from their Korean
+/// sheets. Each cites, in a source of its steering, the vehicle rules whose
+/// art. 9 ② sets the ring (자동차 및 자동차부품의 성능과 기준에 관한 규칙)
+/// and their test method (자동차 및 자동차부품의 성능과 기준 시행세칙, annex
+/// 2, n.º 24). None yet: the list fixes the cap for the ones to come.
+const KR_TYPE_APPROVED: [&str; 0] = [];
 
 /// The EU buses whose model, built on a dimension measured on the maker's
 /// drawing and rounded to the safe side, comes inside 5,30 m with its
@@ -190,8 +203,8 @@ fn every_eu_type_approved_bus_in_the_library_passes_the_ring() {
     let mut failures = Vec::new();
     for id in MEASURED_INSIDE {
         assert!(
-            EU_TYPE_APPROVED.contains(&id),
-            "{id}: not in EU_TYPE_APPROVED"
+            EU_TYPE_APPROVED.contains(&id) || KR_TYPE_APPROVED.contains(&id),
+            "{id}: not in EU_TYPE_APPROVED or KR_TYPE_APPROVED"
         );
     }
     for id in EU_TYPE_APPROVED {
@@ -206,6 +219,43 @@ fn every_eu_type_approved_bus_in_the_library_passes_the_ring() {
                     && s.fields.iter().any(|f| f == "max_steer")),
             "{id}: no source of max_steer cites Implementing Regulation (EU) 2021/535"
         );
+        if let Err(failure) = outer_check(v) {
+            failures.push(failure);
+        } else if !MEASURED_INSIDE.contains(&id) {
+            if let Err(failure) = inner_check(v) {
+                failures.push(failure);
+            }
+        } else if inner_check(v).is_ok() {
+            failures.push(format!(
+                "{id}: no point comes inside 5.30 m any more; take it out of MEASURED_INSIDE"
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// Every maker bus type-approved in Korea passes the ring, and cites the
+/// Korean rule and its test method in a source of its steering; one listed
+/// in `MEASURED_INSIDE` passes the outer circle and still comes inside the
+/// inner one.
+#[test]
+fn every_korean_type_approved_bus_in_the_library_passes_the_ring() {
+    let library = builtin();
+    let mut failures = Vec::new();
+    for id in KR_TYPE_APPROVED {
+        let v = library
+            .iter()
+            .find(|v| v.id == id)
+            .unwrap_or_else(|| panic!("{id} is not in the library"));
+        for citation in ["성능과 기준에 관한 규칙", "성능과 기준 시행세칙"] {
+            assert!(
+                v.sources
+                    .iter()
+                    .any(|s| s.document.contains(citation)
+                        && s.fields.iter().any(|f| f == "max_steer")),
+                "{id}: no source of max_steer cites «{citation}»"
+            );
+        }
         if let Err(failure) = outer_check(v) {
             failures.push(failure);
         } else if !MEASURED_INSIDE.contains(&id) {

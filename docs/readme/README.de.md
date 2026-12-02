@@ -24,12 +24,12 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Rund 90 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Rund 90 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC, das japanische 道路構造令 und die koreanische 도로구조규칙) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
 - **Fahrmodi**: frei, Bogen mit festem Radius und geradeaus, vorwärts oder rückwärts, dazu Schleppkurvenschablonen und Abbiegevorgänge an Ecken.
-- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus einer Tabelle, die je Zeichnung gewählt wird, nach dem Manual de Carreteras des MOP (Chile), A Policy on Geometric Design of Highways and Streets der AASHTO, 2018 (USA), der Norma 3.1-IC (Spanien) oder, aus seinen Mindestradien abgeleitet, dem Sétra-Bericht 2006 (Frankreich).
+- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus einer Tabelle, die je Zeichnung gewählt wird, nach dem Manual de Carreteras des MOP (Chile), A Policy on Geometric Design of Highways and Streets der AASHTO, 2018 (USA), der Norma 3.1-IC (Spanien), den Kommentaren zum 道路構造令 (Japan) und zur 도로구조규칙 (Korea) oder, aus seinen Mindestradien abgeleitet, dem Sétra-Bericht 2006 (Frankreich).
 - **Draufsicht, Seitenansicht und 3D**: ein Fahrzeugdatenblatt mit Draufsicht, Seitenansicht und Maßen sowie 3D-Modelle entlang der Schleppkurve.
 - **Einheiten je Zeichnung**: aus der Zeichnung übernommen oder für sie aus den Einheiten von OCS gewählt (Millimeter, Zentimeter, Meter, Kilometer, Zoll, Fuß, Meilen und Yards).
 

@@ -475,7 +475,9 @@ mod tests {
                 "MOP (Chile)",
                 "AASHTO (EE. UU.)",
                 "Norma 3.1-IC (España)",
-                "Sétra 2006, confort (Francia)"
+                "Sétra 2006, confort (Francia)",
+                "道路構造令の解説 (Japón)",
+                "도로구조규칙 해설 (Corea)"
             ]
         );
         assert_eq!(index, 0);

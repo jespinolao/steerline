@@ -1213,7 +1213,9 @@ impl Body {
                 "ficha-furgon-iveco-daily-42s-3520-2026"
                 | "ficha-furgon-iveco-daily-42s-4100-2026"
                 | "ficha-ambulancia-sprinter-419"
-                | "es31ic-furgon" => return Self::Van,
+                | "es31ic-furgon"
+                | "jp-kozorei-vehiculo-pequeno"
+                | "kr-gujo-vehiculo-pequeno" => return Self::Van,
                 "ficha-camion-hino-300-616-tolva-2525" | "ficha-camion-hino-300-717-tolva" => {
                     return Self::Tipper
                 }
@@ -2104,7 +2106,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 87);
+        assert_eq!(vehicles.len(), 95);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3165,7 +3167,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 15);
+        assert_eq!(checked, 17);
     }
 
     /// Puertas de cada automóvil: el GT86 y la F-150 de cabina simple tienen
