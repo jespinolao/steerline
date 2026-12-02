@@ -1549,12 +1549,42 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
     sketch.pair(&[(0.4696, 0.5973), (0.9365, 0.5973)]);
 }
 
+/// Lo que llevan sobre el techo los buses japoneses, como lo dibujan los
+/// planos de sus fabricantes: tramos desde y hasta, en metros desde el
+/// frente, su semiancho, en fracciones del semiancho de la unidad, y si lleva
+/// rejillas. El climatizador de los diésel (con la escotilla delantera de los
+/// Isuzu) y, en los eléctricos, la cubierta delantera del techo y sus dos
+/// equipos de atrás.
+fn japanese_roof(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
+    Some(match id {
+        "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
+            &[(0.75, 1.42, 0.34, false), (1.95, 4.98, 0.80, true)]
+        }
+        "ficha-bus-isuzu-erga-mio-lr290j6" => {
+            &[(0.65, 1.25, 0.32, false), (1.42, 4.46, 0.80, true)]
+        }
+        "ficha-bus-fuso-aero-star-mp38fkfw" | "ficha-bus-fuso-aero-star-mp38fmfw" => {
+            &[(1.80, 2.86, 0.78, true)]
+        }
+        "ficha-bus-isuzu-erga-ev-lv828l1" => &[
+            (0.25, 5.45, 0.92, false),
+            (5.64, 7.58, 0.80, false),
+            (8.82, 10.22, 0.80, false),
+        ],
+        "ficha-bus-toyota-sora-yv828la" => &[
+            (0.25, 5.35, 0.92, false),
+            (5.40, 7.60, 0.80, false),
+            (8.60, 10.25, 0.80, false),
+        ],
+        _ => return None,
+    })
+}
+
 pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
     let is_rosa = matches!(
         id,
         "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard"
     );
-    let electric = matches!(id, "yutong-e9" | "yutong-e12");
     let interurban = matches!(
         id,
         "redevu-bus-interurbano" | "aashto-bus-12" | "dg2018-b2" | "dg2018-b3-1"
@@ -1606,25 +1636,51 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             (0.979, 0.78),
         ]);
     }
-    let (equipment_from, equipment_to) = if electric {
-        if id == "yutong-e12" {
-            (0.45, 0.84)
-        } else {
-            (0.39, 0.74)
+    if let Some(roof) = japanese_roof(id) {
+        let length = sketch.unit.length;
+        for &(from, to, half, vents) in roof {
+            let (a, b) = (from / length, to / length);
+            sketch.rect(a, b, -half, half);
+            if vents {
+                for x in [0.0, 0.21, 0.42, 0.63, 0.84] {
+                    let x = a + (b - a) * (0.1 + x * 0.88);
+                    sketch.line(&[(x, 0.1 - half), (x, half - 0.1)]);
+                }
+            }
         }
-    } else if interurban {
-        (0.38, 0.62)
-    } else {
-        (0.35, 0.57)
+        return;
+    }
+    // Los equipos del techo, donde los pone el modelo 3D de cada bus con
+    // ficha de forma: los de Alexander Dennis, de dos pisos o de un piso, y
+    // el StreetDeck no llevan ninguno, la tapa de las baterías del Citymood
+    // 12e cubre casi todo el techo y sus escotillas, y la cúpula del New
+    // Routemaster cubre sus evaporadores y su escotilla, en el medio.
+    let equipment = match id {
+        "yutong-e12" => Some((0.45, 0.84)),
+        "yutong-e9" => Some((0.39, 0.74)),
+        "ficha-bus-menarini-citymood-10" => Some((0.226, 0.461)),
+        "ficha-bus-menarini-citymood-12" => Some((0.215, 0.446)),
+        "ficha-bus-menarini-citymood-12e" => Some((0.157, 0.901)),
+        "ficha-bus-mercedes-benz-citaro-k" => Some((0.282, 0.527)),
+        "ficha-bus-wrightbus-new-routemaster" => Some((0.392, 0.513)),
+        "ficha-bus-wrightbus-streetdeck-106" => None,
+        _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
+        _ if interurban => Some((0.38, 0.62)),
+        _ => Some((0.35, 0.57)),
     };
-    sketch.rect(equipment_from, equipment_to, -0.58, 0.58);
-    for x in [0.0, 0.21, 0.42, 0.63, 0.84] {
-        let x = equipment_from + (equipment_to - equipment_from) * (0.1 + x * 0.88);
-        sketch.line(&[(x, -0.48), (x, 0.48)]);
+    if let Some((equipment_from, equipment_to)) = equipment {
+        sketch.rect(equipment_from, equipment_to, -0.58, 0.58);
+        for x in [0.0, 0.21, 0.42, 0.63, 0.84] {
+            let x = equipment_from + (equipment_to - equipment_from) * (0.1 + x * 0.88);
+            sketch.line(&[(x, -0.48), (x, 0.48)]);
+        }
     }
     if is_rosa {
         sketch.rect(0.67, 0.77, -0.32, 0.32);
-    } else {
+    } else if !matches!(
+        id,
+        "ficha-bus-menarini-citymood-12e" | "ficha-bus-wrightbus-new-routemaster"
+    ) {
         sketch.rect(0.18, 0.22, -0.34, 0.34);
         sketch.rect(0.82, 0.85, -0.34, 0.34);
     }
@@ -1661,7 +1717,14 @@ fn truck_cab(sketch: &mut Sketch<'_>, back: f64, half: f64, sleeper: bool) {
 }
 
 pub(super) fn truck(sketch: &mut Sketch<'_>) {
-    let cab = (2.04 / sketch.unit.length).clamp(0.16, 0.46);
+    truck_with_cab(sketch, 2.04);
+}
+
+/// Camión de cabina avanzada cuya cabina llega hasta `back` metros del
+/// frente, con su caja detrás: la de siempre, de 2,04 m, o una más larga
+/// que cubra un eje delantero más atrasado.
+pub(super) fn truck_with_cab(sketch: &mut Sketch<'_>, back: f64) {
+    let cab = (back / sketch.unit.length).clamp(0.16, 0.46);
     truck_cab(sketch, cab, 0.96, false);
     roof_box(sketch, cab + 0.018);
 }

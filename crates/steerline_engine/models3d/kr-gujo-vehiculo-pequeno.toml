@@ -1,0 +1,11 @@
+# Vehículo pequeño 6,00 m (Gujo Gyuchik): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del furgón de techo alto IVECO Daily de la
+# biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-furgon-iveco-daily-42s-3520-2026"
+vehicles = ["kr-gujo-vehiculo-pequeno"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [212, 222, 230]
+paint_note = "color de catálogo: celeste grisáceo (vehículo de diseño, sin catálogo), en un tono claro y suave"

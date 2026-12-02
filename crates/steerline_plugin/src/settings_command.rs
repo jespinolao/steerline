@@ -475,7 +475,11 @@ mod tests {
                 "MOP (Chile)",
                 "AASHTO (EE. UU.)",
                 "Norma 3.1-IC (España)",
-                "Sétra 2006, confort (Francia)"
+                "Sétra 2006, confort (Francia)",
+                "DM 2001 extraurbane (Italia)",
+                "DM 2001 urbane (Italia)",
+                "Kozorei (Japón)",
+                "Gujo Gyuchik (Corea)"
             ]
         );
         assert_eq!(index, 0);

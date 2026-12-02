@@ -6,7 +6,7 @@ class = "B1"
 # delantera exterior pasa por él a giro máximo (ver la fuente de max_steer).
 # atan(5.95 / (sqrt(12.4² - 8.437²) - 2.515 / 2)) = 37.232°, redondeado
 # hacia abajo, el lado que gira más abierto.
-max_steer = 0.64982
+max_steer = 0.649824
 silueta = "bus"
 
 [[units]]

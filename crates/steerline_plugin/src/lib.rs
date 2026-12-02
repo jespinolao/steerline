@@ -2961,10 +2961,10 @@ mod tests {
     }
 
     /// Cada cuadro escribe sus decimales con el separador del idioma: coma
-    /// en castellano, francés y alemán, y punto en inglés. La casilla numérica de
-    /// OCS los escribe siempre con punto (y lee solo el punto), así que ninguna
-    /// casilla numérica trae un decimal: los números van en casillas de
-    /// texto que Steerline escribe y lee.
+    /// en castellano, francés, alemán e italiano, y punto en inglés. La
+    /// casilla numérica de OCS los escribe siempre con punto (y lee solo el
+    /// punto), así que ninguna casilla numérica trae un decimal: los números
+    /// van en casillas de texto que Steerline escribe y lee.
     #[test]
     fn every_dialog_prefills_its_decimals_with_the_separator_of_the_language() {
         use crate::i18n::{speaking, Language};
@@ -3123,7 +3123,9 @@ mod tests {
 
         for language in Language::ALL {
             let (separator, other) = match language {
-                Language::Spanish | Language::French | Language::German => (',', '.'),
+                Language::Spanish | Language::French | Language::German | Language::Italian => {
+                    (',', '.')
+                }
                 Language::English => ('.', ','),
             };
             for (name, def) in speaking(language, dialogs) {
@@ -3235,9 +3237,10 @@ mod tests {
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
     /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
     /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés, luego a francés y a alemán,
-    /// y se vuelve al castellano: cada vez, Steerline muestra todo en el
-    /// idioma nuevo, como en su catálogo, la cinta y los cuadros incluidos.
+    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán y
+    /// a italiano, y se vuelve al castellano: cada vez, Steerline muestra todo
+    /// en el idioma nuevo, como en su catálogo, la cinta y los cuadros
+    /// incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3247,6 +3250,7 @@ mod tests {
                 ("en-US", Language::English),
                 ("fr-FR", Language::French),
                 ("de-DE", Language::German),
+                ("it-IT", Language::Italian),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3313,6 +3317,10 @@ mod tests {
             Language::German => (
                 ["Fahrzeug", "Schleppkurve", "Einstellungen"],
                 "Steerline-Einstellungen",
+            ),
+            Language::Italian => (
+                ["Veicolo", "Traiettoria", "Impostazioni"],
+                "Impostazioni di Steerline",
             ),
         };
         assert_eq!(groups, want);

@@ -1,0 +1,16 @@
+# Tracto con semirremolque de 4 ejes 16,70 m (Gujo Gyuchik): ficha de forma
+# del modelo 3D. Vehículo de diseño: la tractora de cabina avanzada y el
+# semirremolque furgón del vehículo articulado de la Norma 3.1-IC, a las
+# medidas de cada unidad de su archivo: tracto de dos ejes y semirremolque
+# con un tándem. Cambian los colores.
+base = "es31ic-vehiculo-articulado"
+vehicles = ["kr-gujo-semirremolque"]
+style = "tracto"
+
+[colors]
+paint = [226, 204, 198]
+paint_note = "color de catálogo: rojo muy claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [212, 218, 226]
+cargo_note = "semirremolque gris azulado claro (vehículo de diseño, sin catálogo)"

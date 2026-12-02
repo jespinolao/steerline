@@ -135,8 +135,8 @@ fn the_vehicle_prompt_example_is_the_library_file_it_names() {
     assert_eq!(body, library.replace("\r\n", "\n"));
 }
 
-/// The names the prompt shows for its example, in English, French and
-/// German and in that order, are the ones their catalogues have.
+/// The names the prompt shows for its example, in English, French, German
+/// and Italian and in that order, are the ones their catalogues have.
 #[test]
 fn the_vehicle_prompt_names_are_the_catalogues() {
     let prompt = fs::read_to_string(repo_root().join(VEHICLE_PROMPT)).unwrap();
@@ -145,7 +145,7 @@ fn the_vehicle_prompt_names_are_the_catalogues() {
     while lines.any(|l| l.trim_end() == "```text") {
         shown.push(lines.next().unwrap());
     }
-    let tags = ["en-US", "fr-FR", "de-DE"];
+    let tags = ["en-US", "fr-FR", "de-DE", "it-IT"];
     assert_eq!(shown.len(), tags.len(), "{shown:?}");
     let key = shown[0].split(" = ").next().unwrap();
     assert!(key.starts_with("    .ficha-"), "{key}");

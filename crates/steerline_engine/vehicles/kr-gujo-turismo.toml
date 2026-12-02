@@ -1,0 +1,56 @@
+# Turismo 4,70 m (Gujo Gyuchik): el vehículo de diseño 승용자동차 del
+# 도로의 구조·시설 기준에 관한 규칙 coreano (국토교통부령 제1588호), art. 5,
+# apartado 2. Radio mínimo de giro: 6,0 m, en el centro de la rueda delantera
+# exterior, donde lo mide el comentario de MOLIT (해설, p. 51). La vía es la
+# de la figura 1-3 del 해설, leída entre centros de rueda.
+id = "kr-gujo-turismo"
+name = "Turismo 4,70 m (Gujo Gyuchik)"
+class = "승용자동차"
+# atan(2.7 / (sqrt(6² - 2.7²) - 1.3 / 2)) = 29.833°
+max_steer = 0.520684481156
+silueta = "auto"
+
+[[units]]
+length = 4.700
+width = 1.700
+height = { metres = 2.0, basis = "design", document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026)", locator = "art. 5, apartado 2, tabla «제원(미터)», fila «승용자동차», columna «높이»: 2,0; el 해설 de diciembre de 2021 reproduce la tabla igual, p. 46" }
+front_overhang = 0.800
+rear_overhang = 1.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.800
+track = 1.300
+tyre_width = 0.40
+
+[units.rear_axle]
+position = 3.500
+track = 1.300
+tyre_width = 0.40
+
+[[sources]]
+document = "MOLIT (Corea) · Doro-ui Gujo·Siseol Gijun-e Gwanhan Gyuchik, reglamento de las normas de estructura e instalaciones de las carreteras (Ordenanza del MOLIT n.º 1588, vigente desde el 3-06-2026)"
+locator = "도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호): art. 5, apartado 2, tabla «제원(미터)», fila «승용자동차»: 폭 1,7, 길이 4,7, 축간거리 2,7, 앞내민길이 0,8 y 뒷내민길이 1,2; notas 1 a 3 (비고): el 축간거리 y las 내민길이, desde el centro de los ejes; el 해설 de diciembre de 2021 reproduce la tabla igual, p. 46"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
+locator = "p. 48, figura 1-3 «설계기준자동차의 제원(단위 : m)», el 승용자동차: a lo ancho, 0,2 + 1,3 + 0,2 = 1,7, con las líneas de cota en los centros de las ruedas; la figura no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Vía: la figura acota, a lo ancho, 0,2 + 1,3 + 0,2 = 1,7 m, y sus líneas de cota pasan por los centros de las ruedas dibujadas, delanteras y traseras: los 1,3 m se leen como la vía entre centros de rueda, en los dos ejes. La figura no dice qué mide: es la lectura probable. Neumáticos: la figura no da su ancho. Supuesto del complemento, del lado seguro: el borde exterior de cada rueda en el costado de la carrocería, como en los demás vehículos de diseño de la biblioteca, con un neumático de ancho − vía = 1,7 − 1,3 = 0,40 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026) · MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
+locator = "규칙, art. 5, apartado 2, tabla, fila «승용자동차»: «최소회전 반지름» 6,0 · 해설, p. 51, §1-4-3: «바깥쪽 앞바퀴 중심선의 최소 회전반지름», medido a 15 km/h o menos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. Su comentario dice que el radio mínimo es el de la línea central de la rueda delantera exterior (해설, p. 51): ese centro de la huella gira con radio R, y el eje trasero, con √(R² − L²) − t / 2. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 6,0 m, L = 2,7 m (축간거리) y t = 1,3 m (vía), que da 29,833°. El borde exterior de la rueda delantera exterior pasa entonces a 6,179 m del centro de giro y la esquina delantera exterior, a 6,568 m"
+
+[[sources]]
+document = "MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 (국토교통부령 제1588호, vigente desde el 3-06-2026)"
+locator = "art. 5, apartado 2, tabla «제원(미터)»: la tabla da el largo y el ancho del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -38,7 +38,13 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             "ficha-pickup-toyota-hilux-hl3" => return commercial::pickup(sketch, true),
             "ficha-furgon-iveco-daily-42s-3520-2026"
             | "ficha-furgon-iveco-daily-42s-4100-2026"
-            | "es31ic-furgon" => return commercial::van(sketch),
+            | "es31ic-furgon"
+            | "jp-kozorei-vehiculo-pequeno"
+            | "kr-gujo-vehiculo-pequeno" => return commercial::van(sketch),
+            // Su eje delantero va a 2,5 m del frente: la cabina llega 0,82 m
+            // detrás de él, como la del camión de 2 ejes de REDEVU (2,04 m
+            // de cabina y 1,22 m de voladizo), y no se queda delante del eje.
+            "kr-gujo-camion" => return commercial::truck_with_cab(sketch, 3.32),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha
@@ -128,6 +134,9 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
         "ficha-moto-honda-crf250l" => return (0.678, 0.650),
         "ficha-triciclo-honda-gyro-canopy" => return (0.506, 0.386),
         "ficha-bicicleta" => return (0.700, 0.700),
+        // 315/60R22.5 delante y 275/70R22.5 detrás (especificación de
+        // construcción de TfL, apartado 2.1).
+        "ficha-bus-wrightbus-new-routemaster" => return (0.9495, 0.9565),
         _ => {}
     }
     let d = tyre_diameter(vehicle, index);
@@ -189,7 +198,26 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         | "ficha-bus-heuliez-gx-337-elec"
         | "ficha-bus-heuliez-gx-437-elec"
         | "ficha-bus-bluebus-12"
-        | "ficha-bus-volvo-7900-electric-articulated-18" => tyre(275., 70., 22.5),
+        | "ficha-bus-volvo-7900-electric-articulated-18"
+        | "ficha-bus-mercedes-benz-citaro-k"
+        | "ficha-bus-alexander-dennis-enviro400ev-londres"
+        | "ficha-bus-alexander-dennis-enviro400-115"
+        | "ficha-bus-menarini-citymood-10"
+        | "ficha-bus-menarini-citymood-12"
+        | "ficha-bus-menarini-citymood-12e"
+        | "ficha-bus-menarini-citymood-18"
+        | "ficha-bus-wrightbus-streetdeck-106"
+        | "ficha-bus-isuzu-erga-lv290n5"
+        | "ficha-bus-isuzu-erga-lv290q5"
+        | "ficha-bus-isuzu-erga-ev-lv828l1"
+        | "ficha-bus-toyota-sora-yv828la"
+        | "ficha-bus-fuso-aero-star-mp38fkfw"
+        | "ficha-bus-fuso-aero-star-mp38fmfw" => tyre(275., 70., 22.5),
+        "ficha-bus-alexander-dennis-enviro400ev" => tyre(305., 70., 22.5),
+        "ficha-bus-alexander-dennis-enviro200-108" | "ficha-bus-alexander-dennis-enviro200-89" => {
+            tyre(265., 70., 19.5)
+        }
+        "ficha-bus-isuzu-erga-mio-lr290j6" => tyre(245., 70., 19.5),
         "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" => tyre(205., 85., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,

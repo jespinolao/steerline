@@ -1,0 +1,11 @@
+# Turismo 4,70 m (Kozorei): ficha de forma del modelo 3D. Vehículo de
+# diseño de 2,0 m de alto: la forma del SUV de techo alto Toyota Land Cruiser
+# de la biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["jp-kozorei-turismo"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [198, 208, 188]
+paint_note = "color de catálogo: verde salvia claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

@@ -1,0 +1,16 @@
+# Tracto con semirremolque 16,50 m (Kozorei): ficha de forma del modelo
+# 3D. Vehículo de diseño: la tractora de cabina avanzada y el semirremolque
+# furgón del vehículo articulado de la Norma 3.1-IC, a las medidas de cada
+# unidad de su archivo: tracto de dos ejes y semirremolque de uno. Cambian
+# los colores.
+base = "es31ic-vehiculo-articulado"
+vehicles = ["jp-kozorei-semirremolque"]
+style = "tracto"
+
+[colors]
+paint = [200, 212, 228]
+paint_note = "color de catálogo: azul claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [228, 228, 222]
+cargo_note = "semirremolque blanco roto (vehículo de diseño, sin catálogo)"

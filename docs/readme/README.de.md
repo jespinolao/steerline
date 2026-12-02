@@ -2,7 +2,8 @@
   <a href="../../README.md">English</a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a>
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.it.md">Italiano</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -24,12 +25,12 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Rund 90 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Rund 110 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC, das japanische 道路構造令 (Kozorei) und die koreanische 도로구조규칙 (Gujo Gyuchik)) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
 - **Fahrmodi**: frei, Bogen mit festem Radius und geradeaus, vorwärts oder rückwärts, dazu Schleppkurvenschablonen und Abbiegevorgänge an Ecken.
-- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus einer Tabelle, die je Zeichnung gewählt wird, nach dem Manual de Carreteras des MOP (Chile), A Policy on Geometric Design of Highways and Streets der AASHTO, 2018 (USA), der Norma 3.1-IC (Spanien) oder, aus seinen Mindestradien abgeleitet, dem Sétra-Bericht 2006 (Frankreich).
+- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus einer Tabelle, die je Zeichnung gewählt wird, nach dem Manual de Carreteras des MOP (Chile), A Policy on Geometric Design of Highways and Streets der AASHTO, 2018 (USA), der Norma 3.1-IC (Spanien), dem DM 5 novembre 2001 (Italien), den Kommentaren zum 道路構造令 (Kozorei, Japan) und zur 도로구조규칙 (Gujo Gyuchik, Korea) oder, aus seinen Mindestradien abgeleitet, dem Sétra-Bericht 2006 (Frankreich).
 - **Draufsicht, Seitenansicht und 3D**: ein Fahrzeugdatenblatt mit Draufsicht, Seitenansicht und Maßen sowie 3D-Modelle entlang der Schleppkurve.
 - **Einheiten je Zeichnung**: aus der Zeichnung übernommen oder für sie aus den Einheiten von OCS gewählt (Millimeter, Zentimeter, Meter, Kilometer, Zoll, Fuß, Meilen und Yards).
 
@@ -60,7 +61,7 @@ Steerline benötigt **OCS 2026.48** (Plugin-API 33) unter Windows, Linux oder ma
 
 ## Sprachen
 
-Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch oder Deutsch. Jede andere Sprache zeigt Englisch, wie OCS. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
+Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch, Deutsch oder Italienisch. Jede andere Sprache zeigt Englisch, wie OCS. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
 
 ## Mitwirken
 

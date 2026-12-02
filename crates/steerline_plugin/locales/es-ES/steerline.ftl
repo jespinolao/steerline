@@ -181,10 +181,18 @@ standard =
     .aashto = AASHTO (EE. UU.)
     .es-3-1-ic = Norma 3.1-IC (España)
     .fr-setra-2006 = Sétra 2006, confort (Francia)
+    .it-dm-2001-extraurbane = DM 2001 extraurbane (Italia)
+    .it-dm-2001-urbane = DM 2001 urbane (Italia)
+    .jp-kozorei = Kozorei (Japón)
+    .kr-gujo = Gujo Gyuchik (Corea)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
     .fr-setra-2006-short = Sétra 2006
+    .it-dm-2001-extraurbane-short = DM 2001 extraurbane
+    .it-dm-2001-urbane-short = DM 2001 urbane
+    .jp-kozorei-short = Kozorei
+    .kr-gujo-short = Gujo Gyuchik
 
 ## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
 
@@ -240,6 +248,8 @@ category =
     .aashto = AASHTO
     .dg2018 = DG-2018
     .es-3-1-ic = España — 3.1-IC
+    .jp-kozorei = Japón — Kozorei
+    .kr-gujo = Corea — Gujo Gyuchik
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

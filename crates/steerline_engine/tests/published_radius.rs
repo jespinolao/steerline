@@ -6,22 +6,34 @@
 //! does not say where on the tyre it measures it (`AT_TYRE_CENTRE`), puts
 //! that centre on it: the outer edge passes half a tyre wider. This is where
 //! ISO 7457, SAE J695 and the Japanese type test measure, and the reading
-//! that turns widest. A document that measures its radius at the centre of
-//! the steering axle (`AT_STEER_AXLE_CENTRE`) puts that centre on it. The
-//! others put the outer edge of the outer front tyre on the published
-//! radius: the sheets that say so and the design vehicles of the standards
-//! that measure there. A diameter is checked at half of it. A sheet that
-//! also gives a wall-to-wall diameter, or a radius of the outer front
-//! corner, that governs (`WALL`) is checked at the outermost front point
-//! instead, and its wheel only for not turning tighter. A sheet that also
-//! gives a clearance diameter (`CLEARANCE`) has the outermost front point on
-//! or outside it. A bus homologated in the EU whose widest reading of an
-//! ambiguous diameter would put its outermost front point beyond the legal
-//! ring (`RING_CAP`) has that point on R = 12,50 m, and the diameter is read
-//! at the body. The outermost front point is the plan's square corner or,
-//! where the maker's own figures or plan drawing give the radius of the
-//! front corners (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of
-//! those corners; the swept outline keeps its square corners.
+//! that turns widest. Two standards' design vehicles are read there too:
+//! Japan's, where the 保安基準, art. 6, measures every vehicle's turning
+//! radius (the 道路構造令 does not say where it measures), and Korea's,
+//! where the 해설 of its rule says it measures. A document that measures its
+//! radius at the centre of the steering axle (`AT_STEER_AXLE_CENTRE`) puts
+//! that centre on it. The others put the outer edge of the outer front tyre
+//! on the published radius: the sheets that say so and the design vehicles
+//! of the standards that measure there. A diameter is checked at half of
+//! it. A sheet that also gives a wall-to-wall diameter, or a radius of the
+//! outer front corner, that governs (`WALL`) is checked at the outermost
+//! front point instead, and its wheel only for not turning tighter. A sheet
+//! that also gives a clearance diameter (`CLEARANCE`) has the outermost
+//! front point on or outside it. A sheet whose only figure is traced by the
+//! body, as a wall-to-wall diameter, or a figure read there by the
+//! maintainer's decision, as Alexander Dennis's turning radius or TfL's
+//! turning circle of two London buses (`BODY_ONLY`), has the outermost front
+//! point on it, and its wheel is not checked against it. A bus homologated
+//! in the EU, or type-approved in Great Britain or in Korea, whose widest
+//! reading of an ambiguous diameter would put its outermost front point
+//! beyond the legal ring (`RING_CAP`) has that point on R = 12,50 m, and the
+//! diameter is read at the body. Every bus whose own sheet names the
+//! ZF RL 82 EC front axle never turns beyond the equivalent angle of the
+//! stop Daimler publishes for that axle (`AXLE_STOP`); where that cap
+//! governs, it passes its published figures on or outside them. The
+//! outermost front point is the plan's square corner or, where the maker's
+//! own figures or plan drawing give the radius of the front corners
+//! (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of those corners;
+//! the swept outline keeps its square corners.
 
 mod common;
 
@@ -39,7 +51,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 87] = [
+const PUBLISHED: [(&str, f64, &str); 114] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -282,6 +294,136 @@ const PUBLISHED: [(&str, f64, &str); 87] = [
         10.725,
         "«Turning radius (outer front wheel) (mm)» 10725",
     ),
+    // The Citaro K's track circle, read as the eCitaros': with the narrowest
+    // plausible track (2,129 m) for the angle and the file's, flush with the
+    // side (2,275 m), its tyre centre passes 5,4 cm wider than R = 6,569 m.
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        6.6234,
+        "«Track circle minimal [mm]» 13,138",
+    ),
+    // Alexander Dennis's «Turning radius» does not say where it is measured.
+    // The maintainer reads it at the body, for the diesel and the electric
+    // buses alike (`BODY_ONLY`): read so, at their rounded fronts and with
+    // the narrowest plausible track, the inner front wheel stays 0,1–3,1°
+    // below ADL's published axle stops (55° and 53°), and ADL calls its
+    // Enviro500's circle a «swept turning circle».
+    (
+        "ficha-bus-alexander-dennis-enviro400ev-londres",
+        10.1,
+        "«Turning radius» 10.1m",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro400ev",
+        10.8,
+        "«Turning radius» 10.8m",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro400-115",
+        11.4,
+        "11.4m (11.5m)",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-108",
+        10.8,
+        "10.8m (10.8m)",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-89",
+        8.1,
+        "8.1m (8.9m)",
+    ),
+    // Menarini publishes only the wall-to-wall diameter, traced by the body
+    // (`BODY_ONLY`); the ZF RL 82 EC stop caps the Citymood 10's turn
+    // (`AXLE_STOP`). Karsan, which built the Citymood 12, also gives its
+    // kerb-to-kerb radius, read as the Citaro K's track circle: with the
+    // narrowest plausible track (2,129 m) for the angle and the file's, flush
+    // with the side (2,275 m), its tyre centre passes 5,3 cm wider than
+    // R = 8,594 m; Menarini's diameter is its clearance.
+    (
+        "ficha-bus-menarini-citymood-10",
+        8.578,
+        "«Diametro minimo di volta tra muri (mm)» 17.156",
+    ),
+    (
+        "ficha-bus-menarini-citymood-12",
+        8.6472,
+        "«Turning Radius (Kerb to kerb) (mm)» 8.594",
+    ),
+    (
+        "ficha-bus-menarini-citymood-12e",
+        10.754,
+        "«Diametro minimo di volta tra muri (mm)» 21.508",
+    ),
+    // Karsan's radius of the Citymood 18 does not say where it is measured:
+    // read at the centre of the tyre, the corner would leave the legal ring
+    // (`RING_CAP`).
+    (
+        "ficha-bus-menarini-citymood-18",
+        11.493,
+        "«Turning Radius (mm)» 11.493",
+    ),
+    // Wrightbus publishes no turning figure for these two London buses: by a
+    // declared exception, their turning circle comes from TfL's table of
+    // London buses, read at the body (`BODY_ONLY`): read at the tyre, the New
+    // Routemaster would leave the legal ring. TfL gives the StreetDeck one
+    // circle for its short front (2,532 m) and its Stealth front (2,607 m, the
+    // maker's sheet): its angle is taken with the short front, the smaller
+    // one, so the model's longer front passes its outer front corner at
+    // hypot(L + 2,607, sqrt(R² − (L + 2,532)²)), 5,9 cm outside R = 10,147 m.
+    (
+        "ficha-bus-wrightbus-streetdeck-106",
+        10.2057,
+        "«Turning circle» 20,294",
+    ),
+    (
+        "ficha-bus-wrightbus-new-routemaster",
+        10.9,
+        "«Turning circle» 21,800",
+    ),
+    // The minimum turning radius of the Japanese type approval, which the
+    // makers' sheets declare: measured at the centre of the outer front
+    // tyre's contact and rounded up to the tenth (`AT_TYRE_CENTRE`). None of
+    // them publishes a body radius.
+    (
+        "ficha-bus-isuzu-erga-lv290n5",
+        8.3,
+        "«最小回転半径（ｍ）» 8.3",
+    ),
+    (
+        "ficha-bus-isuzu-erga-lv290q5",
+        9.3,
+        "«最小回転半径（ｍ）» 9.3",
+    ),
+    (
+        "ficha-bus-isuzu-erga-mio-lr290j6",
+        7.6,
+        "«最小回転半径（ｍ）» 7.6",
+    ),
+    // Toyota's SORA sheet and Isuzu's drawing sheet of the Erga EV (主要図面,
+    // box «アプローチ/デパーチャアングル＆タイヤ切角») also give the wheels'
+    // lock, 53° inside and 39° outside: with the angle from 7,9 m the outer
+    // wheel turns 39,17°.
+    (
+        "ficha-bus-isuzu-erga-ev-lv828l1",
+        7.9,
+        "«最小回転半径（ｍ）» 7.9",
+    ),
+    (
+        "ficha-bus-toyota-sora-yv828la",
+        7.9,
+        "«最小回転半径（ｍ）» 7.9",
+    ),
+    (
+        "ficha-bus-fuso-aero-star-mp38fkfw",
+        8.3,
+        "«最小回転半径» 8.3 m",
+    ),
+    (
+        "ficha-bus-fuso-aero-star-mp38fmfw",
+        9.2,
+        "«最小回転半径» 9.2 m",
+    ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -344,6 +486,19 @@ const PUBLISHED: [(&str, f64, &str); 87] = [
     ("es31ic-camion-ligero", 9.10, "radio mínimo 9,10 m"),
     ("es31ic-vehiculo-articulado", 10.30, "radio mínimo 10,30 m"),
     ("es31ic-tren-de-carretera", 10.35, "radio mínimo 10,35 m"),
+    // 道路構造令, art. 4, which does not say where it measures: at the centre
+    // of the outer front tyre, where the 保安基準, art. 6, measures the 12 m
+    // limit of every vehicle (`AT_TYRE_CENTRE`).
+    ("jp-kozorei-turismo", 6.0, "«最小回転半径» 6"),
+    ("jp-kozorei-vehiculo-pequeno", 7.0, "«最小回転半径» 7"),
+    ("jp-kozorei-camion", 12.0, "«最小回転半径» 12"),
+    ("jp-kozorei-semirremolque", 12.0, "«最小回転半径» 12"),
+    // 도로구조규칙, art. 5: at the centre line of the outer front wheel, as
+    // its commentary (해설, p. 51) says (`AT_TYRE_CENTRE`).
+    ("kr-gujo-turismo", 6.0, "«최소회전 반지름» 6,0"),
+    ("kr-gujo-vehiculo-pequeno", 7.0, "«최소회전 반지름» 7,0"),
+    ("kr-gujo-camion", 12.0, "«최소회전 반지름» 12,0"),
+    ("kr-gujo-semirremolque", 12.0, "«최소회전 반지름» 12,0"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -480,7 +635,7 @@ const WALL: [(&str, f64, &str); 5] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 19] = [
+const CLEARANCE: [(&str, f64, &str); 21] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -579,19 +734,132 @@ const CLEARANCE: [(&str, f64, &str); 19] = [
         11.405,
         "«Rayon de braquage entre murs» 11 405 mm",
     ),
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        8.642,
+        "«Turning circle [mm]» 17,284",
+    ),
+    // Menarini's wall-to-wall diameter of the Citymood 12, whose kerb-to-kerb
+    // radius comes from Karsan's sheet.
+    (
+        "ficha-bus-menarini-citymood-12",
+        10.488,
+        "«Diametro minimo di volta tra muri (mm)» 20.976",
+    ),
 ];
 
-/// Radius (m) of the outer circle of the EU legal ring (`eu_ring.rs`).
+/// Sheets whose only turning figure is traced by the body, as a
+/// wall-to-wall diameter, or read there by the maintainer's decision: the
+/// outermost front point (as in `WALL`) passes on the `PUBLISHED` radius,
+/// half of the diameter, or at most `TOLERANCE` outside it; capped by an
+/// axle stop (`AXLE_STOP`), on it or outside it. The angle is
+/// atan(L / (√((R − ρ)² − (L + a − ρ)²) − w / 2 + ρ)), with a the front
+/// overhang, w the width and ρ the radius of the front corners; with ρ = 0,
+/// the plan's square corner passes outside the real bus's rounded front, so
+/// this reading turns a little tighter than the bus, as each file's
+/// `derived` says. The wheel passes inside the body and is not checked
+/// against it.
+const BODY_ONLY: [&str; 9] = [
+    "ficha-bus-menarini-citymood-10",
+    "ficha-bus-menarini-citymood-12e",
+    // Alexander Dennis's turning radius, read at the body for the diesel
+    // and the electric buses alike.
+    "ficha-bus-alexander-dennis-enviro400ev-londres",
+    "ficha-bus-alexander-dennis-enviro400ev",
+    "ficha-bus-alexander-dennis-enviro400-115",
+    "ficha-bus-alexander-dennis-enviro200-108",
+    "ficha-bus-alexander-dennis-enviro200-89",
+    // TfL's turning circle, which does not say what it traces, read at the
+    // body by a declared exception for the two Wrightbus buses.
+    "ficha-bus-wrightbus-streetdeck-106",
+    "ficha-bus-wrightbus-new-routemaster",
+];
+
+/// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,
+/// how a source of its front axle quotes that sheet naming the axle, whether
+/// the stop governs). Daimler publishes the stop of that axle on its Citaro
+/// sheet, 53° at the inner wheel and 46° at the outer one
+/// (`ZF_RL_82_EC_STOP`). By the maintainer's decision of 2026-12-02, their
+/// turn never goes beyond that stop, taken as the equivalent angle of its two
+/// wheels, cot δ = (cot δo + cot δi) / 2, as the library converts a published
+/// pair of wheel angles: `max_steer` is the smaller of its reading and that
+/// cap. Where the cap governs, `max_steer` is the cap rounded down to six
+/// decimals, and the published figures are passed on or outside, never
+/// inside; elsewhere a published figure gives a smaller angle.
+const AXLE_STOP: [(&str, &str, bool); 9] = [
+    (
+        "ficha-bus-menarini-citymood-10",
+        "«Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC»",
+        true,
+    ),
+    (
+        "ficha-bus-menarini-citymood-12",
+        "«Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-menarini-citymood-12e",
+        "«Assale Anteriore» «Avantreno a ruote indipendenti ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-menarini-citymood-18",
+        "«Front Axle» «ZF RL 82 EC Independent»",
+        false,
+    ),
+    (
+        "ficha-bus-wrightbus-streetdeck-106",
+        "«Front axle ZF RL 82 EC (4 Cylinder)»",
+        false,
+    ),
+    // Daimler's own buses: the Citaro sheet gives the Citaro K's stop at both
+    // wheels, and the eCitaro sheet gives 53° only.
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        "«Front axle, type» «ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-mercedes-benz-ecitaro",
+        "eje delantero «ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-mercedes-benz-ecitaro-g",
+        "eje delantero «ZF RL 82 EC»",
+        false,
+    ),
+    (
+        "ficha-bus-bluebus-12",
+        "«Type d’essieu» AV : ZF RL82EC",
+        false,
+    ),
+];
+
+/// The stop of the ZF RL 82 EC on Daimler's Citaro sheet, in degrees: the
+/// inner front wheel and the outer one.
+const ZF_RL_82_EC_STOP: (f64, f64) = (53.0, 46.0);
+
+/// Daimler's Citaro sheet, which publishes that stop.
+const CITARO_SHEET: &str =
+    "Daimler Buses · «THE CITARO. Technical data and equipment at a glance.»";
+
+/// How a source locator quotes that stop from the Citaro sheet.
+const ZF_RL_82_EC_STOP_QUOTE: &str = "«Wheel impact front axle max. [°]» 53°/46°";
+
+/// Radius (m) of the outer circle of the legal ring of the EU, Great Britain
+/// and Korea (`eu_ring.rs`).
 const EU_RING: f64 = 12.50;
 
-/// Buses homologated in the EU whose safe-side reading of an ambiguous
-/// published diameter, at the centre of the outer front tyre, would put the
-/// outermost front point (as in `WALL`) beyond the legal ring: their turn is
-/// capped so that point passes on R = 12,50 m (vehicle id, how a source
-/// locator quotes the ring). That point passes on 12,50 m, or at most
-/// `TOLERANCE` outside it, and on or outside the published radius, then read
-/// at the body; the wheel is not checked against it.
-const RING_CAP: [(&str, &str); 2] = [
+/// Buses homologated in the EU, or type-approved in Great Britain or in
+/// Korea, whose safe-side reading of an ambiguous published diameter, at the
+/// centre of the outer front tyre, would put the outermost front point (as
+/// in `WALL`) beyond the legal ring: their turn is capped so that point
+/// passes on R = 12,50 m (vehicle id, how a source locator quotes the ring).
+/// That point passes on 12,50 m, or at most `TOLERANCE` outside it, and on
+/// or outside the published radius, then read at the body; the wheel is not
+/// checked against it.
+const RING_CAP: [(&str, &str); 3] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
     // the square corner at 12,577 and 13,634 m. The ie tram's rounded front,
     // measured on the seat plan of its sheet (`FRONT_CORNERS`), passes on
@@ -599,6 +867,12 @@ const RING_CAP: [(&str, &str); 2] = [
     // stays square (ρ = 0): with 0,185 m or more, it would need no cap.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
+    // Read there, Karsan's radius would put the Citymood 18's square corner
+    // at 13,31 m.
+    (
+        "ficha-bus-menarini-citymood-18",
+        "radio exterior de 12,50 m",
+    ),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
@@ -609,9 +883,11 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// contact, not at its outer edge: the ISO 7457:1997 turning diameter (the
 /// Cat 798 AC sheet quotes it), the Japanese type test, and every turning
 /// circle that does not say where on the tyre it is measured, read where it
-/// turns widest. With a published radius R, a wheelbase L and a tyre width w
-/// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 48] = [
+/// turns widest. Of the standards' design vehicles, only Japan's and
+/// Korea's are read there, for the reasons their comments below give. With
+/// a published radius R, a wheelbase L and a tyre width w the outer edge
+/// passes at hypot(sqrt(R² − L²) + w/2, L).
+const AT_TYRE_CENTRE: [&str; 65] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -669,10 +945,12 @@ const AT_TYRE_CENTRE: [&str; 48] = [
     "yutong-e12",
     // Nor where on the tyre its tyre circle falls.
     "mercedes-benz-o500u",
-    // The track circle (Spurkreis) of the eCitaros: the German definition
-    // puts it at the contact centre of the outer front tyre.
+    // The track circle (Spurkreis) of the eCitaros and the Citaro K: the
+    // German definition puts it at the contact centre of the outer front
+    // tyre.
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
+    "ficha-bus-mercedes-benz-citaro-k",
     // The French «entre trottoirs» radii do not say where on the tyre.
     "ficha-bus-iveco-urbanway-12-gnc",
     "ficha-bus-iveco-urbanway-18-gnc",
@@ -681,6 +959,32 @@ const AT_TYRE_CENTRE: [&str; 48] = [
     "ficha-bus-bluebus-12",
     // Nor Volvo's radius of the outer front wheel.
     "ficha-bus-volvo-7900-electric-articulated-18",
+    // Nor Karsan's kerb-to-kerb radius of the Citymood 12.
+    "ficha-bus-menarini-citymood-12",
+    // Japan's design vehicles (道路構造令, art. 4): their radius does not say
+    // where on the tyre, and Japan's law measures the 12 m limit of every
+    // vehicle at the contact centre of the outer tyre (保安基準, art. 6;
+    // NALTEC's inspection rule, 7-7-1 (3) ①).
+    "jp-kozorei-turismo",
+    "jp-kozorei-vehiculo-pequeno",
+    "jp-kozorei-camion",
+    "jp-kozorei-semirremolque",
+    // Korea's design vehicles (도로구조규칙, art. 5): their commentary (해설,
+    // p. 51) measures the radius at the centre line of the outer front wheel.
+    "kr-gujo-turismo",
+    "kr-gujo-vehiculo-pequeno",
+    "kr-gujo-camion",
+    "kr-gujo-semirremolque",
+    // Japanese type test (TRIAS 06-001-01, 3.1): the contact centre of the
+    // outermost tyre, here the outer front tyre, whose radius the sheets
+    // declare.
+    "ficha-bus-isuzu-erga-lv290n5",
+    "ficha-bus-isuzu-erga-lv290q5",
+    "ficha-bus-isuzu-erga-mio-lr290j6",
+    "ficha-bus-isuzu-erga-ev-lv828l1",
+    "ficha-bus-toyota-sora-yv828la",
+    "ficha-bus-fuso-aero-star-mp38fkfw",
+    "ficha-bus-fuso-aero-star-mp38fmfw",
 ];
 
 /// The fourth reading: a radius measured at the centre of the steering
@@ -702,6 +1006,85 @@ const AT_STEER_AXLE_CENTRE: [&str; 7] = [
     "es31ic-vehiculo-articulado",
     "es31ic-tren-de-carretera",
 ];
+
+/// A figure traced by the body alone is read only there: its vehicle is in
+/// no other list of readings.
+#[test]
+fn a_body_only_figure_has_no_other_reading() {
+    for id in BODY_ONLY {
+        assert!(
+            PUBLISHED.iter().any(|p| p.0 == id),
+            "{id}: not in PUBLISHED"
+        );
+        assert!(
+            !AT_TYRE_CENTRE.contains(&id)
+                && !AT_STEER_AXLE_CENTRE.contains(&id)
+                && !WALL.iter().any(|w| w.0 == id)
+                && !CLEARANCE.iter().any(|c| c.0 == id)
+                && !RING_CAP.iter().any(|r| r.0 == id),
+            "{id}: read at the body alone"
+        );
+    }
+}
+
+/// The ZF RL 82 EC stop caps every bus whose own sheet names that axle: a
+/// source of its front axle, from the sheet of its first source, quotes the
+/// axle; a source of its steering cites the stop from Daimler's Citaro sheet
+/// and gives its equivalent angle, cot δ = (cot δo + cot δi) / 2; and its
+/// angle is that cap, rounded down to six decimals, where the cap governs,
+/// and smaller elsewhere.
+#[test]
+fn the_zf_rl_82_ec_stop_caps_its_buses() {
+    let library = builtin();
+    let (inner, outer) = ZF_RL_82_EC_STOP;
+    let cot = |degrees: f64| 1.0 / degrees.to_radians().tan();
+    let cap = ((cot(outer) + cot(inner)) / 2.0).recip().atan();
+    assert!(
+        (cap.to_degrees() - 49.317).abs() < 0.001,
+        "{}",
+        cap.to_degrees()
+    );
+    let cap = (cap * 1e6).floor() / 1e6;
+    for (id, axle, governs) in AXLE_STOP {
+        let v = library
+            .iter()
+            .find(|v| v.id == id)
+            .unwrap_or_else(|| panic!("{id} is not in the library"));
+        assert!(
+            axle.replace(' ', "").contains("ZFRL82EC"),
+            "{id}: «{axle}» does not name the ZF RL 82 EC"
+        );
+        let own_sheet = v.sources[0].document.as_str();
+        assert!(
+            v.sources.iter().any(|s| s.document.starts_with(own_sheet)
+                && s.fields.iter().any(|f| f.starts_with("steer_axle."))
+                && s.locator.contains(axle)),
+            "{id}: no source of its front axle quotes its own sheet naming the axle, «{axle}»"
+        );
+        assert!(
+            v.sources.iter().any(|s| s.fields.iter().any(|f| f == "max_steer")
+                && s.document.contains(CITARO_SHEET)
+                && s.locator.contains(ZF_RL_82_EC_STOP_QUOTE)
+                && s.derived.as_deref().is_some_and(|d| {
+                    d.contains("(cot 46° + cot 53°) / 2") && d.contains("49,317°")
+                })),
+            "{id}: no source of max_steer cites the stop from the Citaro sheet with its equivalent angle"
+        );
+        if governs {
+            assert!(
+                (v.max_steer - cap).abs() < 1e-12,
+                "{id}: max_steer {} is not the stop's equivalent angle {cap}",
+                v.max_steer
+            );
+        } else {
+            assert!(
+                v.max_steer < cap,
+                "{id}: max_steer {} reaches the stop's equivalent angle {cap}",
+                v.max_steer
+            );
+        }
+    }
+}
 
 #[test]
 fn every_builtin_has_its_published_radius_checked() {
@@ -789,6 +1172,16 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
                 ));
             }
         }
+        // A turn capped at an axle stop passes its figures on or outside them.
+        let capped = AXLE_STOP.iter().any(|s| s.0 == id && s.2);
+        if BODY_ONLY.contains(&id) {
+            if wall < published || (!capped && wall > published + TOLERANCE) {
+                failures.push(format!(
+                    "{id}: the outermost front point passes at {wall:.4} m; the published radius traced by the body is {published:.3} m"
+                ));
+            }
+            continue;
+        }
         if let Some(&(_, quoted)) = RING_CAP.iter().find(|r| r.0 == id) {
             assert!(
                 v.sources.iter().any(|s| s.locator.contains(quoted)),
@@ -827,7 +1220,7 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             failures.push(format!(
                 "{id}: the outer front wheel passes at {kerb:.4} m, inside the published {published:.3} m: the model turns tighter than the sheet"
             ));
-        } else if kerb > published + TOLERANCE {
+        } else if !capped && kerb > published + TOLERANCE {
             failures.push(format!(
                 "{id}: the outer front wheel passes at {kerb:.4} m, more than {TOLERANCE} m outside the published {published:.3} m"
             ));
@@ -845,8 +1238,8 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
 
 /// Every rounded front comes from figures a source of its vehicle quotes,
 /// and only places the outermost front point of a figure read at the body:
-/// its vehicle is in `WALL`, `RING_CAP` or `CLEARANCE`, and its plan is a
-/// rectangle with square corners, wider than its two arcs.
+/// its vehicle is in `WALL`, `RING_CAP`, `CLEARANCE` or `BODY_ONLY`, and its
+/// plan is a rectangle with square corners, wider than its two arcs.
 #[test]
 fn every_rounded_front_quotes_its_figure_and_places_a_body_figure() {
     let library = builtin();
@@ -870,7 +1263,8 @@ fn every_rounded_front_quotes_its_figure_and_places_a_body_figure() {
         assert!(
             WALL.iter().any(|w| w.0 == id)
                 || RING_CAP.iter().any(|r| r.0 == id)
-                || CLEARANCE.iter().any(|c| c.0 == id),
+                || CLEARANCE.iter().any(|c| c.0 == id)
+                || BODY_ONLY.contains(&id),
             "{id}: its rounded front places no figure read at the body"
         );
     }

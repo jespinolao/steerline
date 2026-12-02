@@ -12,7 +12,8 @@
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
 //!   camiones, buses y carros de bomberos. Los vehículos de diseño de las
-//!   normas (AASHTO, REDEVU, DG-2018, 3.1-IC) toman el de la norma.
+//!   normas (AASHTO, REDEVU, DG-2018, 3.1-IC, 道路構造令 y 도로구조규칙) toman
+//!   el de la norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
@@ -133,7 +134,7 @@ const CAT_745: LockToLock = LockToLock {
 /// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
 /// el de la norma (su clase, como «automóvil» o «semirremolque», podría
 /// darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 26] = [
+const BY_ID: [(&str, LockToLock); 34] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
     ("aashto-su-12", STANDARD),
@@ -160,6 +161,14 @@ const BY_ID: [(&str, LockToLock); 26] = [
     ("es31ic-camion-ligero", STANDARD),
     ("es31ic-vehiculo-articulado", STANDARD),
     ("es31ic-tren-de-carretera", STANDARD),
+    ("jp-kozorei-turismo", STANDARD),
+    ("jp-kozorei-vehiculo-pequeno", STANDARD),
+    ("jp-kozorei-camion", STANDARD),
+    ("jp-kozorei-semirremolque", STANDARD),
+    ("kr-gujo-turismo", STANDARD),
+    ("kr-gujo-vehiculo-pequeno", STANDARD),
+    ("kr-gujo-camion", STANDARD),
+    ("kr-gujo-semirremolque", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

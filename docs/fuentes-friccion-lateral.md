@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, el 2026-12-01.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -74,6 +74,58 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 | 5 % | 78 | 184 | 345 | 567 | 858 |
 | 7 % | 73 | 168 | 311 | 507 | 760 |
 | **f, la menor** | **0,199** | **0,159** | **0,134** | **0,117** | **0,105** |
+
+## DM 2001 extraurbane y DM 2001 urbane (Italia)
+
+**Basadas en** el Decreto Ministeriale 5 novembre 2001, n. 6792, *Norme funzionali e geometriche per la costruzione delle strade*, del Ministero delle Infrastrutture e dei Trasporti, *Gazzetta Ufficiale* Serie generale n. 3, de 4 de enero de 2002, Supplemento ordinario n. 5, pág. 72, apartado 5.2.4: la tabla, sin número, de la «quota limite del coefficiente di aderenza impegnabile trasversalmente» f<sub>t max</sub>, por velocidad de proyecto.
+
+- La tabla tiene dos filas, y Steerline ofrece cada una como una norma:
+  - **DM 2001 extraurbane (Italia)**: la fila «per strade tipo A, B, C, F extra urbane, e relative strade di servizio», de 40 a 140 km/h. La tabla de radios mínimos de la misma página toma de ella también la autopista urbana (tipo A: 0,130 a 80 km/h).
+  - **DM 2001 urbane (Italia)**: la fila «per strade tipo D, E, F urbane, e relative strade di servizio», de 25 a 80 km/h.
+- El decreto pide interpolar en línea recta entre las velocidades de la tabla, como Steerline hace con todas.
+- Según el decreto, los valores dejan, por seguridad, una parte de la adherencia para el esfuerzo longitudinal en la curva.
+- En las vías extraurbanas, la tabla de radios mínimos de la misma página usa 0,147 a 70 km/h y 0,118 a 90 km/h, algo menos que la interpolación lineal de la fila (0,150 y 0,120). Steerline interpola la fila, como pide el texto.
+- El DM 22 aprile 2004, que modifica el decreto 5 novembre 2001, n. 6792 (*Gazzetta Ufficiale* Serie generale n. 147, de 25 de junio de 2004, pp. 33 y 34), sustituyó el art. 2 del decreto (su art. 1) y añadió unas palabras al art. 3 (su art. 2), los dos sobre el ámbito de aplicación: el decreto rige la construcción de tramos nuevos y es de referencia para adecuar las vías existentes. No tocó las normas anexas, que traen la tabla.
+
+| km/h | 40 | 60 | 80 | 100 | 120 | 140 |
+|---|---|---|---|---|---|---|
+| f, vías extraurbanas | 0,21 | 0,17 | 0,13 | 0,11 | 0,10 | 0,09 |
+
+| km/h | 25 | 40 | 60 | 80 |
+|---|---|---|---|---|
+| f, vías urbanas | 0,22 | 0,21 | 0,20 | 0,16 |
+
+## Kozorei (Japón)
+
+**Basada en** el MLIT (国土交通省), «道路構造令について（３）～道路構造の各規定～», sección «４ 線形», «４－１－１ 曲線半径», p. 77: el «表 最小曲線半径の算定値», columna «設計上の横すべり摩擦係数 f», por velocidad de proyecto, de 20 a 120 km/h.
+
+- **Su nombre.** Steerline la llama «Kozorei», el del 道路構造令 (Dōro Kōzōrei) en letras latinas, porque el nombre de la tabla se dibuja en la ficha y en el perfil, y las fuentes de dibujo pueden no tener los glifos japoneses.
+
+- **Su origen.** La lámina del Ministerio reproduce la tabla del comentario de pago de la Japan Road Association, «道路構造令の解説と運用» (marzo de 2021), y lo dice: «出典：道路構造令の解説と運用（令和3年3月（公社）日本道路協会）». El 道路構造令 no trae la fricción: solo los radios mínimos que salen de ella (art. 15).
+- **La relación.** La misma de Steerline, R ≥ V² / (127 · (i + f)), con i el peralte (片勾配). La lámina justifica los valores por la adherencia y por la comodidad de los ocupantes (p. 76).
+- **Llana a baja velocidad:** 0,15 de 20 a 40 km/h.
+
+| km/h | 20 | 30 | 40 | 50 | 60 | 80 | 100 | 120 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,15 | 0,15 | 0,15 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
+
+## Gujo Gyuchik (Corea)
+
+**Basada en** MOLIT (국토교통부), «도로의 구조·시설 기준에 관한 규칙 해설» (diciembre de 2021), p. 225: la tabla 5-1 «설계속도에 따른 횡방향미끄럼마찰계수», por velocidad de proyecto, de 20 a 120 km/h.
+
+- **Su nombre.** Steerline la llama «Gujo Gyuchik», el del 구조규칙 en letras latinas, por la misma razón que la japonesa: las fuentes de dibujo pueden no tener los glifos coreanos.
+
+- **Su origen.** Es del comentario del reglamento, no del reglamento, que solo da los radios mínimos que salen de ella (도로의 구조·시설 기준에 관한 규칙, art. 19).
+- **La relación.** La misma de Steerline, R = V² / (127 · (i + f)) (해설, pp. 226–227). El comentario eligió f entre 0,10 y 0,16 por comodidad, siguiendo los estudios de AASHTO, frente a la adherencia medida, de 0,4 a 0,8 sobre asfalto (pp. 223–225).
+- **Llana en tres tramos:** 0,16 de 20 a 50 km/h, 0,11 de 90 a 100 km/h y 0,10 de 110 a 120 km/h.
+
+| km/h | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,16 | 0,16 | 0,16 | 0,16 | 0,14 | 0,13 | 0,12 | 0,11 | 0,11 | 0,10 | 0,10 |
+
+## Japón y Corea, a velocidad de maniobra
+
+Las tablas de Japón y de Corea son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una carretera, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana, frente a 18,5 km/h con la Norma 3.1-IC y unos 24 km/h con AASHTO y con el MOP (prueba `japan_and_korea_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

@@ -1,0 +1,12 @@
+# Menarini Citymood 18: ficha de forma del modelo 3D. La forma del bus
+# articulado urbano de piso bajo de la biblioteca, en dos unidades unidas por
+# un fuelle, a las medidas de cada unidad de su archivo. Cambian los colores.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["ficha-bus-menarini-citymood-18"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [210, 96, 92]
+paint_note = "color de catálogo del modelo: el rojo de la foto de la ficha de Karsan, con la banda de ventanas y la máscara delantera negras, en tonos suaves"
+livery = [186, 84, 84]

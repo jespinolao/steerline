@@ -1,0 +1,74 @@
+# Toyota SORA ZBC-YV828LA, bus urbano de pila de combustible de piso bajo
+# integral y 2 ejes, de la hoja de especificaciones de Toyota (lo fabrica
+# Hino). Su radio mínimo de giro es el de la homologación de tipo japonesa,
+# medido en el centro de la huella de la rueda delantera exterior, y lo
+# confirman las tiradas de las ruedas que publica la hoja (ver la fuente de
+# max_steer). El largo y el ancho son los máximos declarados en la
+# homologación del chasis.
+id = "ficha-bus-toyota-sora-yv828la"
+name = "Toyota SORA · ZBC-YV828LA (Japón)"
+class = "Bus"
+# atan(4.990 / (sqrt(7.9² - 4.990²) - 2.070 / 2)) = 44.434238°
+max_steer = 0.775523757125
+silueta = "bus"
+
+[[units]]
+length = 10.590
+width = 2.500
+height = { metres = 3.440, basis = "published", document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)", locator = "p. 2, «トヨタ SORA 主要諸元表», columna «架装参考例（完成車参考例）»: «全高» 3,440 (la columna de los valores declarados no da el alto); «外観図(mm)»: «（全高）3,440»" }
+front_overhang = 2.370
+rear_overhang = 3.230
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.370
+track = 2.070
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 7.360
+track = 1.860
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Toyota · SORA ZBC-YV828LA, hoja de especificaciones principales (Toyota SORA shuyo shogen-hyo; dos páginas con la lista del equipamiento principal, sin fecha impresa)"
+locator = "p. 2, «トヨタ SORA 主要諸元表», «●寸法(mm)», columna «国土交通省届出値（シャシー多仕様届出）»: «全長» 最大 10,590, «全幅» 最大 2,500, «ホイールベース» 4,990 y «トレッド» 前 2,070 / 後 1,860; columna «架装参考例（完成車参考例）»: «全長» 10,545 y «全幅» 2,485"
+variant = { OtherMarket = "Japón" }
+fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]
+derived = "La hoja da dos columnas: los valores declarados en la homologación del chasis, con un largo máximo de 10,590 m y un ancho máximo de 2,500 m, y el bus terminado de referencia, de 10,545 × 2,485 m. Se toman los máximos declarados, los mayores (lado seguro). La batalla y las vías son las mismas en las dos columnas."
+
+[[sources]]
+document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)"
+locator = "p. 2, «外観図(mm)», vista lateral: cadena de cotas «40», «2,285», «（軸距）4,990», «3,210» y «20», «（全長）10,545»"
+variant = { OtherMarket = "Japón" }
+fields = ["front_overhang", "rear_overhang"]
+derived = "La cadena del bus de referencia da 0,040 + 2,285 = 2,325 m de voladizo delantero y 3,210 + 0,020 = 3,230 m de trasero, que suman 10,545 m con la batalla. El largo del archivo es el máximo declarado, 10,590 m: los 0,045 m que la cadena no tiene van al voladizo delantero, 2,370 m, donde abren más la trayectoria exterior del giro: a giro máximo, la esquina delantera exterior pasa 0,034 m más lejos del centro de giro, y con ellos en la cola la esquina trasera exterior pasaría solo 0,021 m más lejos. El voladizo trasero queda en la cota del plano, 3,230 m."
+
+[[sources]]
+document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)"
+locator = "p. 2, «●シャシー»: «タイヤ» 前後 275/70R22.5 148/145J"
+variant = { OtherMarket = "Japón" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
+
+[[sources]]
+document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)"
+locator = "p. 2: «全幅» 最大 2,500, «トレッド» 後 1,860 y «タイヤ» 前後 275/70R22.5 148/145J; «外観図(mm)», vista trasera: dos neumáticos a cada lado, «（輪距）1,860» entre los centros de los pares"
+variant = { OtherMarket = "Japón" }
+fields = ["rear_axle.tyre_width"]
+derived = "Ruedas dobles 275/70 R 22,5 en el eje trasero, como dibuja la vista trasera de la hoja. Steerline representa el par por una sola huella en cada lado. Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,500 − 1,860 = 0,640 m, con el borde exterior en el costado de la carrocería."
+
+[[sources]]
+document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)"
+locator = "p. 2: «最小回転半径（ｍ）» 7.9 en las dos columnas; nota ※1: «道路運送車両法による共通構造部（多仕様自動車）型式指定申請書の届出値です»; «アプローチ／デパーチャアングル＆タイヤ切角»: «最小回転半径» 7.9m, «直角カーブ所要道路幅» 6,000mm y «タイヤ切角（内側╱外側）» 53°／39° · NALTEC, método de ensayo TRIAS 06-001-01, apartados 2.1, 3.1 y 4.3"
+variant = { OtherMarket = "Japón" }
+fields = ["max_steer"]
+derived = "La hoja da el radio mínimo de giro de 7,9 m como valor de la solicitud de homologación de tipo japonesa. Ese ensayo (TRIAS 06-001-01) mide un vehículo de tres o más ruedas a paso lento y con la dirección a tope, en el centro de la huella del neumático que queda más afuera, aquí el delantero exterior, y redondea el radio hacia arriba a la décima de metro: el radio real no pasa de 7,9 m, y la lectura en el centro de la huella es además la que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 7,9 m, L = 4,990 m y t = 2,070 m, la vía delantera de la hoja: δ = atan(4,990 / (6,124533 − 1,035)) = 44,434238°, que el archivo guarda redondeado hacia abajo. Con él, el centro de la huella de la rueda delantera exterior pasa a 7,9 m del centro de giro, su borde exterior a 8,007 m y la esquina delantera exterior de la planta a 9,714 m. La hoja publica además las tiradas de las ruedas, 53° la interior y 39° la exterior, en grados enteros. Con este ángulo, la rueda exterior gira atan(4,990 / 6,124533) = 39,17°, los 39° publicados; leídos como 39,0° exactos darían un radio de 4,990 / sen 39° = 7,929 m, que el ensayo redondearía hacia arriba a 8,0 m: el radio de 7,9 m es el que da el ángulo menor compatible con las dos cifras. La rueda interior real gira más que la del giro de Ackermann del modelo (53° frente a 50,91°), lo que no cambia la huella: su borde interior lo trazan el costado y las ruedas traseras interiores. La hoja da también el ancho de calzada que pide un giro de 90°, 6,0 m, con la advertencia de sumarle cerca de 1 m por los espejos: no es un radio, y no entra en el cálculo. Toyota no publica un radio de la carrocería."
+
+[[sources]]
+document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)"
+locator = "p. 2, «外観図(mm)»: el plano no acota esquinas biseladas"
+variant = { OtherMarket = "Japón" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."

@@ -16,7 +16,7 @@ use steerline_engine::Unit;
 /// `locator` de una de sus fuentes). El `derived` de `max_steer` despeja o
 /// mide cada ρ y lo redondea hacia arriba al centímetro, el lado que da el
 /// ángulo menor.
-pub const FRONT_CORNERS: [(&str, f64, &str); 8] = [
+pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
     // Su ancho de corona BOKraft, con el frente guiado sobre 12,50 m:
     // 0,3985 m.
     (
@@ -65,6 +65,67 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 8] = [
         "ficha-bus-irizar-ie-tram-18",
         0.41,
         "contorno vectorial del bus y sus esquinas delanteras",
+    ),
+    // Su ancho de corona BOKraft, con el frente guiado sobre 12,50 m:
+    // 0,3820 m.
+    (
+        "ficha-bus-mercedes-benz-citaro-k",
+        0.39,
+        "«Ring width BOKraft [mm]» 4,652",
+    ),
+    // Medidos en la planta de asientos vectorial de la p. 3 de sus fichas
+    // británicas, por la diagonal a 45° de la esquina, con el ancho como
+    // escala: 0,575 m en los Enviro400EV, de 0,507 a 0,514 m en el Enviro400
+    // y 0,379 m en los Enviro200.
+    (
+        "ficha-bus-alexander-dennis-enviro400ev-londres",
+        0.58,
+        "«Sample seating layout»",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro400ev",
+        0.58,
+        "«Sample seating layout»",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro400-115",
+        0.52,
+        "«Sample seating layout»",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-108",
+        0.38,
+        "«Sample seating layout»",
+    ),
+    (
+        "ficha-bus-alexander-dennis-enviro200-89",
+        0.38,
+        "«Sample seating layout»",
+    ),
+    // Medidos en las plantas de asientos de sus fichas, por la diagonal a 45°
+    // de la esquina: la imagen de la del Citymood 10, de 0,465 a 0,485 m, y
+    // el dibujo vectorial del Citymood 12 en el folleto de Karsan, 0,451 m.
+    // El 12e y el 18 tienen el frente del 12 y toman su ρ, mayor que el que
+    // dan las imágenes de sus fichas (de 0,430 a 0,439 m y 0,427 m).
+    (
+        "ficha-bus-menarini-citymood-10",
+        0.49,
+        "«DIESEL: 23 POSTI A SEDERE - 2 PORTE»",
+    ),
+    (
+        "ficha-bus-menarini-citymood-12",
+        0.46,
+        "«Diesel: 21 Fixed + 2 Foldable Seats»",
+    ),
+    (
+        "ficha-bus-menarini-citymood-12e",
+        0.46,
+        "«Diesel: 21 Fixed + 2 Foldable Seats»",
+    ),
+    (
+        "ficha-bus-menarini-citymood-18",
+        0.46,
+        "«Diesel: 21 Fixed + 2 Foldable Seats»",
     ),
 ];
 

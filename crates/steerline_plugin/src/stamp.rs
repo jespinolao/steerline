@@ -1138,15 +1138,125 @@ mod tests {
             for t in texts(&all) {
                 assert!(!t.value.contains("  "), "{:?}", t.value);
                 // «3.1-IC», la norma española que cierra el nombre de sus
-                // vehículos, lleva un punto que no es decimal.
+                // vehículos, y «LINER 2.0», la versión en el título de las
+                // fichas de Wrightbus («ULTROLINER 2.0», «ELECTROLINER 2.0»),
+                // llevan un punto que no es decimal.
                 let decimal_point = t
                     .value
                     .replace("3.1-IC", "")
+                    .replace("LINER 2.0", "")
                     .as_bytes()
                     .windows(3)
                     .any(|w| w[0].is_ascii_digit() && w[1] == b'.' && w[2].is_ascii_digit());
                 assert!(!decimal_point, "{:?}", t.value);
             }
+        }
+    }
+
+    /// Las letras con diacríticos de los alfabetos de los idiomas de la
+    /// interfaz, en minúscula: castellano, francés, alemán e italiano (el
+    /// inglés no tiene). Es una lista fija, no las letras que traigan los
+    /// catálogos: así un nombre traducido con una letra ajena, como la «ō» de
+    /// una transcripción con macrones, no se permite a sí mismo. Un idioma
+    /// nuevo suma su alfabeto.
+    const INTERFACE_ALPHABETS: [&str; 4] = [
+        "áéíñóúü",          // castellano
+        "àâæçèéêëîïôœùûüÿ", // francés
+        "äöüß",             // alemán
+        "àèéìíîòóùú",       // italiano
+    ];
+
+    fn interface_letters() -> std::collections::BTreeSet<char> {
+        INTERFACE_ALPHABETS.iter().flat_map(|a| a.chars()).collect()
+    }
+
+    /// Si un carácter se dibuja con las fuentes de dibujo: el latín básico,
+    /// las letras con diacríticos de los alfabetos de la interfaz (`letters`),
+    /// los ordinales «ª» y «º» y la puntuación común. Esas fuentes pueden no
+    /// tener los glifos CJK, que se verían como cuadros, ni letras ajenas a
+    /// esos alfabetos, como la «ō» de una transcripción con macrones
+    /// (AGENTS.md, «Vehicle data», «Sources»).
+    fn latin(c: char, letters: &std::collections::BTreeSet<char>) -> bool {
+        if c.is_alphabetic() && !c.is_ascii() && !matches!(c, 'ª' | 'º') {
+            return c.to_lowercase().all(|l| letters.contains(&l));
+        }
+        matches!(
+            c,
+            ' '..='~'
+                | '\u{a0}'..='\u{24f}'
+                | '\u{1e00}'..='\u{1eff}'
+                | '\u{2000}'..='\u{200a}'
+                | '\u{2010}'..='\u{2027}'
+                | '\u{202f}'
+                | '\u{2030}'..='\u{203a}'
+        )
+    }
+
+    /// La lista es fija: deja pasar las letras de los alfabetos de la
+    /// interfaz que ningún catálogo usa todavía, como la «ë» de «Citroën», y
+    /// rechaza las demás, aunque un catálogo las escriba.
+    #[test]
+    fn drawn_letters_are_those_of_the_interface_alphabets() {
+        let letters = interface_letters();
+        for c in ['ë', 'Œ', 'ß', 'Ñ', 'ì'] {
+            assert!(latin(c, &letters), "{c}");
+        }
+        for c in ['ō', 'š', 'α', 'あ', '가'] {
+            assert!(!latin(c, &letters), "{c}");
+        }
+    }
+
+    /// Ningún texto que se dibuja de un vehículo de la biblioteca lleva letras
+    /// fuera de la escritura latina, ni letras con diacríticos ajenas a los
+    /// alfabetos de la interfaz, en ningún idioma: las líneas de la ficha (su
+    /// nombre, su primera fuente y la tabla de fricción de cada norma), su
+    /// categoría, los nombres de las normas y la línea de fricción del perfil.
+    #[test]
+    fn drawn_texts_use_latin_script() {
+        use crate::i18n::{speaking, Language};
+        use steerline_engine::side_friction::Standard;
+        let vehicles = library::builtin();
+        let letters = interface_letters();
+        for language in Language::ALL {
+            let tag = language.tag();
+            let failures: Vec<String> = speaking(language, || {
+                let mut drawn = Vec::new();
+                for (k, v) in vehicles.iter().enumerate() {
+                    let free = FreeSteer {
+                        standard: Standard::ALL[k % Standard::ALL.len()],
+                        ..FreeSteer::default()
+                    };
+                    for line in table(v, Some(&free)) {
+                        drawn.push((v.id.clone(), line));
+                    }
+                    let category = crate::select_dialog::vehicle_category(v).label();
+                    drawn.push((v.id.clone(), category));
+                }
+                for standard in Standard::ALL {
+                    let short = crate::standard::short_name(standard);
+                    let id = standard.id().to_string();
+                    drawn.push((id.clone(), crate::standard::option_name(standard)));
+                    drawn.push((
+                        id.clone(),
+                        tr!("stamp", "friction-table", standard = short.as_str()),
+                    ));
+                    drawn.push((
+                        id.clone(),
+                        tr!(
+                            "profile",
+                            "table-friction-from-table",
+                            standard = short.as_str()
+                        ),
+                    ));
+                    drawn.push((id, short));
+                }
+                drawn
+                    .into_iter()
+                    .filter(|(_, text)| !text.chars().all(|c| latin(c, &letters)))
+                    .map(|(id, text)| format!("{tag} {id}: «{text}»"))
+                    .collect()
+            });
+            assert!(failures.is_empty(), "{}", failures.join("\n"));
         }
     }
 

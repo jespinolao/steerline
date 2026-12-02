@@ -22,6 +22,8 @@ pub enum Category {
     Aashto,
     Dg2018,
     Es31ic,
+    JpKozorei,
+    KrGujo,
     Car,
     Suv,
     Pickup,
@@ -42,13 +44,15 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 24] = [
+const CATEGORIES: [Category; 26] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
     Category::Aashto,
     Category::Dg2018,
     Category::Es31ic,
+    Category::JpKozorei,
+    Category::KrGujo,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -79,6 +83,8 @@ impl Category {
             Category::Aashto => tr!("category", "aashto"),
             Category::Dg2018 => tr!("category", "dg2018"),
             Category::Es31ic => tr!("category", "es-3-1-ic"),
+            Category::JpKozorei => tr!("category", "jp-kozorei"),
+            Category::KrGujo => tr!("category", "kr-gujo"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -129,6 +135,10 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Dg2018
     } else if v.id.starts_with("es31ic-") {
         Category::Es31ic
+    } else if v.id.starts_with("jp-kozorei-") {
+        Category::JpKozorei
+    } else if v.id.starts_with("kr-gujo-") {
+        Category::KrGujo
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -222,6 +232,8 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Aashto => " (AASHTO)",
         Category::Dg2018 => " (DG-2018)",
         Category::Es31ic => " (3.1-IC)",
+        Category::JpKozorei => " (Kozorei)",
+        Category::KrGujo => " (Gujo Gyuchik)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -240,6 +252,16 @@ fn vehicle_option_label(vehicle: &Vehicle, vehicles: &[Vehicle]) -> String {
         {
             return format!("{name} · {detail}");
         }
+    }
+    // Dos vehículos de diseño del mismo nombre en normas distintas, como los
+    // turismos de Japón y de Corea: los distingue su norma, al final de su
+    // nombre entero.
+    if name != commercial_name(vehicle).0
+        && !vehicles
+            .iter()
+            .any(|v| same_model(v) && v.name == vehicle.name)
+    {
+        return vehicle.name.clone();
     }
     format!("{name} ({})", vehicle.id)
 }
@@ -989,6 +1011,10 @@ mod tests {
         );
         assert!(label("ficha-furgon-iveco-daily-42s-3520-2026").ends_with(" · batalla 3,52 m"));
         assert!(label("ficha-furgon-iveco-daily-42s-4100-2026").ends_with(" · batalla 4,10 m"));
+        // Dos vehículos de diseño del mismo nombre: los distingue su norma.
+        assert_eq!(label("jp-kozorei-turismo"), "Turismo 4,70 m (Kozorei)");
+        assert_eq!(label("kr-gujo-turismo"), "Turismo 4,70 m (Gujo Gyuchik)");
+        assert_eq!(label("jp-kozorei-camion"), "Camión 12,00 m");
     }
 
     /// En inglés, la biblioteca muestra las categorías, el nombre, la variante
@@ -1008,6 +1034,8 @@ mod tests {
             assert!(categories.contains(&"Chile — REDEVU".to_string()));
             assert!(categories.contains(&"AASHTO".to_string()));
             assert!(categories.contains(&"Spain — 3.1-IC".to_string()));
+            assert!(categories.contains(&"Japan — Kozorei".to_string()));
+            assert!(categories.contains(&"Korea — Gujo Gyuchik".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1304,6 +1332,8 @@ mod tests {
             "aashto-mio",
             "dg2018-mio",
             "es31ic-mio",
+            "jp-kozorei-mio",
+            "kr-gujo-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

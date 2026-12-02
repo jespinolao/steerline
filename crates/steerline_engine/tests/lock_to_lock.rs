@@ -17,16 +17,23 @@ fn vehicle(id: &str) -> Vehicle {
 
 /// Los vehículos de diseño de las normas de la biblioteca.
 fn is_design(v: &Vehicle) -> bool {
-    ["(AASHTO)", "(REDEVU)", "(DG-2018)", "(3.1-IC)"]
-        .iter()
-        .any(|norm| v.name.ends_with(norm))
+    [
+        "(AASHTO)",
+        "(REDEVU)",
+        "(DG-2018)",
+        "(3.1-IC)",
+        "(Kozorei)",
+        "(Gujo Gyuchik)",
+    ]
+    .iter()
+    .any(|norm| v.name.ends_with(norm))
 }
 
 /// Los vehículos de la biblioteca sin un tiempo publicado: los camiones
 /// mineros, las máquinas sin dato del fabricante, las motos, la bicicleta y
 /// el triciclo, y los que no caben, por su tipo o por su largo, en las
 /// clases de las láminas de Auckland Transport.
-const WITHOUT_A_TIME: [&str; 33] = [
+const WITHOUT_A_TIME: [&str; 48] = [
     "ficha-camion-hino-300-616-tolva-2525",
     "ficha-camion-hino-300-717-tolva",
     "ficha-tracto-hino-ss-2848",
@@ -35,6 +42,24 @@ const WITHOUT_A_TIME: [&str; 33] = [
     "ficha-bus-fuso-rosa-lwb-standard",
     "ficha-bus-marcopolo-paradiso-1800dd",
     "yutong-e9",
+    // Buses más cortos que el bus rígido más corto de las láminas (11,3 m).
+    "ficha-bus-alexander-dennis-enviro400ev-londres",
+    "ficha-bus-alexander-dennis-enviro400ev",
+    "ficha-bus-alexander-dennis-enviro200-108",
+    "ficha-bus-alexander-dennis-enviro200-89",
+    "ficha-bus-menarini-citymood-10",
+    "ficha-bus-mercedes-benz-citaro-k",
+    "ficha-bus-wrightbus-streetdeck-106",
+    "ficha-bus-wrightbus-new-routemaster",
+    // Los buses japoneses: todos más cortos que el bus más corto de las
+    // láminas (11,3 m).
+    "ficha-bus-isuzu-erga-lv290n5",
+    "ficha-bus-isuzu-erga-lv290q5",
+    "ficha-bus-isuzu-erga-mio-lr290j6",
+    "ficha-bus-isuzu-erga-ev-lv828l1",
+    "ficha-bus-toyota-sora-yv828la",
+    "ficha-bus-fuso-aero-star-mp38fkfw",
+    "ficha-bus-fuso-aero-star-mp38fmfw",
     "ficha-bomberos-unimog-u5023-varus",
     "ficha-pickup-ford-f150-xl-2024",
     "ficha-pickup-toyota-hilux-hl3",
@@ -91,8 +116,9 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
     assert_eq!(without, expected);
 }
 
-/// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC)
-/// toman la norma: los 6 s de Austroads AP-G34-23, §3.5.
+/// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
+/// 道路構造令 y 도로구조규칙) toman la norma: los 6 s de Austroads
+/// AP-G34-23, §3.5.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin().into_iter().filter(is_design).collect();
@@ -132,12 +158,16 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bus-iveco-urbanway-12-gnc", 6.0),
         ("ficha-bus-heuliez-gx-337-elec", 6.0),
         ("ficha-bus-bluebus-12", 6.0),
+        ("ficha-bus-alexander-dennis-enviro400-115", 6.0),
+        ("ficha-bus-menarini-citymood-12", 6.0),
+        ("ficha-bus-menarini-citymood-12e", 6.0),
         // Buses articulados de la clase «Bus articulado», hasta 19 m.
         ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
         ("ficha-bus-irizar-ie-tram-18", 6.0),
         ("ficha-bus-iveco-urbanway-18-gnc", 6.0),
         ("ficha-bus-heuliez-gx-437-elec", 6.0),
         ("ficha-bus-volvo-7900-electric-articulated-18", 6.0),
+        ("ficha-bus-menarini-citymood-18", 6.0),
     ] {
         let t = for_vehicle(&vehicle(id)).unwrap_or_else(|| panic!("{id} sin tiempo"));
         assert_eq!((t.seconds, t.basis), (seconds, Basis::Class), "{id}");

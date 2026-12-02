@@ -135,7 +135,14 @@ mod tests {
 
     /// Las normas de los vehículos de diseño, como cierran su nombre. El de
     /// la española, «3.1-IC», lleva un punto que no es decimal.
-    const STANDARDS: [&str; 4] = ["(AASHTO)", "(REDEVU)", "(DG-2018)", "(3.1-IC)"];
+    const STANDARDS: [&str; 6] = [
+        "(AASHTO)",
+        "(REDEVU)",
+        "(DG-2018)",
+        "(3.1-IC)",
+        "(Kozorei)",
+        "(Gujo Gyuchik)",
+    ];
 
     /// Los idiomas que traducen los nombres: todos menos el castellano.
     fn translating() -> impl Iterator<Item = Language> {
