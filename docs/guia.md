@@ -460,6 +460,18 @@ Y los primeros de Italia, los Menarini Citymood, homologados en la UE: tres con 
 | `ficha-bus-menarini-citymood-12e` | Menarini Citymood 12e, eléctrico (12,1 m) | Bus |
 | `ficha-bus-menarini-citymood-18` | Menarini Citymood 18 (18,05 m), articulado | Bus articulado |
 
+Están también siete buses urbanos japoneses, con los documentos de Isuzu, Mitsubishi Fuso y Toyota. Su radio mínimo de giro es el declarado en la homologación de tipo japonesa, medido en el centro de la huella del neumático delantero exterior y redondeado hacia arriba a la décima de metro: la lectura que la biblioteca da por defecto, y la que gira más abierto. Llevan las puertas a la izquierda, porque en Japón se circula por la izquierda. Sus fuentes y lo que se derivó están en [`docs/fuentes-buses-japon.md`](fuentes-buses-japon.md):
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ficha-bus-isuzu-erga-lv290n5` | Isuzu Erga 2WG-LV290N5, batalla 5,3 m | Bus |
+| `ficha-bus-isuzu-erga-lv290q5` | Isuzu Erga 2WG-LV290Q5, batalla 6,0 m | Bus |
+| `ficha-bus-isuzu-erga-mio-lr290j6` | Isuzu Erga Mio 2WG-LR290J6 (9 m) | Bus |
+| `ficha-bus-isuzu-erga-ev-lv828l1` | Isuzu Erga EV ZAC-LV828L1, eléctrico | Bus |
+| `ficha-bus-toyota-sora-yv828la` | Toyota SORA ZBC-YV828LA, de pila de combustible | Bus |
+| `ficha-bus-fuso-aero-star-mp38fkfw` | Mitsubishi Fuso Aero Star 2PG-MP38FKFW, batalla 4,995 m | Bus |
+| `ficha-bus-fuso-aero-star-mp38fmfw` | Mitsubishi Fuso Aero Star 2PG-MP38FMFW, batalla 5,55 m | Bus |
+
 Las fuentes de los vehículos de maquinaria, motocicletas y equipos municipales están en las [fichas de dimensiones, neumáticos y giro](fichas-maquinaria/README.md), y las de los vehículos de emergencia y servicios urbanos, ciclos, logística pesada y portuaria, movimiento de tierras y minería, en sus [fichas técnicas](fichas-flota-integral/README.md).
 
 Los vehículos que falten se pueden agregar como vehículo propio (`STLN PROPIO`, o un archivo TOML en la carpeta del usuario, que admite varias unidades).

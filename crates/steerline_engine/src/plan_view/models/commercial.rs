@@ -1549,6 +1549,37 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
     sketch.pair(&[(0.4696, 0.5973), (0.9365, 0.5973)]);
 }
 
+/// Lo que llevan sobre el techo los buses japoneses, como lo dibujan los
+/// planos de sus fabricantes: tramos desde y hasta, en metros desde el
+/// frente, su semiancho, en fracciones del semiancho de la unidad, y si lleva
+/// rejillas. El climatizador de los diésel (con la escotilla delantera de los
+/// Isuzu) y, en los eléctricos, la cubierta delantera del techo y sus dos
+/// equipos de atrás.
+fn japanese_roof(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
+    Some(match id {
+        "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
+            &[(0.75, 1.42, 0.34, false), (1.95, 4.98, 0.80, true)]
+        }
+        "ficha-bus-isuzu-erga-mio-lr290j6" => {
+            &[(0.65, 1.25, 0.32, false), (1.42, 4.46, 0.80, true)]
+        }
+        "ficha-bus-fuso-aero-star-mp38fkfw" | "ficha-bus-fuso-aero-star-mp38fmfw" => {
+            &[(1.80, 2.86, 0.78, true)]
+        }
+        "ficha-bus-isuzu-erga-ev-lv828l1" => &[
+            (0.25, 5.45, 0.92, false),
+            (5.64, 7.58, 0.80, false),
+            (8.82, 10.22, 0.80, false),
+        ],
+        "ficha-bus-toyota-sora-yv828la" => &[
+            (0.25, 5.35, 0.92, false),
+            (5.40, 7.60, 0.80, false),
+            (8.60, 10.25, 0.80, false),
+        ],
+        _ => return None,
+    })
+}
+
 pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
     let is_rosa = matches!(
         id,
@@ -1604,6 +1635,20 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             (0.963, 0.58),
             (0.979, 0.78),
         ]);
+    }
+    if let Some(roof) = japanese_roof(id) {
+        let length = sketch.unit.length;
+        for &(from, to, half, vents) in roof {
+            let (a, b) = (from / length, to / length);
+            sketch.rect(a, b, -half, half);
+            if vents {
+                for x in [0.0, 0.21, 0.42, 0.63, 0.84] {
+                    let x = a + (b - a) * (0.1 + x * 0.88);
+                    sketch.line(&[(x, 0.1 - half), (x, half - 0.1)]);
+                }
+            }
+        }
+        return;
     }
     // Los equipos del techo, donde los pone el modelo 3D de cada bus con
     // ficha de forma: los de Alexander Dennis, de dos pisos o de un piso, y

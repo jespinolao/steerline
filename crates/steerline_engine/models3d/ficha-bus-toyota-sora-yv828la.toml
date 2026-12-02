@@ -1,0 +1,208 @@
+# Toyota SORA ZBC-YV828LA: ficha de forma del modelo 3D. x en fracciones del
+# largo desde el frente, z en fracciones de la altura total (con la
+# cubierta de los tanques del techo), t en fracciones del semiancho del
+# contorno en planta y u en fracciones del semiancho del vehículo. Forma
+# ilustrativa dentro de la envolvente de cálculo.
+vehicles = ["ficha-bus-toyota-sora-yv828la"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [238, 239, 240]
+paint_note = "color de catálogo del modelo: blanco con la banda de ventanas, los costados de la cubierta del techo y el faldón delantero azul marino, de las fotos de la hoja de Toyota, en tonos suaves"
+livery = [118, 134, 170]
+trim = [72, 76, 82]
+glass = [92, 102, 118]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.7733], [0.0113, 0.7907], [0.0236, 0.814], [0.0614, 0.9709], [0.0992, 1.0],
+    [0.406, 1.0], [0.4556, 0.9375], [0.5052, 0.8634], [0.543, 0.8634], [0.9481, 0.8634],
+    [0.9717, 0.8605], [0.9887, 0.8488], [1.0, 0.8227],
+]
+lower = [[0.0, 0.111], [0.04, 0.093], [0.95, 0.093], [1.0, 0.113]]
+shoulder = [[0.0, 0.34], [1.0, 0.34]]
+belt = [[0.0, 0.3692], [1.0, 0.3692]]
+rail = [
+    [0.0, 0.7558], [0.0113, 0.7616], [0.0236, 0.7733], [0.0614, 0.9302], [0.0992, 0.9593],
+    [0.406, 0.9593], [0.4556, 0.8663], [0.5052, 0.7616], [0.9717, 0.7616], [1.0, 0.7558],
+]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.99], [1.0, 0.99]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 8
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.002
+z = 0.5087
+length = 0.010
+height = 0.1221
+color = "trim"
+width = 0.07
+arm = [[0.0161, 0.93, 0.7762], [0.0076, 0.955, 0.7822], [0.0057, 0.965, 0.689], [0.0066, 0.968, 0.6308]]
+
+# Techo: equipo tras la cubierta de los tanques y equipo trasero.
+[[pods]]
+name = "equipo del techo"
+x = [0.5099, 0.7177]
+width = 0.8
+top = 0.8895
+round = 0.2
+edge = 0.1
+
+# Equipo trasero del techo.
+[[pods]]
+name = "equipo trasero"
+x = [0.8121, 0.9679]
+width = 0.8
+top = 0.8983
+round = 0.2
+edge = 0.1
+color = "trim"
+
+# Banda de ventanas de vidrio oscuro con sus pilares, de la cintura al
+# borde del techo.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.1398, 0.2814, 0.4363, 0.542, 0.7195, 0.8593]
+side = [[0.0132, 0.3672], [0.9849, 0.3672], [0.9849, 0.7656], [0.0132, 0.7656]]
+
+# Librea: costados de la cubierta de los tanques y faldón delantero
+# azul marino, con la cubierta blanca arriba.
+[[regions]]
+name = "costados de la cubierta"
+color = "livery"
+band = "side"
+sharp = true
+side = [[0.0189, 0.7656], [0.5146, 0.7656], [0.5146, 1.1], [0.0189, 1.1]]
+
+[[regions]]
+name = "faldón azul"
+color = "livery"
+sharp = true
+side = [[0.1228, -0.1], [0.5477, -0.1], [0.5477, 0.3672], [0.1228, 0.3672]]
+
+# Rejillas de los tanques de hidrógeno en lo alto de los costados de
+# la cubierta.
+[[regions]]
+name = "rejillas de los tanques"
+color = "trim"
+band = "side"
+sharp = true
+stripes = 4
+side = [[0.1936, 0.8721], [0.4297, 0.8721], [0.4297, 0.9477], [0.1936, 0.9477]]
+
+# Frente: contorno oscuro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros en las esquinas bajas.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.0132]
+sharp = true
+front = [[-0.1, 0.2707], [1.1, 0.2707], [1.1, 0.7636], [-0.1, 0.7636]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.2907], [0.84, 0.2907], [0.88, 0.3207], [0.88, 0.7035], [-0.1, 0.7035]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.7151], [0.66, 0.7151], [0.66, 0.7558], [-0.1, 0.7558]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.0113]
+frame = 0.012
+splits = [0.74, -0.74]
+front = [[0.62, 0.1512], [0.8, 0.1512], [1.05, 0.1552], [1.05, 0.2674], [0.8, 0.2674], [0.64, 0.2614]]
+
+# Puertas a la izquierda (en Japón se circula por la izquierda): la
+# delantera, plegable de dos hojas, delante del eje, y la central,
+# corrediza, entre los ejes, de marco oscuro con vidrios grandes.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.0859]
+side = [[0.0359, 0.089], [0.136, 0.089], [0.136, 0.7209], [0.0359, 0.7209]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.0859]
+side = [[0.0397, 0.2035], [0.1322, 0.2035], [0.1322, 0.6919], [0.0397, 0.6919]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "left"
+sharp = true
+side = [[0.4363, 0.089], [0.542, 0.089], [0.542, 0.7209], [0.4363, 0.7209]]
+
+[[regions]]
+name = "vidrio de la puerta central"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+side = [[0.4419, 0.2035], [0.5364, 0.2035], [0.5364, 0.6919], [0.4419, 0.6919]]
+
+# Cola: el panel oscuro de la luneta y los pilotos verticales en las esquinas.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.05
+frame = 0.02
+rear = [[-0.1, 0.3488], [0.66, 0.3488], [0.7, 0.3788], [0.7, 0.7267], [-0.1, 0.7267]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.9906, 1.0]
+stripes = 3
+rear = [[0.84, 0.2762], [1.05, 0.2762], [1.05, 0.4215], [0.84, 0.4215]]

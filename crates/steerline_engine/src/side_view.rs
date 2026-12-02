@@ -1358,7 +1358,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 107);
+        assert_eq!(vehicles.len(), 114);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
@@ -1405,7 +1405,7 @@ mod tests {
                     || v.id == "mercedes-benz-o500u"
             })
             .collect();
-        assert_eq!(models.len(), 74);
+        assert_eq!(models.len(), 81);
         for vehicle in models {
             assert!(side_view(vehicle).model_specific, "{}", vehicle.id);
         }

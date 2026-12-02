@@ -77,6 +77,13 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Menarini Citymood 10 | Bus | 10,620 m | más corto que el bus más corto |
 | Wrightbus StreetDeck Ultroliner de Londres, de dos pisos | Bus | 10,567 m | más corto que el bus más corto |
 | Wrightbus New Routemaster, de dos pisos | Bus | 11,232 m | más corto que el bus más corto |
+| Isuzu Erga Mio · 2WG-LR290J6 | Bus | 8,990 m | más corto que el bus más corto |
+| Isuzu Erga · 2WG-LV290N5 | Bus | 10,430 m | más corto que el bus más corto |
+| Isuzu Erga EV · ZAC-LV828L1 | Bus | 10,590 m | más corto que el bus más corto |
+| Toyota SORA · ZBC-YV828LA | Bus | 10,590 m | más corto que el bus más corto |
+| Mitsubishi Fuso Aero Star · 2PG-MP38FKFW | Bus | 10,705 m | más corto que el bus más corto |
+| Isuzu Erga · 2WG-LV290Q5 | Bus | 11,130 m | más corto que el bus más corto |
+| Mitsubishi Fuso Aero Star · 2PG-MP38FMFW | Bus | 11,260 m | más corto que el bus más corto |
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
@@ -84,7 +91,7 @@ Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018, 
 
 ### Sin un valor publicado
 
-Además de los 21 de la tabla anterior, estos vehículos de la biblioteca no tienen un tiempo publicado, ni de su fabricante ni de una clase de las láminas, así que en **Simular** su lista trae solo **Norma** y **Otro**:
+Además de los 28 de la tabla anterior, estos vehículos de la biblioteca no tienen un tiempo publicado, ni de su fabricante ni de una clase de las láminas, así que en **Simular** su lista trae solo **Norma** y **Otro**:
 
 - los camiones mineros Cat 777 y Cat 798;
 - el cargador frontal Cat 950 GC, el cargador subterráneo Epiroc ST14, la motoniveladora Cat 140, la grúa Tadano GR-500EXL y el portacontenedores Kalmar DRG450;

@@ -1,0 +1,176 @@
+# Mitsubishi Fuso Aero Star 2PG-MP38FMFW: ficha de forma del modelo 3D. x en
+# fracciones del largo desde el frente, z en fracciones de la altura total
+# (con el climatizador), t en fracciones del semiancho del contorno en
+# planta y u en fracciones del semiancho del vehículo. Forma ilustrativa
+# dentro de la envolvente de cálculo.
+vehicles = ["ficha-bus-fuso-aero-star-mp38fmfw"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [140, 170, 208]
+paint_note = "color de catálogo del modelo: azul con la banda de ventanas oscura, del vehículo de las fotos del catálogo de Mitsubishi Fuso, en tonos suaves"
+trim = [72, 76, 82]
+glass = [92, 102, 116]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.8668], [0.0089, 0.8989], [0.0178, 0.9246], [0.0284, 0.9374], [0.0533, 0.9374],
+    [0.9512, 0.9374], [0.9751, 0.9342], [0.9911, 0.9213], [1.0, 0.8957],
+]
+lower = [[0.0, 0.14], [0.04, 0.122], [0.95, 0.122], [1.0, 0.142]]
+shoulder = [[0.0, 0.34], [1.0, 0.34]]
+belt = [[0.0, 0.443], [1.0, 0.443]]
+rail = [[0.0, 0.8548], [0.02, 0.8668], [0.98, 0.8668], [1.0, 0.8608]]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.99], [1.0, 0.99]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 8
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.002
+z = 0.5939
+length = 0.010
+height = 0.1348
+color = "trim"
+width = 0.07
+arm = [[0.0151, 0.93, 0.8828], [0.0071, 0.955, 0.8888], [0.0053, 0.965, 0.7929], [0.0062, 0.968, 0.7287]]
+
+# Climatizador sobre el techo, delante.
+[[pods]]
+name = "climatizador"
+x = [0.1599, 0.254]
+width = 0.78
+top = 1.0
+round = 0.2
+edge = 0.1
+vents = [[0.1776, 0.2362]]
+
+# Banda de ventanas de vidrio oscuro con sus pilares, de la cintura al
+# borde del techo.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.1439, 0.2442, 0.3242, 0.4085, 0.4902, 0.5888, 0.675, 0.7726, 0.8703]
+side = [[0.0124, 0.441], [0.9876, 0.441], [0.9876, 0.8708], [0.0124, 0.8708]]
+
+# Frente: contorno oscuro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros en las esquinas bajas.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.0124]
+sharp = true
+front = [[-0.1, 0.3171], [1.1, 0.3171], [1.1, 0.8688], [-0.1, 0.8688]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.3371], [0.84, 0.3371], [0.88, 0.3671], [0.88, 0.7961], [-0.1, 0.7961]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.809], [0.62, 0.809], [0.62, 0.8604], [-0.1, 0.8604]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.0107]
+frame = 0.012
+splits = [0.74, -0.74]
+front = [[0.62, 0.199], [0.8, 0.199], [1.05, 0.203], [1.05, 0.2568], [0.8, 0.2568], [0.64, 0.2508]]
+
+# Puertas a la izquierda (en Japón se circula por la izquierda): la
+# delantera, de dos hojas deslizantes, delante del eje, y la central,
+# corrediza, entre los ejes, de marco oscuro con vidrios grandes.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.0893]
+side = [[0.0382, 0.118], [0.1403, 0.118], [0.1403, 0.8411], [0.0382, 0.8411]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.0893]
+side = [[0.0417, 0.2311], [0.1368, 0.2311], [0.1368, 0.8026], [0.0417, 0.8026]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "left"
+sharp = true
+side = [[0.4902, 0.118], [0.5888, 0.118], [0.5888, 0.8411], [0.4902, 0.8411]]
+
+[[regions]]
+name = "vidrio de la puerta central"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+side = [[0.4956, 0.2311], [0.5835, 0.2311], [0.5835, 0.8026], [0.4956, 0.8026]]
+
+# Cola: luneta alta, tapa del motor y pilotos verticales en las esquinas.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.05
+frame = 0.02
+rear = [[-0.1, 0.6742], [0.58, 0.6742], [0.62, 0.7042], [0.62, 0.8411], [-0.1, 0.8411]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.2247], [0.66, 0.2247], [0.68, 0.2447], [0.68, 0.5778], [-0.1, 0.5778]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.9911, 1.0]
+stripes = 3
+rear = [[0.84, 0.321], [1.05, 0.321], [1.05, 0.4655], [0.84, 0.4655]]

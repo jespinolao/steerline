@@ -51,7 +51,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 107] = [
+const PUBLISHED: [(&str, f64, &str); 114] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -380,6 +380,48 @@ const PUBLISHED: [(&str, f64, &str); 107] = [
         "ficha-bus-wrightbus-new-routemaster",
         10.9,
         "«Turning circle» 21,800",
+    ),
+    // The minimum turning radius of the Japanese type approval, which the
+    // makers' sheets declare: measured at the centre of the outer front
+    // tyre's contact and rounded up to the tenth (`AT_TYRE_CENTRE`). None of
+    // them publishes a body radius.
+    (
+        "ficha-bus-isuzu-erga-lv290n5",
+        8.3,
+        "«最小回転半径（ｍ）» 8.3",
+    ),
+    (
+        "ficha-bus-isuzu-erga-lv290q5",
+        9.3,
+        "«最小回転半径（ｍ）» 9.3",
+    ),
+    (
+        "ficha-bus-isuzu-erga-mio-lr290j6",
+        7.6,
+        "«最小回転半径（ｍ）» 7.6",
+    ),
+    // The SORA and the Erga EV also publish their wheels' lock, 53° inside
+    // and 39° outside: with the angle from 7,9 m the outer wheel turns
+    // 39,17°.
+    (
+        "ficha-bus-isuzu-erga-ev-lv828l1",
+        7.9,
+        "«最小回転半径（ｍ）» 7.9",
+    ),
+    (
+        "ficha-bus-toyota-sora-yv828la",
+        7.9,
+        "«最小回転半径（ｍ）» 7.9",
+    ),
+    (
+        "ficha-bus-fuso-aero-star-mp38fkfw",
+        8.3,
+        "«最小回転半径» 8.3 m",
+    ),
+    (
+        "ficha-bus-fuso-aero-star-mp38fmfw",
+        9.2,
+        "«最小回転半径» 9.2 m",
     ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
@@ -844,7 +886,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// Korea's are read there, for the reasons their comments below give. With
 /// a published radius R, a wheelbase L and a tyre width w the outer edge
 /// passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 58] = [
+const AT_TYRE_CENTRE: [&str; 65] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -932,6 +974,16 @@ const AT_TYRE_CENTRE: [&str; 58] = [
     "kr-gujo-vehiculo-pequeno",
     "kr-gujo-camion",
     "kr-gujo-semirremolque",
+    // Japanese type test (TRIAS 06-001-01, 3.1): the contact centre of the
+    // outermost tyre, here the outer front tyre, whose radius the sheets
+    // declare.
+    "ficha-bus-isuzu-erga-lv290n5",
+    "ficha-bus-isuzu-erga-lv290q5",
+    "ficha-bus-isuzu-erga-mio-lr290j6",
+    "ficha-bus-isuzu-erga-ev-lv828l1",
+    "ficha-bus-toyota-sora-yv828la",
+    "ficha-bus-fuso-aero-star-mp38fkfw",
+    "ficha-bus-fuso-aero-star-mp38fmfw",
 ];
 
 /// The fourth reading: a radius measured at the centre of the steering
