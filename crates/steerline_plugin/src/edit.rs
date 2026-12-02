@@ -162,11 +162,13 @@ fn draw_trajectory<D: Doc + ?Sized>(
         ));
     }
     if let (Some(profile), Some(speeds)) = (&t.profile, &speeds) {
+        // El nombre, como el resto del perfil, en el idioma de lo que se dibuja.
+        let name = crate::i18n::drawing(|| crate::names::localized(&t.vehicle));
         entities.extend(crate::profile::profile_entities(
             profile,
             speeds,
             &geometry.path,
-            &crate::names::localized(&t.vehicle),
+            &name,
             &t.id,
             1.0 / t.meters_per_unit,
         ));

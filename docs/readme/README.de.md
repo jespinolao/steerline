@@ -3,7 +3,10 @@
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
   <a href="README.de.md">Deutsch</a> ·
-  <a href="README.it.md">Italiano</a>
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -61,7 +64,7 @@ Steerline benötigt **OCS 2026.48** (Plugin-API 33) unter Windows, Linux oder ma
 
 ## Sprachen
 
-Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch, Deutsch oder Italienisch. Jede andere Sprache zeigt Englisch, wie OCS. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
+Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch, Deutsch, Italienisch, vereinfachtes Chinesisch, Japanisch oder Koreanisch. Jede andere Sprache, auch traditionelles Chinesisch, zeigt Englisch, wie OCS. Auf Chinesisch, Japanisch und Koreanisch sind die Texte, die Steerline zeichnet (das Fahrzeugdatenblatt, das Geschwindigkeitsprofil und die Beschriftungen der Schablonen), auf Englisch, weil Zeichnungsschriften ihre Schriftzeichen nicht immer enthalten. Mit OCS 2026.48 erreicht ein Sprachwechsel Steerline beim Neustart von OCS. Ab der OCS-Version nach 2026.48 (OCS-PR #3852) folgt ein dafür kompiliertes Steerline dem Wechsel ohne Neustart von OCS: OCS startet seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
 
 ## Mitwirken
 

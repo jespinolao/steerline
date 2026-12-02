@@ -256,8 +256,22 @@ fn keep(best: &mut Option<Reach>, point: (f64, f64), centre: (f64, f64), larger:
 /// - interior: contornos de todas las unidades y trazas de todas las ruedas,
 ///   hasta el final de la salida, donde un semirremolque se cierra más.
 ///
-/// Todo en metros; el dibujo, × `scale`. Sin huella, no devuelve nada.
+/// Todo en metros; el dibujo, × `scale`. Sin huella, no devuelve nada. Sus
+/// textos, en el idioma de lo que se dibuja (`i18n::drawing`).
 pub fn template_labels(
+    vehicle: &Vehicle,
+    t: &Template,
+    centre: (f64, f64),
+    sweep: &Sweep,
+    frames: &[Frame],
+    trajectory_id: &str,
+    scale: f64,
+) -> Vec<EntityType> {
+    crate::i18n::drawing(|| labels(vehicle, t, centre, sweep, frames, trajectory_id, scale))
+}
+
+/// `template_labels` en el idioma de Steerline.
+fn labels(
     vehicle: &Vehicle,
     t: &Template,
     centre: (f64, f64),
@@ -1399,6 +1413,38 @@ mod tests {
                 let r = stated(&right.labels(1.0));
                 assert_eq!(l, r, "{id} {angle}");
             }
+        }
+    }
+
+    /// En chino, japonés y coreano, los rótulos de una plantilla y de una
+    /// esquina se dibujan como en inglés.
+    #[test]
+    fn a_language_not_written_in_latin_script_labels_templates_in_english() {
+        use crate::i18n::{speaking, Language};
+        let runs = [
+            run("redevu-bus-clase-b", 90, Side::Right),
+            run_with("aashto-wb-19", corner(75, Side::Left, None, 12.0, 15.0)),
+        ];
+        let drawn = |language| {
+            speaking(language, || {
+                runs.iter()
+                    .flat_map(|r| r.labels(1.0))
+                    .filter_map(|e| match e {
+                        EntityType::Text(t) => Some(t.value),
+                        _ => None,
+                    })
+                    .collect::<Vec<_>>()
+            })
+        };
+        let english = drawn(Language::English);
+        for wanted in ["R outer wheel ", "Turn of 75°", "Entry 12.00 m"] {
+            assert!(
+                english.iter().any(|t| t.starts_with(wanted)),
+                "{wanted}: {english:?}"
+            );
+        }
+        for language in [Language::Chinese, Language::Japanese, Language::Korean] {
+            assert_eq!(drawn(language), english, "{language:?}");
         }
     }
 

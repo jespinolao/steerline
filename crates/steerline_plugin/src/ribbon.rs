@@ -674,6 +674,9 @@ mod tests {
                     "Créer un\nvéhicule",
                     "Fahrzeug\nerstellen",
                     "Crea\nveicolo",
+                    "创建\n车辆",
+                    "車両を\n作成",
+                    "차량\n만들기",
                 ],
             ),
             // Un ítem de menú, en una sola línea.
@@ -685,6 +688,9 @@ mod tests {
                     "Retirer un tronçon",
                     "Abschnitt entfernen",
                     "Rimuovi tratto",
+                    "删除轨迹段",
+                    "区間を削除",
+                    "구간 삭제",
                 ],
             ),
             (
@@ -695,15 +701,29 @@ mod tests {
                     "Changer de\nvéhicule",
                     "Fahrzeug\nwechseln",
                     "Cambia\nveicolo",
+                    "更换\n车辆",
+                    "車両を\n変更",
+                    "차량\n변경",
                 ],
             ),
             (
                 "STLN",
-                ["Conducir", "Drive", "Conduire", "Fahren", "Conduci"],
+                [
+                    "Conducir", "Drive", "Conduire", "Fahren", "Conduci", "驾驶", "走行", "주행",
+                ],
             ),
             (
                 "STLN 3D",
-                ["Vista 3D", "3D view", "Vue 3D", "3D-Ansicht", "Vista 3D"],
+                [
+                    "Vista 3D",
+                    "3D view",
+                    "Vue 3D",
+                    "3D-Ansicht",
+                    "Vista 3D",
+                    "三维视图",
+                    "3D ビュー",
+                    "3D 보기",
+                ],
             ),
             (
                 "STLN CONFIGURACION",
@@ -713,11 +733,23 @@ mod tests {
                     "Paramètres",
                     "Einstellungen",
                     "Impostazioni",
+                    "设置",
+                    "設定",
+                    "설정",
                 ],
             ),
             (
                 "STLN COMANDOS",
-                ["Comandos", "Commands", "Commandes", "Befehle", "Comandi"],
+                [
+                    "Comandos",
+                    "Commands",
+                    "Commandes",
+                    "Befehle",
+                    "Comandi",
+                    "命令",
+                    "コマンド",
+                    "명령",
+                ],
             ),
         ];
         for (i, language) in Language::ALL.into_iter().enumerate() {

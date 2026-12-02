@@ -157,7 +157,7 @@ mod tests {
     /// la norma o el mercado entre paréntesis al final (el mercado, traducido
     /// como en la ficha de la biblioteca) y las mismas cifras, fuera del
     /// nombre de la norma, con el separador decimal del idioma: punto en
-    /// inglés y coma en los demás.
+    /// inglés, chino, japonés y coreano, y coma en los demás.
     #[test]
     fn every_included_vehicle_has_its_name_in_every_language() {
         let vehicles = builtin();
@@ -168,10 +168,7 @@ mod tests {
         };
         for language in translating() {
             let tag = language.tag();
-            let separator = match language {
-                Language::English => '.',
-                _ => ',',
-            };
+            let separator = language.decimal_separator();
             let names = crate::i18n::catalog_attributes(language, "vehicle");
             let markets = crate::i18n::catalog_attributes(language, "market");
             speaking(language, || {

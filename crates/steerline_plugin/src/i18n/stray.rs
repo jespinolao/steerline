@@ -1,7 +1,7 @@
 //! Ningún texto para el usuario queda escrito en el código del complemento:
 //! todos están en los catálogos. La prueba lee cada archivo de `src`, sin sus
 //! pruebas, y busca literales que parezcan prosa en castellano, francés,
-//! alemán o italiano.
+//! alemán, italiano, chino, japonés o coreano.
 
 use std::path::Path;
 
@@ -187,9 +187,10 @@ fn context(source: &str, at: usize, body: &str) -> (usize, String, String) {
 const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”ìòÌÒ";
 
 /// Si `text` parece prosa para el usuario: letras con tilde, eñe o signos
-/// del castellano, el francés, el alemán o el italiano, dos palabras
-/// seguidas con minúsculas, o una sola palabra con mayúscula inicial. Las
-/// marcas `{…}` de `format!` no cuentan, ni un texto que es marcado SVG.
+/// del castellano, el francés, el alemán o el italiano, cualquier letra o
+/// signo del chino, el japonés o el coreano, dos palabras seguidas con
+/// minúsculas, o una sola palabra con mayúscula inicial. Las marcas `{…}` de
+/// `format!` no cuentan, ni un texto que es marcado SVG.
 fn is_prose(text: &str) -> bool {
     let mut plain = String::new();
     let mut depth = 0;
@@ -205,7 +206,10 @@ fn is_prose(text: &str) -> bool {
     if plain.starts_with('<') {
         return false;
     }
-    if plain.chars().any(|c| PROSE_CHARS.contains(c)) {
+    if plain
+        .chars()
+        .any(|c| PROSE_CHARS.contains(c) || super::is_cjk(c))
+    {
         return true;
     }
     let words: Vec<&str> = plain.split_whitespace().collect();
@@ -279,6 +283,15 @@ fn the_detector_tells_prose_from_keys() {
         "così",
         "però",
         "COSÌ",
+        // Y en chino, en japonés y en coreano, con o sin la marca de un
+        // valor.
+        "车辆",
+        "{name}：",
+        "車両",
+        "「{path}」",
+        "ブロック",
+        "차량",
+        "{name}을(를)",
     ] {
         assert!(is_prose(prose), "{prose}");
     }

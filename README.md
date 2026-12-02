@@ -3,7 +3,10 @@
   <a href="docs/readme/README.es.md">Español</a> ·
   <a href="docs/readme/README.fr.md">Français</a> ·
   <a href="docs/readme/README.de.md">Deutsch</a> ·
-  <a href="docs/readme/README.it.md">Italiano</a>
+  <a href="docs/readme/README.it.md">Italiano</a> ·
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/readme/README.ja.md">日本語</a> ·
+  <a href="docs/readme/README.ko.md">한국어</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -61,7 +64,7 @@ Steerline needs **OCS 2026.48** (plugin API 33) on Windows, Linux or macOS, on x
 
 ## Languages
 
-Steerline speaks the language chosen in OCS: Spanish, English, French, German or Italian. Any other language shows English, as OCS does. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
+Steerline speaks the language chosen in OCS: Spanish, English, French, German, Italian, simplified Chinese, Japanese or Korean. Any other language, traditional Chinese included, shows English, as OCS does. In Chinese, Japanese and Korean, the texts Steerline draws (the vehicle sheet, the speed profile and the template labels) are in English, because drawing fonts may lack their characters. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
 
 ## Contributing
 

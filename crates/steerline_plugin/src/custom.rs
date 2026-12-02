@@ -625,14 +625,23 @@ fn sources(base: &Vehicle, changed: &[String]) -> Vec<Source> {
     // mismas medidas, y con ella se perdería de dónde sale.
     let id = base.id.as_str();
     let origin = library::origin(base).filter(|origin| *origin != base.catalogue_id());
-    let locator = match (changed.is_empty(), origin) {
-        (true, None) => tr!("custom", "copy-unchanged", id = id),
-        (false, None) => tr!("custom", "copy-changed", id = id),
-        (true, Some(origin)) => tr!("custom", "copy-unchanged-of", id = id, origin = origin),
-        (false, Some(origin)) => tr!("custom", "copy-changed-of", id = id, origin = origin),
-    };
+    // La ficha dibuja la primera fuente, que es la propia si los cambios dejan
+    // sin medidas a las de la base: la propia va en el idioma de lo que se
+    // dibuja, con el nombre de la base en ese idioma.
+    let (document, locator) = crate::i18n::drawing(|| {
+        let locator = match (changed.is_empty(), origin) {
+            (true, None) => tr!("custom", "copy-unchanged", id = id),
+            (false, None) => tr!("custom", "copy-changed", id = id),
+            (true, Some(origin)) => tr!("custom", "copy-unchanged-of", id = id, origin = origin),
+            (false, Some(origin)) => {
+                tr!("custom", "copy-changed-of", id = id, origin = origin)
+            }
+        };
+        let base = crate::names::localized(base);
+        (tr!("custom", "own-vehicle-of", base = base), locator)
+    });
     sources.push(Source {
-        document: tr!("custom", "own-vehicle-of", base = base.name.as_str()),
+        document,
         locator,
         variant: Variant::Standard,
         fields: changed.to_vec(),
