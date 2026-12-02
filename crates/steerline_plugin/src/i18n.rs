@@ -283,9 +283,11 @@ pub fn shortest(x: f64) -> String {
 /// idioma: en castellano, francés, alemán e italiano, la coma o también el
 /// punto, por costumbre del CAD; en inglés, chino, japonés y coreano, solo el
 /// punto, porque allí la coma separa los miles. Con más de un separador no
-/// es un número: un separador de miles no se toma nunca por el decimal.
+/// es un número: un separador de miles no se toma nunca por el decimal. Las
+/// cifras y los signos que escribe un IME chino, japonés o coreano, y el
+/// signo menos de un texto impreso, valen como los ASCII (`ascii_form`).
 pub fn parse_number(text: &str) -> Option<f64> {
-    let text = text.trim();
+    let text: String = text.trim().chars().map(ascii_form).collect();
     if text.chars().filter(|c| matches!(c, ',' | '.')).count() > 1 {
         return None;
     }
@@ -293,6 +295,23 @@ pub fn parse_number(text: &str) -> Option<f64> {
         return None;
     }
     text.replace(',', ".").parse().ok()
+}
+
+/// `c` en ASCII si es una cifra, un separador o un signo escrito de otro
+/// modo; si no, `c`. Son las cifras, el punto, la coma y los signos en ancho
+/// completo (U+FF10 a U+FF19, U+FF0B a U+FF0E) de un IME chino, japonés o
+/// coreano; el punto «。» (U+3002) que uno japonés o chino escribe con la
+/// tecla del punto; la marca «ー» (U+30FC) que uno japonés escribe con la del
+/// menos, y el signo menos «−» (U+2212) de los textos impresos.
+fn ascii_form(c: char) -> char {
+    match c {
+        '\u{FF10}'..='\u{FF19}' | '\u{FF0B}'..='\u{FF0E}' => {
+            char::from_u32(u32::from(c) - 0xFEE0).unwrap_or(c)
+        }
+        '\u{3002}' => '.',
+        '\u{30FC}' | '\u{2212}' => '-',
+        _ => c,
+    }
 }
 
 /// Lo que da `f` con Steerline hablando `language`, solo en este hilo: las
@@ -712,6 +731,32 @@ mod tests {
                 assert_eq!(shortest(3.0), "3", "{language:?}");
             });
         }
+    }
+
+    /// Un IME chino, japonés o coreano puede escribir las cifras, el punto, la
+    /// coma y los signos en ancho completo; uno japonés o chino escribe «。»
+    /// con la tecla del punto, y uno japonés, «ー» con la del menos; un texto
+    /// impreso trae el signo menos «−». Se leen como los ASCII, con las mismas
+    /// reglas del separador.
+    #[test]
+    fn digits_and_signs_typed_with_an_ime_are_read_as_numbers() {
+        speaking(Language::Japanese, || {
+            assert_eq!(parse_number("１２．５"), Some(12.5));
+            assert_eq!(parse_number("－３"), Some(-3.0));
+            assert_eq!(parse_number("\u{3000}２．５\u{3000}"), Some(2.5));
+            assert_eq!(parse_number("１２。５"), Some(12.5));
+            assert_eq!(parse_number("ー３"), Some(-3.0));
+            assert_eq!(parse_number("−3"), Some(-3.0));
+            for text in ["１，５", "１．５００．０００", "１２　ｍ"] {
+                assert_eq!(parse_number(text), None, "{text}");
+            }
+            assert_eq!(parse_number("１２。５。０"), None);
+        });
+        speaking(Language::Chinese, || {
+            assert_eq!(parse_number("１２。５"), Some(12.5));
+        });
+        assert_eq!(parse_number("１２，５"), Some(12.5));
+        assert_eq!(parse_number("−2,5"), Some(-2.5));
     }
 
     /// En castellano, francés, alemán e italiano se lee la coma decimal y
