@@ -1187,9 +1187,11 @@ enum Body {
 impl Body {
     fn of(vehicle: &Vehicle, index: usize) -> Self {
         let id = vehicle.catalogue_id();
-        // Del WB-20D, solo el antetren convertidor tiene generador propio: su
-        // tracto y sus semirremolques siguen su ficha de forma pesada.
-        if id == "ficha-portuario-kalmar-drg450" || (id == "aashto-wb-20d" && index == 2) {
+        // Del WB-20D, del DE-2545 y del DE-2970, solo el antetren convertidor
+        // tiene generador propio: su tracto, sus semirremolques y su remolque
+        // siguen su ficha de forma pesada.
+        if id == "ficha-portuario-kalmar-drg450" || crate::side_view::is_converter_dolly(id, index)
+        {
             return Self::LogisticaEspecial;
         }
         if matches!(
@@ -2106,7 +2108,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 114);
+        assert_eq!(vehicles.len(), 119);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);

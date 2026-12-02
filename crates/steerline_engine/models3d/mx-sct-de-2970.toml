@@ -1,0 +1,16 @@
+# Tracto con semirremolque y remolque DE-2970 31,66 m (SCT): ficha de forma
+# del modelo 3D. Vehículo de diseño: la forma del DE-2545, a las medidas de
+# cada unidad de su archivo: tracto con tándem, dos semirremolques furgón de
+# 12,19 m con tándem y, entre ellos, el antetren convertidor de dos ejes de su
+# generador propio. Cambian los colores.
+base = "mx-sct-de-2545"
+vehicles = ["mx-sct-de-2970"]
+style = "tracto"
+
+[colors]
+paint = [222, 196, 196]
+paint_note = "color de catálogo: rosa viejo (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [214, 220, 226]
+cargo_note = "semirremolques gris azulado claro (vehículo de diseño, sin catálogo); el antetren, galvanizado (metal)"

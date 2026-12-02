@@ -4,6 +4,9 @@
 //!   doble semirremolque AASHTO WB-20D [WB-67D], con la forma de los de Wabash y
 //!   Silver Eagle. Su tracto y sus semirremolques siguen la ficha de forma
 //!   pesada (`camion`), como los demás tractos con semirremolque.
+//! - `mx-sct-de-2545` y `mx-sct-de-2970`: el antetren convertidor de dos ejes
+//!   de los tractos con semirremolque y remolque de la SCT, el mismo con el
+//!   tándem; lo demás, también con su ficha de forma pesada.
 //! - `ficha-portuario-kalmar-drg450`: el reach stacker Kalmar DRG450-60S5 en la
 //!   postura de transporte, con un contenedor ISO de 40 pies atravesado
 //!   adelante: ruedas gemelas delanteras bajo guardabarros curvos, cabina EGO
@@ -77,10 +80,10 @@ pub(super) fn build(
     spec: Option<&Spec>,
     index: usize,
 ) -> (Hub, WheelPaints) {
-    // Del WB-20D solo llega aquí su antetren convertidor (unidad 2).
-    if c.id == "aashto-wb-20d" {
-        debug_assert_eq!(index, 2);
-        return build_wb20d_converter_dolly(b, c, spec);
+    // Del WB-20D, del DE-2545 y del DE-2970 solo llega aquí su antetren
+    // convertidor (unidad 2).
+    if crate::side_view::is_converter_dolly(c.id, index) {
+        return build_converter_dolly(b, c, spec, index);
     }
     let colors = KalmarColors::of(spec);
     build_kalmar_reachstacker(b, c, colors);
@@ -207,26 +210,30 @@ fn port_wheel_smooth(
 }
 
 // ============================================================================
-// AASHTO WB-20D · antetren convertidor (unidad 2)
+// AASHTO WB-20D y SCT DE-2545 y DE-2970 · antetren convertidor (unidad 2)
 // ============================================================================
 
 /// Altura del ojo de la lanza (m): las 34 pulgadas de los antetrenes
 /// convertidores de Wabash y Silver Eagle.
 const DOLLY_EYE_HEIGHT: f64 = 0.864;
 
-/// Unidad 2 del WB-20D: antetren convertidor («converter dolly») de un eje,
-/// con la forma de los de Wabash y Silver Eagle (acero galvanizado): ojo de
-/// enganche con su caja amortiguada, lanza en A de dos perfiles, pata de
-/// apoyo, bastidor bajo la quinta rueda (sobre el eje), ballestas,
-/// guardabarros planos sobre las ruedas gemelas con sus faldones y barra
-/// trasera con un piloto en cada punta. Toma los colores de la ficha de forma
-/// pesada del vehículo (la del tracto y los semirremolques). La placa del
-/// ojo, el fin de la lanza, los guardabarros y los pilotos pasan por los
-/// puntos de su planta (`plan_view::models::commercial::converter_dolly`).
-fn build_wb20d_converter_dolly(
+/// Unidad 2 del WB-20D, de un eje, y del DE-2545 y del DE-2970, de dos:
+/// antetren convertidor («converter dolly») con la forma de los de Wabash y
+/// Silver Eagle (acero galvanizado): ojo de enganche con su caja amortiguada,
+/// lanza en A de dos perfiles hasta el primer eje, pata de apoyo, bastidor
+/// bajo la quinta rueda (sobre el eje equivalente: el eje o el centro del
+/// tándem), ballestas en cada eje, guardabarros planos sobre las ruedas
+/// gemelas con sus faldones y barra trasera con un piloto en cada punta.
+/// Toma los colores de la ficha de forma pesada del vehículo (la del tracto y
+/// los semirremolques). La placa del ojo, el fin de la lanza, los
+/// guardabarros y los pilotos pasan por los puntos de su planta
+/// (`plan_view::models::commercial::converter_dolly` y
+/// `tandem_converter_dolly`).
+fn build_converter_dolly(
     b: &mut Builder,
     c: &Ctx,
     spec: Option<&Spec>,
+    index: usize,
 ) -> (Hub, WheelPaints) {
     let heavy = spec.and_then(|s| s.heavy.as_ref().map(|h| (s, h)));
     let palette = heavy.map(|(s, h)| Palette::new(s, h));
@@ -260,7 +267,14 @@ fn build_wb20d_converter_dolly(
             (l, 0.44 * w),
         ],
     };
+    // El eje equivalente y los ejes de su grupo (`side_view::rear_group`):
+    // el mismo con un eje.
     let axle = c.unit.rear_axle.position;
+    let axles: Vec<f64> = crate::side_view::rear_group(c.id, index)
+        .iter()
+        .map(|d| axle + d)
+        .collect();
+    let (first, last) = (axles[0], axles[axles.len() - 1]);
     let r = c.wheels.first().map_or(0.49, |wheel| wheel.radius);
     let z_eye = DOLLY_EYE_HEIGHT;
 
@@ -355,13 +369,17 @@ fn build_wb20d_converter_dolly(
         );
     }
 
-    // Eje y ballestas bajo los largueros, con sus colgadores.
-    tube(b, dark, [axle, -0.70, r], [axle, 0.70, r], 0.065, 16);
+    // Ejes y ballestas bajo los largueros, con sus colgadores.
+    for &x in &axles {
+        tube(b, dark, [x, -0.70, r], [x, 0.70, r], 0.065, 16);
+    }
     for sign in [1.0, -1.0] {
         let y = span(sign, bar.1 - 0.085, bar.1 - 0.005);
-        b.cuboid(dark, [axle - 0.42, axle + 0.42], y, [r + 0.065, r + 0.165]);
-        for dx in [-0.42, 0.36] {
-            b.cuboid(dark, [axle + dx, axle + dx + 0.06], y, [r + 0.165, zf0]);
+        for &x in &axles {
+            b.cuboid(dark, [x - 0.42, x + 0.42], y, [r + 0.065, r + 0.165]);
+            for dx in [-0.42, 0.36] {
+                b.cuboid(dark, [x + dx, x + dx + 0.06], y, [r + 0.165, zf0]);
+            }
         }
     }
 
@@ -415,10 +433,10 @@ fn build_wb20d_converter_dolly(
             span(sign, fender_front.1 - 0.02, fender_front.1),
             [top - 0.05, top],
         );
-        for dx in [-0.30, 0.24] {
+        for x in [first - 0.30, last + 0.24] {
             b.cuboid(
                 steel,
-                [axle + dx, axle + dx + 0.06],
+                [x, x + 0.06],
                 span(sign, bar.1, inner + 0.02),
                 [zf1 - 0.03, top],
             );

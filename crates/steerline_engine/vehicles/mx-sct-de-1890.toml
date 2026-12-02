@@ -1,0 +1,75 @@
+# Tracto con semirremolque DE-1890 20,88 m (SCT): el vehículo de proyecto
+# DE-1890 del Manual de Proyecto Geométrico de Carreteras de la SCT (edición
+# 2018), Figura III.11: tracto de tres ejes con semirremolque de dos. Radio de
+# giro: 13,72 m, leído en el centro de la huella de la rueda delantera
+# externa. El voladizo trasero del tracto es la cota de 1,35 m junto a su
+# tándem. La altura es la máxima de la NOM-012-SCT-2, a la que el manual
+# remite. La figura pide considerar 65° entre el tracto y el semirremolque,
+# sin decir que sea un tope: no se fija.
+id = "mx-sct-de-1890"
+name = "Tracto con semirremolque DE-1890 20,88 m (SCT)"
+class = "semirremolque"
+# atan(5.95 / (sqrt(13.72² - 5.95²) - 2.14 / 2)) = 27.784°
+max_steer = 0.484927400263
+silueta = "semirremolque"
+
+[[units]]
+length = 8.520
+width = 2.440
+height = { metres = 4.25, basis = "design", document = "SCT · NOM-012-SCT-2-2017, Sobre el peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte que transitan en las vías generales de comunicación de jurisdicción federal (DOF, 26 de diciembre de 2017)", locator = "6.2.1 «Dimensiones máximas autorizadas», numeral 6.2.1.2: la altura máxima autorizada para todas las clases de vehículos «será de 4,25 m»", derived = "El Manual de Proyecto Geométrico de Carreteras de la SCT (2018) no da la altura de sus vehículos de proyecto: dice (p. 95) que sus características físicas y operacionales son las de los vehículos que autoriza la NOM-012-SCT-2. Se toma la altura máxima que esa norma autoriza a todas las clases, en la edición vigente al publicarse el manual (julio de 2018): 4,25 m, del lado seguro, también en el tracto, cuya cabina llega a ella con su deflector de techo." }
+front_overhang = 1.220
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 1.220
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.170
+track = 2.140
+tyre_width = 0.30
+
+[[units]]
+length = 14.630
+width = 2.590
+height = { metres = 4.25, basis = "design", document = "SCT · NOM-012-SCT-2-2017, Sobre el peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte que transitan en las vías generales de comunicación de jurisdicción federal (DOF, 26 de diciembre de 2017)", locator = "6.2.1 «Dimensiones máximas autorizadas», numeral 6.2.1.2: la altura máxima autorizada para todas las clases de vehículos «será de 4,25 m»", derived = "La altura máxima de la NOM-012-SCT-2, a la que remite el manual de la SCT (p. 95), aplicada a la caja del semirremolque." }
+front_overhang = 0.920
+rear_overhang = 1.370
+corner_chamfer = 0.0
+towed_from_hitch = 12.340
+
+[units.rear_axle]
+position = 13.260
+track = 2.290
+tyre_width = 0.30
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.11 «Dimensiones y trayectoria de giro del vehículo de proyecto DE 1890», p. 98: tracto de 2,44 m de ancho, con 1,22 m del frente al eje delantero, 5,31 m del eje delantero al primer eje motriz, 1,28 m entre los ejes motrices, 5,95 m del eje delantero al centro del tándem motriz y una cota de 1,35 m junto al tándem; semirremolque de 2,59 m de ancho y 14,63 m de largo, con 0,91 m del frente al pivote, 12,34 m del pivote al centro de su tándem, 1,37 m de ahí a la cola y 1,22 m entre sus ejes; 18,90 m del eje delantero al último eje y 20,88 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, y cada unidad lleva el ancho que le acota la figura. (1) Tracto: voladizo delantero 1,22 m y distancia entre ejes 5,95 m (5,31 + 1,28 / 2). La cota de 1,35 m que la figura rotula junto al tándem se lee como el fin del bastidor desde el centro del tándem, como en los tractos de AASHTO de la biblioteca: largo 1,22 + 5,95 + 1,35 = 8,520 m. El pivote va sobre el centro del tándem (desplazamiento 0): ahí cae la línea del pivote en la figura, y así cierran sus cotas. (2) Semirremolque: 12,34 m del pivote al centro de su tándem y cola de 1,37 m desde ese centro. La figura acota 14,63 m de largo, pero sus partes suman 0,91 + 12,34 + 1,37 = 14,62 m: se toma el largo mayor, 14,63 m, con el frente a 0,92 m del pivote (los 0,91 m de la figura, redondeados), que cierra a la vez ese largo y el total. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 1,22 + 5,95 + 12,34 + 1,37 = 20,88 m de largo y 5,95 + 12,34 + 1,22 / 2 = 18,90 m del eje delantero al último eje, la distancia entre ejes extremos que da el código DE-1890 en centímetros (glosario, p. 559)."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.11, p. 98: anchos de 2,44 m (tracto) y 2,59 m (semirremolque); la figura no da vías ni llantas; Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da las vías ni las llantas de este vehículo, así que el borde exterior de cada rueda va en el costado de la carrocería de su unidad (vía + ancho de llanta = ancho), con una llanta de 0,30 m: vía = 2,44 − 0,30 = 2,140 m en el tracto y 2,59 − 0,30 = 2,290 m en el semirremolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.11, p. 98: «Radio de giro mínimo = 13.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha; «CTR = 12.50 m» y «*CTR = Radio de giro al centro del eje frontal»; «*Considere el ángulo de viraje de 28.4°»; «*Considere el ángulo del tractor/semirremolque de 65°»; «14.16 m máx» y «2.43 m mín»; Glosario, p. 561: «Radio de Giro: Radio de la circunferencia definida por la trayectoria de la rueda delantera externa del vehículo, cuando éste efectúa un giro»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Se lee en el centro de la huella de esa rueda, la lectura que gira más abierto, como en los vehículos de diseño de Japón y de Corea: δ = atan(L / (√(R² − L²) − t / 2)), con R = 13,72 m, L = 5,95 m (distancia entre ejes del tracto) y t = 2,14 m (vía delantera), que da 27,784°. El 28,4° de la figura es asin(L / CTR) = asin(5,95 / 12,50) = 28,42°, el ángulo con que el centro del eje delantero gira sobre el CTR; con él y el ancho de 2,44 m del tracto, la rueda delantera externa pasaría a 13,59 m del centro por su borde exterior, no a 13,72 m: las cotas de la figura no cierran. Se toma el ángulo menor, 27,784°, del lado seguro. Con él, el centro del eje delantero gira con radio L / sen δ = 12,764 m y la esquina delantera exterior del tracto pasa a 14,42 m del centro (la figura da 14,16 m como máximo), y su trayectoria interior pasa a 2,90 m, 0,47 m por fuera de los 2,43 m mínimos de la figura: el barrido del modelo es 0,21 m más angosto que el de la figura, que gira con el ángulo mayor. Con el CTR de la figura, el giro del modelo pasa a 14,16 y 2,44 m del centro, como el de la figura, y llega a 64,2° entre el tracto y el semirremolque. La figura pide considerar 65° entre el tracto y el semirremolque, pero no dice que sea un tope de la articulación: no se fija."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.11, p. 98: dibuja las carrocerías en planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la figura; es la forma más ancha de la carrocería"

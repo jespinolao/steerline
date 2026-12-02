@@ -27,6 +27,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
     match (id, index) {
         ("aashto-wb-20d", 0) => return commercial::cabover_tractor(sketch, 1.98),
         ("aashto-wb-20d", 2) => return commercial::converter_dolly(sketch),
+        ("mx-sct-de-2545" | "mx-sct-de-2970", 2) => {
+            let group = crate::side_view::rear_group(id, index);
+            return commercial::tandem_converter_dolly(sketch, group);
+        }
         ("ficha-camabaja-tracto-fontaine-55t", 0) => return commercial::heavy_tractor(sketch),
         ("ficha-camabaja-tracto-fontaine-55t", 1) => return commercial::lowboy_trailer(sketch),
         ("ficha-portuario-kalmar-drg450", 0) => return commercial::reach_stacker(sketch),
