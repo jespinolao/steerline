@@ -6,24 +6,26 @@
 //! does not say where on the tyre it measures it (`AT_TYRE_CENTRE`), puts
 //! that centre on it: the outer edge passes half a tyre wider. This is where
 //! ISO 7457, SAE J695 and the Japanese type test measure, and the reading
-//! that turns widest; so do the design vehicles of Japan and Korea, whose
-//! laws measure the limit of every vehicle there. A document that measures
-//! its radius at the centre of
-//! the steering axle (`AT_STEER_AXLE_CENTRE`) puts that centre on it. The
-//! others put the outer edge of the outer front tyre on the published
-//! radius: the sheets that say so and the design vehicles of the standards
-//! that measure there. A diameter is checked at half of it. A sheet that
-//! also gives a wall-to-wall diameter, or a radius of the outer front
-//! corner, that governs (`WALL`) is checked at the outermost front point
-//! instead, and its wheel only for not turning tighter. A sheet that also
-//! gives a clearance diameter (`CLEARANCE`) has the outermost front point on
-//! or outside it. A bus homologated in the EU, or type-approved in Korea,
-//! whose widest reading of an ambiguous diameter would put its outermost
-//! front point beyond the legal ring (`RING_CAP`) has that point on
-//! R = 12,50 m, and the diameter is read at the body. The outermost front point is the plan's square corner or,
-//! where the maker's own figures or plan drawing give the radius of the
-//! front corners (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of
-//! those corners; the swept outline keeps its square corners.
+//! that turns widest. Two standards' design vehicles are read there too:
+//! Japan's, where the 保安基準, art. 6, measures every vehicle's turning
+//! radius (the 道路構造令 does not say where it measures), and Korea's,
+//! where the 해설 of its rule says it measures. A document that measures its
+//! radius at the centre of the steering axle (`AT_STEER_AXLE_CENTRE`) puts
+//! that centre on it. The others put the outer edge of the outer front tyre
+//! on the published radius: the sheets that say so and the design vehicles
+//! of the standards that measure there. A diameter is checked at half of
+//! it. A sheet that also gives a wall-to-wall diameter, or a radius of the
+//! outer front corner, that governs (`WALL`) is checked at the outermost
+//! front point instead, and its wheel only for not turning tighter. A sheet
+//! that also gives a clearance diameter (`CLEARANCE`) has the outermost
+//! front point on or outside it. A bus homologated in the EU, or
+//! type-approved in Korea, whose widest reading of an ambiguous diameter
+//! would put its outermost front point beyond the legal ring (`RING_CAP`)
+//! has that point on R = 12,50 m, and the diameter is read at the body. The
+//! outermost front point is the plan's square corner or, where the maker's
+//! own figures or plan drawing give the radius of the front corners
+//! (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of those corners;
+//! the swept outline keeps its square corners.
 
 mod common;
 
@@ -346,8 +348,9 @@ const PUBLISHED: [(&str, f64, &str); 95] = [
     ("es31ic-camion-ligero", 9.10, "radio mínimo 9,10 m"),
     ("es31ic-vehiculo-articulado", 10.30, "radio mínimo 10,30 m"),
     ("es31ic-tren-de-carretera", 10.35, "radio mínimo 10,35 m"),
-    // 道路構造令, art. 4: at the centre of the outer front tyre, where
-    // Japan's law measures the 12 m limit of every vehicle (`AT_TYRE_CENTRE`).
+    // 道路構造令, art. 4, which does not say where it measures: at the centre
+    // of the outer front tyre, where the 保安基準, art. 6, measures the 12 m
+    // limit of every vehicle (`AT_TYRE_CENTRE`).
     ("jp-kozorei-turismo", 6.0, "«最小回転半径» 6"),
     ("jp-kozorei-vehiculo-pequeno", 7.0, "«最小回転半径» 7"),
     ("jp-kozorei-camion", 12.0, "«最小回転半径» 12"),
@@ -602,11 +605,11 @@ const EU_RING: f64 = 12.50;
 /// Buses homologated in the EU, or type-approved in Korea, whose safe-side
 /// reading of an ambiguous published diameter, at the centre of the outer
 /// front tyre, would put the outermost front point (as in `WALL`) beyond the
-/// legal ring: their turn is
-/// capped so that point passes on R = 12,50 m (vehicle id, how a source
-/// locator quotes the ring). That point passes on 12,50 m, or at most
-/// `TOLERANCE` outside it, and on or outside the published radius, then read
-/// at the body; the wheel is not checked against it.
+/// legal ring: their turn is capped so that point passes on R = 12,50 m
+/// (vehicle id, how a source locator quotes the ring). That point passes on
+/// 12,50 m, or at most `TOLERANCE` outside it, and on or outside the
+/// published radius, then read at the body; the wheel is not checked
+/// against it.
 const RING_CAP: [(&str, &str); 2] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
     // the square corner at 12,577 and 13,634 m. The ie tram's rounded front,
@@ -625,9 +628,10 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// contact, not at its outer edge: the ISO 7457:1997 turning diameter (the
 /// Cat 798 AC sheet quotes it), the Japanese type test, and every turning
 /// circle that does not say where on the tyre it is measured, read where it
-/// turns widest, and the design vehicles of the standards that measure their
-/// radius there. With a published radius R, a wheelbase L and a tyre width w
-/// the outer edge passes at hypot(sqrt(R² − L²) + w/2, L).
+/// turns widest. Of the standards' design vehicles, only Japan's and
+/// Korea's are read there, for the reasons their comments below give. With
+/// a published radius R, a wheelbase L and a tyre width w the outer edge
+/// passes at hypot(sqrt(R² − L²) + w/2, L).
 const AT_TYRE_CENTRE: [&str; 56] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.

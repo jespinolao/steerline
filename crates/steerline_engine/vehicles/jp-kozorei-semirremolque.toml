@@ -1,4 +1,4 @@
-# Tracto con semirremolque 16,50 m (道路構造令): el vehículo de diseño
+# Tracto con semirremolque 16,50 m (Kozorei): el vehículo de diseño
 # セミトレーラ連結車 del 道路構造令 japonés (昭和45年政令第320号), art. 4,
 # apartado 2. Radio mínimo de giro: 12 m, leído en el centro de la huella del
 # neumático delantero exterior. El pivote sobre el eje trasero del tracto, el
@@ -6,7 +6,7 @@
 # son supuestos. El 道路構造令 no da el ángulo máximo de articulación: no se
 # fija.
 id = "jp-kozorei-semirremolque"
-name = "Tracto con semirremolque 16,50 m (道路構造令)"
+name = "Tracto con semirremolque 16,50 m (Kozorei)"
 class = "セミトレーラ連結車"
 # atan(4 / (sqrt(12² - 4²) - 2.2 / 2)) = 21.387°
 max_steer = 0.373270553771
@@ -15,7 +15,7 @@ silueta = "semirremolque"
 [[units]]
 length = 6.650
 width = 2.500
-height = { metres = 4.1, basis = "design", document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)", locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車», columna «高さ»: «三・八（重要物流道路である普通道路にあつては、四・一）»", derived = "La tabla da 3,8 m y, en los 普通道路 que son vías de logística prioritaria (重要物流道路), 4,1 m: se toma la mayor (lado seguro). Da una sola altura para el conjunto; se aplica también al tracto (lado seguro), como en los semirremolques del DG-2018. El modelo 3D dibuja la cabina hasta esa altura." }
+height = { metres = 4.1, basis = "design", document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)", locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車», columna «高さ»: «三・八（重要物流道路である普通道路にあつては、四・一）»", derived = "La tabla da 3,8 m y, en los 普通道路 que son vías de logística prioritaria (重要物流道路), 4,1 m: se toma la mayor (lado seguro). Da una sola altura para el conjunto; se aplica también al tracto (lado seguro), como en los semirremolques del DG-2018. El modelo 3D dibuja la cabina hasta esa altura." }
 front_overhang = 1.300
 rear_overhang = 1.350
 corner_chamfer = 0.0
@@ -34,7 +34,7 @@ tyre_width = 0.30
 [[units]]
 length = 12.500
 width = 2.500
-height = { metres = 4.1, basis = "design", document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)", locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車», columna «高さ»: «三・八（重要物流道路である普通道路にあつては、四・一）»", derived = "La tabla da 3,8 m y, en los 普通道路 que son vías de logística prioritaria (重要物流道路), 4,1 m: se toma la mayor (lado seguro), la del semirremolque con el contenedor de 40 pies de techo alto." }
+height = { metres = 4.1, basis = "design", document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)", locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車», columna «高さ»: «三・八（重要物流道路である普通道路にあつては、四・一）»", derived = "La tabla da 3,8 m y, en los 普通道路 que son vías de logística prioritaria (重要物流道路), 4,1 m: se toma la mayor (lado seguro), la del semirremolque con el contenedor de 40 pies de techo alto." }
 front_overhang = 1.300
 rear_overhang = 2.200
 corner_chamfer = 0.0
@@ -46,42 +46,42 @@ track = 2.200
 tyre_width = 0.30
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)"
-locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車»: 長さ 16,5, 幅 2,5, 前端オーバハング 1,3, 軸距 «前軸距 四» y «後軸距 九» y 後端オーバハング 2,2; notas 1 a 3 de la tabla: los voladizos y el 軸距, desde el centro de los ejes; art. 4, apartado 1: «自動車と前車軸を有しない被牽引車との結合体»"
+document = "Gobierno de Japón · Doro Kozorei, reglamento de la estructura de las carreteras (Orden de Gabinete n.º 320 de 1970; texto vigente, con la última modificación de la Orden de Gabinete n.º 329 del 20-11-2020)"
+locator = "道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号): art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車»: 長さ 16,5, 幅 2,5, 前端オーバハング 1,3, 軸距 «前軸距 四» y «後軸距 九» y 後端オーバハング 2,2; notas 1 a 3 de la tabla: los voladizos y el 軸距, desde el centro de los ejes; art. 4, apartado 1: «自動車と前車軸を有しない被牽引車との結合体»"
 variant = "Standard"
 fields = ["width", "wheelbase", "towed_from_hitch"]
 derived = "El 道路構造令 no define el 前軸距 ni el 後軸距: sus cotas suman el largo, 1,3 + 4 + 9 + 2,2 = 16,5 m. Con el pivote sobre el eje trasero del tracto (ver la fuente del enganche), el 前軸距 es la distancia entre ejes del tracto, 4 m, tanto si llega al pivote como a ese eje, y el 後軸距 va del pivote al eje del semirremolque: towed_from_hitch vale 9 m. Ancho de la tabla en las dos unidades"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号) · MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021)"
-locator = "道路構造令, art. 4, apartado 2, tabla, fila «セミトレーラ連結車»: «前軸距 四» y «後軸距 九», sin el pivote · 해설, pp. 262–263, figura 5-21 y ecuación 5-25: el semirremolque de diseño coreano, con «as : 연결판에서 견인차의 뒤축까지의 거리» igual a 0"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号) · MOLIT (국토교통부, Corea) · 도로의 구조·시설 기준에 관한 규칙 해설 (diciembre de 2021) · MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009)"
+locator = "道路構造令, art. 4, apartado 2, tabla, fila «セミトレーラ連結車»: «前軸距 四» y «後軸距 九», sin el pivote · 해설, pp. 262–263, figura 5-21 y ecuación 5-25: el semirremolque de diseño coreano, con «as : 연결판에서 견인차의 뒤축까지의 거리» igual a 0 · REDEVU, lámina 2.02.402G, p. 35: del pivote al centro del eje doble del tracto, 0,00"
 variant = "Standard"
 fields = ["hitch_from_rear_axle"]
 derived = "Supuesto del complemento: el 道路構造令 no dice dónde va el pivote. Se pone sobre el eje trasero del tracto (hitch_from_rear_axle = 0), la única posición en que coinciden las dos lecturas posibles de sus cotas, con el 前軸距 hasta el pivote o hasta ese eje (ver la fuente de las distancias entre ejes). Es la que el comentario coreano de su norma (해설, pp. 262–263) declara para el semirremolque de diseño coreano, de las mismas cotas salvo los 4,2 m del tracto, y la de la cota 0,00 de la lámina G del tracto con semirremolque de REDEVU"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号) · MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009) · AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号) · MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009) · AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
 locator = "道路構造令, art. 4, apartado 2, tabla, fila «セミトレーラ連結車»: 長さ 16,5, 前端オーバハング 1,3, «前軸距 四», «後軸距 九» y 後端オーバハング 2,2; la tabla no da cuánto sobresale el bastidor del tracto detrás de su eje ni el frente del semirremolque · REDEVU, lámina 2.02.402G, p. 35 (del frente del semirremolque al pivote 1,30 m) · AASHTO 2018, Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76 (cota de 1,35 m [4,4 ft] junto al tándem del tracto)"
 variant = "Standard"
 fields = ["length", "front_overhang", "rear_overhang"]
 derived = "Tracto: voladizo delantero 1,30 m (tabla) y voladizo trasero 1,35 m detrás de su eje, supuesto del complemento: la tabla no da cuánto sobresale el bastidor del tracto. Es el mismo supuesto de los tractos con semirremolque de AASHTO, REDEVU y el DG-2018 de la biblioteca: la cota de 1,35 m [4,4 ft] que la figura del WB-62 de AASHTO 2018 rotula junto al tándem del tracto. Largo del tracto 1,30 + 4,00 + 1,35 = 6,650 m. Semirremolque: la tabla no da su largo ni cuánto sobresale su frente por delante del pivote. Se supone 1,30 m, el frente del semirremolque de la lámina G de REDEVU, como en el T3S3 del DG-2018: mayor que los 0,76 y 0,91 m de los semirremolques de AASHTO 2018, y un frente más largo solo ensancha la huella. Su voladizo trasero es el 後端オーバハング de la tabla, 2,20 m desde su eje. Largo del semirremolque 1,30 + 9,00 + 2,20 = 12,500 m. Del frente del tracto al final del semirremolque: 1,30 + 4,00 + 9,00 + 2,20 = 16,50 m, el largo de la tabla. Una unidad arrastrada mide su voladizo delantero desde el enganche"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)"
 locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «セミトレーラ連結車»: 幅 2,5; la tabla no da vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: el 道路構造令 no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,50 − 0,30 = 2,200 m en el tracto y en el semirremolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号) · MLIT (国土交通省, Japón) · 道路運送車両の保安基準 (昭和26年運輸省令第67号) · NALTEC (独立行政法人自動車技術総合機構) · 審査事務規程, 7-7 «最小回転半径» (最終改正: 第13次)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号) · MLIT (国土交通省, Japón) · 道路運送車両の保安基準 (昭和26年運輸省令第67号) · NALTEC (独立行政法人自動車技術総合機構) · 審査事務規程, 7-7 «最小回転半径» (最終改正: 第13次)"
 locator = "道路構造令, art. 4, apartado 2, tabla, fila «セミトレーラ連結車»: «最小回転半径» 12; 保安基準, art. 6: el radio mínimo, «最外側のわだちについて» 12 m como máximo, también con el semirremolque enganchado (apartado 2); 審査事務規程, 7-7-1 (3) ①: «外側タイヤの接地部中心の軌跡の最大半径»"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "El 道路構造令 no da el ángulo de dirección ni dice en qué punto mide su radio mínimo. Se lee en el centro de la huella del neumático delantero exterior: es donde la ley japonesa mide el tope de 12 m de todo vehículo (保安基準, art. 6, y la norma de inspección de NALTEC, 7-7-1 (3) ①) y donde la biblioteca lee por defecto un radio que no dice dónde se mide, la lectura que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 12 m, L = 4 m (distancia entre ejes del tracto) y t = 2,2 m (vía), que da 21,387°. El borde exterior de la rueda delantera exterior pasa entonces a 12,142 m del centro de giro y la esquina delantera exterior, a 12,630 m. No se suma margen por el redondeo de la inspección japonesa, que trunca el radio a la décima: es un valor de diseño, no una medida"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)"
 locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）»: la tabla da el largo y el ancho del conjunto"
 variant = "Standard"
 fields = ["corner_chamfer"]

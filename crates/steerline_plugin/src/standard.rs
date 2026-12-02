@@ -113,7 +113,7 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 
 /// Cómo se nombra en la lista de Configuración: «MOP (Chile)», «AASHTO
 /// (EE. UU.)», «Norma 3.1-IC (España)», «Sétra 2006, confort (Francia)»,
-/// «道路構造令の解説 (Japón)» o «도로구조규칙 해설 (Corea)».
+/// «Kozorei (Japón)» o «Gujo Gyuchik (Corea)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -126,8 +126,7 @@ pub fn option_name(standard: Standard) -> String {
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
-/// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «道路構造令の解説» o
-/// «도로구조규칙 해설».
+/// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «Kozorei» o «Gujo Gyuchik».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -229,13 +228,10 @@ mod tests {
                     "Sétra 2006, confort (Francia)".to_string(),
                     "Sétra 2006".to_string()
                 ),
+                ("Kozorei (Japón)".to_string(), "Kozorei".to_string()),
                 (
-                    "道路構造令の解説 (Japón)".to_string(),
-                    "道路構造令の解説".to_string()
-                ),
-                (
-                    "도로구조규칙 해설 (Corea)".to_string(),
-                    "도로구조규칙 해설".to_string()
+                    "Gujo Gyuchik (Corea)".to_string(),
+                    "Gujo Gyuchik".to_string()
                 ),
             ]
         );
@@ -249,13 +245,10 @@ mod tests {
                     "Sétra 2006, confort (France)".to_string(),
                     "Sétra 2006".to_string()
                 ),
+                ("Kozorei (Japan)".to_string(), "Kozorei".to_string()),
                 (
-                    "道路構造令の解説 (Japan)".to_string(),
-                    "道路構造令の解説".to_string()
-                ),
-                (
-                    "도로구조규칙 해설 (Korea)".to_string(),
-                    "도로구조규칙 해설".to_string()
+                    "Gujo Gyuchik (Korea)".to_string(),
+                    "Gujo Gyuchik".to_string()
                 ),
             ]
         );

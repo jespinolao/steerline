@@ -22,8 +22,8 @@ fn is_design(v: &Vehicle) -> bool {
         "(REDEVU)",
         "(DG-2018)",
         "(3.1-IC)",
-        "(道路構造令)",
-        "(도로구조규칙)",
+        "(Kozorei)",
+        "(Gujo Gyuchik)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))

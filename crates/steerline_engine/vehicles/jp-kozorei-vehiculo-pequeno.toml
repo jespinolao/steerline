@@ -1,9 +1,9 @@
-# Vehículo pequeño 6,00 m (道路構造令): el vehículo de diseño 小型自動車等 del
+# Vehículo pequeño 6,00 m (Kozorei): el vehículo de diseño 小型自動車等 del
 # 道路構造令 japonés (昭和45年政令第320号), art. 4, apartado 2, el de los
 # 小型道路. Radio mínimo de giro: 7 m, leído en el centro de la huella del
 # neumático delantero exterior.
 id = "jp-kozorei-vehiculo-pequeno"
-name = "Vehículo pequeño 6,00 m (道路構造令)"
+name = "Vehículo pequeño 6,00 m (Kozorei)"
 class = "小型自動車等"
 # atan(3.7 / (sqrt(7² - 3.7²) - 1.7 / 2)) = 36.002°
 max_steer = 0.628355070527
@@ -12,7 +12,7 @@ silueta = "camion"
 [[units]]
 length = 6.000
 width = 2.000
-height = { metres = 2.8, basis = "design", document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)", locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «小型自動車等», columna «高さ»: 2,8" }
+height = { metres = 2.8, basis = "design", document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)", locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «小型自動車等», columna «高さ»: 2,8" }
 front_overhang = 1.000
 rear_overhang = 1.300
 corner_chamfer = 0.0
@@ -28,27 +28,27 @@ track = 1.700
 tyre_width = 0.30
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)"
-locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «小型自動車等»: 長さ 6, 幅 2, 前端オーバハング 1, 軸距 3,7 y 後端オーバハング 1,3; notas 1 a 3 de la tabla: los voladizos y el 軸距, desde el centro de los ejes; art. 4, apartado 1: el 小型自動車等 es el vehículo de los 小型道路"
+document = "Gobierno de Japón · Doro Kozorei, reglamento de la estructura de las carreteras (Orden de Gabinete n.º 320 de 1970; texto vigente, con la última modificación de la Orden de Gabinete n.º 329 del 20-11-2020)"
+locator = "道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号): art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «小型自動車等»: 長さ 6, 幅 2, 前端オーバハング 1, 軸距 3,7 y 後端オーバハング 1,3; notas 1 a 3 de la tabla: los voladizos y el 軸距, desde el centro de los ejes; art. 4, apartado 1: el 小型自動車等 es el vehículo de los 小型道路"
 variant = "Standard"
 fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)"
 locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）», fila «小型自動車等»: 幅 2; la tabla no da vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: el 道路構造令 no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,00 − 0,30 = 1,700 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号) · MLIT (国土交通省, Japón) · 道路運送車両の保安基準 (昭和26年運輸省令第67号) · NALTEC (独立行政法人自動車技術総合機構) · 審査事務規程, 7-7 «最小回転半径» (最終改正: 第13次)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号) · MLIT (国土交通省, Japón) · 道路運送車両の保安基準 (昭和26年運輸省令第67号) · NALTEC (独立行政法人自動車技術総合機構) · 審査事務規程, 7-7 «最小回転半径» (最終改正: 第13次)"
 locator = "道路構造令, art. 4, apartado 2, tabla, fila «小型自動車等»: «最小回転半径» 7; 保安基準, art. 6: el radio mínimo, «最外側のわだちについて» 12 m como máximo; 審査事務規程, 7-7-1 (3) ①: «外側タイヤの接地部中心の軌跡の最大半径»"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El 道路構造令 no da el ángulo de dirección ni dice en qué punto mide su radio mínimo. Se lee en el centro de la huella del neumático delantero exterior: es donde la ley japonesa mide el tope de 12 m de todo vehículo (保安基準, art. 6, y la norma de inspección de NALTEC, 7-7-1 (3) ①) y donde la biblioteca lee por defecto un radio que no dice dónde se mide, la lectura que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 7 m, L = 3,7 m (軸距) y t = 1,7 m (vía), que da 36,002°. El borde exterior de la rueda delantera exterior pasa entonces a 7,128 m del centro de giro y la esquina delantera exterior, a 7,695 m. No se suma margen por el redondeo de la inspección japonesa, que trunca el radio a la décima: es un valor de diseño, no una medida"
+derived = "El 道路構造令 no da el ángulo de dirección ni dice en qué punto mide su radio mínimo. Se lee en el centro de la huella del neumático delantero exterior: es donde la ley japonesa mide el tope de 12 m de todo vehículo (保安基準, art. 6, y la norma de inspección de NALTEC, 7-7-1 (3) ①) y donde la biblioteca lee por defecto un radio que no dice dónde se mide, la lectura que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 7 m, L = 3,7 m (軸距) y t = 1,7 m (vía), que da 36,002°. El borde exterior de la rueda delantera exterior pasa entonces a 7,128 m del centro de giro y la esquina delantera exterior, a 7,694 m. No se suma margen por el redondeo de la inspección japonesa, que trunca el radio a la décima: es un valor de diseño, no una medida"
 
 [[sources]]
-document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年政令第329号)"
+document = "Gobierno de Japón · 道路構造令 (昭和45年政令第320号; texto vigente, con la última modificación del 令和2年11月20日政令第329号)"
 locator = "art. 4, apartado 2, tabla «諸元（単位　メートル）»: la tabla da el largo y el ancho del vehículo"
 variant = "Standard"
 fields = ["corner_chamfer"]

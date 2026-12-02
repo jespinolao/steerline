@@ -232,8 +232,8 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Aashto => " (AASHTO)",
         Category::Dg2018 => " (DG-2018)",
         Category::Es31ic => " (3.1-IC)",
-        Category::JpKozorei => " (道路構造令)",
-        Category::KrGujo => " (도로구조규칙)",
+        Category::JpKozorei => " (Kozorei)",
+        Category::KrGujo => " (Gujo Gyuchik)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1012,8 +1012,8 @@ mod tests {
         assert!(label("ficha-furgon-iveco-daily-42s-3520-2026").ends_with(" · batalla 3,52 m"));
         assert!(label("ficha-furgon-iveco-daily-42s-4100-2026").ends_with(" · batalla 4,10 m"));
         // Dos vehículos de diseño del mismo nombre: los distingue su norma.
-        assert_eq!(label("jp-kozorei-turismo"), "Turismo 4,70 m (道路構造令)");
-        assert_eq!(label("kr-gujo-turismo"), "Turismo 4,70 m (도로구조규칙)");
+        assert_eq!(label("jp-kozorei-turismo"), "Turismo 4,70 m (Kozorei)");
+        assert_eq!(label("kr-gujo-turismo"), "Turismo 4,70 m (Gujo Gyuchik)");
         assert_eq!(label("jp-kozorei-camion"), "Camión 12,00 m");
     }
 
@@ -1034,8 +1034,8 @@ mod tests {
             assert!(categories.contains(&"Chile — REDEVU".to_string()));
             assert!(categories.contains(&"AASHTO".to_string()));
             assert!(categories.contains(&"Spain — 3.1-IC".to_string()));
-            assert!(categories.contains(&"Japan — 道路構造令".to_string()));
-            assert!(categories.contains(&"Korea — 도로구조규칙".to_string()));
+            assert!(categories.contains(&"Japan — Kozorei".to_string()));
+            assert!(categories.contains(&"Korea — Gujo Gyuchik".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));

@@ -1150,6 +1150,76 @@ mod tests {
         }
     }
 
+    /// Si un carácter se dibuja con las fuentes de dibujo: las letras latinas,
+    /// con sus diacríticos, y la puntuación común. Esas fuentes pueden no
+    /// tener los glifos CJK, que se verían como cuadros (AGENTS.md, «Vehicle
+    /// data», «Sources»).
+    fn latin(c: char) -> bool {
+        matches!(
+            c,
+            ' '..='~'
+                | '\u{a0}'..='\u{24f}'
+                | '\u{1e00}'..='\u{1eff}'
+                | '\u{2000}'..='\u{200a}'
+                | '\u{2010}'..='\u{2027}'
+                | '\u{202f}'
+                | '\u{2030}'..='\u{203a}'
+        )
+    }
+
+    /// Ningún texto que se dibuja de un vehículo de la biblioteca lleva letras
+    /// fuera de la escritura latina, en ningún idioma: las líneas de la ficha
+    /// (su nombre, su primera fuente y la tabla de fricción de cada norma),
+    /// su categoría, los nombres de las normas y la línea de fricción del
+    /// perfil.
+    #[test]
+    fn drawn_texts_use_latin_script() {
+        use crate::i18n::{speaking, Language};
+        use steerline_engine::side_friction::Standard;
+        let vehicles = library::builtin();
+        for language in Language::ALL {
+            let tag = language.tag();
+            let failures: Vec<String> = speaking(language, || {
+                let mut drawn = Vec::new();
+                for (k, v) in vehicles.iter().enumerate() {
+                    let free = FreeSteer {
+                        standard: Standard::ALL[k % Standard::ALL.len()],
+                        ..FreeSteer::default()
+                    };
+                    for line in table(v, Some(&free)) {
+                        drawn.push((v.id.clone(), line));
+                    }
+                    let category = crate::select_dialog::vehicle_category(v).label();
+                    drawn.push((v.id.clone(), category));
+                }
+                for standard in Standard::ALL {
+                    let short = crate::standard::short_name(standard);
+                    let id = standard.id().to_string();
+                    drawn.push((id.clone(), crate::standard::option_name(standard)));
+                    drawn.push((
+                        id.clone(),
+                        tr!("stamp", "friction-table", standard = short.as_str()),
+                    ));
+                    drawn.push((
+                        id.clone(),
+                        tr!(
+                            "profile",
+                            "table-friction-from-table",
+                            standard = short.as_str()
+                        ),
+                    ));
+                    drawn.push((id, short));
+                }
+                drawn
+                    .into_iter()
+                    .filter(|(_, text)| !text.chars().all(latin))
+                    .map(|(id, text)| format!("{tag} {id}: «{text}»"))
+                    .collect()
+            });
+            assert!(failures.is_empty(), "{}", failures.join("\n"));
+        }
+    }
+
     /// La ficha que se dibuja de la motoniveladora lleva el tope de sus
     /// ruedas, cómo gira y el tope de su articulación, en los dos idiomas.
     #[test]

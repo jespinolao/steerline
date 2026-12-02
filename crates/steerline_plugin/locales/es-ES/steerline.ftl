@@ -181,14 +181,14 @@ standard =
     .aashto = AASHTO (EE. UU.)
     .es-3-1-ic = Norma 3.1-IC (España)
     .fr-setra-2006 = Sétra 2006, confort (Francia)
-    .jp-kozorei = 道路構造令の解説 (Japón)
-    .kr-gujo = 도로구조규칙 해설 (Corea)
+    .jp-kozorei = Kozorei (Japón)
+    .kr-gujo = Gujo Gyuchik (Corea)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
     .fr-setra-2006-short = Sétra 2006
-    .jp-kozorei-short = 道路構造令の解説
-    .kr-gujo-short = 도로구조규칙 해설
+    .jp-kozorei-short = Kozorei
+    .kr-gujo-short = Gujo Gyuchik
 
 ## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
 
@@ -244,8 +244,8 @@ category =
     .aashto = AASHTO
     .dg2018 = DG-2018
     .es-3-1-ic = España — 3.1-IC
-    .jp-kozorei = Japón — 道路構造令
-    .kr-gujo = Corea — 도로구조규칙
+    .jp-kozorei = Japón — Kozorei
+    .kr-gujo = Corea — Gujo Gyuchik
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

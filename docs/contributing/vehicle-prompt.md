@@ -32,7 +32,7 @@ Never guess. A value that the sheet does not give, and that cannot be calculated
 - No links. A source names its document and where in it the value is: page, table, figure, row or column. It never holds a URL, a web address or the name of a website.
 - The market in `variant`, and in the parentheses of `name`, is the market of the sheet you used. Turning data rarely changes between markets.
 - Every value is backed by a `[[sources]]` entry. One entry backs several fields when they come from the same place in the same way:
-  - `document`: the maker or publisher and the document's title, with its edition, date or code when it has one.
+  - `document`: the maker or publisher and the document's title, with its edition, date or code when it has one. The first source's `document`, like the vehicle's `name`, is in Latin script: the stamp draws both in the drawing, and drawing fonts may lack CJK glyphs. Romanize a title in another script there, and give its native title in that source's `locator` or in a later source.
   - `locator`: where the value is in the document: page, then table, figure, row or column, as the example below does (`p. 2, 616 AT/MT 2525 STD TIPPER`). When a value is calculated from a published figure, quote that figure. No link.
   - `variant`: `{ OtherMarket = "Internacional" }` for a global sheet; `{ OtherMarket = "<country or region>" }`, in Spanish, for a sheet of one market (`"Australia"`, `"Reino Unido"`, `"Japón"`, `"Estados Unidos"`); `"Chile"` for a sheet of the Chilean market; `"Standard"` for a design vehicle of a standard.
   - `fields`: the fields the entry backs. Use the per-axle names (`steer_axle.track`, `rear_axle.tyre_width`) when the two axles come from different figures.

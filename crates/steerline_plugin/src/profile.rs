@@ -1261,14 +1261,8 @@ mod tests {
             (Standard::Aashto, "Fricción: según la tabla AASHTO"),
             (Standard::Es31Ic, "Fricción: según la tabla 3.1-IC"),
             (Standard::FrSetra2006, "Fricción: según la tabla Sétra 2006"),
-            (
-                Standard::JpKozorei,
-                "Fricción: según la tabla 道路構造令の解説",
-            ),
-            (
-                Standard::KrGujo,
-                "Fricción: según la tabla 도로구조규칙 해설",
-            ),
+            (Standard::JpKozorei, "Fricción: según la tabla Kozorei"),
+            (Standard::KrGujo, "Fricción: según la tabla Gujo Gyuchik"),
         ] {
             let settings = SpeedSettings {
                 standard,

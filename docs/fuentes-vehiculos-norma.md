@@ -298,7 +298,7 @@ Medidas en metros. Las distancias entre ejes van en orden, del primer eje al úl
 ## Vehículos de diseño de Japón (道路構造令)
 
 Recopilado el 2026-12-01. Fuentes, leídas en sus textos oficiales:
-- 道路構造令 (昭和45年政令第320号), texto vigente, con la última modificación del 令和2年政令第329号: art. 4, apartado 1, qué vehículo rige en cada vía, y apartado 2, la tabla «諸元（単位　メートル）» de los cuatro vehículos de diseño (設計車両) y sus tres notas;
+- 道路構造令 (昭和45年政令第320号), texto vigente, con la última modificación del 令和2年11月20日政令第329号: art. 4, apartado 1, qué vehículo rige en cada vía, y apartado 2, la tabla «諸元（単位　メートル）» de los cuatro vehículos de diseño (設計車両) y sus tres notas;
 - MLIT, «道路構造令について（３）～道路構造の各規定～», p. 30: la misma tabla, con la nota «※重要物流道路では高さ4.1m»;
 - MLIT, 道路運送車両の保安基準 (昭和26年運輸省令第67号), art. 6, y NALTEC, 審査事務規程, 7-7 «最小回転半径» (最終改正: 第13次), 7-7-1 (3) ①: dónde mide la ley japonesa el radio mínimo de un vehículo.
 
@@ -313,13 +313,15 @@ El turismo y el semirremolque rigen en las vías de los tipos 1 y 2, en las de p
 
 Medidas en metros, como las da la tabla.
 
+**Nombres en letras latinas.** La ficha del vehículo dibuja en el plano su nombre y el documento de su primera fuente, y las fuentes de dibujo pueden no tener los glifos japoneses. Por eso sus nombres terminan en «(Kozorei)», del 道路構造令 (Dōro Kōzōrei), la categoría de la biblioteca es «Japón — Kozorei», y la primera fuente nombra el reglamento en letras latinas («Doro Kozorei, reglamento de la estructura de las carreteras, Orden de Gabinete n.º 320 de 1970»), con el título japonés al comienzo de su `locator`. Las demás fuentes lo citan con su título japonés.
+
 ### Lo que la biblioteca deriva o supone
 
 - **Radio mínimo, en el centro de la huella del neumático delantero exterior.** El 道路構造令 no dice dónde lo mide. Se lee donde la ley japonesa mide el tope de 12 m de todo vehículo, «最外側のわだち» (保安基準, art. 6), en el centro de la huella del neumático exterior (la norma de inspección de NALTEC), y donde la biblioteca lee un radio que no dice dónde se mide: la lectura que gira más abierto. Con δ = atan(L / (√(R² − L²) − t / 2)) salen 30,098° en el turismo, 36,002° en el vehículo pequeño, 35,877° en el camión y 21,387° en el tracto. No se suma margen por el truncado de la inspección japonesa, que anota el radio a la décima y corta la segunda: es un valor de diseño, no una medida.
 - **Vías y neumáticos:** la tabla no los da. Con la regla de los vehículos de REDEVU, el borde exterior de cada rueda va en el costado de su carrocería, con un neumático de 0,30 m (vía = ancho − 0,30).
 - **Ejes:** la tabla da un solo 軸距 por vehículo, así que cada unidad lleva un solo eje trasero.
 - **Semirremolque:**
-  - **Pivote sobre el eje trasero del tracto, supuesto.** La tabla no dice dónde va. Es la única posición en que coinciden las dos lecturas posibles de sus cotas, con el 前軸距 del eje delantero al pivote o al eje trasero del tracto: las dos dan un tracto de 4 m entre ejes y 9 m del pivote al eje del semirremolque, y la cadena suma el largo, 1,3 + 4 + 9 + 2,2 = 16,5 m. Es la disposición que el comentario coreano declara para su semirremolque de diseño (abajo) y la de la cota 0,00 de la lámina G de REDEVU.
+  - **Pivote sobre el eje trasero del tracto, supuesto.** La tabla no dice dónde va. Es la única posición en que coinciden las dos lecturas posibles de sus cotas, con el 前軸距 del eje delantero al pivote o al eje trasero del tracto: las dos dan un tracto de 4 m entre ejes y 9 m del pivote al eje del semirremolque, y la cadena suma el largo, 1,3 + 4 + 9 + 2,2 = 16,5 m. Es la disposición que el comentario coreano declara para su semirremolque de diseño (abajo) y la de la cota 0,00 de la lámina 2.02.402G de REDEVU (p. 35), del pivote al centro del eje doble del tracto; la fuente del pivote cita los dos documentos.
   - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques del DG-2018.
   - **Altura: 4,1 m en las dos unidades.** La tabla da 3,8 m y 4,1 m en los 重要物流道路, los del contenedor de 40 pies de techo alto: se toma la mayor, y en el tracto también, porque la tabla da una sola altura para el conjunto.
   - **Articulación:** la tabla no da un tope, así que no se fija.
@@ -352,6 +354,8 @@ El semirremolque rige en las arterias principales; el semirremolque o el camión
 
 Medidas en metros. La figura 1-3 dibuja el tracto con un eje delantero de ruedas simples y un eje motriz de ruedas gemelas, y el camión y el semirremolque con un tándem de ruedas gemelas.
 
+**Nombres en letras latinas,** por la misma razón que los de Japón: sus nombres terminan en «(Gujo Gyuchik)», del 구조규칙, la categoría es «Corea — Gujo Gyuchik», y la primera fuente nombra el reglamento y su comentario en letras latinas («Doro-ui Gujo·Siseol Gijun-e Gwanhan Gyuchik» y su «Haeseol»), con los títulos coreanos al comienzo de su `locator`.
+
 ### Lo que la biblioteca deriva o supone
 
 - **Radio mínimo, en el centro de la rueda delantera exterior,** donde lo mide el comentario (p. 51): con δ = atan(L / (√(R² − L²) − t / 2)) salen 29,833° en el turismo, 35,736° en el vehículo pequeño, 35,427° en el camión y 22,202° en el tracto. Es también donde mide la ley coreana el tope de 12 m de todo vehículo (자동차 및 자동차부품의 성능과 기준에 관한 규칙, art. 9 ①).
@@ -364,12 +368,12 @@ Medidas en metros. La figura 1-3 dibuja el tracto con un eje delantero de ruedas
   - **Altura: 4,0 m en las dos unidades,** la del conjunto.
   - **Articulación:** ningún documento da un tope, así que no se fija.
 - **Esquinas:** vivas (chaflán 0).
-- **Dibujos:** como los de Japón. El camión, con su eje delantero a 2,5 m del frente, lleva la cabina hasta 0,82 m detrás de él, como la del camión de REDEVU (2,04 m de cabina y 1,22 m de voladizo), con la puerta sobre la rueda y las piezas del chasis puestas respecto de sus ejes; la cabina de 2,04 m de los demás camiones lo dejaría fuera de ella.
+- **Dibujos:** como los de Japón. El camión, con su eje delantero a 2,5 m del frente, lleva la cabina hasta 0,82 m detrás de él, como la del camión de REDEVU (2,04 m de cabina y 1,22 m de voladizo); la cabina de 2,04 m de los demás camiones dejaría el eje fuera de ella. Es una cabina larga de eje delantero retrasado: el espejo, el faldón y la puerta quedan junto al frente, donde los pone REDEVU, la rueda delantera queda detrás de la puerta, bajo un panel con una ventana pequeña de litera, y las piezas del chasis van respecto de sus ejes.
 
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro de la huella del neumático delantero exterior de cada uno en su radio, con hasta 1 mm por fuera (la lista `AT_TYRE_CENTRE`).
-- `crates/steerline_engine/tests/gujo.rs` comprueba la longitud, el ancho y la altura de cada unidad, que cada uno cite su fila de la tabla, los ejes que dibuja la vista lateral y el pivote del semirremolque. Comprueba además el sobreancho del art. 22 del reglamento: las fórmulas cerradas del comentario (ecuaciones 5-23 a 5-25), con los parámetros de los vehículos de la biblioteca, dan los valores calculados de su tabla 5-11 al centímetro, y en un giro estable con el centro del frente sobre el eje del carril, como las deduce el comentario, el ancho que barre Steerline es el de esas fórmulas, a menos de 2 mm.
+- `crates/steerline_engine/tests/gujo.rs` comprueba la longitud, el ancho y la altura de cada unidad, que cada uno cite su fila de la tabla, los ejes que dibuja la vista lateral y el pivote del semirremolque. Comprueba además el sobreancho del art. 22 del reglamento: las fórmulas cerradas del comentario (ecuaciones 5-23 a 5-25), con los parámetros de los vehículos de la biblioteca, dan al centímetro los valores calculados («계산값») que su tabla 5-11 imprime en los dos extremos de cada tramo de radios (pp. 266–267; por ejemplo, «65 이상 110 미만», «0.36〜0.61» en el camión), y en un giro estable con el centro del frente sobre el eje del carril, como las deduce el comentario, el ancho que barre Steerline es el de esas fórmulas, a menos de 2 mm.
 
 ### El anillo de los buses coreanos
 
@@ -386,7 +390,7 @@ El comentario agrega tres vehículos sin rango de ley, todos de 2,5 m de ancho y
 
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006 y los comentarios del 道路構造令 y del 도로구조규칙), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006 y los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 

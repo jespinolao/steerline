@@ -1059,9 +1059,9 @@ mod tests {
     }
 
     /// Las tablas de Japón y de Corea llegaron con el formato 18: un registro
-    /// escrito ahora dice 18, que un Steerline del formato 17 (la versión
-    /// 1.0.1) rechaza como más nuevo, en vez de tomar por dañada la norma que
-    /// no conoce. Así se guardan en la simulación y en el perfil.
+    /// escrito ahora dice 18 o más, que un Steerline del formato 17 (la
+    /// versión 1.0.1) rechaza como más nuevo, en vez de tomar por dañada la
+    /// norma que no conoce. Así se guardan en la simulación y en el perfil.
     #[test]
     fn the_japan_and_korea_tables_are_written_as_format_18() {
         use steerline_engine::side_friction::Standard;
@@ -1093,7 +1093,7 @@ mod tests {
                 })
                 .collect();
             let value: serde_json::Value = serde_json::from_str(&json).unwrap();
-            assert_eq!(value["version"], 18);
+            assert_eq!(value["version"], FORMAT_VERSION);
             assert_eq!(value["simulation"]["standard"], id);
             assert_eq!(value["profile"]["settings"]["standard"], id);
             let back = decode(&entries).unwrap();

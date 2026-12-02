@@ -75,9 +75,11 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 | 7 % | 73 | 168 | 311 | 507 | 760 |
 | **f, la menor** | **0,199** | **0,159** | **0,134** | **0,117** | **0,105** |
 
-## 道路構造令の解説 (Japón)
+## Kozorei (Japón)
 
-**Basada en** el MLIT (国土交通省), «道路構造令について（３）～道路構造の各規定～», sección 4 «線形», p. 77: el «表 最小曲線半径の算定値», columna «設計上の横すべり摩擦係数 f», por velocidad de proyecto, de 20 a 120 km/h.
+**Basada en** el MLIT (国土交通省), «道路構造令について（３）～道路構造の各規定～», sección «４ 線形», «４－１－１ 曲線半径», p. 77: el «表 最小曲線半径の算定値», columna «設計上の横すべり摩擦係数 f», por velocidad de proyecto, de 20 a 120 km/h.
+
+- **Su nombre.** Steerline la llama «Kozorei», el del 道路構造令 (Dōro Kōzōrei) en letras latinas, porque el nombre de la tabla se dibuja en la ficha y en el perfil, y las fuentes de dibujo pueden no tener los glifos japoneses.
 
 - **Su origen.** La lámina del Ministerio reproduce la tabla del comentario de pago de la Japan Road Association, «道路構造令の解説と運用» (marzo de 2021), y lo dice: «出典：道路構造令の解説と運用（令和3年3月（公社）日本道路協会）». El 道路構造令 no trae la fricción: solo los radios mínimos que salen de ella (art. 15).
 - **La relación.** La misma de Steerline, R ≥ V² / (127 · (i + f)), con i el peralte (片勾配). La lámina justifica los valores por la adherencia y por la comodidad de los ocupantes (p. 76).
@@ -87,9 +89,11 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 |---|---|---|---|---|---|---|---|---|
 | f | 0,15 | 0,15 | 0,15 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
 
-## 도로구조규칙 해설 (Corea)
+## Gujo Gyuchik (Corea)
 
 **Basada en** MOLIT (국토교통부), «도로의 구조·시설 기준에 관한 규칙 해설» (diciembre de 2021), p. 225: la tabla 5-1 «설계속도에 따른 횡방향미끄럼마찰계수», por velocidad de proyecto, de 20 a 120 km/h.
+
+- **Su nombre.** Steerline la llama «Gujo Gyuchik», el del 구조규칙 en letras latinas, por la misma razón que la japonesa: las fuentes de dibujo pueden no tener los glifos coreanos.
 
 - **Su origen.** Es del comentario del reglamento, no del reglamento, que solo da los radios mínimos que salen de ella (도로의 구조·시설 기준에 관한 규칙, art. 19).
 - **La relación.** La misma de Steerline, R = V² / (127 · (i + f)) (해설, pp. 226–227). El comentario eligió f entre 0,10 y 0,16 por comodidad, siguiendo los estudios de AASHTO, frente a la adherencia medida, de 0,4 a 0,8 sobre asfalto (pp. 223–225).
