@@ -28,6 +28,10 @@ pub struct Turn {
     /// Largest articulation reached between the first two units, in degrees
     /// (0 for a rigid vehicle).
     pub articulation: f64,
+    /// Largest angle reached between the second unit and the last, in
+    /// degrees, with more than two units (in a double, between the
+    /// semi-trailer and the trailer's box on its dolly); 0 otherwise.
+    pub last_articulation: f64,
 }
 
 /// The built-in vehicle `id`, which must exist.
@@ -97,12 +101,18 @@ pub fn minimum_turn_of(v: &steerline_engine::Vehicle) -> Turn {
         .map(|a| a.abs())
         .fold(0.0, f64::max)
         .to_degrees();
+    let last_articulation = frames
+        .iter()
+        .map(|f| f.articulation.iter().skip(1).sum::<f64>().abs())
+        .fold(0.0, f64::max)
+        .to_degrees();
     Turn {
         centreline: radius,
         inner: inner.min(inner_wheel),
         inner_wheel,
         outer,
         articulation,
+        last_articulation,
     }
 }
 

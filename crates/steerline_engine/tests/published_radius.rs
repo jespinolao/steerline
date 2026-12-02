@@ -938,8 +938,8 @@ const RING_CAP: [(&str, &str); 3] = [
     ),
 ];
 
-/// Buses homologated in the EU, or type-approved in Great Britain or in
-/// Korea, whose safe-side reading of an ambiguous published diameter would
+/// Buses homologated in the EU, or type-approved in Great Britain, Korea or
+/// China, whose safe-side reading of an ambiguous published diameter would
 /// put the plan's square corner beyond the legal ring, but not the arc of
 /// their rounded front corners (`FRONT_CORNERS`): their turn is not capped,
 /// that arc passes on or inside R = 12,50 m, at most `TOLERANCE` outside

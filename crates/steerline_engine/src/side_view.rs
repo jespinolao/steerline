@@ -220,7 +220,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         // Vehículos de proyecto de la SCT (Manual de Proyecto Geométrico de
         // Carreteras, 2018, figuras III.9 y III.11 a III.14): los ejes del
         // tándem del tracto a 1,28 m; los del camión C, de los semirremolques,
-        // del antetren y del remolque, a 1,22 m.
+        // del antetren y del remolque, a 1,22 m, que las figuras acotan en los
+        // semirremolques del DE-1890 y del DE-1980 y en la caja del remolque,
+        // y que se suponen en los demás.
         ("mx-sct-de-1890" | "mx-sct-de-1980" | "mx-sct-de-2545" | "mx-sct-de-2970", 0) => {
             &[-0.64, 0.64]
         }

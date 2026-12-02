@@ -17,8 +17,11 @@ use steerline_engine::side_view::straight_length;
 /// table's 31 m); the width of each unit (the table's 2,60 m in the C and the
 /// DE-2970, the figures' in the others); the heights (the 4,25 m of the
 /// NOM-012-SCT-2, and the dolly's 1,25 m); the drawn axles from the front
-/// (the tractors' tandem at 1,28 m, the others' at 1,22 m), and the hitches
-/// from the front: the king pins and the drawbar eye of the trailer.
+/// (the tractors' tandem at 1,28 m, the others' at 1,22 m: the figures give
+/// the 1,22 m on the semi-trailers of the DE-1890 and the DE-1980 and on the
+/// doubles' trailer box, and it is assumed on the C, on the doubles' first
+/// semi-trailer and on the dolly), and the hitches from the front: the king
+/// pins and the drawbar eye of the trailer.
 const DESIGNS: [Design; 5] = [
     Design {
         id: "mx-sct-c",
@@ -87,7 +90,8 @@ fn the_design_vehicles_keep_the_manuals_dimensions() {
     }
 }
 
-/// The side views draw the axles where the figures put them.
+/// The side views draw the axles where the figures put them, with the
+/// 1,22 m assumed where the figures give no spacing (`DESIGNS`).
 #[test]
 fn the_side_views_draw_the_axles_of_the_figures() {
     assert_side_view_axles(&DESIGNS);
@@ -188,6 +192,65 @@ fn each_model_traces_its_figures_turn() {
             failures.push(format!(
                 "{id}: rear wheels opened, but the inner path {:.4} m is more than {INNER_FIT} m inside the figure's {min} m",
                 t.inner
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+/// Where a figure asks to consider an articulation.
+#[derive(Clone, Copy, Debug)]
+enum Joint {
+    /// Between the tractor and the semi-trailer.
+    Tractor,
+    /// Between the semi-trailer and the trailer's box, on its dolly.
+    Trailer,
+}
+
+/// (vehicle, joint, the angle the figure asks to consider there, and the
+/// largest the model reaches there in the figure's 180° turn, as the
+/// vehicle's file and docs/fuentes-vehiculos-norma.md give it), in degrees.
+/// The figures do not say these angles are articulation stops, so none is
+/// set. The DE-1890 and DE-1980 reach their figure's within 1°, as
+/// tests/aashto.rs asks of the AASHTO tractors. The doubles stay short of the
+/// 45° between the tractor and the semi-trailer: the DE-2545 would not reach
+/// it even in a steady turn, asin(7,78 / 11,45) = 42,8°, with 7,78 m from the
+/// king pin to the centre of the semi-trailer's tandem and the king pin
+/// turning at √(12,50² − 5,02²) = 11,45 m; the DE-2970 would,
+/// asin(9,91 / 13,60) = 46,8°, with the king pin at √(14,50² − 5,02²) =
+/// 13,60 m, but the 180° turn ends first. Between the semi-trailer and the
+/// trailer's box, the DE-2545 stays short of the 70° and the DE-2970 reaches
+/// it within 1°. Their inner paths pass through the figures' all the same
+/// (`each_model_traces_its_figures_turn`).
+const ARTICULATIONS: [(&str, Joint, f64, f64); 6] = [
+    ("mx-sct-de-1890", Joint::Tractor, 65.0, 64.2),
+    ("mx-sct-de-1980", Joint::Tractor, 68.5, 68.2),
+    ("mx-sct-de-2545", Joint::Tractor, 45.0, 40.6),
+    ("mx-sct-de-2545", Joint::Trailer, 70.0, 68.0),
+    ("mx-sct-de-2970", Joint::Tractor, 45.0, 43.9),
+    ("mx-sct-de-2970", Joint::Trailer, 70.0, 69.1),
+];
+
+/// How far the model's articulation may be from the one its documents give,
+/// in degrees: they give it to the tenth of a degree. A change in the turn
+/// that moves it shows here, and the documents follow it.
+const ARTICULATION_ROUNDING: f64 = 0.05;
+
+/// In the figure's 180° turn, each model reaches the articulations its
+/// documents give (`ARTICULATIONS`).
+#[test]
+fn each_model_reaches_the_articulations_its_documents_give() {
+    let mut failures = Vec::new();
+    for (id, joint, figure, documented) in ARTICULATIONS {
+        let t = minimum_turn(id);
+        let model = match joint {
+            Joint::Tractor => t.articulation,
+            Joint::Trailer => t.last_articulation,
+        };
+        println!("{id}: {joint:?} {model:.3}° against the figure's {figure}°");
+        if (model - documented).abs() > ARTICULATION_ROUNDING {
+            failures.push(format!(
+                "{id}: {joint:?} {model:.3}°, but its documents give {documented}° (the figure, {figure}°)"
             ));
         }
     }

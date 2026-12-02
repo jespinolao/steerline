@@ -5,7 +5,7 @@
 id = "cn-jtg-d20-turismo"
 name = "Turismo 6,00 m (JTG D20)"
 class = "小客车"
-# asin(3.8 / 7.29) = 31.417°
+# asin(3.8 / 7.29) = 31.41694°
 max_steer = 0.548329083619
 silueta = "auto"
 
@@ -51,7 +51,7 @@ document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian She
 locator = "«公路路线设计规范» (JTG D20—2017), explicaciones de las cláusulas (条文说明), 10.4.1, figura 10-5 «小客车最小转弯半径（尺寸单位：m）», p. 167: «Rc» 7,29 m («车轴中心转弯半径»), «Rw» 8,07 m, «Rn» 5,33 m y «Rmax» 8,44 m («车身最外侧转弯半径»); «车最大转向角» 31,4°"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "La figura da el radio del centro del eje, Rc, trazado hasta el eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 7,29 m y L = 3,8 m (轴距), que da 31,417°, redondeado hacia abajo. Es el «车最大转向角» de la figura, 31,4°, sin redondear; el ángulo de su giro de 180° («180°转弯用到的最大转向角») no es el tope. El borde exterior de la rueda delantera exterior pasa entonces a 8,0704 m del centro de giro, sobre Rw = 8,07 m, y la esquina delantera exterior, a 8,478 m, por fuera de Rmax = 8,44 m"
+derived = "La figura da el radio del centro del eje, Rc, trazado hasta el eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 7,29 m y L = 3,8 m (轴距), que da 31,41694°, redondeado hacia abajo. Es el «车最大转向角» de la figura, 31,4°, sin redondear; el ángulo de su giro de 180° («180°转弯用到的最大转向角») no es el tope. El borde exterior de la rueda delantera exterior pasa entonces a 8,0704 m del centro de giro, sobre Rw = 8,07 m, y la esquina delantera exterior, a 8,478 m, por fuera de Rmax = 8,44 m"
 
 [[sources]]
 document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"

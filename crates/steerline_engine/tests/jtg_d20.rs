@@ -83,9 +83,10 @@ const FIGURES: [(&str, f64, f64, f64); 3] = [
 
 /// Settled at full lock, each vehicle turns as its figure: the outer edge of
 /// the outer front wheel passes on Rw (车外轮转弯半径), or at most 1 mm
-/// outside it; no wheel passes outside Rn (车内轮转弯半径) on the inside of the
-/// turn, so the inner side sweeps on or inside the figure's; and its angle is
-/// the figure's «车最大转向角», rounded to the tenth of a degree.
+/// outside it; the innermost trace of the wheels on the inside of the turn
+/// passes on Rn (车内轮转弯半径) or inside it, so the inner side sweeps on or
+/// inside the figure's; and its angle is the figure's «车最大转向角», rounded
+/// to the tenth of a degree.
 #[test]
 fn each_vehicle_turns_as_its_figure() {
     for (id, rw, rn, angle) in FIGURES {
