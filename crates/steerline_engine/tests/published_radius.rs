@@ -345,8 +345,8 @@ const PUBLISHED: [(&str, f64, &str); 98] = [
     ),
     // Wrightbus publishes no turning figure for these two London buses: by a
     // declared exception, their turning circle comes from TfL's table of
-    // London buses, read at the body (`BODY_ONLY`), the only reading that
-    // keeps the New Routemaster within the legal ring. TfL gives the
+    // London buses, read at the body (`BODY_ONLY`): read at the tyre, the New
+    // Routemaster would leave the legal ring. TfL gives the
     // StreetDeck one circle for its short front (2,532 m) and its Stealth
     // front (2,607 m, the maker's sheet): its angle is taken with the short
     // front, the smaller one, so the model's longer front passes its outer

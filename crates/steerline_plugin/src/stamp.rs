@@ -1138,10 +1138,13 @@ mod tests {
             for t in texts(&all) {
                 assert!(!t.value.contains("  "), "{:?}", t.value);
                 // «3.1-IC», la norma española que cierra el nombre de sus
-                // vehículos, lleva un punto que no es decimal.
+                // vehículos, y «LINER 2.0», la versión en el título de las
+                // fichas de Wrightbus («ULTROLINER 2.0», «ELECTROLINER 2.0»),
+                // llevan un punto que no es decimal.
                 let decimal_point = t
                     .value
                     .replace("3.1-IC", "")
+                    .replace("LINER 2.0", "")
                     .as_bytes()
                     .windows(3)
                     .any(|w| w[0].is_ascii_digit() && w[1] == b'.' && w[2].is_ascii_digit());
