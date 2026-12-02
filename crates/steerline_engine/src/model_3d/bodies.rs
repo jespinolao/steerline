@@ -148,9 +148,12 @@ impl Style {
             "ficha-automovil-toyota-corolla-touring-2023" => Self::Wagon,
             "ficha-pickup-ford-f150-xl-2024" => Self::SingleCab,
             // El automóvil de diseño de 5,79 m se modela como una Chevrolet
-            // Suburban, y los turismos de diseño de Japón y de Corea, de 2,0 m
-            // de alto, como el Land Cruiser (sus fichas de forma).
-            "redevu-auto-579" | "jp-kozorei-turismo" | "kr-gujo-turismo" => Self::Suv,
+            // Suburban, y los turismos de diseño de Japón, de Corea y de
+            // China, de 2,0 m de alto, como el Land Cruiser (sus fichas de
+            // forma).
+            "redevu-auto-579" | "jp-kozorei-turismo" | "kr-gujo-turismo" | "cn-jtg-d20-turismo" => {
+                Self::Suv
+            }
             _ => match body {
                 Body::Suv => Self::Suv,
                 Body::Pickup => Self::DoubleCab,

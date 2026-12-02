@@ -23,7 +23,7 @@
 //! maintainer's decision, as Alexander Dennis's turning radius or TfL's
 //! turning circle of two London buses (`BODY_ONLY`), has the outermost front
 //! point on it, and its wheel is not checked against it. A bus homologated
-//! in the EU, or type-approved in Great Britain or in Korea, whose widest
+//! in the EU, or type-approved in Great Britain, Korea or China, whose widest
 //! reading of an ambiguous diameter would put its outermost front point
 //! beyond the legal ring (`RING_CAP`) has that point on R = 12,50 m, and the
 //! diameter is read at the body. Every bus whose own sheet names the
@@ -51,7 +51,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 114] = [
+const PUBLISHED: [(&str, f64, &str); 117] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -499,6 +499,12 @@ const PUBLISHED: [(&str, f64, &str); 114] = [
     ("kr-gujo-vehiculo-pequeno", 7.0, "«최소회전 반지름» 7,0"),
     ("kr-gujo-camion", 12.0, "«최소회전 반지름» 12,0"),
     ("kr-gujo-semirremolque", 12.0, "«최소회전 반지름» 12,0"),
+    // 公路路线设计规范 (JTG D20-2017), figures 10-5, 10-6 and 10-8: Rc, the
+    // radius of the centre of the axle, drawn to the steering axle
+    // (`AT_STEER_AXLE_CENTRE`).
+    ("cn-jtg-d20-turismo", 7.29, "«Rc» 7,29 m"),
+    ("cn-jtg-d20-camion", 12.40, "«Rc» 12,40 m"),
+    ("cn-jtg-d20-bus-articulado", 9.36, "«Rc» 9,36 m"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -635,7 +641,7 @@ const WALL: [(&str, f64, &str); 5] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 21] = [
+const CLEARANCE: [(&str, f64, &str); 24] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -746,6 +752,11 @@ const CLEARANCE: [(&str, f64, &str); 21] = [
         10.488,
         "«Diametro minimo di volta tra muri (mm)» 20.976",
     ),
+    // The JTG D20's Rmax, the radius of the outermost side of the body
+    // (车身最外侧转弯半径): the square corner passes outside it.
+    ("cn-jtg-d20-turismo", 8.44, "«Rmax» 8,44 m"),
+    ("cn-jtg-d20-camion", 14.18, "«Rmax» 14,18 m"),
+    ("cn-jtg-d20-bus-articulado", 11.27, "«Rmax» 11,27 m"),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a
@@ -847,12 +858,12 @@ const CITARO_SHEET: &str =
 /// How a source locator quotes that stop from the Citaro sheet.
 const ZF_RL_82_EC_STOP_QUOTE: &str = "«Wheel impact front axle max. [°]» 53°/46°";
 
-/// Radius (m) of the outer circle of the legal ring of the EU, Great Britain
-/// and Korea (`eu_ring.rs`).
+/// Radius (m) of the outer circle of the legal ring of the EU, Great Britain,
+/// Korea and China (`eu_ring.rs`).
 const EU_RING: f64 = 12.50;
 
-/// Buses homologated in the EU, or type-approved in Great Britain or in
-/// Korea, whose safe-side reading of an ambiguous published diameter, at the
+/// Buses homologated in the EU, or type-approved in Great Britain, Korea or
+/// China, whose safe-side reading of an ambiguous published diameter, at the
 /// centre of the outer front tyre, would put the outermost front point (as
 /// in `WALL`) beyond the legal ring: their turn is capped so that point
 /// passes on R = 12,50 m (vehicle id, how a source locator quotes the ring).
@@ -995,7 +1006,7 @@ const AT_TYRE_CENTRE: [&str; 65] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 7] = [
+const AT_STEER_AXLE_CENTRE: [&str; 10] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -1005,6 +1016,12 @@ const AT_STEER_AXLE_CENTRE: [&str; 7] = [
     "es31ic-camion-ligero",
     "es31ic-vehiculo-articulado",
     "es31ic-tren-de-carretera",
+    // China's design vehicles: the figures of the JTG D20 give Rc, the
+    // radius of the centre of the axle (车轴中心转弯半径), drawn to the
+    // steering axle; their «车最大转向角» is asin(L / Rc), rounded.
+    "cn-jtg-d20-turismo",
+    "cn-jtg-d20-camion",
+    "cn-jtg-d20-bus-articulado",
 ];
 
 /// A figure traced by the body alone is read only there: its vehicle is in

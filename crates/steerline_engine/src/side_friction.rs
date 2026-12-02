@@ -5,8 +5,8 @@
 //! una tabla por velocidad; aquí, pares (km/h, f) con f como fracción. Entre
 //! dos filas se interpola en línea recta; bajo la primera fila rige la
 //! primera y sobre la última, la última. En ninguna tabla f sube con la
-//! velocidad: baja o, en los tramos llanos de las de Japón y de Corea, se
-//! mantiene.
+//! velocidad: baja o, en los tramos llanos de las de Japón, de Corea y de
+//! China, se mantiene.
 
 use serde::{Deserialize, Serialize};
 
@@ -47,6 +47,17 @@ pub enum Standard {
     /// 도로의 구조·시설 기준에 관한 규칙 (Corea).
     #[serde(rename = "gujo-2021")]
     KrGujo,
+    /// Basada en la CJJ 37-2012 (China), de las vías urbanas: el valor límite
+    /// de su radio mínimo con peralte.
+    #[serde(rename = "cjj-37-2012")]
+    CnCjj37,
+    /// Basada en la NOM-004-SEDATU-2023 (México), de las vías urbanas.
+    #[serde(rename = "nom-004-sedatu-2023")]
+    MxNom004,
+    /// Basada en el Manual de Proyecto Geométrico de Carreteras de la SCT
+    /// (México, 2018): su tabla de las curvas en intersecciones.
+    #[serde(rename = "sct-2018")]
+    MxSct2018,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -153,7 +164,8 @@ const IT_URBAN: &[(f64, f64)] = &[(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.
 /// del comentario de pago de la Japan Road Association,
 /// «道路構造令の解説と運用» (marzo de 2021). Son valores de comodidad, no de
 /// adherencia, y llanos bajo 40 km/h: a velocidad de maniobra, los más bajos
-/// de Steerline con los de Corea. No cubre sobre 120 km/h ni bajo 20 km/h.
+/// de Steerline, con los de Corea y de China. No cubre sobre 120 km/h ni bajo
+/// 20 km/h.
 const JP_KOZOREI: &[(f64, f64)] = &[
     (20.0, 0.15),
     (30.0, 0.15),
@@ -170,8 +182,8 @@ const JP_KOZOREI: &[(f64, f64)] = &[
 /// tabla 5-1 «설계속도에 따른 횡방향미끄럼마찰계수», por velocidad de
 /// proyecto. Es del comentario, no del reglamento, que solo da los radios que
 /// salen de ella (art. 19). Son valores de comodidad (pp. 224–225), llanos
-/// bajo 50 km/h: a velocidad de maniobra, los más bajos de Steerline con los
-/// de Japón. No cubre sobre 120 km/h ni bajo 20 km/h.
+/// bajo 50 km/h: a velocidad de maniobra, los más bajos de Steerline, con los
+/// de Japón y de China. No cubre sobre 120 km/h ni bajo 20 km/h.
 const KR_GUJO: &[(f64, f64)] = &[
     (20.0, 0.16),
     (30.0, 0.16),
@@ -186,9 +198,55 @@ const KR_GUJO: &[(f64, f64)] = &[
     (120.0, 0.10),
 ];
 
+/// La de la CJJ 37-2012, «城市道路工程设计规范» (China), norma de diseño de
+/// las vías urbanas del Ministerio de Vivienda y Desarrollo Urbano-Rural: en
+/// la explicación de la cláusula 6.2.2 (条文说明), p. 70, la tabla 9
+/// «圆曲线半径计算表», «横向力系数μ» del valor límite del radio mínimo con
+/// peralte (设超高最小半径极限值), por velocidad de proyecto. Llana bajo 50 km/h
+/// y sobre 80 km/h: a velocidad de maniobra, igual a la de Corea. No cubre
+/// sobre 100 km/h ni bajo 20 km/h.
+const CN_CJJ37: &[(f64, f64)] = &[
+    (20.0, 0.16),
+    (30.0, 0.16),
+    (40.0, 0.16),
+    (50.0, 0.16),
+    (60.0, 0.15),
+    (80.0, 0.14),
+    (100.0, 0.14),
+];
+
+/// La de la NOM-004-SEDATU-2023, «Estructura y diseño para vías urbanas.
+/// Especificaciones y aplicación» (México; DOF del 12-04-2024), apartado
+/// 7.5.2: tabla 29 «Velocidad de proyecto y coeficiente de fricción lateral».
+/// No cubre sobre 80 km/h ni bajo 30 km/h.
+const MX_NOM004: &[(f64, f64)] = &[
+    (30.0, 0.280),
+    (40.0, 0.230),
+    (50.0, 0.190),
+    (60.0, 0.165),
+    (70.0, 0.150),
+    (80.0, 0.140),
+];
+
+/// La del Manual de Proyecto Geométrico de Carreteras de la SCT (México),
+/// edición 2018: Tabla VII.11 «Radios mínimos para curvas en
+/// intersecciones», p. 299, fila «Coeficiente de fricción lateral (µ)» por
+/// velocidad de proyecto en el ramal o rampa; la repiten la Tabla VII.32
+/// (p. 345) y la Tabla IX.21 (p. 524). Su nota manda las velocidades de
+/// 70 km/h o más a los valores de camino abierto, los de su Tabla III.3
+/// (p. 107), que son los de AASHTO. No cubre sobre 70 km/h ni bajo 25 km/h.
+const MX_SCT2018: &[(f64, f64)] = &[
+    (25.0, 0.32),
+    (30.0, 0.27),
+    (40.0, 0.23),
+    (50.0, 0.20),
+    (60.0, 0.17),
+    (70.0, 0.15),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 8] = [
+    pub const ALL: [Standard; 11] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -197,6 +255,9 @@ impl Standard {
         Standard::ItUrban,
         Standard::JpKozorei,
         Standard::KrGujo,
+        Standard::CnCjj37,
+        Standard::MxNom004,
+        Standard::MxSct2018,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -210,6 +271,9 @@ impl Standard {
             Standard::ItUrban => IT_URBAN,
             Standard::JpKozorei => JP_KOZOREI,
             Standard::KrGujo => KR_GUJO,
+            Standard::CnCjj37 => CN_CJJ37,
+            Standard::MxNom004 => MX_NOM004,
+            Standard::MxSct2018 => MX_SCT2018,
         }
     }
 
@@ -224,6 +288,9 @@ impl Standard {
             Standard::ItUrban => "dm-2001-urbane",
             Standard::JpKozorei => "kozorei-2021",
             Standard::KrGujo => "gujo-2021",
+            Standard::CnCjj37 => "cjj-37-2012",
+            Standard::MxNom004 => "nom-004-sedatu-2023",
+            Standard::MxSct2018 => "sct-2018",
         }
     }
 

@@ -114,7 +114,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// Cómo se nombra en la lista de Configuración: «MOP (Chile)», «AASHTO
 /// (EE. UU.)», «Norma 3.1-IC (España)», «Sétra 2006, confort (Francia)»,
 /// «DM 2001 extraurbane (Italia)», «DM 2001 urbane (Italia)», «Kozorei
-/// (Japón)» o «Gujo Gyuchik (Corea)».
+/// (Japón)», «Gujo Gyuchik (Corea)», «CJJ 37-2012 (China)»,
+/// «NOM-004-SEDATU-2023 (México)» o «SCT 2018, intersecciones (México)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -125,12 +126,16 @@ pub fn option_name(standard: Standard) -> String {
         Standard::ItUrban => tr!("standard", "it-dm-2001-urbane"),
         Standard::JpKozorei => tr!("standard", "jp-kozorei"),
         Standard::KrGujo => tr!("standard", "kr-gujo"),
+        Standard::CnCjj37 => tr!("standard", "cn-cjj-37"),
+        Standard::MxNom004 => tr!("standard", "mx-nom-004"),
+        Standard::MxSct2018 => tr!("standard", "mx-sct-2018"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
-/// «DM 2001 urbane», «Kozorei» o «Gujo Gyuchik».
+/// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
+/// «NOM-004-SEDATU-2023» o «SCT 2018».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -141,6 +146,9 @@ pub fn short_name(standard: Standard) -> String {
         Standard::ItUrban => tr!("standard", "it-dm-2001-urbane-short"),
         Standard::JpKozorei => tr!("standard", "jp-kozorei-short"),
         Standard::KrGujo => tr!("standard", "kr-gujo-short"),
+        Standard::CnCjj37 => tr!("standard", "cn-cjj-37-short"),
+        Standard::MxNom004 => tr!("standard", "mx-nom-004-short"),
+        Standard::MxSct2018 => tr!("standard", "mx-sct-2018-short"),
     }
 }
 
@@ -278,7 +286,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 8]| {
+        let named = |options: [&str; 11]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -288,8 +296,11 @@ mod tests {
                 "DM 2001 urbane",
                 "Kozorei",
                 "Gujo Gyuchik",
+                "CJJ 37-2012",
+                "NOM-004-SEDATU-2023",
+                "SCT 2018",
             ];
-            std::array::from_fn::<_, 8, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 11, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -302,6 +313,9 @@ mod tests {
                 "DM 2001 urbane (Italia)",
                 "Kozorei (Japón)",
                 "Gujo Gyuchik (Corea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (México)",
+                "SCT 2018, intersecciones (México)",
             ])
         );
         assert_eq!(
@@ -315,6 +329,9 @@ mod tests {
                 "DM 2001 urbane (Italy)",
                 "Kozorei (Japan)",
                 "Gujo Gyuchik (Korea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (Mexico)",
+                "SCT 2018, intersecciones (Mexico)",
             ])
         );
         assert_eq!(
@@ -328,6 +345,9 @@ mod tests {
                 "DM 2001 urbane (Italie)",
                 "Kozorei (Japon)",
                 "Gujo Gyuchik (Corée)",
+                "CJJ 37-2012 (Chine)",
+                "NOM-004-SEDATU-2023 (Mexique)",
+                "SCT 2018, intersecciones (Mexique)",
             ])
         );
         assert_eq!(
@@ -341,6 +361,9 @@ mod tests {
                 "DM 2001 urbane (Italien)",
                 "Kozorei (Japan)",
                 "Gujo Gyuchik (Korea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (Mexiko)",
+                "SCT 2018, intersecciones (Mexiko)",
             ])
         );
         assert_eq!(
@@ -354,6 +377,9 @@ mod tests {
                 "DM 2001 urbane (Italia)",
                 "Kozorei (Giappone)",
                 "Gujo Gyuchik (Corea)",
+                "CJJ 37-2012 (Cina)",
+                "NOM-004-SEDATU-2023 (Messico)",
+                "SCT 2018, intersecciones (Messico)",
             ])
         );
     }

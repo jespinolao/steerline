@@ -1268,6 +1268,12 @@ mod tests {
             (Standard::ItUrban, "Fricción: según la tabla DM 2001 urbane"),
             (Standard::JpKozorei, "Fricción: según la tabla Kozorei"),
             (Standard::KrGujo, "Fricción: según la tabla Gujo Gyuchik"),
+            (Standard::CnCjj37, "Fricción: según la tabla CJJ 37-2012"),
+            (
+                Standard::MxNom004,
+                "Fricción: según la tabla NOM-004-SEDATU-2023",
+            ),
+            (Standard::MxSct2018, "Fricción: según la tabla SCT 2018"),
         ] {
             let settings = SpeedSettings {
                 standard,

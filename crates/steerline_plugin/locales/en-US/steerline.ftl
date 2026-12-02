@@ -187,6 +187,9 @@ standard =
     .it-dm-2001-urbane = DM 2001 urbane (Italy)
     .jp-kozorei = Kozorei (Japan)
     .kr-gujo = Gujo Gyuchik (Korea)
+    .cn-cjj-37 = CJJ 37-2012 (China)
+    .mx-nom-004 = NOM-004-SEDATU-2023 (Mexico)
+    .mx-sct-2018 = SCT 2018, intersecciones (Mexico)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -195,6 +198,9 @@ standard =
     .it-dm-2001-urbane-short = DM 2001 urbane
     .jp-kozorei-short = Kozorei
     .kr-gujo-short = Gujo Gyuchik
+    .cn-cjj-37-short = CJJ 37-2012
+    .mx-nom-004-short = NOM-004-SEDATU-2023
+    .mx-sct-2018-short = SCT 2018
 
 ## STLN BIBLIOTECA: the vehicle library dialog
 
@@ -252,6 +258,7 @@ category =
     .es-3-1-ic = Spain — 3.1-IC
     .jp-kozorei = Japan — Kozorei
     .kr-gujo = Korea — Gujo Gyuchik
+    .cn-jtg-d20 = China — JTG D20
     .car = Commercial — Car / Sedan
     .suv = Commercial — SUV
     .pickup = Commercial — Pickup
@@ -289,6 +296,9 @@ vehicle =
     .aashto-wb-19 = Tractor-semitrailer WB-19 21.03 m (AASHTO)
     .aashto-wb-20 = Tractor-semitrailer WB-20 22.40 m (AASHTO)
     .aashto-wb-20d = Double semitrailer WB-20D 22.04 m (AASHTO)
+    .cn-jtg-d20-bus-articulado = Articulated bus 18.00 m (JTG D20)
+    .cn-jtg-d20-camion = Truck 12.00 m (JTG D20)
+    .cn-jtg-d20-turismo = Passenger car 6.00 m (JTG D20)
     .dg2018-b2 = Two-axle bus B2 13.20 m (DG-2018)
     .dg2018-b3-1 = Three-axle bus B3-1 14.00 m (DG-2018)
     .dg2018-t2s1 = Single semitrailer T2S1 20.50 m (DG-2018)

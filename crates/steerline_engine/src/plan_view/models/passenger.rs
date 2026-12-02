@@ -258,11 +258,12 @@ fn profile(id: &str) -> &'static Profile {
         "ficha-sedan-toyota-camry-2002" => &CAMRY,
         "ficha-suv-toyota-chr-2024" => &CHR,
         "ficha-suv-toyota-highlander-2021" => &HIGHLANDER,
-        // Los turismos de diseño de Japón y de Corea, de 2,0 m de alto, se
-        // modelan con la forma del Land Cruiser (su ficha de forma).
-        "ficha-suv-toyota-land-cruiser-48v-2026" | "jp-kozorei-turismo" | "kr-gujo-turismo" => {
-            &LAND_CRUISER
-        }
+        // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
+        // alto, se modelan con la forma del Land Cruiser (su ficha de forma).
+        "ficha-suv-toyota-land-cruiser-48v-2026"
+        | "jp-kozorei-turismo"
+        | "kr-gujo-turismo"
+        | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579" => &DESIGN_LARGE,
         _ => &DESIGN_CAR,
