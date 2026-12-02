@@ -1,0 +1,71 @@
+# Isuzu Erga 2WG-LV290N5, bus urbano diésel de piso bajo de 2 ejes y batalla
+# 5,3 m, del 主要諸元表 y del 主要図面 de Isuzu Motors. Su radio mínimo de giro
+# es el de la homologación de tipo japonesa, medido en el centro de la huella
+# de la rueda delantera exterior (ver la fuente de max_steer).
+id = "ficha-bus-isuzu-erga-lv290n5"
+name = "Isuzu Erga · 2WG-LV290N5, batalla 5,3 m (Japón)"
+class = "Bus"
+# atan(5.300 / (sqrt(8.3² - 5.300²) - 2.065 / 2)) = 44.704313°
+max_steer = 0.780237455370
+silueta = "bus"
+
+[[units]]
+length = 10.430
+width = 2.485
+height = { metres = 3.105, basis = "published", document = "Isuzu Motors · ERGA (エルガ), «主要諸元表» de los buses de línea diésel (una página, sin fecha impresa)", locator = "p. 1, «●寸法(mm)», 2WG-LV290N5: «車両全高» 3,105 ☆ (valor de diseño de Isuzu)" }
+front_overhang = 2.300
+rear_overhang = 2.830
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.300
+track = 2.065
+tyre_width = 0.275
+
+[units.rear_axle]
+position = 7.600
+track = 1.820
+# Ruedas dobles: el par a ras del costado (ver su fuente).
+tyre_width = 0.665
+
+[[sources]]
+document = "Isuzu Motors · ERGA (エルガ), «主要諸元表» de los buses de línea diésel (una página, sin fecha impresa)"
+locator = "p. 1, «●寸法(mm)», 2WG-LV290N5: «車両全長» 10,430, «車両全幅» 2,485 ☆, «ホイールベース» 5,300 y «トレッド» 前 2,065 / 後 1,820"
+variant = { OtherMarket = "Japón" }
+fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]
+derived = "Valores de la solicitud de homologación de tipo («型式指定申請書の数値»), salvo el ancho, marcado ☆: valor de diseño de Isuzu, dado como referencia («メーカー設計値であり参考数値»)."
+
+[[sources]]
+document = "Isuzu Motors · ERGA (エルガ), «主要図面» de los buses de línea diésel (una página, sin fecha impresa)"
+locator = "p. 1, vista lateral «前乗　ホイールベース:5,300mm»: cadena de cotas «25», «2275», «（軸距）5300», «2740» y «90», «（全長）10430»"
+variant = { OtherMarket = "Japón" }
+fields = ["front_overhang", "rear_overhang"]
+derived = "Voladizo delantero = 0,025 + 2,275 = 2,300 m y trasero = 2,740 + 0,090 = 2,830 m, hasta los extremos de los parachoques: 2,300 + 5,300 + 2,830 = 10,430 m, el largo de la ficha."
+
+[[sources]]
+document = "Isuzu Motors · ERGA (エルガ), «主要諸元表» de los buses de línea diésel (una página, sin fecha impresa)"
+locator = "p. 1, «●シャシ»: «タイヤ（前後共）» 275/70R22.5 148/145J"
+variant = { OtherMarket = "Japón" }
+fields = ["steer_axle.tyre_width"]
+derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
+
+[[sources]]
+document = "Isuzu Motors · ERGA (エルガ), «主要諸元表» y «主要図面» de los buses de línea diésel (una página cada uno, sin fecha impresa)"
+locator = "主要諸元表, p. 1: «車両全幅» 2,485, «トレッド» 後 1,820 y «タイヤ（前後共）» 275/70R22.5 148/145J · 主要図面, p. 1, vista trasera: dos neumáticos a cada lado, «（輪距）1820» entre los centros de los pares"
+variant = { OtherMarket = "Japón" }
+fields = ["rear_axle.tyre_width"]
+derived = "Ruedas dobles 275/70 R 22,5 en el eje trasero, como dibuja la vista trasera del plano. Steerline representa el par por una sola huella en cada lado. Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,485 − 1,820 = 0,665 m, con el borde exterior en el costado de la carrocería."
+
+[[sources]]
+document = "Isuzu Motors · ERGA (エルガ), «主要諸元表» de los buses de línea diésel (una página, sin fecha impresa) · Isuzu Motors · 旋回軌跡図 del LV290N5 (JASO Z 006, 1:100; una página)"
+locator = "主要諸元表, p. 1, «●性能», 2WG-LV290N5: «最小回転半径（ｍ）» 8.3; pie de la tabla: «表中の数値は道路運送車両法による共通構造部(多仕様自動車)型式指定申請書の数値です» · 旋回軌跡図: «最小回転半径 : 8300 (mm)» y «所要道路幅 : 6000 (mm)» · NALTEC, método de ensayo TRIAS 06-001-01, apartados 2.1, 3.1 y 4.3"
+variant = { OtherMarket = "Japón" }
+fields = ["max_steer"]
+derived = "La ficha da el radio mínimo de giro de 8,3 m como valor de la solicitud de homologación de tipo japonesa. Ese ensayo (TRIAS 06-001-01) mide un vehículo de tres o más ruedas a paso lento y con la dirección a tope, en el centro de la huella del neumático que queda más afuera, aquí el delantero exterior, y redondea el radio hacia arriba a la décima de metro: el radio real no pasa de 8,3 m, y la lectura en el centro de la huella es además la que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 8,3 m, L = 5,300 m y t = 2,065 m, la vía delantera de la ficha: δ = atan(5,300 / (6,387488 − 1,0325)) = 44,704313°, que el archivo guarda redondeado hacia abajo. Con él, el centro de la huella de la rueda delantera exterior pasa a 8,3 m del centro de giro, su borde exterior a 8,406 m y la esquina delantera exterior de la planta a 10,064 m. Isuzu no publica un radio de la carrocería ni el giro de las ruedas. Su diagrama de giro da el ancho de calzada que pide un giro de 90°, 6,0 m, y aconseja sumarle cerca de 1 m por los espejos: no es un radio, y no entra en el cálculo."
+
+[[sources]]
+document = "Isuzu Motors · ERGA (エルガ), «主要図面» de los buses de línea diésel (una página, sin fecha impresa)"
+locator = "p. 1: el plano no acota esquinas biseladas"
+variant = { OtherMarket = "Japón" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real."

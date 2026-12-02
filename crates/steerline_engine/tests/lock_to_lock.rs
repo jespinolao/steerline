@@ -26,7 +26,7 @@ fn is_design(v: &Vehicle) -> bool {
 /// mineros, las máquinas sin dato del fabricante, las motos, la bicicleta y
 /// el triciclo, y los que no caben, por su tipo o por su largo, en las
 /// clases de las láminas de Auckland Transport.
-const WITHOUT_A_TIME: [&str; 33] = [
+const WITHOUT_A_TIME: [&str; 40] = [
     "ficha-camion-hino-300-616-tolva-2525",
     "ficha-camion-hino-300-717-tolva",
     "ficha-tracto-hino-ss-2848",
@@ -35,6 +35,15 @@ const WITHOUT_A_TIME: [&str; 33] = [
     "ficha-bus-fuso-rosa-lwb-standard",
     "ficha-bus-marcopolo-paradiso-1800dd",
     "yutong-e9",
+    // Los buses japoneses: todos más cortos que el bus más corto de las
+    // láminas (11,3 m).
+    "ficha-bus-isuzu-erga-lv290n5",
+    "ficha-bus-isuzu-erga-lv290q5",
+    "ficha-bus-isuzu-erga-mio-lr290j6",
+    "ficha-bus-isuzu-erga-ev-lv828l1",
+    "ficha-bus-toyota-sora-yv828la",
+    "ficha-bus-fuso-aero-star-mp38fkfw",
+    "ficha-bus-fuso-aero-star-mp38fmfw",
     "ficha-bomberos-unimog-u5023-varus",
     "ficha-pickup-ford-f150-xl-2024",
     "ficha-pickup-toyota-hilux-hl3",

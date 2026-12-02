@@ -292,7 +292,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 39] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 46] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -302,17 +302,24 @@ const COMMERCIAL_FILES: [(&str, &str); 39] = vehicle_files![
     "ficha-automovil-toyota-yaris-2022.toml",
     "ficha-bicicleta.toml",
     "ficha-bus-bluebus-12.toml",
+    "ficha-bus-fuso-aero-star-mp38fkfw.toml",
+    "ficha-bus-fuso-aero-star-mp38fmfw.toml",
     "ficha-bus-fuso-rosa-lwb-standard.toml",
     "ficha-bus-fuso-rosa-swb-22.toml",
     "ficha-bus-heuliez-gx-337-elec.toml",
     "ficha-bus-heuliez-gx-437-elec.toml",
     "ficha-bus-irizar-ie-bus-12.toml",
     "ficha-bus-irizar-ie-tram-18.toml",
+    "ficha-bus-isuzu-erga-ev-lv828l1.toml",
+    "ficha-bus-isuzu-erga-lv290n5.toml",
+    "ficha-bus-isuzu-erga-lv290q5.toml",
+    "ficha-bus-isuzu-erga-mio-lr290j6.toml",
     "ficha-bus-iveco-urbanway-12-gnc.toml",
     "ficha-bus-iveco-urbanway-18-gnc.toml",
     "ficha-bus-marcopolo-paradiso-1800dd.toml",
     "ficha-bus-mercedes-benz-ecitaro.toml",
     "ficha-bus-mercedes-benz-ecitaro-g.toml",
+    "ficha-bus-toyota-sora-yv828la.toml",
     "ficha-bus-volvo-7900-electric-articulated-18.toml",
     "ficha-camion-hino-300-616-tolva-2525.toml",
     "ficha-camion-hino-300-717-tolva.toml",

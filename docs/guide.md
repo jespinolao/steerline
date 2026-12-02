@@ -413,6 +413,18 @@ Among the buses are ten city buses type-approved in the EU, with the sheets of t
 | `ficha-bus-bluebus-12` | Bluebus 12 m | Bus |
 | `ficha-bus-volvo-7900-electric-articulated-18` | Volvo 7900 Electric Articulated, 18.0 m, articulated | Articulated bus |
 
+There are also seven Japanese city buses, with the documents of Isuzu, Mitsubishi Fuso and Toyota. Their minimum turning radius is the one declared in the Japanese type approval, measured at the center of the contact patch of the outer front tire and rounded up to the tenth of a meter: the reading the library takes by default, and the one that turns widest. Their doors are on the left, since Japan drives on the left. Their sources and what was derived are in [`docs/fuentes-buses-japon.md`](fuentes-buses-japon.md):
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `ficha-bus-isuzu-erga-lv290n5` | Isuzu Erga 2WG-LV290N5, wheelbase 5.3 m | Bus |
+| `ficha-bus-isuzu-erga-lv290q5` | Isuzu Erga 2WG-LV290Q5, wheelbase 6.0 m | Bus |
+| `ficha-bus-isuzu-erga-mio-lr290j6` | Isuzu Erga Mio 2WG-LR290J6 (9 m) | Bus |
+| `ficha-bus-isuzu-erga-ev-lv828l1` | Isuzu Erga EV ZAC-LV828L1, electric | Bus |
+| `ficha-bus-toyota-sora-yv828la` | Toyota SORA ZBC-YV828LA, fuel cell | Bus |
+| `ficha-bus-fuso-aero-star-mp38fkfw` | Mitsubishi Fuso Aero Star 2PG-MP38FKFW, wheelbase 4.995 m | Bus |
+| `ficha-bus-fuso-aero-star-mp38fmfw` | Mitsubishi Fuso Aero Star 2PG-MP38FMFW, wheelbase 5.55 m | Bus |
+
 The sources of the machinery, motorcycles and municipal equipment are in the [dimension, tire and turning sheets](fichas-maquinaria/README.md), and those of the emergency and urban service vehicles, cycles, heavy haulage and port logistics, earthmoving and mining, in their [technical sheets](fichas-flota-integral/README.md).
 
 The vehicles that are missing can be added as custom vehicles (`STLN PROPIO`, or a TOML file in the user folder, which allows several units).

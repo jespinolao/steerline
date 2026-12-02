@@ -1,6 +1,6 @@
 # Vistas en planta de Steerline
 
-La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 87 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
+La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 94 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
 
 La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
 
@@ -14,6 +14,7 @@ Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de 
 - En nueve vehículos de norma (`aashto-bus-12`, `aashto-su-12`, `dg2018-b2`, `dg2018-b3-1`, los tracto-semirremolques `aashto-wb-12`, `aashto-wb-19`, `aashto-wb-20` y `redevu-tracto-semirremolque` y el doble semirremolque `aashto-wb-20d`) y, por 5 mm, en el Toyota RAV4 Hybrid, las ruedas dibujadas quedan por fuera del costado de la carrocería. Así son los datos de cálculo: la vía y el ancho de neumático ponen el borde exterior de la rueda donde se cumplen los radios publicados, y la planta no los acomoda dentro de la carrocería.
 - Un vehículo propio con **chaflán de las esquinas** mayor que 0 se dibuja con su contorno de cálculo achaflanado, en vez del dibujo genérico de su tipo de carrocería; las ruedas y el enganche se dibujan igual.
 - En los vehículos normativos, el dibujo representa la clase de carrocería. En el Mercedes-Benz O 500 U, la carrocería urbana se ilustra sobre las medidas de la ficha del chasis.
+- En los siete buses japoneses, lo que llevan sobre el techo sigue los planos de sus fabricantes: el climatizador de los diésel, con la escotilla delantera de los Isuzu, y, en el Toyota SORA y el Isuzu Erga EV, la cubierta delantera del techo y sus dos equipos de atrás ([fuentes-buses-japon.md](fuentes-buses-japon.md)).
 
 ## Referencias
 

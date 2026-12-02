@@ -1,0 +1,195 @@
+# Isuzu Erga 2WG-LV290N5: ficha de forma del modelo 3D. x en fracciones del
+# largo desde el frente, z en fracciones de la altura total (con el
+# climatizador), t en fracciones del semiancho del contorno en planta y u
+# en fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+vehicles = ["ficha-bus-isuzu-erga-lv290n5"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [238, 239, 240]
+paint_note = "color de catálogo del modelo: blanco con la banda de ventanas negra, de las fotos de Isuzu, en tonos suaves"
+trim = [72, 76, 82]
+glass = [96, 106, 118]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+[profile]
+upper = [
+    [0.0, 0.8567], [0.0072, 0.8728], [0.0158, 0.8857], [0.0288, 0.8953], [0.0527, 0.8953],
+    [0.9473, 0.8953], [0.9712, 0.8921], [0.9885, 0.8792], [1.0, 0.8567],
+]
+lower = [[0.0, 0.1146], [0.04, 0.0966], [0.95, 0.0966], [1.0, 0.1166]]
+shoulder = [[0.0, 0.34], [1.0, 0.34]]
+belt = [[0.0, 0.4026], [1.0, 0.4026]]
+rail = [[0.0, 0.8318], [0.02, 0.8438], [0.98, 0.8438], [1.0, 0.8378]]
+
+[plan]
+belt = [[0.0, 1.0], [1.0, 1.0]]
+rail = [[0.0, 0.99], [1.0, 0.99]]
+
+[section]
+rocker = 0.985
+tuck = 0.012
+lower_inset = 0.0
+shoulder_crease = false
+crown = 2.0
+arch = 1.12
+arch_lip = 0.03
+
+[shell]
+roof_radius = 0.12
+belt_line = false
+rail_line = false
+roof_line = true
+
+[wheels]
+rim = "acero"
+spokes = 8
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.002
+z = 0.5636
+length = 0.010
+height = 0.1353
+color = "trim"
+width = 0.07
+arm = [[0.0163, 0.93, 0.8599], [0.0077, 0.955, 0.8659], [0.0058, 0.965, 0.7633], [0.0067, 0.968, 0.6989]]
+
+# Techo: escotilla delantera y climatizador.
+[[pods]]
+name = "escotilla delantera"
+x = [0.0719, 0.1361]
+width = 0.34
+top = 0.9211
+round = 0.08
+edge = 0.04
+
+# Climatizador de dos cuerpos, con sus rejillas.
+[[pods]]
+name = "climatizador"
+x = [0.187, 0.4775]
+width = 0.8
+top = 1.0
+round = 0.25
+edge = 0.1
+vents = [[0.2205, 0.278], [0.3164, 0.3739]]
+seams = [0.2876]
+
+# Banda de ventanas de vidrio oscuro con sus pilares, de la cintura al
+# borde del techo.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.1457, 0.2848, 0.3816, 0.5005, 0.6136, 0.7881, 0.9453]
+side = [[0.0134, 0.4006], [0.9866, 0.4006], [0.9866, 0.8478], [0.0134, 0.8478]]
+
+# Frente: contorno oscuro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros en las esquinas bajas.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.0125]
+sharp = true
+front = [[-0.1, 0.286], [1.1, 0.286], [1.1, 0.8458], [-0.1, 0.8458]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.306], [0.84, 0.306], [0.88, 0.336], [0.88, 0.7729], [-0.1, 0.7729]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.789], [0.62, 0.789], [0.62, 0.8374], [-0.1, 0.8374]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.0115]
+frame = 0.012
+splits = [0.74, -0.74]
+front = [[0.62, 0.1771], [0.8, 0.1771], [1.05, 0.1811], [1.05, 0.2319], [0.8, 0.2319], [0.64, 0.2259]]
+
+# Puertas a la izquierda (en Japón se circula por la izquierda): la
+# delantera, plegable de dos hojas, delante del eje, y la central,
+# corrediza, entre los ejes, de marco oscuro con vidrios grandes.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.0882]
+side = [[0.0364, 0.0926], [0.14, 0.0926], [0.14, 0.7955], [0.0364, 0.7955]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.0882]
+side = [[0.0403, 0.2254], [0.1361, 0.2254], [0.1361, 0.7665], [0.0403, 0.7665]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "left"
+sharp = true
+side = [[0.5005, 0.0926], [0.6136, 0.0926], [0.6136, 0.7955], [0.5005, 0.7955]]
+
+[[regions]]
+name = "vidrio de la puerta central"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+side = [[0.5062, 0.2254], [0.6079, 0.2254], [0.6079, 0.7665], [0.5062, 0.7665]]
+
+# Cola: luneta alta, tapa del motor y pilotos verticales en las esquinas.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.05
+frame = 0.02
+rear = [[-0.1, 0.6602], [0.58, 0.6602], [0.62, 0.6902], [0.62, 0.8116], [-0.1, 0.8116]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.1997], [0.66, 0.1997], [0.68, 0.2197], [0.68, 0.5475], [-0.1, 0.5475]]
+
+# Rejilla del compartimento trasero, a la izquierda tras el eje.
+[[regions]]
+name = "rejilla trasera izquierda"
+color = "trim"
+sides = "left"
+sharp = true
+stripes = 4
+side = [[0.8945, 0.2319], [0.9348, 0.2319], [0.9348, 0.3156], [0.8945, 0.3156]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.9904, 1.0]
+stripes = 3
+rear = [[0.84, 0.1997], [1.05, 0.1997], [1.05, 0.3382], [0.84, 0.3382]]
