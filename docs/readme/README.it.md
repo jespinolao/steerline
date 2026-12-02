@@ -25,12 +25,12 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 
 ## Punti di forza
 
-- **Circa 100 veicoli**: veicoli di progetto delle norme pubblicate (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC spagnola) e veicoli di serie, autobus, autocarri e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
+- **Circa 110 veicoli**: veicoli di progetto delle norme pubblicate (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC spagnola, il 道路構造令 giapponese (Kozorei) e il 도로구조규칙 coreano (Gujo Gyuchik)) e veicoli di serie, autobus, autocarri e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
 - **Ogni misura ha la sua fonte**: ogni valore indica il documento da cui proviene.
 - **Rimorchi e veicoli articolati**: autoarticolati, doppi semirimorchi e autosnodati, con le posizioni oltre il limite di articolazione disegnate in rosso.
 - **Sterzo posteriore e articolazione**: ruote posteriori sterzanti in controfase, sterzo sul solo asse posteriore (carrelli elevatori, reach stacker), pale e dumper ad articolazione centrale, motolivellatrici che sterzano le ruote anteriori e articolano il telaio, e sterzo a slittamento.
 - **Modalità di guida**: libera, ad arco di raggio fisso e rettilinea, in marcia avanti o in retromarcia, più svolte tipo e svolte agli incroci.
-- **Simulazione e profilo di velocità**: si simula una traiettoria a una data velocità, con un tempo del volante da battuta a battuta, una pendenza trasversale e un'aderenza trasversale, e si disegna la velocità operativa lungo la traiettoria. L'aderenza trasversale viene da una tabella scelta per ogni disegno, basata sul Manual de Carreteras del MOP (Cile), su A Policy on Geometric Design of Highways and Streets dell'AASHTO, 2018 (USA), sulla Norma 3.1-IC (Spagna), sul DM 5 novembre 2001 (Italia) o, ricavata dai suoi raggi minimi, sul Sétra 2006 (Francia).
+- **Simulazione e profilo di velocità**: si simula una traiettoria a una data velocità, con un tempo del volante da battuta a battuta, una pendenza trasversale e un'aderenza trasversale, e si disegna la velocità operativa lungo la traiettoria. L'aderenza trasversale viene da una tabella scelta per ogni disegno, basata sul Manual de Carreteras del MOP (Cile), su A Policy on Geometric Design of Highways and Streets dell'AASHTO, 2018 (USA), sulla Norma 3.1-IC (Spagna), sul DM 5 novembre 2001 (Italia), sui commenti al 道路構造令 (Kozorei, Giappone) e al 도로구조규칙 (Gujo Gyuchik, Corea) o, ricavata dai suoi raggi minimi, sul Sétra 2006 (Francia).
 - **Pianta, vista laterale e 3D**: una scheda tecnica del veicolo con la sua pianta, la vista laterale e le quote, e modelli 3D lungo la traiettoria.
 - **Unità per disegno**: quelle del disegno, o scelte per esso tra le unità che offre OCS (millimetri, centimetri, metri, chilometri, pollici, piedi, miglia e iarde).
 

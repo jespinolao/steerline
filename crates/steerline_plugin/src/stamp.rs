@@ -1153,11 +1153,39 @@ mod tests {
         }
     }
 
-    /// Si un carácter se dibuja con las fuentes de dibujo: las letras latinas,
-    /// con sus diacríticos, y la puntuación común. Esas fuentes pueden no
-    /// tener los glifos CJK, que se verían como cuadros (AGENTS.md, «Vehicle
-    /// data», «Sources»).
-    fn latin(c: char) -> bool {
+    /// Las letras con diacríticos que usan los cinco catálogos, en minúscula:
+    /// solo las de la escritura latina.
+    fn catalog_letters() -> std::collections::BTreeSet<char> {
+        let locales = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("locales");
+        let mut letters = std::collections::BTreeSet::new();
+        for entry in std::fs::read_dir(&locales).unwrap() {
+            let dir = entry.unwrap().path();
+            if !dir.is_dir() {
+                continue;
+            }
+            let text = std::fs::read_to_string(dir.join("steerline.ftl")).unwrap();
+            letters.extend(
+                text.chars()
+                    .filter(|&c| {
+                        c.is_alphabetic()
+                            && matches!(c, '\u{c0}'..='\u{24f}' | '\u{1e00}'..='\u{1eff}')
+                    })
+                    .flat_map(char::to_lowercase),
+            );
+        }
+        letters
+    }
+
+    /// Si un carácter se dibuja con las fuentes de dibujo: el latín básico,
+    /// las letras con diacríticos que ya usan los catálogos (`letters`), los
+    /// ordinales «ª» y «º» y la puntuación común. Esas fuentes pueden no
+    /// tener los glifos CJK, que se verían como cuadros, ni letras que ningún
+    /// catálogo usa, como la «ō» de una transcripción con macrones (AGENTS.md,
+    /// «Vehicle data», «Sources»).
+    fn latin(c: char, letters: &std::collections::BTreeSet<char>) -> bool {
+        if c.is_alphabetic() && !c.is_ascii() && !matches!(c, 'ª' | 'º') {
+            return c.to_lowercase().all(|l| letters.contains(&l));
+        }
         matches!(
             c,
             ' '..='~'
@@ -1171,15 +1199,16 @@ mod tests {
     }
 
     /// Ningún texto que se dibuja de un vehículo de la biblioteca lleva letras
-    /// fuera de la escritura latina, en ningún idioma: las líneas de la ficha
-    /// (su nombre, su primera fuente y la tabla de fricción de cada norma),
-    /// su categoría, los nombres de las normas y la línea de fricción del
-    /// perfil.
+    /// fuera de la escritura latina, ni letras con diacríticos que no usen ya
+    /// los catálogos, en ningún idioma: las líneas de la ficha (su nombre, su
+    /// primera fuente y la tabla de fricción de cada norma), su categoría, los
+    /// nombres de las normas y la línea de fricción del perfil.
     #[test]
     fn drawn_texts_use_latin_script() {
         use crate::i18n::{speaking, Language};
         use steerline_engine::side_friction::Standard;
         let vehicles = library::builtin();
+        let letters = catalog_letters();
         for language in Language::ALL {
             let tag = language.tag();
             let failures: Vec<String> = speaking(language, || {
@@ -1215,7 +1244,7 @@ mod tests {
                 }
                 drawn
                     .into_iter()
-                    .filter(|(_, text)| !text.chars().all(latin))
+                    .filter(|(_, text)| !text.chars().all(|c| latin(c, &letters)))
                     .map(|(id, text)| format!("{tag} {id}: «{text}»"))
                     .collect()
             });

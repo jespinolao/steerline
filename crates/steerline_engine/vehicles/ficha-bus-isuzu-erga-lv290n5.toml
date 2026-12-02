@@ -29,7 +29,7 @@ track = 1.820
 tyre_width = 0.665
 
 [[sources]]
-document = "Isuzu Motors · Erga, hoja de especificaciones principales (Shuyō shogen-hyō) de los buses de línea diésel 2WG-LV290N5 y 2WG-LV290Q5 (una página, sin fecha impresa)"
+document = "Isuzu Motors · Erga, hoja de especificaciones principales (Shuyo shogen-hyo) de los buses de línea diésel 2WG-LV290N5 y 2WG-LV290Q5 (una página, sin fecha impresa)"
 locator = "«主要諸元表» de la ERGA (エルガ), p. 1, «●寸法(mm)», 2WG-LV290N5: «車両全長» 10,430, «車両全幅» 2,485 ☆, «ホイールベース» 5,300 y «トレッド» 前 2,065 / 後 1,820"
 variant = { OtherMarket = "Japón" }
 fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]

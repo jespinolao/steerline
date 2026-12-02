@@ -29,7 +29,7 @@ track = 1.695
 tyre_width = 0.605
 
 [[sources]]
-document = "Isuzu Motors · Erga Mio, hoja de especificaciones principales (Shuyō shogen-hyō) de los buses de línea 2WG-LR290J6 (una página, sin fecha impresa)"
+document = "Isuzu Motors · Erga Mio, hoja de especificaciones principales (Shuyo shogen-hyo) de los buses de línea 2WG-LR290J6 (una página, sin fecha impresa)"
 locator = "«主要諸元表» de la ERGA mio (エルガミオ), p. 1, «●寸法(mm)», 2WG-LR290J6: «車両全長» 8,990, «車両全幅» 2,300 ☆, «ホイールベース» 4,400 y «トレッド» 前 1,945 / 後 1,695"
 variant = { OtherMarket = "Japón" }
 fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]
