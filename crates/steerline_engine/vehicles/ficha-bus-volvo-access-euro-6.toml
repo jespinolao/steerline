@@ -1,0 +1,67 @@
+# Volvo Access Euro 6, bus urbano diésel de entrada baja y 2 ejes, de la ficha
+# técnica de Volvo Buses México. La ficha da dos radios de giro: el de la
+# llanta delantera, que no dice en qué punto del neumático se mide, y el de la
+# defensa. Leído en el centro de la huella de la rueda delantera exterior, el
+# de la llanta da el ángulo menor y manda (ver la fuente de max_steer).
+id = "ficha-bus-volvo-access-euro-6"
+name = "Volvo Access Euro 6 (México)"
+class = "Bus"
+# Radio de la llanta, en el centro de la huella, con la vía más angosta
+# razonable: atan(6.06 / (sqrt(9.0² - 6.06²) - 2.079 / 2)) = 47.185°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.823535
+silueta = "bus"
+
+[[units]]
+length = 12.500
+width = 2.500
+height = { metres = 3.25, basis = "published", document = "Volvo Buses México · ficha técnica «Volvo Access Euro 6» (archivo «Access Euro 6 2024», sin fecha impresa)", locator = "p. 1, «Dimensiones Generales»: «Alto total (mm)» 3,250 (cota C)" }
+front_overhang = 2.950
+rear_overhang = 3.490
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.950
+track = 2.205
+tyre_width = 0.295
+
+[units.rear_axle]
+position = 9.010
+track = 1.820
+# Ruedas dobles: el par del O 500 U, con los neumáticos de este bus, a ras
+# del costado (ver su fuente).
+tyre_width = 0.680
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Access Euro 6» (archivo «Access Euro 6 2024», sin fecha impresa)"
+locator = "p. 1, «Dimensiones Generales»: «Largo Total (mm)» 12,500 (cota A), «Ancho Total (mm)» 2,500 (B), «Distancia entre ejes (mm)» 6,060 (D), «Volado delantero (mm)» 2,950 (G) y «Volado trasero (mm)» 3,490 (H); la ficha separa los miles con coma"
+variant = { OtherMarket = "México" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Access Euro 6» (archivo «Access Euro 6 2024», sin fecha impresa)"
+locator = "p. 1, «Dimensiones Generales»: «Datos incluidos en la tabla considerando llanta» 295/ 80 R22.5”; «Transmisión y ejes»: «Eje delantero» «Rígido»; p. 2, «Llantas y Rines»: «Llantas 295/80 R22.5”»; la ficha no publica las vías"
+variant = { OtherMarket = "México" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumático 295/80 R22,5: 0,295 m de sección nominal. La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,50 − 0,295 = 2,205 m"
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Access Euro 6» (archivo «Access Euro 6 2024», sin fecha impresa) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Access, p. 1: la vista trasera dibuja ruedas dobles en el eje trasero; «Eje trasero» «RS 1228C»; p. 2, «Llantas y Rines»: «Llantas 295/80 R22.5”»; la ficha no publica la vía trasera · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "México" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "El eje trasero lleva ruedas dobles, como dibuja la vista trasera de la ficha, y la ficha no publica su vía. El par se toma del O 500 U de la biblioteca, cuya ficha acota su par de ruedas dobles de 275 mm de sección: 2,464 − 1,824 = 0,640 m de ancho, dos neumáticos de 0,275 m con 0,090 m entre ellos. Con los neumáticos de 295 mm de este bus, el par mide 2 × 0,295 + 0,090 = 0,680 m, con su borde exterior en el costado de la carrocería, el lado seguro: vía trasera = 2,50 − 0,68 = 1,820 m"
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Access Euro 6» (archivo «Access Euro 6 2024», sin fecha impresa) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Access, p. 1, «Dimensiones Generales»: «Radio de giro (exterior, llanta delantera) (mm)» 9,000 y «Radio de giro (exterior, defensa) (mm)» 11,000; «Transmisión y ejes»: «Eje delantero» «Rígido», sin ángulo de giro · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "México" }
+fields = ["max_steer"]
+derived = "La ficha da dos radios de giro: el de la llanta delantera exterior, 9,0 m, que no dice en qué punto del neumático se mide, y el de la defensa, 11,0 m, el que barre la carrocería, como un radio entre paredes. Con L = 6,06 m, a = 2,95 m (voladizo delantero) y w = 2,50 m, las dos lecturas dan: la de la llanta, en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, con la vía más angosta razonable, la del O 500 U a la misma distancia del costado (2,50 − (2,515 − 2,094) = 2,079 m): el eje trasero gira con radio √(9,0² − L²) − 2,079 / 2 = 5,6146 m y δ = atan(L / 5,6146) = 47,185°; la de la defensa, con la esquina viva sobre 11,0 m: √(11,0² − (L + a)²) − w / 2 = 5,0603 m y δ = 50,137°. Manda la llanta, el ángulo menor, que el archivo guarda redondeado hacia abajo. La ficha no tiene planta ni otra cifra que dé el radio de las esquinas delanteras: se conserva la esquina viva (ρ = 0). Un frente redondeado pasa por dentro de esa esquina, y con él la defensa daría un ángulo menor: 49,384° con ρ = 0,20 m y 48,652° con ρ = 0,40 m, los dos mayores que el de la llanta, que sigue mandando mientras ρ no pase de 0,81 m: con esos frentes, el ángulo real no sale menor que el del archivo. Con la vía del archivo (2,205 m), el centro de la huella de la rueda delantera exterior pasa a 9,047 m, 4,7 cm por fuera del radio publicado, y la esquina delantera exterior, a 11,327 m, por fuera del radio de la defensa. La ficha llama «Rígido» al eje delantero y no da su ángulo de giro: el giro no se limita. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Access Euro 6» (archivo «Access Euro 6 2024», sin fecha impresa)"
+locator = "pp. 1 y 2: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "México" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

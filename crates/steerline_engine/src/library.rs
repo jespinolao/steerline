@@ -324,7 +324,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 58] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 61] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -346,6 +346,7 @@ const COMMERCIAL_FILES: [(&str, &str); 58] = vehicle_files![
     "ficha-bus-heuliez-gx-337-elec.toml",
     "ficha-bus-heuliez-gx-437-elec.toml",
     "ficha-bus-irizar-ie-bus-12.toml",
+    "ficha-bus-irizar-ie-tram-12.toml",
     "ficha-bus-irizar-ie-tram-18.toml",
     "ficha-bus-isuzu-erga-ev-lv828l1.toml",
     "ficha-bus-isuzu-erga-lv290n5.toml",
@@ -363,6 +364,8 @@ const COMMERCIAL_FILES: [(&str, &str); 58] = vehicle_files![
     "ficha-bus-mercedes-benz-ecitaro-g.toml",
     "ficha-bus-toyota-sora-yv828la.toml",
     "ficha-bus-volvo-7900-electric-articulated-18.toml",
+    "ficha-bus-volvo-access-euro-6.toml",
+    "ficha-bus-volvo-procity-euro-6.toml",
     "ficha-bus-wrightbus-new-routemaster.toml",
     "ficha-bus-wrightbus-streetdeck-106.toml",
     "ficha-camion-hino-300-616-tolva-2525.toml",
