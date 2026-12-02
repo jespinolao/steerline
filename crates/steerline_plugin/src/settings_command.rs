@@ -479,7 +479,10 @@ mod tests {
                 "DM 2001 extraurbane (Italia)",
                 "DM 2001 urbane (Italia)",
                 "Kozorei (Japón)",
-                "Gujo Gyuchik (Corea)"
+                "Gujo Gyuchik (Corea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (México)",
+                "SCT 2018, intersecciones (México)"
             ]
         );
         assert_eq!(index, 0);

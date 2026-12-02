@@ -24,6 +24,7 @@ pub enum Category {
     Es31ic,
     JpKozorei,
     KrGujo,
+    CnJtgD20,
     Car,
     Suv,
     Pickup,
@@ -44,7 +45,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 26] = [
+const CATEGORIES: [Category; 27] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -53,6 +54,7 @@ const CATEGORIES: [Category; 26] = [
     Category::Es31ic,
     Category::JpKozorei,
     Category::KrGujo,
+    Category::CnJtgD20,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -85,6 +87,7 @@ impl Category {
             Category::Es31ic => tr!("category", "es-3-1-ic"),
             Category::JpKozorei => tr!("category", "jp-kozorei"),
             Category::KrGujo => tr!("category", "kr-gujo"),
+            Category::CnJtgD20 => tr!("category", "cn-jtg-d20"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -139,6 +142,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::JpKozorei
     } else if v.id.starts_with("kr-gujo-") {
         Category::KrGujo
+    } else if v.id.starts_with("cn-jtg-d20-") {
+        Category::CnJtgD20
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -234,6 +239,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Es31ic => " (3.1-IC)",
         Category::JpKozorei => " (Kozorei)",
         Category::KrGujo => " (Gujo Gyuchik)",
+        Category::CnJtgD20 => " (JTG D20)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1014,7 +1020,9 @@ mod tests {
         // Dos vehículos de diseño del mismo nombre: los distingue su norma.
         assert_eq!(label("jp-kozorei-turismo"), "Turismo 4,70 m (Kozorei)");
         assert_eq!(label("kr-gujo-turismo"), "Turismo 4,70 m (Gujo Gyuchik)");
-        assert_eq!(label("jp-kozorei-camion"), "Camión 12,00 m");
+        assert_eq!(label("jp-kozorei-camion"), "Camión 12,00 m (Kozorei)");
+        assert_eq!(label("cn-jtg-d20-camion"), "Camión 12,00 m (JTG D20)");
+        assert_eq!(label("cn-jtg-d20-turismo"), "Turismo 6,00 m");
     }
 
     /// En inglés, la biblioteca muestra las categorías, el nombre, la variante
@@ -1036,6 +1044,7 @@ mod tests {
             assert!(categories.contains(&"Spain — 3.1-IC".to_string()));
             assert!(categories.contains(&"Japan — Kozorei".to_string()));
             assert!(categories.contains(&"Korea — Gujo Gyuchik".to_string()));
+            assert!(categories.contains(&"China — JTG D20".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1334,6 +1343,7 @@ mod tests {
             "es31ic-mio",
             "jp-kozorei-mio",
             "kr-gujo-mio",
+            "cn-jtg-d20-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

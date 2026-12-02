@@ -1,0 +1,14 @@
+# Camión 12,00 m (JTG D20): ficha de forma del modelo 3D. Vehículo de
+# diseño: la forma del camión de 2 ejes de REDEVU, de cabina avanzada con
+# furgón, a las medidas de su archivo. Cambian los colores.
+base = "redevu-camion-2-ejes"
+vehicles = ["cn-jtg-d20-camion"]
+style = "furgon"
+
+[colors]
+paint = [204, 196, 222]
+paint_note = "color de catálogo: lavanda claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [226, 226, 222]
+cargo_note = "furgón gris muy claro (vehículo de diseño, sin catálogo)"

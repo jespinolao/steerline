@@ -31,9 +31,11 @@ use steerline_engine::Vehicle;
 /// (`Standard::FrSetra2006`), que el formato 16 no conoce; el 18, las tablas
 /// de Italia, de Japón y de Corea (`Standard::ItExtraurban`,
 /// `Standard::ItUrban`, `Standard::JpKozorei` y `Standard::KrGujo`), que el
-/// formato 17 no conoce. Un Steerline anterior rechaza un formato más nuevo
-/// en vez de dejar caer esos campos o de tomar el registro por dañado.
-pub const FORMAT_VERSION: u32 = 18;
+/// formato 17 no conoce; el 19, las tablas de China y de México
+/// (`Standard::CnCjj37`, `Standard::MxNom004` y `Standard::MxSct2018`), que
+/// el formato 18 no conoce. Un Steerline anterior rechaza un formato más
+/// nuevo en vez de dejar caer esos campos o de tomar el registro por dañado.
+pub const FORMAT_VERSION: u32 = 19;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
 /// si no hay una por unidad de `vehicle` o alguna no es un número.
@@ -897,7 +899,7 @@ mod tests {
             (Click { x: 5.0, y: 3.0 }, free),
             (Click { x: 9.0, y: 3.0 }, table),
         ]);
-        assert_eq!(FORMAT_VERSION, 18);
+        assert_eq!(FORMAT_VERSION, 19);
         let back = decode(&encode(&t)).unwrap();
         assert_eq!(back, t);
         assert_eq!(back.steering, vec![Steering::Arc, free, table]);
@@ -934,7 +936,7 @@ mod tests {
 
     #[test]
     fn format_6_round_trips_a_fixed_arc_and_format_5_opens_unchanged() {
-        assert_eq!(FORMAT_VERSION, 18);
+        assert_eq!(FORMAT_VERSION, 19);
         let old = decode(&[XRecordEntry::string(TEXT_CODE, FORMAT_5_JSON)]).unwrap();
         assert_eq!(old.version, 5);
         assert_eq!(old.clicks.len(), 3);
@@ -1106,6 +1108,52 @@ mod tests {
         }
     }
 
+    /// Las tablas de China y de México llegaron con el formato 19: un registro
+    /// que guarda una, en la simulación o en el perfil, dice 19 o más, que un
+    /// Steerline del formato 18 (la versión 1.0.2) rechaza como más nuevo, en
+    /// vez de tomar por dañada la norma que no conoce.
+    #[test]
+    fn the_tables_of_china_and_mexico_are_written_as_format_19() {
+        use steerline_engine::side_friction::Standard;
+        const _: () = assert!(FORMAT_VERSION >= 19);
+        for (standard, id) in [
+            (Standard::CnCjj37, "cjj-37-2012"),
+            (Standard::MxNom004, "nom-004-sedatu-2023"),
+            (Standard::MxSct2018, "sct-2018"),
+        ] {
+            let mut t = trajectory("T-33", 2);
+            t.simulation = Some(FreeSteer {
+                speed_kmh: 30.0,
+                standard,
+                ..FreeSteer::default()
+            });
+            t.profile = Some(Profile {
+                settings: steerline_engine::speed::SpeedSettings {
+                    standard,
+                    ..steerline_engine::speed::SpeedSettings::default()
+                },
+                marks_every: 10.0,
+                at: Click { x: 0.0, y: 0.0 },
+            });
+            let entries = encode(&t);
+            let json: String = entries
+                .iter()
+                .map(|e| match &e.value {
+                    XRecordValue::String(s) => s.as_str(),
+                    other => panic!("{other:?}"),
+                })
+                .collect();
+            let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+            assert_eq!(value["version"], u64::from(FORMAT_VERSION));
+            assert_eq!(value["simulation"]["standard"], id);
+            assert_eq!(value["profile"]["settings"]["standard"], id);
+            let back = decode(&entries).unwrap();
+            assert_eq!(back, t);
+            assert_eq!(back.simulation.unwrap().standard, standard);
+            assert_eq!(back.profile.unwrap().settings.standard, standard);
+        }
+    }
+
     #[test]
     fn the_simulation_options_round_trip_and_old_records_open_with_the_defaults() {
         let mut t = trajectory("T-23", 2);
@@ -1216,7 +1264,7 @@ mod tests {
 
     #[test]
     fn format_7_round_trips_a_geometric_click_and_old_free_clicks_solve_as_before() {
-        assert_eq!(FORMAT_VERSION, 18);
+        assert_eq!(FORMAT_VERSION, 19);
         let mut t = trajectory("T-19", 0);
         let geo = Steering::Geometric { radius: None };
         let fixed = Steering::Geometric { radius: Some(8.0) };
@@ -1279,7 +1327,7 @@ mod tests {
         );
         assert!(matches!(older.steering[1], Steering::Free(f) if f.friction == Some(0.15)));
 
-        assert_eq!(FORMAT_VERSION, 18);
+        assert_eq!(FORMAT_VERSION, 19);
         let mut t = trajectory("T-15", 2);
         t.stamp = Some(Click { x: 3.25, y: -8.5 });
         t.template = Some(Template {
@@ -2561,7 +2609,7 @@ mod tests {
     /// seguido) se guardan desde el formato 13 y se leen igual.
     #[test]
     fn format_13_round_trips_the_new_libre_clicks() {
-        assert_eq!(FORMAT_VERSION, 18);
+        assert_eq!(FORMAT_VERSION, 19);
         let mut t = trajectory("T-27", 0);
         t.set_steps(vec![
             (
@@ -2857,7 +2905,7 @@ mod tests {
     #[test]
     fn format_14_round_trips_the_grader_with_its_frame_articulation() {
         use steerline_engine::RearSteering;
-        assert_eq!(FORMAT_VERSION, 18);
+        assert_eq!(FORMAT_VERSION, 19);
         let mut t = trajectory("T-30", 2);
         t.vehicle = grader();
         assert!(matches!(

@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令 y 도로구조규칙)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙 y JTG D20)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -388,9 +388,68 @@ El comentario agrega tres vehículos sin rango de ley, todos de 2,5 m de ancho y
 - en el **굴절버스**, el modelo del sobreancho pone la articulación 3,65 m detrás del eje delantero y 2,95 m delante del eje medio, que la figura 1-6 dibuja en la sección trasera: la sección delantera tendría un solo eje, mientras los articulados de la biblioteca llevan dos en ella, con la articulación detrás del medio; hay que aclararlo antes de modelarlo;
 - en el **풀트레일러**, la distancia «as» de 2,8 m se define del enganche al eje trasero del remolque, pero sus cotas solo suman los 19,0 m si llega a su eje delantero.
 
+## Vehículos de diseño de China (JTG D20)
+
+Recopilado el 2026-12-02. Fuentes, leídas en sus textos oficiales:
+- Ministerio de Transporte de China, 公路路线设计规范 (JTG D20-2017; anuncio n.º 38, de 28-09-2017, vigente desde el 1-01-2018), la norma de trazado de carreteras, en su edición china:
+  - tabla 2.1.3 «设计车辆外廓尺寸» (pp. 3–4): los cinco vehículos de diseño, con su largo, ancho y alto totales, sus voladizos y su 轴距;
+  - explicaciones de las cláusulas (条文说明), 10.4.1, figuras 10-5 a 10-9 (pp. 167 a 171): el giro mínimo de cada uno, a velocidad de maniobra (5–15 km/h), con cuatro radios y dos ángulos;
+  - 条文说明, 10.4.2 (p. 172): los giros de los cruces a nivel se diseñan con la trayectoria del 载重汽车, y la del 铰接列车 solo sirve para comprobar, donde haga falta, el sobreancho y el espacio libre de giro;
+- Ministerio de Vivienda y Desarrollo Urbano-Rural de China, 城市道路工程设计规范 (CJJ 37-2012, vigente desde el 1-05-2012), la norma de las vías urbanas: 3.3.1, tabla 3.3.1 «机动车设计车辆及其外廓尺寸» (p. 5) y sus notas 1 a 6, que definen cada cota, y el comentario 3.3.1. Sus tres vehículos tienen las cotas de tres de la JTG D20: su 小客车, su 大型车 (el 载重汽车) y su 铰接车 (el 铰接客车). El comentario llama al 大型车 «大型普通客车» o «重型普通货车»: el mismo vehículo de 12 m representa al bus grande y al camión pesado.
+
+Las carreteras troncales (干线公路) y las colectoras principales (主要集散公路) deben admitir todos los vehículos de diseño; las colectoras secundarias (次要集散公路), el 小客车, el 载重汽车 y el 大型客车, y las locales (支线公路), el 小客车 y el 大型客车 (JTG D20, 2.1.3).
+
+La edición inglesa oficial de la JTG D20, *Specifications for Highway Geometric Design*, sirve para localizar, no para citar. Los recuadros de sus figuras 10-8 y 10-9 repiten los ángulos de la 10-7 (31,7° y 31,6°), donde los rótulos chinos de los mismos dibujos dicen 38,3° y 37,8° en el bus articulado y 22,0° en el tracto con semirremolque; el de su figura 10-6 da 31,6° al giro de 180° del camión, donde el rótulo chino dice 31,5°. Se cita la edición china.
+
+Los rótulos de las figuras nombran cada radio: Rc, el «车轴中心转弯半径», del centro del eje, cuya flecha acaba en la línea del eje delantero; Rw, el «车外轮转弯半径», de la rueda exterior; Rn, el «车内轮转弯半径», de la rueda interior, y Rmax, el «车身最外侧转弯半径», del punto más exterior de la carrocería. Cada figura da además el ángulo máximo de dirección, «车最大转向角», y el que usa en el giro de 180° que dibuja.
+
+| Id | Vehículo | Ancho | Largo | Vol. del. | Entre ejes | Vol. tras. | Ángulo | Rc | Rw | Rn | Rmax | Altura |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `cn-jtg-d20-turismo` | Turismo (小客车), figura 10-5 | 1,8 | 6 | 0,8 | 3,8 | 1,4 | 31,4° | 7,29 | 8,07 | 5,33 | 8,44 | 2 |
+| `cn-jtg-d20-camion` | Camión (载重汽车; el 大型车 de la CJJ 37), figura 10-6 | 2,5 | 12 | 1,5 | 6,5 | 4 | 31,6° | 12,40 | 13,59 | 9,32 | 14,18 | 4 |
+| `cn-jtg-d20-bus-articulado` | Bus articulado (铰接客车; el 铰接车 de la CJJ 37), figura 10-8 | 2,5; 2,55 en la figura | 18 | 1,7 | 5,8 + 6,7 | 3,8 | 38,3° | 9,36 | 10,52 | 4,80 | 11,27 | 4 |
+
+Medidas en metros, como las da la tabla 2.1.3; la CJJ 37 da las mismas, con las alturas escritas 2,0 y 4,0. En el bus articulado, el 轴距 va del eje delantero al medio y del medio al trasero (nota 5 de la tabla 3.3.1), y la figura 10-8 parte el segundo en la articulación: 1,7 + 5,8 + 1,9 + 4,8 + 3,8 = 18 m.
+
+**Nombres en letras latinas,** por la misma razón que los de Japón y Corea: sus nombres terminan en «(JTG D20)», el código de la norma, la categoría es «China — JTG D20», y la primera fuente nombra la norma en pinyin («JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras»), con el título chino al comienzo de su `locator`. La CJJ 37 se cita igual («CJJ 37-2012, Chengshi Daolu Gongcheng Sheji Guifan, norma de diseño de las vías urbanas»).
+
+### Lo que la biblioteca deriva o supone
+
+- **Ángulo de dirección: asen(L / Rc).** Rc se mide en el centro del eje director, como el radio de la Guía de nudos viarios española: a giro máximo, ese centro gira con radio Rc = L / sen δ, con L la distancia del eje delantero al trasero, o al medio en el bus articulado. Salen 31,417° en el turismo, 31,614° en el camión y 38,291° en el bus articulado, redondeados hacia abajo: los «车最大转向角» de las figuras, sin redondear. Con el rótulo de 31,4°, el centro del eje del turismo quedaría 3,5 mm por fuera de Rc. El ángulo del giro de 180° («180°转弯用到的最大转向角»: 31,4°, 31,5° y 37,8°) no es el tope.
+- **Vía delantera, ajustada a Rw,** como la del SU-12 de AASHTO. Ninguna de las dos normas da vías ni neumáticos. Con la regla de los demás vehículos de diseño (neumático de 0,30 m y el borde exterior de cada rueda en el costado), el borde de la rueda delantera exterior pasaría 0,11 m por dentro de Rw en el camión (13,48 frente a 13,59 m) y 0,13 m en el bus articulado (10,39 frente a 10,52 m): una huella menor que la de la norma. Por eso la vía delantera se ajusta para que ese borde pase por Rw, redondeada hacia arriba al milímetro: 1,497 m en el turismo, 2,450 m en el camión y 2,561 m en el bus articulado. En el camión y el bus, los bordes exteriores de las ruedas delanteras quedan 0,125 y 0,156 m por fuera del costado, como en el SU-12 (0,103 m); en el turismo, 1,5 mm por dentro.
+- **Vía trasera, con la regla de siempre:** el borde exterior de cada rueda en el costado, vía = ancho − 0,30. El borde interior de la rueda trasera interior pasa entonces por dentro de Rn: a 5,321 m en el turismo y a 9,310 m en el camión, frente a 5,33 y 9,32 m, y a 4,602 m en el bus articulado, frente a 4,80 m, porque la figura dibuja un giro de 180°, que no llega al giro estacionario que calcula la biblioteca. La huella cubre así el interior que dibuja la norma.
+- **Rmax, una holgura.** El de las figuras es menor que el de la esquina viva de la planta: 8,44, 14,18 y 11,27 m, frente a 8,478, 14,264 y 11,427 m de la esquina delantera exterior. Las figuras parecen redondear el frente; la biblioteca conserva las esquinas vivas (chaflán 0), del lado seguro.
+- **Camión: dos ejes.** Las dos tablas le dan un solo 轴距, que la nota 5 de la CJJ 37 mide en el vehículo de dos ejes. La figura 10-6 dibuja un camión de tres ejes, con el centro de su tándem 6,5 m detrás del eje delantero: el giro es el mismo, porque la biblioteca gira un tándem en torno a su centro, como un eje equivalente.
+- **Bus articulado:**
+  - **Ancho: 2,55 m,** el de la figura 10-8, mayor que los 2,5 m de las tablas, en las dos unidades.
+  - **Carrocerías.** La tabla no dice dónde terminan. El esquema del giro de la figura 10-8, dibujado a escala, termina la carrocería delantera en la articulación y empieza la trasera unos 0,58 m detrás de ella, medidos con la cota de 4,80 m como escala, que se redondean hacia abajo a 0,55 m, la carrocería más larga: 9,40 + 0,55 + 8,05 = 18,00 m. La huella cubre el fuelle con la envolvente de las caras de las dos carrocerías.
+  - **Altura: 4 m en las dos unidades,** la del vehículo.
+  - **Articulación:** ninguna de las dos normas da un tope, así que no se fija.
+- **Alturas:** las de la tabla 2.1.3, del vehículo de diseño (`basis = "design"`, como los demás vehículos de norma).
+- **Dibujos:** el turismo, de 2,0 m de alto, toma la forma del Toyota Land Cruiser de la biblioteca, en planta y en 3D, como el turismo japonés; el camión, la del camión de 2 ejes de REDEVU, y el bus articulado, la del bus articulado clase C de REDEVU. Cambian los colores.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje director de cada uno en su Rc, con hasta 1 mm por fuera (la lista `AT_STEER_AXLE_CENTRE`), y su esquina delantera exterior en Rmax o por fuera (la lista `CLEARANCE`).
+- `crates/steerline_engine/tests/jtg_d20.rs` comprueba la longitud, el ancho y la altura de cada unidad, que cada uno cite su fila de la tabla, los ejes que dibuja la vista lateral y la articulación del bus. Comprueba además el giro de cada figura: a giro máximo y en régimen, el borde exterior de la rueda delantera exterior pasa por Rw, con hasta 1 mm por fuera, ninguna rueda pasa por fuera de Rn del lado interior del giro, y el ángulo es el «车最大转向角» de la figura, redondeado a la décima.
+
+### El anillo de los buses chinos
+
+La ley china de dimensiones, la GB 1589-2016 (《汽车、挂车及汽车列车外廓尺寸、轴荷及质量限值》, obligatoria), pone el anillo de la UE a todo vehículo de motor y a todo conjunto («汽车和汽车列车»): deben pasar dentro de un «车辆通道圆» de 25 000 mm de diámetro exterior y 10 600 mm de diámetro interior (4.4.1), radios de 12,50 y 5,30 m, en el ensayo de su anexo B. Se leyó en su 报批稿, el texto final que se sometió a aprobación. La GB 1589-2026 la reemplaza desde el 1-07-2027.
+
+Un bus homologado en China, con su propia ficha china y no con una ficha de exportación, va en la lista `CN_TYPE_APPROVED` de `crates/steerline_engine/tests/eu_ring.rs`, que comprueba los dos círculos, como en los de la UE, y que cite la GB 1589 en una fuente de su dirección; el anillo limita el lado seguro de su giro igual que el de la UE (ver `AGENTS.md`). Lo que sale la cola al entrar en el giro (外摆值, 4.4.2) no se comprueba, como tampoco en la UE ni en Corea. Hoy la lista está vacía: ningún bus con ficha china está en la biblioteca. Los vehículos de diseño, que son envolventes de proyecto y no buses homologados, quedan fuera.
+
+### Lo que no se agregó
+
+La tabla 2.1.3 trae otros dos vehículos, cuyas figuras no cuadran con el modelo de la biblioteca sin un supuesto que no es del lado seguro:
+- el **大型客车** (bus grande, 13,7 × 2,55 × 4 m): la figura 10-7 (p. 169) le dibuja un tándem trasero, con su centro 7,25 m detrás del eje delantero, pero su Rc de 12,37 m a 31,7° sale con L = 6,5 m, la distancia al primer eje del tándem. Con el tándem girando en su centro, el ángulo de la figura llevaría toda la huella hacia fuera y dejaría sin cubrir el interior que dibuja la norma; conservar Rc exigiría un ángulo mayor que el dibujado;
+- el **铰接列车** (tracto con semirremolque, 18,1 × 2,55 × 4 m): en la figura 10-9 (p. 171), su Rc de 10,01 m a 22,0° pone el eje de referencia del tracto 3,75 m detrás del eje delantero, y la tabla pone el pivote a 3,3 m, dibujado entre los dos ejes motrices; la norma tampoco da el frente del semirremolque.
+
+En los cruces a nivel, el comentario 10.4.2 diseña los giros con la trayectoria del camión, que sí está en la biblioteca, y comprueba con el 铰接列车, donde haga falta, el sobreancho y el espacio libre de giro.
+
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006 y los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, y la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 
@@ -398,3 +457,5 @@ Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra
 - **Los demás vehículos del DG-2018** (vehículo ligero, B4-1, BA-1, C2R1, T3S2S2 y T3S2S1S2). El BA-1 repite el A-BUS de AASHTO, que ya está en la biblioteca como el bus articulado de REDEVU.
 - **El comentario japonés de la Japan Road Association** («道路構造令の解説と運用», marzo de 2021, de pago): traería, probablemente, el pivote, las vías y el punto de medida del radio de los vehículos de diseño japoneses, que hoy son supuestos o lecturas de la biblioteca.
 - **Los otros tres vehículos del comentario coreano** (el bus de los carriles bus, el bus articulado del BRT y el camión con remolque): sin altura publicada (ver arriba).
+- **Los otros dos vehículos de la JTG D20** (el 大型客车 y el 铰接列车): sus figuras no cuadran con el modelo de la biblioteca (ver arriba).
+- **La JTG B01-2014,** la norma técnica de carreteras china, de la que la JTG D20 toma sus vehículos de diseño (comentario 10.4.1): no se leyó.

@@ -16,7 +16,8 @@ Es la única norma consultada que fija un tiempo:
 - el Manual de Carreteras, Vol. 3 (MOP, 2020), y REDEVU (MINVU, 2009) dimensionan la clotoide por la tasa de aceleración transversal, no por el volante;
 - AASHTO (Green Book, 2011) y Caltrans (Highway Design Manual, cap. 400) no fijan un valor;
 - la edición de 2013 de la misma guía (AP-G34-13, igual a la HB 72-2013) tampoco lo daba;
-- la FGSV alemana (RBSV 2020) supone que a velocidad de maniobra el volante gira tan rápido que las transiciones se desprecian.
+- la FGSV alemana (RBSV 2020) supone que a velocidad de maniobra el volante gira tan rápido que las transiciones se desprecian;
+- la NOM-067-SCT-2/SECOFI-1999 mexicana (*DOF*, 1-11-1999), 6.4.3, limita a 5 vueltas del volante la carrera de la dirección de tope a tope de los midibuses nuevos de 16 a 30 pasajeros (cláusula 1): son vueltas, no segundos, así que no entra en el código.
 
 ## 2. El valor de cada vehículo
 
@@ -87,7 +88,7 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
-Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018, los 8 de REDEVU, los 7 de la Norma 3.1-IC española, los 4 del 道路構造令 japonés y los 4 del 도로구조규칙 coreano) toman la norma, 6 s. Ninguno de los documentos japoneses ni coreanos leídos da un tiempo de tope a tope: el comentario coreano (해설, diciembre de 2021, p. 230, §2 (1) «운전자가 핸들 조작에 곤란을 느끼지 않을 길이») solo da, para el largo mínimo de una curva, los 2 a 3 s que se tarda en girar el volante en un sentido («한 방향으로 핸들 조작을 할 때 2~3초가 필요한 것으로 알려져 있으나»), que no es ese tiempo. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
+Los **vehículos de diseño de las normas** (los 6 de AASHTO, los 4 de DG-2018, los 8 de REDEVU, los 7 de la Norma 3.1-IC española, los 4 del 道路構造令 japonés, los 4 del 도로구조규칙 coreano y los 3 de la JTG D20 china) toman la norma, 6 s. Ninguno de los documentos japoneses, coreanos ni chinos leídos da un tiempo de tope a tope. La JTG D20 y la CJJ 37 solo nombran el volante en los comentarios de su trazado en planta, y el comentario coreano (해설, diciembre de 2021, p. 230, §2 (1) «운전자가 핸들 조작에 곤란을 느끼지 않을 길이») solo da, para el largo mínimo de una curva, los 2 a 3 s que se tarda en girar el volante en un sentido («한 방향으로 핸들 조작을 할 때 2~3초가 필요한 것으로 알려져 있으나»), que no es ese tiempo. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
 
 ### Sin un valor publicado
 

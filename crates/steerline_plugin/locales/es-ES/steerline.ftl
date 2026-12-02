@@ -185,6 +185,9 @@ standard =
     .it-dm-2001-urbane = DM 2001 urbane (Italia)
     .jp-kozorei = Kozorei (Japón)
     .kr-gujo = Gujo Gyuchik (Corea)
+    .cn-cjj-37 = CJJ 37-2012 (China)
+    .mx-nom-004 = NOM-004-SEDATU-2023 (México)
+    .mx-sct-2018 = SCT 2018, intersecciones (México)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -193,6 +196,9 @@ standard =
     .it-dm-2001-urbane-short = DM 2001 urbane
     .jp-kozorei-short = Kozorei
     .kr-gujo-short = Gujo Gyuchik
+    .cn-cjj-37-short = CJJ 37-2012
+    .mx-nom-004-short = NOM-004-SEDATU-2023
+    .mx-sct-2018-short = SCT 2018
 
 ## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
 
@@ -250,6 +256,7 @@ category =
     .es-3-1-ic = España — 3.1-IC
     .jp-kozorei = Japón — Kozorei
     .kr-gujo = Corea — Gujo Gyuchik
+    .cn-jtg-d20 = China — JTG D20
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -123,12 +123,50 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,16 | 0,16 | 0,16 | 0,16 | 0,14 | 0,13 | 0,12 | 0,11 | 0,11 | 0,10 | 0,10 |
 
-## Japón y Corea, a velocidad de maniobra
+## CJJ 37-2012 (China)
 
-Las tablas de Japón y de Corea son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una carretera, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana, frente a 18,5 km/h con la Norma 3.1-IC y unos 24 km/h con AASHTO y con el MOP (prueba `japan_and_korea_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+**Basada en** la CJJ 37-2012, «城市道路工程设计规范», la norma de diseño de las vías urbanas del Ministerio de Vivienda y Desarrollo Urbano-Rural (住房和城乡建设部): en la explicación de la cláusula 6.2.2 (条文说明), p. 70, la tabla 9 «圆曲线半径计算表», el «横向力系数μ» del valor límite del radio mínimo con peralte (设超高最小半径极限值), por velocidad de proyecto, de 20 a 100 km/h.
+
+- **Su nombre.** «CJJ 37-2012», el código de la norma, que ya va en letras latinas.
+- **Su origen.** La tabla 9 calcula con μ los radios mínimos de la norma, R = V² / (127 · (μ + i)), con i el peralte, de 0,02 a 0,06 en esa fila. Sus otras dos filas, el radio sin peralte y el valor general con peralte, usan μ = 0,067 a toda velocidad, un valor de comodidad.
+- **Llana en dos tramos:** 0,16 de 20 a 50 km/h y 0,14 de 80 a 100 km/h.
+- **Bajo 20 km/h** Steerline aplica la primera fila, 0,16. A velocidad de maniobra da así lo mismo que la tabla de Corea: 17,5 km/h en una curva de 15 m sin peralte (véase abajo).
+
+| km/h | 20 | 30 | 40 | 50 | 60 | 80 | 100 |
+|---|---|---|---|---|---|---|---|
+| f | 0,16 | 0,16 | 0,16 | 0,16 | 0,15 | 0,14 | 0,14 |
+
+## NOM-004-SEDATU-2023 (México)
+
+**Basada en** la NOM-004-SEDATU-2023, «Estructura y diseño para vías urbanas. Especificaciones y aplicación» (DOF del 12-04-2024), apartado 7.5.2: la tabla 29 «Velocidad de proyecto y coeficiente de fricción lateral», de 30 a 80 km/h.
+
+- Son los valores de AASHTO con tres decimales, salvo a 60 km/h: 0,165 frente a 0,17.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,280, mientras que AASHTO sube a 0,35 a 20 km/h y a 0,40 a 15 km/h. En una curva de 15 m sin peralte, la tabla da 23,1 km/h y la de AASHTO, 24,6 km/h: esa diferencia la crea la regla de Steerline bajo la tabla, no la NOM.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 |
+|---|---|---|---|---|---|---|
+| f | 0,280 | 0,230 | 0,190 | 0,165 | 0,150 | 0,140 |
+
+## SCT 2018, intersecciones (México)
+
+**Basada en** el *Manual de Proyecto Geométrico de Carreteras* de la SCT, Dirección General de Servicios Técnicos, edición 2018 (julio de 2018): la Tabla VII.11 «Radios mínimos para curvas en intersecciones», p. 299, fila «Coeficiente de fricción lateral (µ)», por velocidad de proyecto en el ramal o rampa, de 25 a 70 km/h. La repiten la Tabla VII.32 (p. 345) y la Tabla IX.21 (p. 524).
+
+- **Su nota** manda las velocidades de 70 km/h o más a los valores de camino abierto.
+- **La tabla de camino abierto no está,** porque es la de AASHTO: la Tabla III.3 «Coeficientes de fricción para proyecto, considerando pavimento mojado» (p. 107) da 0,28; 0,23; 0,19; 0,17; 0,15; 0,14; 0,13; 0,12 y 0,11, de 30 a 110 km/h, los valores de la tabla de AASHTO de arriba.
+- **La de intersecciones sí está,** porque se aparta de AASHTO: 0,27 frente a 0,28 a 30 km/h y 0,20 frente a 0,19 a 50 km/h, por ejemplo.
+- **Bajo 25 km/h** Steerline aplica la primera fila, 0,32, mientras que AASHTO sube a 0,35 a 20 km/h y a 0,40 a 15 km/h. En una curva de 15 m sin peralte, la tabla da 24,7 km/h y la de AASHTO, 24,6 km/h; en curvas más cerradas, la SCT da algo menos que AASHTO, por la regla de Steerline bajo la tabla.
+
+| km/h | 25 | 30 | 40 | 50 | 60 | 70 |
+|---|---|---|---|---|---|---|
+| f | 0,32 | 0,27 | 0,23 | 0,20 | 0,17 | 0,15 |
+
+## Japón, Corea y China, a velocidad de maniobra
+
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,5 km/h con la Norma 3.1-IC, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 
-- **Austroads** (Australia y Nueva Zelanda), el **DG-2018** (Perú), el manual del **DNER** (Brasil) y el de la **SCT** (México): no están, porque no se leyeron sus tablas de fricción lateral en los documentos oficiales.
+- **Austroads** (Australia y Nueva Zelanda), el **DG-2018** (Perú) y el manual del **DNER** (Brasil): no están, porque no se leyeron sus tablas de fricción lateral en los documentos oficiales.
+- **La JTG D20-2017** (China), la norma de trazado de carreteras: no trae tabla de fricción lateral. La que se deduce de los radios mínimos de su tabla 7.3.2 sube y baja con la velocidad, porque sus radios pequeños están redondeados, y Steerline pide una f que no suba con la velocidad: no está.
 - **Alemania:** sus directrices de trazado (RAL 2012, RAA 2008 y RASt 06, de la FGSV) son de pago y no se leyeron. No se sabe si traen la fricción, explícita o implícita.
 - **Reino Unido:** el CD 109 del DMRB no publica fricción lateral. La que se deduce de sus radios y peraltes depende del escalón de radio, no de la velocidad, así que no sirve como tabla por velocidad.
