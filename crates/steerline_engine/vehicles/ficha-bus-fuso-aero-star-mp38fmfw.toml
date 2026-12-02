@@ -13,7 +13,7 @@ silueta = "bus"
 [[units]]
 length = 11.260
 width = 2.490
-height = { metres = 3.115, basis = "published", document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)", locator = "p. 20, «主要諸元表», ノンステップ 2PG-MP38FMFW: «全高» 3,115※5; p. 21, «※5：直結冷房式クーラーが三菱重工製の場合の数値です»; p. 23, plano: «3090＊2（全高）» y «●直結冷房式クーラーが三菱重工製の場合、…＊2は全高3,115mm»", derived = "El catálogo da 3,115 m con el climatizador de techo de Mitsubishi Heavy Industries y 3,090 m con el otro: se toma la mayor (lado seguro)." }
+height = { metres = 3.115, basis = "published", document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)", locator = "p. 20, «主要諸元表», ノンステップ 2PG-MP38FMFW: «全高» 3,115※5; p. 21, «※5：直結冷房式クーラーが三菱重工製の場合の数値です»; p. 23, plano: «3090＊2（全高）» y «●直結冷房式クーラーが三菱重工製の場合、…＊2は全高3,115mm»", derived = "El catálogo da 3,115 m con el climatizador de techo de Mitsubishi Heavy Industries y 3,090 m con el otro: se toma la mayor (lado seguro)." }
 front_overhang = 2.460
 rear_overhang = 3.250
 corner_chamfer = 0.0
@@ -30,41 +30,41 @@ track = 1.815
 tyre_width = 0.675
 
 [[sources]]
-document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)"
+document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)"
 locator = "p. 20, «主要諸元表», ノンステップ 2PG-MP38FMFW: «全長» 11,260, «全幅» 2,490, «ホイールベース» 5,550 y «トレッド» 前 2,065 / 後 1,815; pie de la tabla: «●主要諸元表の数値は国土交通省届出値です»"
 variant = { OtherMarket = "Japón" }
 fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]
 
 [[sources]]
-document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)"
+document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)"
 locator = "p. 20, «主要諸元表», 2PG-MP38FMFW: «フロントオーバーハング» 2,420, «リヤオーバーハング» 3,190, «フロントバンパー長» 40 y «リヤバンパー長» 60; p. 23, plano «M尺／都市型ラッシュ（2PG-MP38FMFW）»: «40», «2420», «5550（ホイールベース）», «3190», «60» y «11260（全長）»"
 variant = { OtherMarket = "Japón" }
 fields = ["front_overhang", "rear_overhang"]
 derived = "La tabla da los voladizos sin los parachoques y el largo de cada parachoques aparte: voladizo delantero = 2,420 + 0,040 = 2,460 m y trasero = 3,190 + 0,060 = 3,250 m. 2,460 + 5,550 + 3,250 = 11,260 m, el largo de la tabla, como en la cadena de cotas del plano."
 
 [[sources]]
-document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)"
+document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)"
 locator = "p. 20, «主要諸元表»: «タイヤサイズ» 275/70R22.5-148/145J"
 variant = { OtherMarket = "Japón" }
 fields = ["steer_axle.tyre_width"]
 derived = "Ancho nominal de sección de 275/70 R 22,5: 0,275 m por neumático."
 
 [[sources]]
-document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)"
+document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)"
 locator = "p. 20, «主要諸元表»: «全幅» 2,490, «トレッド» 後 1,815 y «タイヤサイズ» 275/70R22.5-148/145J; p. 22, «環境仕様表»: «駆動方式» 2-4D（前2-後4駆動）"
 variant = { OtherMarket = "Japón" }
 fields = ["rear_axle.tyre_width"]
 derived = "El eje trasero lleva ruedas dobles: el catálogo da el «駆動方式» 2-4D, dos ruedas delante y cuatro detrás, las de atrás motrices. Steerline representa el par por una sola huella en cada lado. Sin la separación del par publicada, su ancho efectivo se toma como ancho total − vía trasera = 2,490 − 1,815 = 0,675 m, con el borde exterior en el costado de la carrocería."
 
 [[sources]]
-document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)"
+document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)"
 locator = "p. 20, «主要諸元表», 2PG-MP38FMFW: «最小回転半径» 9.2 m; pie de la tabla: «●主要諸元表の数値は国土交通省届出値です» · NALTEC, método de ensayo TRIAS 06-001-01, apartados 2.1, 3.1 y 4.3"
 variant = { OtherMarket = "Japón" }
 fields = ["max_steer"]
 derived = "El catálogo da el radio mínimo de giro de 9,2 m como valor declarado al Ministerio de Territorio, Infraestructura, Transporte y Turismo en la homologación de tipo japonesa. Ese ensayo (TRIAS 06-001-01) mide un vehículo de tres o más ruedas a paso lento y con la dirección a tope, en el centro de la huella del neumático que queda más afuera, aquí el delantero exterior, y redondea el radio hacia arriba a la décima de metro: el radio real no pasa de 9,2 m, y la lectura en el centro de la huella es además la que gira más abierto. Dirección equivalente a baja velocidad: δ = atan(L / (√(R² − L²) − t / 2)), con R = 9,2 m, L = 5,550 m y t = 2,065 m, la vía delantera de la tabla: δ = atan(5,550 / (7,337404 − 1,0325)) = 41,356402°, que el archivo guarda redondeado hacia abajo. Con él, el centro de la huella de la rueda delantera exterior pasa a 9,2 m del centro de giro, su borde exterior a 9,310 m y la esquina delantera exterior de la planta a 11,007 m. El catálogo no publica un radio de la carrocería ni el giro de las ruedas."
 
 [[sources]]
-document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023)"
+document = "Mitsubishi Fuso Truck and Bus · AERO STAR, catálogo de la gama 2PG- (8TC5SF6A4S23B, diciembre de 2023; páginas según su numeración impresa, dos por página del PDF)"
 locator = "p. 23, «二面図（単位：mm）»: el plano no acota esquinas biseladas"
 variant = { OtherMarket = "Japón" }
 fields = ["corner_chamfer"]
