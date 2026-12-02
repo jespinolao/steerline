@@ -1,6 +1,6 @@
 # Vistas en planta de Steerline
 
-La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 114 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
+La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 120 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
 
 La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
 
@@ -15,6 +15,7 @@ Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de 
 - Un vehículo propio con **chaflán de las esquinas** mayor que 0 se dibuja con su contorno de cálculo achaflanado, en vez del dibujo genérico de su tipo de carrocería; las ruedas y el enganche se dibujan igual.
 - En los vehículos normativos, el dibujo representa la clase de carrocería. En el Mercedes-Benz O 500 U, la carrocería urbana se ilustra sobre las medidas de la ficha del chasis.
 - En los siete buses japoneses, lo que llevan sobre el techo sigue los planos de sus fabricantes: el climatizador de los diésel, con la escotilla delantera de los Isuzu, y, en el Toyota SORA y el Isuzu Erga EV, la cubierta delantera del techo y sus dos equipos de atrás ([fuentes-buses-japon.md](fuentes-buses-japon.md)).
+- En los tres buses de México, el Volvo Access lleva sobre el techo las tres salidas de emergencia y los tres domos que dibuja su ficha; el Volvo Procity, cuyo dibujo no muestra nada sobre el techo, y el Irizar ie tram 12 m, de techo liso, no llevan nada a la vista ([fuentes-buses-mexico.md](fuentes-buses-mexico.md)).
 
 ## Referencias
 

@@ -1549,13 +1549,15 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
     sketch.pair(&[(0.4696, 0.5973), (0.9365, 0.5973)]);
 }
 
-/// Lo que llevan sobre el techo los buses japoneses, como lo dibujan los
-/// planos de sus fabricantes: tramos desde y hasta, en metros desde el
-/// frente, su semiancho, en fracciones del semiancho de la unidad, y si lleva
-/// rejillas. El climatizador de los diésel (con la escotilla delantera de los
-/// Isuzu) y, en los eléctricos, la cubierta delantera del techo y sus dos
-/// equipos de atrás.
-fn japanese_roof(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
+/// Lo que llevan sobre el techo los buses japoneses y los de México: tramos
+/// desde y hasta, en metros desde el frente, su semiancho, en fracciones del
+/// semiancho de la unidad, y si lleva rejillas. Como lo dibujan los planos
+/// de sus fabricantes: en los japoneses, el climatizador de los diésel (con
+/// la escotilla delantera de los Isuzu) y, en los eléctricos, la cubierta
+/// delantera del techo y sus dos equipos de atrás; en el Volvo Access, sus
+/// tres salidas de emergencia y sus tres domos. El Volvo Procity y el ie tram
+/// 12 m, de techo liso, no llevan nada a la vista.
+fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
     Some(match id {
         "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
             &[(0.75, 1.42, 0.34, false), (1.95, 4.98, 0.80, true)]
@@ -1576,6 +1578,15 @@ fn japanese_roof(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (5.40, 7.60, 0.80, false),
             (8.60, 10.25, 0.80, false),
         ],
+        "ficha-bus-volvo-access-euro-6" => &[
+            (2.54, 3.23, 0.32, false),
+            (3.64, 4.20, 0.26, false),
+            (5.34, 6.05, 0.32, false),
+            (6.45, 7.01, 0.26, false),
+            (8.16, 8.87, 0.32, false),
+            (9.26, 9.83, 0.26, false),
+        ],
+        "ficha-bus-volvo-procity-euro-6" | "ficha-bus-irizar-ie-tram-12" => &[],
         _ => return None,
     })
 }
@@ -1636,7 +1647,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             (0.979, 0.78),
         ]);
     }
-    if let Some(roof) = japanese_roof(id) {
+    if let Some(roof) = roof_layout(id) {
         let length = sketch.unit.length;
         for &(from, to, half, vents) in roof {
             let (a, b) = (from / length, to / length);

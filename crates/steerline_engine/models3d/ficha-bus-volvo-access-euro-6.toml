@@ -1,0 +1,244 @@
+# Volvo Access Euro 6: ficha de forma del modelo 3D. Bus urbano de entrada
+# baja, de la forma del Mercedes-Benz O 500 U de la biblioteca (motor
+# trasero y dos puertas a la derecha), con sus ventanas, sus dos puertas
+# plegables (la delantera delante del eje y la central entre los ejes), su
+# parabrisas de dos piezas y, en el techo, tres salidas de emergencia y tres
+# domos. Sin climatizador en el techo, que es opcional. x en fracciones del
+# largo desde el frente, z en fracciones de la altura total (con los domos
+# del techo), t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+base = "mercedes-benz-o500u"
+vehicles = ["ficha-bus-volvo-access-euro-6"]
+style = "bus urbano de entrada baja"
+doors = 2
+
+[colors]
+paint = [128, 154, 192]
+paint_note = "color de catálogo del modelo: azul con la banda de ventanas y el marco del parabrisas negros, de los dibujos de la ficha de Volvo Buses México, en tonos suaves"
+livery = [128, 154, 192]
+
+[profile]
+upper = [
+    [0.0, 0.93], [0.004, 0.945], [0.01, 0.954], [0.02, 0.96], [0.04, 0.964],
+    [0.96, 0.964], [0.985, 0.96], [1.0, 0.951],
+]
+rail = [[0.0, 0.905], [0.02, 0.917], [0.98, 0.918], [1.0, 0.911]]
+
+# Techo: tres salidas de emergencia planas y, detrás de cada una, un domo.
+[[pods]]
+name = "salida de emergencia delantera"
+x = [0.203, 0.258]
+width = 0.32
+top = 0.977
+round = 0.08
+edge = 0.03
+
+[[pods]]
+name = "domo delantero"
+x = [0.291, 0.336]
+width = 0.26
+top = 1.0
+round = 0.12
+edge = 0.06
+
+[[pods]]
+name = "salida de emergencia central"
+x = [0.428, 0.484]
+width = 0.32
+top = 0.977
+round = 0.08
+edge = 0.03
+
+[[pods]]
+name = "domo central"
+x = [0.516, 0.561]
+width = 0.26
+top = 1.0
+round = 0.12
+edge = 0.06
+
+[[pods]]
+name = "salida de emergencia trasera"
+x = [0.652, 0.709]
+width = 0.32
+top = 0.977
+round = 0.08
+edge = 0.03
+
+[[pods]]
+name = "domo trasero"
+x = [0.741, 0.786]
+width = 0.26
+top = 1.0
+round = 0.12
+edge = 0.06
+
+# Banda negra de las ventanas, que sube adelante, sobre la puerta
+# delantera, hasta el marco del parabrisas.
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+band = "side"
+sharp = true
+side = [
+    [0.012, 0.41], [0.975, 0.41], [0.975, 0.865], [0.281, 0.865], [0.237, 0.915],
+    [0.012, 0.915],
+]
+
+# Vidrios con sus pilares; los de delante de la puerta central bajan más.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.152, 0.2495, 0.3487, 0.5685, 0.674, 0.782, 0.889]
+side = [
+    [0.053, 0.455], [0.448, 0.455], [0.448, 0.513], [0.955, 0.513], [0.955, 0.829],
+    [0.053, 0.829],
+]
+
+# Frente: marco negro del parabrisas y del letrero, parabrisas de dos
+# piezas, letrero, la franja negra baja entre los faros y los faros en
+# cuña en las esquinas.
+[[regions]]
+name = "marco del parabrisas"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, 0.383], [0.95, 0.383], [0.95, 0.955], [-0.1, 0.955]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+splits = [0.0]
+mullion = 0.05
+front = [[-0.1, 0.434], [0.88, 0.434], [0.88, 0.834], [-0.1, 0.834]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.864], [0.725, 0.864], [0.725, 0.946], [-0.1, 0.946]]
+
+[[regions]]
+name = "franja baja"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, 0.262], [0.58, 0.262], [0.58, 0.318], [-0.1, 0.318]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.008]
+frame = 0.012
+splits = [0.80, -0.80]
+front = [
+    [0.57, 0.30], [0.62, 0.255], [0.90, 0.247], [1.05, 0.26], [1.05, 0.37],
+    [0.92, 0.383], [0.66, 0.36],
+]
+
+# Puertas plegables a la derecha, de dos hojas: marco oscuro desde el piso
+# hasta la banda de ventanas, con vidrio.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.101]
+side = [[0.053, 0.132], [0.149, 0.132], [0.149, 0.84], [0.053, 0.84]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.101]
+side = [[0.0555, 0.217], [0.1465, 0.217], [0.1465, 0.815], [0.0555, 0.815]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.5065]
+side = [[0.448, 0.132], [0.565, 0.132], [0.565, 0.84], [0.448, 0.84]]
+
+[[regions]]
+name = "vidrios altos de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.5065]
+side = [[0.4505, 0.375], [0.5625, 0.375], [0.5625, 0.82], [0.4505, 0.82]]
+
+[[regions]]
+name = "vidrios bajos de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.5065]
+side = [[0.4505, 0.203], [0.5625, 0.203], [0.5625, 0.347], [0.4505, 0.347]]
+
+# Detrás del eje trasero, a la derecha: la tapa de servicio y la rejilla
+# del motor, de lamas verticales.
+[[regions]]
+name = "tapa de servicio"
+color = "livery"
+sides = "right"
+sharp = true
+frame = 0.012
+side = [[0.782, 0.14], [0.882, 0.14], [0.882, 0.381], [0.782, 0.381]]
+
+[[regions]]
+name = "rejilla del motor"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.9064, 0.9158, 0.9252, 0.9346]
+side = [[0.897, 0.189], [0.944, 0.189], [0.944, 0.312], [0.897, 0.312]]
+
+# Cola: el marco negro de la luneta, la luneta, la luz de freno alta y los
+# pilotos verticales en las esquinas.
+[[regions]]
+name = "marco de la luneta"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, 0.544], [0.86, 0.544], [0.86, 0.958], [-0.1, 0.958]]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.05
+frame = 0.02
+rear = [[-0.1, 0.709], [0.79, 0.709], [0.79, 0.946], [-0.1, 0.946]]
+
+[[regions]]
+name = "luz de freno alta"
+color = "taillamp"
+cap = true
+sharp = true
+rear = [[-0.1, 0.642], [0.10, 0.642], [0.10, 0.662], [-0.1, 0.662]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.9906, 1.0]
+stripes = 2
+rear = [[0.76, 0.253], [1.05, 0.253], [1.05, 0.544], [0.76, 0.544]]

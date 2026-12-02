@@ -59,11 +59,12 @@ const TOLERANCE: f64 = 0.001;
 
 /// The EU-homologated maker buses of the library. Each cites the
 /// Implementing Regulation (EU) 2021/535 in a source of its steering.
-const EU_TYPE_APPROVED: [&str; 14] = [
+const EU_TYPE_APPROVED: [&str; 15] = [
     "ficha-bus-bluebus-12",
     "ficha-bus-heuliez-gx-337-elec",
     "ficha-bus-heuliez-gx-437-elec",
     "ficha-bus-irizar-ie-bus-12",
+    "ficha-bus-irizar-ie-tram-12",
     "ficha-bus-irizar-ie-tram-18",
     "ficha-bus-iveco-urbanway-12-gnc",
     "ficha-bus-iveco-urbanway-18-gnc",

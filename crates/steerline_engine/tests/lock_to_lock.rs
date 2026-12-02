@@ -162,6 +162,9 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bus-alexander-dennis-enviro400-115", 6.0),
         ("ficha-bus-menarini-citymood-12", 6.0),
         ("ficha-bus-menarini-citymood-12e", 6.0),
+        ("ficha-bus-irizar-ie-tram-12", 6.0),
+        ("ficha-bus-volvo-access-euro-6", 6.0),
+        ("ficha-bus-volvo-procity-euro-6", 6.0),
         // Buses articulados de la clase «Bus articulado», hasta 19 m.
         ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
         ("ficha-bus-irizar-ie-tram-18", 6.0),
