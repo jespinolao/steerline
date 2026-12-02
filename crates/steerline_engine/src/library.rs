@@ -497,10 +497,19 @@ pub fn builtin() -> Vec<Vehicle> {
         .collect()
 }
 
-/// Los ids de los vehículos incluidos, leídos una sola vez.
-fn builtin_ids() -> &'static [String] {
-    static IDS: OnceLock<Vec<String>> = OnceLock::new();
-    IDS.get_or_init(|| builtin().into_iter().map(|v| v.id).collect())
+/// Los ids y los nombres de los vehículos incluidos, leídos una sola vez.
+fn builtin_names() -> &'static [(String, String)] {
+    static NAMES: OnceLock<Vec<(String, String)>> = OnceLock::new();
+    NAMES.get_or_init(|| builtin().into_iter().map(|v| (v.id, v.name)).collect())
+}
+
+/// El nombre del vehículo incluido `id`, el `name` de su ficha, o `None` si
+/// `id` no es de la biblioteca.
+pub fn builtin_name(id: &str) -> Option<&'static str> {
+    builtin_names()
+        .iter()
+        .find(|(included, _)| included == id)
+        .map(|(_, name)| name.as_str())
 }
 
 /// El id del vehículo incluido del que sale `vehicle`: el suyo si es de la
@@ -512,10 +521,10 @@ fn builtin_ids() -> &'static [String] {
 pub fn origin(vehicle: &Vehicle) -> Option<&'static str> {
     let included = |name: &str| {
         let name = name.strip_suffix(UNCOUPLED_ID_SUFFIX).unwrap_or(name);
-        builtin_ids()
+        builtin_names()
             .iter()
-            .find(|id| *id == name)
-            .map(String::as_str)
+            .find(|(id, _)| id == name)
+            .map(|(id, _)| id.as_str())
     };
     included(&vehicle.id).or_else(|| {
         vehicle
@@ -715,6 +724,18 @@ mod tests {
         place(&temp, &path).unwrap();
         assert_eq!(fs::read_to_string(&path).unwrap(), "nuevo");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// El nombre de un vehículo incluido, por su id, es el de su ficha; un id
+    /// que no es de la biblioteca (uno del usuario, o el de un vehículo sin
+    /// remolques) no tiene.
+    #[test]
+    fn an_included_vehicle_is_named_by_its_id() {
+        for v in builtin() {
+            assert_eq!(builtin_name(&v.id), Some(v.name.as_str()), "{}", v.id);
+        }
+        assert_eq!(builtin_name("propio-mi-bus"), None);
+        assert_eq!(builtin_name("aashto-wb-19-sin-remolque"), None);
     }
 
     #[test]

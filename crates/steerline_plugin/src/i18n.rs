@@ -207,6 +207,15 @@ fn speaking_in<T>(language: Language, f: impl FnOnce() -> T) -> T {
     f()
 }
 
+/// Lo que da `f` en cada idioma de Steerline, en el orden de `Language::ALL`:
+/// para reconocer un texto guardado en cualquiera de ellos.
+pub fn in_every_language<T>(f: impl Fn() -> T) -> Vec<T> {
+    Language::ALL
+        .into_iter()
+        .map(|language| speaking_in(language, &f))
+        .collect()
+}
+
 /// Lo que da `f` en el idioma de lo que se dibuja (`Language::drawing`): en
 /// el de Steerline o, si no se escribe con letras latinas, en inglés. Cada
 /// texto que va al dibujo se arma aquí: la ficha, el perfil de velocidad y
