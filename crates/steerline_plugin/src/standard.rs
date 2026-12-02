@@ -382,5 +382,44 @@ mod tests {
                 "SCT 2018, intersecciones (Messico)",
             ])
         );
+        assert_eq!(
+            names(Language::Chinese),
+            named([
+                "MOP (智利)",
+                "AASHTO (美国)",
+                "Norma 3.1-IC (西班牙)",
+                "Sétra 2006, confort (法国)",
+                "DM 2001 extraurbane (意大利)",
+                "DM 2001 urbane (意大利)",
+                "Kozorei (日本)",
+                "Gujo Gyuchik (韩国)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Japanese),
+            named([
+                "MOP (チリ)",
+                "AASHTO (米国)",
+                "Norma 3.1-IC (スペイン)",
+                "Sétra 2006, confort (フランス)",
+                "DM 2001 extraurbane (イタリア)",
+                "DM 2001 urbane (イタリア)",
+                "Kozorei (日本)",
+                "Gujo Gyuchik (韓国)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Korean),
+            named([
+                "MOP (칠레)",
+                "AASHTO (미국)",
+                "Norma 3.1-IC (스페인)",
+                "Sétra 2006, confort (프랑스)",
+                "DM 2001 extraurbane (이탈리아)",
+                "DM 2001 urbane (이탈리아)",
+                "Kozorei (일본)",
+                "Gujo Gyuchik (한국)",
+            ])
+        );
     }
 }

@@ -221,10 +221,11 @@ mod tests {
     /// mientras ninguna línea se parta: cada una cabe en el ancho del cuadro,
     /// en cada idioma. Con la letra de Windows a 12 px, los comandos
     /// ocupan 175 px y la línea más larga (80 caracteres a lo sumo) unos 400,
-    /// de los cerca de 670 útiles.
+    /// de los cerca de 670 útiles. Una letra china, japonesa o coreana ocupa
+    /// lo que dos latinas: cuenta por dos.
     #[test]
     fn the_commands_and_what_they_do_stand_in_two_aligned_columns() {
-        use crate::i18n::{speaking, Language};
+        use crate::i18n::{is_cjk, speaking, Language};
         let open = || CommandsDialog::default().modal_dialog().unwrap();
         for def in Language::ALL.map(|language| speaking(language, open)) {
             assert_eq!(def.width, Some(720.0));
@@ -232,9 +233,10 @@ mod tests {
             assert_eq!(listed.len(), crate::commands::help().len());
             for (command, text) in &listed {
                 assert!(command.chars().count() <= 25, "{command}");
-                assert!(text.chars().count() <= 80, "{command}: {text}");
+                let width: usize = text.chars().map(|c| if is_cjk(c) { 2 } else { 1 }).sum();
+                assert!(width <= 80, "{command}: {text}");
                 assert!(
-                    text.ends_with('.') && !text.contains(['\n', '(']),
+                    text.ends_with(['.', '。']) && !text.contains(['\n', '(', '（']),
                     "{command}: {text}"
                 );
             }

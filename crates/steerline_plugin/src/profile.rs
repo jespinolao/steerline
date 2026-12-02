@@ -300,8 +300,21 @@ impl Pen<'_> {
 /// - bajo el gráfico, la tabla: velocidad máxima y mínima del perfil,
 ///   aceleración, desaceleración, peralte y fricción.
 ///
-/// Las velocidades se rotulan en km/h enteros, hacia abajo.
+/// Las velocidades se rotulan en km/h enteros, hacia abajo. Los textos, en el
+/// idioma de lo que se dibuja (`i18n::drawing`), como el nombre `vehicle`.
 pub fn profile_entities(
+    profile: &Profile,
+    speeds: &SpeedProfile,
+    path: &Path,
+    vehicle: &str,
+    trajectory_id: &str,
+    scale: f64,
+) -> Vec<EntityType> {
+    crate::i18n::drawing(|| drawn(profile, speeds, path, vehicle, trajectory_id, scale))
+}
+
+/// `profile_entities` en el idioma de Steerline.
+fn drawn(
     profile: &Profile,
     speeds: &SpeedProfile,
     path: &Path,
@@ -1291,6 +1304,48 @@ mod tests {
             let values: Vec<String> = texts(&all).iter().map(|t| t.value.clone()).collect();
             assert!(values.contains(&line.to_string()), "{values:?}");
             assert!(values.contains(&"Peralte: 0,0 %".to_string()));
+        }
+    }
+
+    /// En chino, japonés y coreano, el perfil se dibuja como en inglés: sus
+    /// rótulos, su tabla y sus números.
+    #[test]
+    fn a_language_not_written_in_latin_script_draws_the_profile_in_english() {
+        use crate::i18n::{speaking, Language};
+        let path = straight(200.0);
+        let drawn = |language| {
+            speaking(language, || {
+                [
+                    SpeedSettings {
+                        start_kmh: 20.0,
+                        superelevation: 0.04,
+                        friction: Some(0.15),
+                        ..SpeedSettings::default()
+                    },
+                    SpeedSettings {
+                        standard: Standard::JpKozorei,
+                        ..SpeedSettings::default()
+                    },
+                ]
+                .map(|settings| {
+                    let speeds = speed_profile(&path, &settings).unwrap();
+                    let profile = profile_at(settings, 10.0, (0.0, -40.0));
+                    let all = profile_entities(&profile, &speeds, &path, "Bus", "T1", 1.0);
+                    texts(&all)
+                        .iter()
+                        .map(|t| t.value.clone())
+                        .collect::<Vec<_>>()
+                })
+            })
+        };
+        let english = drawn(Language::English);
+        assert!(
+            english[0].iter().any(|t| t == "Vmax: 50 km/h"),
+            "{:?}",
+            english[0]
+        );
+        for language in [Language::Chinese, Language::Japanese, Language::Korean] {
+            assert_eq!(drawn(language), english, "{language:?}");
         }
     }
 

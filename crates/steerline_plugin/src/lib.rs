@@ -3122,12 +3122,8 @@ mod tests {
         }
 
         for language in Language::ALL {
-            let (separator, other) = match language {
-                Language::Spanish | Language::French | Language::German | Language::Italian => {
-                    (',', '.')
-                }
-                Language::English => ('.', ','),
-            };
+            let separator = language.decimal_separator();
+            let other = if separator == ',' { '.' } else { ',' };
             for (name, def) in speaking(language, dialogs) {
                 let mut decimals = 0;
                 for (id, text, ocs_number) in prefills(&def) {
@@ -3237,10 +3233,10 @@ mod tests {
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
     /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
     /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán y
-    /// a italiano, y se vuelve al castellano: cada vez, Steerline muestra todo
-    /// en el idioma nuevo, como en su catálogo, la cinta y los cuadros
-    /// incluidos.
+    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán, a
+    /// italiano, a chino, a japonés y a coreano, y se vuelve al castellano:
+    /// cada vez, Steerline muestra todo en el idioma nuevo, como en su
+    /// catálogo, la cinta y los cuadros incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3251,6 +3247,9 @@ mod tests {
                 ("fr-FR", Language::French),
                 ("de-DE", Language::German),
                 ("it-IT", Language::Italian),
+                ("zh-CN", Language::Chinese),
+                ("ja-JP", Language::Japanese),
+                ("ko-KR", Language::Korean),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3322,6 +3321,9 @@ mod tests {
                 ["Veicolo", "Traiettoria", "Impostazioni"],
                 "Impostazioni di Steerline",
             ),
+            Language::Chinese => (["车辆", "轨迹", "设置"], "Steerline 设置"),
+            Language::Japanese => (["車両", "軌跡", "設定"], "Steerline 設定"),
+            Language::Korean => (["차량", "궤적", "설정"], "Steerline 설정"),
         };
         assert_eq!(groups, want);
         assert_eq!(started.dialogs[0].title, settings);
