@@ -9,7 +9,7 @@ name = "Irizar ie bus 12 m (Internacional)"
 class = "Bus"
 # Esquina en 12,50 m: atan(5.955 / (sqrt(12.50² - 8.760²) - 1.275)) = 37.927°,
 # redondeado hacia abajo, el lado que gira más abierto.
-max_steer = 0.66195
+max_steer = 0.661959
 silueta = "bus"
 
 [[units]]
