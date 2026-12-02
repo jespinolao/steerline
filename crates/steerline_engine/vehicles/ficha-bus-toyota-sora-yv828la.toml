@@ -32,7 +32,7 @@ track = 1.860
 tyre_width = 0.640
 
 [[sources]]
-document = "Toyota · «トヨタ SORA 主要諸元表» (hoja de dos páginas con el «トヨタ SORA 主要装備一覧表», sin fecha impresa)"
+document = "Toyota · SORA ZBC-YV828LA, hoja de especificaciones principales (Toyota SORA shuyō shogen-hyō; dos páginas con la lista del equipamiento principal, sin fecha impresa)"
 locator = "p. 2, «トヨタ SORA 主要諸元表», «●寸法(mm)», columna «国土交通省届出値（シャシー多仕様届出）»: «全長» 最大 10,590, «全幅» 最大 2,500, «ホイールベース» 4,990 y «トレッド» 前 2,070 / 後 1,860; columna «架装参考例（完成車参考例）»: «全長» 10,545 y «全幅» 2,485"
 variant = { OtherMarket = "Japón" }
 fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]

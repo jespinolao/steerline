@@ -31,8 +31,8 @@ track = 1.860
 tyre_width = 0.640
 
 [[sources]]
-document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» (una página, sin fecha impresa)"
-locator = "p. 1, «●寸法(mm)», columna «国土交通省届出値（シャシ多仕様届出）»: «車両全長» 最大 10,590, «車両全幅» 最大 2,500, «ホイールベース» 4,990 y «トレッド» 前 2,070 / 後 1,860; columna «架装参考例（完成車参考例）»: «車両全長» 10,545 y «車両全幅» 2,485"
+document = "Isuzu Motors · Erga EV ZAC-LV828L1, hoja de especificaciones principales (Shuyō shogen-hyō; una página, sin fecha ni código impresos)"
+locator = "«主要諸元表» de la ERGA EV (エルガEV), p. 1, «●寸法(mm)», columna «国土交通省届出値（シャシ多仕様届出）»: «車両全長» 最大 10,590, «車両全幅» 最大 2,500, «ホイールベース» 4,990 y «トレッド» 前 2,070 / 後 1,860; columna «架装参考例（完成車参考例）»: «車両全長» 10,545 y «車両全幅» 2,485"
 variant = { OtherMarket = "Japón" }
 fields = ["length", "width", "wheelbase", "steer_axle.track", "rear_axle.track"]
 derived = "La ficha da dos columnas: los valores declarados en la homologación del chasis, con un largo máximo de 10,590 m y un ancho máximo de 2,500 m, y el bus terminado de referencia, de 10,545 × 2,485 m. Se toman los máximos declarados, los mayores (lado seguro). La batalla y las vías son las mismas en las dos columnas."
@@ -45,7 +45,7 @@ fields = ["front_overhang", "rear_overhang"]
 derived = "La cadena del bus de referencia da 0,040 + 2,285 = 2,325 m de voladizo delantero y 3,210 + 0,020 = 3,230 m de trasero, que suman 10,545 m con la batalla. El largo del archivo es el máximo declarado, 10,590 m: los 0,045 m que la cadena no tiene van al voladizo delantero, 2,370 m, donde abren más la trayectoria exterior del giro: a giro máximo, la esquina delantera exterior pasa 0,034 m más lejos del centro de giro, y con ellos en la cola la esquina trasera exterior pasaría solo 0,021 m más lejos. El voladizo trasero queda en la cota del plano, 3,230 m."
 
 [[sources]]
-document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» (una página, sin fecha impresa)"
+document = "Isuzu Motors · ERGA EV (エルガEV), «主要諸元表» (una página, sin fecha ni código impresos)"
 locator = "p. 1, «●シャシ»: «タイヤ» 前後 275/70R22.5 148/145J"
 variant = { OtherMarket = "Japón" }
 fields = ["steer_axle.tyre_width"]
