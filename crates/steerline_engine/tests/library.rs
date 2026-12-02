@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 120);
+    assert_eq!(ids.len(), 125);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 120);
+    assert_eq!(ids.len(), 125);
 }
 
 #[test]
@@ -366,7 +366,8 @@ fn every_builtin_names_its_silhouette() {
             | "jp-kozorei-camion"
             | "kr-gujo-vehiculo-pequeno"
             | "kr-gujo-camion"
-            | "cn-jtg-d20-camion" => Camion,
+            | "cn-jtg-d20-camion"
+            | "mx-sct-c" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -376,7 +377,11 @@ fn every_builtin_names_its_silhouette() {
             | "redevu-tracto-semirremolque"
             | "es31ic-vehiculo-articulado"
             | "jp-kozorei-semirremolque"
-            | "kr-gujo-semirremolque" => Semirremolque,
+            | "kr-gujo-semirremolque"
+            | "mx-sct-de-1890"
+            | "mx-sct-de-1980"
+            | "mx-sct-de-2545"
+            | "mx-sct-de-2970" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "es31ic-autobus-articulado"
             | "cn-jtg-d20-bus-articulado" => BusArticulado,

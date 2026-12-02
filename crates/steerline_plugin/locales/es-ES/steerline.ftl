@@ -257,6 +257,7 @@ category =
     .jp-kozorei = Japón — Kozorei
     .kr-gujo = Corea — Gujo Gyuchik
     .cn-jtg-d20 = China — JTG D20
+    .mx-sct = México — SCT
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

@@ -1,0 +1,108 @@
+# Tracto con semirremolque DE-1980 22,41 m (SCT): ficha de forma del modelo
+# 3D. Vehículo de diseño: el tracto de capó largo con litera y el
+# semirremolque furgón del WB-20 de AASHTO, a las medidas de cada unidad de
+# su archivo. Cambian los colores y, en el semirremolque, las piezas que van
+# con su tándem, 0,61 m más adelante que en el WB-20: los faldones
+# aerodinámicos terminan 0,28 m antes de su primera rueda y el bastidor del
+# tándem empieza 0,48 m antes de ella, como en el WB-20. x en fracciones del
+# largo de cada unidad desde su frente, z de la altura y u del semiancho.
+base = "aashto-wb-20"
+vehicles = ["mx-sct-de-1980"]
+style = "tracto"
+
+[colors]
+paint = [228, 206, 180]
+paint_note = "color de catálogo: albaricoque (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [216, 220, 224]
+cargo_note = "semirremolque gris claro (vehículo de diseño, sin catálogo)"
+
+[[heavy.parts]]
+kind = "caja"
+name = "extensiones laterales"
+color = "trim"
+x = [0.59107, 0.62045]
+u = [0.90347, 0.95753]
+z = [0.29197, 0.9781]
+round = 0.01
+pair = true
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.56404, 0.99412]
+z = [0.21411, 0.26277]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "caja"
+name = "pasarela tras la litera"
+x = [0.58167, 0.67568]
+u = [-0.54054, 0.54054]
+z = [0.26277, 0.26764]
+
+[[heavy.parts]]
+kind = "quinta_rueda"
+z = 0.2944
+radius = 0.45
+
+[[heavy.parts]]
+kind = "espejo"
+color = "chrome"
+x = 0.25969
+z = 0.54015
+u = 1.0
+size = [0.11, 0.06, 0.4]
+arm = 0.92
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+width = 0.62
+clear = 0.06
+sweep = 110.0
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06813
+
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.77957, 0.99071]
+z = [0.24818, 0.29684]
+half = 0.5
+web = 0.08
+
+[[heavy.parts]]
+unit = 1
+kind = "patas"
+x = 0.21053
+u = 0.42
+z = [0.0, 0.29684]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "faldones aerodinámicos"
+color = "cargo"
+x = [0.26625, 0.79195]
+u = [0.96911, 0.98456]
+z = [0.10219, 0.29197]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "defensa"
+x = [0.99257, 0.99814]
+u = 0.88
+z = [0.10949, 0.13869]
+top = 0.29684
+
+[[heavy.parts]]
+unit = 1
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06813

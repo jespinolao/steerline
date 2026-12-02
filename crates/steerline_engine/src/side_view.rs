@@ -217,6 +217,16 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         // Vehículos de diseño de Corea (도로구조규칙): los ejes del tándem a
         // 1,05 m, medidos a escala en la figura 1-3 de su 해설 (p. 48).
         ("kr-gujo-camion", 0) | ("kr-gujo-semirremolque", 1) => &[-0.525, 0.525],
+        // Vehículos de proyecto de la SCT (Manual de Proyecto Geométrico de
+        // Carreteras, 2018, figuras III.9 y III.11 a III.14): los ejes del
+        // tándem del tracto a 1,28 m; los del camión C, de los semirremolques,
+        // del antetren y del remolque, a 1,22 m.
+        ("mx-sct-de-1890" | "mx-sct-de-1980" | "mx-sct-de-2545" | "mx-sct-de-2970", 0) => {
+            &[-0.64, 0.64]
+        }
+        ("mx-sct-c", 0)
+        | ("mx-sct-de-1890" | "mx-sct-de-1980", 1)
+        | ("mx-sct-de-2545" | "mx-sct-de-2970", 1..=3) => TANDEM,
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -237,6 +247,17 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("ficha-motoniveladora-cat-140", 0) => &[-0.749, 0.749],
         _ => &[0.0],
     }
+}
+
+/// Si la unidad `index` del vehículo de la biblioteca `id` es un antetren
+/// convertidor («converter dolly»): la unidad 2 del doble semirremolque
+/// WB-20D de AASHTO, de un eje, y la de los tractos con semirremolque y
+/// remolque DE-2545 y DE-2970 de la SCT, de dos.
+pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
+    matches!(
+        (id, index),
+        ("aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970", 2)
+    )
 }
 
 /// Largo de `vehicle` recto, de punta a punta: del frente de la primera
@@ -448,7 +469,7 @@ fn drawn_view(vehicle: &Vehicle) -> SideView {
         let base_id = vehicle.catalogue_id();
         for (i, p) in placed.iter().enumerate() {
             draw_unit(&mut pen, base_id, kind, &placed, i);
-            if i > 0 && !(base_id == "aashto-wb-20d" && i == 2) {
+            if i > 0 && !is_converter_dolly(base_id, i) {
                 draw_coupling(&mut pen, kind, &placed[i - 1], p);
             }
             for x in p.drawing_axles() {
@@ -589,7 +610,7 @@ impl Placed<'_> {
 fn draw_unit(pen: &mut Pen, id: &str, kind: Silhouette, placed: &[Placed], index: usize) {
     let p = &placed[index];
     let last = index + 1 == placed.len();
-    if id == "aashto-wb-20d" && index == 2 {
+    if is_converter_dolly(id, index) {
         return converter_dolly(pen, p, &placed[index - 1]);
     }
     match kind {
@@ -1215,34 +1236,37 @@ fn semitrailer(pen: &mut Pen, p: &Placed, tractor: &Placed) {
     }
 }
 
-/// Antetren («converter dolly») de un eje con lanza articulada y quinta rueda superior.
+/// Antetren («converter dolly») de uno o dos ejes con lanza articulada y
+/// quinta rueda superior: la lanza llega al primer eje, cada rueda lleva su
+/// guardabarros y la quinta rueda va sobre el eje equivalente (el centro del
+/// tándem).
 fn converter_dolly(pen: &mut Pen, p: &Placed, prev: &Placed) {
     let (x0, x1) = (p.front, p.front + p.unit.length);
     let hitch = prev.hitch.unwrap_or(x0);
-    let axle = p
-        .drawing_axles()
-        .first()
-        .copied()
-        .unwrap_or((x0 + x1) * 0.5);
+    let wheels = p.drawing_axles();
+    let first = wheels.first().copied().unwrap_or((x0 + x1) * 0.5);
+    let centre = p.front + p.unit.rear_axle.position;
     pen.rounded_rect(hitch - 0.08, 0.68, hitch + 0.08, 0.82, 0.02);
     pen.poly(
         &[
             (hitch, 0.72),
-            (axle - 0.55, 0.78),
+            (first - 0.55, 0.78),
             (x1, 0.78),
             (x1, 0.96),
-            (axle - 0.50, 0.96),
+            (first - 0.50, 0.96),
             (hitch, 0.78),
         ],
         true,
     );
-    pen.fender(axle, p.ends());
+    for &w in &wheels {
+        pen.fender(w, p.ends());
+    }
     pen.poly(
         &[
-            (axle - 0.34, 0.96),
-            (axle + 0.34, 0.96),
-            (axle + 0.46, CARGO_FLOOR - 0.10),
-            (axle - 0.46, CARGO_FLOOR - 0.10),
+            (centre - 0.34, 0.96),
+            (centre + 0.34, 0.96),
+            (centre + 0.46, CARGO_FLOOR - 0.10),
+            (centre - 0.46, CARGO_FLOOR - 0.10),
         ],
         true,
     );
@@ -1358,7 +1382,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 120);
+        assert_eq!(vehicles.len(), 125);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

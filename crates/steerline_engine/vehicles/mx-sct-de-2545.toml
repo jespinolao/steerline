@@ -1,0 +1,107 @@
+# Tracto con semirremolque y remolque DE-2545 27,40 m (SCT): el vehículo de
+# proyecto DE-2545 del Manual de Proyecto Geométrico de Carreteras de la SCT
+# (edición 2018), Figura III.13: tracto de tres ejes, semirremolque de dos y
+# remolque de cuatro, que se modela como un dolly de dos ejes y un segundo
+# semirremolque, como el WB-20D de AASHTO, 4 unidades articuladas. Radio de
+# giro: 13,72 m, leído en el centro de la huella de la rueda delantera externa.
+# El voladizo trasero del tracto es la cota de 1,35 m junto a su tándem. La
+# altura es la máxima de la NOM-012-SCT-2, a la que el manual remite, y la del
+# dolly, la del antetren del WB-20D. Los ángulos de 45° y 70° que la figura
+# pide considerar entre las unidades no se fijan: no dice que sean topes.
+id = "mx-sct-de-2545"
+name = "Tracto con semirremolque y remolque DE-2545 27,40 m (SCT)"
+class = "semirremolque y remolque"
+# atan(5.02 / (sqrt(13.72² - 5.02²) - 2.14 / 2)) = 23.225°
+max_steer = 0.405346654471
+silueta = "semirremolque"
+
+[[units]]
+length = 7.560
+width = 2.440
+height = { metres = 4.25, basis = "design", document = "SCT · NOM-012-SCT-2-2017, Sobre el peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte que transitan en las vías generales de comunicación de jurisdicción federal (DOF, 26 de diciembre de 2017)", locator = "6.2.1 «Dimensiones máximas autorizadas», numeral 6.2.1.2: la altura máxima autorizada para todas las clases de vehículos «será de 4,25 m»", derived = "El Manual de Proyecto Geométrico de Carreteras de la SCT (2018) no da la altura de sus vehículos de proyecto: dice (p. 95) que sus características físicas y operacionales son las de los vehículos que autoriza la NOM-012-SCT-2. Se toma la altura máxima que esa norma autoriza a todas las clases, en la edición vigente al publicarse el manual (julio de 2018): 4,25 m, del lado seguro, también en el tracto, cuya cabina llega a ella con su deflector de techo." }
+front_overhang = 1.190
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.0
+
+[units.steer_axle]
+position = 1.190
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.210
+track = 2.140
+tyre_width = 0.30
+
+[[units]]
+length = 10.060
+width = 2.590
+height = { metres = 4.25, basis = "design", document = "SCT · NOM-012-SCT-2-2017, Sobre el peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte que transitan en las vías generales de comunicación de jurisdicción federal (DOF, 26 de diciembre de 2017)", locator = "6.2.1 «Dimensiones máximas autorizadas», numeral 6.2.1.2: la altura máxima autorizada para todas las clases de vehículos «será de 4,25 m»", derived = "La altura máxima de la NOM-012-SCT-2, a la que remite el manual de la SCT (p. 95), aplicada a la caja del semirremolque." }
+front_overhang = 0.910
+rear_overhang = 1.370
+corner_chamfer = 0.0
+towed_from_hitch = 7.780
+hitch_from_rear_axle = 1.370
+
+[units.rear_axle]
+position = 8.690
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 4.050
+width = 2.590
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el manual de la SCT no da la altura del dolly. Se toma la del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de la quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; el piso del remolque se apoya sobre ella." }
+front_overhang = 0.000
+rear_overhang = 1.160
+corner_chamfer = 0.0
+towed_from_hitch = 2.890
+hitch_from_rear_axle = 0.0
+
+[units.rear_axle]
+position = 2.890
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 10.060
+width = 2.590
+height = { metres = 4.25, basis = "design", document = "SCT · NOM-012-SCT-2-2017, Sobre el peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte que transitan en las vías generales de comunicación de jurisdicción federal (DOF, 26 de diciembre de 2017)", locator = "6.2.1 «Dimensiones máximas autorizadas», numeral 6.2.1.2: la altura máxima autorizada para todas las clases de vehículos «será de 4,25 m»", derived = "La altura máxima de la NOM-012-SCT-2, a la que remite el manual de la SCT (p. 95), aplicada a la caja del remolque." }
+front_overhang = 0.910
+rear_overhang = 1.370
+corner_chamfer = 0.0
+towed_from_hitch = 7.780
+
+[units.rear_axle]
+position = 8.690
+track = 2.290
+tyre_width = 0.30
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.13 «Dimensiones y trayectoria de giro del vehículo de proyecto DE-2545», p. 100: tracto de 2,44 m de ancho, con 1,19 m del frente al eje delantero, 4,38 m del eje delantero al primer eje motriz, 1,28 m entre los ejes motrices, 5,02 m del eje delantero al centro del tándem motriz y una cota de 1,35 m junto al tándem; semirremolque y remolque de 2,59 m de ancho y 10,06 m de largo cada uno, con 0,91 m del frente al pivote, 7,78 m del pivote al centro de su tándem y 1,37 m de ahí a la cola; 2,89 m de la cola del semirremolque al pivote del remolque, con el tándem del dolly bajo ese pivote; 1,22 m entre los ejes del tándem del remolque; 25,45 m del eje delantero al último eje y 27,40 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, y cada unidad lleva el ancho que le acota la figura. (1) Tracto: voladizo delantero 1,19 m y distancia entre ejes 5,02 m (4,38 + 1,28 / 2). La cota de 1,35 m que la figura rotula junto al tándem se lee como el fin del bastidor desde el centro del tándem, como en los tractos de AASHTO de la biblioteca: largo 1,19 + 5,02 + 1,35 = 7,560 m. El pivote va sobre el centro del tándem (desplazamiento 0), donde cae su línea en la figura. (2) Semirremolque: 0,91 m del frente al pivote, 7,78 m del pivote al centro de su tándem y cola de 1,37 m: largo 10,060 m, el de la figura, con el gancho en la cola (1,37 m detrás del centro del tándem), como el primer semirremolque del WB-20D de AASHTO. Una unidad arrastrada mide su voladizo delantero desde el enganche. (3) El remolque se modela como el WB-20D: un dolly y una caja que se apoya en él. El ojo de la lanza del dolly va en el gancho y su eje equivalente, con la quinta rueda, a 2,89 m, bajo el pivote de la caja, donde la figura dibuja el centro del tándem del dolly. La figura no acota la separación de los ejes del dolly ni su bastidor: se dibujan con los 1,22 m que acota entre los ejes del remolque, que dibuja igual, y con los 0,55 m de bastidor detrás del último eje que supone el WB-20D: largo 2,89 + 1,22 / 2 + 0,55 = 4,050 m (supuesto del complemento; queda bajo el remolque). (4) Caja del remolque: la misma del semirremolque, 0,91 + 7,78 + 1,37 = 10,060 m. Cierre: 1,19 + 5,02 + 7,78 + 1,37 + 2,89 + 7,78 + 1,37 = 27,40 m de largo y 5,02 + 7,78 + 1,37 + 2,89 + 7,78 + 1,22 / 2 = 25,45 m del eje delantero al último eje, la distancia entre ejes extremos que da el código DE-2545 en centímetros (glosario, p. 559)."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.13, p. 100: anchos de 2,44 m (tracto) y 2,59 m (semirremolque y remolque); la figura no da vías ni llantas; Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da las vías ni las llantas de este vehículo, así que el borde exterior de cada rueda va en el costado de la carrocería de su unidad (vía + ancho de llanta = ancho), con una llanta de 0,30 m: vía = 2,44 − 0,30 = 2,140 m en el tracto y 2,59 − 0,30 = 2,290 m en el semirremolque, el dolly y el remolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.13, p. 100: «Radio de giro mínimo = 13.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha; «CTR = 12.50 m» y «*CTR = Radio de giro al centro del eje frontal»; «*Considere el ángulo de viraje de 28.4°»; «*Considere el ángulo del tractor/semirremolque de 45°» y «*Considere el ángulo del semirremolque/remolque de 70°»; «14.09 m máx» y «3.81 m mín»; Glosario, p. 561: «Radio de Giro: Radio de la circunferencia definida por la trayectoria de la rueda delantera externa del vehículo, cuando éste efectúa un giro»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Se lee en el centro de la huella de esa rueda, la lectura que gira más abierto, como en los vehículos de diseño de Japón y de Corea: δ = atan(L / (√(R² − L²) − t / 2)), con R = 13,72 m, L = 5,02 m (distancia entre ejes del tracto) y t = 2,14 m (vía delantera), que da 23,225°. La figura imprime 28,4°, el mismo ángulo que las figuras III.11 y III.12, cuyo tracto tiene 5,95 m entre ejes (asin(5,95 / 12,50) = 28,42°): con los 5,02 m de este tracto, 28,4° harían girar el centro del eje delantero con radio 5,02 / sen 28,4° = 10,55 m, no sobre el CTR de 12,50 m. El CTR da asin(L / CTR) = asin(5,02 / 12,50) = 23,68°, y con él y el ancho de 2,44 m del tracto la rueda delantera externa pasaría a 13,63 m del centro por su borde exterior, no a 13,72 m: las cotas de la figura no cierran. Se toma el ángulo menor, 23,225°, del lado seguro. Con él, el centro del eje delantero gira con radio L / sen δ = 12,730 m y la esquina delantera exterior del tracto pasa a 14,33 m del centro (la figura da 14,09 m como máximo), y su trayectoria interior pasa a 4,22 m, 0,41 m por fuera de los 3,81 m mínimos de la figura: el barrido del modelo es 0,16 m más angosto que el de la figura. Con el CTR de la figura, el giro del modelo pasa a 14,11 y 3,83 m del centro, como el de la figura: la figura gira con 23,68°, no con 28,4°. La figura pide considerar 45° entre el tracto y el semirremolque y 70° entre el semirremolque y el remolque, pero no dice que sean topes de las articulaciones: no se fijan."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.13, p. 100: dibuja las carrocerías en planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la figura; es la forma más ancha de la carrocería"

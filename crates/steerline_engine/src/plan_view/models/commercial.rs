@@ -1129,6 +1129,40 @@ pub(super) fn converter_dolly(sketch: &mut Sketch<'_>) {
     sketch.rect(0.64, 0.93, -0.44, 0.44);
 }
 
+/// Antetren convertidor de dos ejes de los tractos con semirremolque y
+/// remolque de la SCT: el del WB-20D (`converter_dolly`) con el tándem de su
+/// grupo (`group`, desde el eje equivalente). Sus cotas, en metros, son las
+/// de aquel desde su eje (2,13 m de 2,68): el fin de la lanza 0,656 m y el
+/// frente de los guardabarros 0,5756 m delante del primer eje, la cola de
+/// los guardabarros 0,4964 m detrás del último y la quinta rueda de 0,4148 m
+/// delante a 0,3624 m detrás del eje equivalente, el centro del tándem.
+pub(super) fn tandem_converter_dolly(sketch: &mut Sketch<'_>, group: &[f64]) {
+    let length = sketch.unit.length;
+    let axle = sketch.unit.rear_axle.position;
+    let first = axle + group.first().copied().unwrap_or(0.0);
+    let last = axle + group.last().copied().unwrap_or(0.0);
+    let at = |x: f64| x / length;
+    let (bar, fender_front, fender_rear) =
+        (at(first - 0.656), at(first - 0.5756), at(last + 0.4964));
+    sketch.shape(
+        [
+            (0.0, -0.08),
+            (bar, -0.38),
+            (fender_front, -1.0),
+            (fender_rear, -1.0),
+            (1.0, -0.44),
+            (1.0, 0.44),
+            (fender_rear, 1.0),
+            (fender_front, 1.0),
+            (bar, 0.38),
+            (0.0, 0.08),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.rect(at(axle - 0.4148), at(axle + 0.3624), -0.44, 0.44);
+}
+
 pub(super) fn heavy_tractor(sketch: &mut Sketch<'_>) {
     // Tractocamión pesado Kenworth T880 6×4 Day Cab con capó largo, torre protectora y tándem trasero.
     sketch.shape(

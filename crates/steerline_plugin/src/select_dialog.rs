@@ -25,6 +25,7 @@ pub enum Category {
     JpKozorei,
     KrGujo,
     CnJtgD20,
+    MxSct,
     Car,
     Suv,
     Pickup,
@@ -45,7 +46,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 27] = [
+const CATEGORIES: [Category; 28] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -55,6 +56,7 @@ const CATEGORIES: [Category; 27] = [
     Category::JpKozorei,
     Category::KrGujo,
     Category::CnJtgD20,
+    Category::MxSct,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -88,6 +90,7 @@ impl Category {
             Category::JpKozorei => tr!("category", "jp-kozorei"),
             Category::KrGujo => tr!("category", "kr-gujo"),
             Category::CnJtgD20 => tr!("category", "cn-jtg-d20"),
+            Category::MxSct => tr!("category", "mx-sct"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -144,6 +147,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::KrGujo
     } else if v.id.starts_with("cn-jtg-d20-") {
         Category::CnJtgD20
+    } else if v.id.starts_with("mx-sct-") {
+        Category::MxSct
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -240,6 +245,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::JpKozorei => " (Kozorei)",
         Category::KrGujo => " (Gujo Gyuchik)",
         Category::CnJtgD20 => " (JTG D20)",
+        Category::MxSct => " (SCT)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1344,6 +1350,7 @@ mod tests {
             "jp-kozorei-mio",
             "kr-gujo-mio",
             "cn-jtg-d20-mio",
+            "mx-sct-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

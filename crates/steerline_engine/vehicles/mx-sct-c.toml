@@ -1,0 +1,59 @@
+# Camión de 3 ejes C 12,50 m (SCT): el vehículo de proyecto «C» del Manual de
+# Proyecto Geométrico de Carreteras de la SCT (edición 2018), el de los caminos
+# tipo D: Tabla III.2 y Figura III.9. Radio de giro: 15,72 m, leído en el
+# centro de la huella de la rueda delantera externa. El largo (12,50 m) y el
+# ancho (2,60 m) son los de la tabla, mayores que los de la figura; el voladizo
+# trasero cierra el largo. La altura es la máxima de la NOM-012-SCT-2, a la que
+# el manual remite.
+id = "mx-sct-c"
+name = "Camión de 3 ejes C 12,50 m (SCT)"
+class = "camión de 3 ejes"
+# atan(7.62 / (sqrt(15.72² - 7.62²) - 2.30 / 2)) = 31.165°
+max_steer = 0.543924409048
+silueta = "camion"
+
+[[units]]
+length = 12.500
+width = 2.600
+height = { metres = 4.25, basis = "design", document = "SCT · NOM-012-SCT-2-2017, Sobre el peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte que transitan en las vías generales de comunicación de jurisdicción federal (DOF, 26 de diciembre de 2017)", locator = "6.2.1 «Dimensiones máximas autorizadas», numeral 6.2.1.2: la altura máxima autorizada para todas las clases de vehículos «será de 4,25 m»", derived = "El Manual de Proyecto Geométrico de Carreteras de la SCT (2018) no da la altura de sus vehículos de proyecto: dice (p. 95) que sus características físicas y operacionales son las de los vehículos que autoriza la NOM-012-SCT-2. Se toma la altura máxima que esa norma autoriza a todas las clases, en la edición vigente al publicarse el manual (julio de 2018): 4,25 m, del lado seguro." }
+front_overhang = 1.270
+rear_overhang = 3.610
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.270
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.890
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Tabla III.2 «Vehículos de proyecto, según el tipo de camino», p. 95, columna D, vehículo de proyecto C: longitud total 12.50 m, distancia entre ejes extremos 762 cm, ancho total 260 cm y entrevía 260 cm; Figura III.9 «Dimensiones y trayectoria de giro del vehículo de proyecto “C”», p. 96: 1,27 m del frente al eje delantero, 7,62 m del eje delantero al centro del tándem trasero, 3,20 m del centro del tándem a la cola, largo 12,09 m y ancho 2,44 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla y la figura describen el mismo vehículo C: la tabla da 762 cm de distancia entre ejes extremos, la cota que la figura pone del eje delantero al centro del tándem trasero, 7,62 m. Esa es la distancia entre ejes del modelo, que trata el tándem como un eje equivalente en su centro. Difieren en el largo (12,50 m en la tabla, 12,09 m en la figura) y en el ancho (2,60 y 2,44 m): se toman los mayores, del lado seguro. El voladizo delantero es el de la figura, 1,27 m, con el que traza su vuelo delantero; el voladizo trasero cierra el largo de la tabla: 12,50 − 1,27 − 7,62 = 3,61 m, más que los 3,20 m de la figura."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Tabla III.2 «Vehículos de proyecto, según el tipo de camino», p. 95, fila «Entrevía del vehículo, en centímetros», columna D: 260; Glosario, p. 559: «Entrevía (EV): Distancia entre las caras externas de las llantas traseras de un vehículo de proyecto»; el manual no da el ancho de las llantas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La entrevía de la tabla va de cara externa a cara externa de las llantas y es igual al ancho (2,60 m): el borde exterior de cada rueda queda en el costado de la carrocería. Supuesto del complemento, del lado seguro: llantas de 0,30 m, como en los demás vehículos de diseño de la biblioteca, y vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.9, p. 96: «Radio de giro mínimo = 15.72 m», del centro de giro a la «Trayectoria de la rueda delantera izquierda», la externa en su giro a la derecha; «CTR = 14.50 m» y «*CTR = Radio de giro al centro del eje frontal»; «*Considere el ángulo de viraje de 31.7°»; «16.19 m máx» y «11.13 m mín»; Glosario, p. 561: «Radio de Giro: Radio de la circunferencia definida por la trayectoria de la rueda delantera externa del vehículo, cuando éste efectúa un giro»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto de la rueda mide su radio de giro: el glosario lo define por la trayectoria de la rueda delantera externa. Se lee en el centro de la huella de esa rueda, la lectura que gira más abierto, como en los vehículos de diseño de Japón y de Corea: δ = atan(L / (√(R² − L²) − t / 2)), con R = 15,72 m, L = 7,62 m y t = 2,30 m (vía delantera), que da 31,165°. El 31,7° de la figura es asin(L / CTR) = asin(7,62 / 14,50) = 31,70°, el ángulo con que el centro del eje delantero gira sobre el CTR; con él, la rueda delantera externa pasaría a 15,55 m del centro por su borde exterior con el ancho de 2,44 m de la figura, y a 15,62 m con los 2,60 m de la tabla, no a 15,72 m: las cotas de la figura no cierran. Se toma el ángulo menor, 31,165°, del lado seguro. Con él, el centro del eje delantero gira con radio L / sen δ = 14,725 m y la esquina delantera exterior pasa a 16,50 m del centro (la figura da 16,19 m como máximo) y su trayectoria interior, a 11,32 m, 0,19 m por fuera de los 11,13 m mínimos de la figura: el barrido del modelo es 0,12 m más ancho que el de la figura. Con el CTR de la figura, el giro del modelo pasa a 16,28 y 11,06 m del centro: el de la figura, ensanchado por los 2,60 m de la tabla (la figura dibuja 2,44 m)."
+
+[[sources]]
+document = "SCT, Dirección General de Servicios Técnicos · Manual de Proyecto Geométrico de Carreteras, edición 2018 (julio de 2018)"
+locator = "Figura III.9, p. 96: dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), como las dibuja la figura; es la forma más ancha de la carrocería"

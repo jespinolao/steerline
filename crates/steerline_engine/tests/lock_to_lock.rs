@@ -25,6 +25,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(Kozorei)",
         "(Gujo Gyuchik)",
         "(JTG D20)",
+        "(SCT)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))
@@ -118,8 +119,8 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 }
 
 /// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
-/// 道路構造令, 도로구조규칙 y JTG D20) toman la norma: los 6 s de Austroads
-/// AP-G34-23, §3.5.
+/// 道路構造令, 도로구조규칙, JTG D20 y el manual de la SCT) toman la norma: los
+/// 6 s de Austroads AP-G34-23, §3.5.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin().into_iter().filter(is_design).collect();

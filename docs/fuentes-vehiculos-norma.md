@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙 y JTG D20)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20 y SCT)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -447,6 +447,60 @@ La tabla 2.1.3 trae otros dos vehículos, cuyas figuras no cuadran con el modelo
 
 En los cruces a nivel, el comentario 10.4.2 diseña los giros con la trayectoria del camión, que sí está en la biblioteca, y comprueba con el 铰接列车, donde haga falta, el sobreancho y el espacio libre de giro.
 
+## Vehículos de proyecto de México (SCT)
+
+Recopilado el 2026-12-02. Fuente: SCT, Dirección General de Servicios Técnicos, *Manual de Proyecto Geométrico de Carreteras*, edición 2018 (julio de 2018):
+- p. 95, «Vehículos de proyecto»: sus características físicas y operacionales son las de los vehículos que autoriza la NOM-012-SCT-2, y la Tabla III.2 «Vehículos de proyecto, según el tipo de camino» da el de cada tipo de carretera, con su longitud total, la distancia entre sus ejes extremos, su ancho y su entrevía: el TSR en los caminos ET y A, el CR en los B, el TS en los C y el C en los D;
+- las figuras III.9 y III.11 a III.14, pp. 96 y 98 a 101, «Dimensiones y trayectoria de giro del vehículo de proyecto …»: cada una acota un vehículo en planta y dibuja su giro de 180° con su «Radio de giro mínimo», hasta la trayectoria de la rueda delantera externa, el CTR («Radio de giro al centro del eje frontal»), el ángulo de viraje que pide considerar y los radios máximo y mínimo de lo que barre;
+- el glosario: p. 559, la distancia entre ejes (DE), «entre los ejes extremos de un vehículo de proyecto, expresada en centímetros», que nombra a cada vehículo, y la entrevía, «entre las caras externas de las llantas traseras»; p. 561, el radio de giro, de la circunferencia «definida por la trayectoria de la rueda delantera externa del vehículo».
+
+Se agregan los cinco que el manual define por completo: sus figuras acotan en planta todas sus distancias, del frente a la cola, y el ancho de cada unidad, y dan su radio de giro; lo que falta (la altura, las vías y el dolly) sale de reglas declaradas, abajo. Son el C de la Tabla III.2, que rige en los caminos D (Figura III.9); el DE-2970, el TSR de la Tabla III.2, que rige en los ET y A (Figura III.14), y el DE-1890, el DE-1980 y el DE-2545 (figuras III.11 a III.13), que la tabla no asigna a un tipo de camino.
+
+| Id | Vehículo | Ancho | Largo | Vol. del. | Entre ejes | Vol. tras. | Radio mínimo | CTR | Máx. / mín. | Viraje | Articulación |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `mx-sct-c` | Camión de 3 ejes C (Fig. III.9) | 2,60 | 12,50 | 1,27 | 7,62 | 3,61 | 15,72 | 14,50 | 16,19 / 11,13 | 31,7° | — |
+| `mx-sct-de-1890` | Tracto con semirremolque DE-1890 (Fig. III.11) | 2,44 / 2,59 | 20,88 | 1,22 | 5,95 + 12,34 | 1,37 | 13,72 | 12,50 | 14,16 / 2,43 | 28,4° | 65° |
+| `mx-sct-de-1980` | Tracto con semirremolque DE-1980 (Fig. III.12) | 2,44 / 2,59 | 22,41 | 1,22 | 5,95 + 13,26 | 1,98 | 13,72 | 12,50 | 14,16 / 1,33 | 28,4° | 68,5° |
+| `mx-sct-de-2545` | Tracto con semirremolque y remolque DE-2545 (Fig. III.13) | 2,44 / 2,59 | 27,40 | 1,19 | 5,02 + 7,78 + 2,89 + 7,78 | 1,37 | 13,72 | 12,50 | 14,09 / 3,81 | 28,4° | 45° y 70° |
+| `mx-sct-de-2970` | Tracto con semirremolque y remolque DE-2970 (Fig. III.14) | 2,60 | 31,66 | 1,19 | 5,02 + 9,91 + 2,89 + 9,91 | 1,37 | 15,72 | 14,50 | 16,06 / 3,67 | 28,4° | 45° y 70° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al centro del tándem trasero; en los tractos, al centro de su tándem, sobre el que va el pivote, y en cada caja, del pivote al centro de su tándem. En los DE-2545 y DE-2970, 2,89 m va del gancho, en la cola del semirremolque, 1,37 m detrás del centro de su tándem, al centro del tándem del dolly, bajo el pivote del remolque. El voladizo trasero es el de la última caja, desde el centro de su tándem. Máx. y mín. son los radios de lo que barre el vehículo en la figura; viraje y articulación, los ángulos que la figura pide considerar.
+
+### Lo que la biblioteca deriva o supone
+
+- **Radio de giro, en el centro de la huella de la rueda delantera exterior.** El manual no dice en qué punto de la rueda lo mide: lo define por la trayectoria de la rueda delantera externa. Se lee en el centro de la huella, la lectura que gira más abierto, como en los de Japón y Corea: con δ = atan(L / (√(R² − L²) − t / 2)) salen 31,165° en el C, 27,784° en el DE-1890 y el DE-1980, 23,225° en el DE-2545 y 20,061° en el DE-2970.
+- **Las cotas de giro de las figuras no cierran, y se toma el ángulo menor.** En las cinco, el radio de giro mínimo es el CTR más 1,22 m (15,72 = 14,50 + 1,22 y 13,72 = 12,50 + 1,22), la mitad de los 2,44 m de ancho que dibujan el camión y los tractos: una suma que no cuenta la distancia entre ejes. Girando sobre el CTR, con el ancho que dibuja la figura, la rueda delantera externa pasa por su borde exterior entre 0,07 y 0,17 m dentro del radio publicado (por ejemplo, a 13,59 m en el DE-1890). El ángulo de viraje impreso es el del CTR, asin(L / CTR), en las figuras III.9, III.11 y III.12 (31,70° y 28,42°); las III.13 y III.14, cuyo tracto tiene 5,02 m entre ejes, repiten el 28,4° del tracto de 5,95 m, aunque su CTR da 23,68° y 20,26°. Entre el ángulo del radio publicado, leído en el centro de la huella, y el de la figura, se toma el menor, del lado seguro. El cálculo de cada vehículo está en su `derived`.
+- **Ancho y largo: los mayores.** Donde la Tabla III.2 y la figura difieren, se toma el mayor: en el C, 12,50 m de largo y 2,60 m de ancho (la figura, 12,09 y 2,44 m), con el voladizo trasero que cierra el largo; en el DE-2970, 2,60 m de ancho en todas sus unidades (la figura, 2,44 m el tracto y 2,59 m las cajas) y los 31,66 m que suman sus cotas (la tabla, 31 m).
+- **Tándems: un eje equivalente en su centro.** Las figuras acotan 1,28 m entre los ejes del tándem de los tractos y 1,22 m en los demás: así los dibujan la vista lateral, la planta y el modelo 3D. Los códigos DE cierran con esa separación: la distancia del eje delantero al último eje es la del código, en centímetros (en el DE-1980 y el DE-2970, 19,82 y 29,71 m, que el código redondea).
+- **Tracto: voladizo trasero de 1,35 m y pivote sobre el centro del tándem.** Las figuras III.11 a III.14 rotulan una cota de 1,35 m junto al tándem del tracto, que se lee, como en los tractos de AASHTO, como el fin del bastidor desde el centro del tándem. El pivote va sobre ese centro, donde cae su línea en las figuras y donde cierran sus cotas.
+- **Semirremolque y remolque (DE-2545 y DE-2970), como el WB-20D de AASHTO.** El remolque es un dolly y una caja que se apoya en él. El gancho va en la cola del semirremolque, 1,37 m detrás del centro de su tándem; el ojo de la lanza del dolly, en el gancho, y su eje equivalente, con la quinta rueda, 2,89 m detrás, bajo el pivote de la caja, donde la figura dibuja el centro del tándem del dolly. La figura no acota la separación de los ejes del dolly ni su bastidor: se dibujan con los 1,22 m del remolque y con los 0,55 m de bastidor detrás del último eje que supone el WB-20D, en un dolly de 4,05 m que queda bajo la caja.
+- **Vías y llantas: el borde exterior de cada rueda en el costado.** La Tabla III.2 da una entrevía, de cara externa a cara externa de las llantas traseras, igual al ancho (260 cm), y el manual dice que en sus camiones de diseño el ancho de la carrocería es igual a esa entrevía (p. 110). Las figuras no dan vías: en los cinco, con llantas de 0,30 m, vía = ancho − 0,30.
+- **Altura: 4,25 m, la máxima de la NOM-012-SCT-2-2017 (6.2.1.2),** la norma a la que remite el manual (p. 95), que no acota el alto: en cada caja y también en el tracto. El dolly, que el manual tampoco acota, toma los 1,25 m del antetren del WB-20D (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación:** las figuras piden considerar 65° (DE-1890), 68,5° (DE-1980) y 45° y 70° (DE-2545 y DE-2970) entre las unidades, pero no dicen que sean topes, así que no se fijan.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las figuras.
+- **Dibujos:** el C toma la forma del SU-12 de AASHTO; el DE-1890, la del WB-19, y el DE-1980, la del WB-20; el DE-2545 y el DE-2970, el tracto del T3S3 del DG-2018 y dos furgones como los del WB-20D, con el dolly de dos ejes que dibuja el generador del antetren del WB-20D, de lado, en planta y en 3D. Cambian los colores.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro de la huella del neumático delantero exterior de cada uno en su radio, con hasta 1 mm por fuera (la lista `AT_TYRE_CENTRE`).
+- `crates/steerline_engine/tests/sct.rs` comprueba la longitud, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, a las distancias de las figuras, y dónde va cada enganche. Comprueba además el giro de 180° de cada figura: con el centro del eje delantero sobre su CTR, la esquina delantera exterior del modelo no pasa por dentro del máximo de la figura ni más de 10 cm por fuera, y su trayectoria interior pasa a menos de 10 cm del mínimo; con su propio ángulo, el menor, el modelo gira más abierto que la figura, y su trayectoria interior pasa donde dice su `derived`.
+
+| Id | Figura: máx. / mín. | Modelo con el CTR de la figura | Modelo con su ángulo | Lo que barre, frente a la figura |
+|---|---|---|---|---|
+| `mx-sct-c` | 16,19 / 11,13 | 16,28 / 11,06 | 16,50 / 11,32 | 0,12 m más ancho |
+| `mx-sct-de-1890` | 14,16 / 2,43 | 14,16 / 2,44 | 14,42 / 2,90 | 0,21 m más angosto |
+| `mx-sct-de-1980` | 14,16 / 1,33 | 14,16 / 1,36 | 14,42 / 1,83 | 0,24 m más angosto |
+| `mx-sct-de-2545` | 14,09 / 3,81 | 14,11 / 3,83 | 14,33 / 4,22 | 0,16 m más angosto |
+| `mx-sct-de-2970` | 16,06 / 3,67 | 16,15 / 3,68 | 16,28 / 3,91 | 0,02 m más angosto |
+
+Radios exterior / interior, en metros. Con el CTR de la figura, el modelo traza su giro: en el C y el DE-2970, con la esquina más afuera por los 2,60 m de la tabla (la figura dibuja 2,44 m). Con el ángulo menor, la trayectoria interior de los cuatro tractos queda de 0,24 a 0,50 m por fuera de la de la figura, y lo que barren, hasta 0,24 m más angosto: es lo que da su radio publicado, leído en el centro de la huella; la figura gira con el ángulo mayor.
+
+### Lo que no se agregó
+
+- **El TS (DE-1540) y el CR (DE-2643) de la Tabla III.2,** de los caminos C y B: la tabla da solo su longitud total, la distancia entre sus ejes extremos, su ancho y su entrevía, y ninguna figura los acota ni da su giro.
+- **El C3R4-48 de la Figura III.10** (p. 97), que dibuja sus trayectorias a deflexiones de 30° a 180° con el ángulo máximo de dirección de 30,0°: no acota la distancia entre los ejes del camión ni da un radio de giro.
+- **Las designaciones de la Tabla I.1** (p. 12, «de acuerdo con la NOM 012 SCT-2-2014»), **de las tablas de ampliación III.4 a III.7** (pp. 112 a 115) **y de la Tabla III.13** (p. 185): DE-2836, DE-2434, DE-1760, DE-1594, DE-846 y DE-790. No coinciden con las de la Tabla III.2 ni entre ellas (el DE-2434 es un C3-R3 de 28,5 m en la Tabla I.1 y un «C3-S3 de 20.80 m» en la III.13), y ninguna tiene su giro.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, y la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -459,3 +513,4 @@ Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra
 - **Los otros tres vehículos del comentario coreano** (el bus de los carriles bus, el bus articulado del BRT y el camión con remolque): sin altura publicada (ver arriba).
 - **Los otros dos vehículos de la JTG D20** (el 大型客车 y el 铰接列车): sus figuras no cuadran con el modelo de la biblioteca (ver arriba).
 - **La JTG B01-2014,** la norma técnica de carreteras china, de la que la JTG D20 toma sus vehículos de diseño (comentario 10.4.1): no se leyó.
+- **Los demás vehículos de proyecto del manual de la SCT** (el TS, el CR y el C3R4-48): sin todas sus cotas o sin su giro (ver arriba).

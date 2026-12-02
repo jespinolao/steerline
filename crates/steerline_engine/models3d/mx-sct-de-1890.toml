@@ -1,0 +1,147 @@
+# Tracto con semirremolque DE-1890 20,88 m (SCT): ficha de forma del modelo
+# 3D. Vehículo de diseño: el tracto de capó largo con litera y el
+# semirremolque furgón del WB-19 de AASHTO, a las medidas de cada unidad de
+# su archivo: tracto con tándem y semirremolque con tándem. Cambian los
+# colores y el estanque de combustible: su radio va en metros y el tracto
+# tiene 2,44 m de ancho, no los 2,59 m del WB-19, así que su centro pasa de
+# 0,735 a 0,72 del semiancho para que el estanque y sus zunchos queden dentro
+# del costado. Las demás piezas son las del WB-19. x en fracciones del largo
+# de cada unidad desde su frente, z de la altura y u del semiancho; radios y
+# retiros en metros.
+base = "aashto-wb-19"
+vehicles = ["mx-sct-de-1890"]
+style = "tracto"
+
+[colors]
+paint = [196, 214, 200]
+paint_note = "color de catálogo: verde salvia (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 222, 218]
+cargo_note = "semirremolque blanco roto (vehículo de diseño, sin catálogo)"
+
+[[heavy.parts]]
+kind = "caja"
+name = "extensiones laterales"
+color = "paint"
+x = [0.55539, 0.62231]
+u = [0.935, 0.975]
+z = [0.29684, 0.98054]
+round = 0.015
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "prolongación de goma de las extensiones"
+color = "trim"
+x = [0.62114, 0.64042]
+u = [0.942, 0.968]
+z = [0.30414, 0.97324]
+pair = true
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.11751, 0.99412]
+z = [0.18978, 0.25547]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "quinta_rueda"
+z = 0.3017
+radius = 0.45
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.30787, 0.49589]
+u = 0.72
+z = 0.16788
+radius = 0.33
+side = "izquierda"
+
+[[heavy.parts]]
+kind = "caja"
+name = "postratamiento"
+color = "metal"
+x = [0.30787, 0.40188]
+u = [-0.985, -0.52]
+z = [0.09732, 0.27251]
+round = 0.02
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+color = "chassis"
+x = [0.41363, 0.48179]
+u = [-0.98, -0.58]
+z = [0.13382, 0.25547]
+round = 0.02
+
+[[heavy.parts]]
+kind = "peldanos"
+color = "metal"
+x = [0.23502, 0.29965]
+z = [0.11679, 0.20438]
+u = 0.985
+depth = 0.24
+top = 0.29075
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.21034
+z = 0.45255
+u = 1.0
+size = [0.07, 0.10, 0.50]
+arm = 0.93
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+width = 0.66
+clear = 0.06
+sweep = 100.0
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06813
+
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.66986, 0.9877]
+z = [0.23114, 0.30414]
+half = 0.55
+web = 0.10
+
+[[heavy.parts]]
+unit = 1
+kind = "patas"
+x = 0.18797
+u = 0.42
+z = [0.0, 0.30414]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "faldones aerodinámicos"
+color = "chassis"
+x = [0.22556, 0.81681]
+u = [0.968, 0.985]
+z = [0.08029, 0.30292]
+round = 0.008
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "defensa"
+x = [0.99397, 0.99957]
+u = 0.88
+z = [0.10949, 0.14112]
+top = 0.30414
+
+[[heavy.parts]]
+unit = 1
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06813

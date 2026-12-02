@@ -135,7 +135,7 @@ mod tests {
 
     /// Las normas de los vehículos de diseño, como cierran su nombre. El de
     /// la española, «3.1-IC», lleva un punto que no es decimal.
-    const STANDARDS: [&str; 7] = [
+    const STANDARDS: [&str; 8] = [
         "(AASHTO)",
         "(REDEVU)",
         "(DG-2018)",
@@ -143,6 +143,7 @@ mod tests {
         "(Kozorei)",
         "(Gujo Gyuchik)",
         "(JTG D20)",
+        "(SCT)",
     ];
 
     /// Los idiomas que traducen los nombres: todos menos el castellano.
