@@ -47,7 +47,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 98] = [
+const PUBLISHED: [(&str, f64, &str); 99] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -346,6 +346,14 @@ const PUBLISHED: [(&str, f64, &str); 98] = [
         "ficha-bus-menarini-citymood-12e",
         10.754,
         "«Diametro minimo di volta tra muri (mm)» 21.508",
+    ),
+    // Karsan's radius of the Citymood 18 does not say where it is measured:
+    // read at the centre of the tyre, the corner would leave the legal ring
+    // (`RING_CAP`).
+    (
+        "ficha-bus-menarini-citymood-18",
+        11.493,
+        "«Turning Radius (mm)» 11.493",
     ),
     // Wrightbus publishes no turning figure for these two London buses: by a
     // declared exception, their turning circle comes from TfL's table of
@@ -748,7 +756,7 @@ const EU_RING: f64 = 12.50;
 /// point passes on 12,50 m, or at most `TOLERANCE` outside it, and on or
 /// outside the published radius, then read at the body; the wheel is not
 /// checked against it.
-const RING_CAP: [(&str, &str); 2] = [
+const RING_CAP: [(&str, &str); 3] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
     // the square corner at 12,577 and 13,634 m. The ie tram's rounded front,
     // measured on the seat plan of its sheet (`FRONT_CORNERS`), passes on
@@ -756,6 +764,12 @@ const RING_CAP: [(&str, &str); 2] = [
     // stays square (ρ = 0): with 0,185 m or more, it would need no cap.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
+    // Read there, Karsan's radius would put the Citymood 18's square corner
+    // at 13,31 m.
+    (
+        "ficha-bus-menarini-citymood-18",
+        "radio exterior de 12,50 m",
+    ),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel

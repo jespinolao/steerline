@@ -150,6 +150,7 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bus-iveco-urbanway-18-gnc", 6.0),
         ("ficha-bus-heuliez-gx-437-elec", 6.0),
         ("ficha-bus-volvo-7900-electric-articulated-18", 6.0),
+        ("ficha-bus-menarini-citymood-18", 6.0),
     ] {
         let t = for_vehicle(&vehicle(id)).unwrap_or_else(|| panic!("{id} sin tiempo"));
         assert_eq!((t.seconds, t.basis), (seconds, Basis::Class), "{id}");

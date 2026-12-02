@@ -16,7 +16,7 @@ use steerline_engine::Unit;
 /// `locator` de una de sus fuentes). El `derived` de `max_steer` despeja o
 /// mide cada ρ y lo redondea hacia arriba al centímetro, el lado que da el
 /// ángulo menor.
-pub const FRONT_CORNERS: [(&str, f64, &str); 17] = [
+pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
     // Su ancho de corona BOKraft, con el frente guiado sobre 12,50 m:
     // 0,3985 m.
     (
@@ -121,6 +121,9 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 17] = [
         0.44,
         "«CNG: 29 POSTI A SEDERE - 2 PORTE»",
     ),
+    // Medido en la planta de asientos de su ficha, la de Karsan, por la
+    // diagonal a 45° de la esquina: 0,427 m.
+    ("ficha-bus-menarini-citymood-18", 0.43, "«40 Fixed Seats»"),
 ];
 
 /// ρ del vehículo `id`, o 0 (la esquina viva) si no está en `FRONT_CORNERS`.

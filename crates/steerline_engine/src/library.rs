@@ -292,7 +292,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 50] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 51] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -319,6 +319,7 @@ const COMMERCIAL_FILES: [(&str, &str); 50] = vehicle_files![
     "ficha-bus-menarini-citymood-10.toml",
     "ficha-bus-menarini-citymood-12.toml",
     "ficha-bus-menarini-citymood-12e.toml",
+    "ficha-bus-menarini-citymood-18.toml",
     "ficha-bus-mercedes-benz-citaro-k.toml",
     "ficha-bus-mercedes-benz-ecitaro.toml",
     "ficha-bus-mercedes-benz-ecitaro-g.toml",

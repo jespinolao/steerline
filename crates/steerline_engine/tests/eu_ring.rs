@@ -46,7 +46,7 @@ const TOLERANCE: f64 = 0.001;
 
 /// The EU-homologated maker buses of the library. Each cites the
 /// Implementing Regulation (EU) 2021/535 in a source of its steering.
-const EU_TYPE_APPROVED: [&str; 13] = [
+const EU_TYPE_APPROVED: [&str; 14] = [
     "ficha-bus-bluebus-12",
     "ficha-bus-heuliez-gx-337-elec",
     "ficha-bus-heuliez-gx-437-elec",
@@ -57,6 +57,7 @@ const EU_TYPE_APPROVED: [&str; 13] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12",
     "ficha-bus-menarini-citymood-12e",
+    "ficha-bus-menarini-citymood-18",
     "ficha-bus-mercedes-benz-ecitaro",
     "ficha-bus-mercedes-benz-ecitaro-g",
     "ficha-bus-volvo-7900-electric-articulated-18",
@@ -272,6 +273,7 @@ fn the_measured_articulations_stay_at_their_measurement() {
         ("ficha-bus-iveco-urbanway-18-gnc", 1.90),
         ("ficha-bus-heuliez-gx-437-elec", 1.95),
         ("ficha-bus-volvo-7900-electric-articulated-18", 1.86),
+        ("ficha-bus-menarini-citymood-18", 1.80),
     ] {
         let hitch = vehicle(id).units[0].hitch_from_rear_axle.unwrap();
         assert!(

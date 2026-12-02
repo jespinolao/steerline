@@ -336,6 +336,7 @@ vehicle =
     .ficha-bus-menarini-citymood-10 = Menarini Citymood 10 (Italia)
     .ficha-bus-menarini-citymood-12 = Menarini Citymood 12 (Italia)
     .ficha-bus-menarini-citymood-12e = Menarini Citymood 12e (Italia)
+    .ficha-bus-menarini-citymood-18 = Menarini Citymood 18 (Internazionale)
     .ficha-bus-mercedes-benz-citaro-k = Mercedes-Benz Citaro K (Regno Unito)
     .ficha-bus-mercedes-benz-ecitaro = Mercedes-Benz eCitaro (Internazionale)
     .ficha-bus-mercedes-benz-ecitaro-g = Mercedes-Benz eCitaro G (Internazionale)

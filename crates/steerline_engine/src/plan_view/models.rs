@@ -199,6 +199,7 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         | "ficha-bus-menarini-citymood-10"
         | "ficha-bus-menarini-citymood-12"
         | "ficha-bus-menarini-citymood-12e"
+        | "ficha-bus-menarini-citymood-18"
         | "ficha-bus-wrightbus-streetdeck-106" => tyre(275., 70., 22.5),
         "ficha-bus-alexander-dennis-enviro400ev" => tyre(305., 70., 22.5),
         "ficha-bus-alexander-dennis-enviro200-108" | "ficha-bus-alexander-dennis-enviro200-89" => {
