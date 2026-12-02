@@ -25,7 +25,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Rund 90 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Rund 100 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.

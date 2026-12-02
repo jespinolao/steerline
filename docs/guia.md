@@ -191,6 +191,8 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **AASHTO (EE. UU.)**: basada en AASHTO, *A Policy on Geometric Design of Highways and Streets*, 7.ª edición (2018); de 15 a 130 km/h.
 - **Norma 3.1-IC (España)**: basada en la Norma 3.1-IC Trazado (Orden FOM/273/2016); de 40 a 140 km/h.
 - **Sétra 2006, confort (Francia)**: derivada de los radios mínimos del umbral *confort* del Sétra, *Comprendre les principaux paramètres de conception géométrique des routes* (2006), porque Francia no publica una tabla de fricción lateral; de 50 a 130 km/h.
+- **DM 2001 extraurbane (Italia)**: basada en el DM 5 novembre 2001 de Italia, *Norme funzionali e geometriche per la costruzione delle strade*, fila de las vías extraurbanas (tipos A, B, C y F); de 40 a 140 km/h.
+- **DM 2001 urbane (Italia)**: basada en la misma tabla del DM 5 novembre 2001, fila de las vías urbanas (tipos D, E y F); de 25 a 80 km/h.
 
 Las tablas y sus fuentes están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md). Para otra norma, se escribe en la casilla **Fricción lateral** el valor que esa norma pida.
 

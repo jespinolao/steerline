@@ -85,7 +85,7 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 - El decreto pide interpolar en línea recta entre las velocidades de la tabla, como Steerline hace con todas.
 - Según el decreto, los valores dejan, por seguridad, una parte de la adherencia para el esfuerzo longitudinal en la curva.
 - En las vías extraurbanas, la tabla de radios mínimos de la misma página usa 0,147 a 70 km/h y 0,118 a 90 km/h, algo menos que la interpolación lineal de la fila (0,150 y 0,120). Steerline interpola la fila, como pide el texto.
-- El DM 22 aprile 2004 (*Gazzetta Ufficiale* n. 147, de 25 de junio de 2004) cambió solo los artículos 2 y 3 del decreto, sobre su ámbito de aplicación, no la tabla.
+- El DM 22 aprile 2004, que modifica el decreto 5 novembre 2001, n. 6792 (*Gazzetta Ufficiale* Serie generale n. 147, de 25 de junio de 2004, pp. 33 y 34), sustituyó el art. 2 del decreto (su art. 1) y añadió unas palabras al art. 3 (su art. 2), los dos sobre el ámbito de aplicación: el decreto rige la construcción de tramos nuevos y es de referencia para adecuar las vías existentes. No tocó las normas anexas, que traen la tabla.
 
 | km/h | 40 | 60 | 80 | 100 | 120 | 140 |
 |---|---|---|---|---|---|---|

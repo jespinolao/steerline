@@ -25,12 +25,12 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 
 ## Punti di forza
 
-- **Circa 80 veicoli**: veicoli di progetto delle norme pubblicate (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC spagnola) e veicoli di serie, autobus, autocarri e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
+- **Circa 100 veicoli**: veicoli di progetto delle norme pubblicate (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC spagnola) e veicoli di serie, autobus, autocarri e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
 - **Ogni misura ha la sua fonte**: ogni valore indica il documento da cui proviene.
 - **Rimorchi e veicoli articolati**: autoarticolati, doppi semirimorchi e autosnodati, con le posizioni oltre il limite di articolazione disegnate in rosso.
 - **Sterzo posteriore e articolazione**: ruote posteriori sterzanti in controfase, sterzo sul solo asse posteriore (carrelli elevatori, reach stacker), pale e dumper ad articolazione centrale, motolivellatrici che sterzano le ruote anteriori e articolano il telaio, e sterzo a slittamento.
 - **Modalità di guida**: libera, ad arco di raggio fisso e rettilinea, in marcia avanti o in retromarcia, più svolte tipo e svolte agli incroci.
-- **Simulazione e profilo di velocità**: si simula una traiettoria a una data velocità, con un tempo del volante da battuta a battuta, una pendenza trasversale e un'aderenza trasversale, e si disegna la velocità operativa lungo la traiettoria. L'aderenza trasversale viene da una tabella scelta per ogni disegno, basata sul Manual de Carreteras del MOP (Cile), su A Policy on Geometric Design of Highways and Streets dell'AASHTO, 2018 (USA), sulla Norma 3.1-IC (Spagna) o sul DM 5 novembre 2001 (Italia).
+- **Simulazione e profilo di velocità**: si simula una traiettoria a una data velocità, con un tempo del volante da battuta a battuta, una pendenza trasversale e un'aderenza trasversale, e si disegna la velocità operativa lungo la traiettoria. L'aderenza trasversale viene da una tabella scelta per ogni disegno, basata sul Manual de Carreteras del MOP (Cile), su A Policy on Geometric Design of Highways and Streets dell'AASHTO, 2018 (USA), sulla Norma 3.1-IC (Spagna), sul DM 5 novembre 2001 (Italia) o, ricavata dai suoi raggi minimi, sul Sétra 2006 (Francia).
 - **Pianta, vista laterale e 3D**: una scheda tecnica del veicolo con la sua pianta, la vista laterale e le quote, e modelli 3D lungo la traiettoria.
 - **Unità per disegno**: quelle del disegno, o scelte per esso tra le unità che offre OCS (millimetri, centimetri, metri, chilometri, pollici, piedi, miglia e iarde).
 
@@ -48,11 +48,11 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 3. Steerline disegna la fascia d'ingombro, le tracce delle ruote e le sagome del veicolo come normali entità di OCS, su layer propri.
 4. Modificare i punti, simulare la traiettoria a una data velocità o vederla in 3D. La traiettoria è salvata nel disegno.
 
-La guida d'uso completa, in spagnolo, è in [docs/guia.md](../guia.md).
+La guida d'uso completa è in [docs/guide.md](../guide.md) (inglese) e in [docs/guia.md](../guia.md) (spagnolo).
 
 ## Installazione
 
-Steerline richiede **OCS 2026.48** (API dei plugin 33) su Windows x86_64, l'unica piattaforma su cui è stato provato.
+Steerline richiede **OCS 2026.48** (API dei plugin 33) su Windows, Linux o macOS, su x86_64 o ARM. Ogni modifica viene provata su Windows, Linux e macOS. Ogni versione compila una libreria per ciascun sistema e architettura, e la prova prima di pubblicarla. In OCS stesso è stato usato su Windows x86_64; Linux sarà provato a breve, e macOS non è stato ancora provato.
 
 1. In OCS, aprire il gestore dei plugin: **Plugin** nella pagina iniziale, o il comando `PLUGINS`.
 2. In **Aggiungi da GitHub**, incollare `https://github.com/jespinolao/steerline` e scegliere **Aggiungi archivio**.
@@ -61,7 +61,7 @@ Steerline richiede **OCS 2026.48** (API dei plugin 33) su Windows x86_64, l'unic
 
 ## Lingue
 
-Steerline parla la lingua scelta in OCS: spagnolo, inglese, francese, tedesco o italiano. Con qualsiasi altra lingua mostra l'inglese, come OCS. Con OCS 2026.48, Steerline recepisce un cambio di lingua al riavvio di OCS. Dalla versione di OCS successiva alla 2026.48 (PR #3852 di OCS), uno Steerline compilato per quella versione segue il cambio senza riavviare OCS: OCS riavvia i suoi plugin con la nuova lingua. La guida d'uso, [docs/guia.md](../guia.md), è in spagnolo.
+Steerline parla la lingua scelta in OCS: spagnolo, inglese, francese, tedesco o italiano. Con qualsiasi altra lingua mostra l'inglese, come OCS. Con OCS 2026.48, Steerline recepisce un cambio di lingua al riavvio di OCS. Dalla versione di OCS successiva alla 2026.48 (PR #3852 di OCS), uno Steerline compilato per quella versione segue il cambio senza riavviare OCS: OCS riavvia i suoi plugin con la nuova lingua. La guida d'uso è in inglese, [docs/guide.md](../guide.md), e in spagnolo, [docs/guia.md](../guia.md).
 
 ## Contribuire
 

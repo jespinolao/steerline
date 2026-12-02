@@ -6,8 +6,8 @@ A native Open CAD Studio (OCS) plugin for analyzing the **vehicle turning paths*
 
 - Plugin id: `cl.steerline`. Ribbon tab: "Steerline".
 - Internal units: meters and radians. The drawing is scaled by its unit or by the one chosen with the gear at the end of the ribbon (see [Drawing units](#drawing-units)).
-- Steerline speaks the language of OCS: Spanish, English, French or German; any other language shows English. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. In both cases a new Steerline session starts: what is remembered during the session, such as the radius of **Steering** or the last values of **Simulate** and **Profile**, goes back to its initial value.
-- The dialogs write numbers with the decimal separator of the OCS language: a comma in Spanish, French and German, and a point in English. In those three languages they are read with a comma or with a point, as is customary in CAD: "1.500" is 1.5. In English they are read only with a point. A number with more than one separator, such as "1.500,5", is not accepted.
+- Steerline speaks the language of OCS: Spanish, English, French, German or Italian; any other language shows English. With OCS 2026.48, a language change reaches Steerline when OCS restarts. From the OCS release after 2026.48 (OCS PR #3852), a Steerline built for that release follows the change without restarting OCS: OCS restarts its plugins with the new language. In both cases a new Steerline session starts: what is remembered during the session, such as the radius of **Steering** or the last values of **Simulate** and **Profile**, goes back to its initial value.
+- The dialogs write numbers with the decimal separator of the OCS language: a comma in Spanish, French, German and Italian, and a point in English. In those four languages they are read with a comma or with a point, as is customary in CAD: "1.500" is 1.5. In English they are read only with a point. A number with more than one separator, such as "1.500,5", is not accepted.
 - No vehicle data is invented: every dimension in the library carries its source. The dimensions are taken from published sheets; those derived from them, or assumed because no sheet publishes them (the tire width, for example), are marked as derived or assumed, with their rule, in each vehicle's file (the `derived` field of their source).
 
 ## Supported OCS version
@@ -191,6 +191,8 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **AASHTO (USA)**: based on AASHTO, *A Policy on Geometric Design of Highways and Streets*, 7th edition (2018); from 15 to 130 km/h.
 - **Norma 3.1-IC (Spain)**: based on the Norma 3.1-IC Trazado (Orden FOM/273/2016); from 40 to 140 km/h.
 - **Sétra 2006, confort (France)**: derived from the minimum radii of the Sétra's *confort* threshold, *Comprendre les principaux paramètres de conception géométrique des routes* (2006), because France does not publish a side friction table; from 50 to 130 km/h.
+- **DM 2001 extraurbane (Italy)**: based on Italy's DM 5 novembre 2001, *Norme funzionali e geometriche per la costruzione delle strade*, row of the extra-urban roads (types A, B, C and F); from 40 to 140 km/h.
+- **DM 2001 urbane (Italy)**: based on the same table of the DM 5 novembre 2001, row of the urban roads (types D, E and F); from 25 to 80 km/h.
 
 The tables and their sources are in [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md). For another standard, type the value that standard calls for in the **Side friction** box.
 
