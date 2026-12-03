@@ -1254,6 +1254,11 @@ impl Body {
                 return Self::Motocicleta;
             }
         }
+        // El remolque de bote de la casa rodante MH/B de AASHTO es un
+        // remolque, no una unidad de bus: sigue los cascos de su ficha.
+        if (id, index) == ("aashto-mh-b", 1) {
+            return Self::Trailer;
+        }
         match (vehicle.silhouette_kind(), index) {
             (Silhouette::Auto, 0) if id.starts_with("ficha-suv") => Self::Suv,
             (Silhouette::Auto, 0) => Self::Car,
@@ -1892,12 +1897,13 @@ fn build_unit(vehicle: &Vehicle, unit: &Unit, index: usize, plan: &PlanView) -> 
         ..Builder::default()
     };
     let body = Body::of(vehicle, index);
-    // Un automóvil con ficha de forma propia sigue su ficha; los demás, las
-    // carrocerías genéricas.
+    // Un automóvil con ficha de forma propia sigue su ficha, también cuando
+    // arrastra un remolque (los automóviles con remolque de AASHTO); los
+    // demás, las carrocerías genéricas.
     let own = matches!(body, Body::Car | Body::Suv | Body::Pickup)
         .then(|| spec::for_vehicle(ctx.id))
         .flatten()
-        .filter(|_| !ctx.bodies.is_empty() && vehicle.units.len() == 1);
+        .filter(|_| !ctx.bodies.is_empty());
     // Un camión, tracto o semirremolque con ficha de forma pesada sigue sus
     // cascos y piezas.
     let heavy = matches!(
@@ -2108,7 +2114,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 125);
+        assert_eq!(vehicles.len(), 129);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3169,7 +3175,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 18);
+        assert_eq!(checked, 20);
     }
 
     /// Puertas de cada automóvil: el GT86 y la F-150 de cabina simple tienen

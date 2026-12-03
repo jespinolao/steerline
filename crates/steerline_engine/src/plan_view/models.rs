@@ -27,6 +27,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
     match (id, index) {
         ("aashto-wb-20d", 0) => return commercial::cabover_tractor(sketch, 1.98),
         ("aashto-wb-20d", 2) => return commercial::converter_dolly(sketch),
+        ("aashto-p-b" | "aashto-mh-b", 1) => return commercial::boat_trailer(sketch),
         ("mx-sct-de-2545" | "mx-sct-de-2970", 2) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
@@ -114,6 +115,12 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     let id = vehicle.catalogue_id();
     if id == "ficha-camabaja-tracto-fontaine-55t" && index > 0 {
         return (0.96, 0.96);
+    }
+    // Los remolques de los vehículos recreativos de AASHTO (la casa rodante
+    // del P/T y el bote del P/B y del MH/B) llevan neumáticos de automóvil:
+    // el largo gráfico de su clase, el mismo del automóvil que los arrastra.
+    if index > 0 && matches!(id, "aashto-p-t" | "aashto-p-b" | "aashto-mh-b") {
+        return (0.66, 0.66);
     }
     if index > 0 {
         return (0.98, 0.98);

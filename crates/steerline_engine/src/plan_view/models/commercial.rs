@@ -1809,6 +1809,34 @@ pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0);
 }
 
+/// Bote sobre su remolque (el P/B y el MH/B de AASHTO): el casco, de proa
+/// aguzada y espejo de popa recto, con su bañera, el parabrisas y el motor
+/// fuera de borda sobre el espejo, como en su modelo 3D. La manga es el
+/// ancho de la unidad.
+pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
+    // Proa: y = 0,06 + 0,94 (1 − (1 − x / 0,40)²) hasta la manga, en
+    // x = 0,40.
+    let flank: Vec<Point> = (0..=10)
+        .map(|k| {
+            let x = 0.40 * f64::from(k) / 10.0;
+            let s = 1.0 - x / 0.40;
+            (x, 0.06 + 0.94 * (1.0 - s * s))
+        })
+        .chain([(0.975, 1.0), (1.0, 0.94)])
+        .collect();
+    sketch.shape(
+        flank
+            .iter()
+            .copied()
+            .chain(flank.iter().rev().map(|&(x, y)| (x, -y))),
+        true,
+        Role::Body,
+    );
+    sketch.rect(0.40, 0.43, -0.82, 0.82);
+    sketch.rect(0.43, 0.93, -0.80, 0.80);
+    sketch.rect(0.935, 0.995, -0.13, 0.13);
+}
+
 fn roof_box(sketch: &mut Sketch<'_>, from: f64) {
     sketch.shell(
         &[(from, 0.93), (from + 0.016, 1.0), (0.985, 1.0), (1.0, 0.96)],

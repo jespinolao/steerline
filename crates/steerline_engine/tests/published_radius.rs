@@ -54,7 +54,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 125] = [
+const PUBLISHED: [(&str, f64, &str); 129] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -491,6 +491,10 @@ const PUBLISHED: [(&str, f64, &str); 125] = [
     ),
     ("aashto-bus-12", 12.70, "radio mínimo de diseño 12,70 m"),
     ("aashto-su-12", 15.60, "radio mínimo de diseño 15,60 m"),
+    ("aashto-mh", 12.11, "radio mínimo de diseño 12,11 m"),
+    ("aashto-p-t", 10.03, "radio mínimo de diseño 10,03 m"),
+    ("aashto-p-b", 7.26, "radio mínimo de diseño 7,26 m"),
+    ("aashto-mh-b", 15.19, "radio mínimo de diseño 15,19 m"),
     (
         "dg2018-b2",
         12.80,

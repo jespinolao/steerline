@@ -283,6 +283,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = Autocar interurbain BUS-12 12,36 m (AASHTO)
+    .aashto-mh = Camping-car MH 9,15 m (AASHTO)
+    .aashto-mh-b = Camping-car avec remorque porte-bateau MH/B 16,16 m (AASHTO)
+    .aashto-p-b = Voiture avec remorque porte-bateau P/B 12,80 m (AASHTO)
+    .aashto-p-t = Voiture avec caravane P/T 14,84 m (AASHTO)
     .aashto-su-12 = Camion à 3 essieux SU-12 12,04 m (AASHTO)
     .aashto-wb-12 = Tracteur routier avec semi-remorque WB-12 13,87 m (AASHTO)
     .aashto-wb-19 = Tracteur routier avec semi-remorque WB-19 21,03 m (AASHTO)

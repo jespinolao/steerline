@@ -284,6 +284,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = Überlandbus BUS-12 12,36 m (AASHTO)
+    .aashto-mh = Wohnmobil MH 9,15 m (AASHTO)
+    .aashto-mh-b = Wohnmobil mit Bootsanhänger MH/B 16,16 m (AASHTO)
+    .aashto-p-b = Pkw mit Bootsanhänger P/B 12,80 m (AASHTO)
+    .aashto-p-t = Pkw mit Wohnanhänger P/T 14,84 m (AASHTO)
     .aashto-su-12 = Dreiachs-Lkw SU-12 12,04 m (AASHTO)
     .aashto-wb-12 = Sattelzug WB-12 13,87 m (AASHTO)
     .aashto-wb-19 = Sattelzug WB-19 21,03 m (AASHTO)

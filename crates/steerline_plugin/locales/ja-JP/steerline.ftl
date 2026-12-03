@@ -281,6 +281,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = 都市間バス BUS-12 12.36 m (AASHTO)
+    .aashto-mh = キャンピング車 MH 9.15 m (AASHTO)
+    .aashto-mh-b = キャンピング車とボートトレーラ MH/B 16.16 m (AASHTO)
+    .aashto-p-b = 乗用車とボートトレーラ P/B 12.80 m (AASHTO)
+    .aashto-p-t = 乗用車とキャンピングトレーラ P/T 14.84 m (AASHTO)
     .aashto-su-12 = 3軸トラック SU-12 12.04 m (AASHTO)
     .aashto-wb-12 = セミトレーラ連結車 WB-12 13.87 m (AASHTO)
     .aashto-wb-19 = セミトレーラ連結車 WB-19 21.03 m (AASHTO)

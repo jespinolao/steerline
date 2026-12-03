@@ -8,7 +8,9 @@
 //! least as wide as the published path, and the articulation the trailer
 //! reaches must be the published one. The rigid BUS-12 [BUS-40] and
 //! SU-12 [SU-40] are held to their published CTR and minimum inside radius
-//! on the same turn.
+//! on the same turn, and the recreational vehicles (the motor home MH and
+//! the P/T, P/B and MH/B combinations) also to the outer path of the front
+//! unit that their figures print.
 
 mod common;
 
@@ -132,6 +134,63 @@ fn the_minimum_turn_of_the_rigid_vehicles_is_at_least_as_wide_as_the_published_p
             failures.push(format!(
                 "{id}: rear wheels opened, but the inner path {:.4} m is more than {INNER_FIT} m inside the published {inside} m",
                 t.inner
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+/// (vehicle id, CTR, minimum inside radius, articulation reached, outer path
+/// of the front unit), in metres and degrees, as published for the
+/// recreational design vehicles: the radii in Table 2-5b, p. 2-60 (in feet in
+/// Table 2-5a, p. 2-59), and the articulation and the outer path, «… ft max.
+/// [… m]», in their figures «Minimum Turning Path for … Design Vehicle»,
+/// Figures 2-29 to 2-32, pp. 2-82 to 2-85. The motor home MH is rigid. The
+/// inside radius is the smaller of the metric table and its value in feet:
+/// P/T 5,58 m in the table, 18.3 ft = 5,578 m.
+const RECREATIONAL: [(&str, f64, f64, f64, f64); 4] = [
+    ("aashto-mh", 10.97, 7.92, 0.0, 12.60),
+    ("aashto-p-t", 9.14, 5.578, 47.2, 10.46),
+    ("aashto-p-b", 6.40, 2.438, 61.1, 7.75),
+    ("aashto-mh-b", 14.02, 10.668, 30.0, 15.61),
+];
+
+#[test]
+fn the_minimum_turn_of_the_recreational_vehicles_is_at_least_as_wide_as_the_published_path() {
+    let mut failures = Vec::new();
+    for (id, ctr, inside, articulation, outer) in RECREATIONAL {
+        let t = minimum_turn(id);
+        println!(
+            "{id}: CTR {:.3} m, inner {:.4} m, outer {:.3} m, articulation {:.2}°",
+            t.centreline, t.inner, t.outer, t.articulation
+        );
+        if t.centreline < ctr - SLACK {
+            failures.push(format!(
+                "{id}: CTR {:.3} m inside the published {ctr} m",
+                t.centreline
+            ));
+        }
+        if t.inner > inside {
+            failures.push(format!(
+                "{id}: inner path {:.4} m outside the published {inside} m",
+                t.inner
+            ));
+        } else if rear_track_opened(id) && t.inner < inside - INNER_FIT {
+            failures.push(format!(
+                "{id}: rear wheels opened, but the inner path {:.4} m is more than {INNER_FIT} m inside the published {inside} m",
+                t.inner
+            ));
+        }
+        if t.articulation < articulation - ARTICULATION_SLACK {
+            failures.push(format!(
+                "{id}: articulation {:.2}° against the published {articulation}°",
+                t.articulation
+            ));
+        }
+        if t.outer < outer - SLACK {
+            failures.push(format!(
+                "{id}: outer path {:.3} m inside the published {outer} m",
+                t.outer
             ));
         }
     }

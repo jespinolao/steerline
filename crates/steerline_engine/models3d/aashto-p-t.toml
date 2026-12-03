@@ -1,0 +1,114 @@
+# Automóvil con remolque casa rodante P/T 14,84 m (AASHTO): ficha de forma
+# del modelo 3D. Vehículo de diseño: el automóvil tiene la forma del sedán
+# de cuatro puertas de 4,68 m de REDEVU, a las medidas de su archivo; el
+# remolque casa rodante es una caja de frente redondeado sobre su tándem,
+# con sus ventanas y su bastidor. La lanza queda entre las dos unidades,
+# fuera de la envolvente de cada una, y el modelo no la dibuja. x en
+# fracciones del largo de cada unidad desde su frente, z de la altura y u
+# del semiancho; radios y retiros en metros.
+base = "redevu-auto-468"
+vehicles = ["aashto-p-t"]
+style = "sedan"
+doors = 4
+
+[colors]
+paint = [182, 202, 186]
+paint_note = "color de catálogo: verde salvia (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [236, 232, 222]
+cargo_note = "casa rodante blanco hueso (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# La casa rodante: su caja sigue la planta de la unidad en el hombro; el
+# frente se redondea hacia el techo y la cola apenas. Pasos de rueda sobre
+# el tándem.
+[[heavy.shells]]
+unit = 1
+name = "casa rodante"
+color = "cargo"
+outline = 0
+z = [0.20, 1.0]
+shoulder = 0.55
+front = [[0.20, 0.10], [0.30, 0.02], [0.40, 0.0], [0.70, 0.0], [0.85, 0.10], [1.0, 0.32]]
+rear = [[0.20, 0.03], [0.30, 0.0], [0.88, 0.0], [1.0, 0.08]]
+round = [0.12, 0.06, 0.08]
+floor = true
+arch = 1.12
+
+[[heavy.shells.regions]]
+name = "faldón"
+color = "trim"
+view = "side"
+rect = [-0.1, 1.1, 0.20, 0.245]
+
+[[heavy.shells.regions]]
+name = "franja"
+color = "paint"
+view = "side"
+rect = [-0.1, 1.1, 0.40, 0.44]
+
+[[heavy.shells.regions]]
+name = "ventana delantera del costado"
+color = "glass"
+view = "side"
+rect = [0.10, 0.22, 0.58, 0.80]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventana del medio del costado"
+color = "glass"
+view = "side"
+rect = [0.40, 0.58, 0.58, 0.80]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventana trasera del costado"
+color = "glass"
+view = "side"
+rect = [0.80, 0.90, 0.60, 0.78]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventana del frente"
+color = "glass"
+view = "front"
+rect = [-0.62, 0.62, 0.60, 0.78]
+round = 0.08
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "ventana de la cola"
+color = "glass"
+view = "rear"
+rect = [-0.40, 0.40, 0.60, 0.76]
+round = 0.06
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.70, 0.92, 0.25, 0.33]
+round = 0.02
+
+# Largueros del remolque bajo la caja y su parachoques trasero.
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.0, 0.99]
+z = [0.14, 0.20]
+half = 0.62
+web = 0.08
+
+[[heavy.parts]]
+unit = 1
+kind = "defensa"
+x = [0.985, 0.998]
+u = 0.85
+z = [0.14, 0.19]
+top = 0.20

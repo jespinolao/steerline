@@ -1,0 +1,94 @@
+# Automóvil con remolque de bote P/B 12,80 m (AASHTO): ficha de forma del
+# modelo 3D. Vehículo de diseño: el automóvil tiene la forma del sedán de
+# cuatro puertas de 4,68 m de REDEVU, a las medidas de su archivo; el bote es
+# un casco en V de proa aguzada (la de su planta), con su bañera, su
+# parabrisas y su motor fuera de borda sobre el espejo de popa, sobre el
+# bastidor y los guardabarros de su remolque. La lanza del remolque queda
+# delante de la proa, fuera de la envolvente de la unidad, y el modelo no la
+# dibuja. x en fracciones del largo de cada unidad desde su frente, z de la
+# altura y u del semiancho; radios y retiros en metros.
+base = "redevu-auto-468"
+vehicles = ["aashto-p-b"]
+style = "sedan"
+doors = 4
+
+[colors]
+paint = [214, 202, 178]
+paint_note = "color de catálogo: beige arena (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [238, 238, 234]
+cargo_note = "casco del bote blanco (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# El casco: en la borda (el hombro) sigue la planta del bote; hacia la
+# quilla se angosta en V y la proa se recoge hacia atrás.
+[[heavy.shells]]
+unit = 1
+name = "casco"
+color = "cargo"
+outline = 0
+z = [0.25, 0.75]
+shoulder = 0.73
+front = [[0.25, 1.40], [0.40, 0.60], [0.55, 0.18], [0.66, 0.03], [0.72, 0.0], [0.75, 0.0]]
+width = [[0.25, 0.22], [0.35, 0.55], [0.50, 0.85], [0.62, 0.97], [0.70, 1.0], [0.75, 1.0]]
+floor = true
+
+[[heavy.shells.regions]]
+name = "franja"
+color = "trim"
+view = "side"
+rect = [-0.1, 1.1, 0.58, 0.63]
+
+[[heavy.shells.regions]]
+name = "bañera"
+color = "trim"
+view = "top"
+rect = [0.43, 0.93, -0.80, 0.80]
+round = 0.10
+
+# Parabrisas sobre la cubierta, delante de la bañera.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "parabrisas"
+color = "glass"
+x = [0.40, 0.43]
+u = [-0.82, 0.82]
+z = [0.75, 0.962]
+round = 0.02
+
+# Motor fuera de borda: su capota sobre el espejo de popa y su pie.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "pie del motor"
+color = "trim"
+x = [0.95, 0.985]
+u = [-0.05, 0.05]
+z = [0.62, 0.80]
+round = 0.01
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "capota del motor"
+color = "trim"
+x = [0.935, 0.995]
+u = [-0.13, 0.13]
+z = [0.80, 1.0]
+round = 0.05
+
+# Remolque: largueros bajo el casco y guardabarros sobre sus ruedas.
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.02, 0.85]
+z = [0.17, 0.22]
+half = 0.55
+web = 0.08
+
+[[heavy.parts]]
+unit = 1
+kind = "guardabarros"

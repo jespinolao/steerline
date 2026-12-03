@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 125);
+    assert_eq!(ids.len(), 129);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 125);
+    assert_eq!(ids.len(), 129);
 }
 
 #[test]
@@ -346,7 +346,8 @@ fn every_builtin_names_its_silhouette() {
     for v in builtin() {
         let want = match v.id.as_str() {
             "redevu-auto-468" | "redevu-auto-579" | "ficha-bicicleta" | "es31ic-turismo"
-            | "jp-kozorei-turismo" | "kr-gujo-turismo" | "cn-jtg-d20-turismo" => Auto,
+            | "jp-kozorei-turismo" | "kr-gujo-turismo" | "cn-jtg-d20-turismo" | "aashto-p-t"
+            | "aashto-p-b" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -354,6 +355,8 @@ fn every_builtin_names_its_silhouette() {
             | "redevu-bus-clase-b"
             | "redevu-bus-interurbano"
             | "aashto-bus-12"
+            | "aashto-mh"
+            | "aashto-mh-b"
             | "dg2018-b2"
             | "dg2018-b3-1"
             | "es31ic-autobus-rigido" => Bus,

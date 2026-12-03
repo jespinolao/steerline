@@ -275,6 +275,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = Intercity bus BUS-12 12.36 m (AASHTO)
+    .aashto-mh = Motor home MH 9.15 m (AASHTO)
+    .aashto-mh-b = Motor home and boat trailer MH/B 16.16 m (AASHTO)
+    .aashto-p-b = Car and boat trailer P/B 12.80 m (AASHTO)
+    .aashto-p-t = Car and camper trailer P/T 14.84 m (AASHTO)
     .aashto-su-12 = 3-axle truck SU-12 12.04 m (AASHTO)
     .aashto-wb-12 = Tractor-semitrailer WB-12 13.87 m (AASHTO)
     .aashto-wb-19 = Tractor-semitrailer WB-19 21.03 m (AASHTO)
