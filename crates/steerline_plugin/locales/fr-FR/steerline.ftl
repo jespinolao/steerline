@@ -22,7 +22,6 @@ common =
     .ok = OK
     .close = Fermer
     .cancel = Annuler
-    .apply = Appliquer
     .point-not-valid = Le point n'est pas valide.
     .pick-an-entity = Sélectionnez une entité d'une trajectoire.
     .pick-the-path = Sélectionnez la trajectoire :
@@ -121,20 +120,6 @@ mailbox =
 remember =
     .not-saved = Le véhicule courant n'a pas pu être mémorisé dans { $path }.
 
-## Bibliothèque : les colonnes de la liste
-
-columns =
-    .name = Nom
-    .source = Norme ou source
-    .category = Catégorie
-    .length = Longueur
-    .width = Largeur
-    .wheelbase = Empattement
-    .turning-radius = Rayon au bord du pneu avant extérieur
-    .steer = Angle de braquage
-    .units = Éléments
-    .not-saved = Les colonnes n'ont pas pu être mémorisées dans { $path }.
-
 ## Unités du dessin : les noms d'OCS (son catalogue fr-FR), sauf
 ## Kilomètres, qu'OCS écrit « Kilométrages »
 
@@ -219,14 +204,10 @@ library =
     .no-vehicles = Aucun véhicule disponible.
     .category = Catégorie / Norme
     .vehicle = Véhicule
-    .columns = Colonnes…
     .view = Vue
     .view-side = Côté
     .view-plan = Plan
     .view-3d = 3D
-    .columns-title = Bibliothèque de véhicules — Colonnes de la liste
-    .back = Retour
-    .position = Position :
     .dimensions = Dimensions
     .turning-and-configuration = Giration et configuration
     .overall-length = Longueur hors tout
@@ -242,6 +223,7 @@ library =
     .height-of-unit = Hauteur · élément { $unit }
     .no-data = Pas de donnée
     .min-front-axle-radius = Rayon min. à l'essieu avant
+    .outer-tyre-radius = Rayon au bord du pneu avant extérieur
     .max-steer = Braquage maximal
     .steering = Direction
     .rear-only = Essieu arrière seul

@@ -7,9 +7,6 @@ use ocs_plugin_api::dialog::{
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
 use steerline_engine::{side_view::straight_length, Variant, Vehicle};
 
-use std::path::PathBuf;
-
-use crate::columns::{self, Column};
 use crate::{units::decimal, vehicle_preview};
 
 /// Las categorías de la lista de la biblioteca, en su orden; `All` muestra
@@ -278,73 +275,6 @@ fn vehicle_option_label(vehicle: &Vehicle, vehicles: &[Vehicle]) -> String {
     format!("{name} ({})", vehicle.id)
 }
 
-const COLUMNS_BUTTON: &str = "columns";
-
-fn column_checkbox_id(column: Column) -> String {
-    format!("col.{}", column.key())
-}
-
-fn column_position_id(column: Column) -> String {
-    format!("pos.{}", column.key())
-}
-
-/// El cuadro «Columnas»: una casilla por columna y la posición (1, 2, …) que
-/// ocupa en la lista. Las elegidas parten en su orden actual.
-fn columns_dialog(current: &[Column]) -> DialogDef {
-    let mut def = DialogDef::new(tr!("library", "columns-title"))
-        .submit_label(tr!("common", "apply"))
-        .cancel_label(tr!("library", "back"))
-        .width(520.0);
-    let mut order: Vec<Column> = current.to_vec();
-    order.extend(columns::ALL.into_iter().filter(|c| !current.contains(c)));
-    for column in columns::ALL {
-        let position = order.iter().position(|c| *c == column).unwrap_or(0) + 1;
-        def = def.with_row(DialogRow::new(vec![
-            DialogControl::Checkbox {
-                id: column_checkbox_id(column),
-                label: column.label(),
-                default: current.contains(&column),
-            },
-            DialogControl::Number {
-                id: column_position_id(column),
-                label: tr!("library", "position"),
-                default: position as f64,
-                min: Some(1.0),
-                max: Some(columns::ALL.len() as f64),
-                step: Some(1.0),
-            },
-        ]));
-    }
-    def
-}
-
-/// Las columnas que el cuadro «Columnas» envió, por posición. Sin ninguna
-/// marcada, las de fábrica.
-fn read_columns(values: &std::collections::HashMap<String, DialogValue>) -> Vec<Column> {
-    let mut chosen: Vec<(f64, usize, Column)> = columns::ALL
-        .into_iter()
-        .enumerate()
-        .filter(|(_, c)| {
-            matches!(
-                values.get(&column_checkbox_id(*c)),
-                Some(DialogValue::Bool(true))
-            )
-        })
-        .map(|(i, c)| {
-            let position = match values.get(&column_position_id(c)) {
-                Some(DialogValue::Number(x)) if x.is_finite() => *x,
-                _ => f64::MAX,
-            };
-            (position, i, c)
-        })
-        .collect();
-    chosen.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
-    if chosen.is_empty() {
-        return columns::defaults();
-    }
-    chosen.into_iter().map(|(_, _, c)| c).collect()
-}
-
 fn styled(text: impl Into<String>, style: TextStyle, align_h: HorizontalAlign) -> DialogControl {
     DialogControl::StyledText {
         text: text.into(),
@@ -375,6 +305,34 @@ fn metres(value: f64) -> String {
 
 fn degrees(value: f64) -> String {
     format!("{}°", crate::i18n::fixed(value.to_degrees(), 1))
+}
+
+/// Radio al borde del neumático delantero exterior en el modo seleccionado.
+/// El centro instantáneo cae sobre la perpendicular al eje virtual sin deriva.
+fn outer_tyre_radius(vehicle: &Vehicle) -> f64 {
+    let u = &vehicle.units[0];
+    let front = u.steer_axle.as_ref().unwrap_or(&u.rear_axle);
+    // Con dirección delantera y articulación, el flanco sobre la recta del eje
+    // del bastidor delantero, a tope las ruedas y la articulación.
+    if let Some(frame) = vehicle.frame_steer() {
+        return frame.full_lock_radius(0.0, -(front.track + front.tyre_width) / 2.0);
+    }
+    // Sin dirección delantera (solo trasera) o con el eje delantero fijo en su
+    // bastidor (articulación central con la unión declarada), la recta del
+    // eje pasa por el centro de giro.
+    if vehicle.is_rear_only() || vehicle.declared_joint().is_some() {
+        return vehicle.min_front_axle_radius() + (front.track + front.tyre_width) / 2.0;
+    }
+    let wheelbase = vehicle.steering_wheelbase();
+    let lock = vehicle.front_steer_limit();
+    let rear_radius = wheelbase / lock.tan();
+    if vehicle.rear_steer_ratio() == 0.0 || vehicle.is_skid_steer() {
+        return (rear_radius + (front.track + front.tyre_width) / 2.0).hypot(wheelbase);
+    }
+    // En contrafase la traza desplaza el flanco en la normal de la rueda girada.
+    let (sin, cos) = lock.sin_cos();
+    let half_tyre = front.tyre_width / 2.0;
+    (rear_radius + front.track / 2.0 + half_tyre * cos).hypot(wheelbase + half_tyre * sin)
 }
 
 fn specification_cards(vehicle: &Vehicle) -> DialogRow {
@@ -424,6 +382,10 @@ fn specification_cards(vehicle: &Vehicle) -> DialogRow {
         metric(
             &tr!("library", "min-front-axle-radius"),
             metres(vehicle.min_front_axle_radius()),
+        ),
+        metric(
+            &tr!("library", "outer-tyre-radius"),
+            metres(outer_tyre_radius(vehicle)),
         ),
         metric(
             &tr!("library", "max-steer"),
@@ -491,13 +453,8 @@ pub struct SelectVehicleDialog {
     selected_in_category: usize,
     preview_view: usize,
     closed: bool,
-    /// Columnas de la lista de vehículos, en orden.
-    columns: Vec<Column>,
-    /// Archivo donde se recuerdan las columnas; `None` si el sistema no lo define.
-    columns_file: Option<PathBuf>,
-    /// Se está mostrando el cuadro «Columnas» en vez de la biblioteca.
-    editing_columns: bool,
-    /// Aviso por no poder guardar las columnas, para el cuadro siguiente.
+    /// El error de un ajuste de la dirección trasera, para el cuadro
+    /// siguiente.
     notice: Option<String>,
     /// El comando que sigue al elegir (el selector se abrió porque el
     /// vehículo actual ya no está); vacío si no hay.
@@ -509,8 +466,7 @@ pub struct SelectVehicleDialog {
 
 /// Lo que deja una respuesta al cuadro de la biblioteca.
 pub enum Answer {
-    /// El cuadro sigue abierto: se volvió del cuadro «Columnas» o un ajuste
-    /// de la dirección trasera no sirve.
+    /// El cuadro sigue abierto: un ajuste de la dirección trasera no sirve.
     Open,
     /// Se canceló, o la respuesta no elige un vehículo de la lista.
     Cancelled,
@@ -540,9 +496,6 @@ impl SelectVehicleDialog {
             selected_in_category: 0,
             preview_view: 0,
             closed: false,
-            columns: columns::defaults(),
-            columns_file: None,
-            editing_columns: false,
             notice: None,
             then: "",
             changing: false,
@@ -562,13 +515,6 @@ impl SelectVehicleDialog {
     /// actual.
     pub fn changing(mut self) -> Self {
         self.changing = true;
-        self
-    }
-
-    /// Las columnas de la lista y el archivo donde se recuerda su elección.
-    pub fn with_columns(mut self, columns: Vec<Column>, file: PathBuf) -> Self {
-        self.columns = columns;
-        self.columns_file = Some(file);
         self
     }
 
@@ -599,9 +545,6 @@ impl SelectVehicleDialog {
     }
 
     fn build_dialog(&self) -> DialogDef {
-        if self.editing_columns {
-            return columns_dialog(&self.columns);
-        }
         let title = if self.changing {
             tr!("library", "change-title")
         } else {
@@ -626,10 +569,7 @@ impl SelectVehicleDialog {
         };
         let options = self
             .filtered_vehicles()
-            .map(|v| {
-                let name = vehicle_option_label(v, &self.vehicles);
-                columns::row_text(&self.columns, v, &name)
-            })
+            .map(|v| vehicle_option_label(v, &self.vehicles))
             .collect();
         def = def
             .with_row(DialogRow::new(vec![
@@ -644,13 +584,6 @@ impl SelectVehicleDialog {
                     label: tr!("library", "vehicle"),
                     options,
                     default_index: self.selected_in_category,
-                },
-                DialogControl::Button {
-                    id: COLUMNS_BUTTON.into(),
-                    label: tr!("library", "columns"),
-                    action: None,
-                    align_h: None,
-                    width: None,
                 },
             ]))
             .with_row(DialogRow::new(vec![
@@ -704,9 +637,6 @@ impl InteractiveCommand for SelectVehicleDialog {
     }
 
     fn on_dialog_action(&mut self, event: DialogEvent) -> DialogActionResponse {
-        if self.editing_columns {
-            return DialogActionResponse::None;
-        }
         if let Some(selected) = self.selected_vehicle_mut() {
             let mut values = event.current_values;
             if let Some(value) = &event.value {
@@ -720,10 +650,6 @@ impl InteractiveCommand for SelectVehicleDialog {
             if event.control_id == "counterphase" {
                 return DialogActionResponse::ReplaceDialog(Box::new(self.build_dialog()));
             }
-        }
-        if event.control_id == COLUMNS_BUTTON {
-            self.editing_columns = true;
-            return DialogActionResponse::ReplaceDialog(Box::new(self.build_dialog()));
         }
         let Some(DialogValue::Choice { index, .. }) = event.value else {
             return DialogActionResponse::None;
@@ -766,19 +692,6 @@ impl SelectVehicleDialog {
     /// Lo que deja `response`, la respuesta al cuadro: elegido el vehículo,
     /// el cuadro se cierra.
     pub fn answer(&mut self, response: DialogResponse) -> Answer {
-        if self.editing_columns {
-            // «Aplicar» guarda la elección y «Volver» la descarta; en ambos casos
-            // se vuelve a la biblioteca con el mismo vehículo seleccionado.
-            self.editing_columns = false;
-            self.notice = None;
-            if let DialogResponse::Submitted(values) = response {
-                self.columns = read_columns(&values);
-                if let Some(file) = &self.columns_file {
-                    self.notice = columns::write(file, &self.columns).err();
-                }
-            }
-            return Answer::Open;
-        }
         let DialogResponse::Submitted(values) = response else {
             self.closed = true;
             return Answer::Cancelled;
@@ -963,7 +876,16 @@ mod tests {
             dialog.on_dialog_response(submit("31")),
             CommandStep::NeedPoint
         ));
-        assert!(dialog.notice.is_some());
+        // El cuadro sigue abierto y muestra el error.
+        let notice = dialog.notice.clone().expect("falta el error del ángulo");
+        let shown = dialog
+            .modal_dialog()
+            .expect("el cuadro debe seguir abierto");
+        assert!(shown
+            .rows
+            .iter()
+            .flat_map(|r| &r.controls)
+            .any(|c| matches!(c, DialogControl::InfoText { text, .. } if *text == notice)));
         let CommandStep::Dispatch(line) = dialog.on_dialog_response(submit("-12,5")) else {
             panic!("debe aplicar un ángulo permitido");
         };
@@ -1186,115 +1108,43 @@ mod tests {
         ));
     }
 
-    fn click(id: &str) -> DialogEvent {
-        DialogEvent {
-            control_id: id.into(),
-            action: "click".into(),
-            value: None,
-            current_values: Default::default(),
-        }
-    }
-
-    fn columns_submission(picks: &[(Column, f64)]) -> DialogResponse {
-        let mut values = std::collections::HashMap::new();
-        for (column, position) in picks {
-            values.insert(column_checkbox_id(*column), DialogValue::Bool(true));
-            values.insert(column_position_id(*column), DialogValue::Number(*position));
-        }
-        DialogResponse::Submitted(values)
-    }
-
     #[test]
-    fn the_default_list_is_the_one_without_columns() {
+    fn the_vehicle_list_shows_only_the_names() {
         let dialog = SelectVehicleDialog::new(builtin(), AURIS.into());
         let (names, index) = choice(&dialog.build_dialog(), "vehicle");
         assert_eq!(names[index], "Toyota Auris T2");
     }
 
+    /// La biblioteca no tiene el botón «Columnas…» (ni otro): sus datos van
+    /// en las fichas. La grúa trae además los controles de su dirección
+    /// trasera.
     #[test]
-    fn the_columns_dialog_applies_the_chosen_columns_and_order_and_remembers_them() {
-        let file = std::env::temp_dir()
-            .join(format!("steerline-sel-columns-{}", std::process::id()))
-            .join("columnas-biblioteca.txt");
-        let mut dialog = SelectVehicleDialog::new(builtin(), AURIS.into())
-            .with_columns(columns::defaults(), file.clone());
-        let DialogActionResponse::ReplaceDialog(shown) = dialog.on_dialog_action(click("columns"))
-        else {
-            panic!("no abrió el cuadro de columnas")
-        };
-        assert!(shown.title.contains("Columnas"));
-        // Cerrar con «Volver» no cambia nada y reabre la biblioteca.
-        assert!(matches!(
-            dialog.on_dialog_response(DialogResponse::Cancelled),
-            CommandStep::NeedPoint
-        ));
-        assert_eq!(dialog.columns, columns::defaults());
-        let _ = dialog.on_dialog_action(click("columns"));
-        let step = dialog.on_dialog_response(columns_submission(&[
-            (Column::Length, 2.0),
-            (Column::Name, 1.0),
-        ]));
-        assert!(matches!(step, CommandStep::NeedPoint));
-        assert_eq!(dialog.columns, [Column::Name, Column::Length]);
-        let (names, index) = choice(&dialog.modal_dialog().unwrap(), "vehicle");
-        assert_eq!(names[index], "Toyota Auris T2 · 4,22 m");
-        assert_eq!(columns::read(&file), [Column::Name, Column::Length]);
-        // La selección y el cierre normal siguen funcionando.
-        let res = dialog.on_dialog_response(DialogResponse::Submitted(
-            [("vehicle".into(), choose(index))].into_iter().collect(),
-        ));
-        assert!(matches!(res, CommandStep::Dispatch(cmd) if cmd.ends_with(AURIS)));
-        let _ = std::fs::remove_dir_all(file.parent().unwrap());
+    fn the_library_has_no_columns_button() {
+        fn buttons(controls: &[DialogControl], found: &mut Vec<String>) {
+            for control in controls {
+                match control {
+                    DialogControl::Button { label, .. } => found.push(label.clone()),
+                    DialogControl::Row { controls, .. }
+                    | DialogControl::Column { controls, .. }
+                    | DialogControl::Fields { controls, .. } => buttons(controls, found),
+                    _ => {}
+                }
+            }
+        }
+        for id in [AURIS, "ficha-grua-tadano-gr-500exl"] {
+            let def = SelectVehicleDialog::new(builtin(), id.into()).build_dialog();
+            let mut found = Vec::new();
+            for row in &def.rows {
+                buttons(&row.controls, &mut found);
+            }
+            assert!(found.is_empty(), "{id}: {found:?}");
+        }
     }
 
+    /// Un vehículo «(sin remolque)» conserva la altura de su unidad tractora:
+    /// su modelo 3D se dibuja, no una vista vacía.
     #[test]
-    fn a_failed_save_keeps_the_choice_and_shows_a_notice() {
-        let dir = std::env::temp_dir().join(format!("steerline-sel-notice-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
-        let blocker = dir.join("archivo");
-        std::fs::write(&blocker, "x").unwrap();
-        let mut dialog = SelectVehicleDialog::new(builtin(), AURIS.into())
-            .with_columns(columns::defaults(), blocker.join("columnas.txt"));
-        let _ = dialog.on_dialog_action(click("columns"));
-        let _ = dialog.on_dialog_response(columns_submission(&[(Column::Width, 1.0)]));
-        assert_eq!(dialog.columns, [Column::Width]);
-        let def = dialog.modal_dialog().unwrap();
-        let shown = def.rows.iter().flat_map(|r| &r.controls).any(|c| {
-            matches!(c, DialogControl::InfoText { text, .. }
-                if text.starts_with("No se pudieron recordar las columnas"))
-        });
-        assert!(shown);
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn the_plan_view_stays_after_the_columns_dialog() {
-        let mut dialog = SelectVehicleDialog::new(builtin(), AURIS.into());
-        let _ = dialog.on_dialog_action(event("preview_view", 1));
-        let _ = dialog.on_dialog_action(click("columns"));
-        let _ = dialog.on_dialog_response(columns_submission(&[
-            (Column::Name, 1.0),
-            (Column::Width, 2.0),
-        ]));
-        let def = dialog.modal_dialog().unwrap();
-        assert_eq!(choice(&def, "preview_view").1, 1);
-        assert!(image(&def).contains(r#"id="planta""#));
-        let (names, index) = choice(&def, "vehicle");
-        assert_eq!(names[index], "Toyota Auris T2 · 1,76 m");
-    }
-
-    #[test]
-    fn the_3d_view_stays_after_the_columns_dialog_and_shows_an_uncoupled_vehicle() {
-        let mut dialog = SelectVehicleDialog::new(builtin(), AURIS.into());
-        let _ = dialog.on_dialog_action(event("preview_view", 2));
-        let _ = dialog.on_dialog_action(click("columns"));
-        let _ = dialog.on_dialog_response(columns_submission(&[(Column::Name, 1.0)]));
-        let def = dialog.modal_dialog().unwrap();
-        assert_eq!(choice(&def, "preview_view").1, 2);
-        assert!(image(&def).contains(r#"id="modelo-3d""#));
-        // A vehicle «(sin remolque)» keeps its lead unit's height: its model
-        // is drawn, not an empty view.
+    fn an_uncoupled_vehicle_has_its_3d_model() {
         let alone = builtin()
             .into_iter()
             .find(|v| v.id == "aashto-wb-19")
@@ -1303,37 +1153,6 @@ mod tests {
         let svg = vehicle_preview::render_3d(&alone);
         assert!(svg.contains(r#"id="modelo-3d""#), "{svg}");
         assert!(!svg.contains("<text"), "{svg}");
-    }
-
-    #[test]
-    fn an_empty_choice_falls_back_to_the_defaults() {
-        let mut dialog = SelectVehicleDialog::new(builtin(), AURIS.into());
-        let _ = dialog.on_dialog_action(click("columns"));
-        let _ = dialog.on_dialog_response(columns_submission(&[]));
-        assert_eq!(dialog.columns, columns::defaults());
-    }
-
-    #[test]
-    fn the_columns_dialog_starts_from_the_current_choice() {
-        let def = columns_dialog(&[Column::Length, Column::Name]);
-        let find = |id: &str| {
-            def.rows
-                .iter()
-                .flat_map(|r| &r.controls)
-                .find_map(|c| match c {
-                    DialogControl::Checkbox { id: i, default, .. } if i == id => {
-                        Some((*default, 0.0))
-                    }
-                    DialogControl::Number { id: i, default, .. } if i == id => {
-                        Some((false, *default))
-                    }
-                    _ => None,
-                })
-                .unwrap()
-        };
-        assert!(find("col.largo").0 && find("col.nombre").0 && !find("col.ancho").0);
-        assert_eq!(find("pos.largo").1, 1.0);
-        assert_eq!(find("pos.nombre").1, 2.0);
     }
 
     #[test]
@@ -1371,6 +1190,7 @@ mod tests {
         let rows = card_rows(&def, "configuration");
         for row in [
             ("Radio mín. al eje delantero", "6,66 m"),
+            ("Radio al borde del neumático delantero exterior", "7,68 m"),
             ("Dirección máxima", "40,9°"),
             ("Dirección", "Ruedas delanteras y articulación"),
             ("Articulación máxima", "20,0°"),
@@ -1389,5 +1209,175 @@ mod tests {
                 assert!(rows.contains(&row), "{row:?}: {rows:?}");
             }
         });
+    }
+
+    /// «Giro y configuración» da el radio al borde del neumático delantero
+    /// exterior justo después del radio al eje delantero, en los dos idiomas.
+    #[test]
+    fn the_turning_card_shows_the_radius_to_the_outer_front_tyre_edge() {
+        const E12: &str = "yutong-e12";
+        let def = SelectVehicleDialog::new(builtin(), E12.into()).build_dialog();
+        let rows = card_rows(&def, "configuration");
+        let axle = rows
+            .iter()
+            .position(|(label, _)| *label == "Radio mín. al eje delantero")
+            .unwrap();
+        assert_eq!(
+            rows.get(axle + 1),
+            Some(&("Radio al borde del neumático delantero exterior", "10,12 m")),
+            "{rows:?}"
+        );
+        crate::i18n::speaking(crate::i18n::Language::English, || {
+            let vehicles = crate::names::localize(builtin());
+            let def = SelectVehicleDialog::new(vehicles, E12.into()).build_dialog();
+            let rows = card_rows(&def, "configuration");
+            assert!(
+                rows.contains(&("Radius to the outer front tire edge", "10.12 m")),
+                "{rows:?}"
+            );
+        });
+    }
+
+    /// Ese radio sigue el modo de dirección elegido en el cuadro: la
+    /// contrafase de la grúa lo cambia.
+    #[test]
+    fn the_tyre_edge_radius_follows_the_steering_mode() {
+        const LABEL: &str = "Radio al borde del neumático delantero exterior";
+        let mut dialog = SelectVehicleDialog::new(builtin(), "ficha-grua-tadano-gr-500exl".into());
+        let radius = |def: &DialogDef| {
+            card_rows(def, "configuration")
+                .into_iter()
+                .find(|(label, _)| *label == LABEL)
+                .map(|(_, value)| value.to_owned())
+        };
+        let before = radius(&dialog.build_dialog()).expect("falta el radio sin contrafase");
+        let DialogActionResponse::ReplaceDialog(after) =
+            dialog.on_dialog_action(event("counterphase", 1))
+        else {
+            panic!("la contrafase no rehízo el cuadro");
+        };
+        let after = radius(&after).expect("falta el radio con contrafase");
+        assert_ne!(before, after);
+    }
+
+    #[test]
+    fn the_tyre_edge_radius_is_finite_and_beyond_the_front_axle_radius() {
+        // En los dos modos de los vehículos con contrafase.
+        let mut with_counterphase = Vec::new();
+        for mut v in builtin() {
+            let modes: &[bool] = if v.units[0].set_counterphase(false).is_ok() {
+                with_counterphase.push(v.id.clone());
+                &[false, true]
+            } else {
+                &[false]
+            };
+            for &enabled in modes {
+                if enabled {
+                    v.units[0].set_counterphase(true).unwrap();
+                }
+                let radius = outer_tyre_radius(&v);
+                assert!(
+                    radius.is_finite() && radius > v.min_front_axle_radius() - 1e-9,
+                    "{} (contrafase {enabled}): {radius}",
+                    v.id
+                );
+            }
+        }
+        assert!(
+            with_counterphase
+                .iter()
+                .any(|id| id == "ficha-grua-tadano-gr-500exl"),
+            "{with_counterphase:?}"
+        );
+    }
+
+    #[test]
+    fn the_tyre_edge_radius_matches_the_drawn_outer_tyre_in_each_crane_mode() {
+        use steerline_engine::kinematics::{Frame, UnitPose};
+
+        let mut v = builtin()
+            .into_iter()
+            .find(|v| v.id == "ficha-grua-tadano-gr-500exl")
+            .unwrap();
+        for enabled in [false, true] {
+            v.units[0].set_counterphase(enabled).unwrap();
+            for sign in [-1.0, 1.0] {
+                let steer = sign * v.front_steer_limit();
+                let frame = Frame {
+                    s: 0.0,
+                    units: vec![UnitPose {
+                        axle: (0.0, 0.0),
+                        heading: 0.0,
+                    }],
+                    steer,
+                    articulation: vec![],
+                    reverse: false,
+                    halves: Vec::new(),
+                    pivot: None,
+                };
+                let icr = (
+                    v.wheelbase() - v.steering_wheelbase(),
+                    v.steering_wheelbase() / steer.tan(),
+                );
+                let traces = steerline_engine::sweep::preview(&v, &[frame], 5.0).wheels;
+                let (x, y) = traces[usize::from(sign > 0.0)][0];
+                assert!((outer_tyre_radius(&v) - (x - icr.0).hypot(y - icr.1)).abs() < 1e-9);
+            }
+        }
+    }
+
+    /// Las dos fichas dan un radio sin decir en qué punto del neumático: la
+    /// biblioteca lo lee en el centro de la huella del neumático delantero
+    /// exterior, así que el radio al borde exterior, el de «Giro y
+    /// configuración», pasa medio neumático más afuera:
+    /// hypot(√(R² − L²) + w/2, L).
+    #[test]
+    fn the_tyre_edge_radius_puts_the_published_one_at_the_tyre_centre() {
+        for (id, published) in [
+            ("ficha-automovil-toyota-corolla-hatch-2023", 5.20),
+            ("yutong-e12", 10.00),
+        ] {
+            let v = builtin().into_iter().find(|v| v.id == id).unwrap();
+            let unit = &v.units[0];
+            let tyre = unit.steer_axle.as_ref().unwrap().tyre_width;
+            let l = v.wheelbase();
+            let edge = ((published * published - l * l).sqrt() + tyre / 2.0).hypot(l);
+            assert!(
+                (outer_tyre_radius(&v) - edge).abs() < 1e-3,
+                "{id}: {} en vez de {edge}",
+                outer_tyre_radius(&v)
+            );
+        }
+    }
+
+    /// El radio de la motoniveladora en la ficha es el del flanco que dibuja
+    /// su traza de la rueda delantera exterior a tope (7,682 m).
+    #[test]
+    fn the_grader_tyre_edge_radius_is_its_drawn_outer_front_tyre() {
+        use steerline_engine::kinematics::simulate;
+        use steerline_engine::path::{Path, Pose, Segment};
+        let v = builtin()
+            .into_iter()
+            .find(|v| v.id == "ficha-motoniveladora-cat-140")
+            .unwrap();
+        let radius = v.min_front_axle_radius();
+        let path = Path {
+            start: Pose {
+                x: 0.0,
+                y: 0.0,
+                heading: 0.0,
+            },
+            segments: vec![Segment::Arc {
+                radius,
+                sweep: 3.0 * std::f64::consts::TAU,
+            }],
+        };
+        let frames = simulate(&v, &path, 0.01);
+        let last = frames.last().unwrap();
+        let traces = steerline_engine::sweep::preview(&v, std::slice::from_ref(last), 5.0).wheels;
+        let (x, y) = traces[1][0];
+        let drawn = x.hypot(y - radius);
+        assert!((outer_tyre_radius(&v) - drawn).abs() < 1e-6, "{drawn}");
+        assert!((outer_tyre_radius(&v) - 7.6822).abs() < 1e-4);
     }
 }

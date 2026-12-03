@@ -16,7 +16,6 @@ common =
     .ok = Aceptar
     .close = Cerrar
     .cancel = Cancelar
-    .apply = Aplicar
     .point-not-valid = El punto no es válido.
     .pick-an-entity = Elija una entidad de una trayectoria.
     .pick-the-path = Elija la trayectoria:
@@ -115,20 +114,6 @@ mailbox =
 remember =
     .not-saved = No se pudo recordar el vehículo actual en { $path }.
 
-## Biblioteca: las columnas de la lista
-
-columns =
-    .name = Nombre
-    .source = Norma o fuente
-    .category = Categoría
-    .length = Largo
-    .width = Ancho
-    .wheelbase = Distancia entre ejes
-    .turning-radius = Radio al borde del neumático delantero exterior
-    .steer = Ángulo de dirección
-    .units = Unidades
-    .not-saved = No se pudieron recordar las columnas en { $path }.
-
 ## Unidades del dibujo: los nombres de OCS (su catálogo es-ES)
 
 units =
@@ -212,14 +197,10 @@ library =
     .no-vehicles = No hay vehículos disponibles.
     .category = Categoría / Norma
     .vehicle = Vehículo
-    .columns = Columnas…
     .view = Vista
     .view-side = Lateral
     .view-plan = Planta
     .view-3d = 3D
-    .columns-title = Biblioteca de vehículos — Columnas de la lista
-    .back = Volver
-    .position = Posición:
     .dimensions = Dimensiones
     .turning-and-configuration = Giro y configuración
     .overall-length = Largo total
@@ -235,6 +216,7 @@ library =
     .height-of-unit = Altura · unidad { $unit }
     .no-data = Sin dato
     .min-front-axle-radius = Radio mín. al eje delantero
+    .outer-tyre-radius = Radio al borde del neumático delantero exterior
     .max-steer = Dirección máxima
     .steering = Dirección
     .rear-only = Solo eje trasero

@@ -24,7 +24,6 @@ common =
     .ok = 确定
     .close = 关闭
     .cancel = 取消
-    .apply = 应用
     .point-not-valid = 该点无效。
     .pick-an-entity = 选择轨迹中的一个实体。
     .pick-the-path = 选择轨迹：
@@ -123,20 +122,6 @@ mailbox =
 remember =
     .not-saved = 无法将当前车辆保存到 { $path }。
 
-## 车辆库：列表的列
-
-columns =
-    .name = 名称
-    .source = 标准或来源
-    .category = 类别
-    .length = 总长
-    .width = 总宽
-    .wheelbase = 轴距
-    .turning-radius = 前外轮外缘转弯半径
-    .steer = 转向角
-    .units = 单元数
-    .not-saved = 无法将列设置保存到 { $path }。
-
 ## 图形单位：OCS 的名称（其 zh-CN 目录）
 
 units =
@@ -217,14 +202,10 @@ library =
     .no-vehicles = 没有可用的车辆。
     .category = 类别 / 标准
     .vehicle = 车辆
-    .columns = 列…
     .view = 视图
     .view-side = 侧视
     .view-plan = 平面
     .view-3d = 三维
-    .columns-title = 车辆库 — 列表的列
-    .back = 返回
-    .position = 位置：
     .dimensions = 外廓尺寸
     .turning-and-configuration = 转弯与构型
     .overall-length = 总长
@@ -240,6 +221,7 @@ library =
     .height-of-unit = 高度 · 单元 { $unit }
     .no-data = 无数据
     .min-front-axle-radius = 前轴中心最小转弯半径
+    .outer-tyre-radius = 前外轮外缘转弯半径
     .max-steer = 最大转向角
     .steering = 转向方式
     .rear-only = 仅后轴转向

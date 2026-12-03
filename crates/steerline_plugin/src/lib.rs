@@ -3,7 +3,6 @@
 #[macro_use]
 mod i18n;
 mod arrows;
-mod columns;
 mod commands;
 mod commands_dialog;
 mod custom;
@@ -337,17 +336,7 @@ impl Steerline {
     ) -> Option<SelectVehicleDialog> {
         let id = self.current_id();
         let gone = !vehicles.is_empty() && !vehicles.iter().any(|v| v.id == id);
-        gone.then(|| self.selector(vehicles.to_vec(), id).then(then))
-    }
-
-    /// El cuadro de `STLN BIBLIOTECA`, con `current` preseleccionado si está.
-    fn selector(&self, vehicles: Vec<Vehicle>, current: String) -> SelectVehicleDialog {
-        match columns::path() {
-            Some(file) => {
-                SelectVehicleDialog::new(vehicles, current).with_columns(columns::read(&file), file)
-            }
-            None => SelectVehicleDialog::new(vehicles, current),
-        }
+        gone.then(|| SelectVehicleDialog::new(vehicles.to_vec(), id).then(then))
     }
 
     /// Pone en `vehicles` el vehículo actual como se eligió (con su dirección
@@ -601,7 +590,7 @@ impl Steerline {
                 let current = self
                     .configure_current(&mut vehicles, &rejected)
                     .unwrap_or_else(|_| self.current_id());
-                let library = self.selector(vehicles, current).changing();
+                let library = SelectVehicleDialog::new(vehicles, current).changing();
                 ChangeVehicle::choosing(doc, library, ticket)
             }
         }
@@ -880,7 +869,7 @@ impl Steerline {
                         None => return host.push_error(&error),
                     },
                 };
-                let dialog = self.selector(vehicles, current);
+                let dialog = SelectVehicleDialog::new(vehicles, current);
                 host.start_interactive(Box::new(dialog));
             }
             Some(id) => {

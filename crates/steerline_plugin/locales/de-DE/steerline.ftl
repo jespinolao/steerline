@@ -22,7 +22,6 @@ common =
     .ok = OK
     .close = Schließen
     .cancel = Abbrechen
-    .apply = Anwenden
     .point-not-valid = Der Punkt ist ungültig.
     .pick-an-entity = Wählen Sie ein Objekt einer Schleppkurve.
     .pick-the-path = Wählen Sie die Schleppkurve:
@@ -122,20 +121,6 @@ mailbox =
 remember =
     .not-saved = Das aktuelle Fahrzeug konnte nicht in { $path } gespeichert werden.
 
-## Bibliothek: die Spalten der Liste
-
-columns =
-    .name = Name
-    .source = Norm oder Quelle
-    .category = Kategorie
-    .length = Länge
-    .width = Breite
-    .wheelbase = Radstand
-    .turning-radius = Radius bis zur Außenkante des äußeren Vorderreifens
-    .steer = Lenkeinschlag
-    .units = Teilfahrzeuge
-    .not-saved = Die Spalten konnten nicht in { $path } gespeichert werden.
-
 ## Zeichnungseinheiten: die Namen von OCS (sein Katalog de-DE)
 
 units =
@@ -220,14 +205,10 @@ library =
     .no-vehicles = Keine Fahrzeuge verfügbar.
     .category = Kategorie / Norm
     .vehicle = Fahrzeug
-    .columns = Spalten…
     .view = Ansicht
     .view-side = Seitenansicht
     .view-plan = Draufsicht
     .view-3d = 3D
-    .columns-title = Fahrzeugbibliothek — Spalten der Liste
-    .back = Zurück
-    .position = Position:
     .dimensions = Abmessungen
     .turning-and-configuration = Lenkung und Konfiguration
     .overall-length = Gesamtlänge
@@ -243,6 +224,7 @@ library =
     .height-of-unit = Höhe · Teilfahrzeug { $unit }
     .no-data = Keine Angabe
     .min-front-axle-radius = Min. Radius an der Vorderachse
+    .outer-tyre-radius = Radius bis zur Außenkante des äußeren Vorderreifens
     .max-steer = Max. Lenkeinschlag
     .steering = Lenkung
     .rear-only = Nur Hinterachse

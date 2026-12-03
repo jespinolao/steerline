@@ -26,7 +26,6 @@ common =
     .ok = 확인
     .close = 닫기
     .cancel = 취소
-    .apply = 적용
     .point-not-valid = 점이 올바르지 않습니다.
     .pick-an-entity = 궤적의 엔터티를 선택하세요.
     .pick-the-path = 궤적 선택:
@@ -125,20 +124,6 @@ mailbox =
 remember =
     .not-saved = 현재 차량을 { $path }에 저장하지 못했습니다.
 
-## 라이브러리: 목록의 열
-
-columns =
-    .name = 이름
-    .source = 기준 또는 출처
-    .category = 범주
-    .length = 전체 길이
-    .width = 너비
-    .wheelbase = 축간거리
-    .turning-radius = 바깥쪽 앞 타이어 외측까지의 반경
-    .steer = 조향각도
-    .units = 유닛 수
-    .not-saved = 열 설정을 { $path }에 저장하지 못했습니다.
-
 ## 도면 단위: OCS의 이름(ko-KR 카탈로그). 마일은 마일로 쓴다.
 
 units =
@@ -220,14 +205,10 @@ library =
     .no-vehicles = 사용할 수 있는 차량이 없습니다.
     .category = 범주 / 기준
     .vehicle = 차량
-    .columns = 열…
     .view = 보기
     .view-side = 측면
     .view-plan = 평면
     .view-3d = 3D
-    .columns-title = 차량 라이브러리 — 목록의 열
-    .back = 뒤로
-    .position = 위치:
     .dimensions = 치수
     .turning-and-configuration = 회전과 구성
     .overall-length = 전체 길이
@@ -243,6 +224,7 @@ library =
     .height-of-unit = 높이 · 유닛 { $unit }
     .no-data = 데이터 없음
     .min-front-axle-radius = 앞차축 중심의 최소 반경
+    .outer-tyre-radius = 바깥쪽 앞 타이어 외측까지의 반경
     .max-steer = 최대 조향각도
     .steering = 조향 방식
     .rear-only = 뒤차축만

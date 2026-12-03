@@ -24,7 +24,6 @@ common =
     .ok = OK
     .close = 閉じる
     .cancel = キャンセル
-    .apply = 適用
     .point-not-valid = 点が無効です。
     .pick-an-entity = 軌跡の図形を選択してください。
     .pick-the-path = 軌跡を選択:
@@ -123,20 +122,6 @@ mailbox =
 remember =
     .not-saved = 現在の車両を { $path } に保存できませんでした。
 
-## ライブラリ: 一覧の列
-
-columns =
-    .name = 名前
-    .source = 基準または出典
-    .category = カテゴリ
-    .length = 全長
-    .width = 全幅
-    .wheelbase = 軸距
-    .turning-radius = 前外輪のタイヤ外縁までの半径
-    .steer = かじ取角度
-    .units = ユニット数
-    .not-saved = 列の設定を { $path } に保存できませんでした。
-
 ## 図面の単位: OCS の名前 (その ja-JP カタログ)
 
 units =
@@ -218,14 +203,10 @@ library =
     .no-vehicles = 使用できる車両がありません。
     .category = カテゴリ / 基準
     .vehicle = 車両
-    .columns = 列…
     .view = 表示
     .view-side = 側面
     .view-plan = 平面
     .view-3d = 3D
-    .columns-title = 車両ライブラリ — 一覧の列
-    .back = 戻る
-    .position = 表示順:
     .dimensions = 寸法
     .turning-and-configuration = 旋回と構成
     .overall-length = 全長
@@ -241,6 +222,7 @@ library =
     .height-of-unit = 高さ · ユニット { $unit }
     .no-data = データなし
     .min-front-axle-radius = 前軸中心の最小回転半径
+    .outer-tyre-radius = 前外輪のタイヤ外縁までの半径
     .max-steer = 最大かじ取角度
     .steering = かじ取方式
     .rear-only = 後軸のみ

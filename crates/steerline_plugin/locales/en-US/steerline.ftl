@@ -18,7 +18,6 @@ common =
     .ok = OK
     .close = Close
     .cancel = Cancel
-    .apply = Apply
     .point-not-valid = The point is not valid.
     .pick-an-entity = Select an entity of a path.
     .pick-the-path = Select the path:
@@ -117,20 +116,6 @@ mailbox =
 remember =
     .not-saved = The current vehicle could not be remembered in { $path }.
 
-## Library: the columns of the list
-
-columns =
-    .name = Name
-    .source = Standard or source
-    .category = Category
-    .length = Length
-    .width = Width
-    .wheelbase = Wheelbase
-    .turning-radius = Radius to the outer front tire edge
-    .steer = Steering angle
-    .units = Units
-    .not-saved = The columns could not be remembered in { $path }.
-
 ## Drawing units: the names OCS uses (its en-US catalog)
 
 units =
@@ -213,14 +198,10 @@ library =
     .no-vehicles = There are no vehicles available.
     .category = Category / Standard
     .vehicle = Vehicle
-    .columns = Columns…
     .view = View
     .view-side = Side
     .view-plan = Plan
     .view-3d = 3D
-    .columns-title = Vehicle library — List columns
-    .back = Back
-    .position = Position:
     .dimensions = Dimensions
     .turning-and-configuration = Turning and configuration
     .overall-length = Overall length
@@ -236,6 +217,7 @@ library =
     .height-of-unit = Height · unit { $unit }
     .no-data = No data
     .min-front-axle-radius = Min. front axle radius
+    .outer-tyre-radius = Radius to the outer front tire edge
     .max-steer = Maximum steering
     .steering = Steering
     .rear-only = Rear axle only

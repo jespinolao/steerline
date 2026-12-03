@@ -27,7 +27,6 @@ common =
     .ok = OK
     .close = Chiudi
     .cancel = Annulla
-    .apply = Applica
     .point-not-valid = Il punto non è valido.
     .pick-an-entity = Selezionare un'entità di una traiettoria.
     .pick-the-path = Selezionare la traiettoria:
@@ -127,20 +126,6 @@ mailbox =
 remember =
     .not-saved = Non è stato possibile memorizzare il veicolo corrente in { $path }.
 
-## Libreria: le colonne dell'elenco
-
-columns =
-    .name = Nome
-    .source = Norma o fonte
-    .category = Categoria
-    .length = Lunghezza
-    .width = Larghezza
-    .wheelbase = Passo
-    .turning-radius = Raggio al bordo dello pneumatico anteriore esterno
-    .steer = Angolo di sterzata
-    .units = Elementi
-    .not-saved = Non è stato possibile memorizzare le colonne in { $path }.
-
 ## Unità del disegno: i nomi di OCS (il suo catalogo it-IT), tranne Pollici,
 ## che OCS scrive «pollici»
 
@@ -224,14 +209,10 @@ library =
     .no-vehicles = Nessun veicolo disponibile.
     .category = Categoria / Norma
     .vehicle = Veicolo
-    .columns = Colonne…
     .view = Vista
     .view-side = Laterale
     .view-plan = Pianta
     .view-3d = 3D
-    .columns-title = Libreria dei veicoli — Colonne dell'elenco
-    .back = Indietro
-    .position = Posizione:
     .dimensions = Dimensioni
     .turning-and-configuration = Sterzata e configurazione
     .overall-length = Lunghezza totale
@@ -247,6 +228,7 @@ library =
     .height-of-unit = Altezza · elemento { $unit }
     .no-data = Nessun dato
     .min-front-axle-radius = Raggio min. all'asse anteriore
+    .outer-tyre-radius = Raggio al bordo dello pneumatico anteriore esterno
     .max-steer = Sterzata massima
     .steering = Sterzo
     .rear-only = Solo asse posteriore
