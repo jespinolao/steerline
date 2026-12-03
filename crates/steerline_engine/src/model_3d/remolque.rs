@@ -84,8 +84,22 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             );
         }
         Part::Lanza {
-            color, x, z, web, ..
-        } => drawbar(b, c, palette.of(*color), x * l, [z[0] * h, z[1] * h], *web),
+            color,
+            x,
+            z,
+            web,
+            knee,
+            rise,
+            ..
+        } => drawbar(
+            b,
+            c,
+            palette.of(*color),
+            x * l,
+            [z[0] * h, z[1] * h],
+            *web,
+            [*knee, rise * h],
+        ),
         Part::Parabrisas {
             color,
             frame,
@@ -155,8 +169,18 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
 
 /// Lanza en A (`Part::Lanza`) de la unidad `c`, cuyo enganche queda
 /// `-front_overhang` delante de su frente; sin ese tramo no hay lanza. `end`
-/// es su fin bajo la unidad (m desde el frente) y `z` el alto de sus perfiles.
-fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], web: f64) {
+/// es su fin bajo la unidad (m desde el frente), `z` el alto de sus perfiles
+/// en el enganche y `[knee, rise]`, su codo: a cuántos metros del enganche
+/// empieza a subir y cuántos metros sube hasta `end` (con `rise` 0, recta).
+fn drawbar(
+    b: &mut Builder,
+    c: &Ctx,
+    rgb: [u8; 3],
+    end: f64,
+    z: [f64; 2],
+    web: f64,
+    [knee, rise]: [f64; 2],
+) {
     let pivot = c.unit.front_overhang;
     if pivot >= 0.0 {
         return;
@@ -166,6 +190,16 @@ fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], web: f
     // al frente, prolongada bajo la unidad.
     let spread = DRAWBAR_SPREAD * c.w;
     let outer = |x: f64| spread * (x - pivot) / -pivot;
+    // Cuánto ha subido la lanza en `x`: nada hasta el codo y, desde él,
+    // en línea recta hasta su fin.
+    let bend = (pivot + knee).min(end);
+    let lift = |x: f64| {
+        if rise > 0.0 && x > bend {
+            rise * ((x - bend) / (end - bend)).min(1.0)
+        } else {
+            0.0
+        }
+    };
     // Acoplador sobre la bola, con su cara delantera en el enganche, y la
     // palanca de su cierre encima.
     let coupler = (-pivot * 0.4).min(0.30);
@@ -186,21 +220,50 @@ fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], web: f
         0.006,
     );
     // Brazos desde dentro del acoplador hasta su fin, y el travesaño que
-    // los une sobre el bastidor.
+    // los une sobre el bastidor. Un brazo acodado sigue sus secciones: en
+    // su arranque, en el codo y en su fin.
     let start = pivot + coupler * 0.5;
     for sign in [1.0, -1.0] {
-        let ring = [
-            [start, sign * (outer(start) - web), z0],
-            [end, sign * (outer(end) - web), z0],
-            [end, sign * outer(end), z0],
-            [start, sign * outer(start), z0],
-        ];
-        b.prism(rgb, &ring, [0.0, 0.0, z1 - z0]);
+        if rise > 0.0 {
+            let mut stations = vec![start];
+            if bend > start && bend < end {
+                stations.push(bend);
+            }
+            stations.push(end);
+            let rings: Vec<Vec<Point3>> = stations
+                .iter()
+                .map(|&x| {
+                    let (inner, edge, up) = (sign * (outer(x) - web), sign * outer(x), lift(x));
+                    vec![
+                        [x, inner, z0 + up],
+                        [x, edge, z0 + up],
+                        [x, edge, z1 + up],
+                        [x, inner, z1 + up],
+                    ]
+                })
+                .collect();
+            loft_outward(b, rgb, &rings, &[0, 1, 2, 3], PART);
+        } else {
+            let ring = [
+                [start, sign * (outer(start) - web), z0],
+                [end, sign * (outer(end) - web), z0],
+                [end, sign * outer(end), z0],
+                [start, sign * outer(start), z0],
+            ];
+            b.prism(rgb, &ring, [0.0, 0.0, z1 - z0]);
+        }
     }
-    b.cuboid(rgb, [end - web, end], [-outer(end), outer(end)], [z0, z1]);
+    let up = lift(end);
+    b.cuboid(
+        rgb,
+        [end - web, end],
+        [-outer(end), outer(end)],
+        [z0 + up, z1 + up],
+    );
     // Gato de apoyo recogido tras el acoplador: su placa sobre los brazos,
     // la caña con su pie y la caja de la manivela arriba.
     let at = pivot + coupler + 0.12;
+    let (z0, z1) = (z0 + lift(at), z1 + lift(at));
     let reach = outer(at) - 0.01;
     b.cuboid(
         rgb,

@@ -459,7 +459,10 @@ pub enum Part {
     /// ancho con el canto exterior sobre la V de la planta
     /// (`plan_view::DRAWBAR_SPREAD`), que siguen bajo la unidad hasta `x`,
     /// donde un travesaño los une sobre el bastidor; de `z[0]` a `z[1]`, y
-    /// el gato de apoyo recogido sobre ellos.
+    /// el gato de apoyo recogido sobre ellos. Con `rise`, la lanza va
+    /// acodada: recta hasta `knee` (m detrás del enganche) y, desde ahí,
+    /// subiendo `rise` (fracción de la altura) hasta `x`, donde su travesaño
+    /// queda más alto.
     Lanza {
         #[serde(default)]
         unit: usize,
@@ -469,6 +472,10 @@ pub enum Part {
         z: [f64; 2],
         #[serde(default = "web")]
         web: f64,
+        #[serde(default)]
+        knee: f64,
+        #[serde(default)]
+        rise: f64,
     },
     /// Parabrisas envolvente de un bote: un vidrio curvo en planta, del
     /// centro, en `x[0]`, a sus extremos, en `x[1]` y a ±`u`, adonde llega de
@@ -711,13 +718,26 @@ impl Heavy {
             if unit > 8 {
                 return Err(format!("heavy.parts: unidad {unit} fuera de rango"));
             }
-            if let Part::Lanza { x, z, web, .. } = p {
+            if let Part::Lanza {
+                x,
+                z,
+                web,
+                knee,
+                rise,
+                ..
+            } = p
+            {
                 in_range("heavy.parts lanza.x", &[*x], 0.0, 1.0)?;
                 in_range("heavy.parts lanza.z", z, 0.0, 1.0)?;
                 ordered("heavy.parts lanza.z", *z)?;
                 if *web <= 0.0 {
                     return Err("heavy.parts lanza.web: debe ser positivo".into());
                 }
+                if !knee.is_finite() || *knee < 0.0 {
+                    return Err("heavy.parts lanza.knee: no puede ser negativo".into());
+                }
+                // Su travesaño, subido, no pasa del alto de la unidad.
+                in_range("heavy.parts lanza.rise", &[*rise], 0.0, 1.0 - z[1])?;
             }
             if let Part::Parabrisas { x, u, z, rake, .. } = p {
                 in_range("heavy.parts parabrisas.x", x, 0.0, 1.0)?;

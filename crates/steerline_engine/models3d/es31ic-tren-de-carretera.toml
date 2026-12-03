@@ -3,10 +3,10 @@
 # cascos y sus piezas) y, como remolque de ejes centrales, la caja furgón
 # del semirremolque del WB-20D de AASHTO con su bastidor trasero, su defensa
 # y sus faldones, sin patas de apoyo, a las medidas de cada unidad de su
-# archivo. La lanza queda entre las dos unidades, fuera de la envolvente de
-# cada una, y el modelo no la dibuja. Cambian los colores. x en fracciones
-# del largo de cada unidad desde su frente, z de la altura y u del
-# semiancho; radios y retiros en metros.
+# archivo. El remolque lleva su lanza en A hasta el enganche, bajo la cola
+# del camión, y la rueda de repuesto del camión va entre sus ejes. Cambian
+# los colores. x en fracciones del largo de cada unidad desde su frente, z
+# de la altura y u del semiancho; radios y retiros en metros.
 base = "redevu-camion-2-ejes"
 vehicles = ["es31ic-tren-de-carretera"]
 style = "furgon"
@@ -284,12 +284,14 @@ kind = "faldones"
 axles = "traseros"
 bottom = 0.06813
 
+# La rueda de repuesto, bajo el bastidor entre los ejes: bajo la cola va el
+# enganche del remolque.
 [[heavy.parts]]
 kind = "cilindro"
 name = "neumático de repuesto"
 color = "trim"
 axis = "z"
-center = [0.91803, 0.0]
+center = [0.5, 0.0]
 span = [0.10219, 0.16545]
 radius = 0.48
 
@@ -391,3 +393,16 @@ unit = 1
 kind = "faldones"
 axles = "traseros"
 bottom = 0.06813
+
+# Lanza en A del remolque, del enganche, 1,30 m delante del final del
+# camión, al bastidor del remolque: recta bajo los largueros del camión
+# (0,66 a 0,80 m), sobre su defensa, y acodada desde el final de su
+# bastidor, 1,15 m detrás del enganche, hasta tocar los largueros del
+# remolque (1,20 m), con su travesaño bajo su frente.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.03
+z = [0.1467, 0.1778]
+knee = 1.15
+rise = 0.0898
