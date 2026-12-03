@@ -8,7 +8,11 @@ type Point = (f64, f64);
 /// Comienzo de la caja, bordes de la cabina y semianchos del vidrio de una
 /// pickup, en fracciones del largo y del semiancho (planta y modelo 3D).
 pub(crate) fn pickup_cabin(double_cab: bool) -> (f64, [f64; 4], [f64; 3]) {
-    let bed = if double_cab { 0.692 } else { 0.610 };
+    // La cabina simple es la de la F-150: su ficha 3D cierra la cabina en
+    // 0,5745 del largo y abre la caja en 0,5785 (`[pickup] gap`), donde caen
+    // la cintura de la planta (`bed - 0.012`) y la línea de la caja
+    // (`bed - 0.008`). Si cambia ese `gap`, cambia este valor.
+    let bed = if double_cab { 0.692 } else { 0.5865 };
     (
         bed,
         [0.293, 0.414, bed - 0.071, bed - 0.023],

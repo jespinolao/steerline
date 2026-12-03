@@ -161,7 +161,7 @@ const MAIN: &[(&str, u64)] = &[
     ("ficha-moto-honda-crf250l", 0xc21a7abf501af36f),
     ("ficha-moto-honda-pcx160", 0xbe3802743ea8a1c8),
     ("ficha-moto-yamaha-mt03", 0xf1ae4bad8b99dc72),
-    ("ficha-pickup-ford-f150-xl-2024", 0x677d85fc4c58bed6),
+    ("ficha-pickup-ford-f150-xl-2024", 0xe6805cb70c5be624),
     ("ficha-pickup-toyota-hilux-hl3", 0x4f1a25013c2d9663),
     ("ficha-sedan-toyota-camry-2002", 0x676fd19ca9b3ced0),
     ("ficha-suv-toyota-chr-2024", 0x2672e85e1c387364),
