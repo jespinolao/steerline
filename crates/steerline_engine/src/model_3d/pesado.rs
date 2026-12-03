@@ -459,7 +459,8 @@ pub enum Part {
     /// ancho con el canto exterior sobre la V de la planta
     /// (`plan_view::DRAWBAR_SPREAD`), que siguen bajo la unidad hasta `x`,
     /// donde un travesaño los une sobre el bastidor; de `z[0]` a `z[1]`, y
-    /// el gato de apoyo recogido sobre ellos.
+    /// el gato de apoyo recogido sobre ellos si cabe delante del frente (en
+    /// una lanza de 0,30 m o más).
     Lanza {
         #[serde(default)]
         unit: usize,
@@ -476,7 +477,8 @@ pub enum Part {
     /// `z[0]`, a su borde, en `z[1]`, inclinado hacia dentro: el borde queda
     /// retirado `rake[0]` (m) en el centro y `rake[1]` en los extremos. Su
     /// marco, de `frame`, lleva un perfil al pie, otro en el borde y cinco
-    /// parantes.
+    /// parantes. Uno de menos de 0,08 m de alto, lo que miden sus dos
+    /// perfiles, no se dibuja.
     Parabrisas {
         #[serde(default)]
         unit: usize,
@@ -715,7 +717,7 @@ impl Heavy {
                 in_range("heavy.parts lanza.x", &[*x], 0.0, 1.0)?;
                 in_range("heavy.parts lanza.z", z, 0.0, 1.0)?;
                 ordered("heavy.parts lanza.z", *z)?;
-                if *web <= 0.0 {
+                if !web.is_finite() || *web <= 0.0 {
                     return Err("heavy.parts lanza.web: debe ser positivo".into());
                 }
             }
@@ -779,5 +781,37 @@ mod tests {
         assert!(toml::from_str::<Heavy>(&typo).is_err());
         let unknown = text.replace("quinta_rueda", "sexta_rueda");
         assert!(toml::from_str::<Heavy>(&unknown).is_err());
+    }
+
+    /// El ancho de los perfiles de una lanza es un número positivo: ni cero
+    /// ni negativo, ni infinito ni `nan` (que TOML admite).
+    #[test]
+    fn a_drawbar_web_is_a_positive_number() {
+        let check = |web: &str| {
+            let text = format!(
+                r#"
+                [colors]
+                cargo = [1, 2, 3]
+                cargo_note = "gris"
+                chassis = [4, 5, 6]
+                metal = [7, 8, 9]
+                [[shells]]
+                name = "casco"
+                outline = 0
+                z = [0.25, 0.75]
+                [[parts]]
+                unit = 1
+                kind = "lanza"
+                x = 0.03
+                z = [0.19, 0.23]
+                web = {web}
+                "#
+            );
+            toml::from_str::<Heavy>(&text).unwrap().check()
+        };
+        assert!(check("0.08").is_ok());
+        for web in ["0.0", "-0.08", "inf", "nan"] {
+            assert!(check(web).is_err(), "{web}");
+        }
     }
 }

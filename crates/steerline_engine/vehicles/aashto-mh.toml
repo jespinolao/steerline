@@ -4,8 +4,8 @@
 id = "aashto-mh"
 name = "Casa rodante MH 9,15 m (AASHTO)"
 class = "casa rodante"
-# atan(6.10 / (sqrt(12.11² - 6.10²) - 1.3440)) = 33.784°
-max_steer = 0.5896481248828782
+# asin(6.10 / 10.9728) = 33.774°
+max_steer = 0.5894694551353252
 silueta = "bus"
 
 [[units]]
@@ -18,12 +18,12 @@ corner_chamfer = 0.0
 
 [units.steer_axle]
 position = 1.220
-track = 2.388
+track = 2.381
 tyre_width = 0.30
 
 [units.rear_axle]
 position = 7.320
-track = 2.148
+track = 2.156
 tyre_width = 0.30
 
 [[sources]]
@@ -44,14 +44,14 @@ document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª e
 locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila MH: ancho 2,44 m, largo 9,14 m, voladizo delantero 1,22 m, voladizo trasero 1,83 m, WB1 6,10 m: la tabla no da vías ni neumáticos; Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, MH: radio mínimo de diseño 12,11 m, radio de la línea central (CTR) 10,97 m, radio interior mínimo 7,92 m; Figura 2-29 «Minimum Turning Path for Motor Home (MH) Design Vehicle», p. 2-82: ángulo máximo de dirección 33,8°. Los mismos radios en pies (39,7, 36,0 y 26,0 ft) en la Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: AASHTO no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,44 − 0,30 = 2,140 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La rueda delantera es la excepción: la tabla da el radio mínimo de diseño R = 12,11 m, medido en la rueda delantera exterior, y el radio de la línea central CTR = 10,97 m, medido en el centro del eje delantero; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,3438 m del centro del eje (L = 6,10 m), 0,124 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en CTR a la vez: vía delantera = 2 × 1,3438 − 0,30 = 2,388 m, redondeada al milímetro. Las ruedas traseras van más afuera: con el borde en el costado, el modelo pasaría 4 mm por fuera del radio interior publicado (7,92 m, en el giro mínimo de 180°). Su vía se abre 4 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,44 − 0,30 + 2 × 0,004 = 2,148 m (prueba crates/steerline_engine/tests/aashto.rs)"
+derived = "Supuesto del complemento, del lado seguro: AASHTO no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,44 − 0,30 = 2,140 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La rueda delantera es la excepción: la tabla da el radio mínimo de diseño R, medido en la rueda delantera exterior, y el radio de la línea central CTR, medido en el centro del eje delantero, y de cada uno se toma el mayor entre su valor métrico y el de pies: R = 12,11 m (39,7 ft = 12,101 m) y CTR = 36,0 ft = 10,973 m (10,97 m en la tabla métrica). Juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,3405 m del centro del eje (L = 6,10 m), 0,120 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en CTR a la vez: vía delantera = 2 × 1,3405 − 0,30 = 2,381 m, redondeada hacia arriba al milímetro. Las ruedas traseras van más afuera: con el borde en el costado, el modelo pasaría 7 mm por fuera del radio interior publicado en el giro mínimo de 180° (el menor entre el de la tabla, 7,92 m, y su valor en pies, 26,0 ft = 7,925 m). Su vía se abre 8 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,44 − 0,30 + 2 × 0,008 = 2,156 m (prueba crates/steerline_engine/tests/aashto.rs)"
 
 [[sources]]
 document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
 locator = "Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, MH: radio mínimo de diseño 12,11 m, radio de la línea central (CTR) 10,97 m, radio interior mínimo 7,92 m; Figura 2-29 «Minimum Turning Path for Motor Home (MH) Design Vehicle», p. 2-82: ángulo máximo de dirección 33,8°. Los mismos radios en pies (39,7, 36,0 y 26,0 ft) en la Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "Se deriva del radio mínimo de diseño R, que AASHTO mide en la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 12,11 m, L = 6,10 m (WB1) y d = 1,344 m (del centro del eje al borde exterior del neumático delantero; ver la fuente de las vías), que da 33,784°, el 33,8° de la figura. El centro del eje delantero gira entonces con radio L / sen δ = 10,970 m (CTR publicado: 10,97 m). En pies, R = 39,7 ft son 12,10 m: se toma el radio métrico, 12,11 m, el mayor, que da el ángulo menor (lado seguro)"
+derived = "Se deriva del radio de la línea central CTR, que AASHTO mide en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ = CTR, así que δ = asin(L / CTR), con L = 6,10 m (WB1) y CTR = 36,0 ft = 10,973 m, que da 33,774°, el 33,8° de la figura. La tabla métrica da 10,97 m: se toma el valor en pies, el mayor, que da el ángulo menor (lado seguro). El radio mínimo de diseño R, que AASHTO mide en la rueda delantera exterior, no fija el ángulo: solo sitúa esa rueda (ver la fuente de las vías), y también se toma el mayor, el métrico, 12,11 m (39,7 ft son 12,10 m); el borde exterior de la rueda pasa por él"
 
 [[sources]]
 document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
