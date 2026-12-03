@@ -8,7 +8,11 @@ type Point = (f64, f64);
 /// Comienzo de la caja, bordes de la cabina y semianchos del vidrio de una
 /// pickup, en fracciones del largo y del semiancho (planta y modelo 3D).
 pub(crate) fn pickup_cabin(double_cab: bool) -> (f64, [f64; 4], [f64; 3]) {
-    let bed = if double_cab { 0.692 } else { 0.610 };
+    // La cabina simple es la de la F-150: su ficha 3D cierra la cabina en
+    // 0,5745 del largo y abre la caja en 0,5785 (`[pickup] gap`), donde caen
+    // la cintura de la planta (`bed - 0.012`) y la línea de la caja
+    // (`bed - 0.008`). Si cambia ese `gap`, cambia este valor.
+    let bed = if double_cab { 0.692 } else { 0.5865 };
     (
         bed,
         [0.293, 0.414, bed - 0.071, bed - 0.023],
@@ -1129,6 +1133,40 @@ pub(super) fn converter_dolly(sketch: &mut Sketch<'_>) {
     sketch.rect(0.64, 0.93, -0.44, 0.44);
 }
 
+/// Antetren convertidor de dos ejes de los tractos con semirremolque y
+/// remolque de la SCT: el del WB-20D (`converter_dolly`) con el tándem de su
+/// grupo (`group`, desde el eje equivalente). Sus cotas, en metros, son las
+/// de aquel desde su eje (2,13 m de 2,68): el fin de la lanza 0,656 m y el
+/// frente de los guardabarros 0,5756 m delante del primer eje, la cola de
+/// los guardabarros 0,4964 m detrás del último y la quinta rueda de 0,4148 m
+/// delante a 0,3624 m detrás del eje equivalente, el centro del tándem.
+pub(super) fn tandem_converter_dolly(sketch: &mut Sketch<'_>, group: &[f64]) {
+    let length = sketch.unit.length;
+    let axle = sketch.unit.rear_axle.position;
+    let first = axle + group.first().copied().unwrap_or(0.0);
+    let last = axle + group.last().copied().unwrap_or(0.0);
+    let at = |x: f64| x / length;
+    let (bar, fender_front, fender_rear) =
+        (at(first - 0.656), at(first - 0.5756), at(last + 0.4964));
+    sketch.shape(
+        [
+            (0.0, -0.08),
+            (bar, -0.38),
+            (fender_front, -1.0),
+            (fender_rear, -1.0),
+            (1.0, -0.44),
+            (1.0, 0.44),
+            (fender_rear, 1.0),
+            (fender_front, 1.0),
+            (bar, 0.38),
+            (0.0, 0.08),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.rect(at(axle - 0.4148), at(axle + 0.3624), -0.44, 0.44);
+}
+
 pub(super) fn heavy_tractor(sketch: &mut Sketch<'_>) {
     // Tractocamión pesado Kenworth T880 6×4 Day Cab con capó largo, torre protectora y tándem trasero.
     sketch.shape(
@@ -1549,13 +1587,15 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
     sketch.pair(&[(0.4696, 0.5973), (0.9365, 0.5973)]);
 }
 
-/// Lo que llevan sobre el techo los buses japoneses, como lo dibujan los
-/// planos de sus fabricantes: tramos desde y hasta, en metros desde el
-/// frente, su semiancho, en fracciones del semiancho de la unidad, y si lleva
-/// rejillas. El climatizador de los diésel (con la escotilla delantera de los
-/// Isuzu) y, en los eléctricos, la cubierta delantera del techo y sus dos
-/// equipos de atrás.
-fn japanese_roof(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
+/// Lo que llevan sobre el techo los buses japoneses y los de México: tramos
+/// desde y hasta, en metros desde el frente, su semiancho, en fracciones del
+/// semiancho de la unidad, y si lleva rejillas. Como lo dibujan los planos
+/// de sus fabricantes: en los japoneses, el climatizador de los diésel (con
+/// la escotilla delantera de los Isuzu) y, en los eléctricos, la cubierta
+/// delantera del techo y sus dos equipos de atrás; en el Volvo Access, sus
+/// tres salidas de emergencia y sus tres domos. El Volvo Procity y el ie tram
+/// 12 m, de techo liso, no llevan nada a la vista.
+fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
     Some(match id {
         "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
             &[(0.75, 1.42, 0.34, false), (1.95, 4.98, 0.80, true)]
@@ -1576,6 +1616,15 @@ fn japanese_roof(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (5.40, 7.60, 0.80, false),
             (8.60, 10.25, 0.80, false),
         ],
+        "ficha-bus-volvo-access-euro-6" => &[
+            (2.54, 3.23, 0.32, false),
+            (3.64, 4.20, 0.26, false),
+            (5.34, 6.05, 0.32, false),
+            (6.45, 7.01, 0.26, false),
+            (8.16, 8.87, 0.32, false),
+            (9.26, 9.83, 0.26, false),
+        ],
+        "ficha-bus-volvo-procity-euro-6" | "ficha-bus-irizar-ie-tram-12" => &[],
         _ => return None,
     })
 }
@@ -1636,7 +1685,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             (0.979, 0.78),
         ]);
     }
-    if let Some(roof) = japanese_roof(id) {
+    if let Some(roof) = roof_layout(id) {
         let length = sketch.unit.length;
         for &(from, to, half, vents) in roof {
             let (a, b) = (from / length, to / length);

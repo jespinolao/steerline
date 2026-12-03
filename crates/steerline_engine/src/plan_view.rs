@@ -83,7 +83,11 @@ impl PlanView {
                     models::body(&mut sketch, vehicle, index);
                 }
                 let (front_diameter, rear_diameter) = models::tyre_diameters(vehicle, index);
-                let true_size = models::true_size_tyres(vehicle);
+                // Un antetren convertidor lleva los neumáticos de los
+                // remolques, sin el tope gráfico de una unidad corta: el de
+                // dos ejes de la SCT, de 4,05 m, los dibujaría más chicos.
+                let true_size = models::true_size_tyres(vehicle)
+                    || crate::side_view::is_converter_dolly(vehicle.catalogue_id(), index);
                 if let Some(axle) = &u.steer_axle {
                     sketch.tyres(
                         axle,

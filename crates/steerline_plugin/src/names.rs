@@ -6,7 +6,10 @@
 //! un atributo de `vehicle` por vehículo y uno de `market` por mercado. Un
 //! vehículo del usuario conserva el nombre que le dio.
 
-use steerline_engine::vehicle::{UNCOUPLED_ID_SUFFIX, UNCOUPLED_NAME_SUFFIX};
+use std::sync::OnceLock;
+
+use steerline_engine::library;
+use steerline_engine::vehicle::UNCOUPLED_ID_SUFFIX;
 use steerline_engine::Vehicle;
 
 use crate::i18n::{language, loader, Language};
@@ -29,17 +32,39 @@ fn translated(message: &str, key: &str) -> Option<String> {
         .then(|| loader.get_attr(message, key))
 }
 
-/// El nombre de `vehicle` en el idioma de Steerline. El de un vehículo sin
-/// remolques (`Vehicle::without_trailers`) es el del completo con su marca.
+/// El nombre de `vehicle` en el idioma de Steerline. El de un vehículo
+/// incluido sale de su id, no del nombre que trae: una trayectoria guarda el
+/// del idioma en que se eligió. El de un vehículo sin remolques
+/// (`Vehicle::without_trailers`) es el del completo con su marca
+/// (`names.uncoupled`), en el idioma de Steerline aunque se haya guardado
+/// con la de otro.
 pub fn localized(vehicle: &Vehicle) -> String {
-    if let (Some(id), Some(name)) = (
-        vehicle.id.strip_suffix(UNCOUPLED_ID_SUFFIX),
-        vehicle.name.strip_suffix(UNCOUPLED_NAME_SUFFIX),
-    ) {
-        let full = translated("vehicle", id).unwrap_or_else(|| name.to_string());
-        return tr!("names", "uncoupled", name = full);
-    }
-    translated("vehicle", &vehicle.id).unwrap_or_else(|| vehicle.name.clone())
+    let Some(id) = vehicle.id.strip_suffix(UNCOUPLED_ID_SUFFIX) else {
+        return included(&vehicle.id).unwrap_or_else(|| vehicle.name.clone());
+    };
+    // Sin la marca en el nombre, es un archivo del usuario con ese id.
+    let Some(full) = without_mark(&vehicle.name) else {
+        return vehicle.name.clone();
+    };
+    let full = included(id).unwrap_or_else(|| full.to_string());
+    tr!("names", "uncoupled", name = full)
+}
+
+/// El nombre del vehículo incluido `id` en el idioma de Steerline: en
+/// castellano, el `name` de su ficha. `None` si no es de la biblioteca.
+fn included(id: &str) -> Option<String> {
+    let name = library::builtin_name(id)?;
+    Some(translated("vehicle", id).unwrap_or_else(|| name.to_string()))
+}
+
+/// `name` sin la marca de un vehículo sin remolques, en el idioma que la
+/// traiga, o `None` si no la trae.
+fn without_mark(name: &str) -> Option<&str> {
+    static MARKS: OnceLock<Vec<String>> = OnceLock::new();
+    MARKS
+        .get_or_init(|| crate::i18n::in_every_language(|| tr!("names", "uncoupled", name = "")))
+        .iter()
+        .find_map(|mark| name.strip_suffix(mark.as_str()))
 }
 
 /// `vehicles` con su nombre en el idioma de Steerline.
@@ -135,13 +160,15 @@ mod tests {
 
     /// Las normas de los vehículos de diseño, como cierran su nombre. El de
     /// la española, «3.1-IC», lleva un punto que no es decimal.
-    const STANDARDS: [&str; 6] = [
+    const STANDARDS: [&str; 8] = [
         "(AASHTO)",
         "(REDEVU)",
         "(DG-2018)",
         "(3.1-IC)",
         "(Kozorei)",
         "(Gujo Gyuchik)",
+        "(JTG D20)",
+        "(SCT)",
     ];
 
     /// Los idiomas que traducen los nombres: todos menos el castellano.
@@ -157,7 +184,7 @@ mod tests {
     /// la norma o el mercado entre paréntesis al final (el mercado, traducido
     /// como en la ficha de la biblioteca) y las mismas cifras, fuera del
     /// nombre de la norma, con el separador decimal del idioma: punto en
-    /// inglés y coma en los demás.
+    /// inglés, chino, japonés y coreano, y coma en los demás.
     #[test]
     fn every_included_vehicle_has_its_name_in_every_language() {
         let vehicles = builtin();
@@ -168,10 +195,7 @@ mod tests {
         };
         for language in translating() {
             let tag = language.tag();
-            let separator = match language {
-                Language::English => '.',
-                _ => ',',
-            };
+            let separator = language.decimal_separator();
             let names = crate::i18n::catalog_attributes(language, "vehicle");
             let markets = crate::i18n::catalog_attributes(language, "market");
             speaking(language, || {
@@ -264,6 +288,71 @@ mod tests {
                 assert_eq!(localized(&mine), "Mi bus");
                 assert_eq!(localize(vec![mine.clone()])[0].name, "Mi bus");
             });
+        }
+    }
+
+    /// Una trayectoria guarda el vehículo con el nombre del idioma en que se
+    /// eligió. Dibujada de nuevo en otro idioma, un vehículo incluido lleva el
+    /// nombre de ese otro idioma, también sin remolques: elegido así, o
+    /// desenganchado después (`STLN DESENGANCHAR`, sobre el guardado).
+    #[test]
+    fn a_saved_vehicle_is_named_in_the_language_it_is_drawn_in() {
+        let full = builtin()
+            .into_iter()
+            .find(|v| v.id == "aashto-wb-19")
+            .unwrap();
+        let alone = full.without_trailers().unwrap();
+        for saved in Language::ALL {
+            let stored = speaking(saved, || localize(vec![full.clone(), alone.clone()]));
+            let uncoupled_later = stored[0].without_trailers().unwrap();
+            for now in Language::ALL {
+                let tags = format!("{} → {}", saved.tag(), now.tag());
+                speaking(now, || {
+                    assert_eq!(localized(&stored[0]), localized(&full), "{tags}");
+                    assert_eq!(localized(&stored[1]), localized(&alone), "{tags}");
+                    assert_eq!(localized(&uncoupled_later), localized(&alone), "{tags}");
+                });
+            }
+        }
+    }
+
+    /// Un articulado del usuario sin remolques lleva su nombre con la marca
+    /// del idioma en que se dibuja, aunque se haya guardado en otro. Un
+    /// archivo del usuario con el id de un vehículo sin remolques, pero sin
+    /// la marca en el nombre, conserva el suyo.
+    #[test]
+    fn a_user_vehicle_without_trailers_is_marked_in_the_language_it_is_drawn_in() {
+        let mut mine = builtin()
+            .into_iter()
+            .find(|v| v.id == "aashto-wb-19")
+            .unwrap();
+        mine.id = "propio-mi-tren".into();
+        mine.name = "Mi tren".into();
+        let alone = mine.without_trailers().unwrap();
+        for saved in Language::ALL {
+            let stored = speaking(saved, || localize(vec![alone.clone()])).remove(0);
+            for now in Language::ALL {
+                speaking(now, || {
+                    let marked = tr!("names", "uncoupled", name = "Mi tren");
+                    assert_eq!(
+                        localized(&stored),
+                        marked,
+                        "{} → {}",
+                        saved.tag(),
+                        now.tag()
+                    );
+                });
+            }
+        }
+        for id in ["propio-mi-tracto-sin-remolque", "aashto-wb-19-sin-remolque"] {
+            let mut own = alone.clone();
+            own.id = id.into();
+            own.name = "Mi tracto".into();
+            for language in Language::ALL {
+                speaking(language, || {
+                    assert_eq!(localized(&own), "Mi tracto", "{id}")
+                });
+            }
         }
     }
 }

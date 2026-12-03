@@ -16,7 +16,7 @@ use steerline_engine::Unit;
 /// `locator` de una de sus fuentes). El `derived` de `max_steer` despeja o
 /// mide cada ρ y lo redondea hacia arriba al centímetro, el lado que da el
 /// ángulo menor.
-pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
+pub const FRONT_CORNERS: [(&str, f64, &str); 19] = [
     // Su ancho de corona BOKraft, con el frente guiado sobre 12,50 m:
     // 0,3985 m.
     (
@@ -64,6 +64,15 @@ pub const FRONT_CORNERS: [(&str, f64, &str); 18] = [
     (
         "ficha-bus-irizar-ie-tram-18",
         0.41,
+        "contorno vectorial del bus y sus esquinas delanteras",
+    ),
+    // Medido en los dos planos de butacas vectoriales de su ficha, a escala
+    // dentro del 1,9 %, por la diagonal a 45° de la esquina: de 0,724 a
+    // 0,784 m. Basta con 0,2902 m para que su diámetro, leído en el centro de
+    // la huella, quepa en el anillo legal.
+    (
+        "ficha-bus-irizar-ie-tram-12",
+        0.79,
         "contorno vectorial del bus y sus esquinas delanteras",
     ),
     // Su ancho de corona BOKraft, con el frente guiado sobre 12,50 m:

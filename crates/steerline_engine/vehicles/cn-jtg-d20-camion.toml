@@ -1,0 +1,63 @@
+# Camión 12,00 m (JTG D20): el vehículo de diseño 载重汽车 de la norma china
+# de trazado de carreteras JTG D20-2017, tabla 2.1.3, con las mismas medidas
+# que el 大型车 de la CJJ 37-2012, tabla 3.3.1. Radio mínimo de giro de la
+# figura 10-6: Rc = 12,40 m, en el centro del eje director. Las tablas dan un
+# solo 轴距: dos ejes.
+id = "cn-jtg-d20-camion"
+name = "Camión 12,00 m (JTG D20)"
+class = "载重汽车"
+# asin(6.5 / 12.40) = 31.61396°
+max_steer = 0.551767851808
+silueta = "camion"
+
+[[units]]
+length = 12.000
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras", locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4, fila «载重汽车», columna «总高(m)»: 4" }
+front_overhang = 1.500
+rear_overhang = 4.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.450
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.000
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4, fila «载重汽车»: 总长 12, 总宽 2,5, 总高 4, 前悬 1,5, 轴距 6,5 y 后悬 4 (m); figura 10-6 «载重汽车最小转弯半径（尺寸单位：m）», p. 168, en las explicaciones de las cláusulas (条文说明), 10.4.1: la misma planta, 1,5 + 6,5 + 4 = 12 m y 2,5 m de ancho"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Ministerio de Vivienda y Desarrollo Urbano-Rural de China · CJJ 37-2012, Chengshi Daolu Gongcheng Sheji Guifan, norma de diseño de las vías urbanas"
+locator = "«城市道路工程设计规范» (CJJ 37—2012), 3.3.1, tabla 3.3.1 «机动车设计车辆及其外廓尺寸», p. 5, fila «大型车»: 总长 12, 总宽 2,5, 总高 4,0, 前悬 1,5, 轴距 6,5 y 后悬 4,0 (m), las mismas medidas de la JTG D20; nota 5 de la tabla: el 轴距 de un «双轴车» (vehículo de dos ejes), del centro del eje delantero al del trasero"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+derived = "La figura 10-6 de la JTG D20 dibuja un camión de tres ejes, con el centro de su tándem 6,5 m detrás del eje delantero; la CJJ 37 da el 轴距 como el de un vehículo de dos ejes. Steerline dibuja dos ejes: el giro es el mismo, porque la biblioteca gira un tándem en torno a su centro, como un eje equivalente"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4, fila «载重汽车»: 总宽 2,5, sin vías ni neumáticos; figura 10-6, p. 168: «Rw» 13,59 m («车外轮转弯半径») y «Rn» 9,32 m («车内轮转弯半径»)"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La norma no da vías ni neumáticos: neumático de 0,30 m, como en los vehículos de diseño de REDEVU. Vía delantera: se ajusta para que el borde exterior de la rueda delantera exterior pase por Rw = 13,59 m, como en el SU-12 de AASHTO. Con δ = asen(6,5 / 12,40), el eje trasero gira con radio √(12,40² − 6,5²) = 10,5598 m, y vía = 2 × (√(13,59² − 6,5²) − √(12,40² − 6,5²)) − 0,30 = 2,4498 m, redondeada hacia arriba al milímetro: 2,450 m, con la que ese borde pasa a 13,5901 m; los bordes exteriores de las ruedas delanteras quedan así 0,125 m por fuera del costado, como en el SU-12. Vía trasera: el borde exterior de cada rueda en el costado de la carrocería (vía + ancho de neumático = ancho), 2,50 − 0,30 = 2,200 m. El borde interior de la rueda trasera interior pasa entonces a 10,5598 − 1,25 = 9,310 m del centro de giro, por dentro de Rn = 9,32 m (lado seguro)"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), explicaciones de las cláusulas (条文说明), 10.4.1, figura 10-6 «载重汽车最小转弯半径（尺寸单位：m）», p. 168: «Rc» 12,40 m («车轴中心转弯半径»), «Rw» 13,59 m, «Rn» 9,32 m y «Rmax» 14,18 m («车身最外侧转弯半径»); «车最大转向角» 31,6°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da el radio del centro del eje, Rc, trazado hasta el eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 12,40 m y L = 6,5 m (轴距), que da 31,61396°, redondeado hacia abajo. Es el «车最大转向角» de la figura, 31,6°, sin redondear; el ángulo de su giro de 180° («180°转弯用到的最大转向角», 31,5°) no es el tope. El borde exterior de la rueda delantera exterior pasa entonces a 13,5901 m del centro de giro, sobre Rw = 13,59 m, y la esquina delantera exterior, a 14,264 m, por fuera de Rmax = 14,18 m"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4: la tabla da el largo y el ancho del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

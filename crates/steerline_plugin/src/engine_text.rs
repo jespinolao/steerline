@@ -506,7 +506,8 @@ pub fn save_error(error: &SaveError) -> String {
 mod tests {
     /// Un archivo y su problema se separan con los dos puntos de cada idioma:
     /// el francés deja un espacio antes, como en el resto de su catálogo; el
-    /// italiano, no.
+    /// italiano, no; el chino usa los de ancho completo, sin espacio, y el
+    /// japonés y el coreano, los de OCS en esos idiomas.
     #[test]
     fn a_file_and_its_problem_are_separated_as_each_language_writes_it() {
         let joined = |language| {
@@ -519,6 +520,9 @@ mod tests {
         assert_eq!(joined(Language::German), "propio.toml: x");
         assert_eq!(joined(Language::French), "propio.toml : x");
         assert_eq!(joined(Language::Italian), "propio.toml: x");
+        assert_eq!(joined(Language::Chinese), "propio.toml：x");
+        assert_eq!(joined(Language::Japanese), "propio.toml: x");
+        assert_eq!(joined(Language::Korean), "propio.toml: x");
     }
 
     use super::*;

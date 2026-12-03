@@ -19,7 +19,7 @@ Never guess. A value that the sheet does not give, and that cannot be calculated
 ### What to give back
 
 1. The vehicle file, `<id>.toml`, in a single TOML block.
-2. The vehicle's names in English, French, German and Italian, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl` and `it-IT/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English names write decimals with a point; French, German and Italian names, with a comma. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
+2. The vehicle's names in English, French, German, Italian, simplified Chinese, Japanese and Korean, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl`, `it-IT/steerline.ftl`, `zh-CN/steerline.ftl`, `ja-JP/steerline.ftl` and `ko-KR/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English, Chinese, Japanese and Korean names write decimals with a point; French, German and Italian names, with a comma. Chinese, Japanese and Korean names keep the Spanish name's « · » and its ASCII parentheses, never full-width ones. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
 3. **Missing or uncertain**: each value you could not find or calculate, and each value you are unsure of, with the reason.
 4. If the sheet gives the time the steering wheel takes to turn from lock to lock, that time and where the sheet gives it. It is not part of the file.
 
@@ -106,13 +106,14 @@ For a bus, the third row needs ρ, the radius of its rounded front corners. A ro
 
 A bus whose own sheet names the ZF RL 82 EC front axle never turns beyond that axle's stop, by the maintainer's decision of 2026-12-02. Daimler publishes the stop on its Citaro sheet: 53° at the inner wheel and 46° at the outer. Take it as the equivalent angle of the two wheels, cot δ = (cot δo + cot δi) / 2 = (cot 46° + cot 53°) / 2, so δ = 49,317°, rounded down to six decimals; it depends on neither the wheelbase nor the track. `max_steer` is the smaller of that cap and the angle from the turning figures. Quote the bus's own sheet naming the axle in the source of the front axle, cite the Citaro sheet's page in a source of `max_steer`, and show the calculation in `derived`; for another maker's bus, say there that the cap is a value derived from another maker's sheet for the same axle. List the bus in `AXLE_STOP` in `tests/published_radius.rs`.
 
-### The legal ring (EU, GB and Korea)
+### The legal ring (EU, GB, Korea and China)
 
-A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outermost front point passes within 12,50 m, and with that point guided on 12,50 m no point of the bus comes inside 5,30 m. A bus type-approved in Great Britain turns within the same ring: Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), regulation 13; the GB version of Regulation (EU) No 1230/2012, Annex I, Part B, points 7.1 to 7.3. So does every bus (승합자동차) type-approved in Korea: 자동차 및 자동차부품의 성능과 기준에 관한 규칙, art. 9 ②, and its test method, 자동차 및 자동차부품의 성능과 기준 시행세칙, annex 2, n.º 24, which turns the bus through a full turn between the two circles and limits its swing-out on entry to 0,6 m. List such a bus in `EU_TYPE_APPROVED`, `GB_TYPE_APPROVED` or `KR_TYPE_APPROVED` in `tests/eu_ring.rs`, and cite its documents in a source of `max_steer`: the EU's three, or the two of Great Britain or of Korea.
+A bus type-approved in the European Union turns within a swept circle of outer radius 12,50 m and inner radius 5,30 m: Directive 96/53/EC, Annex I, point 1.5; Implementing Regulation (EU) 2021/535, Annex XIII, Part 2, Section C, points 7.1 to 7.3; UN Regulation No 107, Annex 11, paragraph 3.4. At full lock its outermost front point passes within 12,50 m, and with that point guided on 12,50 m no point of the bus comes inside 5,30 m. A bus type-approved in Great Britain turns within the same ring: Road Vehicles (Construction and Use) Regulations 1986 (SI 1986/1078), regulation 13; the GB version of Regulation (EU) No 1230/2012, Annex I, Part B, points 7.1 to 7.3. So does every bus (승합자동차) type-approved in Korea: 자동차 및 자동차부품의 성능과 기준에 관한 규칙, art. 9 ②, and its test method, 자동차 및 자동차부품의 성능과 기준 시행세칙, annex 2, n.º 24, which turns the bus through a full turn between the two circles and limits its swing-out on entry to 0,6 m. China sets the same ring for every motor vehicle and combination: a 车辆通道圆 of 25 000 mm outer and 10 600 mm inner diameter, GB 1589-2016, clause 4.4.1, measured as its annex B says; the GB 1589-2026 replaces it from 1 July 2027. It applies to a bus whose own sheet is Chinese, not to one read from an export sheet. List such a bus in `EU_TYPE_APPROVED`, `GB_TYPE_APPROVED`, `KR_TYPE_APPROVED` or `CN_TYPE_APPROVED` in `tests/eu_ring.rs`, and cite its documents in a source of `max_steer`: the EU's three, the two of Great Britain or of Korea, or China's GB 1589.
 
 For such a bus, the ring caps the safe side of its turn:
 
 - If the safe-side reading of an ambiguous published diameter (the first row of the table above) puts the outermost front point (the third row's) beyond 12,50 m, cap the turn so that point passes on 12,50 m: the widest turn the law allows for that point, and a smaller angle than reading the diameter at the body. With a square corner (ρ = 0) the cap turns a little tighter than the law requires, because the real bus guides its rounded front on 12,50 m. Say so in `derived`.
+- If only the plan's square corner goes beyond 12,50 m, and the arc of the bus's rounded front, with a ρ taken from the maker's own figures or plan drawing as above, passes on or inside it, the ring does not cap the turn: keep the safe-side reading, give both radii in `derived`, and list the bus in `RING_INSIDE` in `tests/published_radius.rs`, which checks that the arc passes within 12,50 m and the square corner beyond it.
 - The ring never moves a dimension. A value measured on the maker's drawing, such as an articulation, stays at its measurement rounded to the safe side. Where ρ is not known, the model guides a sharp corner on 12,50 m, while the real bus guides its rounded front there, a wider turn; so a model built on such a measurement may come inside 5,30 m with its corner guided on 12,50 m. Then say so in `derived`, and list the bus in `MEASURED_INSIDE` in `tests/eu_ring.rs`, which checks only the outer circle for it.
 - The design vehicles of the standards are design envelopes, not homologated vehicles: the ring does not apply to them.
 
@@ -210,4 +211,22 @@ Its Italian name, for `it-IT/steerline.ftl`:
 
 ```text
     .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 ribaltabile corto · passo 2,525 m (Australia)
+```
+
+Its simplified Chinese name, for `zh-CN/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 短厢自卸车 · 轴距 2.525 m (澳大利亚)
+```
+
+Its Japanese name, for `ja-JP/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 ショートダンプ · 軸距 2.525 m (オーストラリア)
+```
+
+Its Korean name, for `ko-KR/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 숏 덤프 · 축간거리 2.525 m (호주)
 ```

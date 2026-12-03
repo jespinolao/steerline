@@ -16,7 +16,6 @@ common =
     .ok = Aceptar
     .close = Cerrar
     .cancel = Cancelar
-    .apply = Aplicar
     .point-not-valid = El punto no es válido.
     .pick-an-entity = Elija una entidad de una trayectoria.
     .pick-the-path = Elija la trayectoria:
@@ -115,20 +114,6 @@ mailbox =
 remember =
     .not-saved = No se pudo recordar el vehículo actual en { $path }.
 
-## Biblioteca: las columnas de la lista
-
-columns =
-    .name = Nombre
-    .source = Norma o fuente
-    .category = Categoría
-    .length = Largo
-    .width = Ancho
-    .wheelbase = Distancia entre ejes
-    .turning-radius = Radio al borde del neumático delantero exterior
-    .steer = Ángulo de dirección
-    .units = Unidades
-    .not-saved = No se pudieron recordar las columnas en { $path }.
-
 ## Unidades del dibujo: los nombres de OCS (su catálogo es-ES)
 
 units =
@@ -172,9 +157,10 @@ settings =
     .style = Estilo
     .prompt = Complete el cuadro «Configuración de Steerline»:
 
-## La norma de la fricción lateral: su nombre en la lista de Configuración y
-## su nombre corto en la nota de los cuadros, en la ficha y en el perfil. Los
-## nombres de las normas no se traducen.
+## La norma de la fricción lateral: su nombre en la lista de Configuración, su
+## nombre corto en la nota de los cuadros, en la ficha y en el perfil, y el
+## error de una tabla que guardó una versión más nueva. Los nombres de las
+## normas no se traducen.
 
 standard =
     .mop = MOP (Chile)
@@ -185,6 +171,9 @@ standard =
     .it-dm-2001-urbane = DM 2001 urbane (Italia)
     .jp-kozorei = Kozorei (Japón)
     .kr-gujo = Gujo Gyuchik (Corea)
+    .cn-cjj-37 = CJJ 37-2012 (China)
+    .mx-nom-004 = NOM-004-SEDATU-2023 (México)
+    .mx-sct-2018 = SCT 2018, intersecciones (México)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -193,6 +182,10 @@ standard =
     .it-dm-2001-urbane-short = DM 2001 urbane
     .jp-kozorei-short = Kozorei
     .kr-gujo-short = Gujo Gyuchik
+    .cn-cjj-37-short = CJJ 37-2012
+    .mx-nom-004-short = NOM-004-SEDATU-2023
+    .mx-sct-2018-short = SCT 2018
+    .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
 
@@ -204,14 +197,10 @@ library =
     .no-vehicles = No hay vehículos disponibles.
     .category = Categoría / Norma
     .vehicle = Vehículo
-    .columns = Columnas…
     .view = Vista
     .view-side = Lateral
     .view-plan = Planta
     .view-3d = 3D
-    .columns-title = Biblioteca de vehículos — Columnas de la lista
-    .back = Volver
-    .position = Posición:
     .dimensions = Dimensiones
     .turning-and-configuration = Giro y configuración
     .overall-length = Largo total
@@ -227,6 +216,7 @@ library =
     .height-of-unit = Altura · unidad { $unit }
     .no-data = Sin dato
     .min-front-axle-radius = Radio mín. al eje delantero
+    .outer-tyre-radius = Radio al borde del neumático delantero exterior
     .max-steer = Dirección máxima
     .steering = Dirección
     .rear-only = Solo eje trasero
@@ -250,6 +240,8 @@ category =
     .es-3-1-ic = España — 3.1-IC
     .jp-kozorei = Japón — Kozorei
     .kr-gujo = Corea — Gujo Gyuchik
+    .cn-jtg-d20 = China — JTG D20
+    .mx-sct = México — SCT
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

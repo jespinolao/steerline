@@ -1,0 +1,92 @@
+# Bus articulado 18,00 m (JTG D20): el vehículo de diseño 铰接客车 de la norma
+# china de trazado de carreteras JTG D20-2017, tabla 2.1.3, con las mismas
+# medidas que el 铰接车 de la CJJ 37-2012, tabla 3.3.1, y la articulación de
+# la figura 10-8. Radio mínimo de giro de esa figura: Rc = 9,36 m, en el
+# centro del eje director. Ninguna de las dos normas da el ángulo máximo de
+# articulación: no se fija.
+id = "cn-jtg-d20-bus-articulado"
+name = "Bus articulado 18,00 m (JTG D20)"
+class = "铰接客车"
+# asin(5.8 / 9.36) = 38.291°
+max_steer = 0.668307040793
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.400
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras", locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4, fila «铰接客车», columna «总高(m)»: 4", derived = "La tabla da una sola altura para el vehículo, que se aplica a las dos unidades." }
+front_overhang = 1.700
+rear_overhang = 1.900
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.900
+
+[units.steer_axle]
+position = 1.700
+track = 2.561
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.500
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 8.050
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras", locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4, fila «铰接客车», columna «总高(m)»: 4", derived = "La tabla da una sola altura para el vehículo, que se aplica a las dos unidades." }
+front_overhang = -0.550
+rear_overhang = 3.800
+corner_chamfer = 0.0
+towed_from_hitch = 4.800
+
+[units.rear_axle]
+position = 4.250
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3 «设计车辆外廓尺寸», p. 4, fila «铰接客车»: 总长 18, 总宽 2,5, 总高 4, 前悬 1,7, 轴距 5,8 + 6,7 y 后悬 3,8 (m); figura 10-8 «铰接客车最小转弯半径（尺寸单位：m）», p. 170, en las explicaciones de las cláusulas (条文说明), 10.4.1: 1,7 + 5,8 + 1,9 + 4,8 + 3,8 = 18 m, con la articulación 1,9 m detrás del eje medio y 4,8 m delante del eje trasero"
+variant = "Standard"
+fields = ["length", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+
+[[sources]]
+document = "Ministerio de Vivienda y Desarrollo Urbano-Rural de China · CJJ 37-2012, Chengshi Daolu Gongcheng Sheji Guifan, norma de diseño de las vías urbanas"
+locator = "«城市道路工程设计规范» (CJJ 37—2012), 3.3.1, tabla 3.3.1 «机动车设计车辆及其外廓尺寸», p. 5, fila «铰接车»: 总长 18, 总宽 2,5, 总高 4,0, 前悬 1,7, 轴距 5,8 + 6,7 y 后悬 3,8 (m), las mismas medidas de la JTG D20; nota 5 de la tabla: en el 铰接车, del eje delantero al medio y del medio al trasero"
+variant = "Standard"
+fields = ["length", "wheelbase"]
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3, p. 4, fila «铰接客车»: 总宽 2,5; figura 10-8 «铰接客车最小转弯半径（尺寸单位：m）», p. 170: el esquema del giro acota el ancho en 2,55 m"
+variant = "Standard"
+fields = ["width"]
+derived = "La tabla da 2,5 m y el esquema del giro de la figura 10-8, 2,55 m: se toma el mayor (lado seguro), en las dos unidades"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3, p. 4, fila «铰接客车»: 前悬 1,7 y 后悬 3,8; figura 10-8 «铰接客车最小转弯半径（尺寸单位：m）», p. 170: en el esquema del giro, a escala, la carrocería delantera termina en la articulación y la trasera empieza detrás de ella"
+variant = "Standard"
+fields = ["front_overhang", "rear_overhang"]
+derived = "La tabla no da dónde terminan las carrocerías; el esquema del giro de la figura 10-8, dibujado a escala, sí. Unidad delantera: termina en la articulación, con voladizo delantero 1,7 m y trasero 1,9 m: 1,7 + 5,8 + 1,9 = 9,40 m. Unidad trasera: empieza unos 0,58 m detrás de la articulación, medidos en ese esquema con la cota de 4,80 m como escala; se redondean hacia abajo a 0,55 m, la carrocería más larga (lado seguro). Su voladizo delantero, medido desde el enganche, vale −0,55 m; su eje queda a 4,8 − 0,55 = 4,25 m de su frente y mide 4,25 + 3,8 = 8,05 m, con el voladizo trasero de la tabla. 9,40 + 0,55 + 8,05 = 18,00 m. El fuelle entre las dos carrocerías no tiene medida propia: la huella lo cubre con la envolvente de las caras de las dos carrocerías en la articulación"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3, p. 4, fila «铰接客车»: sin vías ni neumáticos; figura 10-8, p. 170: «Rw» 10,52 m («车外轮转弯半径») y «Rn» 4,80 m («车内轮转弯半径»)"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La norma no da vías ni neumáticos: neumático de 0,30 m, como en los vehículos de diseño de REDEVU. Vía delantera: se ajusta para que el borde exterior de la rueda delantera exterior pase por Rw = 10,52 m, como en el SU-12 de AASHTO. Con δ = asen(5,8 / 9,36), el eje medio gira con radio √(9,36² − 5,8²) = 7,3464 m, y vía = 2 × (√(10,52² − 5,8²) − √(9,36² − 5,8²)) − 0,30 = 2,5606 m, redondeada hacia arriba al milímetro: 2,561 m, con la que ese borde pasa a 10,5202 m; los bordes exteriores de las ruedas delanteras quedan así 0,156 m por fuera del costado, como en el SU-12. Ejes medio y trasero: el borde exterior de cada rueda en el costado de la carrocería (vía + ancho de neumático = ancho), 2,55 − 0,30 = 2,250 m. En el giro estacionario la articulación gira con radio √(7,3464² + 1,9²) = 7,5881 m y el eje trasero, con √(7,5881² − 4,8²) = 5,8770 m: el borde interior de la rueda trasera interior pasa a 5,8770 − 1,275 = 4,602 m del centro de giro, por dentro de Rn = 4,80 m (lado seguro: la figura traza un giro de 180°, que no llega al giro estacionario)"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), explicaciones de las cláusulas (条文说明), 10.4.1, figura 10-8 «铰接客车最小转弯半径（尺寸单位：m）», p. 170: «Rc» 9,36 m («车轴中心转弯半径»), «Rw» 10,52 m, «Rn» 4,80 m y «Rmax» 11,27 m («车身最外侧转弯半径»); «车最大转向角» 38,3°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da el radio del centro del eje, Rc, trazado hasta el eje director: a giro máximo ese centro gira con radio R = L / sen δ, así que δ = asen(L / R), con R = 9,36 m y L = 5,8 m (del eje delantero al eje medio), que da 38,291°, redondeado hacia abajo. Es el «车最大转向角» de la figura, 38,3°, sin redondear; el ángulo de su giro de 180° («180°转弯用到的最大转向角», 37,8°) no es el tope. El borde exterior de la rueda delantera exterior pasa entonces a 10,5202 m del centro de giro, sobre Rw = 10,52 m, y la esquina delantera exterior, a 11,427 m, por fuera de Rmax = 11,27 m"
+
+[[sources]]
+document = "Ministerio de Transporte de China · JTG D20-2017, Gonglu Luxian Sheji Guifan, norma de diseño del trazado de carreteras"
+locator = "«公路路线设计规范» (JTG D20—2017), continuación de la tabla 2.1.3, p. 4: la tabla da el largo y el ancho del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

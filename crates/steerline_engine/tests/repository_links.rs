@@ -31,6 +31,9 @@ const README: &[&str] = &[
     "docs/readme/README.fr.md",
     "docs/readme/README.de.md",
     "docs/readme/README.it.md",
+    "docs/readme/README.zh-CN.md",
+    "docs/readme/README.ja.md",
+    "docs/readme/README.ko.md",
 ];
 
 /// Lista corta a propósito: un enlace nuevo se agrega aquí con su razón.
@@ -61,6 +64,9 @@ const PERMITIDOS: &[Permitido] = &[
             "docs/readme/README.fr.md",
             "docs/readme/README.de.md",
             "docs/readme/README.it.md",
+            "docs/readme/README.zh-CN.md",
+            "docs/readme/README.ja.md",
+            "docs/readme/README.ko.md",
             "docs/guia.md",
             "docs/guide.md",
         ],
@@ -75,6 +81,9 @@ const PERMITIDOS: &[Permitido] = &[
             "docs/readme/README.fr.md",
             "docs/readme/README.de.md",
             "docs/readme/README.it.md",
+            "docs/readme/README.zh-CN.md",
+            "docs/readme/README.ja.md",
+            "docs/readme/README.ko.md",
             "docs/guia.md",
             "docs/guide.md",
             "CONTRIBUTING.md",

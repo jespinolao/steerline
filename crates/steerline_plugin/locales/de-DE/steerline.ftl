@@ -22,7 +22,6 @@ common =
     .ok = OK
     .close = Schließen
     .cancel = Abbrechen
-    .apply = Anwenden
     .point-not-valid = Der Punkt ist ungültig.
     .pick-an-entity = Wählen Sie ein Objekt einer Schleppkurve.
     .pick-the-path = Wählen Sie die Schleppkurve:
@@ -122,20 +121,6 @@ mailbox =
 remember =
     .not-saved = Das aktuelle Fahrzeug konnte nicht in { $path } gespeichert werden.
 
-## Bibliothek: die Spalten der Liste
-
-columns =
-    .name = Name
-    .source = Norm oder Quelle
-    .category = Kategorie
-    .length = Länge
-    .width = Breite
-    .wheelbase = Radstand
-    .turning-radius = Radius bis zur Außenkante des äußeren Vorderreifens
-    .steer = Lenkeinschlag
-    .units = Teilfahrzeuge
-    .not-saved = Die Spalten konnten nicht in { $path } gespeichert werden.
-
 ## Zeichnungseinheiten: die Namen von OCS (sein Katalog de-DE)
 
 units =
@@ -180,8 +165,9 @@ settings =
     .style = Stil
     .prompt = Füllen Sie das Dialogfeld „Steerline-Einstellungen“ aus:
 
-## Die Norm der Seitenreibung: ihr Name in der Liste der Einstellungen und
-## ihr Kurzname im Hinweis der Dialogfelder, im Datenblatt und im Profil.
+## Die Norm der Seitenreibung: ihr Name in der Liste der Einstellungen, ihr
+## Kurzname im Hinweis der Dialogfelder, im Datenblatt und im Profil sowie der
+## Fehler einer Tabelle, die von einer neueren Version gespeichert wurde.
 ## Normnamen werden nicht übersetzt.
 
 standard =
@@ -193,6 +179,9 @@ standard =
     .it-dm-2001-urbane = DM 2001 urbane (Italien)
     .jp-kozorei = Kozorei (Japan)
     .kr-gujo = Gujo Gyuchik (Korea)
+    .cn-cjj-37 = CJJ 37-2012 (China)
+    .mx-nom-004 = NOM-004-SEDATU-2023 (Mexiko)
+    .mx-sct-2018 = SCT 2018, intersecciones (Mexiko)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -201,6 +190,10 @@ standard =
     .it-dm-2001-urbane-short = DM 2001 urbane
     .jp-kozorei-short = Kozorei
     .kr-gujo-short = Gujo Gyuchik
+    .cn-cjj-37-short = CJJ 37-2012
+    .mx-nom-004-short = NOM-004-SEDATU-2023
+    .mx-sct-2018-short = SCT 2018
+    .newer = Die Tabelle der Seitenreibungsbeiwerte in der Zeichnung wurde von einem neueren Steerline gespeichert.
 
 ## STLN BIBLIOTECA: das Dialogfeld der Fahrzeugbibliothek
 
@@ -212,14 +205,10 @@ library =
     .no-vehicles = Keine Fahrzeuge verfügbar.
     .category = Kategorie / Norm
     .vehicle = Fahrzeug
-    .columns = Spalten…
     .view = Ansicht
     .view-side = Seitenansicht
     .view-plan = Draufsicht
     .view-3d = 3D
-    .columns-title = Fahrzeugbibliothek — Spalten der Liste
-    .back = Zurück
-    .position = Position:
     .dimensions = Abmessungen
     .turning-and-configuration = Lenkung und Konfiguration
     .overall-length = Gesamtlänge
@@ -235,6 +224,7 @@ library =
     .height-of-unit = Höhe · Teilfahrzeug { $unit }
     .no-data = Keine Angabe
     .min-front-axle-radius = Min. Radius an der Vorderachse
+    .outer-tyre-radius = Radius bis zur Außenkante des äußeren Vorderreifens
     .max-steer = Max. Lenkeinschlag
     .steering = Lenkung
     .rear-only = Nur Hinterachse
@@ -259,6 +249,8 @@ category =
     .es-3-1-ic = Spanien — 3.1-IC
     .jp-kozorei = Japan — Kozorei
     .kr-gujo = Korea — Gujo Gyuchik
+    .cn-jtg-d20 = China — JTG D20
+    .mx-sct = Mexiko — SCT
     .car = Serienfahrzeuge — Pkw / Limousine
     .suv = Serienfahrzeuge — SUV
     .pickup = Serienfahrzeuge — Pick-up
@@ -297,6 +289,9 @@ vehicle =
     .aashto-wb-19 = Sattelzug WB-19 21,03 m (AASHTO)
     .aashto-wb-20 = Sattelzug WB-20 22,40 m (AASHTO)
     .aashto-wb-20d = Doppelsattelzug WB-20D 22,04 m (AASHTO)
+    .cn-jtg-d20-bus-articulado = Gelenkbus 18,00 m (JTG D20)
+    .cn-jtg-d20-camion = Lkw 12,00 m (JTG D20)
+    .cn-jtg-d20-turismo = Pkw 6,00 m (JTG D20)
     .dg2018-b2 = Omnibus mit zwei Achsen B2 13,20 m (DG-2018)
     .dg2018-b3-1 = Omnibus mit drei Achsen B3-1 14,00 m (DG-2018)
     .dg2018-t2s1 = Einfacher Sattelzug T2S1 20,50 m (DG-2018)
@@ -333,6 +328,7 @@ vehicle =
     .ficha-bus-heuliez-gx-337-elec = Heuliez GX 337 ELEC (Frankreich)
     .ficha-bus-heuliez-gx-437-elec = Heuliez GX 437 ELEC (Frankreich)
     .ficha-bus-irizar-ie-bus-12 = Irizar ie bus 12 m (International)
+    .ficha-bus-irizar-ie-tram-12 = Irizar ie tram 12 m (International)
     .ficha-bus-irizar-ie-tram-18 = Irizar ie tram 18 m (International)
     .ficha-bus-isuzu-erga-ev-lv828l1 = Isuzu Erga EV · ZAC-LV828L1 (Japan)
     .ficha-bus-isuzu-erga-lv290n5 = Isuzu Erga · 2WG-LV290N5, Radstand 5,3 m (Japan)
@@ -350,6 +346,8 @@ vehicle =
     .ficha-bus-mercedes-benz-ecitaro-g = Mercedes-Benz eCitaro G (International)
     .ficha-bus-toyota-sora-yv828la = Toyota SORA · ZBC-YV828LA (Japan)
     .ficha-bus-volvo-7900-electric-articulated-18 = Volvo 7900 Electric Articulated · 18,0 m (International)
+    .ficha-bus-volvo-access-euro-6 = Volvo Access Euro 6 (Mexiko)
+    .ficha-bus-volvo-procity-euro-6 = Volvo Procity Euro 6 (Mexiko)
     .ficha-bus-wrightbus-new-routemaster = Wrightbus New Routemaster · Doppeldecker 11,2 m, London (Vereinigtes Königreich)
     .ficha-bus-wrightbus-streetdeck-106 = Wrightbus StreetDeck Ultroliner · Doppeldecker 10,6 m, London (Vereinigtes Königreich)
     .ficha-camabaja-tracto-fontaine-55t = Kenworth T880 6×4 + Tieflader Fontaine Magnitude 55H mit 3 Achsen (USA)
@@ -395,6 +393,11 @@ vehicle =
     .kr-gujo-turismo = Pkw 4,70 m (Gujo Gyuchik)
     .kr-gujo-vehiculo-pequeno = Kleinfahrzeug 6,00 m (Gujo Gyuchik)
     .mercedes-benz-o500u = Mercedes-Benz O 500 U
+    .mx-sct-c = Dreiachs-Lkw C 12,50 m (SCT)
+    .mx-sct-de-1890 = Sattelzug DE-1890 20,88 m (SCT)
+    .mx-sct-de-1980 = Sattelzug DE-1980 22,41 m (SCT)
+    .mx-sct-de-2545 = Sattelzug mit Anhänger DE-2545 27,40 m (SCT)
+    .mx-sct-de-2970 = Sattelzug mit Anhänger DE-2970 31,66 m (SCT)
     .redevu-auto-468 = Pkw 4,68 m (REDEVU)
     .redevu-auto-579 = Pkw 5,79 m (REDEVU)
     .redevu-bus-articulado-clase-c = Gelenkbus Klasse C 18,29 m (REDEVU)

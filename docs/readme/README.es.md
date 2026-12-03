@@ -3,7 +3,10 @@
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
   <a href="README.de.md">Deutsch</a> ·
-  <a href="README.it.md">Italiano</a>
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -25,12 +28,12 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 
 ## Características destacadas
 
-- **Unos 110 vehículos**: vehículos de diseño de normas publicadas (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC española, el 道路構造令 japonés (Kozorei) y el 도로구조규칙 coreano (Gujo Gyuchik)) y vehículos comerciales, buses, camiones y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
+- **Unos 120 vehículos**: vehículos de diseño de normas publicadas (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC española, el 道路構造令 japonés (Kozorei), el 도로구조규칙 coreano (Gujo Gyuchik), la JTG D20 china y el manual de proyecto geométrico de la SCT mexicana) y vehículos comerciales, buses, camiones y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
 - **Cada medida tiene su fuente**: cada valor dice de qué documento viene.
 - **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
 - **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.
 - **Modos de conducción**: libre, arco de radio fijo y recto, hacia adelante o en marcha atrás, además de plantillas de giro y giros en esquina.
-- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de una tabla que se elige en cada dibujo, basada en el Manual de Carreteras del MOP (Chile), en A Policy on Geometric Design of Highways and Streets de AASHTO, 2018 (EE. UU.), en la Norma 3.1-IC (España), en el DM 5 novembre 2001 (Italia), en los comentarios del 道路構造令 (Kozorei, Japón) y del 도로구조규칙 (Gujo Gyuchik, Corea) o, derivada de sus radios mínimos, en el Sétra 2006 (Francia).
+- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de una tabla que se elige en cada dibujo, basada en el Manual de Carreteras del MOP (Chile), en A Policy on Geometric Design of Highways and Streets de AASHTO, 2018 (EE. UU.), en la Norma 3.1-IC (España), en el DM 5 novembre 2001 (Italia), en los comentarios del 道路構造令 (Kozorei, Japón) y del 도로구조규칙 (Gujo Gyuchik, Corea), en la CJJ 37-2012 (China), en la NOM-004-SEDATU-2023 y en el Manual de Proyecto Geométrico de Carreteras de la SCT, 2018 (México) o, derivada de sus radios mínimos, en el Sétra 2006 (Francia).
 - **Planta, vista lateral y 3D**: una ficha del vehículo con su planta, su vista lateral y sus cotas, y modelos 3D a lo largo de la trayectoria.
 - **Unidades por dibujo**: según el dibujo o elegidas para él entre las unidades que ofrece OCS (milímetros, centímetros, metros, kilómetros, pulgadas, pies, millas y yardas).
 
@@ -61,7 +64,7 @@ Steerline necesita **OCS 2026.48** (API de complementos 33) en Windows, Linux o 
 
 ## Idiomas
 
-Steerline habla el idioma elegido en OCS: español, inglés, francés, alemán o italiano. Cualquier otro idioma muestra inglés, como OCS. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
+Steerline habla el idioma elegido en OCS: español, inglés, francés, alemán, italiano, chino simplificado, japonés o coreano. Cualquier otro idioma, también el chino tradicional, muestra inglés. En chino, japonés y coreano, los textos que Steerline dibuja (la ficha del vehículo, el perfil de velocidad y los rótulos de las plantillas) van en inglés, porque las fuentes del dibujo pueden no tener sus caracteres; los nombres que da a sus propios vehículos se dibujan como los escribió. Con OCS 2026.48, un cambio de idioma llega a Steerline al reiniciar OCS. Desde la versión de OCS que sigue a la 2026.48 (PR #3852 de OCS), un Steerline compilado para ella sigue el cambio sin reiniciar OCS: OCS reinicia sus complementos con el idioma nuevo. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
 
 ## Cómo aportar
 

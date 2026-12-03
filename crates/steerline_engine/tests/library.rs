@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 114);
+    assert_eq!(ids.len(), 125);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 114);
+    assert_eq!(ids.len(), 125);
 }
 
 #[test]
@@ -346,7 +346,7 @@ fn every_builtin_names_its_silhouette() {
     for v in builtin() {
         let want = match v.id.as_str() {
             "redevu-auto-468" | "redevu-auto-579" | "ficha-bicicleta" | "es31ic-turismo"
-            | "jp-kozorei-turismo" | "kr-gujo-turismo" => Auto,
+            | "jp-kozorei-turismo" | "kr-gujo-turismo" | "cn-jtg-d20-turismo" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -365,7 +365,9 @@ fn every_builtin_names_its_silhouette() {
             | "jp-kozorei-vehiculo-pequeno"
             | "jp-kozorei-camion"
             | "kr-gujo-vehiculo-pequeno"
-            | "kr-gujo-camion" => Camion,
+            | "kr-gujo-camion"
+            | "cn-jtg-d20-camion"
+            | "mx-sct-c" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -375,8 +377,14 @@ fn every_builtin_names_its_silhouette() {
             | "redevu-tracto-semirremolque"
             | "es31ic-vehiculo-articulado"
             | "jp-kozorei-semirremolque"
-            | "kr-gujo-semirremolque" => Semirremolque,
-            "redevu-bus-articulado-clase-c" | "es31ic-autobus-articulado" => BusArticulado,
+            | "kr-gujo-semirremolque"
+            | "mx-sct-de-1890"
+            | "mx-sct-de-1980"
+            | "mx-sct-de-2545"
+            | "mx-sct-de-2970" => Semirremolque,
+            "redevu-bus-articulado-clase-c"
+            | "es31ic-autobus-articulado"
+            | "cn-jtg-d20-bus-articulado" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
             other => panic!("{other}: sin silueta esperada en la prueba"),

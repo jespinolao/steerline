@@ -1,0 +1,12 @@
+# Bus articulado 18,00 m (JTG D20): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del bus articulado urbano de piso bajo de
+# REDEVU, en dos unidades unidas por un fuelle, a las medidas de su archivo.
+# Cambian los colores: el cuerpo en verde suave y el faldón en blanco.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["cn-jtg-d20-bus-articulado"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [150, 182, 140]
+paint_note = "color de catálogo: verde suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"

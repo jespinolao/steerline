@@ -3,7 +3,6 @@
 #[macro_use]
 mod i18n;
 mod arrows;
-mod columns;
 mod commands;
 mod commands_dialog;
 mod custom;
@@ -337,17 +336,7 @@ impl Steerline {
     ) -> Option<SelectVehicleDialog> {
         let id = self.current_id();
         let gone = !vehicles.is_empty() && !vehicles.iter().any(|v| v.id == id);
-        gone.then(|| self.selector(vehicles.to_vec(), id).then(then))
-    }
-
-    /// El cuadro de `STLN BIBLIOTECA`, con `current` preseleccionado si está.
-    fn selector(&self, vehicles: Vec<Vehicle>, current: String) -> SelectVehicleDialog {
-        match columns::path() {
-            Some(file) => {
-                SelectVehicleDialog::new(vehicles, current).with_columns(columns::read(&file), file)
-            }
-            None => SelectVehicleDialog::new(vehicles, current),
-        }
+        gone.then(|| SelectVehicleDialog::new(vehicles.to_vec(), id).then(then))
     }
 
     /// Pone en `vehicles` el vehículo actual como se eligió (con su dirección
@@ -601,7 +590,7 @@ impl Steerline {
                 let current = self
                     .configure_current(&mut vehicles, &rejected)
                     .unwrap_or_else(|_| self.current_id());
-                let library = self.selector(vehicles, current).changing();
+                let library = SelectVehicleDialog::new(vehicles, current).changing();
                 ChangeVehicle::choosing(doc, library, ticket)
             }
         }
@@ -708,7 +697,7 @@ impl Steerline {
     ) -> Result<simulate_command::SimulateCommand, String> {
         let ticket = self.pending.open(tab);
         let last = self.simulation_settings.clone();
-        let standard = standard::of_drawing(doc, self.default_standard());
+        let standard = standard::of_drawing(doc, self.default_standard())?;
         match id {
             None => simulate_command::SimulateCommand::start(doc, last, ticket, standard),
             Some(id) => {
@@ -735,7 +724,7 @@ impl Steerline {
         tab: u64,
     ) -> Result<profile::ProfileCommand, String> {
         let ticket = self.pending.open(tab);
-        let standard = standard::of_drawing(doc, self.default_standard());
+        let standard = standard::of_drawing(doc, self.default_standard())?;
         profile::ProfileCommand::start(doc, self.profile_settings.clone(), ticket, standard)
     }
 
@@ -880,7 +869,7 @@ impl Steerline {
                         None => return host.push_error(&error),
                     },
                 };
-                let dialog = self.selector(vehicles, current);
+                let dialog = SelectVehicleDialog::new(vehicles, current);
                 host.start_interactive(Box::new(dialog));
             }
             Some(id) => {
@@ -1667,35 +1656,7 @@ mod tests {
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
         let error = plugin.profile_command(&mut doc, 0).err().unwrap();
         assert_eq!(error, "El dibujo no tiene trayectorias de Steerline.");
-        let mut t = store::Trajectory {
-            id: String::new(),
-            version: store::FORMAT_VERSION,
-            vehicle: library::builtin().remove(0),
-            meters_per_unit: 1.0,
-            start: steerline_engine::path::Pose {
-                x: 0.0,
-                y: 50.0,
-                heading: 0.0,
-            },
-            clicks: Vec::new(),
-            steering: Vec::new(),
-            nodes: Vec::new(),
-            frame_every: DEFAULT_FRAME_EVERY,
-            entities: Vec::new(),
-            stamp: None,
-            template: None,
-            simulation: None,
-            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
-            profile: None,
-            initial_units: Vec::new(),
-            trails: Vec::new(),
-            model_3d: false,
-        };
-        t.set_steps(vec![(
-            steerline_engine::path::Click { x: 30.0, y: 50.0 },
-            steerline_engine::free::Steering::Geometric { radius: None },
-        )]);
-        edit::apply(&mut doc, Change::New(t)).unwrap();
+        drawn_trajectory(&mut doc);
         kept_drive(&plugin, &mut doc, &[]);
         let mut c = plugin.profile_command(&mut doc, 0).unwrap();
         assert!(c.modal_dialog().is_some());
@@ -1718,35 +1679,7 @@ mod tests {
         use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
         let plugin = Steerline::default();
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
-        let mut t = store::Trajectory {
-            id: String::new(),
-            version: store::FORMAT_VERSION,
-            vehicle: library::builtin().remove(0),
-            meters_per_unit: 1.0,
-            start: steerline_engine::path::Pose {
-                x: 0.0,
-                y: 50.0,
-                heading: 0.0,
-            },
-            clicks: Vec::new(),
-            steering: Vec::new(),
-            nodes: Vec::new(),
-            frame_every: DEFAULT_FRAME_EVERY,
-            entities: Vec::new(),
-            stamp: None,
-            template: None,
-            simulation: None,
-            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
-            profile: None,
-            initial_units: Vec::new(),
-            trails: Vec::new(),
-            model_3d: false,
-        };
-        t.set_steps(vec![(
-            steerline_engine::path::Click { x: 30.0, y: 50.0 },
-            steerline_engine::free::Steering::Geometric { radius: None },
-        )]);
-        let t = edit::apply(&mut doc, Change::New(t)).unwrap().unwrap();
+        let t = drawn_trajectory(&mut doc);
         kept_drive(&plugin, &mut doc, &[]);
         // Escape al elegir la trayectoria.
         let mut c = plugin.simulate_command(&mut doc, 0, None).unwrap();
@@ -2022,6 +1955,70 @@ mod tests {
                 ..FreeSteer::default()
             })
         );
+    }
+
+    /// Una trayectoria de un tramo recto, dibujada en `doc`.
+    fn drawn_trajectory(doc: &mut doc::fake::FakeDoc) -> store::Trajectory {
+        let mut t = store::Trajectory {
+            id: String::new(),
+            version: store::FORMAT_VERSION,
+            vehicle: library::builtin().remove(0),
+            meters_per_unit: 1.0,
+            start: steerline_engine::path::Pose {
+                x: 0.0,
+                y: 50.0,
+                heading: 0.0,
+            },
+            clicks: Vec::new(),
+            steering: Vec::new(),
+            nodes: Vec::new(),
+            frame_every: DEFAULT_FRAME_EVERY,
+            entities: Vec::new(),
+            stamp: None,
+            template: None,
+            simulation: None,
+            simulation_options: steerline_engine::simulation::SimulationOptions::default(),
+            profile: None,
+            initial_units: Vec::new(),
+            trails: Vec::new(),
+            model_3d: false,
+        };
+        t.set_steps(vec![(
+            steerline_engine::path::Click { x: 30.0, y: 50.0 },
+            steerline_engine::free::Steering::Geometric { radius: None },
+        )]);
+        edit::apply(doc, Change::New(t)).unwrap().unwrap()
+    }
+
+    /// Una tabla de fricción lateral que esta versión no conoce, guardada en
+    /// el dibujo por una más nueva, no se cambia en silencio por la
+    /// predeterminada: «Simular», sin id o con el de una trayectoria, y
+    /// «Perfil» dan el error, no empiezan y no tocan el dibujo.
+    #[test]
+    fn simular_and_perfil_refuse_a_table_saved_by_a_newer_steerline() {
+        let plugin = Steerline::default();
+        let mut host = FakeHost {
+            fake: doc::fake::FakeDoc::with_insunits(6),
+            started: Vec::new(),
+            output: Vec::new(),
+        };
+        let t = drawn_trajectory(&mut host.fake);
+        standard::save_text(&mut host.fake, r#"{"version":1,"standard":"otra"}"#);
+        host.fake.modified = false;
+        let newer =
+            "La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.";
+        for line in [
+            "STLN SIMULAR".to_string(),
+            format!("STLN SIMULAR {}", t.id),
+            "STLN PERFIL".to_string(),
+        ] {
+            assert!(plugin.dispatch(&mut host, &line), "{line}");
+            assert_eq!(host.fake.errors, [newer], "{line}");
+            assert!(host.started.is_empty(), "{line}");
+            host.fake.errors.clear();
+        }
+        assert!(!host.fake.modified);
+        assert_eq!(standard::load(&host.fake), Err(standard::Unreadable::Newer));
     }
 
     /// La antigua ayuda (`STEERLINE AYUDA`) no tiene comando: `STLN AYUDA` da
@@ -3122,12 +3119,8 @@ mod tests {
         }
 
         for language in Language::ALL {
-            let (separator, other) = match language {
-                Language::Spanish | Language::French | Language::German | Language::Italian => {
-                    (',', '.')
-                }
-                Language::English => ('.', ','),
-            };
+            let separator = language.decimal_separator();
+            let other = if separator == ',' { '.' } else { ',' };
             for (name, def) in speaking(language, dialogs) {
                 let mut decimals = 0;
                 for (id, text, ocs_number) in prefills(&def) {
@@ -3237,10 +3230,10 @@ mod tests {
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
     /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
     /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán y
-    /// a italiano, y se vuelve al castellano: cada vez, Steerline muestra todo
-    /// en el idioma nuevo, como en su catálogo, la cinta y los cuadros
-    /// incluidos.
+    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán, a
+    /// italiano, a chino, a japonés y a coreano, y se vuelve al castellano:
+    /// cada vez, Steerline muestra todo en el idioma nuevo, como en su
+    /// catálogo, la cinta y los cuadros incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3251,6 +3244,9 @@ mod tests {
                 ("fr-FR", Language::French),
                 ("de-DE", Language::German),
                 ("it-IT", Language::Italian),
+                ("zh-CN", Language::Chinese),
+                ("ja-JP", Language::Japanese),
+                ("ko-KR", Language::Korean),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3322,6 +3318,9 @@ mod tests {
                 ["Veicolo", "Traiettoria", "Impostazioni"],
                 "Impostazioni di Steerline",
             ),
+            Language::Chinese => (["车辆", "轨迹", "设置"], "Steerline 设置"),
+            Language::Japanese => (["車両", "軌跡", "設定"], "Steerline 設定"),
+            Language::Korean => (["차량", "궤적", "설정"], "Steerline 설정"),
         };
         assert_eq!(groups, want);
         assert_eq!(started.dialogs[0].title, settings);

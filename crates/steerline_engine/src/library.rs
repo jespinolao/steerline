@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 36] = [
+const BUILTIN_FILES: [(&str, &str); 44] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -315,6 +315,35 @@ const BUILTIN_FILES: [(&str, &str); 36] = [
         "kr-gujo-semirremolque.toml",
         include_str!("../vehicles/kr-gujo-semirremolque.toml"),
     ),
+    (
+        "cn-jtg-d20-turismo.toml",
+        include_str!("../vehicles/cn-jtg-d20-turismo.toml"),
+    ),
+    (
+        "cn-jtg-d20-camion.toml",
+        include_str!("../vehicles/cn-jtg-d20-camion.toml"),
+    ),
+    (
+        "cn-jtg-d20-bus-articulado.toml",
+        include_str!("../vehicles/cn-jtg-d20-bus-articulado.toml"),
+    ),
+    ("mx-sct-c.toml", include_str!("../vehicles/mx-sct-c.toml")),
+    (
+        "mx-sct-de-1890.toml",
+        include_str!("../vehicles/mx-sct-de-1890.toml"),
+    ),
+    (
+        "mx-sct-de-1980.toml",
+        include_str!("../vehicles/mx-sct-de-1980.toml"),
+    ),
+    (
+        "mx-sct-de-2545.toml",
+        include_str!("../vehicles/mx-sct-de-2545.toml"),
+    ),
+    (
+        "mx-sct-de-2970.toml",
+        include_str!("../vehicles/mx-sct-de-2970.toml"),
+    ),
 ];
 
 macro_rules! vehicle_files {
@@ -324,7 +353,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 58] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 61] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -346,6 +375,7 @@ const COMMERCIAL_FILES: [(&str, &str); 58] = vehicle_files![
     "ficha-bus-heuliez-gx-337-elec.toml",
     "ficha-bus-heuliez-gx-437-elec.toml",
     "ficha-bus-irizar-ie-bus-12.toml",
+    "ficha-bus-irizar-ie-tram-12.toml",
     "ficha-bus-irizar-ie-tram-18.toml",
     "ficha-bus-isuzu-erga-ev-lv828l1.toml",
     "ficha-bus-isuzu-erga-lv290n5.toml",
@@ -363,6 +393,8 @@ const COMMERCIAL_FILES: [(&str, &str); 58] = vehicle_files![
     "ficha-bus-mercedes-benz-ecitaro-g.toml",
     "ficha-bus-toyota-sora-yv828la.toml",
     "ficha-bus-volvo-7900-electric-articulated-18.toml",
+    "ficha-bus-volvo-access-euro-6.toml",
+    "ficha-bus-volvo-procity-euro-6.toml",
     "ficha-bus-wrightbus-new-routemaster.toml",
     "ficha-bus-wrightbus-streetdeck-106.toml",
     "ficha-camion-hino-300-616-tolva-2525.toml",
@@ -465,10 +497,19 @@ pub fn builtin() -> Vec<Vehicle> {
         .collect()
 }
 
-/// Los ids de los vehículos incluidos, leídos una sola vez.
-fn builtin_ids() -> &'static [String] {
-    static IDS: OnceLock<Vec<String>> = OnceLock::new();
-    IDS.get_or_init(|| builtin().into_iter().map(|v| v.id).collect())
+/// Los ids y los nombres de los vehículos incluidos, leídos una sola vez.
+fn builtin_names() -> &'static [(String, String)] {
+    static NAMES: OnceLock<Vec<(String, String)>> = OnceLock::new();
+    NAMES.get_or_init(|| builtin().into_iter().map(|v| (v.id, v.name)).collect())
+}
+
+/// El nombre del vehículo incluido `id`, el `name` de su ficha, o `None` si
+/// `id` no es de la biblioteca.
+pub fn builtin_name(id: &str) -> Option<&'static str> {
+    builtin_names()
+        .iter()
+        .find(|(included, _)| included == id)
+        .map(|(_, name)| name.as_str())
 }
 
 /// El id del vehículo incluido del que sale `vehicle`: el suyo si es de la
@@ -480,10 +521,10 @@ fn builtin_ids() -> &'static [String] {
 pub fn origin(vehicle: &Vehicle) -> Option<&'static str> {
     let included = |name: &str| {
         let name = name.strip_suffix(UNCOUPLED_ID_SUFFIX).unwrap_or(name);
-        builtin_ids()
+        builtin_names()
             .iter()
-            .find(|id| *id == name)
-            .map(String::as_str)
+            .find(|(id, _)| id == name)
+            .map(|(id, _)| id.as_str())
     };
     included(&vehicle.id).or_else(|| {
         vehicle
@@ -683,6 +724,18 @@ mod tests {
         place(&temp, &path).unwrap();
         assert_eq!(fs::read_to_string(&path).unwrap(), "nuevo");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// El nombre de un vehículo incluido, por su id, es el de su ficha; un id
+    /// que no es de la biblioteca (uno del usuario, o el de un vehículo sin
+    /// remolques) no tiene.
+    #[test]
+    fn an_included_vehicle_is_named_by_its_id() {
+        for v in builtin() {
+            assert_eq!(builtin_name(&v.id), Some(v.name.as_str()), "{}", v.id);
+        }
+        assert_eq!(builtin_name("propio-mi-bus"), None);
+        assert_eq!(builtin_name("aashto-wb-19-sin-remolque"), None);
     }
 
     #[test]

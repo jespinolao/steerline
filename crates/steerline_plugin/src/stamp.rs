@@ -123,8 +123,20 @@ impl Pen<'_> {
 ///   peralte y la fricción. Un valor largo sigue en las líneas de abajo,
 ///   alineado tras el rótulo.
 ///
-/// Con `scale` unidades del dibujo por metro.
+/// Con `scale` unidades del dibujo por metro. Sus textos, en el idioma de lo
+/// que se dibuja (`i18n::drawing`).
 pub fn stamp_entities(
+    vehicle: &Vehicle,
+    free: Option<&FreeSteer>,
+    at: (f64, f64),
+    trajectory_id: &str,
+    scale: f64,
+) -> Vec<EntityType> {
+    crate::i18n::drawing(|| drawn(vehicle, free, at, trajectory_id, scale))
+}
+
+/// `stamp_entities` en el idioma de Steerline.
+fn drawn(
     vehicle: &Vehicle,
     free: Option<&FreeSteer>,
     at: (f64, f64),
@@ -259,7 +271,7 @@ pub fn stamp_settings(t: &Trajectory) -> Option<FreeSteer> {
     })
 }
 
-/// Las líneas de la tabla, «Rótulo: valor».
+/// Las líneas de la tabla, «Rótulo: valor», en el idioma de Steerline.
 fn table(vehicle: &Vehicle, free: Option<&FreeSteer>) -> Vec<String> {
     // El nombre en el idioma de Steerline, también el de una trayectoria
     // dibujada en otro idioma.
@@ -1208,17 +1220,21 @@ mod tests {
 
     /// Ningún texto que se dibuja de un vehículo de la biblioteca lleva letras
     /// fuera de la escritura latina, ni letras con diacríticos ajenas a los
-    /// alfabetos de la interfaz, en ningún idioma: las líneas de la ficha (su
-    /// nombre, su primera fuente y la tabla de fricción de cada norma), su
-    /// categoría, los nombres de las normas y la línea de fricción del perfil.
+    /// alfabetos de la interfaz, en ningún idioma: los textos de la ficha (su
+    /// nombre, su primera fuente, la tabla de fricción de cada norma y las
+    /// cotas), los nombres cortos de las normas y la línea de fricción del
+    /// perfil. Un idioma que no se escribe con letras latinas dibuja en
+    /// inglés (`i18n::drawing`). En los que sí, la interfaz tampoco las lleva
+    /// en la categoría de cada vehículo ni en el nombre de cada norma.
     #[test]
     fn drawn_texts_use_latin_script() {
-        use crate::i18n::{speaking, Language};
+        use crate::i18n::{drawing, speaking, Language};
         use steerline_engine::side_friction::Standard;
         let vehicles = library::builtin();
         let letters = interface_letters();
         for language in Language::ALL {
             let tag = language.tag();
+            let latin_interface = language.drawing() == language;
             let failures: Vec<String> = speaking(language, || {
                 let mut drawn = Vec::new();
                 for (k, v) in vehicles.iter().enumerate() {
@@ -1226,27 +1242,29 @@ mod tests {
                         standard: Standard::ALL[k % Standard::ALL.len()],
                         ..FreeSteer::default()
                     };
-                    for line in table(v, Some(&free)) {
-                        drawn.push((v.id.clone(), line));
+                    for text in values(&stamp_entities(v, Some(&free), AT, ID, 1.0)) {
+                        drawn.push((v.id.clone(), text));
                     }
-                    let category = crate::select_dialog::vehicle_category(v).label();
-                    drawn.push((v.id.clone(), category));
+                    if latin_interface {
+                        let category = crate::select_dialog::vehicle_category(v).label();
+                        drawn.push((v.id.clone(), category));
+                    }
                 }
                 for standard in Standard::ALL {
-                    let short = crate::standard::short_name(standard);
                     let id = standard.id().to_string();
-                    drawn.push((id.clone(), crate::standard::option_name(standard)));
+                    if latin_interface {
+                        drawn.push((id.clone(), crate::standard::option_name(standard)));
+                    }
+                    let short = drawing(|| crate::standard::short_name(standard));
                     drawn.push((
                         id.clone(),
-                        tr!("stamp", "friction-table", standard = short.as_str()),
-                    ));
-                    drawn.push((
-                        id.clone(),
-                        tr!(
-                            "profile",
-                            "table-friction-from-table",
-                            standard = short.as_str()
-                        ),
+                        drawing(|| {
+                            tr!(
+                                "profile",
+                                "table-friction-from-table",
+                                standard = short.as_str()
+                            )
+                        }),
                     ));
                     drawn.push((id, short));
                 }
@@ -1257,6 +1275,46 @@ mod tests {
                     .collect()
             });
             assert!(failures.is_empty(), "{}", failures.join("\n"));
+        }
+    }
+
+    /// En chino, japonés y coreano, la ficha se dibuja como en inglés: sus
+    /// textos y sus números, el nombre del vehículo y la fricción incluidos.
+    #[test]
+    fn a_language_not_written_in_latin_script_draws_the_stamp_in_english() {
+        use crate::i18n::{speaking, Language};
+        use steerline_engine::side_friction::Standard;
+        let free = FreeSteer {
+            standard: Standard::ALL[Standard::ALL.len() - 1],
+            superelevation: 0.04,
+            ..FreeSteer::default()
+        };
+        let vehicles: Vec<Vehicle> = library::builtin()
+            .into_iter()
+            .filter(|v| {
+                ["yutong-e12", "aashto-wb-19", "ficha-motoniveladora-cat-140"]
+                    .contains(&v.id.as_str())
+                    || v.id.starts_with("jp-kozorei-")
+                    || v.id.starts_with("kr-gujo-")
+            })
+            .collect();
+        assert!(vehicles.len() > 3);
+        let drawn = |language| {
+            speaking(language, || {
+                vehicles
+                    .iter()
+                    .map(|v| values(&stamp_entities(v, Some(&free), AT, ID, 1.0)))
+                    .collect::<Vec<_>>()
+            })
+        };
+        let english = drawn(Language::English);
+        assert!(
+            english[0].iter().any(|t| t.starts_with("Name: ")),
+            "{:?}",
+            english[0]
+        );
+        for language in [Language::Chinese, Language::Japanese, Language::Korean] {
+            assert_eq!(drawn(language), english, "{language:?}");
         }
     }
 

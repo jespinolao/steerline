@@ -18,7 +18,6 @@ common =
     .ok = OK
     .close = Close
     .cancel = Cancel
-    .apply = Apply
     .point-not-valid = The point is not valid.
     .pick-an-entity = Select an entity of a path.
     .pick-the-path = Select the path:
@@ -117,20 +116,6 @@ mailbox =
 remember =
     .not-saved = The current vehicle could not be remembered in { $path }.
 
-## Library: the columns of the list
-
-columns =
-    .name = Name
-    .source = Standard or source
-    .category = Category
-    .length = Length
-    .width = Width
-    .wheelbase = Wheelbase
-    .turning-radius = Radius to the outer front tire edge
-    .steer = Steering angle
-    .units = Units
-    .not-saved = The columns could not be remembered in { $path }.
-
 ## Drawing units: the names OCS uses (its en-US catalog)
 
 units =
@@ -174,9 +159,9 @@ settings =
     .style = Style
     .prompt = Complete the "Steerline settings" dialog:
 
-## The side friction standard: its name in the Settings list and its short
-## name in the dialogs' note, the sheet and the profile. Standard names are
-## not translated.
+## The side friction standard: its name in the Settings list, its short name
+## in the dialogs' note, the sheet and the profile, and the error for a table
+## saved by a newer version. Standard names are not translated.
 
 standard =
     .mop = MOP (Chile)
@@ -187,6 +172,9 @@ standard =
     .it-dm-2001-urbane = DM 2001 urbane (Italy)
     .jp-kozorei = Kozorei (Japan)
     .kr-gujo = Gujo Gyuchik (Korea)
+    .cn-cjj-37 = CJJ 37-2012 (China)
+    .mx-nom-004 = NOM-004-SEDATU-2023 (Mexico)
+    .mx-sct-2018 = SCT 2018, intersecciones (Mexico)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -195,6 +183,10 @@ standard =
     .it-dm-2001-urbane-short = DM 2001 urbane
     .jp-kozorei-short = Kozorei
     .kr-gujo-short = Gujo Gyuchik
+    .cn-cjj-37-short = CJJ 37-2012
+    .mx-nom-004-short = NOM-004-SEDATU-2023
+    .mx-sct-2018-short = SCT 2018
+    .newer = The drawing's side friction table was saved by a newer Steerline.
 
 ## STLN BIBLIOTECA: the vehicle library dialog
 
@@ -206,14 +198,10 @@ library =
     .no-vehicles = There are no vehicles available.
     .category = Category / Standard
     .vehicle = Vehicle
-    .columns = Columns…
     .view = View
     .view-side = Side
     .view-plan = Plan
     .view-3d = 3D
-    .columns-title = Vehicle library — List columns
-    .back = Back
-    .position = Position:
     .dimensions = Dimensions
     .turning-and-configuration = Turning and configuration
     .overall-length = Overall length
@@ -229,6 +217,7 @@ library =
     .height-of-unit = Height · unit { $unit }
     .no-data = No data
     .min-front-axle-radius = Min. front axle radius
+    .outer-tyre-radius = Radius to the outer front tire edge
     .max-steer = Maximum steering
     .steering = Steering
     .rear-only = Rear axle only
@@ -252,6 +241,8 @@ category =
     .es-3-1-ic = Spain — 3.1-IC
     .jp-kozorei = Japan — Kozorei
     .kr-gujo = Korea — Gujo Gyuchik
+    .cn-jtg-d20 = China — JTG D20
+    .mx-sct = Mexico — SCT
     .car = Commercial — Car / Sedan
     .suv = Commercial — SUV
     .pickup = Commercial — Pickup
@@ -289,6 +280,9 @@ vehicle =
     .aashto-wb-19 = Tractor-semitrailer WB-19 21.03 m (AASHTO)
     .aashto-wb-20 = Tractor-semitrailer WB-20 22.40 m (AASHTO)
     .aashto-wb-20d = Double semitrailer WB-20D 22.04 m (AASHTO)
+    .cn-jtg-d20-bus-articulado = Articulated bus 18.00 m (JTG D20)
+    .cn-jtg-d20-camion = Truck 12.00 m (JTG D20)
+    .cn-jtg-d20-turismo = Passenger car 6.00 m (JTG D20)
     .dg2018-b2 = Two-axle bus B2 13.20 m (DG-2018)
     .dg2018-b3-1 = Three-axle bus B3-1 14.00 m (DG-2018)
     .dg2018-t2s1 = Single semitrailer T2S1 20.50 m (DG-2018)
@@ -325,6 +319,7 @@ vehicle =
     .ficha-bus-heuliez-gx-337-elec = Heuliez GX 337 ELEC (France)
     .ficha-bus-heuliez-gx-437-elec = Heuliez GX 437 ELEC (France)
     .ficha-bus-irizar-ie-bus-12 = Irizar ie bus 12 m (International)
+    .ficha-bus-irizar-ie-tram-12 = Irizar ie tram 12 m (International)
     .ficha-bus-irizar-ie-tram-18 = Irizar ie tram 18 m (International)
     .ficha-bus-isuzu-erga-ev-lv828l1 = Isuzu Erga EV · ZAC-LV828L1 (Japan)
     .ficha-bus-isuzu-erga-lv290n5 = Isuzu Erga · 2WG-LV290N5, wheelbase 5.3 m (Japan)
@@ -342,6 +337,8 @@ vehicle =
     .ficha-bus-mercedes-benz-ecitaro-g = Mercedes-Benz eCitaro G (International)
     .ficha-bus-toyota-sora-yv828la = Toyota SORA · ZBC-YV828LA (Japan)
     .ficha-bus-volvo-7900-electric-articulated-18 = Volvo 7900 Electric Articulated · 18.0 m (International)
+    .ficha-bus-volvo-access-euro-6 = Volvo Access Euro 6 (Mexico)
+    .ficha-bus-volvo-procity-euro-6 = Volvo Procity Euro 6 (Mexico)
     .ficha-bus-wrightbus-new-routemaster = Wrightbus New Routemaster · double-decker 11.2 m, London (United Kingdom)
     .ficha-bus-wrightbus-streetdeck-106 = Wrightbus StreetDeck Ultroliner · double-decker 10.6 m, London (United Kingdom)
     .ficha-camabaja-tracto-fontaine-55t = Kenworth T880 6×4 + Fontaine Magnitude 55H 3-axle lowboy (USA)
@@ -387,6 +384,11 @@ vehicle =
     .kr-gujo-turismo = Passenger car 4.70 m (Gujo Gyuchik)
     .kr-gujo-vehiculo-pequeno = Small vehicle 6.00 m (Gujo Gyuchik)
     .mercedes-benz-o500u = Mercedes-Benz O 500 U
+    .mx-sct-c = 3-axle truck C 12.50 m (SCT)
+    .mx-sct-de-1890 = Tractor-semitrailer DE-1890 20.88 m (SCT)
+    .mx-sct-de-1980 = Tractor-semitrailer DE-1980 22.41 m (SCT)
+    .mx-sct-de-2545 = Tractor-semitrailer-trailer DE-2545 27.40 m (SCT)
+    .mx-sct-de-2970 = Tractor-semitrailer-trailer DE-2970 31.66 m (SCT)
     .redevu-auto-468 = Car 4.68 m (REDEVU)
     .redevu-auto-579 = Car 5.79 m (REDEVU)
     .redevu-bus-articulado-clase-c = Articulated bus class C 18.29 m (REDEVU)

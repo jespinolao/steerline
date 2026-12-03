@@ -5,9 +5,11 @@
 //! dibujo, en el registro `STANDARD` del diccionario `STEERLINE/SETTINGS`,
 //! junto al de las unidades, y como predeterminado del usuario en `FILE`,
 //! junto al archivo del vehículo actual. Un dibujo sin norma guardada, o con
-//! una que no se puede leer, toma el predeterminado; sin predeterminado, MOP,
-//! la tabla que había antes de las normas. Cada simulación y cada perfil
-//! guardan su norma: cambiar la del dibujo no cambia lo ya dibujado.
+//! un registro dañado, toma el predeterminado; sin predeterminado, MOP, la
+//! tabla que había antes de las normas. Una tabla que esta versión no conoce,
+//! guardada por una más nueva, no se cambia en silencio por otra: Simular y
+//! Perfil no empiezan y dan un error. Cada simulación y cada perfil guardan
+//! su norma: cambiar la del dibujo no cambia lo ya dibujado.
 use std::fs;
 use std::path::Path;
 
@@ -36,9 +38,19 @@ struct Stored {
     standard: Standard,
 }
 
+/// Por qué no se puede leer la norma guardada en el dibujo.
+#[derive(Debug, PartialEq)]
+pub enum Unreadable {
+    /// La guardó una versión más nueva de Steerline: un formato posterior, o
+    /// una tabla que esta versión no conoce.
+    Newer,
+    /// El registro está dañado.
+    Damaged,
+}
+
 /// La norma guardada en el dibujo: `None` si no hay ninguna, o por qué no
 /// se puede leer.
-pub fn load<S: XRecordStore + ?Sized>(store: &S) -> Result<Option<Standard>, String> {
+pub fn load<S: XRecordStore + ?Sized>(store: &S) -> Result<Option<Standard>, Unreadable> {
     let Ok(entries) = store.read(&DICTIONARY, RECORD) else {
         return Ok(None);
     };
@@ -46,25 +58,19 @@ pub fn load<S: XRecordStore + ?Sized>(store: &S) -> Result<Option<Standard>, Str
     for entry in &entries {
         match &entry.value {
             XRecordValue::String(text) if entry.code == TEXT_CODE => json.push_str(text),
-            _ => return Err(tr!("record", "unknown-format")),
+            _ => return Err(Unreadable::Damaged),
         }
     }
-    let value: serde_json::Value =
-        serde_json::from_str(&json).map_err(|_| tr!("record", "cut-or-invalid"))?;
+    let value: serde_json::Value = serde_json::from_str(&json).map_err(|_| Unreadable::Damaged)?;
     match value.get("version").and_then(serde_json::Value::as_u64) {
-        Some(v) if v > u64::from(VERSION) => Err(tr!(
-            "record",
-            "newer",
-            version = v.to_string(),
-            known = VERSION.to_string()
-        )),
-        Some(_) => value
-            .get("standard")
-            .and_then(serde_json::Value::as_str)
-            .and_then(Standard::from_id)
-            .map(Some)
-            .ok_or_else(|| tr!("record", "missing-data")),
-        None => Err(tr!("record", "no-version")),
+        Some(v) if v > u64::from(VERSION) => Err(Unreadable::Newer),
+        // Las tablas nuevas se agregan sin cambiar el formato: un nombre que
+        // esta versión no conoce lo guardó una más nueva.
+        Some(_) => match value.get("standard").and_then(serde_json::Value::as_str) {
+            Some(id) => Standard::from_id(id).map(Some).ok_or(Unreadable::Newer),
+            None => Err(Unreadable::Damaged),
+        },
+        None => Err(Unreadable::Damaged),
     }
 }
 
@@ -84,10 +90,32 @@ pub fn save<S: XRecordStore + ?Sized>(store: &mut S, standard: Standard) -> Resu
     }
 }
 
-/// La norma del dibujo `store`: la guardada o, si no hay una que se pueda
-/// leer, `default`.
-pub fn of_drawing<S: XRecordStore + ?Sized>(store: &S, default: Standard) -> Standard {
-    load(store).ok().flatten().unwrap_or(default)
+/// Deja `text` tal cual como el registro de la norma del dibujo, como lo
+/// dejaría otra versión de Steerline o un registro dañado.
+#[cfg(test)]
+pub(crate) fn save_text<S: XRecordStore + ?Sized>(store: &mut S, text: &str) {
+    store
+        .create(
+            &DICTIONARY,
+            RECORD,
+            vec![XRecordEntry::string(TEXT_CODE, text)],
+        )
+        .unwrap();
+}
+
+/// La norma del dibujo `store`: la guardada o, si no hay ninguna o su
+/// registro está dañado, `default`. Una tabla que guardó una versión más
+/// nueva es un error: con `default`, se simularía sin aviso con otra
+/// fricción.
+pub fn of_drawing<S: XRecordStore + ?Sized>(
+    store: &S,
+    default: Standard,
+) -> Result<Standard, String> {
+    match load(store) {
+        Ok(saved) => Ok(saved.unwrap_or(default)),
+        Err(Unreadable::Damaged) => Ok(default),
+        Err(Unreadable::Newer) => Err(tr!("standard", "newer")),
+    }
 }
 
 /// El predeterminado guardado en `path`, si dice una norma.
@@ -114,7 +142,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// Cómo se nombra en la lista de Configuración: «MOP (Chile)», «AASHTO
 /// (EE. UU.)», «Norma 3.1-IC (España)», «Sétra 2006, confort (Francia)»,
 /// «DM 2001 extraurbane (Italia)», «DM 2001 urbane (Italia)», «Kozorei
-/// (Japón)» o «Gujo Gyuchik (Corea)».
+/// (Japón)», «Gujo Gyuchik (Corea)», «CJJ 37-2012 (China)»,
+/// «NOM-004-SEDATU-2023 (México)» o «SCT 2018, intersecciones (México)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -125,12 +154,16 @@ pub fn option_name(standard: Standard) -> String {
         Standard::ItUrban => tr!("standard", "it-dm-2001-urbane"),
         Standard::JpKozorei => tr!("standard", "jp-kozorei"),
         Standard::KrGujo => tr!("standard", "kr-gujo"),
+        Standard::CnCjj37 => tr!("standard", "cn-cjj-37"),
+        Standard::MxNom004 => tr!("standard", "mx-nom-004"),
+        Standard::MxSct2018 => tr!("standard", "mx-sct-2018"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
-/// «DM 2001 urbane», «Kozorei» o «Gujo Gyuchik».
+/// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
+/// «NOM-004-SEDATU-2023» o «SCT 2018».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -141,6 +174,9 @@ pub fn short_name(standard: Standard) -> String {
         Standard::ItUrban => tr!("standard", "it-dm-2001-urbane-short"),
         Standard::JpKozorei => tr!("standard", "jp-kozorei-short"),
         Standard::KrGujo => tr!("standard", "kr-gujo-short"),
+        Standard::CnCjj37 => tr!("standard", "cn-cjj-37-short"),
+        Standard::MxNom004 => tr!("standard", "mx-nom-004-short"),
+        Standard::MxSct2018 => tr!("standard", "mx-sct-2018-short"),
     }
 }
 
@@ -160,8 +196,8 @@ mod tests {
     fn a_drawing_without_a_standard_takes_the_default() {
         let doc = FakeDoc::with_insunits(6);
         assert_eq!(load(&doc), Ok(None));
-        assert_eq!(of_drawing(&doc, Standard::Aashto), Standard::Aashto);
-        assert_eq!(of_drawing(&doc, Standard::Mop), Standard::Mop);
+        assert_eq!(of_drawing(&doc, Standard::Aashto), Ok(Standard::Aashto));
+        assert_eq!(of_drawing(&doc, Standard::Mop), Ok(Standard::Mop));
     }
 
     #[test]
@@ -172,32 +208,64 @@ mod tests {
         save(&mut doc, Standard::Es31Ic).unwrap();
         assert_eq!(load(&doc), Ok(Some(Standard::Es31Ic)));
         // Lo guardado manda sobre el predeterminado.
-        assert_eq!(of_drawing(&doc, Standard::Mop), Standard::Es31Ic);
+        assert_eq!(of_drawing(&doc, Standard::Mop), Ok(Standard::Es31Ic));
         // Junto a las unidades, sin tocarlas.
         assert_eq!(crate::units::load(&doc), Ok(crate::units::Choice::Drawing));
     }
 
-    /// Un registro que no se puede leer no impide simular: rige el
-    /// predeterminado, como con unas unidades que no se pueden leer.
+    /// Un registro dañado no impide simular: rige el predeterminado, como con
+    /// unas unidades que no se pueden leer.
     #[test]
-    fn an_unreadable_standard_falls_back_to_the_default() {
+    fn a_damaged_standard_falls_back_to_the_default() {
         for text in [
             "{",
             r#"{"standard":"aashto"}"#,
+            r#"{"version":1}"#,
+            r#"{"version":1,"standard":5}"#,
+        ] {
+            let mut doc = FakeDoc::with_insunits(6);
+            save_text(&mut doc, text);
+            assert_eq!(load(&doc), Err(Unreadable::Damaged), "{text}");
+            assert_eq!(
+                of_drawing(&doc, Standard::Aashto),
+                Ok(Standard::Aashto),
+                "{text}"
+            );
+        }
+        // Una entrada con otro código que el del texto.
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.create(
+            &DICTIONARY,
+            RECORD,
+            vec![XRecordEntry::string(
+                TEXT_CODE + 1,
+                r#"{"version":1,"standard":"aashto"}"#,
+            )],
+        )
+        .unwrap();
+        assert_eq!(load(&doc), Err(Unreadable::Damaged));
+        assert_eq!(of_drawing(&doc, Standard::Mop), Ok(Standard::Mop));
+    }
+
+    /// Una tabla que esta versión no conoce la guardó una más nueva: un
+    /// nombre que no está en `Standard::ALL`, como las tablas que agrega una
+    /// versión sin cambiar el formato, o un formato posterior. No se cambia
+    /// en silencio por el predeterminado: es un error.
+    #[test]
+    fn a_table_saved_by_a_newer_steerline_is_an_error() {
+        let newer =
+            "La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.";
+        for text in [
             r#"{"version":1,"standard":"otra"}"#,
+            r#"{"version":2}"#,
             r#"{"version":9,"standard":"aashto"}"#,
         ] {
             let mut doc = FakeDoc::with_insunits(6);
-            doc.create(
-                &DICTIONARY,
-                RECORD,
-                vec![XRecordEntry::string(TEXT_CODE, text)],
-            )
-            .unwrap();
-            assert!(load(&doc).is_err(), "{text}");
+            save_text(&mut doc, text);
+            assert_eq!(load(&doc), Err(Unreadable::Newer), "{text}");
             assert_eq!(
                 of_drawing(&doc, Standard::Aashto),
-                Standard::Aashto,
+                Err(newer.to_string()),
                 "{text}"
             );
         }
@@ -232,12 +300,7 @@ mod tests {
             ),
         ] {
             let mut doc = FakeDoc::with_insunits(6);
-            doc.create(
-                &DICTIONARY,
-                RECORD,
-                vec![XRecordEntry::string(TEXT_CODE, text)],
-            )
-            .unwrap();
+            save_text(&mut doc, text);
             assert_eq!(load(&doc), Ok(Some(standard)), "{text}");
         }
         for (line, standard) in [
@@ -278,7 +341,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 8]| {
+        let named = |options: [&str; 11]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -288,8 +351,11 @@ mod tests {
                 "DM 2001 urbane",
                 "Kozorei",
                 "Gujo Gyuchik",
+                "CJJ 37-2012",
+                "NOM-004-SEDATU-2023",
+                "SCT 2018",
             ];
-            std::array::from_fn::<_, 8, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 11, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -302,6 +368,9 @@ mod tests {
                 "DM 2001 urbane (Italia)",
                 "Kozorei (Japón)",
                 "Gujo Gyuchik (Corea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (México)",
+                "SCT 2018, intersecciones (México)",
             ])
         );
         assert_eq!(
@@ -315,6 +384,9 @@ mod tests {
                 "DM 2001 urbane (Italy)",
                 "Kozorei (Japan)",
                 "Gujo Gyuchik (Korea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (Mexico)",
+                "SCT 2018, intersecciones (Mexico)",
             ])
         );
         assert_eq!(
@@ -328,6 +400,9 @@ mod tests {
                 "DM 2001 urbane (Italie)",
                 "Kozorei (Japon)",
                 "Gujo Gyuchik (Corée)",
+                "CJJ 37-2012 (Chine)",
+                "NOM-004-SEDATU-2023 (Mexique)",
+                "SCT 2018, intersecciones (Mexique)",
             ])
         );
         assert_eq!(
@@ -341,6 +416,9 @@ mod tests {
                 "DM 2001 urbane (Italien)",
                 "Kozorei (Japan)",
                 "Gujo Gyuchik (Korea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (Mexiko)",
+                "SCT 2018, intersecciones (Mexiko)",
             ])
         );
         assert_eq!(
@@ -354,6 +432,57 @@ mod tests {
                 "DM 2001 urbane (Italia)",
                 "Kozorei (Giappone)",
                 "Gujo Gyuchik (Corea)",
+                "CJJ 37-2012 (Cina)",
+                "NOM-004-SEDATU-2023 (Messico)",
+                "SCT 2018, intersecciones (Messico)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Chinese),
+            named([
+                "MOP (智利)",
+                "AASHTO (美国)",
+                "Norma 3.1-IC (西班牙)",
+                "Sétra 2006, confort (法国)",
+                "DM 2001 extraurbane (意大利)",
+                "DM 2001 urbane (意大利)",
+                "Kozorei (日本)",
+                "Gujo Gyuchik (韩国)",
+                "CJJ 37-2012 (中国)",
+                "NOM-004-SEDATU-2023 (墨西哥)",
+                "SCT 2018, intersecciones (墨西哥)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Japanese),
+            named([
+                "MOP (チリ)",
+                "AASHTO (米国)",
+                "Norma 3.1-IC (スペイン)",
+                "Sétra 2006, confort (フランス)",
+                "DM 2001 extraurbane (イタリア)",
+                "DM 2001 urbane (イタリア)",
+                "Kozorei (日本)",
+                "Gujo Gyuchik (韓国)",
+                "CJJ 37-2012 (中国)",
+                "NOM-004-SEDATU-2023 (メキシコ)",
+                "SCT 2018, intersecciones (メキシコ)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Korean),
+            named([
+                "MOP (칠레)",
+                "AASHTO (미국)",
+                "Norma 3.1-IC (스페인)",
+                "Sétra 2006, confort (프랑스)",
+                "DM 2001 extraurbane (이탈리아)",
+                "DM 2001 urbane (이탈리아)",
+                "Kozorei (일본)",
+                "Gujo Gyuchik (한국)",
+                "CJJ 37-2012 (중국)",
+                "NOM-004-SEDATU-2023 (멕시코)",
+                "SCT 2018, intersecciones (멕시코)",
             ])
         );
     }

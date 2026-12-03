@@ -1,0 +1,130 @@
+# Camión de 3 ejes C 12,50 m (SCT): ficha de forma del modelo 3D. Vehículo de
+# diseño: la forma del camión de 3 ejes SU-12 de AASHTO, de cabina avanzada
+# con furgón y tándem trasero, a las medidas de su archivo. Cambian los
+# colores y el fin de la baranda lateral: el tándem del C cae en una fracción
+# menor del largo que el del SU-12, y la baranda termina 0,18 m antes de su
+# primera rueda, como en el SU-12. x en fracciones del largo desde el frente,
+# z de la altura total y u del semiancho; radios y retiros en metros.
+base = "aashto-su-12"
+vehicles = ["mx-sct-c"]
+style = "furgon"
+
+[colors]
+paint = [210, 202, 226]
+paint_note = "color de catálogo: lavanda (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 224, 226]
+cargo_note = "furgón gris muy claro (vehículo de diseño, sin catálogo)"
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.03322, 0.99252]
+z = [0.18054, 0.25474]
+half = 0.435
+web = 0.09
+
+[[heavy.parts]]
+kind = "caja"
+name = "largueros del furgón"
+x = [0.19159, 0.99252]
+u = [0.28279, 0.35656]
+z = [0.25474, 0.27981]
+pair = true
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.23256, 0.32392]
+u = 0.59
+z = 0.19465
+radius = 0.3
+side = "izquierda"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.23671, 0.28654]
+u = [-0.95, -0.55]
+z = [0.13625, 0.23844]
+round = 0.02
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "postratamiento"
+color = "metal"
+axis = "x"
+center = [-0.62, 0.19465]
+span = [0.299, 0.36545]
+radius = 0.25
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "toma de aire"
+color = "trim"
+axis = "z"
+center = [0.17857, -0.78]
+span = [0.3163, 0.65693]
+radius = 0.07
+domed = true
+
+[[heavy.parts]]
+kind = "peldanos"
+x = [0.03073, 0.049]
+z = [0.13625, 0.20925]
+u = 0.955
+depth = 0.3
+top = 0.27251
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja del paso de rueda"
+color = "trim"
+x = [0.04983, 0.15199]
+u = [0.83033, 0.91803]
+z = [0.27251, 0.3455]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "manillas"
+color = "trim"
+x = [0.10008, 0.10673]
+u = [0.952, 0.968]
+z = [0.40511, 0.45377]
+round = 0.012
+pair = true
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.03821
+z = 0.53041
+u = 1.0
+size = [0.07, 0.1, 0.42]
+arm = 0.93
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+width = 0.66
+clear = 0.06
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.065
+
+[[heavy.parts]]
+kind = "baranda"
+x = [0.37791, 0.608]
+z = [0.13382, 0.20681]
+u = 0.985
+top = 0.27981
+
+[[heavy.parts]]
+kind = "defensa"
+x = [0.99086, 0.99585]
+u = 0.88
+z = [0.10949, 0.14112]
+top = 0.27981

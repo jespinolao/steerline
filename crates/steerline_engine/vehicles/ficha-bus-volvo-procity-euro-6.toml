@@ -1,0 +1,68 @@
+# Volvo Procity Euro 6, bus urbano diésel de entrada baja y 2 ejes, de la
+# ficha técnica de Volvo Buses México. La ficha da dos radios de giro: el de
+# la llanta delantera, que no dice en qué punto del neumático se mide, y el
+# de la defensa. Leído en el centro de la huella de la rueda delantera
+# exterior, el de la llanta da el ángulo menor y manda (ver la fuente de
+# max_steer).
+id = "ficha-bus-volvo-procity-euro-6"
+name = "Volvo Procity Euro 6 (México)"
+class = "Bus"
+# Radio de la llanta, en el centro de la huella, con la vía más angosta
+# razonable: atan(5.2 / (sqrt(8.0² - 5.2²) - 2.079 / 2)) = 45.895°,
+# redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.801024
+silueta = "bus"
+
+[[units]]
+length = 11.380
+width = 2.500
+height = { metres = 3.1, basis = "published", document = "Volvo Buses México · ficha técnica «Volvo Procity Euro 6» (archivo «Procity Euro 6_2024», sin fecha impresa)", locator = "p. 1, «Dimensiones generales»: «Alto total (mm)» 3,100 (cota C)" }
+front_overhang = 2.690
+rear_overhang = 3.490
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.690
+track = 2.205
+tyre_width = 0.295
+
+[units.rear_axle]
+position = 7.890
+track = 1.820
+# Ruedas dobles: el par del O 500 U, con los neumáticos de este bus, a ras
+# del costado (ver su fuente).
+tyre_width = 0.680
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Procity Euro 6» (archivo «Procity Euro 6_2024», sin fecha impresa)"
+locator = "p. 1, «Dimensiones generales»: «Largo total (mm)» 11,380 (cota A), «Ancho total (mm)» 2.500, «Distancia entre ejes (mm)» 5,200 (D), «Volado delantero (mm)» 2,690 (G) y «Volado trasero (mm)» 3,490 (H); la ficha separa los miles con coma, salvo en el ancho"
+variant = { OtherMarket = "México" }
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Procity Euro 6» (archivo «Procity Euro 6_2024», sin fecha impresa)"
+locator = "p. 1, «Dimensiones generales»: «Neumáticos» 295/ 80 R22.5”; «Transmisión y ejes»: «Eje delantero» «Rígido»; p. 2, «NEUMÁTICOS Y RINES»: «Neumáticos 295/ 80R22.5»; la ficha no publica las vías"
+variant = { OtherMarket = "México" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumático 295/80 R22,5: 0,295 m de sección nominal. La ficha no publica la vía: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,50 − 0,295 = 2,205 m"
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Procity Euro 6» (archivo «Procity Euro 6_2024», sin fecha impresa) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Procity, p. 1: «Eje trasero» «RS1228C» y «Neumáticos» 295/ 80 R22.5”; la ficha no publica la vía trasera ni dice si el eje trasero lleva ruedas dobles · O500U, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "México" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "La ficha no publica la vía del eje trasero ni dice si lleva ruedas dobles: se suponen dobles, la huella más ancha (lado seguro). El par se toma del O 500 U de la biblioteca, cuya ficha acota su par de ruedas dobles de 275 mm de sección: 2,464 − 1,824 = 0,640 m de ancho, dos neumáticos de 0,275 m con 0,090 m entre ellos. Con los neumáticos de 295 mm de este bus, el par mide 2 × 0,295 + 0,090 = 0,680 m, con su borde exterior en el costado de la carrocería: vía trasera = 2,50 − 0,68 = 1,820 m"
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Procity Euro 6» (archivo «Procity Euro 6_2024», sin fecha impresa) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "Procity, p. 1, «Dimensiones generales»: «Radio de giro (exterior, llanta delantera) (mm)» 8,000 y «Radio de giro (exterior, defensa) (mm)» 10,000; «Transmisión y ejes»: «Eje delantero» «Rígido», sin ángulo de giro · O500U, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "México" }
+fields = ["max_steer"]
+derived = "La ficha da dos radios de giro: el de la llanta delantera exterior, 8,0 m, que no dice en qué punto del neumático se mide, y el de la defensa, 10,0 m, el que barre la carrocería, como un radio entre paredes. Con L = 5,20 m, a = 2,69 m (voladizo delantero) y w = 2,50 m, las dos lecturas dan: la de la llanta, en el centro de la huella de la rueda delantera exterior, la lectura que gira más abierto, con la vía más angosta razonable, la del O 500 U a la misma distancia del costado (2,50 − (2,515 − 2,094) = 2,079 m): el eje trasero gira con radio √(8,0² − L²) − 2,079 / 2 = 5,0400 m y δ = atan(L / 5,0400) = 45,895°; la de la defensa, con la esquina viva sobre 10,0 m: √(10,0² − (L + a)²) − w / 2 = 4,8939 m y δ = 46,737°. Manda la llanta, el ángulo menor, que el archivo guarda redondeado hacia abajo. La ficha no tiene planta ni otra cifra que dé el radio de las esquinas delanteras: se conserva la esquina viva (ρ = 0). Un frente redondeado pasa por dentro de esa esquina, y con él la defensa daría un ángulo menor: 45,981° con ρ = 0,20 m, mayor que el de la llanta, que sigue mandando, y 45,249° con ρ = 0,40 m, que mandaría: con un frente así, el ángulo real puede ser hasta 0,646° menor que el del archivo (la defensa manda desde ρ = 0,23 m). Con la vía del archivo (2,205 m), el centro de la huella de la rueda delantera exterior pasa a 8,048 m, 4,8 cm por fuera del radio publicado, y la esquina delantera exterior, a 10,090 m, por fuera del radio de la defensa. La ficha llama «Rígido» al eje delantero y no da su ángulo de giro: el giro no se limita. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Volvo Buses México · ficha técnica «Volvo Procity Euro 6» (archivo «Procity Euro 6_2024», sin fecha impresa)"
+locator = "pp. 1 y 2: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "México" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

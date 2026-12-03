@@ -24,6 +24,8 @@ fn is_design(v: &Vehicle) -> bool {
         "(3.1-IC)",
         "(Kozorei)",
         "(Gujo Gyuchik)",
+        "(JTG D20)",
+        "(SCT)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))
@@ -117,8 +119,8 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 }
 
 /// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
-/// 道路構造令 y 도로구조규칙) toman la norma: los 6 s de Austroads
-/// AP-G34-23, §3.5.
+/// 道路構造令, 도로구조규칙, JTG D20 y el manual de la SCT) toman la norma: los
+/// 6 s de Austroads AP-G34-23, §3.5.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin().into_iter().filter(is_design).collect();
@@ -161,6 +163,9 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bus-alexander-dennis-enviro400-115", 6.0),
         ("ficha-bus-menarini-citymood-12", 6.0),
         ("ficha-bus-menarini-citymood-12e", 6.0),
+        ("ficha-bus-irizar-ie-tram-12", 6.0),
+        ("ficha-bus-volvo-access-euro-6", 6.0),
+        ("ficha-bus-volvo-procity-euro-6", 6.0),
         // Buses articulados de la clase «Bus articulado», hasta 19 m.
         ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
         ("ficha-bus-irizar-ie-tram-18", 6.0),

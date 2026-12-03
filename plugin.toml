@@ -1,7 +1,7 @@
 [plugin]
 id = "cl.steerline"
 name = "Steerline"
-version = "1.0.2"
+version = "1.0.3"
 description = "Vehicle swept-path analysis for Open CAD Studio"
 
 [opencad]

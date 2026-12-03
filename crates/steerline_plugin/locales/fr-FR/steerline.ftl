@@ -22,7 +22,6 @@ common =
     .ok = OK
     .close = Fermer
     .cancel = Annuler
-    .apply = Appliquer
     .point-not-valid = Le point n'est pas valide.
     .pick-an-entity = Sélectionnez une entité d'une trajectoire.
     .pick-the-path = Sélectionnez la trajectoire :
@@ -121,20 +120,6 @@ mailbox =
 remember =
     .not-saved = Le véhicule courant n'a pas pu être mémorisé dans { $path }.
 
-## Bibliothèque : les colonnes de la liste
-
-columns =
-    .name = Nom
-    .source = Norme ou source
-    .category = Catégorie
-    .length = Longueur
-    .width = Largeur
-    .wheelbase = Empattement
-    .turning-radius = Rayon au bord du pneu avant extérieur
-    .steer = Angle de braquage
-    .units = Éléments
-    .not-saved = Les colonnes n'ont pas pu être mémorisées dans { $path }.
-
 ## Unités du dessin : les noms d'OCS (son catalogue fr-FR), sauf
 ## Kilomètres, qu'OCS écrit « Kilométrages »
 
@@ -179,9 +164,10 @@ settings =
     .style = Style
     .prompt = Remplissez la boîte de dialogue « Paramètres de Steerline » :
 
-## La norme du frottement transversal : son nom dans la liste des Paramètres
-## et son nom court dans la note des boîtes de dialogue, la fiche et le
-## profil. Les noms des normes ne se traduisent pas.
+## La norme du frottement transversal : son nom dans la liste des Paramètres,
+## son nom court dans la note des boîtes de dialogue, la fiche et le profil,
+## ainsi que l'erreur d'une table enregistrée par une version plus récente.
+## Les noms des normes ne se traduisent pas.
 
 standard =
     .mop = MOP (Chili)
@@ -192,6 +178,9 @@ standard =
     .it-dm-2001-urbane = DM 2001 urbane (Italie)
     .jp-kozorei = Kozorei (Japon)
     .kr-gujo = Gujo Gyuchik (Corée)
+    .cn-cjj-37 = CJJ 37-2012 (Chine)
+    .mx-nom-004 = NOM-004-SEDATU-2023 (Mexique)
+    .mx-sct-2018 = SCT 2018, intersecciones (Mexique)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -200,6 +189,10 @@ standard =
     .it-dm-2001-urbane-short = DM 2001 urbane
     .jp-kozorei-short = Kozorei
     .kr-gujo-short = Gujo Gyuchik
+    .cn-cjj-37-short = CJJ 37-2012
+    .mx-nom-004-short = NOM-004-SEDATU-2023
+    .mx-sct-2018-short = SCT 2018
+    .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
 ## STLN BIBLIOTECA : la boîte de la bibliothèque de véhicules
 
@@ -211,14 +204,10 @@ library =
     .no-vehicles = Aucun véhicule disponible.
     .category = Catégorie / Norme
     .vehicle = Véhicule
-    .columns = Colonnes…
     .view = Vue
     .view-side = Côté
     .view-plan = Plan
     .view-3d = 3D
-    .columns-title = Bibliothèque de véhicules — Colonnes de la liste
-    .back = Retour
-    .position = Position :
     .dimensions = Dimensions
     .turning-and-configuration = Giration et configuration
     .overall-length = Longueur hors tout
@@ -234,6 +223,7 @@ library =
     .height-of-unit = Hauteur · élément { $unit }
     .no-data = Pas de donnée
     .min-front-axle-radius = Rayon min. à l'essieu avant
+    .outer-tyre-radius = Rayon au bord du pneu avant extérieur
     .max-steer = Braquage maximal
     .steering = Direction
     .rear-only = Essieu arrière seul
@@ -258,6 +248,8 @@ category =
     .es-3-1-ic = Espagne — 3.1-IC
     .jp-kozorei = Japon — Kozorei
     .kr-gujo = Corée — Gujo Gyuchik
+    .cn-jtg-d20 = Chine — JTG D20
+    .mx-sct = Mexique — SCT
     .car = Série — Voiture / Berline
     .suv = Série — SUV
     .pickup = Série — Pick-up
@@ -296,6 +288,9 @@ vehicle =
     .aashto-wb-19 = Tracteur routier avec semi-remorque WB-19 21,03 m (AASHTO)
     .aashto-wb-20 = Tracteur routier avec semi-remorque WB-20 22,40 m (AASHTO)
     .aashto-wb-20d = Double semi-remorque WB-20D 22,04 m (AASHTO)
+    .cn-jtg-d20-bus-articulado = Bus articulé 18,00 m (JTG D20)
+    .cn-jtg-d20-camion = Camion 12,00 m (JTG D20)
+    .cn-jtg-d20-turismo = Voiture particulière 6,00 m (JTG D20)
     .dg2018-b2 = Autobus à deux essieux B2 13,20 m (DG-2018)
     .dg2018-b3-1 = Autobus à trois essieux B3-1 14,00 m (DG-2018)
     .dg2018-t2s1 = Semi-remorque simple T2S1 20,50 m (DG-2018)
@@ -332,6 +327,7 @@ vehicle =
     .ficha-bus-heuliez-gx-337-elec = Heuliez GX 337 ELEC (France)
     .ficha-bus-heuliez-gx-437-elec = Heuliez GX 437 ELEC (France)
     .ficha-bus-irizar-ie-bus-12 = Irizar ie bus 12 m (International)
+    .ficha-bus-irizar-ie-tram-12 = Irizar ie tram 12 m (International)
     .ficha-bus-irizar-ie-tram-18 = Irizar ie tram 18 m (International)
     .ficha-bus-isuzu-erga-ev-lv828l1 = Isuzu Erga EV · ZAC-LV828L1 (Japon)
     .ficha-bus-isuzu-erga-lv290n5 = Isuzu Erga · 2WG-LV290N5, empattement 5,3 m (Japon)
@@ -349,6 +345,8 @@ vehicle =
     .ficha-bus-mercedes-benz-ecitaro-g = Mercedes-Benz eCitaro G (International)
     .ficha-bus-toyota-sora-yv828la = Toyota SORA · ZBC-YV828LA (Japon)
     .ficha-bus-volvo-7900-electric-articulated-18 = Volvo 7900 Electric Articulated · 18,0 m (International)
+    .ficha-bus-volvo-access-euro-6 = Volvo Access Euro 6 (Mexique)
+    .ficha-bus-volvo-procity-euro-6 = Volvo Procity Euro 6 (Mexique)
     .ficha-bus-wrightbus-new-routemaster = Wrightbus New Routemaster · autobus à deux niveaux 11,2 m, Londres (Royaume-Uni)
     .ficha-bus-wrightbus-streetdeck-106 = Wrightbus StreetDeck Ultroliner · autobus à deux niveaux 10,6 m, Londres (Royaume-Uni)
     .ficha-camabaja-tracto-fontaine-55t = Kenworth T880 6×4 + Porte-engins surbaissé Fontaine Magnitude 55H à 3 essieux (États-Unis)
@@ -394,6 +392,11 @@ vehicle =
     .kr-gujo-turismo = Voiture particulière 4,70 m (Gujo Gyuchik)
     .kr-gujo-vehiculo-pequeno = Petit véhicule 6,00 m (Gujo Gyuchik)
     .mercedes-benz-o500u = Mercedes-Benz O 500 U
+    .mx-sct-c = Camion à 3 essieux C 12,50 m (SCT)
+    .mx-sct-de-1890 = Tracteur routier avec semi-remorque DE-1890 20,88 m (SCT)
+    .mx-sct-de-1980 = Tracteur routier avec semi-remorque DE-1980 22,41 m (SCT)
+    .mx-sct-de-2545 = Tracteur routier avec semi-remorque et remorque DE-2545 27,40 m (SCT)
+    .mx-sct-de-2970 = Tracteur routier avec semi-remorque et remorque DE-2970 31,66 m (SCT)
     .redevu-auto-468 = Voiture 4,68 m (REDEVU)
     .redevu-auto-579 = Voiture 5,79 m (REDEVU)
     .redevu-bus-articulado-clase-c = Bus articulé classe C 18,29 m (REDEVU)

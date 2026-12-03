@@ -147,7 +147,7 @@ impl SettingsCommand {
     ) -> SettingsCommand {
         let mut command = SettingsCommand {
             selected: units::load(doc).unwrap_or_default(),
-            standard: standard::of_drawing(doc, default_standard),
+            standard: standard::of_drawing(doc, default_standard).unwrap_or(default_standard),
             style: StyleSection::of(doc, default_file),
             opened: HashMap::new(),
             closed: false,
@@ -479,7 +479,10 @@ mod tests {
                 "DM 2001 extraurbane (Italia)",
                 "DM 2001 urbane (Italia)",
                 "Kozorei (Japón)",
-                "Gujo Gyuchik (Corea)"
+                "Gujo Gyuchik (Corea)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (México)",
+                "SCT 2018, intersecciones (México)"
             ]
         );
         assert_eq!(index, 0);
@@ -529,6 +532,35 @@ mod tests {
         accept(&mut c, &mailbox, &mut doc, 0).unwrap();
         assert_eq!(standard::load(&doc), Ok(None));
         assert!(!doc.modified);
+    }
+
+    /// Una tabla que guardó una versión más nueva no se puede mostrar: la
+    /// lista abre con la predeterminada. Aceptar el cuadro sin tocar la
+    /// lista, aunque cambien las unidades, deja la tabla del dibujo como
+    /// estaba; elegir otra la reemplaza.
+    #[test]
+    fn a_table_saved_by_a_newer_steerline_stays_until_another_is_chosen() {
+        use crate::standard::Unreadable;
+        let mut doc = street(4, 800.0);
+        standard::save_text(&mut doc, r#"{"version":1,"standard":"otra"}"#);
+        let mailbox = Mailbox::default();
+        let open =
+            |doc: &FakeDoc| SettingsCommand::start(doc, mailbox.later(0), None, Standard::Aashto);
+        let mut c = open(&doc);
+        let def = c.modal_dialog().unwrap();
+        assert_eq!(standard_choice(&def).2, 1, "la predeterminada");
+        submit(&mut c, &mailbox, &mut doc, shown(&def)).unwrap();
+        assert_eq!(standard::load(&doc), Err(Unreadable::Newer));
+        assert!(!doc.modified);
+        // Solo las unidades.
+        accept(&mut open(&doc), &mailbox, &mut doc, METRES).unwrap();
+        assert_eq!(units::load(&doc), Ok(Choice::Fixed(6)));
+        assert_eq!(standard::load(&doc), Err(Unreadable::Newer));
+        // Otra tabla.
+        let mut c = open(&doc);
+        let values = with_standard(shown(&c.modal_dialog().unwrap()), 2);
+        submit(&mut c, &mailbox, &mut doc, values).unwrap();
+        assert_eq!(standard::load(&doc), Ok(Some(Standard::Es31Ic)));
     }
 
     /// Acepta el cuadro como se abrió, con la opción `index` de las unidades.

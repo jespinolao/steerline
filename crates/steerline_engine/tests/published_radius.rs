@@ -23,10 +23,13 @@
 //! maintainer's decision, as Alexander Dennis's turning radius or TfL's
 //! turning circle of two London buses (`BODY_ONLY`), has the outermost front
 //! point on it, and its wheel is not checked against it. A bus homologated
-//! in the EU, or type-approved in Great Britain or in Korea, whose widest
+//! in the EU, or type-approved in Great Britain, Korea or China, whose widest
 //! reading of an ambiguous diameter would put its outermost front point
 //! beyond the legal ring (`RING_CAP`) has that point on R = 12,50 m, and the
-//! diameter is read at the body. Every bus whose own sheet names the
+//! diameter is read at the body. One whose rounded front keeps that point
+//! inside the ring, where the plan's square corner would leave it
+//! (`RING_INSIDE`), is not capped: its diameter is read at the tyre, and
+//! that point passes on or inside 12,50 m. Every bus whose own sheet names the
 //! ZF RL 82 EC front axle never turns beyond the equivalent angle of the
 //! stop Daimler publishes for that axle (`AXLE_STOP`); where that cap
 //! governs, it passes its published figures on or outside them. The
@@ -51,7 +54,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 114] = [
+const PUBLISHED: [(&str, f64, &str); 125] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -230,6 +233,17 @@ const PUBLISHED: [(&str, f64, &str); 114] = [
         "ficha-bus-irizar-ie-tram-18",
         11.89,
         "«Diámetro de giro» 23.780 mm",
+    ),
+    // The same diameter of the ie tram 12 m, read at the centre of the outer
+    // front tyre (`AT_TYRE_CENTRE`): its rounded front keeps it inside the
+    // legal ring (`RING_INSIDE`). With the narrowest plausible track for the
+    // angle, the O 500 U's distance from the side (2,129 m), and the file's,
+    // flush with the side (2,25 m), its tyre centre passes 5,0 cm wider than
+    // R = 10,687 m.
+    (
+        "ficha-bus-irizar-ie-tram-12",
+        10.7372,
+        "«Diámetro de giro» 21.374 mm",
     ),
     // The eCitaro's sheet does not publish its front track. Its angle is
     // taken from the track circle at the centre of the outer front tyre with
@@ -424,6 +438,22 @@ const PUBLISHED: [(&str, f64, &str); 114] = [
         9.2,
         "«最小回転半径» 9.2 m",
     ),
+    // Volvo Buses México's radius of the outer front tyre does not say where
+    // on the tyre (`AT_TYRE_CENTRE`); its bumper radius is a clearance
+    // (`CLEARANCE`). With the narrowest plausible track for the angle, the
+    // O 500 U's distance from the side (2,079 m on these 2,50 m buses), and
+    // the file's, flush with the side (2,205 m), the tyre centre passes 4,7
+    // and 4,8 cm wider than R = 9,0 and 8,0 m.
+    (
+        "ficha-bus-volvo-access-euro-6",
+        9.0466,
+        "«Radio de giro (exterior, llanta delantera) (mm)» 9,000",
+    ),
+    (
+        "ficha-bus-volvo-procity-euro-6",
+        8.0479,
+        "«Radio de giro (exterior, llanta delantera) (mm)» 8,000",
+    ),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -499,6 +529,21 @@ const PUBLISHED: [(&str, f64, &str); 114] = [
     ("kr-gujo-vehiculo-pequeno", 7.0, "«최소회전 반지름» 7,0"),
     ("kr-gujo-camion", 12.0, "«최소회전 반지름» 12,0"),
     ("kr-gujo-semirremolque", 12.0, "«최소회전 반지름» 12,0"),
+    // 公路路线设计规范 (JTG D20-2017), figures 10-5, 10-6 and 10-8: Rc, the
+    // radius of the centre of the axle, drawn to the steering axle
+    // (`AT_STEER_AXLE_CENTRE`).
+    ("cn-jtg-d20-turismo", 7.29, "«Rc» 7,29 m"),
+    ("cn-jtg-d20-camion", 12.40, "«Rc» 12,40 m"),
+    ("cn-jtg-d20-bus-articulado", 9.36, "«Rc» 9,36 m"),
+    // SCT manual (2018), Figures III.9 and III.11 to III.14: the radius of the
+    // outer front wheel's path. Each figure also prints its CTR, the radius
+    // of the centre of the front axle, as AASHTO's Table 2-5b does: read as
+    // AASHTO's, at the outer edge, with the angle from the CTR (tests/sct.rs).
+    ("mx-sct-c", 15.72, "«Radio de giro mínimo = 15.72 m»"),
+    ("mx-sct-de-1890", 13.72, "«Radio de giro mínimo = 13.72 m»"),
+    ("mx-sct-de-1980", 13.72, "«Radio de giro mínimo = 13.72 m»"),
+    ("mx-sct-de-2545", 13.72, "«Radio de giro mínimo = 13.72 m»"),
+    ("mx-sct-de-2970", 15.72, "«Radio de giro mínimo = 15.72 m»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -635,7 +680,7 @@ const WALL: [(&str, f64, &str); 5] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 21] = [
+const CLEARANCE: [(&str, f64, &str); 26] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -746,6 +791,23 @@ const CLEARANCE: [(&str, f64, &str); 21] = [
         10.488,
         "«Diametro minimo di volta tra muri (mm)» 20.976",
     ),
+    // The JTG D20's Rmax, the radius of the outermost side of the body
+    // (车身最外侧转弯半径): the square corner passes outside it.
+    ("cn-jtg-d20-turismo", 8.44, "«Rmax» 8,44 m"),
+    ("cn-jtg-d20-camion", 14.18, "«Rmax» 14,18 m"),
+    ("cn-jtg-d20-bus-articulado", 11.27, "«Rmax» 11,27 m"),
+    // Volvo Buses México's bumper radii: the tyre radius governs, and the
+    // square corner passes 32,7 and 9,0 cm outside them.
+    (
+        "ficha-bus-volvo-access-euro-6",
+        11.0,
+        "«Radio de giro (exterior, defensa) (mm)» 11,000",
+    ),
+    (
+        "ficha-bus-volvo-procity-euro-6",
+        10.0,
+        "«Radio de giro (exterior, defensa) (mm)» 10,000",
+    ),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a
@@ -847,12 +909,12 @@ const CITARO_SHEET: &str =
 /// How a source locator quotes that stop from the Citaro sheet.
 const ZF_RL_82_EC_STOP_QUOTE: &str = "«Wheel impact front axle max. [°]» 53°/46°";
 
-/// Radius (m) of the outer circle of the legal ring of the EU, Great Britain
-/// and Korea (`eu_ring.rs`).
+/// Radius (m) of the outer circle of the legal ring of the EU, Great Britain,
+/// Korea and China (`eu_ring.rs`).
 const EU_RING: f64 = 12.50;
 
-/// Buses homologated in the EU, or type-approved in Great Britain or in
-/// Korea, whose safe-side reading of an ambiguous published diameter, at the
+/// Buses homologated in the EU, or type-approved in Great Britain, Korea or
+/// China, whose safe-side reading of an ambiguous published diameter, at the
 /// centre of the outer front tyre, would put the outermost front point (as
 /// in `WALL`) beyond the legal ring: their turn is capped so that point
 /// passes on R = 12,50 m (vehicle id, how a source locator quotes the ring).
@@ -861,10 +923,11 @@ const EU_RING: f64 = 12.50;
 /// checked against it.
 const RING_CAP: [(&str, &str); 3] = [
     // Read at the centre of the tyre, Irizar's single diameter would put
-    // the square corner at 12,577 and 13,634 m. The ie tram's rounded front,
-    // measured on the seat plan of its sheet (`FRONT_CORNERS`), passes on
-    // 12,50 m; the ie bus's seat plans are not to scale, so its corner
-    // stays square (ρ = 0): with 0,185 m or more, it would need no cap.
+    // the square corner at 12,577 and 13,634 m. The ie tram 18's rounded
+    // front, measured on the seat plan of its sheet (`FRONT_CORNERS`),
+    // passes on 12,50 m; the ie bus's seat plans are not to scale, so its
+    // corner stays square (ρ = 0): with 0,185 m or more, it would need no
+    // cap.
     ("ficha-bus-irizar-ie-bus-12", "radio exterior de 12,50 m"),
     ("ficha-bus-irizar-ie-tram-18", "radio exterior de 12,50 m"),
     // Read there, Karsan's radius would put the Citymood 18's square corner
@@ -873,6 +936,22 @@ const RING_CAP: [(&str, &str); 3] = [
         "ficha-bus-menarini-citymood-18",
         "radio exterior de 12,50 m",
     ),
+];
+
+/// Buses homologated in the EU, or type-approved in Great Britain, Korea or
+/// China, whose safe-side reading of an ambiguous published diameter would
+/// put the plan's square corner beyond the legal ring, but not the arc of
+/// their rounded front corners (`FRONT_CORNERS`): their turn is not capped,
+/// that arc passes on or inside R = 12,50 m, at most `TOLERANCE` outside
+/// it, and the square corner beyond it (vehicle id, how a source locator
+/// quotes the ring). Their published radius is checked at the wheel, as
+/// their reading says.
+const RING_INSIDE: [(&str, &str); 1] = [
+    // Read at the centre of the tyre with the narrowest plausible track,
+    // Irizar's diameter puts the square corner at 12,620 m, and the arc of
+    // the ie tram's front corners, measured on the seat plans of its sheet,
+    // at 12,293 m.
+    ("ficha-bus-irizar-ie-tram-12", "radio exterior de 12,50 m"),
 ];
 
 /// Sheets that only publish their turning radii in coordinated 4-wheel
@@ -887,7 +966,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// Korea's are read there, for the reasons their comments below give. With
 /// a published radius R, a wheelbase L and a tyre width w the outer edge
 /// passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 65] = [
+const AT_TYRE_CENTRE: [&str; 68] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -959,8 +1038,14 @@ const AT_TYRE_CENTRE: [&str; 65] = [
     "ficha-bus-bluebus-12",
     // Nor Volvo's radius of the outer front wheel.
     "ficha-bus-volvo-7900-electric-articulated-18",
+    // Nor Volvo Buses México's radius «exterior, llanta delantera».
+    "ficha-bus-volvo-access-euro-6",
+    "ficha-bus-volvo-procity-euro-6",
     // Nor Karsan's kerb-to-kerb radius of the Citymood 12.
     "ficha-bus-menarini-citymood-12",
+    // Nor Irizar's single diameter of the ie tram 12 m: read there, its
+    // rounded front stays inside the legal ring (`RING_INSIDE`).
+    "ficha-bus-irizar-ie-tram-12",
     // Japan's design vehicles (道路構造令, art. 4): their radius does not say
     // where on the tyre, and Japan's law measures the 12 m limit of every
     // vehicle at the contact centre of the outer tyre (保安基準, art. 6;
@@ -995,7 +1080,7 @@ const AT_TYRE_CENTRE: [&str; 65] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 7] = [
+const AT_STEER_AXLE_CENTRE: [&str; 10] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -1005,6 +1090,12 @@ const AT_STEER_AXLE_CENTRE: [&str; 7] = [
     "es31ic-camion-ligero",
     "es31ic-vehiculo-articulado",
     "es31ic-tren-de-carretera",
+    // China's design vehicles: the figures of the JTG D20 give Rc, the
+    // radius of the centre of the axle (车轴中心转弯半径), drawn to the
+    // steering axle; their «车最大转向角» is asin(L / Rc), rounded.
+    "cn-jtg-d20-turismo",
+    "cn-jtg-d20-camion",
+    "cn-jtg-d20-bus-articulado",
 ];
 
 /// A figure traced by the body alone is read only there: its vehicle is in
@@ -1021,7 +1112,8 @@ fn a_body_only_figure_has_no_other_reading() {
                 && !AT_STEER_AXLE_CENTRE.contains(&id)
                 && !WALL.iter().any(|w| w.0 == id)
                 && !CLEARANCE.iter().any(|c| c.0 == id)
-                && !RING_CAP.iter().any(|r| r.0 == id),
+                && !RING_CAP.iter().any(|r| r.0 == id)
+                && !RING_INSIDE.iter().any(|r| r.0 == id),
             "{id}: read at the body alone"
         );
     }
@@ -1199,6 +1291,21 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             }
             continue;
         }
+        if let Some(&(_, quoted)) = RING_INSIDE.iter().find(|r| r.0 == id) {
+            assert!(
+                v.sources.iter().any(|s| s.locator.contains(quoted)),
+                "{id}: no source quotes «{quoted}»"
+            );
+            let square = frames[from..]
+                .iter()
+                .map(|f| farthest(&v.units[0], &f.units[0], 0.0, (0.0, radius)))
+                .fold(0.0, f64::max);
+            if wall > EU_RING + TOLERANCE || square <= EU_RING {
+                failures.push(format!(
+                    "{id}: the outermost front point passes at {wall:.4} m and the square corner at {square:.4} m; its rounded front keeps it within {EU_RING:.2} m, where the square corner would not be"
+                ));
+            }
+        }
         if let Some(&(_, between_walls, quoted)) = WALL.iter().find(|w| w.0 == id) {
             assert!(
                 v.sources.iter().any(|s| s.locator.contains(quoted)),
@@ -1238,8 +1345,9 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
 
 /// Every rounded front comes from figures a source of its vehicle quotes,
 /// and only places the outermost front point of a figure read at the body:
-/// its vehicle is in `WALL`, `RING_CAP`, `CLEARANCE` or `BODY_ONLY`, and its
-/// plan is a rectangle with square corners, wider than its two arcs.
+/// its vehicle is in `WALL`, `RING_CAP`, `RING_INSIDE`, `CLEARANCE` or
+/// `BODY_ONLY`, and its plan is a rectangle with square corners, wider than
+/// its two arcs.
 #[test]
 fn every_rounded_front_quotes_its_figure_and_places_a_body_figure() {
     let library = builtin();
@@ -1263,9 +1371,25 @@ fn every_rounded_front_quotes_its_figure_and_places_a_body_figure() {
         assert!(
             WALL.iter().any(|w| w.0 == id)
                 || RING_CAP.iter().any(|r| r.0 == id)
+                || RING_INSIDE.iter().any(|r| r.0 == id)
                 || CLEARANCE.iter().any(|c| c.0 == id)
                 || BODY_ONLY.contains(&id),
             "{id}: its rounded front places no figure read at the body"
+        );
+    }
+}
+
+/// A bus that its rounded front keeps inside the legal ring has that front
+/// measured (`FRONT_CORNERS`), is read at the tyre (`AT_TYRE_CENTRE`) and is
+/// not capped by the ring (`RING_CAP`).
+#[test]
+fn a_rounded_front_inside_the_ring_is_measured_and_read_at_the_tyre() {
+    for (id, _) in RING_INSIDE {
+        assert!(front_corner(id) > 0.0, "{id}: not in FRONT_CORNERS");
+        assert!(AT_TYRE_CENTRE.contains(&id), "{id}: not in AT_TYRE_CENTRE");
+        assert!(
+            !RING_CAP.iter().any(|r| r.0 == id),
+            "{id}: also capped by the ring"
         );
     }
 }
