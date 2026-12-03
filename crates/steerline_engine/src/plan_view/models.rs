@@ -6,7 +6,9 @@ use crate::{Silhouette, Vehicle};
 mod commercial;
 mod passenger;
 
-pub(crate) use commercial::{pickup_cabin, reach_stacker_container, reach_stacker_flank, van_cab};
+pub(crate) use commercial::{
+    boat_windshield, pickup_cabin, reach_stacker_container, reach_stacker_flank, van_cab,
+};
 pub(crate) use passenger::car_cabin;
 
 /// Si el dibujo propio de la unidad `index` sigue su planta de rectángulos
@@ -27,7 +29,13 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
     match (id, index) {
         ("aashto-wb-20d", 0) => return commercial::cabover_tractor(sketch, 1.98),
         ("aashto-wb-20d", 2) => return commercial::converter_dolly(sketch),
+        // El automóvil del P/T y del P/B de AASHTO arrastra su remolque: se
+        // dibuja como la F-150 de cabina simple, a sus medidas.
+        ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
         ("aashto-p-b" | "aashto-mh-b", 1) => return commercial::boat_trailer(sketch),
+        // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
+        // frente de furgón, como en su modelo 3D.
+        ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
         ("mx-sct-de-2545" | "mx-sct-de-2970", 2) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
@@ -118,7 +126,7 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     }
     // Los remolques de los vehículos recreativos de AASHTO (la casa rodante
     // del P/T y el bote del P/B y del MH/B) llevan neumáticos de automóvil:
-    // el largo gráfico de su clase, el mismo del automóvil que los arrastra.
+    // el largo gráfico de su clase.
     if index > 0 && matches!(id, "aashto-p-t" | "aashto-p-b" | "aashto-mh-b") {
         return (0.66, 0.66);
     }
@@ -188,7 +196,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "ficha-suv-toyota-highlander-2021" => tyre(235., 55., 20.),
         "ficha-suv-toyota-land-cruiser-48v-2026" => tyre(265., 60., 20.),
         "ficha-suv-toyota-rav4-hybrid" => tyre(225., 65., 17.),
-        "ficha-pickup-ford-f150-xl-2024" => tyre(245., 70., 17.),
+        // El automóvil del P/T y del P/B de AASHTO se dibuja como la F-150,
+        // con sus neumáticos.
+        "ficha-pickup-ford-f150-xl-2024" | "aashto-p-t" | "aashto-p-b" => tyre(245., 70., 17.),
         "ficha-pickup-toyota-hilux-hl3" => tyre(255., 70., 15.),
         "ficha-furgon-iveco-daily-42s-3520-2026"
         | "ficha-furgon-iveco-daily-42s-4100-2026"

@@ -1,16 +1,16 @@
 # Automóvil con remolque de bote P/B 12,80 m (AASHTO): ficha de forma del
-# modelo 3D. Vehículo de diseño: el automóvil tiene la forma del sedán de
-# cuatro puertas de 4,68 m de REDEVU, a las medidas de su archivo; el bote es
-# un casco en V de proa aguzada (la de su planta), con su bañera, su
-# parabrisas y su motor fuera de borda sobre el espejo de popa, sobre el
-# bastidor y los guardabarros de su remolque. La lanza del remolque queda
-# delante de la proa, fuera de la envolvente de la unidad, y el modelo no la
-# dibuja. x en fracciones del largo de cada unidad desde su frente, z de la
-# altura y u del semiancho; radios y retiros en metros.
-base = "redevu-auto-468"
+# modelo 3D. Vehículo de diseño: el automóvil es una camioneta con la forma
+# de la Ford F-150 de cabina simple de la biblioteca (su ficha), a las
+# medidas de su archivo; el bote es un casco en V de proa aguzada (la de su
+# planta), con su bañera, su parabrisas y su motor fuera de borda sobre el
+# espejo de popa, sobre el bastidor, los guardabarros y la lanza en A de su
+# remolque, que llega al enganche delante de la proa, a la altura del
+# receptor de la camioneta. x en fracciones del largo de cada unidad desde
+# su frente, z de la altura y u del semiancho; radios y retiros en metros.
+base = "ficha-pickup-ford-f150-xl-2024"
 vehicles = ["aashto-p-b"]
-style = "sedan"
-doors = 4
+style = "pickup"
+doors = 2
 
 [colors]
 paint = [214, 202, 178]
@@ -48,16 +48,16 @@ view = "top"
 rect = [0.43, 0.93, -0.80, 0.80]
 round = 0.10
 
-# Parabrisas sobre la cubierta, delante de la bañera.
+# Parabrisas envolvente sobre la cubierta, delante de la bañera: curvo en
+# planta, llega de lado a sus extremos y se inclina hacia la bañera, con su
+# marco y sus parantes.
 [[heavy.parts]]
 unit = 1
-kind = "caja"
-name = "parabrisas"
-color = "glass"
-x = [0.40, 0.43]
-u = [-0.82, 0.82]
-z = [0.75, 0.962]
-round = 0.02
+kind = "parabrisas"
+x = [0.385, 0.47]
+u = 0.84
+z = [0.75, 0.96]
+rake = [0.30, 0.12]
 
 # Motor fuera de borda: su capota sobre el espejo de popa y su pie.
 [[heavy.parts]]
@@ -92,3 +92,11 @@ web = 0.08
 [[heavy.parts]]
 unit = 1
 kind = "guardabarros"
+
+# Lanza en A hasta el enganche, a la altura del receptor de la camioneta
+# (0,43 m), con su travesaño sobre el frente de los largueros.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.03
+z = [0.19, 0.23]

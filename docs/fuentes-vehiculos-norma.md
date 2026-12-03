@@ -215,19 +215,19 @@ Donde el radio en pies y el métrico no coinciden con su redondeo, la biblioteca
 ### Lo que la biblioteca deriva o supone
 
 - **Unidades.** El MH es una sola unidad; el P/T, el P/B y el MH/B, una unidad delantera y su remolque:
-  - el automóvil del P/T y del P/B es el vehículo de diseño P de la misma tabla, con sus cotas: voladizo delantero 0,91 m, WB1 3,35 m y voladizo trasero 1,52 m, que es también su S, así que el enganche queda en su cola;
+  - el automóvil del P/T y del P/B es el vehículo de diseño P de la misma tabla, con sus cotas: voladizo delantero 0,91 m, WB1 3,35 m y voladizo trasero 1,52 m, que es también su S, así que el enganche queda en su cola. AASHTO incluye las camionetas en la clase de los automóviles (sección 2.8.1 «General Characteristics», p. 2-55), y por decisión del mantenedor (2026-12-03) el que arrastra un remolque se dibuja como camioneta, en planta y en 3D, con la forma de la Ford F-150 de la biblioteca a las medidas del P;
   - la casa rodante del MH/B es la del MH, y su S es su voladizo trasero, 1,83 m;
   - el remolque casa rodante del P/T es la caja de 27,0 ft [8,23 m] que acota la Figura 2-30, sobre un tándem que se trata con un eje equivalente en su centro. Con el voladizo trasero de la tabla, 3,66 m desde ese centro, y T = 5,39 m, su frente queda 5,39 + 3,66 − 8,23 = 0,82 m detrás del enganche. La figura acota también 4,0 ft [1,22 m] desde el enganche, que no fija ese frente: si lo fijara, la caja sería más corta. Se toma la caja de 8,23 m, la huella mayor;
   - el remolque de bote del P/B es el bote de 20,0 ft [6,10 m] de la Figura 2-31, con su proa 3,0 ft [0,91 m] detrás del enganche: su eje queda a T − 0,91 = 3,66 m de la proa, y de ahí a la popa hay 6,10 − 3,66 = 2,44 m, el voladizo trasero de la tabla. La tabla da al MH/B el mismo T y el mismo voladizo trasero: es el mismo bote.
 
-  La lanza de cada remolque, entre el enganche y el frente de la caja o la proa del bote, no es parte de la huella: la planta la dibuja como el enganche de cualquier remolque.
+  La lanza de cada remolque, entre el enganche y el frente de la caja o la proa del bote, no es parte de la huella: la planta la dibuja como el enganche de cualquier remolque, y el modelo 3D, como una lanza en A que va del enganche al bastidor del remolque, a la altura del receptor de la camioneta (en el MH/B, a la misma altura, en la cola de la casa rodante).
 - **Largos.** Las cotas de la tabla, convertidas de pies, no siempre suman su largo total:
   - MH: 1,22 + 6,10 + 1,83 = 9,15 m, y la tabla dice 9,14 m (30,0 ft son 9,144 m). Se conservan las cotas: 9,15 m, el mayor. Lo mismo en el MH/B: 16,16 m, y la tabla dice 16,15 m (53,0 ft son 16,154 m).
   - P/T y P/B: suman 14,83 y 12,79 m, y la tabla dice 14,84 y 12,80 m (48,7 ft son 14,844 m y 42,0 ft, 12,802 m). Se redondea hacia arriba el voladizo delantero, a 0,92 m (3 ft son 0,914 m), y el largo cierra: el automóvil mide 0,92 + 3,35 + 1,52 = 5,79 m, el de la fila P.
-- **Ancho: 2,44 m en las dos unidades.** La fila P da 2,13 m al automóvil solo, pero las filas P/T y P/B dan 2,44 m al conjunto, y un automóvil más ancho solo ensancha la huella.
-- **Altos:** ver [alturas-vehiculos.md](alturas-vehiculos.md). El del automóvil es el de la fila P, 1,31 m. El del bote, que la tabla no da, se mide a escala en las vistas laterales de las Figuras 2-31 y 2-32: 2,09 m.
+- **Ancho:** por decisión del mantenedor (2026-12-03), cada unidad toma el de su fila: el automóvil del P/T y del P/B, el del vehículo P, 2,13 m (7,0 ft); las casas rodantes y los remolques, 2,44 m. Las figuras lo confirman: la esquina delantera exterior que trazan las Figuras 2-30 y 2-31, a 34,3 ft [10,46 m] y 25,4 ft [7,75 m], cuadra con un automóvil de 2,13 m; uno de 2,44 m pasaría 16 y 17 cm por fuera.
+- **Altos:** ver [alturas-vehiculos.md](alturas-vehiculos.md). El del automóvil, que se dibuja como camioneta, es el de la cabina de la Ford F-150 que publica Ford, 1,915 m, mayor que los 1,30 m de la fila P. El del bote, que la tabla no da, se mide a escala en las vistas laterales de las Figuras 2-31 y 2-32: 2,09 m.
 - **Vías y neumáticos:** como en los tractos, un neumático de 0,30 m con su borde exterior en el costado de la carrocería, salvo donde los radios publicados piden otra cosa:
-  - La rueda delantera exterior va donde la ponen el radio mínimo de diseño R y la línea central CTR: a √(R² − WB1²) − √(CTR² − WB1²) del centro del eje. En el MH, 1,344 m, 12 cm por fuera del costado (vía delantera 2,388 m); en el MH/B, 1,288 m, 7 cm por fuera (2,276 m). En el P/T, 0,950 m (1,600 m), y en el P/B, 0,988 m (1,675 m): en los dos automóviles queda por dentro del costado, a 27 y 23 cm, porque la carrocería toma el ancho del conjunto. Es el mismo automóvil, pero los radios de cada conjunto le dan otra vía delantera.
+  - La rueda delantera exterior va donde la ponen el radio mínimo de diseño R y la línea central CTR: a √(R² − WB1²) − √(CTR² − WB1²) del centro del eje. En el MH, 1,344 m, 12 cm por fuera del costado (vía delantera 2,388 m); en el MH/B, 1,288 m, 7 cm por fuera (2,276 m). En el P/T, 0,950 m (1,600 m), y en el P/B, 0,988 m (1,675 m): en los dos automóviles queda por dentro del costado, a 11 y 8 cm. Es el mismo automóvil, pero los radios de cada conjunto le dan otra vía delantera.
   - Las ruedas de la última unidad se abren lo justo para que, en el giro mínimo, el modelo pase por el radio interior publicado o por dentro de él. Con el borde en el costado quedaba por fuera: el MH, 4 mm; el P/T, 11 mm; el P/B, 15 mm, y el MH/B, 12 mm. Se abren 4, 11, 16 y 12 mm por lado.
 
   Las ruedas traseras del automóvil y las de la casa rodante del MH/B quedan en el costado.
@@ -243,8 +243,8 @@ La prueba `the_minimum_turn_of_the_recreational_vehicles_is_at_least_as_wide_as_
 | Id | Línea central (publicada) | Interior (publicado) | Articulación (publicada) | Exterior (figura) |
 |---|---|---|---|---|
 | `aashto-mh` | 10,970 (10,97) | 7,920 (7,92) | — | 12,665 (41,4 ft [12,60 m]) |
-| `aashto-p-t` | 9,140 (9,14) | 5,578 (5,578) | 47,2° (47,2°) | 10,620 (34,3 ft [10,46 m]) |
-| `aashto-p-b` | 6,400 (6,40) | 2,437 (2,438) | 61,0° (61,1°) | 7,922 (25,4 ft [7,75 m]) |
+| `aashto-p-t` | 9,140 (9,14) | 5,578 (5,578) | 47,2° (47,2°) | 10,478 (34,3 ft [10,46 m]) |
+| `aashto-p-b` | 6,400 (6,40) | 2,437 (2,438) | 61,0° (61,1°) | 7,792 (25,4 ft [7,75 m]) |
 | `aashto-mh-b` | 14,020 (14,02) | 10,668 (10,668) | 29,1° (30,0°) | 15,659 (51,2 ft [15,61 m]) |
 
 La prueba exige:
@@ -253,7 +253,7 @@ La prueba exige:
 - que la articulación no quede más de 1° por debajo de la publicada;
 - que el exterior no quede más de 3 cm por dentro del de la figura.
 
-El MH/B llega a 0,9° menos de articulación que su figura, dentro de esa tolerancia: su remolque se cierra algo menos que el publicado. Los exteriores del modelo quedan por fuera de los de las figuras, de 5 cm en el MH/B a 17 cm en el P/B; en el P/T y el P/B, sobre todo por el ancho de 2,44 m del automóvil.
+El MH/B llega a 0,9° menos de articulación que su figura, dentro de esa tolerancia: su remolque se cierra algo menos que el publicado. Los exteriores del modelo quedan por fuera de los de las figuras, de 1,8 cm en el P/T a 6,5 cm en el MH.
 
 ## Vehículos de diseño del Perú (DG-2018)
 

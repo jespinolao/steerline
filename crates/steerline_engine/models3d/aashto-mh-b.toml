@@ -2,11 +2,10 @@
 # del modelo 3D. Vehículo de diseño: la casa rodante MH de AASHTO (su ficha)
 # y el bote del P/B, un casco en V de proa aguzada (la de su planta), con su
 # bañera, su parabrisas y su motor fuera de borda sobre el espejo de popa,
-# sobre el bastidor y los guardabarros de su remolque, a las medidas de cada
-# unidad de su archivo. La lanza del remolque queda delante de la proa,
-# fuera de la envolvente de la unidad, y el modelo no la dibuja. x en
-# fracciones del largo de cada unidad desde su frente, z de la altura y u
-# del semiancho; radios y retiros en metros.
+# sobre el bastidor, los guardabarros y la lanza en A de su remolque, que
+# llega al enganche en la cola de la casa rodante, a las medidas de cada
+# unidad de su archivo. x en fracciones del largo de cada unidad desde su
+# frente, z de la altura y u del semiancho; radios y retiros en metros.
 base = "aashto-mh"
 vehicles = ["aashto-mh-b"]
 style = "casa rodante"
@@ -44,16 +43,16 @@ view = "top"
 rect = [0.43, 0.93, -0.80, 0.80]
 round = 0.10
 
-# Parabrisas sobre la cubierta, delante de la bañera.
+# Parabrisas envolvente sobre la cubierta, delante de la bañera: curvo en
+# planta, llega de lado a sus extremos y se inclina hacia la bañera, con su
+# marco y sus parantes.
 [[heavy.parts]]
 unit = 1
-kind = "caja"
-name = "parabrisas"
-color = "glass"
-x = [0.40, 0.43]
-u = [-0.82, 0.82]
-z = [0.75, 0.962]
-round = 0.02
+kind = "parabrisas"
+x = [0.385, 0.47]
+u = 0.84
+z = [0.75, 0.96]
+rake = [0.30, 0.12]
 
 # Motor fuera de borda: su capota sobre el espejo de popa y su pie.
 [[heavy.parts]]
@@ -88,3 +87,11 @@ web = 0.08
 [[heavy.parts]]
 unit = 1
 kind = "guardabarros"
+
+# Lanza en A hasta el enganche, en la cola de la casa rodante, a la misma
+# altura que en el P/B, con su travesaño sobre el frente de los largueros.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.03
+z = [0.19, 0.23]

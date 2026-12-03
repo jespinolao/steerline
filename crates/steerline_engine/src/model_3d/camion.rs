@@ -548,9 +548,11 @@ fn build_part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             guard.map(|g| g * h),
             *posts,
         ),
-        Part::Patas { .. } | Part::Defensa { .. } | Part::Baranda { .. } => {
-            remolque::part(b, c, part, palette)
-        }
+        Part::Patas { .. }
+        | Part::Lanza { .. }
+        | Part::Parabrisas { .. }
+        | Part::Defensa { .. }
+        | Part::Baranda { .. } => remolque::part(b, c, part, palette),
     }
 }
 

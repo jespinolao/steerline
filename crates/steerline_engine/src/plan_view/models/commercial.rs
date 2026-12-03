@@ -1805,8 +1805,87 @@ fn tractor_with_cab(sketch: &mut Sketch<'_>, cab: f64, sleeper: bool) {
     sketch.rect(cab + 0.06, (cab + 0.18).min(0.63), -0.60, -0.88);
 }
 
+/// Casa rodante de frente de furgón (el MH y el MH/B de AASHTO), como en su
+/// modelo 3D: la nariz llega a todo el ancho a 1,08 m del frente, el
+/// parabrisas va de 1,00 m a 1,685 m y, sobre él, el techo sube hasta la
+/// caja, plano desde unos 3,9 m hasta la cola.
+pub(super) fn motor_home(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    sketch.shell(
+        &[
+            (0.0, 0.71),
+            (0.26 / l, 0.91),
+            (1.08 / l, 0.98),
+            (2.75 / l, 1.0),
+            (0.965, 1.0),
+            (1.0, 0.85),
+        ],
+        Role::Body,
+    );
+    // Faros en las esquinas de la nariz.
+    sketch.pair(&[
+        (0.026, 0.55),
+        (0.061, 0.73),
+        (0.096, 0.76),
+        (0.064, 0.60),
+        (0.026, 0.55),
+    ]);
+    // El pie y el borde del parabrisas, apenas curvos.
+    for (x, half) in [(1.00, 0.85), (1.685, 0.79)] {
+        let x = x / l;
+        sketch.line(&[
+            (x + 0.006, -half),
+            (x + 0.002, -half * 0.55),
+            (x, 0.0),
+            (x + 0.002, half * 0.55),
+            (x + 0.006, half),
+        ]);
+    }
+    // El techo, dentro de sus bordes redondeados: sube desde el parabrisas
+    // y se abre hasta la caja.
+    sketch.shell(
+        &[
+            (1.72 / l, 0.70),
+            (3.2 / l, 0.86),
+            (0.955, 0.86),
+            (0.985, 0.74),
+        ],
+        Role::Detail,
+    );
+}
+
 pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0);
+}
+
+/// Parabrisas envolvente de un bote, en metros desde el frente y el eje: su
+/// pie es media elipse, del centro, en `x[0]`, a los extremos, en `x[1]` y
+/// ±`y`, adonde llega de lado; su borde superior queda hacia dentro,
+/// retirado `rake[0]` en el centro y `rake[1]` en los extremos, sin pasar
+/// del radio de la curva. Da los pares (pie, borde) de `count` tramos, de un
+/// extremo al otro, para la planta (`boat_trailer`) y el modelo 3D
+/// (`pesado::Part::Parabrisas`).
+pub(crate) fn boat_windshield(
+    x: [f64; 2],
+    y: f64,
+    rake: [f64; 2],
+    count: usize,
+) -> Vec<(Point, Point)> {
+    let depth = x[1] - x[0];
+    let rake = [
+        rake[0].min(0.8 * y * y / depth),
+        rake[1].min(0.8 * depth * depth / y),
+    ];
+    (0..=count)
+        .map(|k| {
+            let a = std::f64::consts::PI * (k as f64 / count as f64 - 0.5);
+            let (s, c) = a.sin_cos();
+            let base = (x[1] - depth * c, y * s);
+            let (nx, ny) = (y * c, -depth * s);
+            let r = (rake[0] * c * c + rake[1] * s * s) / nx.hypot(ny);
+            (base, (base.0 + r * nx, base.1 + r * ny))
+        })
+        .collect()
 }
 
 /// Bote sobre su remolque (el P/B y el MH/B de AASHTO): el casco, de proa
@@ -1832,7 +1911,18 @@ pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
         true,
         Role::Body,
     );
-    sketch.rect(0.40, 0.43, -0.82, 0.82);
+    // El parabrisas, de su pie a su borde superior, como en la ficha 3D.
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let glass = boat_windshield([0.385 * l, 0.47 * l], 0.84 * half, [0.30, 0.12], 24);
+    sketch.shape(
+        glass
+            .iter()
+            .map(|&(base, _)| base)
+            .chain(glass.iter().rev().map(|&(_, top)| top))
+            .map(|(x, y)| (x / l, y / half)),
+        true,
+        Role::Detail,
+    );
     sketch.rect(0.43, 0.93, -0.80, 0.80);
     sketch.rect(0.935, 0.995, -0.13, 0.13);
 }

@@ -11,10 +11,16 @@ use crate::{
 mod models;
 
 pub(crate) use models::{
-    car_cabin, pickup_cabin, reach_stacker_container, reach_stacker_flank, tyre_diameters, van_cab,
+    boat_windshield, car_cabin, pickup_cabin, reach_stacker_container, reach_stacker_flank,
+    tyre_diameters, van_cab,
 };
 
 type Point = (f64, f64);
+
+/// Semiancho de la lanza de un remolque en su frente, en fracciones del
+/// ancho del remolque: la V que va del frente al enganche, en planta y en
+/// su modelo 3D (`pesado::Part::Lanza`).
+pub(crate) const DRAWBAR_SPREAD: f64 = 0.23;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Role {
@@ -251,7 +257,7 @@ impl PlanView {
                     let front = next_pose.world_point(next.rear, 0.0);
                     let (c, s) = (next_pose.heading.cos(), next_pose.heading.sin());
                     if (pivot.0 - front.0) * c + (pivot.1 - front.1) * s > 1e-6 {
-                        let side = next.width * 0.23;
+                        let side = next.width * DRAWBAR_SPREAD;
                         out.push(PlanPath {
                             points: vec![
                                 next_pose.world_point(next.rear, side),

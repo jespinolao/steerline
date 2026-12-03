@@ -1,15 +1,15 @@
 # Automóvil con remolque casa rodante P/T 14,84 m (AASHTO): ficha de forma
-# del modelo 3D. Vehículo de diseño: el automóvil tiene la forma del sedán
-# de cuatro puertas de 4,68 m de REDEVU, a las medidas de su archivo; el
-# remolque casa rodante es una caja de frente redondeado sobre su tándem,
-# con sus ventanas y su bastidor. La lanza queda entre las dos unidades,
-# fuera de la envolvente de cada una, y el modelo no la dibuja. x en
-# fracciones del largo de cada unidad desde su frente, z de la altura y u
-# del semiancho; radios y retiros en metros.
-base = "redevu-auto-468"
+# del modelo 3D. Vehículo de diseño: el automóvil es una camioneta con la
+# forma de la Ford F-150 de cabina simple de la biblioteca (su ficha), a
+# las medidas de su archivo; el remolque casa rodante es una caja de
+# frente redondeado sobre su tándem, con sus ventanas, su bastidor y su
+# lanza en A hasta el enganche, a la altura del receptor de la camioneta.
+# x en fracciones del largo de cada unidad desde su frente, z de la altura
+# y u del semiancho; radios y retiros en metros.
+base = "ficha-pickup-ford-f150-xl-2024"
 vehicles = ["aashto-p-t"]
-style = "sedan"
-doors = 4
+style = "pickup"
+doors = 2
 
 [colors]
 paint = [182, 202, 186]
@@ -112,3 +112,11 @@ x = [0.985, 0.998]
 u = 0.85
 z = [0.14, 0.19]
 top = 0.20
+
+# Lanza en A hasta el enganche, a la altura del receptor de la camioneta
+# (0,43 m), con su travesaño sobre el frente de los largueros.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.01
+z = [0.131, 0.164]

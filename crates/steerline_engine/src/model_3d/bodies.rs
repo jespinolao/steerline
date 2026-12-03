@@ -146,7 +146,9 @@ impl Style {
             "ficha-suv-toyota-chr-2024" => Self::CoupeCrossover,
             "ficha-automovil-toyota-gt86-2017" => Self::Coupe,
             "ficha-automovil-toyota-corolla-touring-2023" => Self::Wagon,
-            "ficha-pickup-ford-f150-xl-2024" => Self::SingleCab,
+            // El automóvil del P/T y del P/B de AASHTO es una F-150 de
+            // cabina simple (su ficha de forma).
+            "ficha-pickup-ford-f150-xl-2024" | "aashto-p-t" | "aashto-p-b" => Self::SingleCab,
             // El automóvil de diseño de 5,79 m se modela como una Chevrolet
             // Suburban, y los turismos de diseño de Japón, de Corea y de
             // China, de 2,0 m de alto, como el Land Cruiser (sus fichas de

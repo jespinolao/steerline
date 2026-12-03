@@ -453,6 +453,42 @@ pub enum Part {
         u: f64,
         z: [f64; 2],
     },
+    /// Lanza en A de un remolque cuyo enganche queda delante de su frente
+    /// (voladizo delantero negativo): el acoplador sobre la bola del
+    /// enganche, con su cara delantera en él; dos perfiles de `web` (m) de
+    /// ancho con el canto exterior sobre la V de la planta
+    /// (`plan_view::DRAWBAR_SPREAD`), que siguen bajo la unidad hasta `x`,
+    /// donde un travesaño los une sobre el bastidor; de `z[0]` a `z[1]`, y
+    /// el gato de apoyo recogido sobre ellos.
+    Lanza {
+        #[serde(default)]
+        unit: usize,
+        #[serde(default = "chassis")]
+        color: Paint,
+        x: f64,
+        z: [f64; 2],
+        #[serde(default = "web")]
+        web: f64,
+    },
+    /// Parabrisas envolvente de un bote: un vidrio curvo en planta, del
+    /// centro, en `x[0]`, a sus extremos, en `x[1]` y a ±`u`, adonde llega de
+    /// lado (`plan_view::boat_windshield`), que sube de la cubierta, en
+    /// `z[0]`, a su borde, en `z[1]`, inclinado hacia dentro: el borde queda
+    /// retirado `rake[0]` (m) en el centro y `rake[1]` en los extremos. Su
+    /// marco, de `frame`, lleva un perfil al pie, otro en el borde y cinco
+    /// parantes.
+    Parabrisas {
+        #[serde(default)]
+        unit: usize,
+        #[serde(default = "glass")]
+        color: Paint,
+        #[serde(default = "metal")]
+        frame: Paint,
+        x: [f64; 2],
+        u: f64,
+        z: [f64; 2],
+        rake: [f64; 2],
+    },
     /// Defensa trasera contra el empotramiento: una barra en `x` (su cara
     /// trasera en x[1]), de `u` de semiancho, entre `z[0]` y `z[1]`, con sus
     /// soportes hasta `top`.
@@ -523,6 +559,10 @@ fn web() -> f64 {
     0.08
 }
 
+fn glass() -> Paint {
+    Paint::Glass
+}
+
 fn cargo() -> Paint {
     Paint::Cargo
 }
@@ -559,6 +599,8 @@ impl Part {
             | Part::Faldones { unit, .. }
             | Part::QuintaRueda { unit, .. }
             | Part::Patas { unit, .. }
+            | Part::Lanza { unit, .. }
+            | Part::Parabrisas { unit, .. }
             | Part::Defensa { unit, .. }
             | Part::Baranda { unit, .. }
             | Part::Tolva { unit, .. }
@@ -668,6 +710,27 @@ impl Heavy {
             let unit = p.unit();
             if unit > 8 {
                 return Err(format!("heavy.parts: unidad {unit} fuera de rango"));
+            }
+            if let Part::Lanza { x, z, web, .. } = p {
+                in_range("heavy.parts lanza.x", &[*x], 0.0, 1.0)?;
+                in_range("heavy.parts lanza.z", z, 0.0, 1.0)?;
+                ordered("heavy.parts lanza.z", *z)?;
+                if *web <= 0.0 {
+                    return Err("heavy.parts lanza.web: debe ser positivo".into());
+                }
+            }
+            if let Part::Parabrisas { x, u, z, rake, .. } = p {
+                in_range("heavy.parts parabrisas.x", x, 0.0, 1.0)?;
+                ordered("heavy.parts parabrisas.x", *x)?;
+                in_range("heavy.parts parabrisas.u", &[*u], 0.0, 1.0)?;
+                if *u <= 0.0 {
+                    return Err("heavy.parts parabrisas.u: debe ser positivo".into());
+                }
+                in_range("heavy.parts parabrisas.z", z, 0.0, 1.0)?;
+                ordered("heavy.parts parabrisas.z", *z)?;
+                if rake.iter().any(|r| !r.is_finite() || *r < 0.0) {
+                    return Err("heavy.parts parabrisas.rake: no puede ser negativo".into());
+                }
             }
         }
         Ok(())
