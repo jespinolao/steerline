@@ -70,7 +70,7 @@ commands =
     .action = 동작 <DRIVE>:
     .vehicle-id = 차량 ID <없음>:
 
-## "Steerline 명령" 대화상자(STLN COMANDOS): 각 명령이 하는 일을 한 줄로.
+## "Steerline 명령" 대화상자(STLN COMMANDS): 각 명령이 하는 일을 한 줄로.
 ## 명령은 플러그인이 붙이며 번역하지 않는다.
 
 help =
@@ -115,7 +115,7 @@ steerline =
     .rejected = 사용자 차량 거부: { $reason }
     .current-vehicle-missing = 현재 차량("{ $id }")을 찾을 수 없습니다.
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline에서 마칠 작업이 없습니다.
@@ -158,7 +158,7 @@ height =
     .declared = 사용자 입력
     .no-source = 출처 없음
 
-## STLN CONFIGURACION과 STLN ESTILO: 대화상자와 그 세 부분
+## STLN SETTINGS과 STLN STYLE: 대화상자와 그 세 부분
 
 settings =
     .title = Steerline 설정
@@ -198,7 +198,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = 도면의 횡방향미끄럼마찰계수 표가 더 새로운 Steerline으로 저장되었습니다.
 
-## STLN BIBLIOTECA: 차량 라이브러리 대화상자
+## STLN LIBRARY: 차량 라이브러리 대화상자
 
 library =
     .title = 차량 라이브러리 — 현재 차량 선택
@@ -462,7 +462,7 @@ rear-steering =
     .no-bogie = { $unit }번 유닛에는 조향할 수 있는 대차가 없습니다.
     .bogie-error = { $unit }번 유닛의 대차: { $error }.
 
-## STLN VOLANTE와 숫자 대화상자가 함께 쓰는 문장. 각 $what은 문장의
+## STLN STEERING와 숫자 대화상자가 함께 쓰는 문장. 각 $what은 문장의
 ## 주어: "회전반경", "최고 속도".
 
 steering =
@@ -482,7 +482,7 @@ steering =
     .friction-range = 횡방향미끄럼마찰계수({ $value })는 { $low }에서 { $high } 사이여야 합니다.
     .no-curve = 편경사({ $superelevation } %)와 횡방향미끄럼마찰계수({ $friction })의 합이 0 이하입니다.
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = 시뮬레이션
@@ -503,7 +503,7 @@ simulate =
     .miss-tolerance-not-a-number = 도달 허용오차는 숫자여야 합니다.
     .miss-tolerance-range = 도달 허용오차({ $value } m)는 { $low }에서 { $high } m 사이여야 합니다.
 
-## STLN PERFIL: 대화상자와 그것이 그리는 그래프
+## STLN PROFILE: 대화상자와 그것이 그리는 그래프
 
 profile =
     .title = 속도 프로파일
@@ -587,7 +587,7 @@ edit =
     .single-segment = { $path } 궤적에는 구간이 하나뿐입니다.
     .sheet-point = 제원표 삽입점 지정:
 
-## STLN: 주행. 대괄호 안은 현재 모드와 반경.
+## STLN DRIVE: 주행. 대괄호 안은 현재 모드와 반경.
 
 drive =
     .no-paths = 도면에 궤적이 없습니다.
@@ -629,7 +629,7 @@ geometry =
     .clicks-do-not-match = 궤적을 시뮬레이션하지 못했습니다: 클릭 지점이 그린 궤적과 맞지 않습니다.
     .not-simulated = 궤적을 시뮬레이션하지 못했습니다.
 
-## STLN FICHA: 그리는 표, "레이블: 값". 출처는 차량 데이터의 것으로 번역하지
+## STLN SHEET: 그리는 표, "레이블: 값". 출처는 차량 데이터의 것으로 번역하지
 ## 않는다. 한국어 인터페이스에서는 이 표를 영어로 그린다.
 
 stamp =
@@ -671,7 +671,7 @@ template =
     .bad-radius = 템플릿의 반경이 양수가 아닙니다
     .bad-length = 템플릿의 진입 또는 진출 길이가 0 m 이상의 숫자가 아닙니다
 
-## STLN PLANTILLA와 STLN ESQUINA: 대화상자
+## STLN TEMPLATE와 STLN CORNER: 대화상자
 
 template-dialog =
     .template-title = 회전 템플릿
@@ -786,7 +786,7 @@ store =
     .format-15 = 직사각형으로 된 유닛 차체 평면에는 형식 15 이상이 필요합니다
     .bad-profile = 속도 프로파일이 올바르지 않습니다: { $why }
 
-## STLN PROPIO: "차량 만들기" 대화상자
+## STLN CUSTOM: "차량 만들기" 대화상자
 
 # .suggested-name: 제안하는 이름. 기본 차량의 이름에 표시를 붙인 것.
 # .own-vehicle-of와 .copy-*: 사용자 차량 파일에 쓰는 출처. 제원표가 출처를 그리므로 한국어 인터페이스에서는 영어로 쓴다.

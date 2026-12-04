@@ -578,7 +578,7 @@ mod tests {
     }
 
     /// El estilo se elige en el cuadro de la tuerca: la cinta no tiene un
-    /// botón «Estilo», y `STLN ESTILO` escrito sigue valiendo.
+    /// botón «Estilo», y `STLN STYLE` escrito sigue valiendo.
     #[test]
     fn the_style_is_set_from_the_gear_and_has_no_button() {
         let ids = command_ids();

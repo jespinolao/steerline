@@ -504,13 +504,13 @@ impl SelectVehicleDialog {
         dialog
     }
 
-    /// Tras elegir, sigue el comando `then` (`STLN ELEGIR`).
+    /// Tras elegir, sigue el comando `then` (`STLN PICK`).
     pub fn then(mut self, then: &'static str) -> Self {
         self.then = then;
         self
     }
 
-    /// El cuadro de «Cambiar vehículo» (`STLN VEHICULO`), con su propio
+    /// El cuadro de «Cambiar vehículo» (`STLN VEHICLE`), con su propio
     /// título: lo elegido es el vehículo nuevo de una trayectoria, no el
     /// actual.
     pub fn changing(mut self) -> Self {

@@ -1,5 +1,5 @@
 //! La sección «Estilo» del cuadro «Configuración de Steerline»
-//! (`settings_command`, que abren la tuerca y `STLN ESTILO`): el color,
+//! (`settings_command`, que abren la tuerca y `STLN STYLE`): el color,
 //! el tipo de línea y el grosor de cada componente de las trayectorias, el
 //! relleno de la huella y las siluetas por distancia. Al aceptar el cuadro,
 //! un estilo nuevo se guarda en el dibujo y redibuja todas sus trayectorias
@@ -621,10 +621,10 @@ mod tests {
     ) {
         let step = c.on_dialog_response(DialogResponse::Submitted(values));
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
         let Some(Ok(Command::Finish(generation))) = parse(&line) else {
-            panic!("no es TERMINAR: {line}");
+            panic!("no es FINISH: {line}");
         };
         assert!(c.modal_dialog().is_none());
         apply(doc, mailbox.claim(generation, 0).unwrap()).unwrap();

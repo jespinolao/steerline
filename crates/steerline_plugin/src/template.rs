@@ -44,7 +44,7 @@ pub struct Template {
     /// Si se dibujan los rótulos. Los registros anteriores siempre los llevan.
     #[serde(default = "labelled")]
     pub labels: bool,
-    /// Giro en esquina (`STLN ESQUINA`): además de los radios, rotula el
+    /// Giro en esquina (`STLN CORNER`): además de los radios, rotula el
     /// ángulo, el radio del eje delantero, la rueda trasera interior y los
     /// largos de entrada y de salida.
     #[serde(default)]

@@ -5,7 +5,7 @@
 //! comandos de este módulo solo eligen (la trayectoria, un punto, una
 //! posición) sobre las trayectorias que `Catalog` leyó en `dispatch`, y
 //! dejan lo que hay que escribir como un `Change` en el buzón; `apply` lo
-//! escribe cuando llega `STLN TERMINAR <n>`.
+//! escribe cuando llega `STLN FINISH <n>`.
 use std::collections::HashMap;
 
 use codec::xdata::{ExtendedDataRecord, XDataValue};
@@ -307,7 +307,7 @@ pub enum Change {
         profile: crate::profile::Profile,
     },
     /// Lo que se aceptó en el cuadro «Configuración de Steerline»
-    /// (`STLN CONFIGURACION` y `STLN ESTILO`): las unidades de las
+    /// (`STLN SETTINGS` y `STLN STYLE`): las unidades de las
     /// trayectorias nuevas, la norma de la fricción lateral y el estilo del
     /// dibujo (`None`: como están). Se escribe solo lo que cambia: las
     /// unidades y la norma no redibujan nada (cada simulación y cada perfil
@@ -764,7 +764,7 @@ enum EditStage {
     Position,
 }
 
-/// `STLN EDITAR`: elegir una trayectoria, uno de sus puntos (el
+/// `STLN EDIT`: elegir una trayectoria, uno de sus puntos (el
 /// inicial o un clic) y su nueva posición. Los clics se guardan y los
 /// tramos se derivan de ellos: los clics siguientes conservan su posición y
 /// se resuelven de nuevo desde el punto movido. El punto inicial conserva
@@ -1032,7 +1032,7 @@ impl InteractiveCommand for EditNodes {
     }
 }
 
-/// Lo que espera `STLN VEHICULO`.
+/// Lo que espera `STLN VEHICLE`.
 enum Waiting {
     /// La biblioteca abierta, para elegir el vehículo nuevo.
     Library(Box<SelectVehicleDialog>),
@@ -1040,7 +1040,7 @@ enum Waiting {
     Path(Vehicle),
 }
 
-/// `STLN VEHICULO [id]`: rehacer una trayectoria con otro vehículo (en
+/// `STLN VEHICLE [id]`: rehacer una trayectoria con otro vehículo (en
 /// el registro queda una copia completa de sus medidas), por los mismos
 /// clics, que se resuelven de nuevo con el largo y el radio mínimo del
 /// vehículo nuevo. Sin `id` (el botón «Cambiar vehículo»), el vehículo se
@@ -1058,7 +1058,7 @@ pub struct ChangeVehicle {
 }
 
 impl ChangeVehicle {
-    /// Con `vehicle` ya elegido (`STLN VEHICULO <id>`): pide la
+    /// Con `vehicle` ya elegido (`STLN VEHICLE <id>`): pide la
     /// trayectoria.
     pub fn start<D: Doc + ?Sized>(
         doc: &mut D,
@@ -1082,7 +1082,7 @@ impl ChangeVehicle {
         })
     }
 
-    /// Con la biblioteca `library` abierta (`STLN VEHICULO`): el
+    /// Con la biblioteca `library` abierta (`STLN VEHICLE`): el
     /// vehículo que se elija en ella rehace la trayectoria seleccionada en
     /// `doc`, si hay una sola, o la que se elija después.
     pub fn choosing<D: Doc + ?Sized>(
@@ -1294,7 +1294,7 @@ pub fn no_trailer() -> String {
     tr!("edit", "no-trailer")
 }
 
-/// `STLN DESENGANCHAR`: rehacer la trayectoria elegida, de un vehículo
+/// `STLN UNCOUPLE`: rehacer la trayectoria elegida, de un vehículo
 /// articulado, con la unidad delantera sola (`Vehicle::without_trailers`).
 /// Los clics se resuelven de nuevo con la misma unidad delantera, así que los
 /// tramos quedan igual; solo desaparecen los remolques de la huella.
@@ -1458,7 +1458,7 @@ impl InteractiveCommand for ToggleModel {
     }
 }
 
-/// `STLN BORRAR`: quitar la trayectoria elegida, entidades y registro.
+/// `STLN DELETE`: quitar la trayectoria elegida, entidades y registro.
 pub struct Delete {
     catalog: Catalog,
     note: Option<String>,
@@ -1505,9 +1505,9 @@ impl InteractiveCommand for Delete {
     }
 }
 
-/// `STLN QUITAR`: quitar el último tramo de la trayectoria elegida y
+/// `STLN REMOVE`: quitar el último tramo de la trayectoria elegida y
 /// rehacerla con los tramos que quedan. Una trayectoria de un solo tramo no
-/// se acorta: se borra con `STLN BORRAR`.
+/// se acorta: se borra con `STLN DELETE`.
 pub struct RemoveLast {
     catalog: Catalog,
     note: Option<String>,
@@ -1562,7 +1562,7 @@ impl InteractiveCommand for RemoveLast {
     }
 }
 
-/// `STLN FICHA`: elegir una trayectoria y el punto donde va la ficha de
+/// `STLN SHEET`: elegir una trayectoria y el punto donde va la ficha de
 /// su vehículo (esquina inferior izquierda). Una trayectoria tiene una sola
 /// ficha: pedirla de nuevo la mueve.
 pub struct PlaceStamp {
@@ -1752,8 +1752,8 @@ mod tests {
     }
 
     /// Un vehículo guardado que no es válido se explica con los nombres en
-    /// castellano al leer las trayectorias del dibujo (lo que hacen EDITAR,
-    /// CONTINUAR, VEHICULO y BORRAR), no con los campos internos.
+    /// castellano al leer las trayectorias del dibujo (lo que hacen EDIT,
+    /// CONTINUE, VEHICLE y DELETE), no con los campos internos.
     #[test]
     fn an_invalid_stored_vehicle_is_named_in_spanish() {
         let mut doc = FakeDoc::with_insunits(6);
@@ -1845,7 +1845,7 @@ mod tests {
     }
 
     /// Escribe lo que dejó en el buzón el comando que devolvió `step`, como
-    /// hace el complemento al recibir `STLN TERMINAR <n>`.
+    /// hace el complemento al recibir `STLN FINISH <n>`.
     fn finish(
         step: CommandStep,
         mailbox: &Mailbox<Change>,
@@ -1854,7 +1854,7 @@ mod tests {
         let CommandStep::Dispatch(script) = step else {
             panic!("se esperaba Dispatch: {step:?}");
         };
-        // OCS corre el guion línea por línea; la primera es TERMINAR.
+        // OCS corre el guion línea por línea; la primera es FINISH.
         let line = script.lines().next().unwrap_or_default();
         let Some(Ok(Command::Finish(generation))) = parse(line) else {
             panic!("«{line}» no es FINISH");
@@ -2726,7 +2726,7 @@ mod tests {
             && corner.1 <= at.1 + 0.5 * scale
     }
 
-    /// Runs `STLN FICHA` on `t`: picks an entity, then the point `at`.
+    /// Runs `STLN SHEET` on `t`: picks an entity, then the point `at`.
     fn place_stamp(
         doc: &mut FakeDoc,
         mailbox: &Mailbox<Change>,
@@ -3987,7 +3987,7 @@ mod tests {
         t
     }
 
-    /// `EDITAR` de dos clics Libre nuevos con el bus de 12 m: el clic 2 llevado
+    /// `EDIT` de dos clics Libre nuevos con el bus de 12 m: el clic 2 llevado
     /// a (20; 0), que desde el arco tangente hasta el clic 1 (12; −1,5) queda
     /// dentro del círculo de giro, pero que el bus alcanza girando el volante
     /// detenido en el clic 1. La vista previa no lo marca en rojo y el cambio
@@ -4048,7 +4048,7 @@ mod tests {
         ));
     }
 
-    /// La vista previa de `EDITAR` dibuja lo que dará el clic, también cuando
+    /// La vista previa de `EDIT` dibuja lo que dará el clic, también cuando
     /// mover un punto deja un clic posterior sin alcanzar: el recorrido de la
     /// trayectoria que resulta, con los clics que quedan.
     #[test]
@@ -4242,7 +4242,7 @@ mod tests {
 
     /// Un paso `Follow` se resuelve como el Libre geométrico: con un vehículo
     /// de radio mínimo mayor, un punto del rastro puede quedar dentro de su
-    /// círculo de giro. `VEHICULO` lo quita y el clic del usuario se acorta,
+    /// círculo de giro. `VEHICLE` lo quita y el clic del usuario se acorta,
     /// con su nodo.
     #[test]
     fn a_bigger_vehicle_drops_a_trail_point_inside_its_turning_circle() {
@@ -4393,7 +4393,7 @@ mod tests {
 
     /// Uncoupling a template keeps its turn where it was: the entry and exit
     /// straights keep the metres they had with the whole vehicle, so the steps
-    /// are the same. VEHICULO still makes them follow the new vehicle.
+    /// are the same. VEHICLE still makes them follow the new vehicle.
     #[test]
     fn uncoupling_a_template_keeps_the_turn_in_place() {
         let mut doc = FakeDoc::with_insunits(6);

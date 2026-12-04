@@ -1,11 +1,11 @@
-//! `STLN PROPIO`: un vehículo propio a partir de uno de la biblioteca.
+//! `STLN CUSTOM`: un vehículo propio a partir de uno de la biblioteca.
 //!
 //! Un cuadro de diálogo muestra el vehículo de base con una casilla por cada
 //! medida (en metros; el ángulo, en grados) y pide el id y el nombre del
 //! vehículo nuevo. Al aceptar se valida, se guarda en la carpeta del usuario y
 //! se hace vehículo actual. Un paso de un comando interactivo no tiene el
 //! dibujo ni el estado del complemento, así que esto último se pide con
-//! `STLN BIBLIOTECA <id>`; guardar el archivo no necesita el dibujo.
+//! `STLN LIBRARY <id>`; guardar el archivo no necesita el dibujo.
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
@@ -822,7 +822,7 @@ pub fn read_response(
     Ok(draft)
 }
 
-/// `STLN PROPIO [id base]`.
+/// `STLN CUSTOM [id base]`.
 pub struct CustomVehicle {
     base: Vehicle,
     /// Ids que ya existen; un id nuevo no puede repetirlos.

@@ -2,7 +2,7 @@
 //!
 //! Un paso de un comando interactivo no tiene el dibujo a mano. Al terminar,
 //! el comando deja en el buzón lo que hay que escribir y devuelve la línea
-//! `STLN TERMINAR <n>`; OCS la ejecuta al cerrar el comando y
+//! `STLN FINISH <n>`; OCS la ejecuta al cerrar el comando y
 //! `dispatch`, ya con el dibujo, retira el trabajo y lo escribe.
 //!
 //! Cada comando de Steerline que empieza vacía el buzón y abre una
@@ -84,10 +84,10 @@ impl<W> Clone for Ticket<W> {
     }
 }
 
-/// Por qué `STLN TERMINAR <n>` no escribe nada.
+/// Por qué `STLN FINISH <n>` no escribe nada.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Refusal {
-    /// No hay nada pendiente: TERMINAR escrito a mano o ya retirado.
+    /// No hay nada pendiente: FINISH escrito a mano o ya retirado.
     Nothing,
     /// Otro comando de Steerline empezó antes de que OCS pidiera escribirlo.
     Superseded,

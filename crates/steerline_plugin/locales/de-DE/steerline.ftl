@@ -67,7 +67,7 @@ commands =
     .action = Aktion <DRIVE>:
     .vehicle-id = Fahrzeug-ID <keine>:
 
-## Das Dialogfeld „Steerline-Befehle“ (STLN COMANDOS): was jeder Befehl tut,
+## Das Dialogfeld „Steerline-Befehle“ (STLN COMMANDS): was jeder Befehl tut,
 ## in einer Zeile. Das Plugin setzt den Befehl unübersetzt davor.
 
 help =
@@ -112,7 +112,7 @@ steerline =
     .rejected = Eigenes Fahrzeug abgelehnt: { $reason }
     .current-vehicle-missing = Das aktuelle Fahrzeug „{ $id }“ wurde nicht gefunden.
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline hat nichts abzuschließen.
@@ -156,7 +156,7 @@ height =
     .declared = angegeben
     .no-source = ohne Quelle
 
-## STLN CONFIGURACION und STLN ESTILO: das Dialogfeld mit seinen drei
+## STLN SETTINGS und STLN STYLE: das Dialogfeld mit seinen drei
 ## Abschnitten
 
 settings =
@@ -198,7 +198,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = Die Tabelle der Seitenreibungsbeiwerte in der Zeichnung wurde von einem neueren Steerline gespeichert.
 
-## STLN BIBLIOTECA: das Dialogfeld der Fahrzeugbibliothek
+## STLN LIBRARY: das Dialogfeld der Fahrzeugbibliothek
 
 library =
     .title = Fahrzeugbibliothek — Aktuelles Fahrzeug wählen
@@ -464,7 +464,7 @@ rear-steering =
     .no-bogie = Teilfahrzeug { $unit } hat kein gelenktes Achsaggregat.
     .bogie-error = Achsaggregat von Teilfahrzeug { $unit }: { $error }.
 
-## STLN VOLANTE und was die Zahlen-Dialogfelder gemeinsam haben. Jedes $what
+## STLN STEERING und was die Zahlen-Dialogfelder gemeinsam haben. Jedes $what
 ## ist das Subjekt des Satzes: „Der Kurvenradius“, „Die Höchstgeschwindigkeit“.
 
 steering =
@@ -484,7 +484,7 @@ steering =
     .friction-range = Der Seitenreibungsbeiwert ({ $value }) muss zwischen { $low } und { $high } liegen.
     .no-curve = Querneigung ({ $superelevation } %) und Seitenreibungsbeiwert ({ $friction }) ergeben zusammen null oder weniger.
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = Simulieren
@@ -505,7 +505,7 @@ simulate =
     .miss-tolerance-not-a-number = Die Zieltoleranz muss eine Zahl sein.
     .miss-tolerance-range = Die Zieltoleranz ({ $value } m) muss zwischen { $low } und { $high } m liegen.
 
-## STLN PERFIL: das Dialogfeld und das Diagramm, das es zeichnet
+## STLN PROFILE: das Dialogfeld und das Diagramm, das es zeichnet
 
 profile =
     .title = Geschwindigkeitsprofil
@@ -590,7 +590,7 @@ edit =
     .single-segment = Die Schleppkurve { $path } hat nur einen Abschnitt.
     .sheet-point = Punkt des Datenblatts:
 
-## STLN: fahren. In eckigen Klammern der aktuelle Modus und Radius.
+## STLN DRIVE: fahren. In eckigen Klammern der aktuelle Modus und Radius.
 
 drive =
     .no-paths = Die Zeichnung enthält keine Schleppkurven.
@@ -632,7 +632,7 @@ geometry =
     .clicks-do-not-match = Die Schleppkurve konnte nicht simuliert werden: Die Klicks passen nicht zum gezeichneten Verlauf.
     .not-simulated = Die Schleppkurve konnte nicht simuliert werden.
 
-## STLN FICHA: die gezeichnete Tabelle, „Beschriftung: Wert“. Die Quelle ist
+## STLN SHEET: die gezeichnete Tabelle, „Beschriftung: Wert“. Die Quelle ist
 ## die der Fahrzeugdaten, unübersetzt.
 
 stamp =
@@ -675,7 +675,7 @@ template =
     .bad-radius = der Radius ihrer Schablone ist keine positive Zahl
     .bad-length = eine Ein- oder Ausfahrtslänge ihrer Schablone ist keine Zahl von 0 m oder mehr
 
-## STLN PLANTILLA und STLN ESQUINA: die Dialogfelder
+## STLN TEMPLATE und STLN CORNER: die Dialogfelder
 
 template-dialog =
     .template-title = Schleppkurvenschablone
@@ -791,7 +791,7 @@ store =
     .format-15 = der Grundriss aus Rechtecken eines Teilfahrzeugs erfordert Format 15 oder neuer
     .bad-profile = ihr Geschwindigkeitsprofil ist ungültig: { $why }
 
-## STLN PROPIO: das Dialogfeld „Fahrzeug erstellen“
+## STLN CUSTOM: das Dialogfeld „Fahrzeug erstellen“
 
 # .suggested-name: der vorgeschlagene Name, der des Basisfahrzeugs mit der Markierung dahinter.
 # .own-vehicle-of und .copy-*: was in die Datei des eigenen Fahrzeugs geschrieben wird, seine Quelle.

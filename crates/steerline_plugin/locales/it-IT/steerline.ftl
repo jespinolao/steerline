@@ -72,7 +72,7 @@ commands =
     .action = Azione <DRIVE>:
     .vehicle-id = Id del veicolo <nessuno>:
 
-## La finestra «Comandi di Steerline» (STLN COMANDOS): cosa fa ogni comando,
+## La finestra «Comandi di Steerline» (STLN COMMANDS): cosa fa ogni comando,
 ## in una riga. Il comando lo aggiunge il plugin, senza tradurlo.
 
 help =
@@ -117,7 +117,7 @@ steerline =
     .rejected = Veicolo personalizzato rifiutato: { $reason }
     .current-vehicle-missing = Il veicolo corrente «{ $id }» non è stato trovato.
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline non ha nulla da terminare.
@@ -161,7 +161,7 @@ height =
     .declared = dichiarata
     .no-source = senza fonte
 
-## STLN CONFIGURACION e STLN ESTILO: la finestra, con le sue tre sezioni
+## STLN SETTINGS e STLN STYLE: la finestra, con le sue tre sezioni
 
 settings =
     .title = Impostazioni di Steerline
@@ -202,7 +202,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = La tabella dell'aderenza trasversale del disegno è stata salvata da uno Steerline più recente.
 
-## STLN BIBLIOTECA: la finestra della libreria dei veicoli
+## STLN LIBRARY: la finestra della libreria dei veicoli
 
 library =
     .title = Libreria dei veicoli — Scelta del veicolo corrente
@@ -467,7 +467,7 @@ rear-steering =
     .no-bogie = L'elemento { $unit } non ha un carrello sterzante.
     .bogie-error = Carrello dell'elemento { $unit }: { $error }.
 
-## STLN VOLANTE e ciò che condividono le finestre dei numeri. Ogni $what è il
+## STLN STEERING e ciò che condividono le finestre dei numeri. Ogni $what è il
 ## soggetto della frase: «Il raggio di volta», «La velocità massima».
 
 steering =
@@ -487,7 +487,7 @@ steering =
     .friction-range = L'aderenza trasversale ({ $value }) deve essere compresa tra { $low } e { $high }.
     .no-curve = La pendenza trasversale ({ $superelevation } %) e l'aderenza ({ $friction }) hanno somma nulla o negativa.
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = Simula
@@ -508,7 +508,7 @@ simulate =
     .miss-tolerance-not-a-number = La tolleranza di raggiungimento deve essere un numero.
     .miss-tolerance-range = La tolleranza di raggiungimento ({ $value } m) deve essere compresa tra { $low } e { $high } m.
 
-## STLN PERFIL: la finestra e il grafico che disegna
+## STLN PROFILE: la finestra e il grafico che disegna
 
 profile =
     .title = Profilo di velocità
@@ -592,7 +592,7 @@ edit =
     .single-segment = La traiettoria { $path } ha un solo tratto.
     .sheet-point = Punto della scheda tecnica:
 
-## STLN: guidare. Tra parentesi quadre, la modalità e il raggio in vigore.
+## STLN DRIVE: guidare. Tra parentesi quadre, la modalità e il raggio in vigore.
 
 drive =
     .no-paths = Il disegno non ha traiettorie.
@@ -634,7 +634,7 @@ geometry =
     .clicks-do-not-match = Non è stato possibile simulare la traiettoria: i suoi clic non coincidono con il percorso disegnato.
     .not-simulated = Non è stato possibile simulare la traiettoria.
 
-## STLN FICHA: la tabella che disegna, «Etichetta: valore». La fonte è
+## STLN SHEET: la tabella che disegna, «Etichetta: valore». La fonte è
 ## quella dei dati del veicolo, non tradotta.
 
 stamp =
@@ -677,7 +677,7 @@ template =
     .bad-radius = il raggio della sua svolta non è un numero positivo
     .bad-length = una lunghezza di entrata o di uscita della sua svolta non è un numero pari o superiore a 0 m
 
-## STLN PLANTILLA e STLN ESQUINA: le finestre
+## STLN TEMPLATE e STLN CORNER: le finestre
 
 template-dialog =
     .template-title = Svolta tipo
@@ -793,7 +793,7 @@ store =
     .format-15 = la pianta a rettangoli di un elemento richiede il formato 15 o successivo
     .bad-profile = il suo profilo di velocità non è valido: { $why }
 
-## STLN PROPIO: la finestra «Crea veicolo»
+## STLN CUSTOM: la finestra «Crea veicolo»
 
 # .suggested-name: il nome proposto, quello del veicolo di base seguito dal segno.
 # .own-vehicle-of e .copy-*: ciò che si scrive nel file del veicolo personalizzato, la sua fonte.

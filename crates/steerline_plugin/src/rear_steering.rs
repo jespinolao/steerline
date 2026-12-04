@@ -89,7 +89,7 @@ pub fn configured(vehicles: &[Vehicle], selection: &str) -> Result<Vehicle, Stri
     Ok(vehicle)
 }
 
-/// Token único para el comando BIBLIOTECA y el archivo de selección entre sesiones.
+/// Token único para el comando LIBRARY y el archivo de selección entre sesiones.
 pub fn selection(vehicle: &Vehicle) -> String {
     let mut token = vehicle.id.clone();
     for (i, unit) in vehicle.units.iter().enumerate() {

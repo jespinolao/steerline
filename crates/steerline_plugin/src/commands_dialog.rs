@@ -1,14 +1,14 @@
-//! `STLN COMANDOS` (el botón «Comandos», junto a la tuerca): el cuadro
+//! `STLN COMMANDS` (el botón «Comandos», junto a la tuerca): el cuadro
 //! «Comandos de Steerline», con la lista de los comandos que se escriben y lo
 //! que hace cada uno (`commands::help`), solo para leerla. No abre el buzón
 //! ni escribe en el dibujo. Pulsado en medio de una conducción, que OCS deja
 //! guardada para atender el botón, al cerrarse la retoma como el cuadro
-//! Volante, con `STLN RETOMAR`.
+//! Volante, con `STLN RESUME`.
 
 use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogResponse, TextStyle, VerticalAlign};
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
 
-/// `STLN COMANDOS`.
+/// `STLN COMMANDS`.
 #[derive(Default)]
 pub struct CommandsDialog {
     /// Hay una conducción guardada que retomar al cerrar el cuadro.
@@ -198,7 +198,7 @@ mod tests {
     }
 
     /// Con una conducción guardada que retomar, el cuadro la retoma al
-    /// cerrarse, con su botón o con Escape, como Volante: con `STLN RETOMAR`.
+    /// cerrarse, con su botón o con Escape, como Volante: con `STLN RESUME`.
     #[test]
     fn closing_resumes_a_kept_drive_with_retomar() {
         for response in [

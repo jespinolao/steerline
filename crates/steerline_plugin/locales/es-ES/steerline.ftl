@@ -60,7 +60,7 @@ commands =
     .action = Acción <DRIVE>:
     .vehicle-id = Id del vehículo <ninguno>:
 
-## El cuadro «Comandos de Steerline» (STLN COMANDOS): lo que hace cada
+## El cuadro «Comandos de Steerline» (STLN COMMANDS): lo que hace cada
 ## comando, en una línea. El comando lo pone el complemento, sin traducir.
 
 help =
@@ -105,7 +105,7 @@ steerline =
     .rejected = Vehículo propio rechazado: { $reason }
     .current-vehicle-missing = No se encuentra el vehículo actual «{ $id }».
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = No hay nada de Steerline por terminar.
@@ -148,7 +148,7 @@ height =
     .declared = declarada
     .no-source = sin fuente
 
-## STLN CONFIGURACION y STLN ESTILO: el cuadro, con sus tres
+## STLN SETTINGS y STLN STYLE: el cuadro, con sus tres
 ## secciones
 
 settings =
@@ -190,7 +190,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
-## STLN BIBLIOTECA: el cuadro de la biblioteca de vehículos
+## STLN LIBRARY: el cuadro de la biblioteca de vehículos
 
 library =
     .title = Biblioteca de vehículos — Seleccionar vehículo actual
@@ -295,7 +295,7 @@ rear-steering =
     .no-bogie = La unidad { $unit } no tiene un bogie direccional.
     .bogie-error = Bogie de la unidad { $unit }: { $error }.
 
-## STLN VOLANTE y lo que comparten los cuadros de números. Cada $what
+## STLN STEERING y lo que comparten los cuadros de números. Cada $what
 ## es el sujeto de la oración: «El radio de giro», «La velocidad máxima».
 
 steering =
@@ -315,7 +315,7 @@ steering =
     .friction-range = La fricción lateral ({ $value }) debe estar entre { $low } y { $high }.
     .no-curve = El peralte ({ $superelevation } %) y la fricción ({ $friction }) suman cero o menos.
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = Simular
@@ -336,7 +336,7 @@ simulate =
     .miss-tolerance-not-a-number = El margen de alcance debe ser un número.
     .miss-tolerance-range = El margen de alcance ({ $value } m) debe estar entre { $low } y { $high } m.
 
-## STLN PERFIL: el cuadro y el gráfico que se dibuja
+## STLN PROFILE: el cuadro y el gráfico que se dibuja
 
 profile =
     .title = Perfil de velocidad
@@ -420,7 +420,7 @@ edit =
     .single-segment = La trayectoria { $path } tiene un solo tramo.
     .sheet-point = Punto de la ficha:
 
-## STLN: conducir. Entre corchetes, el modo y el radio vigentes.
+## STLN DRIVE: conducir. Entre corchetes, el modo y el radio vigentes.
 
 drive =
     .no-paths = El dibujo no tiene trayectorias.
@@ -462,7 +462,7 @@ geometry =
     .clicks-do-not-match = No se pudo simular la trayectoria: sus clics no coinciden con el recorrido dibujado.
     .not-simulated = No se pudo simular la trayectoria.
 
-## STLN FICHA: la tabla que se dibuja, «Rótulo: valor». La fuente es la
+## STLN SHEET: la tabla que se dibuja, «Rótulo: valor». La fuente es la
 ## de los datos del vehículo, sin traducir.
 
 stamp =
@@ -505,7 +505,7 @@ template =
     .bad-radius = el radio de su plantilla no es un número positivo
     .bad-length = un largo de entrada o de salida de su plantilla no es un número de 0 m o más
 
-## STLN PLANTILLA y STLN ESQUINA: los cuadros
+## STLN TEMPLATE y STLN CORNER: los cuadros
 
 template-dialog =
     .template-title = Plantilla de giro
@@ -621,7 +621,7 @@ store =
     .format-15 = la planta de rectángulos de una unidad requiere el formato 15 o posterior
     .bad-profile = su perfil de velocidad no es válido: { $why }
 
-## STLN PROPIO: el cuadro «Crear vehículo»
+## STLN CUSTOM: el cuadro «Crear vehículo»
 
 # .suggested-name: el nombre que se sugiere, el del vehículo de base y, detrás, la marca.
 # .own-vehicle-of y .copy-*: lo que queda escrito en el archivo del vehículo propio, su fuente.

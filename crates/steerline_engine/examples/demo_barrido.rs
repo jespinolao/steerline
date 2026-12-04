@@ -1,5 +1,5 @@
 //! Herramienta de desarrollo (no va en el complemento): conduce un vehículo
-//! de la biblioteca con clics, como `STLN`, y escribe en JSON lo que
+//! de la biblioteca con clics, como `STLN DRIVE`, y escribe en JSON lo que
 //! calcula el motor a lo largo del recorrido, para las animaciones de
 //! demostración (`tools/render_barrido_2d.py` y `tools/render_barrido_3d.py`).
 //!
@@ -8,7 +8,7 @@
 //! ```
 //!
 //! - `ID`: un vehículo de la biblioteca incluida.
-//! - `INICIO` y `DIRECCION`: como en `STLN`, el punto inicial del centro
+//! - `INICIO` y `DIRECCION`: como en `STLN DRIVE`, el punto inicial del centro
 //!   del eje delantero y un punto en la dirección inicial, `x,y` en metros.
 //! - Cada `PUNTO` es un clic, en el modo que dice su prefijo, y se resuelve
 //!   como al conducir: desde donde quedó el vehículo, con la dirección que

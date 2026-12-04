@@ -1,11 +1,11 @@
-//! `STLN CONFIGURACION` (la tuerca al final de la cinta) y `STLN ESTILO`: el
+//! `STLN SETTINGS` (la tuerca al final de la cinta) y `STLN STYLE`: el
 //! cuadro «Configuración de Steerline», con tres secciones: las unidades del
 //! dibujo de las trayectorias nuevas, la norma de la fricción lateral
 //! (`crate::standard`) y el estilo de las trayectorias
 //! (`style_command::StyleSection`). La lista de los comandos tiene su propio
 //! cuadro (`commands_dialog`). Al aceptarlo, la sección cuyas
 //! casillas cambiaron se guarda en el dibujo, en un solo paso de deshacer
-//! (lo escribe `STLN TERMINAR <n>`, como los demás comandos): las
+//! (lo escribe `STLN FINISH <n>`, como los demás comandos): las
 //! unidades y la norma, sin redibujar nada (`INSUNITS` no cambia, y cada
 //! simulación y cada perfil guardan su norma), y el estilo, que redibuja
 //! todas las trayectorias. Una vez guardada, la norma elegida queda además
@@ -39,7 +39,7 @@ pub const UNITS: &str = "units";
 /// La lista de las normas en el cuadro.
 pub const STANDARD: &str = "standard";
 
-/// `STLN CONFIGURACION` y `STLN ESTILO`.
+/// `STLN SETTINGS` y `STLN STYLE`.
 pub struct SettingsCommand {
     /// La opción de las unidades que muestra el cuadro.
     selected: Choice,
@@ -404,7 +404,7 @@ mod tests {
     }
 
     /// Acepta el cuadro con `values` y escribe lo que deja, como `STLN
-    /// TERMINAR <n>`. Sin cambios, el comando termina sin dejar nada.
+    /// FINISH <n>`. Sin cambios, el comando termina sin dejar nada.
     fn submit(
         c: &mut SettingsCommand,
         mailbox: &Mailbox<Change>,
@@ -419,10 +419,10 @@ mod tests {
                 assert!(mailbox.is_empty());
                 return Ok(());
             }
-            other => panic!("se esperaba TERMINAR o el final: {other:?}"),
+            other => panic!("se esperaba FINISH o el final: {other:?}"),
         };
         let Some(Ok(Command::Finish(generation))) = parse(&line) else {
-            panic!("no es TERMINAR: {line}");
+            panic!("no es FINISH: {line}");
         };
         apply(doc, mailbox.claim(generation, 0).unwrap()).map(|_| ())
     }
@@ -657,7 +657,7 @@ mod tests {
         assert_eq!(headings(&def), ["Units", "Standard", "Style"]);
     }
 
-    /// `STLN ESTILO` se sigue escribiendo; abre el cuadro de la tuerca
+    /// `STLN STYLE` se sigue escribiendo; abre el cuadro de la tuerca
     /// (`Steerline::dispatch`), que tiene el estilo.
     #[test]
     fn estilo_still_parses_and_the_gear_dialog_has_the_style() {
@@ -707,7 +707,7 @@ mod tests {
         accept(&mut c, &mailbox, &mut doc, 0).unwrap();
     }
 
-    /// Aceptado sin cambios, el cuadro termina sin `STLN TERMINAR`: no
+    /// Aceptado sin cambios, el cuadro termina sin `STLN FINISH`: no
     /// deja nada en el buzón ni abre una generación nueva, así que lo que el
     /// comando anterior dejó vigente (una conducción guardada) sigue así.
     #[test]
@@ -954,7 +954,7 @@ mod tests {
         }
     }
 
-    /// Cambiar solo el estilo (como desde `STLN ESTILO`) no toca un
+    /// Cambiar solo el estilo (como desde `STLN STYLE`) no toca un
     /// registro de unidades que no se lee.
     #[test]
     fn changing_only_the_style_leaves_the_units_record_as_it_is() {

@@ -68,19 +68,19 @@ fn manifest() -> &'static PluginManifest {
     })
 }
 
-/// Respuesta a `STLN LIBRE`, `RECTO`, `ARCO`, `ATRAS` o `RETOMAR` sin una
+/// Respuesta a `STLN FREE`, `STRAIGHT`, `ARC`, `REVERSE` o `RESUME` sin una
 /// conducción que retomar.
 fn no_drive() -> String {
     tr!("steerline", "no-drive")
 }
 
-/// Respuesta a `STLN LIBRE`, `RECTO`, `ARCO` o `RETOMAR` cuando la conducción
+/// Respuesta a `STLN FREE`, `STRAIGHT`, `ARC` o `RESUME` cuando la conducción
 /// guardada empezó en otro dibujo que ya no está en la pestaña.
 fn other_drawing() -> String {
     tr!("steerline", "other-drawing")
 }
 
-/// Lo que `STLN LIBRE`, `RECTO`, `ARCO` o `RETOMAR` encuentran guardado.
+/// Lo que `STLN FREE`, `STRAIGHT`, `ARC` o `RESUME` encuentran guardado.
 enum Parked {
     /// Una conducción que se puede retomar aquí.
     Here(Box<Drive>),
@@ -119,14 +119,14 @@ impl<C> Begin<C> {
 }
 
 pub struct Steerline {
-    /// Id del vehículo actual, el que conduce `STLN`.
+    /// Id del vehículo actual, el que conduce `STLN DRIVE`.
     vehicle: Mutex<String>,
     /// Ajustes del volante de los clics en modo libre.
     free: Arc<Mutex<FreeSteer>>,
-    /// Lo que dejó el último comando interactivo y espera `STLN TERMINAR <n>`.
+    /// Lo que dejó el último comando interactivo y espera `STLN FINISH <n>`.
     pending: Mailbox<Change>,
-    /// La conducción en curso, para que `STLN LIBRE`, `RECTO`, `ARCO` y
-    /// el cuadro `VOLANTE` la retomen.
+    /// La conducción en curso, para que `STLN FREE`, `STRAIGHT`, `ARC` y
+    /// el cuadro `STEERING` la retomen.
     live: Live,
     /// Los últimos ajustes aceptados en el cuadro «Simular», con que se
     /// abre el siguiente.
@@ -434,7 +434,7 @@ impl Steerline {
         Ok(Begin::Ready(drive))
     }
 
-    /// `STLN CONTINUAR`: sigue una trayectoria dibujada.
+    /// `STLN CONTINUE`: sigue una trayectoria dibujada.
     fn resume(&self, host: &mut dyn HostApi, how: Resume) {
         let ticket = self.pending.open(host.tab_id());
         match Drive::resume_as(host, how, self.free(), ticket) {
@@ -443,8 +443,8 @@ impl Steerline {
         }
     }
 
-    /// La conducción guardada, si `STLN LIBRE`, `RECTO`, `ARCO` o
-    /// `RETOMAR` pueden retomarla en el dibujo `here` de la pestaña `tab`. La
+    /// La conducción guardada, si `STLN FREE`, `STRAIGHT`, `ARC` o
+    /// `RESUME` pueden retomarla en el dibujo `here` de la pestaña `tab`. La
     /// de otra pestaña queda guardada.
     fn take_parked(&self, tab: u64, here: &DrawingId) -> Parked {
         let mut slot = self.live.lock().unwrap_or_else(|e| e.into_inner());
@@ -488,7 +488,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN LIBRE` / `RECTO` / `ARCO` (con `Some(modo)`) y `RETOMAR`
+    /// `STLN FREE` / `STRAIGHT` / `ARC` (con `Some(modo)`) y `RESUME`
     /// (con `None`, el modo que tenía): OCS ya soltó la conducción para pasar
     /// el comando; se retoma donde iba.
     fn switch_mode(&self, host: &mut dyn HostApi, mode: Option<Mode>) {
@@ -498,7 +498,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN ATRAS`: como los botones de modo, retoma la conducción
+    /// `STLN REVERSE`: como los botones de modo, retoma la conducción
     /// guardada, con el sentido de marcha cambiado y el mismo modo.
     fn toggle_reverse(&self, host: &mut dyn HostApi) {
         let tab = host.tab_id();
@@ -507,7 +507,7 @@ impl Steerline {
         }
     }
 
-    /// El radio mínimo (m) de la conducción guardada que `RETOMAR` podría
+    /// El radio mínimo (m) de la conducción guardada que `RESUME` podría
     /// retomar en el dibujo `here` de la pestaña `tab`, sin sacarla.
     fn parked_min_radius(&self, tab: u64, here: &DrawingId) -> Option<f64> {
         let slot = self.live.lock().unwrap_or_else(|e| e.into_inner());
@@ -515,7 +515,7 @@ impl Steerline {
         (drive.resumable_in(tab) && drive.belongs_to(here)).then(|| drive.min_radius())
     }
 
-    /// `STLN VOLANTE`: el cuadro con los ajustes vigentes. Con una
+    /// `STLN STEERING`: el cuadro con los ajustes vigentes. Con una
     /// conducción guardada que retomar, su mínimo es el del vehículo de ella
     /// y al cerrarse la retoma; si no, el del vehículo actual.
     fn steering_command<D: Doc + ?Sized>(
@@ -559,7 +559,7 @@ impl Steerline {
         *self.live.lock().unwrap_or_else(|e| e.into_inner()) = None;
     }
 
-    /// `STLN EDITAR`: mueve un punto de una trayectoria dibujada.
+    /// `STLN EDIT`: mueve un punto de una trayectoria dibujada.
     fn edit(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
         match EditNodes::start(host, ticket) {
@@ -568,7 +568,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN VEHICULO [id]`: rehace una trayectoria con el vehículo `id`
+    /// `STLN VEHICLE [id]`: rehace una trayectoria con el vehículo `id`
     /// o, sin él (el botón «Cambiar vehículo»), con el que se elija en la
     /// biblioteca. El vehículo actual no cambia.
     fn change_vehicle(&self, host: &mut dyn HostApi, id: Option<&str>) {
@@ -579,8 +579,8 @@ impl Steerline {
         }
     }
 
-    /// El comando de `STLN VEHICULO [id]` en `doc` (pestaña `tab`). Sin
-    /// `id`, la biblioteca se abre como la de `STLN BIBLIOTECA`, aunque
+    /// El comando de `STLN VEHICLE [id]` en `doc` (pestaña `tab`). Sin
+    /// `id`, la biblioteca se abre como la de `STLN LIBRARY`, aunque
     /// el vehículo actual ya no esté: no hace falta para cambiar el de una
     /// trayectoria.
     fn change_vehicle_command<D: Doc + ?Sized>(
@@ -607,7 +607,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN DESENGANCHAR`: rehace una trayectoria articulada solo con
+    /// `STLN UNCOUPLE`: rehace una trayectoria articulada solo con
     /// su unidad delantera.
     fn uncouple(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
@@ -617,7 +617,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN PROPIO [id]`: abre el cuadro de un vehículo propio a partir
+    /// `STLN CUSTOM [id]`: abre el cuadro de un vehículo propio a partir
     /// del vehículo `id` o, sin él, del actual.
     fn custom_vehicle(&self, host: &mut dyn HostApi, id: Option<&str>) {
         if id.is_none() {
@@ -631,7 +631,7 @@ impl Steerline {
         }
     }
 
-    /// El cuadro de `STLN PROPIO [id]`.
+    /// El cuadro de `STLN CUSTOM [id]`.
     fn custom_command(&self, id: Option<&str>) -> Result<custom::CustomVehicle, String> {
         self.forget_drive();
         let (vehicles, rejected) = all_vehicles();
@@ -643,7 +643,7 @@ impl Steerline {
         Ok(custom::CustomVehicle::new(base, taken, library::user_dir()))
     }
 
-    /// `STLN BORRAR`: quita una trayectoria dibujada.
+    /// `STLN DELETE`: quita una trayectoria dibujada.
     fn delete(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
         match Delete::start(host, ticket) {
@@ -652,7 +652,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN QUITAR`: quita el último tramo de una trayectoria dibujada.
+    /// `STLN REMOVE`: quita el último tramo de una trayectoria dibujada.
     fn remove_last(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
         match RemoveLast::start(host, ticket) {
@@ -661,7 +661,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN FICHA`: pone la ficha del vehículo junto a una trayectoria.
+    /// `STLN SHEET`: pone la ficha del vehículo junto a una trayectoria.
     fn stamp(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
         match PlaceStamp::start(host, ticket) {
@@ -687,7 +687,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN SIMULAR [id]`: la trayectoria que se simula (la
+    /// `STLN SIMULATE [id]`: la trayectoria que se simula (la
     /// seleccionada o la que se elija) y su cuadro «Simular»; con `id`, el
     /// cuadro de esa trayectoria.
     fn simulate(&self, host: &mut dyn HostApi, id: Option<&str>) {
@@ -698,8 +698,8 @@ impl Steerline {
         }
     }
 
-    /// El comando de `STLN SIMULAR [id]` en `doc` (pestaña `tab`).
-    /// Abre el buzón al empezar, como `EDITAR` o `QUITAR`.
+    /// El comando de `STLN SIMULATE [id]` en `doc` (pestaña `tab`).
+    /// Abre el buzón al empezar, como `EDIT` o `REMOVE`.
     fn simulate_command<D: Doc + ?Sized>(
         &self,
         doc: &mut D,
@@ -717,7 +717,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN PERFIL`: el cuadro «Perfil de velocidad», la trayectoria y
+    /// `STLN PROFILE`: el cuadro «Perfil de velocidad», la trayectoria y
     /// el punto del gráfico.
     fn profile(&self, host: &mut dyn HostApi) {
         let tab = host.tab_id();
@@ -727,8 +727,8 @@ impl Steerline {
         }
     }
 
-    /// El comando de `STLN PERFIL` en `doc` (pestaña `tab`). Abre el
-    /// buzón al empezar, como `SIMULAR`.
+    /// El comando de `STLN PROFILE` en `doc` (pestaña `tab`). Abre el
+    /// buzón al empezar, como `SIMULATE`.
     fn profile_command<D: Doc + ?Sized>(
         &self,
         doc: &mut D,
@@ -739,7 +739,7 @@ impl Steerline {
         profile::ProfileCommand::start(doc, self.profile_settings.clone(), ticket, standard)
     }
 
-    /// `STLN PLANTILLA` o `STLN ESQUINA` (`corner`): el cuadro y, con el
+    /// `STLN TEMPLATE` o `STLN CORNER` (`corner`): el cuadro y, con el
     /// vehículo actual, un giro estándar o en esquina.
     fn template_command<D: Doc + ?Sized>(
         &self,
@@ -776,14 +776,14 @@ impl Steerline {
         }
     }
 
-    /// `STLN CONFIGURACION` y `STLN ESTILO`: el cuadro
+    /// `STLN SETTINGS` y `STLN STYLE`: el cuadro
     /// «Configuración de Steerline», con las unidades, la norma y el estilo.
     fn settings(&self, host: &mut dyn HostApi) {
         let command = self.settings_command(host, host.tab_id());
         host.start_interactive(Box::new(command));
     }
 
-    /// El cuadro de `STLN CONFIGURACION` en `doc` (pestaña `tab`). Abre
+    /// El cuadro de `STLN SETTINGS` en `doc` (pestaña `tab`). Abre
     /// el buzón solo si se acepta con algún cambio, y solo entonces descarta
     /// la conducción guardada: cancelado o aceptado sin cambios, sigue.
     fn settings_command<D: Doc + ?Sized>(
@@ -799,7 +799,7 @@ impl Steerline {
         )
     }
 
-    /// `STLN COMANDOS`: la lista de los comandos, solo para leer. No abre el
+    /// `STLN COMMANDS`: la lista de los comandos, solo para leer. No abre el
     /// buzón, así que la conducción guardada sigue; si hay una que retomar
     /// aquí, el cuadro la retoma al cerrarse, como Volante.
     fn commands(&self, host: &mut dyn HostApi) {
@@ -809,7 +809,7 @@ impl Steerline {
         host.start_interactive(Box::new(commands_dialog::CommandsDialog::new(resume)));
     }
 
-    /// `STLN TERMINAR <n>`: escribe lo que dejó en el buzón el comando
+    /// `STLN FINISH <n>`: escribe lo que dejó en el buzón el comando
     /// de la generación `n`, si es el vigente y empezó en este dibujo.
     fn finish(&self, host: &mut dyn HostApi, generation: Option<u64>) {
         match self.pending.claim(generation, host.tab_id()) {
@@ -837,7 +837,7 @@ impl Steerline {
         }
     }
 
-    /// `STLN ELEGIR <comando>:<vehículo>`: lo envía el selector que se
+    /// `STLN PICK <comando>:<vehículo>`: lo envía el selector que se
     /// abrió porque el vehículo actual ya no está. Fija el elegido y sigue
     /// con el comando que lo necesitaba.
     fn pick(&self, host: &mut dyn HostApi, argument: Option<&str>) {
@@ -1028,10 +1028,10 @@ mod tests {
             "STLOUT",
             "stlout C:/pieza.stl",
             "STL",
-            "STL ATRAS",
+            "STL REVERSE",
             "STLNX",
             "STEERLINE",
-            "STEERLINE ATRAS",
+            "STEERLINE REVERSE",
         ] {
             assert!(!plugin.dispatch(&mut host, line), "{line}");
         }
@@ -1909,9 +1909,9 @@ mod tests {
     }
 
     /// «Simular» de punta a punta por `dispatch`, como lo corre OCS: la
-    /// trayectoria elegida termina el comando con `STLN SIMULAR <id>`;
+    /// trayectoria elegida termina el comando con `STLN SIMULATE <id>`;
     /// esa línea abre el cuadro de esa trayectoria, con el tiempo de tope a
-    /// tope de su vehículo en la lista, y al aceptarlo `STLN TERMINAR
+    /// tope de su vehículo en la lista, y al aceptarlo `STLN FINISH
     /// <n>` la simula.
     #[test]
     fn simular_goes_through_dispatch_from_the_pick_to_the_simulation() {
@@ -1965,7 +1965,7 @@ mod tests {
         assert!(asking.needs_object_pick() && asking.modal_dialog().is_none());
         let step = asking.on_object_pick(codec::Handle::new(t.entities[0]), [0.0; 3]);
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba SIMULAR <id>: {step:?}");
+            panic!("se esperaba SIMULATE <id>: {step:?}");
         };
 
         assert!(plugin.dispatch(&mut host, &line), "{line}");
@@ -1985,7 +1985,7 @@ mod tests {
         assert_eq!(listed, ["Norma: 6 s", "Vehículo: 4,8 s", "Otro"]);
         let step = dialog.on_dialog_response(DialogResponse::Submitted(as_shown(&def)));
         let CommandStep::Dispatch(finish) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
 
         assert!(plugin.dispatch(&mut host, &finish), "{finish}");
@@ -2084,7 +2084,7 @@ mod tests {
     }
 
     /// La norma elegida en Configuración queda como predeterminada cuando
-    /// `STLN TERMINAR` la guarda en el dibujo, no antes; otro dibujo sin
+    /// `STLN FINISH` la guarda en el dibujo, no antes; otro dibujo sin
     /// norma abre Configuración con ella.
     #[test]
     fn a_standard_chosen_in_configuracion_becomes_the_default_once_saved() {
@@ -2109,7 +2109,7 @@ mod tests {
         );
         let step = dialog.on_dialog_response(DialogResponse::Submitted(values));
         let CommandStep::Dispatch(finish) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
         assert_eq!(
             plugin.default_standard(),
@@ -2152,10 +2152,10 @@ mod tests {
         let _ = std::fs::remove_dir_all(memory.parent().unwrap());
     }
 
-    /// PLANTILLA and ESQUINA open the mailbox, so they discard a kept drive
-    /// (as the user guide lists); VOLANTE does not.
+    /// TEMPLATE and CORNER open the mailbox, so they discard a kept drive
+    /// (as the user guide lists); STEERING does not.
     #[test]
-    fn plantilla_and_esquina_discard_the_kept_drive_and_volante_does_not() {
+    fn template_and_corner_discard_the_kept_drive_and_steering_does_not() {
         for corner in [false, true] {
             let plugin = Steerline::default();
             let mut doc = doc::fake::FakeDoc::with_insunits(6);
@@ -2164,7 +2164,7 @@ mod tests {
             drop(volante);
             assert!(
                 plugin.parked_min_radius(0, &here(&doc)).is_some(),
-                "VOLANTE keeps it"
+                "STEERING keeps it"
             );
             let template = plugin
                 .template_command(&mut doc, 0, corner)
@@ -2175,10 +2175,10 @@ mod tests {
         }
     }
 
-    /// El botón «Comandos» (`STLN COMANDOS`) abre el cuadro con la lista de
+    /// El botón «Comandos» (`STLN COMMANDS`) abre el cuadro con la lista de
     /// los comandos, solo texto. Pulsado en medio de una conducción (que OCS
     /// deja guardada para atender el botón), cerrarlo, con su botón o con
-    /// Escape, la retoma como el cuadro Volante: con `STLN RETOMAR`, sin abrir
+    /// Escape, la retoma como el cuadro Volante: con `STLN RESUME`, sin abrir
     /// antes el buzón ni escribir nada.
     #[test]
     fn comandos_shows_the_list_and_resumes_the_drive_on_close() {
@@ -2243,7 +2243,7 @@ mod tests {
         assert!(!host.fake.modified);
     }
 
-    /// CONFIGURACION (y ESTILO) cancelada, o aceptada como se abrió, no abre
+    /// SETTINGS (y STYLE) cancelado, o aceptado como se abrió, no abre
     /// el buzón: la conducción guardada sigue como estaba y Recto la retoma.
     #[test]
     fn configuracion_cancelled_or_accepted_unchanged_keeps_the_kept_drive() {
@@ -2272,7 +2272,7 @@ mod tests {
         }
     }
 
-    /// Aceptada con algún cambio (aquí, las unidades), CONFIGURACION abre el
+    /// Aceptado con algún cambio (aquí, las unidades), SETTINGS abre el
     /// buzón para guardarlo y descarta la conducción guardada, como los demás
     /// comandos que escriben en el dibujo: la siguiente empieza con la unidad
     /// nueva.
@@ -2295,12 +2295,7 @@ mod tests {
         let step = command.on_dialog_response(DialogResponse::Submitted(values));
         assert!(matches!(step, CommandStep::Dispatch(_)), "{step:?}");
         drop(command);
-        refused(
-            &plugin,
-            &mut doc,
-            &no_drive(),
-            "CONFIGURACION con un cambio",
-        );
+        refused(&plugin, &mut doc, &no_drive(), "SETTINGS con un cambio");
     }
 
     #[test]
@@ -2360,7 +2355,7 @@ mod tests {
 
     #[test]
     fn a_kept_drive_is_not_resumed_into_another_drawing_opened_in_the_same_tab() {
-        // STLN, puntos, Escape; OPEN de otro dibujo en la misma pestaña
+        // STLN DRIVE, puntos, Escape; OPEN de otro dibujo en la misma pestaña
         // (vacía y sin guardar, así que OCS la reusa con el mismo id); Recto.
         let plugin = Steerline::default();
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
@@ -2701,7 +2696,7 @@ mod tests {
         );
     }
 
-    /// «Cambiar vehículo» (`STLN VEHICULO`, sin id): la biblioteca, y la
+    /// «Cambiar vehículo» (`STLN VEHICLE`, sin id): la biblioteca, y la
     /// trayectoria seleccionada antes del comando, o la que se elija después,
     /// rehecha con el vehículo elegido por los mismos clics.
     mod cambiar_vehiculo {
@@ -2761,7 +2756,7 @@ mod tests {
                 .collect()
         }
 
-        /// El comando de `STLN VEHICULO [id]` de `plugin` en `doc`.
+        /// El comando de `STLN VEHICLE [id]` de `plugin` en `doc`.
         fn vehiculo(
             plugin: &Steerline,
             doc: &mut FakeDoc,
@@ -2789,14 +2784,14 @@ mod tests {
             ))
         }
 
-        /// Lo que escribe `STLN TERMINAR` tras `step`: la trayectoria
+        /// Lo que escribe `STLN FINISH` tras `step`: la trayectoria
         /// dibujada.
         fn written(plugin: &Steerline, doc: &mut FakeDoc, step: CommandStep) -> store::Trajectory {
             let CommandStep::Dispatch(line) = step else {
                 panic!("no pidió escribir: {step:?}");
             };
             let Some(Ok(Command::Finish(generation))) = commands::parse(&line) else {
-                panic!("«{line}» no es TERMINAR");
+                panic!("«{line}» no es FINISH");
             };
             let change = plugin.pending.claim(generation, 0).unwrap();
             edit::apply(doc, change).unwrap().expect("se dibujó")

@@ -1,4 +1,4 @@
-//! `STLN PERFIL`: el perfil de velocidad de una trayectoria dibujada.
+//! `STLN PROFILE`: el perfil de velocidad de una trayectoria dibujada.
 //!
 //! Primero el cuadro «Perfil de velocidad» (velocidad máxima e inicial,
 //! aceleración, desaceleración, peralte, fricción y separación de las
@@ -7,7 +7,7 @@
 //! trayectoria y se dibuja en `STEERLINE-VELOCIDAD`: marcas a lo largo del
 //! recorrido con su velocidad, el gráfico v(s) y una tabla con los ajustes.
 //! Como los demás comandos, deja el cambio en el buzón y pide `STLN
-//! TERMINAR <n>`, en un solo paso de deshacer.
+//! FINISH <n>`, en un solo paso de deshacer.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -498,7 +498,7 @@ enum Stage {
     Closed,
 }
 
-/// `STLN PERFIL`.
+/// `STLN PROFILE`.
 pub struct ProfileCommand {
     catalog: Catalog,
     stage: Stage,
@@ -741,10 +741,10 @@ mod tests {
     /// Escribe lo que dejó el comando.
     fn finish(step: CommandStep, mailbox: &Mailbox<Change>, doc: &mut FakeDoc) -> Trajectory {
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
         let Some(Ok(Command::Finish(generation))) = parse(&line) else {
-            panic!("no es TERMINAR: {line}");
+            panic!("no es FINISH: {line}");
         };
         apply(doc, mailbox.claim(generation, 0).unwrap())
             .unwrap()
@@ -1415,7 +1415,7 @@ mod tests {
         let t = crate::edit::redraw(&mut doc, &t).unwrap();
         still_profiled(&doc, &t, profile);
 
-        // EDITAR: mover el punto final.
+        // EDIT: mover el punto final.
         let mailbox = Mailbox::default();
         let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
         e.on_object_pick(Handle::new(t.entities[0]), [0.0; 3]);
@@ -1426,7 +1426,7 @@ mod tests {
         assert_eq!(t.clicks[2], Click { x: 95.0, y: 25.0 });
         still_profiled(&doc, &t, profile);
 
-        // VEHICULO.
+        // VEHICLE.
         let other = steerline_engine::library::builtin()
             .into_iter()
             .find(|v| v.id != t.vehicle.id)
@@ -1442,7 +1442,7 @@ mod tests {
         let title = format!("Perfil de velocidad – {}", other.name);
         assert!(texts(on_layer(&doc)).iter().any(|x| x.value == title));
 
-        // QUITAR.
+        // REMOVE.
         let mut r = RemoveLast::start(&mut doc, mailbox.open(0)).unwrap();
         let t = finish(
             r.on_object_pick(Handle::new(t.entities[0]), [0.0; 3]),

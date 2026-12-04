@@ -1,6 +1,6 @@
 # Vistas laterales de Steerline
 
-La vista lateral de un vehículo sale, por regla general, de su [modelo 3D](modelos-3d.md): la misma malla que muestra la vista 3D de la biblioteca y que `STLN 3D` pone en el dibujo, vista desde el costado izquierdo, con el frente a la izquierda y sin perspectiva. La vista de la biblioteca, la de `STLN FICHA` y el modelo 3D coinciden, y un cambio en el modelo 3D cambia también la vista lateral.
+La vista lateral de un vehículo sale, por regla general, de su [modelo 3D](modelos-3d.md): la misma malla que muestra la vista 3D de la biblioteca y que `STLN 3D` pone en el dibujo, vista desde el costado izquierdo, con el frente a la izquierda y sin perspectiva. La vista de la biblioteca, la de `STLN SHEET` y el modelo 3D coinciden, y un cambio en el modelo 3D cambia también la vista lateral.
 
 ## Qué vista tiene cada vehículo
 
@@ -41,4 +41,4 @@ let view = side_view(vehicle);
 // view.outline repite, aparte, los tramos del contorno del vehículo.
 ```
 
-La coordenada X crece del frente hacia la cola y la Y hacia arriba desde el suelo. Para una vista en píxeles con origen superior, invertir Y y conservar la escala común en ambos ejes. El bulge es la tangente de un cuarto del ángulo del arco con el signo CAD. `STLN FICHA` convierte las mismas primitivas a polilíneas y círculos de OpenCADStudio para mantener la ficha y la vista previa sincronizadas.
+La coordenada X crece del frente hacia la cola y la Y hacia arriba desde el suelo. Para una vista en píxeles con origen superior, invertir Y y conservar la escala común en ambos ejes. El bulge es la tangente de un cuarto del ángulo del arco con el signo CAD. `STLN SHEET` convierte las mismas primitivas a polilíneas y círculos de OpenCADStudio para mantener la ficha y la vista previa sincronizadas.

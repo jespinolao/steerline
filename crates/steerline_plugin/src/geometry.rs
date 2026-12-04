@@ -902,7 +902,7 @@ pub struct SimulatedStretch {
     pub limited: Vec<Vec<(f64, f64)>>,
 }
 
-/// La simulación de una trayectoria (`STLN SIMULAR`), lista para
+/// La simulación de una trayectoria (`STLN SIMULATE`), lista para
 /// dibujar.
 pub struct Simulation {
     pub simulated: Simulated,

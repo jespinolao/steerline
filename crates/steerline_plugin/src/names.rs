@@ -294,7 +294,7 @@ mod tests {
     /// Una trayectoria guarda el vehículo con el nombre del idioma en que se
     /// eligió. Dibujada de nuevo en otro idioma, un vehículo incluido lleva el
     /// nombre de ese otro idioma, también sin remolques: elegido así, o
-    /// desenganchado después (`STLN DESENGANCHAR`, sobre el guardado).
+    /// desenganchado después (`STLN UNCOUPLE`, sobre el guardado).
     #[test]
     fn a_saved_vehicle_is_named_in_the_language_it_is_drawn_in() {
         let full = builtin()
