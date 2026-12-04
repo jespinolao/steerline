@@ -1,7 +1,7 @@
 //! La norma de la fricción lateral del dibujo: la tabla de la que «Simular»
 //! y «Perfil» toman la fricción cuando su casilla queda vacía.
 //!
-//! Lo elegido en Configuración (`STLN CONFIGURACION`) se guarda en el
+//! Lo elegido en Configuración (`STLN SETTINGS`) se guarda en el
 //! dibujo, en el registro `STANDARD` del diccionario `STEERLINE/SETTINGS`,
 //! junto al de las unidades, y como predeterminado del usuario en `FILE`,
 //! junto al archivo del vehículo actual. Un dibujo sin norma guardada, o con

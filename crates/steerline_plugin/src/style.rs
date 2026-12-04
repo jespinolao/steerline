@@ -108,7 +108,7 @@ pub enum Component {
     RearWheels,
     /// Las siluetas del vehículo.
     Silhouettes,
-    /// Lo que dibuja `STLN SIMULAR`.
+    /// Lo que dibuja `STLN SIMULATE`.
     Simulation,
 }
 

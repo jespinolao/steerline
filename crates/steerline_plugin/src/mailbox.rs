@@ -2,7 +2,7 @@
 //!
 //! Un paso de un comando interactivo no tiene el dibujo a mano. Al terminar,
 //! el comando deja en el buzón lo que hay que escribir y devuelve la línea
-//! `STLN TERMINAR <n>`; OCS la ejecuta al cerrar el comando y
+//! `STLN FINISH <n>`; OCS la ejecuta al cerrar el comando y
 //! `dispatch`, ya con el dibujo, retira el trabajo y lo escribe.
 //!
 //! Cada comando de Steerline que empieza vacía el buzón y abre una
@@ -84,10 +84,10 @@ impl<W> Clone for Ticket<W> {
     }
 }
 
-/// Por qué `STLN TERMINAR <n>` no escribe nada.
+/// Por qué `STLN FINISH <n>` no escribe nada.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Refusal {
-    /// No hay nada pendiente: TERMINAR escrito a mano o ya retirado.
+    /// No hay nada pendiente: FINISH escrito a mano o ya retirado.
     Nothing,
     /// Otro comando de Steerline empezó antes de que OCS pidiera escribirlo.
     Superseded,
@@ -200,7 +200,7 @@ mod tests {
         match step {
             CommandStep::Dispatch(line) => match parse(&line) {
                 Some(Ok(Command::Finish(generation))) => generation,
-                other => panic!("«{line}» no es TERMINAR: {other:?}"),
+                other => panic!("«{line}» no es FINISH: {other:?}"),
             },
             other => panic!("se esperaba Dispatch: {other:?}"),
         }
@@ -260,7 +260,7 @@ mod tests {
         let mailbox = Mailbox::default();
         let ticket = mailbox.open(1);
         let generation = dispatched(ticket.post("a"));
-        // STLN TERMINAR escrito a mano, sin número: no escribe nada y
+        // STLN FINISH escrito a mano, sin número: no escribe nada y
         // descarta lo pendiente.
         assert_eq!(mailbox.claim(None, 1), Err(Refusal::Nothing));
         assert!(mailbox.is_empty());

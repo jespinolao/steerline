@@ -4,7 +4,7 @@
 //! Un comando interactivo de OCS no recibe el dibujo en sus pasos (a esta
 //! versión de la API, durante un paso el anfitrión no atiende escrituras).
 //! Por eso Enter deja la trayectoria terminada como un `edit::Change` en el
-//! buzón (`mailbox`) y devuelve la línea `STLN TERMINAR <n>`, que OCS
+//! buzón (`mailbox`) y devuelve la línea `STLN FINISH <n>`, que OCS
 //! ejecuta al cerrar el comando: el complemento la recibe con el dibujo a
 //! mano y llama a `edit::apply`. Un clic que no se puede conducir deja su
 //! error delante de la siguiente solicitud.
@@ -78,7 +78,7 @@ pub enum Resume {
 }
 
 /// La conducción en curso, guardada después de cada paso para que
-/// `STLN LIBRE`, `RECTO`, `ARCO` y el cuadro `VOLANTE` la retomen (ver `Drive::switched`).
+/// `STLN FREE`, `STRAIGHT`, `ARC` y el cuadro `STEERING` la retomen (ver `Drive::switched`).
 pub type Live = Arc<Mutex<Option<Drive>>>;
 
 fn lock(live: &Live) -> MutexGuard<'_, Option<Drive>> {
@@ -328,8 +328,8 @@ impl Drive {
     /// punto se rechaza como punto no válido. Lo
     /// único que llega al complemento es un comando (un botón de la cinta),
     /// y OCS suelta la conducción antes de pasárselo. Por eso la conducción
-    /// queda guardada aquí y `STLN LIBRE`, `RECTO`, `ARCO` o `RETOMAR` (el
-    /// cuadro `VOLANTE`) la retoman.
+    /// queda guardada aquí y `STLN FREE`, `STRAIGHT`, `ARC` o `RESUME` (el
+    /// cuadro `STEERING`) la retoman.
     pub fn parked_in(self, live: Live) -> Drive {
         let drive = Drive { live, ..self };
         drive.park();
@@ -357,7 +357,7 @@ impl Drive {
         drive
     }
 
-    /// Si `STLN LIBRE`, `RECTO`, `ARCO` o `RETOMAR` pueden retomarla en la pestaña
+    /// Si `STLN FREE`, `STRAIGHT`, `ARC` o `RESUME` pueden retomarla en la pestaña
     /// `tab`: ningún otro comando de Steerline empezó después de ella. Que la
     /// pestaña tenga aún el mismo dibujo lo dice `belongs_to`.
     pub fn resumable_in(&self, tab: u64) -> bool {
@@ -1395,20 +1395,20 @@ mod tests {
     }
 
     /// Lo que Enter dejó en el buzón, retirado como lo hace el complemento
-    /// al recibir `STLN TERMINAR <n>`.
+    /// al recibir `STLN FINISH <n>`.
     fn entered(d: &mut Drive, out: &Outbox) -> Change {
         match d.on_enter() {
             CommandStep::Dispatch(line) => match commands::parse(&line) {
                 Some(Ok(commands::Command::Finish(generation))) => out
                     .claim(generation, 0)
                     .expect("la conducción quedó en el buzón"),
-                other => panic!("«{line}» no es TERMINAR: {other:?}"),
+                other => panic!("«{line}» no es FINISH: {other:?}"),
             },
             other => panic!("Enter debía pedir terminar: {other:?}"),
         }
     }
 
-    /// Enter y lo que hace el complemento al recibir `STLN TERMINAR <n>`.
+    /// Enter y lo que hace el complemento al recibir `STLN FINISH <n>`.
     fn enter_and_finish(d: &mut Drive, doc: &mut FakeDoc, out: &Outbox) -> Trajectory {
         let change = entered(d, out);
         edit::apply(doc, change)
@@ -1917,7 +1917,7 @@ mod tests {
         enter_and_finish(&mut d, &mut doc, &out);
         // Enter terminó la conducción: no queda nada que retomar.
         assert!(lock(&live).is_none());
-        // Cada conducción nueva, y cada CONTINUAR, empieza en modo libre.
+        // Cada conducción nueva, y cada CONTINUE, empieza en modo libre.
         let fresh = Drive::start(
             &mut doc,
             bus(),
@@ -4110,10 +4110,10 @@ mod tests {
     /// cambio en el buzón: el cambio, aplicado al dibujo.
     fn applied(step: CommandStep, out: &Outbox, doc: &mut FakeDoc) -> Trajectory {
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
         let Some(Ok(commands::Command::Finish(generation))) = commands::parse(&line) else {
-            panic!("«{line}» no es TERMINAR");
+            panic!("«{line}» no es FINISH");
         };
         let change = out
             .claim(generation, 0)
@@ -4178,7 +4178,7 @@ mod tests {
         signed.windows(2).filter(|w| w[0] * w[1] < 0.0).count()
     }
 
-    /// `EDITAR` del clic anterior a un cambio de carril arrastrado: la
+    /// `EDIT` del clic anterior a un cambio de carril arrastrado: la
     /// persecución se rehace desde donde parte ahora el vehículo, así que el
     /// arrastre sigue suave (sin zigzag, a menos de 1° del carril desde 3 L
     /// después de la S), termina en el clic con el rumbo a menos de 1° del de
@@ -4263,7 +4263,7 @@ mod tests {
         enter_and_finish(&mut d, doc, out)
     }
 
-    /// `VEHICULO` de la vuelta en U del E12 al O 500 U (radio mínimo 9,83 m,
+    /// `VEHICLE` de la vuelta en U del E12 al O 500 U (radio mínimo 9,83 m,
     /// más que la vuelta): la persecución rehecha no alcanza el clic desde su
     /// final y sale de un paso anterior, unos 40 m antes. El clic se conserva y
     /// termina en su punto, sin mensajes.
@@ -4294,7 +4294,7 @@ mod tests {
         assert!((end.x - 16.5).hypot(end.y - 18.5) <= 1e-3, "{end:?}");
     }
 
-    /// `EDITAR` del clic de la vuelta en U a (17,5; 17,5), dentro de la vuelta:
+    /// `EDIT` del clic de la vuelta en U a (17,5; 17,5), dentro de la vuelta:
     /// el E12 ya no lo alcanza desde el final de la persecución y el clic sale
     /// de un paso anterior, sin mensajes.
     #[test]
@@ -4318,7 +4318,7 @@ mod tests {
         assert!((end.x - 17.5).hypot(end.y - 17.5) <= 1e-3, "{end:?}");
     }
 
-    /// `VEHICULO` de una bahía arrastrada con el Yutong E12 (radio mínimo
+    /// `VEHICLE` de una bahía arrastrada con el Yutong E12 (radio mínimo
     /// 9,16 m) al O 500 U (9,83 m): el clic conserva su rastro y la persecución
     /// se rehace con el vehículo nuevo, sin girar más cerrado que su radio
     /// mínimo, y termina en el clic: un solo paso, nada que quitar en cadena.
@@ -5636,7 +5636,7 @@ mod reverse_tests {
         );
     }
 
-    /// Marcha atrás arrastrada y después `VEHICULO`: el clic conserva su rastro
+    /// Marcha atrás arrastrada y después `VEHICLE`: el clic conserva su rastro
     /// y la persecución del eje trasero se rehace con el vehículo nuevo, sin
     /// girar más cerrado que su radio mínimo del eje trasero, y el eje trasero
     /// termina en el clic, sin quitar nada.
@@ -5731,7 +5731,7 @@ mod reverse_tests {
         edit::apply(doc, change).unwrap().expect("se dibujó")
     }
 
-    /// CONTINUAR una trayectoria que terminó en marcha atrás sigue hacia
+    /// CONTINUE una trayectoria que terminó en marcha atrás sigue hacia
     /// adelante, desde donde quedó el eje delantero y con las ruedas como
     /// quedaron.
     #[test]
@@ -5859,7 +5859,7 @@ mod reverse_tests {
         assert_eq!(store::load(&doc, &t.id).unwrap(), t);
     }
 
-    /// VEHICULO rehace los pasos de marcha atrás con el vehículo nuevo: su
+    /// VEHICLE rehace los pasos de marcha atrás con el vehículo nuevo: su
     /// eje trasero llega al mismo clic.
     #[test]
     fn changing_the_vehicle_resettles_the_reverse_steps() {
@@ -5880,7 +5880,7 @@ mod reverse_tests {
         assert!(g.frames.last().unwrap().reverse);
     }
 
-    /// QUITAR un paso de marcha atrás deja la trayectoria hacia adelante.
+    /// REMOVE un paso de marcha atrás deja la trayectoria hacia adelante.
     #[test]
     fn removing_a_reverse_step_leaves_the_forward_part() {
         let mut doc = FakeDoc::with_insunits(6);

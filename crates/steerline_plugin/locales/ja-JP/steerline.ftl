@@ -65,11 +65,14 @@ ribbon =
 commands =
     .extra-word = 余分な語「{ $word }」があります。
     .unknown = 不明なコマンド: { $command }。
+    .action = 操作 <DRIVE>:
+    .vehicle-id = 車両 ID <なし>:
 
-## 「Steerline コマンド」ダイアログ (STLN COMANDOS): 各コマンドの働きを
+## 「Steerline コマンド」ダイアログ (STLN COMMANDS): 各コマンドの働きを
 ## 1 行で。コマンドはプラグインが付け、翻訳しない。
 
 help =
+    .ask = 操作を尋ねます。Enter で走行します。
     .drive = 現在の車両を平面図上で走行させます。
     .continue = 軌跡をその終点から続けます。
     .continue-new = 別の軌跡の終点から新しい軌跡を作ります。元の軌跡は変わりません。
@@ -110,7 +113,7 @@ steerline =
     .rejected = カスタム車両が拒否されました: { $reason }
     .current-vehicle-missing = 現在の車両「{ $id }」が見つかりません。
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline で終了する処理はありません。
@@ -153,7 +156,7 @@ height =
     .declared = ユーザー入力
     .no-source = 出典なし
 
-## STLN CONFIGURACION と STLN ESTILO: ダイアログとその 3 つのセクション
+## STLN SETTINGS と STLN STYLE: ダイアログとその 3 つのセクション
 
 settings =
     .title = Steerline 設定
@@ -193,7 +196,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = 図面の横すべり摩擦係数の表はより新しい Steerline で保存されています。
 
-## STLN BIBLIOTECA: 車両ライブラリのダイアログ
+## STLN LIBRARY: 車両ライブラリのダイアログ
 
 library =
     .title = 車両ライブラリ — 現在の車両を選択
@@ -457,7 +460,7 @@ rear-steering =
     .no-bogie = ユニット { $unit } にはかじ取ボギーがありません。
     .bogie-error = ユニット { $unit } のボギー: { $error }。
 
-## STLN VOLANTE と数値のダイアログに共通の文。$what はそれぞれ文の主語:
+## STLN STEERING と数値のダイアログに共通の文。$what はそれぞれ文の主語:
 ## 「旋回半径」「最高速度」。
 
 steering =
@@ -477,7 +480,7 @@ steering =
     .friction-range = 横すべり摩擦係数 ({ $value }) は { $low } ～ { $high } の範囲でなければなりません。
     .no-curve = 片勾配 ({ $superelevation } %) と横すべり摩擦係数 ({ $friction }) の和が 0 以下です。
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = シミュレーション
@@ -498,7 +501,7 @@ simulate =
     .miss-tolerance-not-a-number = 到達許容差は数値でなければなりません。
     .miss-tolerance-range = 到達許容差 ({ $value } m) は { $low } ～ { $high } m の範囲でなければなりません。
 
-## STLN PERFIL: ダイアログと、それが描くグラフ
+## STLN PROFILE: ダイアログと、それが描くグラフ
 
 profile =
     .title = 速度プロファイル
@@ -582,7 +585,7 @@ edit =
     .single-segment = 軌跡 { $path } には区間が 1 つしかありません。
     .sheet-point = 諸元表の挿入点を指定:
 
-## STLN: 走行。角括弧内は現在のモードと半径。
+## STLN DRIVE: 走行。角括弧内は現在のモードと半径。
 
 drive =
     .no-paths = 図面に軌跡がありません。
@@ -624,7 +627,7 @@ geometry =
     .clicks-do-not-match = 軌跡をシミュレーションできませんでした: クリック点が描画された軌跡と一致しません。
     .not-simulated = 軌跡をシミュレーションできませんでした。
 
-## STLN FICHA: 描画する表、「ラベル: 値」。出典は車両データのもので、翻訳
+## STLN SHEET: 描画する表、「ラベル: 値」。出典は車両データのもので、翻訳
 ## しない。日本語のインターフェースでは、この表は英語で描く。
 
 stamp =
@@ -666,7 +669,7 @@ template =
     .bad-radius = テンプレートの半径が正の数ではありません
     .bad-length = テンプレートの進入または退出の長さが 0 m 以上の数ではありません
 
-## STLN PLANTILLA と STLN ESQUINA: ダイアログ
+## STLN TEMPLATE と STLN CORNER: ダイアログ
 
 template-dialog =
     .template-title = 旋回テンプレート
@@ -781,7 +784,7 @@ store =
     .format-15 = 長方形で構成したユニットの車体平面形には形式 15 以降が必要です
     .bad-profile = 速度プロファイルが無効です: { $why }
 
-## STLN PROPIO: 「車両の作成」ダイアログ
+## STLN CUSTOM: 「車両の作成」ダイアログ
 
 # .suggested-name: 提案する名前。基本車両の名前に印を付けたもの。
 # .own-vehicle-of と .copy-*: カスタム車両のファイルに書く出典。諸元表が出典を描くため、日本語のインターフェースでは英語で書く。

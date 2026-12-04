@@ -95,7 +95,7 @@ pub struct Trajectory {
     #[serde(default)]
     pub template: Option<Template>,
     /// Los ajustes con que se simuló la trayectoria (`STLN
-    /// SIMULAR`): con ellos, se dibuja también su simulación. Su radio no
+    /// SIMULATE`): con ellos, se dibuja también su simulación. Su radio no
     /// cuenta. Los registros sin el campo (formatos 1 a 6, o sin simular)
     /// no tienen simulación.
     #[serde(default)]
@@ -105,7 +105,7 @@ pub struct Trajectory {
     /// simulación.
     #[serde(default)]
     pub simulation_options: SimulationOptions,
-    /// El perfil de velocidad de la trayectoria (`STLN PERFIL`): sus
+    /// El perfil de velocidad de la trayectoria (`STLN PROFILE`): sus
     /// ajustes, la separación de sus marcas y el origen de su gráfico. Con
     /// él, se dibuja también el perfil. Los registros sin el campo no tienen
     /// perfil.
@@ -2546,7 +2546,7 @@ mod tests {
         );
     }
 
-    /// `EDITAR` del clic 2 de la trayectoria de formato 12, 0,5 m a la
+    /// `EDIT` del clic 2 de la trayectoria de formato 12, 0,5 m a la
     /// izquierda: los clics se resuelven de nuevo como en `main`.
     #[test]
     fn editing_a_format_12_trajectory_recomputes_as_before() {
@@ -2572,7 +2572,7 @@ mod tests {
         assert_same_segments(&path.segments, &frozen(FORMAT_12_FORWARD_EDITED_PATH));
     }
 
-    /// `SIMULAR` de la trayectoria de formato 12 a 10 km/h con 6 s de tope a
+    /// `SIMULATE` de la trayectoria de formato 12 a 10 km/h con 6 s de tope a
     /// tope: la misma simulación que en `main`.
     #[test]
     fn simulating_a_format_12_trajectory_gives_the_same_simulation() {
@@ -2780,7 +2780,7 @@ mod tests {
         );
     }
 
-    /// `EDITAR` del clic 2 de la Caterpillar 140 de formato 13, 0,5 m a la
+    /// `EDIT` del clic 2 de la Caterpillar 140 de formato 13, 0,5 m a la
     /// izquierda: los clics se resuelven de nuevo con su contrafase, girando
     /// detenidos en los clics Libre, y ninguno se pierde.
     #[test]
@@ -2810,7 +2810,7 @@ mod tests {
         );
     }
 
-    /// `SIMULAR` de la Caterpillar 140 de formato 13 a 10 km/h con 6 s de
+    /// `SIMULATE` de la Caterpillar 140 de formato 13 a 10 km/h con 6 s de
     /// tope a tope. Congelada otra vez desde que los clics Libre giran el
     /// volante detenido: Simular no se detiene, así que ahora tampoco alcanza
     /// el segundo clic Libre, donde el dibujo gira detenido (antes no

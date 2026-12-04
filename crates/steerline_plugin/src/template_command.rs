@@ -1,7 +1,7 @@
-//! `STLN PLANTILLA`: el cuadro «Plantilla de giro» (ángulo, lado y
+//! `STLN TEMPLATE`: el cuadro «Plantilla de giro» (ángulo, lado y
 //! radio), luego el punto inicial y la dirección, y una trayectoria nueva con
 //! la marca de plantilla. Escribe como `Drive`: deja el trabajo en el buzón y
-//! pide `STLN TERMINAR <n>`, así que deshacer y terminar se comportan igual.
+//! pide `STLN FINISH <n>`, así que deshacer y terminar se comportan igual.
 //!
 //! El ángulo y el lado son listas desplegables (`DialogControl::Choice`): el
 //! ángulo solo admite los de `ANGLES`. El radio es un número en metros.
@@ -368,7 +368,7 @@ enum Stage {
     Direction,
 }
 
-/// `STLN PLANTILLA`.
+/// `STLN TEMPLATE`.
 pub struct TemplateCommand {
     vehicle: Vehicle,
     meters_per_unit: f64,
@@ -383,7 +383,7 @@ pub struct TemplateCommand {
     typed: Option<HashMap<String, DialogValue>>,
     template: Option<Template>,
     start: Option<Pose>,
-    /// `STLN ESQUINA` en vez de `STLN PLANTILLA`.
+    /// `STLN CORNER` en vez de `STLN TEMPLATE`.
     corner: bool,
     /// Error que va delante de la siguiente solicitud.
     note: Option<String>,
@@ -401,7 +401,7 @@ impl TemplateCommand {
         TemplateCommand::begin(doc, vehicle, frame_every, ticket, false)
     }
 
-    /// `STLN ESQUINA`: el mismo comando con el cuadro «Giro en esquina».
+    /// `STLN CORNER`: el mismo comando con el cuadro «Giro en esquina».
     pub fn start_corner<D: Doc + ?Sized>(
         doc: &mut D,
         vehicle: Vehicle,
@@ -801,7 +801,7 @@ mod tests {
             panic!("debía pedir terminar: {step:?}");
         };
         let Some(Ok(Command::Finish(generation))) = commands::parse(&line) else {
-            panic!("«{line}» no es TERMINAR");
+            panic!("«{line}» no es FINISH");
         };
         let Change::New(t) = out.claim(generation, 0).expect("quedó en el buzón") else {
             panic!("debía ser una trayectoria nueva");

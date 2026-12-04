@@ -4,7 +4,7 @@ Steerline incorpora 21 configuraciones comerciales en ocho tipos. Cada TOML incl
 
 ## Seleccionar en Steerline
 
-Ejecute `STLN BIBLIOTECA` para listar los perfiles y `STLN BIBLIOTECA <id>` para seleccionar uno. La lista agrupa las fichas comerciales por tipo y muestra el mercado de cada versión. Las fichas están en [la biblioteca del motor](../crates/steerline_engine/vehicles).
+Ejecute `STLN LIBRARY` para listar los perfiles y `STLN LIBRARY <id>` para seleccionar uno. La lista agrupa las fichas comerciales por tipo y muestra el mercado de cada versión. Las fichas están en [la biblioteca del motor](../crates/steerline_engine/vehicles).
 
 ## Vehículos
 

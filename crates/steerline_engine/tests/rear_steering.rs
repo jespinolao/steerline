@@ -593,7 +593,7 @@ fn rear_only_steering_holds_the_lock_through_an_arco_entered_from_a_straight() {
     }
 }
 
-/// A start a fraction of a degree off the path, as `CONTINUAR NUEVA` saved
+/// A start a fraction of a degree off the path, as `BRANCH` saved
 /// it from the last frame of the old kinematics: the first frame keeps it,
 /// from the next one on the body is on the path, and the steer is always the
 /// path's, never beyond the lock.
@@ -822,7 +822,7 @@ fn rear_only_steering_backs_up_through_two_cusps_on_the_path() {
     }
 }
 
-/// `SIMULAR` of an Arco drawn from a straight, at 1 km/h with 0,5 s from
+/// `SIMULATE` of an Arco drawn from a straight, at 1 km/h with 0,5 s from
 /// lock to lock, slow enough for one stretch to reach every click within
 /// 1 m: the simulated wheels turn in and back out at that rate, so the stretch
 /// is a row of short arcs whose curvature changes between the samples of the

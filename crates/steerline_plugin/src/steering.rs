@@ -1,14 +1,14 @@
-//! `STLN VOLANTE`: el radio de giro de los clics Libre y Arco.
+//! `STLN STEERING`: el radio de giro de los clics Libre y Arco.
 //!
 //! Un cuadro con una casilla fija el radio que usan los clics que se
 //! conduzcan después (igual al mínimo: el mínimo del vehículo). Si hay una conducción
-//! guardada, al cerrar el cuadro se retoma con `STLN RETOMAR` (un paso de
+//! guardada, al cerrar el cuadro se retoma con `STLN RESUME` (un paso de
 //! un comando interactivo no tiene el dibujo, así que se pide a la línea de
 //! comandos).
 //!
 //! La velocidad, el tiempo de tope a tope, el peralte y la fricción lateral
 //! ya no rigen Libre: los pide el cuadro «Simular» (`speed_dialog` y
-//! `read_speed`, que usa `STLN SIMULAR`).
+//! `read_speed`, que usa `STLN SIMULATE`).
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -22,7 +22,7 @@ use steerline_engine::free::FreeSteer;
 use steerline_engine::side_friction::{table_friction, Standard};
 
 /// Comando con que el cuadro pide retomar la conducción guardada.
-pub const RESUME: &str = "STLN RETOMAR";
+pub const RESUME: &str = "STLN RESUME";
 
 /// Un radio a esta distancia (m) del mínimo o menos es el mínimo: medio
 /// centímetro, para que la cifra que muestra el cuadro (2 decimales) valga.
@@ -501,7 +501,7 @@ fn typed_radius(values: &HashMap<String, DialogValue>, before: f64) -> f64 {
     entered(values.get(RADIUS)).unwrap_or(before)
 }
 
-/// `STLN VOLANTE`.
+/// `STLN STEERING`.
 pub struct SteeringDialog {
     min_radius: f64,
     /// El radio (m) que mostrar: el fijado o, tras un rechazo, lo que el
@@ -810,7 +810,7 @@ mod tests {
         let mut resuming = SteeringDialog::new(MIN, FreeSteer::default(), slot.clone(), true);
         let step = resuming.on_dialog_response(DialogResponse::Submitted(radius_only(25.0)));
         assert!(
-            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RETOMAR"),
+            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RESUME"),
             "{step:?}"
         );
         // El mínimo vuelve a ser «sin radio fijado».
@@ -826,7 +826,7 @@ mod tests {
         let mut resuming = SteeringDialog::new(MIN, FreeSteer::default(), slot.clone(), true);
         let step = resuming.on_dialog_response(DialogResponse::Cancelled);
         assert!(
-            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RETOMAR"),
+            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RESUME"),
             "{step:?}"
         );
         let mut plain = SteeringDialog::new(MIN, FreeSteer::default(), slot.clone(), false);

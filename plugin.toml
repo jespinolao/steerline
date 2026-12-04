@@ -7,5 +7,5 @@ description = "Vehicle swept-path analysis for Open CAD Studio"
 [opencad]
 api_version = 33
 ribbon_order = 27
-command_prefixes = ["STLN"]
+command_prefixes = ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]
 xdata_apps = ["STEERLINE"]

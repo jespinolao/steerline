@@ -1,5 +1,5 @@
 //! Unidades del dibujo: metros por unidad según `INSUNITS` o según lo que se
-//! eligió en Configuración (`STLN CONFIGURACION`).
+//! eligió en Configuración (`STLN SETTINGS`).
 //!
 //! Lo elegido se guarda en el dibujo, en el registro `UNITS` del diccionario
 //! `STEERLINE/SETTINGS`, fuera del de las trayectorias. Un dibujo sin ese
