@@ -110,7 +110,7 @@ fn not_simulated(t: &crate::store::Trajectory) -> Option<String> {
 
 /// La línea que abre el cuadro de la trayectoria `id`.
 pub(crate) fn simulate_line(id: &str) -> String {
-    format!("STLN SIMULAR {id}")
+    format!("STLN SIMULATE {id}")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]

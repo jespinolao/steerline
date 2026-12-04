@@ -200,7 +200,7 @@ mod tests {
         match step {
             CommandStep::Dispatch(line) => match parse(&line) {
                 Some(Ok(Command::Finish(generation))) => generation,
-                other => panic!("«{line}» no es TERMINAR: {other:?}"),
+                other => panic!("«{line}» no es FINISH: {other:?}"),
             },
             other => panic!("se esperaba Dispatch: {other:?}"),
         }
@@ -260,7 +260,7 @@ mod tests {
         let mailbox = Mailbox::default();
         let ticket = mailbox.open(1);
         let generation = dispatched(ticket.post("a"));
-        // STLN TERMINAR escrito a mano, sin número: no escribe nada y
+        // STLN FINISH escrito a mano, sin número: no escribe nada y
         // descarta lo pendiente.
         assert_eq!(mailbox.claim(None, 1), Err(Refusal::Nothing));
         assert!(mailbox.is_empty());

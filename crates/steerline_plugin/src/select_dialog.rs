@@ -679,9 +679,9 @@ impl InteractiveCommand for SelectVehicleDialog {
             Answer::Chosen(vehicle) => {
                 let selection = crate::rear_steering::selection(&vehicle);
                 if self.then.is_empty() {
-                    CommandStep::Dispatch(format!("STLN BIBLIOTECA {selection}"))
+                    CommandStep::Dispatch(format!("STLN LIBRARY {selection}"))
                 } else {
-                    CommandStep::Dispatch(format!("STLN ELEGIR {}:{selection}", self.then))
+                    CommandStep::Dispatch(format!("STLN PICK {}:{selection}", self.then))
                 }
             }
         }
@@ -815,7 +815,7 @@ mod tests {
         else {
             panic!("debe aplicar la selección");
         };
-        assert_eq!(line, format!("STLN BIBLIOTECA {id}@CONTRAFASE"));
+        assert_eq!(line, format!("STLN LIBRARY {id}@CONTRAFASE"));
 
         let mut fixed = SelectVehicleDialog::new(builtin(), AURIS.into());
         assert!(!fixed
@@ -829,7 +829,7 @@ mod tests {
         )) else {
             panic!("debe conservar la dirección convencional")
         };
-        assert_eq!(line, format!("STLN BIBLIOTECA {AURIS}"));
+        assert_eq!(line, format!("STLN LIBRARY {AURIS}"));
     }
 
     #[test]
@@ -889,7 +889,7 @@ mod tests {
         let CommandStep::Dispatch(line) = dialog.on_dialog_response(submit("-12,5")) else {
             panic!("debe aplicar un ángulo permitido");
         };
-        assert_eq!(line, format!("STLN BIBLIOTECA {id}@BOGIE2=-12,5"));
+        assert_eq!(line, format!("STLN LIBRARY {id}@BOGIE2=-12,5"));
     }
 
     #[test]
@@ -1036,7 +1036,7 @@ mod tests {
         let res = dialog.on_dialog_response(DialogResponse::Submitted(
             [("vehicle".into(), choose(index))].into_iter().collect(),
         ));
-        assert!(matches!(res, CommandStep::Dispatch(cmd) if cmd == "STLN BIBLIOTECA aashto-wb-12"));
+        assert!(matches!(res, CommandStep::Dispatch(cmd) if cmd == "STLN LIBRARY aashto-wb-12"));
         assert!(dialog.modal_dialog().is_none());
     }
 

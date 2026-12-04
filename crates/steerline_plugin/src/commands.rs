@@ -194,7 +194,7 @@ pub fn start_point(argument: &str) -> Option<[f64; 3]> {
 }
 
 /// Comando con que un comando interactivo pide escribir lo que dejó en el buzón.
-pub const FINISH: &str = "STLN TERMINAR";
+pub const FINISH: &str = "STLN FINISH";
 
 /// La línea que pide escribir lo que dejó el comando de la generación `generation`.
 pub fn finish_line(generation: u64) -> String {

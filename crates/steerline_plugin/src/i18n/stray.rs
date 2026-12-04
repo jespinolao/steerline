@@ -296,7 +296,7 @@ fn the_detector_tells_prose_from_keys() {
         assert!(is_prose(prose), "{prose}");
     }
     for key in [
-        "STLN BIBLIOTECA",
+        "STLN LIBRARY",
         "STEERLINE-FICHA",
         "u1.length",
         "counterphase",

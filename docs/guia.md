@@ -244,7 +244,7 @@ Todos empiezan por la palabra `STLN`, sola o seguida de la acción, y no disting
 | `STLN CONFIGURACION` (también `CONFIGURACIÓN`) | Botón **Configuración** (la tuerca, en el grupo «Configuración» al final de la cinta): abre el cuadro **Configuración de Steerline**, con las unidades del dibujo de las trayectorias nuevas, la norma de la fricción lateral y el estilo de las trayectorias, y guarda en el dibujo lo que cambie (ver «Unidades del dibujo», «Norma de la fricción lateral» y «Estilo»). |
 | `STLN COMANDOS` | Botón **Comandos**, junto a la tuerca: abre el cuadro **Comandos de Steerline**, con cada comando y lo que hace, solo para consultarlo. No escribe nada en el dibujo; pulsado en medio de una conducción, al cerrarse la retoma, como **Volante**. |
 
-Hay además un comando interno, `STLN TERMINAR <n>`, que el complemento envía solo al pulsar Enter para escribir el dibujo; no hace falta escribirlo. Otro comando interno, `STLN RETOMAR`, lo envía el cuadro **Volante** al cerrarse para retomar la conducción en curso; tampoco hace falta escribirlo. Al elegir la trayectoria, **Simular** envía `STLN SIMULAR <id>`, que abre el cuadro de esa trayectoria: OCS abre el cuadro de un comando solo al empezarlo.
+Hay además un comando interno, `STLN FINISH <n>`, que el complemento envía solo al pulsar Enter para escribir el dibujo; no hace falta escribirlo. Otro comando interno, `STLN RESUME`, lo envía el cuadro **Volante** al cerrarse para retomar la conducción en curso; tampoco hace falta escribirlo. Al elegir la trayectoria, **Simular** envía `STLN SIMULATE <id>`, que abre el cuadro de esa trayectoria: OCS abre el cuadro de un comando solo al empezarlo.
 
 ### Continuar como nueva y copiar
 

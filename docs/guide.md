@@ -244,7 +244,7 @@ They all start with the word `STLN`, alone or followed by the action, and are no
 | `STLN CONFIGURACION` (also `CONFIGURACIÓN`) | **Settings** button (the gear, in the "Settings" group at the end of the ribbon): opens the **Steerline settings** dialog, with the drawing units of the new paths, the side friction standard and the style of the paths, and saves in the drawing whatever changes (see "Drawing units", "Side friction standard" and "Style"). |
 | `STLN COMANDOS` | **Commands** button, next to the gear: opens the **Steerline commands** dialog, with each command and what it does, for reference only. It writes nothing to the drawing; pressed in the middle of a drive, it resumes the drive when it closes, like **Steering**. |
 
-There is also an internal command, `STLN TERMINAR <n>`, which the plugin sends by itself when you press Enter, to write to the drawing; you do not need to type it. Another internal command, `STLN RETOMAR`, is sent by the **Steering** dialog when it closes, to resume the drive in progress; you do not need to type it either. When the path is chosen, **Simulate** sends `STLN SIMULAR <id>`, which opens the dialog of that path: OCS opens the dialog of a command only when the command starts.
+There is also an internal command, `STLN FINISH <n>`, which the plugin sends by itself when you press Enter, to write to the drawing; you do not need to type it. Another internal command, `STLN RESUME`, is sent by the **Steering** dialog when it closes, to resume the drive in progress; you do not need to type it either. When the path is chosen, **Simulate** sends `STLN SIMULATE <id>`, which opens the dialog of that path: OCS opens the dialog of a command only when the command starts.
 
 ### Continue as new and copy
 

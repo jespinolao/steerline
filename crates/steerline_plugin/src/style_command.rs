@@ -1014,12 +1014,12 @@ mod tests {
 
     #[test]
     fn estilo_parses_and_is_listed() {
-        assert_eq!(parse("STLN ESTILO"), Some(Ok(Command::Style)));
+        assert_eq!(parse("STLN STYLE"), Some(Ok(Command::Style)));
         assert_eq!(parse("stln estilo"), Some(Ok(Command::Style)));
-        assert!(matches!(parse("STLN ESTILO x"), Some(Err(_))));
+        assert!(matches!(parse("STLN STYLE x"), Some(Err(_))));
         assert!(crate::commands::help()
             .iter()
-            .any(|(command, _)| *command == "STLN ESTILO"));
+            .any(|(command, _)| *command == "STLN STYLE"));
     }
 
     #[test]

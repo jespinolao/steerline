@@ -917,7 +917,7 @@ impl InteractiveCommand for CustomVehicle {
             Ok(id) => {
                 self.saved = true;
                 self.error = None;
-                CommandStep::Dispatch(format!("STLN BIBLIOTECA {id}"))
+                CommandStep::Dispatch(format!("STLN LIBRARY {id}"))
             }
             Err(error) => {
                 self.error = Some(error);
@@ -1555,7 +1555,7 @@ mod tests {
         );
         let step = cmd.on_dialog_response(response);
         assert!(
-            matches!(&step, CommandStep::Dispatch(line) if line == "STLN BIBLIOTECA e12-largo"),
+            matches!(&step, CommandStep::Dispatch(line) if line == "STLN LIBRARY e12-largo"),
             "{step:?}"
         );
         let (vehicles, errors) = load_dir_named(&dir);
@@ -1815,7 +1815,7 @@ mod tests {
         let CommandStep::Dispatch(line) = step else {
             panic!("{step:?}");
         };
-        assert_eq!(line, "STLN BIBLIOTECA propio-yutong-e12");
+        assert_eq!(line, "STLN LIBRARY propio-yutong-e12");
         assert!(dir.join("propio-yutong-e12.toml").exists());
         let _ = fs::remove_dir_all(&dir);
     }

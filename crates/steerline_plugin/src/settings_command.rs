@@ -661,7 +661,7 @@ mod tests {
     /// (`Steerline::dispatch`), que tiene el estilo.
     #[test]
     fn estilo_still_parses_and_the_gear_dialog_has_the_style() {
-        assert_eq!(parse("STLN ESTILO"), Some(Ok(Command::Style)));
+        assert_eq!(parse("STLN STYLE"), Some(Ok(Command::Style)));
         assert_eq!(parse("stln estilo"), Some(Ok(Command::Style)));
         let doc = street(4, 800.0);
         let gear = crate::Steerline::default()

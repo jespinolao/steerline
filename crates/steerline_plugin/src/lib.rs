@@ -413,7 +413,7 @@ impl Steerline {
         vehicles: &[Vehicle],
         errors: &[String],
     ) -> Result<Begin<Drive>, String> {
-        if let Some(dialog) = self.choose_first(vehicles, "CONDUCIR") {
+        if let Some(dialog) = self.choose_first(vehicles, "DRIVE") {
             return Ok(Begin::Choose(Box::new(dialog)));
         }
         let ticket = self.pending.open(tab);
@@ -532,7 +532,7 @@ impl Steerline {
     fn steering(&self, host: &mut dyn HostApi) {
         let tab = host.tab_id();
         if self.parked_min_radius(tab, &DrawingId::of(host)).is_none() {
-            if let Some(dialog) = self.choose_first(&all_vehicles().0, "VOLANTE") {
+            if let Some(dialog) = self.choose_first(&all_vehicles().0, "STEERING") {
                 return host.start_interactive(Box::new(dialog));
             }
         }
@@ -610,7 +610,7 @@ impl Steerline {
     /// del vehículo `id` o, sin él, del actual.
     fn custom_vehicle(&self, host: &mut dyn HostApi, id: Option<&str>) {
         if id.is_none() {
-            if let Some(dialog) = self.choose_first(&all_vehicles().0, "PROPIO") {
+            if let Some(dialog) = self.choose_first(&all_vehicles().0, "CUSTOM") {
                 return host.start_interactive(Box::new(dialog));
             }
         }
@@ -737,7 +737,7 @@ impl Steerline {
         corner: bool,
     ) -> Result<Begin<template_command::TemplateCommand>, String> {
         let (vehicles, rejected) = all_vehicles();
-        let then = if corner { "ESQUINA" } else { "PLANTILLA" };
+        let then = if corner { "CORNER" } else { "TEMPLATE" };
         if let Some(dialog) = self.choose_first(&vehicles, then) {
             return Ok(Begin::Choose(Box::new(dialog)));
         }
@@ -838,11 +838,11 @@ impl Steerline {
             return host.push_error(&error);
         }
         match then {
-            "CONDUCIR" => self.drive(host),
-            "PLANTILLA" => self.template(host, false),
-            "ESQUINA" => self.template(host, true),
-            "PROPIO" => self.custom_vehicle(host, None),
-            "VOLANTE" => self.steering(host),
+            "DRIVE" => self.drive(host),
+            "TEMPLATE" => self.template(host, false),
+            "CORNER" => self.template(host, true),
+            "CUSTOM" => self.custom_vehicle(host, None),
+            "STEERING" => self.steering(host),
             _ => {}
         }
     }
@@ -1005,7 +1005,7 @@ mod tests {
 
     /// Las líneas que Steerline envía a OCS (terminar, retomar, elegir un
     /// vehículo, abrir el cuadro de una simulación) son comandos `STLN` que
-    /// Steerline reconoce.
+    /// Steerline reconoce, en inglés como los demás.
     #[test]
     fn the_lines_steerline_sends_itself_are_stln_commands() {
         for line in [
@@ -1016,6 +1016,9 @@ mod tests {
             assert!(line.starts_with("STLN "), "{line}");
             assert!(matches!(commands::parse(&line), Some(Ok(_))), "{line}");
         }
+        assert_eq!(commands::finish_line(3), "STLN FINISH 3");
+        assert_eq!(steering::RESUME, "STLN RESUME");
+        assert_eq!(simulate_command::simulate_line("T1"), "STLN SIMULATE T1");
     }
 
     /// Los instaladores reconocen una instalación anterior solo por
@@ -1389,7 +1392,7 @@ mod tests {
         else {
             panic!("the selector did not dispatch");
         };
-        let id = line.strip_prefix("STLN ELEGIR CONDUCIR:").unwrap();
+        let id = line.strip_prefix("STLN PICK DRIVE:").unwrap();
         assert!(matches!(commands::parse(&line), Some(Ok(Command::Pick))));
         plugin.select(&vehicles, id).unwrap();
         assert_eq!(plugin.current(), id);
@@ -1434,9 +1437,9 @@ mod tests {
     fn every_command_that_starts_geometry_opens_the_selector_for_a_gone_vehicle() {
         let (plugin, memory) = gone_plugin("gone-everywhere");
         let vehicles = library::builtin();
-        // VEHICULO no: abre su biblioteca de todos modos (ver
+        // VEHICLE no: abre su biblioteca de todos modos (ver
         // `a_gone_current_vehicle_opens_the_same_library_once`).
-        for then in ["CONDUCIR", "PLANTILLA", "ESQUINA"] {
+        for then in ["DRIVE", "TEMPLATE", "CORNER"] {
             assert!(plugin.choose_first(&vehicles, then).is_some(), "{then}");
         }
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
@@ -1916,7 +1919,7 @@ mod tests {
             .unwrap()
             .unwrap();
 
-        assert!(plugin.dispatch(&mut host, "STLN SIMULAR"));
+        assert!(plugin.dispatch(&mut host, "STLN SIMULATE"));
         let mut asking = host.started.pop().expect("pide la trayectoria");
         assert!(asking.needs_object_pick() && asking.modal_dialog().is_none());
         let step = asking.on_object_pick(codec::Handle::new(t.entities[0]), [0.0; 3]);
@@ -2008,9 +2011,9 @@ mod tests {
         let newer =
             "La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.";
         for line in [
-            "STLN SIMULAR".to_string(),
-            format!("STLN SIMULAR {}", t.id),
-            "STLN PERFIL".to_string(),
+            "STLN SIMULATE".to_string(),
+            format!("STLN SIMULATE {}", t.id),
+            "STLN PROFILE".to_string(),
         ] {
             assert!(plugin.dispatch(&mut host, &line), "{line}");
             assert_eq!(host.fake.errors, [newer], "{line}");
@@ -2053,7 +2056,7 @@ mod tests {
             started: Vec::new(),
             output: Vec::new(),
         };
-        assert!(plugin.dispatch(&mut host, "STLN CONFIGURACION"));
+        assert!(plugin.dispatch(&mut host, "STLN SETTINGS"));
         let mut dialog = host.started.pop().expect("abre el cuadro");
         let mut values = as_shown(&dialog.modal_dialog().unwrap());
         values.insert(
@@ -2150,7 +2153,7 @@ mod tests {
                 output: Vec::new(),
             };
             kept_drive(&plugin, &mut host.fake, &[]);
-            assert!(plugin.dispatch(&mut host, "STLN COMANDOS"));
+            assert!(plugin.dispatch(&mut host, "STLN COMMANDS"));
             assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
             let mut dialog = host.started.pop().expect("abre el cuadro");
             let def = dialog.modal_dialog().expect("el cuadro");
@@ -2187,11 +2190,11 @@ mod tests {
             started: Vec::new(),
             output: Vec::new(),
         };
-        assert!(plugin.dispatch(&mut host, "STLN COMANDOS"));
+        assert!(plugin.dispatch(&mut host, "STLN COMMANDS"));
         let mut dialog = host.started.pop().expect("abre el cuadro");
         let step = dialog.on_dialog_response(DialogResponse::Submitted(Default::default()));
         assert!(matches!(step, CommandStep::Done), "{step:?}");
-        assert!(plugin.dispatch(&mut host, "STLN COMANDOS"));
+        assert!(plugin.dispatch(&mut host, "STLN COMMANDS"));
         let mut dialog = host.started.pop().expect("abre el cuadro");
         let step = dialog.on_dialog_response(DialogResponse::Cancelled);
         assert!(matches!(step, CommandStep::Cancel), "{step:?}");
@@ -2361,13 +2364,13 @@ mod tests {
         type Action = Box<dyn Fn(&Steerline)>;
         let actions: [(&str, Action); 2] = [
             (
-                "BIBLIOTECA <id>",
+                "LIBRARY <id>",
                 Box::new(move |p| {
                     p.select(&library::builtin(), &other).unwrap();
                 }),
             ),
             (
-                "PROPIO",
+                "CUSTOM",
                 Box::new(|p| {
                     p.custom_command(None).unwrap();
                 }),
@@ -2437,7 +2440,7 @@ mod tests {
         kept_drive(&plugin, &mut doc, &[[30.0, 6.0, 0.0]]);
         let step = accept_steering(&plugin, &mut doc, 20.0);
         assert!(
-            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RETOMAR"),
+            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RESUME"),
             "{step:?}"
         );
         assert_eq!(plugin.free().radius, Some(20.0));
@@ -3192,10 +3195,10 @@ mod tests {
         let mut prompts = Vec::new();
         let mut dialogs = Vec::new();
         for line in [
-            "STLN CONFIGURACION",
-            "STLN VOLANTE",
-            "STLN BIBLIOTECA",
-            "STLN COMANDOS",
+            "STLN SETTINGS",
+            "STLN STEERING",
+            "STLN LIBRARY",
+            "STLN COMMANDS",
         ] {
             assert!(plugin.dispatch(&mut host, line), "{line}");
             let command = host.started.pop().unwrap_or_else(|| panic!("{line}"));
@@ -3203,7 +3206,7 @@ mod tests {
             dialogs.push(command.modal_dialog().unwrap_or_else(|| panic!("{line}")));
         }
         // Antes de conducir: después, RETOMAR retomaría la conducción.
-        for line in ["STLN RETOMAR", "STLN NADA", "STLN BIBLIOTECA ya-no-esta"] {
+        for line in ["STLN RESUME", "STLN NADA", "STLN LIBRARY ya-no-esta"] {
             assert!(plugin.dispatch(&mut host, line), "{line}");
         }
         assert!(plugin.dispatch(&mut host, "STLN"));

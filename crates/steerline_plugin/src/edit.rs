@@ -1857,7 +1857,7 @@ mod tests {
         // OCS corre el guion línea por línea; la primera es TERMINAR.
         let line = script.lines().next().unwrap_or_default();
         let Some(Ok(Command::Finish(generation))) = parse(line) else {
-            panic!("«{line}» no es TERMINAR");
+            panic!("«{line}» no es FINISH");
         };
         let change = mailbox
             .claim(generation, 0)

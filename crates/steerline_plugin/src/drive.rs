@@ -1402,7 +1402,7 @@ mod tests {
                 Some(Ok(commands::Command::Finish(generation))) => out
                     .claim(generation, 0)
                     .expect("la conducción quedó en el buzón"),
-                other => panic!("«{line}» no es TERMINAR: {other:?}"),
+                other => panic!("«{line}» no es FINISH: {other:?}"),
             },
             other => panic!("Enter debía pedir terminar: {other:?}"),
         }
@@ -4110,10 +4110,10 @@ mod tests {
     /// cambio en el buzón: el cambio, aplicado al dibujo.
     fn applied(step: CommandStep, out: &Outbox, doc: &mut FakeDoc) -> Trajectory {
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
         let Some(Ok(commands::Command::Finish(generation))) = commands::parse(&line) else {
-            panic!("«{line}» no es TERMINAR");
+            panic!("«{line}» no es FINISH");
         };
         let change = out
             .claim(generation, 0)

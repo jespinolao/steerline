@@ -22,7 +22,7 @@ use steerline_engine::free::FreeSteer;
 use steerline_engine::side_friction::{table_friction, Standard};
 
 /// Comando con que el cuadro pide retomar la conducción guardada.
-pub const RESUME: &str = "STLN RETOMAR";
+pub const RESUME: &str = "STLN RESUME";
 
 /// Un radio a esta distancia (m) del mínimo o menos es el mínimo: medio
 /// centímetro, para que la cifra que muestra el cuadro (2 decimales) valga.
@@ -810,7 +810,7 @@ mod tests {
         let mut resuming = SteeringDialog::new(MIN, FreeSteer::default(), slot.clone(), true);
         let step = resuming.on_dialog_response(DialogResponse::Submitted(radius_only(25.0)));
         assert!(
-            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RETOMAR"),
+            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RESUME"),
             "{step:?}"
         );
         // El mínimo vuelve a ser «sin radio fijado».
@@ -826,7 +826,7 @@ mod tests {
         let mut resuming = SteeringDialog::new(MIN, FreeSteer::default(), slot.clone(), true);
         let step = resuming.on_dialog_response(DialogResponse::Cancelled);
         assert!(
-            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RETOMAR"),
+            matches!(&step, CommandStep::Dispatch(line) if line == "STLN RESUME"),
             "{step:?}"
         );
         let mut plain = SteeringDialog::new(MIN, FreeSteer::default(), slot.clone(), false);
