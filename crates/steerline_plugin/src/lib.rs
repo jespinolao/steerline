@@ -978,18 +978,38 @@ mod tests {
     /// complemento toda palabra que empieza por uno de sus prefijos
     /// (`advertises_command` en `process/manager.rs` de la API), lo muestra
     /// en «Commands:» de su administrador de complementos y busca por él.
-    /// Ningún comando, alias ni nombre traducido de OCS empieza por STLN. La
-    /// cinta corre el comando completo: el botón Conducir corre `STLN DRIVE`.
+    /// Ningún comando, alias ni nombre traducido de OCS empieza por STLN.
+    /// Declara además los tres comandos sin botón, para que OCS los sugiera
+    /// al escribir. La cinta corre el comando completo: el botón Conducir
+    /// corre `STLN DRIVE`.
     #[test]
     fn the_manifest_declares_the_stln_prefix_and_the_ribbon_runs_it() {
-        assert_eq!(manifest().command_prefixes, ["STLN"]);
+        assert_eq!(
+            manifest().command_prefixes,
+            ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]
+        );
         let toml = include_str!("../../../plugin.toml");
         assert!(
-            toml.lines()
-                .any(|line| line.trim() == r#"command_prefixes = ["STLN"]"#),
+            toml.lines().any(|line| line.trim()
+                == r#"command_prefixes = ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]"#),
             "{toml}"
         );
         assert!(ribbon::command_ids().contains(&"STLN DRIVE"));
+    }
+
+    /// Cada comando de la lista está en las sugerencias de OCS: es un id de
+    /// la cinta o está en `command_prefixes` (`command_names` en
+    /// `process/manager.rs` de la API).
+    #[test]
+    fn every_listed_command_is_in_ocs_suggestions() {
+        let ids = ribbon::command_ids();
+        for (command, _) in commands::help() {
+            let command = command.trim_end_matches(" [id]");
+            assert!(
+                ids.contains(&command) || commands::PREFIXES.contains(&command),
+                "{command}"
+            );
+        }
     }
 
     /// OCS ofrece cada línea a cada complemento antes que a sus comandos
@@ -1041,7 +1061,8 @@ mod tests {
     /// Los instaladores reconocen una instalación anterior solo por
     /// `command_prefixes = ["STEERLINE"]`, el de las primeras versiones, y
     /// nunca por un prefijo que empiece por STL, que podría declarar un
-    /// complemento de archivos STL. El `plugin.toml` de hoy declara `STLN`.
+    /// complemento de archivos STL. El `plugin.toml` de hoy declara `STLN` y
+    /// los tres comandos sin botón.
     #[test]
     fn the_installers_recognise_an_older_install_only_by_the_steerline_prefix() {
         let windows = String::from_utf8_lossy(include_bytes!("../../../tools/instalar.ps1"));
@@ -1064,7 +1085,10 @@ mod tests {
             .lines()
             .find(|line| line.trim_start().starts_with("command_prefixes"))
             .expect("command_prefixes");
-        assert_eq!(declared.trim(), r#"command_prefixes = ["STLN"]"#);
+        assert_eq!(
+            declared.trim(),
+            r#"command_prefixes = ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]"#
+        );
     }
 
     /// Windows PowerShell 5.1 lee como ANSI un script UTF-8 sin BOM y

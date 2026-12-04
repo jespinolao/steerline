@@ -5,12 +5,18 @@
 
 use crate::drive::Mode;
 
-/// El prefijo de los comandos. OCS anuncia como de un complemento toda
-/// palabra que empieza por uno de sus prefijos (y la corre primero en él), lo
-/// muestra en su administrador de complementos y busca por él. Ningún comando,
-/// alias ni nombre traducido de OCS empieza por STLN, así que no captura
-/// ninguno; `parse` reclama solo la palabra entera.
-pub const PREFIXES: &[&str] = &["STLN"];
+/// Los prefijos de los comandos (`command_prefixes`). OCS anuncia como de un
+/// complemento toda palabra que empieza por uno de sus prefijos (y la corre
+/// primero en él) y busca por ellos. Ningún comando, alias ni nombre
+/// traducido de OCS empieza por STLN, así que `STLN` no captura ninguno;
+/// `parse` reclama solo la palabra entera.
+///
+/// Las entradas con espacio solo llevan a las sugerencias de OCS los
+/// comandos que no tienen botón: las sugerencias ya tienen los ids de la
+/// cinta. OCS compara cada prefijo con la primera palabra de la línea, así
+/// que esas entradas no cambian adónde va una línea. El administrador de
+/// complementos las muestra todas en «Commands:».
+pub const PREFIXES: &[&str] = &["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"];
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Command {
@@ -302,7 +308,8 @@ mod tests {
     /// la acción. Ninguna otra palabra es de Steerline: ni `STL` ni
     /// `STEERLINE`, ni las que solo empiezan por STLN (`STLNX`), ni `STLOUT`,
     /// la exportación de OCS; `parse` no las reclama y OCS las corre como
-    /// siempre. El prefijo declarado es `STLN`.
+    /// siempre. El prefijo declarado es `STLN`, con los tres comandos sin
+    /// botón que se escriben enteros en las sugerencias de OCS.
     #[test]
     fn commands_are_written_with_stln_and_only_the_whole_word_is_claimed() {
         assert_eq!(parse("STLN"), Some(Ok(Command::Ask)));
@@ -333,7 +340,10 @@ mod tests {
             assert_eq!(parse(line), None, "{line}");
         }
         assert_eq!(parse("STLN FINISH 7"), Some(Ok(Command::Finish(Some(7)))));
-        assert_eq!(PREFIXES, ["STLN"]);
+        assert_eq!(
+            PREFIXES,
+            ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]
+        );
     }
 
     #[test]
