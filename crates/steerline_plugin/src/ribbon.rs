@@ -60,12 +60,12 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
             title: text(tr!("ribbon", "vehicle")),
             tools: vec![
                 large(
-                    "STLN BIBLIOTECA",
+                    "STLN LIBRARY",
                     tr!("ribbon", "library"),
                     icon!("biblioteca"),
                 ),
                 large(
-                    "STLN PROPIO",
+                    "STLN CUSTOM",
                     tr!("ribbon", "create-vehicle"),
                     icon!("propio"),
                 ),
@@ -74,7 +74,7 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
         RibbonGroup {
             title: text(tr!("ribbon", "path")),
             tools: vec![
-                large("STLN", tr!("ribbon", "drive"), icon!("conducir")),
+                large("STLN DRIVE", tr!("ribbon", "drive"), icon!("conducir")),
                 RibbonItem::LargeDropdown {
                     // Su propio id: la cinta guarda con él el ítem elegido, y no
                     // es un comando. La cara corre el último ítem elegido
@@ -86,31 +86,31 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
                     icon: icon!("continuar"),
                     items: vec![
                         (
-                            "STLN CONTINUAR",
+                            "STLN CONTINUE",
                             text(tr!("ribbon", "continue")),
                             icon!("continuar_menu"),
                         ),
                         (
-                            "STLN CONTINUAR NUEVA",
+                            "STLN BRANCH",
                             text(tr!("ribbon", "continue-as-new")),
                             icon!("continuar_nueva"),
                         ),
                         (
-                            "STLN COPIAR",
+                            "STLN COPY",
                             text(tr!("ribbon", "copy-and-continue")),
                             icon!("copiar"),
                         ),
                     ],
-                    default: "STLN CONTINUAR",
+                    default: "STLN CONTINUE",
                 },
-                large("STLN ESQUINA", tr!("ribbon", "corner"), icon!("esquina")),
+                large("STLN CORNER", tr!("ribbon", "corner"), icon!("esquina")),
                 // Libre y Recto en una columna; Arco y Marcha atrás en la
                 // siguiente, sin espacio libre bajo Marcha atrás sola.
-                labeled("STLN LIBRE", tr!("ribbon", "free"), icon!("libre")),
-                labeled("STLN RECTO", tr!("ribbon", "straight"), icon!("recto")),
+                labeled("STLN FREE", tr!("ribbon", "free"), icon!("libre")),
+                labeled("STLN STRAIGHT", tr!("ribbon", "straight"), icon!("recto")),
                 column_break(),
-                labeled("STLN ARCO", tr!("ribbon", "arc"), icon!("arco")),
-                labeled("STLN ATRAS", tr!("ribbon", "reverse"), icon!("atras")),
+                labeled("STLN ARC", tr!("ribbon", "arc"), icon!("arco")),
+                labeled("STLN REVERSE", tr!("ribbon", "reverse"), icon!("atras")),
                 RibbonItem::LargeDropdown {
                     // Como el de Continuar: su propio id, que no es un
                     // comando, y la cara corre el último ítem elegido; la
@@ -123,14 +123,14 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
                     label: FOLLOW_CHOSEN,
                     icon: icon!("editar"),
                     items: vec![
-                        ("STLN EDITAR", text(tr!("ribbon", "edit")), icon!("editar")),
+                        ("STLN EDIT", text(tr!("ribbon", "edit")), icon!("editar")),
                         (
-                            "STLN QUITAR",
+                            "STLN REMOVE",
                             text(tr!("ribbon", "remove-segment")),
                             icon!("quitar"),
                         ),
                         (
-                            "STLN DESENGANCHAR",
+                            "STLN UNCOUPLE",
                             text(tr!("ribbon", "uncouple")),
                             icon!("desenganchar"),
                         ),
@@ -138,21 +138,21 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
                         // de borrar de Open CAD Studio (GPL-3.0), modificado en
                         // 2026.
                         (
-                            "STLN BORRAR",
+                            "STLN DELETE",
                             text(tr!("ribbon", "delete")),
                             icon!("borrar"),
                         ),
                     ],
-                    default: "STLN EDITAR",
+                    default: "STLN EDIT",
                 },
                 large(
-                    "STLN VEHICULO",
+                    "STLN VEHICLE",
                     tr!("ribbon", "change-vehicle"),
                     icon!("cambiar"),
                 ),
-                large("STLN FICHA", tr!("ribbon", "sheet"), icon!("ficha")),
-                large("STLN SIMULAR", tr!("ribbon", "simulate"), icon!("simular")),
-                large("STLN PERFIL", tr!("ribbon", "profile"), icon!("perfil")),
+                large("STLN SHEET", tr!("ribbon", "sheet"), icon!("ficha")),
+                large("STLN SIMULATE", tr!("ribbon", "simulate"), icon!("simular")),
+                large("STLN PROFILE", tr!("ribbon", "profile"), icon!("perfil")),
                 large("STLN 3D", tr!("ribbon", "view-3d"), icon!("modelo-3d")),
             ],
         },
@@ -163,12 +163,12 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
             title: text(tr!("ribbon", "settings")),
             tools: vec![
                 large(
-                    "STLN CONFIGURACION",
+                    "STLN SETTINGS",
                     tr!("ribbon", "settings"),
                     icon!("configuracion"),
                 ),
                 large(
-                    "STLN COMANDOS",
+                    "STLN COMMANDS",
                     tr!("ribbon", "commands"),
                     icon!("comandos"),
                 ),
@@ -349,19 +349,30 @@ mod tests {
         }
     }
 
-    /// Cada botón y cada ítem de menú corre un comando `STLN …`, o `STLN`
-    /// mismo (Conducir).
+    /// Cada botón y cada ítem de menú corre un comando `STLN …` completo,
+    /// sin pregunta: Conducir corre `STLN DRIVE`, no `STLN` solo.
     #[test]
     fn every_ribbon_command_is_an_stln_command() {
         for id in command_ids() {
-            assert!(id == "STLN" || id.starts_with("STLN "), "{id}");
+            assert!(id.starts_with("STLN "), "{id}");
         }
+    }
+
+    /// Cada id de la cinta es `STLN` y su acción en inglés, la que lista el
+    /// cuadro «Comandos».
+    #[test]
+    fn every_ribbon_id_is_stln_and_its_english_action() {
+        for id in command_ids() {
+            let word = id.strip_prefix("STLN ").expect(id);
+            assert_eq!(crate::commands::listed_action(word), Some(word), "{id}");
+        }
+        assert!(command_ids().contains(&"STLN DRIVE"));
     }
 
     #[test]
     fn the_ribbon_has_no_frames_dropdown_nor_volante_nor_plantilla() {
         let ids = command_ids();
-        for id in ["STLN VOLANTE", "STLN PLANTILLA"] {
+        for id in ["STLN STEERING", "STLN TEMPLATE"] {
             assert!(!ids.contains(&id), "{id}: {ids:?}");
         }
         assert!(ids.iter().all(|id| !id.contains("CUADROS")), "{ids:?}");
@@ -414,13 +425,10 @@ mod tests {
         assert!(matches!(crate::commands::parse(id), Some(Err(_)) | None));
         // Hasta que se elija otro ítem, la cara corre Continuar; después,
         // el último elegido.
-        assert_eq!(default, "STLN CONTINUAR");
+        assert_eq!(default, "STLN CONTINUE");
         assert_eq!(items[0].0, default);
         let commands: Vec<_> = items.iter().map(|(c, _, _)| *c).collect();
-        assert_eq!(
-            commands,
-            ["STLN CONTINUAR", "STLN CONTINUAR NUEVA", "STLN COPIAR"]
-        );
+        assert_eq!(commands, ["STLN CONTINUE", "STLN BRANCH", "STLN COPY"]);
         // Cada ítem es un comando que Steerline reconoce.
         for command in commands {
             assert!(
@@ -442,15 +450,15 @@ mod tests {
             crate::commands::parse(EDIT_MENU),
             Some(Err(_)) | None
         ));
-        assert_eq!(default, "STLN EDITAR");
+        assert_eq!(default, "STLN EDIT");
         let listed: Vec<_> = items.iter().map(|(c, l, _)| (*c, *l)).collect();
         assert_eq!(
             listed,
             [
-                ("STLN EDITAR", "Editar"),
-                ("STLN QUITAR", "Quitar tramo"),
-                ("STLN DESENGANCHAR", "Desenganchar"),
-                ("STLN BORRAR", "Borrar"),
+                ("STLN EDIT", "Editar"),
+                ("STLN REMOVE", "Quitar tramo"),
+                ("STLN UNCOUPLE", "Desenganchar"),
+                ("STLN DELETE", "Borrar"),
             ]
         );
         // Con el ícono de su botón de antes.
@@ -523,7 +531,7 @@ mod tests {
     #[test]
     fn the_drive_group_has_the_mode_buttons() {
         let ids = command_ids();
-        for id in ["STLN LIBRE", "STLN RECTO", "STLN ARCO"] {
+        for id in ["STLN FREE", "STLN STRAIGHT", "STLN ARC"] {
             assert!(ids.contains(&id), "{id}: {ids:?}");
         }
     }
@@ -535,10 +543,10 @@ mod tests {
         use crate::i18n::{speaking, Language};
         let ids = command_ids();
         let at = |id| ids.iter().position(|&i| i == id).unwrap();
-        assert_eq!(at("STLN ATRAS"), at("STLN ARCO") + 1, "{ids:?}");
+        assert_eq!(at("STLN REVERSE"), at("STLN ARC") + 1, "{ids:?}");
         let reverse = |groups: &[RibbonGroup]| {
             groups[1].tools.iter().find_map(|item| match item {
-                RibbonItem::LabeledTool(t) if t.id == "STLN ATRAS" => Some(t.label),
+                RibbonItem::LabeledTool(t) if t.id == "STLN REVERSE" => Some(t.label),
                 _ => None,
             })
         };
@@ -557,7 +565,7 @@ mod tests {
         let trajectory = &SteerlineRibbon.ribbon_groups()[1];
         assert!(trajectory.tools.iter().any(|item| matches!(
             item,
-            RibbonItem::LargeTool(t) if t.id == "STLN SIMULAR" && t.label == "Simular"
+            RibbonItem::LargeTool(t) if t.id == "STLN SIMULATE" && t.label == "Simular"
         )));
     }
 
@@ -566,7 +574,7 @@ mod tests {
         let (_, items, _) = menu(EDIT_MENU);
         assert!(items
             .iter()
-            .any(|(id, label, _)| *id == "STLN DESENGANCHAR" && *label == "Desenganchar"));
+            .any(|(id, label, _)| *id == "STLN UNCOUPLE" && *label == "Desenganchar"));
     }
 
     /// El estilo se elige en el cuadro de la tuerca: la cinta no tiene un
@@ -574,9 +582,9 @@ mod tests {
     #[test]
     fn the_style_is_set_from_the_gear_and_has_no_button() {
         let ids = command_ids();
-        assert!(!ids.contains(&"STLN ESTILO"), "{ids:?}");
+        assert!(!ids.contains(&"STLN STYLE"), "{ids:?}");
         assert!(matches!(
-            crate::commands::parse("STLN ESTILO"),
+            crate::commands::parse("STLN STYLE"),
             Some(Ok(crate::commands::Command::Style))
         ));
     }
@@ -596,7 +604,7 @@ mod tests {
         let trajectory = &SteerlineRibbon.ribbon_groups()[1];
         assert!(trajectory.tools.iter().any(|item| matches!(
             item,
-            RibbonItem::LargeTool(t) if t.id == "STLN PERFIL" && t.label == "Perfil"
+            RibbonItem::LargeTool(t) if t.id == "STLN PROFILE" && t.label == "Perfil"
         )));
     }
 
@@ -605,20 +613,20 @@ mod tests {
         let trajectory = &SteerlineRibbon.ribbon_groups()[1];
         assert!(trajectory.tools.iter().any(|item| matches!(
             item,
-            RibbonItem::LargeTool(t) if t.id == "STLN ESQUINA" && t.label == "Esquina"
+            RibbonItem::LargeTool(t) if t.id == "STLN CORNER" && t.label == "Esquina"
         )));
         assert!(matches!(
-            crate::commands::parse("STLN ESQUINA"),
+            crate::commands::parse("STLN CORNER"),
             Some(Ok(crate::commands::Command::Corner))
         ));
         assert!(crate::commands::help()
             .iter()
-            .any(|(command, _)| *command == "STLN ESQUINA"));
+            .any(|(command, _)| *command == "STLN CORNER"));
     }
 
     #[test]
     fn the_trajectory_group_can_remove_the_last_segment() {
-        assert!(command_ids().contains(&"STLN QUITAR"));
+        assert!(command_ids().contains(&"STLN REMOVE"));
     }
 
     /// Cada botón y cada ítem de menú: comando, rótulo e ícono.
@@ -667,7 +675,7 @@ mod tests {
         // Los rótulos de algunos botones, en el orden de `Language::ALL`.
         let expected = [
             (
-                "STLN PROPIO",
+                "STLN CUSTOM",
                 [
                     "Crear\nvehículo",
                     "Create\nvehicle",
@@ -681,7 +689,7 @@ mod tests {
             ),
             // Un ítem de menú, en una sola línea.
             (
-                "STLN QUITAR",
+                "STLN REMOVE",
                 [
                     "Quitar tramo",
                     "Remove segment",
@@ -694,7 +702,7 @@ mod tests {
                 ],
             ),
             (
-                "STLN VEHICULO",
+                "STLN VEHICLE",
                 [
                     "Cambiar\nvehículo",
                     "Change\nvehicle",
@@ -707,7 +715,7 @@ mod tests {
                 ],
             ),
             (
-                "STLN",
+                "STLN DRIVE",
                 [
                     "Conducir", "Drive", "Conduire", "Fahren", "Conduci", "驾驶", "走行", "주행",
                 ],
@@ -726,7 +734,7 @@ mod tests {
                 ],
             ),
             (
-                "STLN CONFIGURACION",
+                "STLN SETTINGS",
                 [
                     "Configuración",
                     "Settings",
@@ -739,7 +747,7 @@ mod tests {
                 ],
             ),
             (
-                "STLN COMANDOS",
+                "STLN COMMANDS",
                 [
                     "Comandos",
                     "Commands",
@@ -836,7 +844,7 @@ mod tests {
             let free = trajectory
                 .tools
                 .iter()
-                .position(|item| matches!(item, RibbonItem::LabeledTool(t) if t.id == "STLN LIBRE"))
+                .position(|item| matches!(item, RibbonItem::LabeledTool(t) if t.id == "STLN FREE"))
                 .expect("el botón Libre");
             let shape: Vec<&str> = trajectory.tools[free..free + 5]
                 .iter()
@@ -848,11 +856,17 @@ mod tests {
                 .collect();
             assert_eq!(
                 shape,
-                ["STLN LIBRE", "STLN RECTO", "|", "STLN ARCO", "STLN ATRAS"]
+                [
+                    "STLN FREE",
+                    "STLN STRAIGHT",
+                    "|",
+                    "STLN ARC",
+                    "STLN REVERSE"
+                ]
             );
             assert_eq!(
                 small_columns(trajectory),
-                [["STLN LIBRE", "STLN RECTO"], ["STLN ARCO", "STLN ATRAS"]]
+                [["STLN FREE", "STLN STRAIGHT"], ["STLN ARC", "STLN REVERSE"]]
             );
         }
     }
@@ -870,21 +884,18 @@ mod tests {
         else {
             panic!("el grupo Configuración tiene dos botones grandes");
         };
-        assert_eq!(
-            (gear.id, gear.label),
-            ("STLN CONFIGURACION", "Configuración")
-        );
+        assert_eq!((gear.id, gear.label), ("STLN SETTINGS", "Configuración"));
         let gear_icon = &include_bytes!("../icons/configuracion.svg")[..];
         assert!(matches!(&gear.icon, IconKind::Svg(bytes) if *bytes == gear_icon));
         assert!(matches!(
             crate::commands::parse(gear.id),
             Some(Ok(crate::commands::Command::Settings))
         ));
-        assert_eq!((list.id, list.label), ("STLN COMANDOS", "Comandos"));
+        assert_eq!((list.id, list.label), ("STLN COMMANDS", "Comandos"));
         let list_icon = &include_bytes!("../icons/comandos.svg")[..];
         assert!(matches!(&list.icon, IconKind::Svg(bytes) if *bytes == list_icon));
         assert!(matches!(crate::commands::parse(list.id), Some(Ok(_))));
         let listed = |id: &str| crate::commands::help().iter().any(|(c, _)| *c == id);
-        assert!(listed("STLN CONFIGURACION") && listed("STLN COMANDOS"));
+        assert!(listed("STLN SETTINGS") && listed("STLN COMMANDS"));
     }
 }

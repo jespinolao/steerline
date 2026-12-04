@@ -962,7 +962,7 @@ mod tests {
     /// (`advertises_command` en `process/manager.rs` de la API), lo muestra
     /// en «Commands:» de su administrador de complementos y busca por él.
     /// Ningún comando, alias ni nombre traducido de OCS empieza por STLN. La
-    /// cinta corre la palabra misma: el botón Conducir corre `STLN`.
+    /// cinta corre el comando completo: el botón Conducir corre `STLN DRIVE`.
     #[test]
     fn the_manifest_declares_the_stln_prefix_and_the_ribbon_runs_it() {
         assert_eq!(manifest().command_prefixes, ["STLN"]);
@@ -972,7 +972,7 @@ mod tests {
                 .any(|line| line.trim() == r#"command_prefixes = ["STLN"]"#),
             "{toml}"
         );
-        assert!(ribbon::command_ids().contains(&"STLN"));
+        assert!(ribbon::command_ids().contains(&"STLN DRIVE"));
     }
 
     /// OCS ofrece cada línea a cada complemento antes que a sus comandos
