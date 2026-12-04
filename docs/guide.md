@@ -376,7 +376,7 @@ And eight design vehicles of the urban standard REDEVU (MINVU, 2009, plates 2.02
 | `redevu-bus-articulado-clase-c` | Articulated bus class C, 18.29 m | C |
 | `redevu-tracto-semirremolque` | Tractor-semitrailer (WB-15), 16.70 m | semitrailer |
 
-And six AASHTO (2018) design vehicles, in their metric version: a bus, a rigid truck, three tractor-semitrailers and a double semitrailer. AASHTO does not tabulate how far the frame of the tractor extends behind its drive axle, so on the three tractor-semitrailers 1.35 m is assumed, the dimension labeled on the figure of the WB-62 (the same assumption is used in the tractors of REDEVU and of Peru). That value and the rest of what was derived or assumed are in the same document; the sources of the double semitrailer, and what was derived or assumed for it, are in its [sheet](fichas-flota-integral/logistica-portuaria-pesada.md):
+And ten AASHTO (2018) design vehicles, in their metric version: a bus, a rigid truck, three tractor-semitrailers, a double semitrailer and four recreational vehicles (a motor home, alone or with a boat trailer, and a car, drawn as a pickup, with a camper trailer or with a boat trailer). AASHTO does not tabulate how far the frame of the tractor extends behind its drive axle, so on the three tractor-semitrailers 1.35 m is assumed, the dimension labeled on the figure of the WB-62 (the same assumption is used in the tractors of REDEVU and of Peru). That value and the rest of what was derived or assumed are in the same document; the sources of the double semitrailer, and what was derived or assumed for it, are in its [sheet](fichas-flota-integral/logistica-portuaria-pesada.md):
 
 | Id | Vehicle | Class |
 |---|---|---|
@@ -386,6 +386,10 @@ And six AASHTO (2018) design vehicles, in their metric version: a bus, a rigid t
 | `aashto-wb-19` | Tractor-semitrailer WB-19 [WB-62], 21.03 m | semitrailer |
 | `aashto-wb-20` | Tractor-semitrailer WB-20 [WB-67], 22.40 m | semitrailer |
 | `aashto-wb-20d` | Double semitrailer WB-20D [WB-67D], 22.04 m | double semitrailer |
+| `aashto-mh` | Motor home MH, 9.15 m | motor home |
+| `aashto-p-t` | Car and camper trailer P/T, 14.84 m | car with trailer |
+| `aashto-p-b` | Car and boat trailer P/B, 12.80 m | car with trailer |
+| `aashto-mh-b` | Motor home and boat trailer MH/B, 16.16 m | motor home with trailer |
 
 And four design vehicles of Peru's *Manual de Carreteras: Diseño Geométrico* DG-2018 (MTC), with the radii and angles of its 180° turning tables. What was derived or assumed is in the same document:
 

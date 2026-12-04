@@ -209,6 +209,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12", 0) => TANDEM,
         ("redevu-tracto-semirremolque" | "aashto-wb-19" | "aashto-wb-20", 0 | 1) => TANDEM,
         ("aashto-wb-12", 1) => TANDEM,
+        // El tándem del remolque casa rodante del P/T de AASHTO: sus ejes a
+        // 0,76 m, medidos a escala en la Figura 2-30 (p. 2-83).
+        ("aashto-p-t", 1) => &[-0.38, 0.38],
         // Vehículos patrón de la Norma 3.1-IC (Tabla A3.1): los ejes del
         // tándem a 1,40 m y los del remolque y del trídem a 1,30 m.
         ("es31ic-autobus-rigido" | "es31ic-tren-de-carretera", 0) => &[-0.70, 0.70],
@@ -1384,7 +1387,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 125);
+        assert_eq!(vehicles.len(), 129);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

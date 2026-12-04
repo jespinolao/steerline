@@ -283,6 +283,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = 시외버스 BUS-12 12.36 m (AASHTO)
+    .aashto-mh = 캠핑용자동차 MH 9.15 m (AASHTO)
+    .aashto-mh-b = 캠핑용자동차와 보트 트레일러 MH/B 16.16 m (AASHTO)
+    .aashto-p-b = 승용차와 보트 트레일러 P/B 12.80 m (AASHTO)
+    .aashto-p-t = 승용차와 캠핑용트레일러 P/T 14.84 m (AASHTO)
     .aashto-su-12 = 3축 트럭 SU-12 12.04 m (AASHTO)
     .aashto-wb-12 = 세미트레일러 WB-12 13.87 m (AASHTO)
     .aashto-wb-19 = 세미트레일러 WB-19 21.03 m (AASHTO)

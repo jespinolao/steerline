@@ -278,6 +278,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = 城际客车 BUS-12 12.36 m (AASHTO)
+    .aashto-mh = 旅居车 MH 9.15 m (AASHTO)
+    .aashto-mh-b = 旅居车牵引船艇挂车 MH/B 16.16 m (AASHTO)
+    .aashto-p-b = 小客车牵引船艇挂车 P/B 12.80 m (AASHTO)
+    .aashto-p-t = 小客车牵引旅居挂车 P/T 14.84 m (AASHTO)
     .aashto-su-12 = 三轴载重汽车 SU-12 12.04 m (AASHTO)
     .aashto-wb-12 = 铰接列车 WB-12 13.87 m (AASHTO)
     .aashto-wb-19 = 铰接列车 WB-19 21.03 m (AASHTO)

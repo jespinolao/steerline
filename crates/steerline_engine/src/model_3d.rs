@@ -19,7 +19,7 @@ use std::{collections::HashMap, f64::consts::TAU};
 
 use crate::{
     kinematics::{aligned_units, UnitPose},
-    plan_view::{PlanPath, PlanView, Role},
+    plan_view::{PlanPath, PlanView, Role, DRAWBAR_SPREAD},
     Silhouette, Unit, Vehicle,
 };
 use geom::{cross, dot, mix, sub};
@@ -1207,9 +1207,12 @@ impl Body {
         if index == 0 {
             // Un vehículo sin remolques toma el modelo de su completo.
             match id {
-                "ficha-pickup-ford-f150-xl-2024" | "ficha-pickup-toyota-hilux-hl3" => {
-                    return Self::Pickup
-                }
+                // El automóvil del P/T y del P/B de AASHTO arrastra su
+                // remolque como camioneta, con la ficha de forma de la F-150.
+                "ficha-pickup-ford-f150-xl-2024"
+                | "ficha-pickup-toyota-hilux-hl3"
+                | "aashto-p-t"
+                | "aashto-p-b" => return Self::Pickup,
                 // La ambulancia es un furgón Sprinter de techo alto con su
                 // ficha de forma de caja.
                 "ficha-furgon-iveco-daily-42s-3520-2026"
@@ -1253,6 +1256,11 @@ impl Body {
             {
                 return Self::Motocicleta;
             }
+        }
+        // El remolque de bote de la casa rodante MH/B de AASHTO es un
+        // remolque, no una unidad de bus: sigue los cascos de su ficha.
+        if (id, index) == ("aashto-mh-b", 1) {
+            return Self::Trailer;
         }
         match (vehicle.silhouette_kind(), index) {
             (Silhouette::Auto, 0) if id.starts_with("ficha-suv") => Self::Suv,
@@ -1623,6 +1631,28 @@ pub struct Report {
 /// Tolerancia de las pruebas de la envolvente (m).
 const ENVELOPE_TOLERANCE: f64 = 1e-8;
 
+/// El tramo delante del frente de la unidad `index` que puede ocupar su
+/// lanza: en una unidad arrastrada cuyo enganche queda delante de su frente
+/// (voladizo delantero negativo) y cuya ficha de forma pesada (la que sigue
+/// el modelo, `spec::for_vehicle`) declara una lanza en esa unidad
+/// (`pesado::Part::Lanza` con su `unit`), su largo hasta el enganche y su
+/// semiancho, el de la V de la planta en el frente. Queda dentro del largo
+/// del vehículo. Una unidad sin lanza en su ficha (el remolque de un tren de
+/// carretera, la segunda unidad de un bus articulado) no tiene ese tramo.
+fn drawbar_room(vehicle: &Vehicle, index: usize) -> Option<(f64, f64)> {
+    let unit = vehicle.units.get(index)?;
+    let drawbar = spec::for_vehicle(vehicle.catalogue_id())
+        .and_then(|s| s.heavy.as_ref())
+        .is_some_and(|heavy| {
+            heavy
+                .parts
+                .iter()
+                .any(|p| matches!(p, pesado::Part::Lanza { .. }) && p.unit() == index)
+        });
+    (index > 0 && unit.front_overhang < 0.0 && drawbar)
+        .then(|| (-unit.front_overhang, DRAWBAR_SPREAD * unit.width))
+}
+
 /// Vértices y aristas visibles por unidad: 8 000 y 9 000; una unidad de un
 /// bus (más larga, con ventanas, puertas y equipos del techo), 12 000 y
 /// 9 000; una unidad de un vehículo pesado con ficha de forma (cabina con sus
@@ -1663,6 +1693,7 @@ pub fn report(vehicle: &Vehicle) -> Option<Report> {
     for (index, (unit, unit_meshes)) in vehicle.units.iter().zip(&model.units).enumerate() {
         let h = unit.height.as_ref()?.metres;
         let front = unit.rear_axle.position;
+        let room = drawbar_room(vehicle, index);
         let paths = plan.unit_paths(index);
         let tyres: Vec<Wheel> = paths
             .iter()
@@ -1671,7 +1702,10 @@ pub fn report(vehicle: &Vehicle) -> Option<Report> {
             .collect();
         let points = || unit_meshes.iter().flat_map(|m| &m.vertices);
         for &[x, y, z] in points() {
-            let along = x <= front + e && x >= front - unit.length - e;
+            // Delante del frente, solo la lanza hasta su enganche.
+            let drawbar =
+                room.is_some_and(|(reach, half)| x <= front + reach + e && y.abs() <= half + e);
+            let along = (x <= front + e || drawbar) && x >= front - unit.length - e;
             let up = (-e..=h + e).contains(&z);
             let across = y.abs() <= unit.width / 2.0 + e
                 || tyres.iter().any(|w| {
@@ -1892,12 +1926,13 @@ fn build_unit(vehicle: &Vehicle, unit: &Unit, index: usize, plan: &PlanView) -> 
         ..Builder::default()
     };
     let body = Body::of(vehicle, index);
-    // Un automóvil con ficha de forma propia sigue su ficha; los demás, las
-    // carrocerías genéricas.
+    // Un automóvil con ficha de forma propia sigue su ficha, también cuando
+    // arrastra un remolque (los automóviles con remolque de AASHTO); los
+    // demás, las carrocerías genéricas.
     let own = matches!(body, Body::Car | Body::Suv | Body::Pickup)
         .then(|| spec::for_vehicle(ctx.id))
         .flatten()
-        .filter(|_| !ctx.bodies.is_empty() && vehicle.units.len() == 1);
+        .filter(|_| !ctx.bodies.is_empty());
     // Un camión, tracto o semirremolque con ficha de forma pesada sigue sus
     // cascos y piezas.
     let heavy = matches!(
@@ -2108,7 +2143,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 125);
+        assert_eq!(vehicles.len(), 129);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -2142,6 +2177,8 @@ mod tests {
                     .map(|&(_, y)| y.abs())
                     .fold(0.0, f64::max);
                 let nominal_front = unit.rear_axle.position;
+                // La lanza de un remolque llega a su enganche (`drawbar_room`).
+                let reach = drawbar_room(&v, index).map_or(0.0, |(reach, _)| reach);
                 for mesh in &meshes {
                     assert!(mesh.vertices.len() <= i16::MAX as usize);
                     for face in &mesh.faces {
@@ -2150,7 +2187,7 @@ mod tests {
                     for &[x, y, z] in &mesh.vertices {
                         assert!(x.is_finite() && y.is_finite() && z.is_finite(), "{}", v.id);
                         assert!(
-                            (nominal_front - unit.length - 1e-8..=nominal_front + 1e-8)
+                            (nominal_front - unit.length - 1e-8..=nominal_front + reach + 1e-8)
                                 .contains(&x),
                             "{} x={x}",
                             v.id
@@ -2760,7 +2797,9 @@ mod tests {
     /// Todo queda en la envolvente de cálculo de su unidad: el largo, la
     /// altura y el ancho de su planta en cada punto (con una planta de
     /// rectángulos, `Unit::body`, el de ella ahí). Solo una rueda sale del
-    /// ancho, y solo dentro del rectángulo de su neumático en planta.
+    /// ancho, y solo dentro del rectángulo de su neumático en planta; y
+    /// solo la lanza de un remolque sale de su frente, hasta su enganche y
+    /// dentro del semiancho de la V en el frente (`drawbar_room`).
     #[test]
     fn every_vertex_stays_in_its_unit_envelope() {
         for v in catalogue_and_custom() {
@@ -2769,6 +2808,7 @@ mod tests {
             for (index, (unit, meshes)) in v.units.iter().zip(&model.units).enumerate() {
                 let height = unit.height.as_ref().unwrap().metres;
                 let front = unit.rear_axle.position;
+                let room = drawbar_room(&v, index);
                 let tyres: Vec<Wheel> = plan
                     .unit_paths(index)
                     .iter()
@@ -2777,12 +2817,17 @@ mod tests {
                     .collect();
                 for &[x, y, z] in meshes.iter().flat_map(|m| &m.vertices) {
                     let e = 1e-8;
-                    assert!(
-                        x <= front + e && x >= front - unit.length - e,
-                        "{} x={x}",
-                        v.id
-                    );
                     assert!((-e..=height + e).contains(&z), "{} z={z}", v.id);
+                    if x > front + e {
+                        let (reach, half) = room.unwrap_or_else(|| panic!("{} x={x}", v.id));
+                        assert!(
+                            x <= front + reach + e && y.abs() <= half + e,
+                            "{} unidad {index}: ({x}, {y}, {z}) fuera de la lanza",
+                            v.id
+                        );
+                        continue;
+                    }
+                    assert!(x >= front - unit.length - e, "{} x={x}", v.id);
                     let local = front - x;
                     let width = [local - e, local, local + e]
                         .into_iter()
@@ -2801,6 +2846,28 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    /// Solo una unidad cuya ficha de forma declara su lanza tiene el tramo
+    /// delante de su frente (`drawbar_room`): los remolques del P/T, del P/B
+    /// y del MH/B de AASHTO, hasta su enganche. El remolque del tren de
+    /// carretera de la 3.1-IC y la segunda unidad de un bus articulado, con
+    /// su enganche también delante de su frente, no lo tienen.
+    #[test]
+    fn only_a_drawbar_declared_in_the_sheet_has_room_ahead_of_its_unit() {
+        let library = builtin();
+        let towed = |id: &str| {
+            let v = library.iter().find(|v| v.id == id).unwrap();
+            (v.units[1].front_overhang, drawbar_room(v, 1))
+        };
+        for id in ["aashto-p-t", "aashto-p-b", "aashto-mh-b"] {
+            let (overhang, room) = towed(id);
+            assert_eq!(room.map(|(reach, _)| reach), Some(-overhang), "{id}");
+        }
+        for id in ["es31ic-tren-de-carretera", "redevu-bus-articulado-clase-c"] {
+            let (overhang, room) = towed(id);
+            assert!(overhang < 0.0 && room.is_none(), "{id}");
         }
     }
 
@@ -3172,7 +3239,8 @@ mod tests {
         assert_eq!(checked, 18);
     }
 
-    /// Puertas de cada automóvil: el GT86 y la F-150 de cabina simple tienen
+    /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los
+    /// automóviles del P/T y del P/B de AASHTO, que tienen su forma, tienen
     /// dos; la Hilux de doble cabina y los demás, cuatro. Con ficha de forma
     /// las declara la ficha (sus vidrios laterales pueden ser una sola pieza
     /// con los pilares pintados encima); sin ficha se cuentan las ventanas
@@ -3234,6 +3302,8 @@ mod tests {
         assert_eq!(
             two,
             [
+                "aashto-p-t",
+                "aashto-p-b",
                 "ficha-automovil-toyota-gt86-2017",
                 "ficha-pickup-ford-f150-xl-2024"
             ]

@@ -376,7 +376,7 @@ Y ocho vehículos de diseño de la norma urbana REDEVU (MINVU, 2009, láminas 2.
 | `redevu-bus-articulado-clase-c` | Bus articulado clase C, 18,29 m | C |
 | `redevu-tracto-semirremolque` | Tracto con semirremolque (WB-15), 16,70 m | semirremolque |
 
-Y seis vehículos de diseño de AASHTO (2018), en su versión métrica: un bus, un camión rígido, tres tractos con semirremolque y un doble semirremolque. AASHTO no tabula cuánto sobresale el bastidor del tracto detrás de su eje motriz, así que en los tres tractos con semirremolque se supone 1,35 m, la cota que rotula la figura del WB-62 (el mismo supuesto se usa en los tractos de REDEVU y del Perú). Ese valor y el resto de lo derivado o supuesto están en el mismo documento; las fuentes del doble semirremolque y lo que se derivó o supuso en él, en su [ficha](fichas-flota-integral/logistica-portuaria-pesada.md):
+Y diez vehículos de diseño de AASHTO (2018), en su versión métrica: un bus, un camión rígido, tres tractos con semirremolque, un doble semirremolque y cuatro vehículos recreativos (una casa rodante, sola o con un remolque de bote, y un automóvil, dibujado como camioneta, con un remolque casa rodante o con un remolque de bote). AASHTO no tabula cuánto sobresale el bastidor del tracto detrás de su eje motriz, así que en los tres tractos con semirremolque se supone 1,35 m, la cota que rotula la figura del WB-62 (el mismo supuesto se usa en los tractos de REDEVU y del Perú). Ese valor y el resto de lo derivado o supuesto están en el mismo documento; las fuentes del doble semirremolque y lo que se derivó o supuso en él, en su [ficha](fichas-flota-integral/logistica-portuaria-pesada.md):
 
 | Id | Vehículo | Clase |
 |---|---|---|
@@ -386,6 +386,10 @@ Y seis vehículos de diseño de AASHTO (2018), en su versión métrica: un bus, 
 | `aashto-wb-19` | Tracto con semirremolque WB-19 [WB-62], 21,03 m | semirremolque |
 | `aashto-wb-20` | Tracto con semirremolque WB-20 [WB-67], 22,40 m | semirremolque |
 | `aashto-wb-20d` | Doble semirremolque WB-20D [WB-67D], 22,04 m | doble semirremolque |
+| `aashto-mh` | Casa rodante MH, 9,15 m | casa rodante |
+| `aashto-p-t` | Automóvil con remolque casa rodante P/T, 14,84 m | automóvil con remolque |
+| `aashto-p-b` | Automóvil con remolque de bote P/B, 12,80 m | automóvil con remolque |
+| `aashto-mh-b` | Casa rodante con remolque de bote MH/B, 16,16 m | casa rodante con remolque |
 
 Y cuatro vehículos de diseño del *Manual de Carreteras: Diseño Geométrico* DG-2018 del Perú (MTC), con los radios y ángulos de sus tablas de giro de 180°. Lo que se derivó o supuso está en el mismo documento:
 

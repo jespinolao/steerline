@@ -1805,8 +1805,149 @@ fn tractor_with_cab(sketch: &mut Sketch<'_>, cab: f64, sleeper: bool) {
     sketch.rect(cab + 0.06, (cab + 0.18).min(0.63), -0.60, -0.88);
 }
 
+/// Casa rodante de frente de furgón (el MH y el MH/B de AASHTO), como en su
+/// modelo 3D: la nariz llega al 98 % del ancho a 1,08 m del frente y a todo
+/// el ancho a 2,75 m, el parabrisas va de 1,00 m a 1,685 m y, sobre él, el
+/// techo sube hasta la caja, plano desde unos 3,9 m hasta la cola.
+pub(super) fn motor_home(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    sketch.shell(
+        &[
+            (0.0, 0.71),
+            (0.26 / l, 0.91),
+            (1.08 / l, 0.98),
+            (2.75 / l, 1.0),
+            (0.965, 1.0),
+            (1.0, 0.85),
+        ],
+        Role::Body,
+    );
+    // Faros en las esquinas de la nariz.
+    sketch.pair(&[
+        (0.026, 0.55),
+        (0.061, 0.73),
+        (0.096, 0.76),
+        (0.064, 0.60),
+        (0.026, 0.55),
+    ]);
+    // El pie y el borde del parabrisas, apenas curvos.
+    for (x, half) in [(1.00, 0.85), (1.685, 0.79)] {
+        let x = x / l;
+        sketch.line(&[
+            (x + 0.006, -half),
+            (x + 0.002, -half * 0.55),
+            (x, 0.0),
+            (x + 0.002, half * 0.55),
+            (x + 0.006, half),
+        ]);
+    }
+    // El techo, dentro de sus bordes redondeados: sube desde el parabrisas
+    // y se abre hasta la caja.
+    sketch.shell(
+        &[
+            (1.72 / l, 0.70),
+            (3.2 / l, 0.86),
+            (0.955, 0.86),
+            (0.985, 0.74),
+        ],
+        Role::Detail,
+    );
+}
+
 pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0);
+}
+
+/// Parabrisas envolvente de un bote, en metros desde el frente y el eje: su
+/// pie es media elipse, del centro, en `x[0]`, a los extremos, en `x[1]` y
+/// ±`y`, adonde llega de lado; su borde superior queda hacia dentro,
+/// retirado `rake[0]` en el centro y `rake[1]` en los extremos, sin pasar
+/// del radio de la curva. Da los pares (pie, borde) de `count` tramos, de un
+/// extremo al otro, para la planta (`boat_trailer`) y el modelo 3D
+/// (`pesado::Part::Parabrisas`).
+pub(crate) fn boat_windshield(
+    x: [f64; 2],
+    y: f64,
+    rake: [f64; 2],
+    count: usize,
+) -> Vec<(Point, Point)> {
+    let depth = x[1] - x[0];
+    let rake = [
+        rake[0].min(0.8 * y * y / depth),
+        rake[1].min(0.8 * depth * depth / y),
+    ];
+    (0..=count)
+        .map(|k| {
+            let a = std::f64::consts::PI * (k as f64 / count as f64 - 0.5);
+            let (s, c) = a.sin_cos();
+            let base = (x[1] - depth * c, y * s);
+            let (nx, ny) = (y * c, -depth * s);
+            let r = (rake[0] * c * c + rake[1] * s * s) / nx.hypot(ny);
+            (base, (base.0 + r * nx, base.1 + r * ny))
+        })
+        .collect()
+}
+
+// Medidas del bote que la planta copia de sus fichas 3D, las del P/B y del
+// MH/B (`models3d/aashto-p-b.toml` y `aashto-mh-b.toml`): x en fracciones
+// del largo del remolque y u de su semiancho. Si cambian allí, cambian aquí
+// (una prueba las compara).
+
+/// El parabrisas, la pieza `parabrisas` de la ficha: su `x`, su `u` y su
+/// `rake` (m).
+const BOAT_WINDSHIELD_X: [f64; 2] = [0.385, 0.47];
+const BOAT_WINDSHIELD_U: f64 = 0.84;
+const BOAT_WINDSHIELD_RAKE: [f64; 2] = [0.30, 0.12];
+/// La bañera, la región `bañera` del casco en la vista de arriba (`rect`:
+/// x0, x1, u0, u1).
+const BOAT_COCKPIT: [f64; 4] = [0.43, 0.93, -0.80, 0.80];
+/// El motor fuera de borda, la caja `capota del motor` (x0, x1, u0, u1).
+const BOAT_MOTOR: [f64; 4] = [0.935, 0.995, -0.13, 0.13];
+
+/// Bote sobre su remolque (el P/B y el MH/B de AASHTO): el casco, de proa
+/// aguzada y espejo de popa recto, con su bañera, el parabrisas y el motor
+/// fuera de borda sobre el espejo, como en su modelo 3D. La manga es el
+/// ancho de la unidad.
+pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
+    // Proa: y = 0,06 + 0,94 (1 − (1 − x / 0,40)²) hasta la manga, en
+    // x = 0,40.
+    let flank: Vec<Point> = (0..=10)
+        .map(|k| {
+            let x = 0.40 * f64::from(k) / 10.0;
+            let s = 1.0 - x / 0.40;
+            (x, 0.06 + 0.94 * (1.0 - s * s))
+        })
+        .chain([(0.975, 1.0), (1.0, 0.94)])
+        .collect();
+    sketch.shape(
+        flank
+            .iter()
+            .copied()
+            .chain(flank.iter().rev().map(|&(x, y)| (x, -y))),
+        true,
+        Role::Body,
+    );
+    // El parabrisas, de su pie a su borde superior, como en la ficha 3D.
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let [x0, x1] = BOAT_WINDSHIELD_X;
+    let glass = boat_windshield(
+        [x0 * l, x1 * l],
+        BOAT_WINDSHIELD_U * half,
+        BOAT_WINDSHIELD_RAKE,
+        24,
+    );
+    sketch.shape(
+        glass
+            .iter()
+            .map(|&(base, _)| base)
+            .chain(glass.iter().rev().map(|&(_, top)| top))
+            .map(|(x, y)| (x / l, y / half)),
+        true,
+        Role::Detail,
+    );
+    for [x0, x1, u0, u1] in [BOAT_COCKPIT, BOAT_MOTOR] {
+        sketch.rect(x0, x1, u0, u1);
+    }
 }
 
 fn roof_box(sketch: &mut Sketch<'_>, from: f64) {
@@ -1821,8 +1962,15 @@ fn roof_box(sketch: &mut Sketch<'_>, from: f64) {
 
 #[cfg(test)]
 mod tests {
+    use super::{
+        BOAT_COCKPIT, BOAT_MOTOR, BOAT_WINDSHIELD_RAKE, BOAT_WINDSHIELD_U, BOAT_WINDSHIELD_X,
+    };
     use crate::{
         library::builtin,
+        model_3d::{
+            pesado::{Part, View},
+            spec,
+        },
         plan_view::{PlanPath, PlanView, Role},
     };
 
@@ -1963,6 +2111,52 @@ mod tests {
                 .filter(|p| p.role == Role::Body && p.closed && near(bounds(p), brush, 1e-9))
                 .count();
             assert_eq!(found, 1, "cepillo {brush:?}");
+        }
+    }
+
+    /// El bote de la planta (`boat_trailer`) copia las medidas de las dos
+    /// fichas 3D que lo dibujan, la del P/B y la del MH/B, leídas como las
+    /// lee el modelo (las incluidas al compilar, por `spec::for_vehicle`):
+    /// en su remolque, el parabrisas es la pieza `parabrisas`, la bañera la
+    /// región `bañera` del casco en la vista de arriba y el motor la caja
+    /// `capota del motor`. Un cambio en una ficha o en la planta falla aquí
+    /// hasta que el otro lado lo siga.
+    #[test]
+    fn the_boat_plan_copies_both_3d_sheets() {
+        for id in ["aashto-p-b", "aashto-mh-b"] {
+            let heavy = spec::for_vehicle(id)
+                .and_then(|s| s.heavy.as_ref())
+                .unwrap_or_else(|| panic!("{id}: sin ficha de forma pesada"));
+            let parts = || heavy.parts.iter().filter(|p| p.unit() == 1);
+            let windshields: Vec<_> = parts()
+                .filter_map(|p| match p {
+                    Part::Parabrisas { x, u, rake, .. } => Some((*x, *u, *rake)),
+                    _ => None,
+                })
+                .collect();
+            assert_eq!(
+                windshields,
+                [(BOAT_WINDSHIELD_X, BOAT_WINDSHIELD_U, BOAT_WINDSHIELD_RAKE)],
+                "{id}: parabrisas"
+            );
+            let cockpits: Vec<_> = heavy
+                .shells
+                .iter()
+                .filter(|s| s.unit == 1)
+                .flat_map(|s| &s.regions)
+                .filter(|r| r.name == "bañera")
+                .map(|r| (r.view, r.rect))
+                .collect();
+            assert_eq!(cockpits, [(View::Top, Some(BOAT_COCKPIT))], "{id}: bañera");
+            let motors: Vec<_> = parts()
+                .filter_map(|p| match p {
+                    Part::Caja { name, x, u, .. } if name == "capota del motor" => {
+                        Some([x[0], x[1], u[0], u[1]])
+                    }
+                    _ => None,
+                })
+                .collect();
+            assert_eq!(motors, [BOAT_MOTOR], "{id}: motor");
         }
     }
 }

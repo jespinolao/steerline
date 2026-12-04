@@ -134,9 +134,13 @@ const CAT_745: LockToLock = LockToLock {
 /// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
 /// el de la norma (su clase, como «automóvil» o «semirremolque», podría
 /// darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 42] = [
+const BY_ID: [(&str, LockToLock); 46] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
+    ("aashto-mh", STANDARD),
+    ("aashto-mh-b", STANDARD),
+    ("aashto-p-b", STANDARD),
+    ("aashto-p-t", STANDARD),
     ("aashto-su-12", STANDARD),
     ("aashto-wb-12", STANDARD),
     ("aashto-wb-19", STANDARD),

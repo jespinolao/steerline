@@ -6,7 +6,9 @@ use crate::{Silhouette, Vehicle};
 mod commercial;
 mod passenger;
 
-pub(crate) use commercial::{pickup_cabin, reach_stacker_container, reach_stacker_flank, van_cab};
+pub(crate) use commercial::{
+    boat_windshield, pickup_cabin, reach_stacker_container, reach_stacker_flank, van_cab,
+};
 pub(crate) use passenger::car_cabin;
 
 /// Si el dibujo propio de la unidad `index` sigue su planta de rectángulos
@@ -27,6 +29,13 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
     match (id, index) {
         ("aashto-wb-20d", 0) => return commercial::cabover_tractor(sketch, 1.98),
         ("aashto-wb-20d", 2) => return commercial::converter_dolly(sketch),
+        // El automóvil del P/T y del P/B de AASHTO arrastra su remolque: se
+        // dibuja como la F-150 de cabina simple, a sus medidas.
+        ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
+        ("aashto-p-b" | "aashto-mh-b", 1) => return commercial::boat_trailer(sketch),
+        // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
+        // frente de furgón, como en su modelo 3D.
+        ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
         ("mx-sct-de-2545" | "mx-sct-de-2970", 2) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
@@ -108,12 +117,21 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
 
 /// Los diámetros (m) de los neumáticos delanteros y traseros de la unidad
 /// `index` de `vehicle`, en planta su largo: el de su ficha, o el de su clase
-/// en los vehículos de diseño. Sin el tope gráfico de `Sketch::tyres`. Con
-/// ellos la huella cuenta el neumático que gira en su lugar (`sweep`).
+/// en los vehículos de diseño, salvo el automóvil del P/T y del P/B de
+/// AASHTO, que lleva los de la Ford F-150 con que se dibuja. Sin el tope
+/// gráfico de `Sketch::tyres`. Con ellos la huella cuenta el neumático que
+/// gira en su lugar (`sweep`): la de ese automóvil sale algo más ancha que
+/// la del vehículo P solo, del lado seguro.
 pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     let id = vehicle.catalogue_id();
     if id == "ficha-camabaja-tracto-fontaine-55t" && index > 0 {
         return (0.96, 0.96);
+    }
+    // Los remolques de los vehículos recreativos de AASHTO (la casa rodante
+    // del P/T y el bote del P/B y del MH/B) llevan neumáticos de automóvil:
+    // el largo gráfico de su clase.
+    if index > 0 && matches!(id, "aashto-p-t" | "aashto-p-b" | "aashto-mh-b") {
+        return (0.66, 0.66);
     }
     if index > 0 {
         return (0.98, 0.98);
@@ -165,7 +183,8 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         return 0.98;
     }
     // Sección nominal de las fichas de fabricante. En los vehículos de
-    // diseño solo este largo gráfico del neumático se toma por clase.
+    // diseño solo este largo gráfico del neumático se toma por clase, salvo
+    // en el automóvil del P/T y del P/B de AASHTO (abajo).
     let tyre = |section: f64, aspect: f64, rim: f64| rim * 0.0254 + section * aspect * 0.00002;
     match vehicle.catalogue_id() {
         "ficha-automovil-toyota-auris" | "ficha-automovil-toyota-prius-2021" => {
@@ -181,7 +200,11 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "ficha-suv-toyota-highlander-2021" => tyre(235., 55., 20.),
         "ficha-suv-toyota-land-cruiser-48v-2026" => tyre(265., 60., 20.),
         "ficha-suv-toyota-rav4-hybrid" => tyre(225., 65., 17.),
-        "ficha-pickup-ford-f150-xl-2024" => tyre(245., 70., 17.),
+        // El automóvil del P/T y del P/B de AASHTO se dibuja como la F-150,
+        // con sus neumáticos y no con el largo de su clase: su huella al
+        // girar en su lugar sale algo más ancha que la del vehículo P solo
+        // (lado seguro).
+        "ficha-pickup-ford-f150-xl-2024" | "aashto-p-t" | "aashto-p-b" => tyre(245., 70., 17.),
         "ficha-pickup-toyota-hilux-hl3" => tyre(255., 70., 15.),
         "ficha-furgon-iveco-daily-42s-3520-2026"
         | "ficha-furgon-iveco-daily-42s-4100-2026"

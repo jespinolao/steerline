@@ -453,6 +453,44 @@ pub enum Part {
         u: f64,
         z: [f64; 2],
     },
+    /// Lanza en A de un remolque cuyo enganche queda delante de su frente
+    /// (voladizo delantero negativo): el acoplador sobre la bola del
+    /// enganche, con su cara delantera en él; dos perfiles de `web` (m) de
+    /// ancho con el canto exterior sobre la V de la planta
+    /// (`plan_view::DRAWBAR_SPREAD`), que siguen bajo la unidad hasta `x`,
+    /// donde un travesaño los une sobre el bastidor; de `z[0]` a `z[1]`, y
+    /// el gato de apoyo recogido sobre ellos si cabe delante del frente (en
+    /// una lanza de 0,30 m o más).
+    Lanza {
+        #[serde(default)]
+        unit: usize,
+        #[serde(default = "chassis")]
+        color: Paint,
+        x: f64,
+        z: [f64; 2],
+        #[serde(default = "web")]
+        web: f64,
+    },
+    /// Parabrisas envolvente de un bote: un vidrio curvo en planta, del
+    /// centro, en `x[0]`, a sus extremos, en `x[1]` y a ±`u`, adonde llega de
+    /// lado (`plan_view::boat_windshield`), que sube de la cubierta, en
+    /// `z[0]`, a su borde, en `z[1]`, inclinado hacia dentro: el borde queda
+    /// retirado `rake[0]` (m) en el centro y `rake[1]` en los extremos. Su
+    /// marco, de `frame`, lleva un perfil al pie, otro en el borde y cinco
+    /// parantes. Uno de menos de 0,08 m de alto, lo que miden sus dos
+    /// perfiles, no se dibuja.
+    Parabrisas {
+        #[serde(default)]
+        unit: usize,
+        #[serde(default = "glass")]
+        color: Paint,
+        #[serde(default = "metal")]
+        frame: Paint,
+        x: [f64; 2],
+        u: f64,
+        z: [f64; 2],
+        rake: [f64; 2],
+    },
     /// Defensa trasera contra el empotramiento: una barra en `x` (su cara
     /// trasera en x[1]), de `u` de semiancho, entre `z[0]` y `z[1]`, con sus
     /// soportes hasta `top`.
@@ -523,6 +561,10 @@ fn web() -> f64 {
     0.08
 }
 
+fn glass() -> Paint {
+    Paint::Glass
+}
+
 fn cargo() -> Paint {
     Paint::Cargo
 }
@@ -559,6 +601,8 @@ impl Part {
             | Part::Faldones { unit, .. }
             | Part::QuintaRueda { unit, .. }
             | Part::Patas { unit, .. }
+            | Part::Lanza { unit, .. }
+            | Part::Parabrisas { unit, .. }
             | Part::Defensa { unit, .. }
             | Part::Baranda { unit, .. }
             | Part::Tolva { unit, .. }
@@ -669,6 +713,27 @@ impl Heavy {
             if unit > 8 {
                 return Err(format!("heavy.parts: unidad {unit} fuera de rango"));
             }
+            if let Part::Lanza { x, z, web, .. } = p {
+                in_range("heavy.parts lanza.x", &[*x], 0.0, 1.0)?;
+                in_range("heavy.parts lanza.z", z, 0.0, 1.0)?;
+                ordered("heavy.parts lanza.z", *z)?;
+                if !web.is_finite() || *web <= 0.0 {
+                    return Err("heavy.parts lanza.web: debe ser positivo".into());
+                }
+            }
+            if let Part::Parabrisas { x, u, z, rake, .. } = p {
+                in_range("heavy.parts parabrisas.x", x, 0.0, 1.0)?;
+                ordered("heavy.parts parabrisas.x", *x)?;
+                in_range("heavy.parts parabrisas.u", &[*u], 0.0, 1.0)?;
+                if *u <= 0.0 {
+                    return Err("heavy.parts parabrisas.u: debe ser positivo".into());
+                }
+                in_range("heavy.parts parabrisas.z", z, 0.0, 1.0)?;
+                ordered("heavy.parts parabrisas.z", *z)?;
+                if rake.iter().any(|r| !r.is_finite() || *r < 0.0) {
+                    return Err("heavy.parts parabrisas.rake: no puede ser negativo".into());
+                }
+            }
         }
         Ok(())
     }
@@ -716,5 +781,37 @@ mod tests {
         assert!(toml::from_str::<Heavy>(&typo).is_err());
         let unknown = text.replace("quinta_rueda", "sexta_rueda");
         assert!(toml::from_str::<Heavy>(&unknown).is_err());
+    }
+
+    /// El ancho de los perfiles de una lanza es un número positivo: ni cero
+    /// ni negativo, ni infinito ni `nan` (que TOML admite).
+    #[test]
+    fn a_drawbar_web_is_a_positive_number() {
+        let check = |web: &str| {
+            let text = format!(
+                r#"
+                [colors]
+                cargo = [1, 2, 3]
+                cargo_note = "gris"
+                chassis = [4, 5, 6]
+                metal = [7, 8, 9]
+                [[shells]]
+                name = "casco"
+                outline = 0
+                z = [0.25, 0.75]
+                [[parts]]
+                unit = 1
+                kind = "lanza"
+                x = 0.03
+                z = [0.19, 0.23]
+                web = {web}
+                "#
+            );
+            toml::from_str::<Heavy>(&text).unwrap().check()
+        };
+        assert!(check("0.08").is_ok());
+        for web in ["0.0", "-0.08", "inf", "nan"] {
+            assert!(check(web).is_err(), "{web}");
+        }
     }
 }

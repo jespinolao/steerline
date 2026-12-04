@@ -288,6 +288,10 @@ names =
 
 vehicle =
     .aashto-bus-12 = Autobus interurbano BUS-12 12,36 m (AASHTO)
+    .aashto-mh = Autocaravan MH 9,15 m (AASHTO)
+    .aashto-mh-b = Autocaravan con rimorchio portabarche MH/B 16,16 m (AASHTO)
+    .aashto-p-b = Autovettura con rimorchio portabarche P/B 12,80 m (AASHTO)
+    .aashto-p-t = Autovettura con caravan P/T 14,84 m (AASHTO)
     .aashto-su-12 = Autocarro a 3 assi SU-12 12,04 m (AASHTO)
     .aashto-wb-12 = Autoarticolato WB-12 13,87 m (AASHTO)
     .aashto-wb-19 = Autoarticolato WB-19 21,03 m (AASHTO)

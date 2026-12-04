@@ -1,12 +1,15 @@
 //! Piezas de un semirremolque (y de la cola de un camión): patas de apoyo,
-//! defensa trasera y defensas laterales.
+//! defensa trasera y defensas laterales; la lanza de un remolque, y el
+//! parabrisas del bote de un remolque de bote.
 
 use super::{
     cabina::Palette,
-    casco::{rounded_box, tube},
+    casco::{rounded_box, tube, PART},
+    geom::loft_outward,
     pesado::Part,
-    Builder, Ctx,
+    Builder, Ctx, Point3,
 };
+use crate::plan_view::{boat_windshield, DRAWBAR_SPREAD};
 
 pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
     let (l, h, half) = (c.l, c.h, c.half());
@@ -80,6 +83,25 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
                 0.008,
             );
         }
+        Part::Lanza {
+            color, x, z, web, ..
+        } => drawbar(b, c, palette.of(*color), x * l, [z[0] * h, z[1] * h], *web),
+        Part::Parabrisas {
+            color,
+            frame,
+            x,
+            u,
+            z,
+            rake,
+            ..
+        } => windshield(
+            b,
+            [palette.of(*color), palette.of(*frame)],
+            [x[0] * l, x[1] * l],
+            u * half,
+            [z[0] * h, z[1] * h],
+            *rake,
+        ),
         Part::Defensa {
             color,
             x,
@@ -128,5 +150,183 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             }
         }
         _ => {}
+    }
+}
+
+/// Lanza en A (`Part::Lanza`) de la unidad `c`, cuyo enganche queda
+/// `-front_overhang` delante de su frente; sin ese tramo no hay lanza. `end`
+/// es su fin bajo la unidad (m desde el frente) y `z` el alto de sus perfiles.
+/// El gato va solo si cabe delante del frente.
+fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], web: f64) {
+    let pivot = c.unit.front_overhang;
+    if pivot >= 0.0 {
+        return;
+    }
+    let [z0, z1] = z;
+    // Canto exterior de cada brazo: la V de la planta, del enganche (y = 0)
+    // al frente, prolongada bajo la unidad.
+    let spread = DRAWBAR_SPREAD * c.w;
+    let outer = |x: f64| spread * (x - pivot) / -pivot;
+    // Acoplador sobre la bola, con su cara delantera en el enganche, y la
+    // palanca de su cierre encima. Mide 0,30 m, como el acoplador de un
+    // remolque liviano; en una lanza de menos de 0,75 m, solo el 40 % de
+    // ella, para que tras él quede a la vista el resto: los brazos, que
+    // arrancan en su mitad, y el gato.
+    let coupler = (-pivot * 0.4).min(0.30);
+    rounded_box(
+        b,
+        rgb,
+        [pivot, pivot + coupler],
+        [-0.06, 0.06],
+        [z0, z1 + 0.03],
+        0.012,
+    );
+    rounded_box(
+        b,
+        rgb,
+        [pivot + 0.06, pivot + 0.16],
+        [-0.03, 0.03],
+        [z1 + 0.03, z1 + 0.06],
+        0.006,
+    );
+    // Brazos desde dentro del acoplador hasta su fin, y el travesaño que
+    // los une sobre el bastidor.
+    let start = pivot + coupler * 0.5;
+    for sign in [1.0, -1.0] {
+        let ring = [
+            [start, sign * (outer(start) - web), z0],
+            [end, sign * (outer(end) - web), z0],
+            [end, sign * outer(end), z0],
+            [start, sign * outer(start), z0],
+        ];
+        b.prism(rgb, &ring, [0.0, 0.0, z1 - z0]);
+    }
+    b.cuboid(rgb, [end - web, end], [-outer(end), outer(end)], [z0, z1]);
+    // Gato de apoyo recogido tras el acoplador: su placa sobre los brazos,
+    // la caña con su pie y la caja de la manivela arriba. La caña va 0,12 m
+    // tras el acoplador, y su placa, de 0,12 m de largo, queda 0,06 m libre
+    // de él. El gato ocupa hasta 0,06 m tras la caña, y solo se dibuja si
+    // eso queda delante del frente (x = 0): con el acoplador de arriba,
+    // en una lanza de 0,30 m o más.
+    let at = pivot + coupler + 0.12;
+    if at + 0.06 > 0.0 {
+        return;
+    }
+    let reach = outer(at) - 0.01;
+    b.cuboid(
+        rgb,
+        [at - 0.06, at + 0.06],
+        [-reach, reach],
+        [z1, z1 + 0.012],
+    );
+    tube(b, rgb, [at, 0.0, z0 - 0.10], [at, 0.0, z1 + 0.24], 0.03, 12);
+    b.cuboid(
+        rgb,
+        [at - 0.06, at + 0.06],
+        [-0.06, 0.06],
+        [z0 - 0.12, z0 - 0.10],
+    );
+    rounded_box(
+        b,
+        rgb,
+        [at - 0.045, at + 0.045],
+        [-0.045, 0.045],
+        [z1 + 0.22, z1 + 0.30],
+        0.008,
+    );
+    b.cuboid(
+        rgb,
+        [at - 0.012, at + 0.012],
+        [0.045, 0.16],
+        [z1 + 0.25, z1 + 0.274],
+    );
+}
+
+/// Alto (m) de los perfiles del marco del parabrisas de un bote: el del pie
+/// y el del borde.
+const WINDSHIELD_FOOT: f64 = 0.045;
+const WINDSHIELD_RAIL: f64 = 0.035;
+
+/// Parabrisas envolvente de un bote (`Part::Parabrisas`): el vidrio, de
+/// `glass`, sobre la curva de la planta (`plan_view::boat_windshield`), de su
+/// pie, en `z[0]`, a su borde, en `z[1]`, retirado hacia dentro; y su marco,
+/// de `frame`: un perfil al pie, otro en el borde y cinco parantes, en los
+/// extremos, al centro y entre ellos. Uno más bajo que sus dos perfiles
+/// juntos (0,08 m) no se dibuja.
+fn windshield(
+    b: &mut Builder,
+    [glass, frame]: [[u8; 3]; 2],
+    x: [f64; 2],
+    y: f64,
+    z: [f64; 2],
+    rake: [f64; 2],
+) {
+    let [z0, z1] = z;
+    // Su alto en metros se sabe solo aquí, con el de la unidad (la ficha da
+    // fracciones de él): si no caben sus dos perfiles, uno sobre otro, el
+    // del borde quedaría bajo el del pie, y no se dibuja, como la lanza sin
+    // tramo delante del frente.
+    if z1 - z0 < WINDSHIELD_FOOT + WINDSHIELD_RAIL {
+        return;
+    }
+    let curve = boat_windshield(x, y, rake, 24);
+    let n = curve.len();
+    // Tangente en planta de la estación `i`, de un extremo al otro.
+    let tangent = |i: usize| {
+        let (a, c) = (curve[i.saturating_sub(1)].0, curve[(i + 1).min(n - 1)].0);
+        let (dx, dy) = (c.0 - a.0, c.1 - a.1);
+        let len = dx.hypot(dy);
+        (dx / len, dy / len)
+    };
+    // El punto de la cara exterior del vidrio a la altura `at`, en la
+    // estación `i`, corrido `out` hacia fuera (normal en planta) y `side` a lo
+    // largo de la curva.
+    let point = |i: usize, at: f64, out: f64, side: f64| -> Point3 {
+        let ((px, py), (qx, qy)) = curve[i];
+        let (tx, ty) = tangent(i);
+        let t = (at - z0) / (z1 - z0);
+        [
+            px + (qx - px) * t - ty * out + tx * side,
+            py + (qy - py) * t + tx * out + ty * side,
+            at,
+        ]
+    };
+    // Sólido a lo largo de la curva, entre las alturas `lo` y `hi`, de `out`
+    // por fuera del vidrio a `inner` por dentro.
+    let mut strip = |rgb: [u8; 3], [lo, hi]: [f64; 2], out: f64, inner: f64| {
+        let rings: Vec<Vec<Point3>> = (0..n)
+            .map(|i| {
+                vec![
+                    point(i, lo, out, 0.0),
+                    point(i, hi, out, 0.0),
+                    point(i, hi, -inner, 0.0),
+                    point(i, lo, -inner, 0.0),
+                ]
+            })
+            .collect();
+        loft_outward(b, rgb, &rings, &[], PART);
+    };
+    // El vidrio, de 12 mm, entra en los perfiles.
+    strip(glass, [z0, z1 - 0.015], 0.0, 0.012);
+    let (foot, rail) = (z0 + WINDSHIELD_FOOT, z1 - WINDSHIELD_RAIL);
+    strip(frame, [z0, foot], 0.018, 0.030);
+    strip(frame, [rail, z1], 0.018, 0.030);
+    // Parantes entre los perfiles; los de los extremos cubren el canto del
+    // vidrio.
+    for (i, side) in [
+        (0, [-0.01, 0.03]),
+        (4, [-0.015, 0.015]),
+        (n / 2, [-0.015, 0.015]),
+        (n - 5, [-0.015, 0.015]),
+        (n - 1, [-0.03, 0.01]),
+    ] {
+        let ring = [
+            point(i, foot, 0.018, side[0]),
+            point(i, foot, 0.018, side[1]),
+            point(i, foot, -0.030, side[1]),
+            point(i, foot, -0.030, side[0]),
+        ];
+        let (a, c) = (point(i, foot, 0.0, 0.0), point(i, rail, 0.0, 0.0));
+        b.prism(frame, &ring, [c[0] - a[0], c[1] - a[1], c[2] - a[2]]);
     }
 }

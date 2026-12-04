@@ -1,0 +1,78 @@
+# Automóvil con remolque de bote P/B 12,80 m (AASHTO): vehículo de diseño P/B de AASHTO (2018), métrico.
+# Radios publicados: radio mínimo de diseño 7,26 m (rueda delantera exterior),
+# línea central 6,40 m, interior 2,44 m, en un giro de 180°.
+# AASHTO no fija un ángulo máximo de articulación: no se fija.
+id = "aashto-p-b"
+name = "Automóvil con remolque de bote P/B 12,80 m (AASHTO)"
+class = "automóvil con remolque"
+# asin(3.35 / 6.4008) = 31.559°
+max_steer = 0.550803517493625
+silueta = "auto"
+
+[[units]]
+length = 5.790
+width = 2.130
+height = { metres = 1.91516, basis = "reference", document = "Ford Motor Company · 2024 Ford F-150 Technical Specifications", locator = "p. 4, «Exterior Dimensions», Regular Cab, 6.5-ft. Styleside, 4x2: «Cab height» 75.4", derived = "El automóvil del P/B es el vehículo de diseño P, con sus mismas cotas (voladizo delantero 3,0 ft, WB1 11,0 ft y voladizo trasero 5,0 ft en las tablas). AASHTO incluye las camionetas («pick-up trucks») en la clase de los automóviles (sección 2.8.1 «General Characteristics», p. 2-55), y por decisión del mantenedor (2026-12-03) el que arrastra un remolque se dibuja como camioneta, con la forma de la Ford F-150 de la biblioteca: toma el alto que Ford publica para ella, el de su cabina («Cab height»), 75,4 in × 0,0254 = 1,91516 m. La fila P de la Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, da 1,30 m (4,3 ft en la Tabla 2-4a «Design Vehicle Dimensions (U.S. Customary Units)», p. 2-56), el alto de un automóvil, menor (lado seguro: se toma el mayor). La fila P/B no da alto («—»)." }
+front_overhang = 0.920
+rear_overhang = 1.520
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.520
+
+[units.steer_axle]
+position = 0.920
+track = 1.674
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.270
+track = 1.830
+tyre_width = 0.30
+
+[[units]]
+length = 6.102
+width = 2.440
+height = { metres = 2.09, basis = "design", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Figura 2-31 «Minimum Turning Path for Passenger Car and Boat Trailer (P/B) Design Vehicle», p. 2-84, vista lateral acotada con su largo total de 42,0 ft [12,80 m]; Figura 2-32 «Minimum Turning Path for Motor Home and Boat Trailer (MH/B) Design Vehicle», p. 2-85, vista lateral acotada con su largo total de 53,0 ft [16,15 m]; la Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, no da el alto de la fila P/B («—»)", derived = "Medido a escala en las vistas laterales, con el largo total acotado como escala: en la Figura 2-31, 42,0 ft son 1591,5 px de la imagen de la página (37,89 px por pie), y del apoyo de la rueda del remolque a lo más alto del motor fuera de borda hay 259 px, 6,84 ft o 2,083 m (el parabrisas del bote llega a 2,01 m); en la Figura 2-32, 53,0 ft son 1894 px, y el mismo bote alcanza 243 px, 6,80 ft o 2,072 m. Se toma 2,09 m, la mayor redondeada hacia arriba al centímetro (lado seguro)." }
+front_overhang = -0.910
+rear_overhang = 2.442
+corner_chamfer = 0.0
+towed_from_hitch = 4.570
+
+[units.rear_axle]
+position = 3.660
+track = 2.174
+tyre_width = 0.30
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila P/B: ancho 2,44 m, largo 12,80 m, voladizo delantero 0,91 m, voladizo trasero 2,44 m, WB1 3,35 m, S 1,52 m, T 4,57 m; fila P: ancho 2,13 m, largo 5,79 m, voladizo delantero 0,91 m, voladizo trasero 1,52 m, WB1 3,35 m; Tabla 2-4a «Design Vehicle Dimensions (U.S. Customary Units)», p. 2-56, fila P: ancho 7,0 ft"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "WB1 es la distancia entre los ejes del automóvil; S, de su eje trasero al enganche: 1,52 m, el voladizo trasero del vehículo P, así que el enganche queda en la cola del automóvil; T, del enganche al eje del remolque de bote. Por decisión del mantenedor (2026-12-03), cada unidad toma el ancho de su fila: el automóvil, el del vehículo P, 2,13 m (7,0 ft en la Tabla 2-4a), y el remolque de bote, el de la fila P/B, 2,44 m, el ancho del conjunto. La Figura 2-31 traza la esquina delantera exterior del automóvil a 25,4 ft [7,75 m], lo que cuadra con los 2,13 m: con ellos el modelo pasa a 7,79 m, por fuera de esa línea, y con 2,44 m pasaría a 7,92 m"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila P/B: ancho 2,44 m, largo 12,80 m, voladizo delantero 0,91 m, voladizo trasero 2,44 m, WB1 3,35 m, S 1,52 m, T 4,57 m; fila P: largo 5,79 m, voladizo delantero 0,91 m, voladizo trasero 1,52 m; Tabla 2-4a «Design Vehicle Dimensions (U.S. Customary Units)», p. 2-56, fila P/B: largo 42,0 ft, voladizo delantero 3,0 ft, voladizo trasero 8,0 ft, WB1 11,0 ft, S 5,0 ft, T 15,0 ft; Figura 2-31 «Minimum Turning Path for Passenger Car and Boat Trailer (P/B) Design Vehicle», p. 2-84: bote de 20,0 ft [6,10 m], con su proa 3,0 ft [0,91 m] detrás del enganche"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "La tabla da el largo total 12,80 m, pero sus cotas suman 12,79 m (0,91 + 3,35 + 1,52 + 4,57 + 2,44), por el redondeo de la conversión desde pies (3,0 + 11,0 + 5,0 + 15,0 + 8,0 = 42,0 ft = 12,802 m). El largo se cierra en el valor en pies, el mayor, 12,802 m: el voladizo delantero se toma de 0,92 m (3 ft = 0,914 m, redondeado hacia arriba) y la popa del bote se alarga 2 mm. (1) Automóvil: el vehículo P, de voladizo delantero 0,92 m, WB1 3,35 m y voladizo trasero 1,52 m: largo 0,92 + 3,35 + 1,52 = 5,790 m, el de la fila P. (2) Remolque de bote: la unidad es el bote de la figura, de 6,10 m, con su proa 0,91 m detrás del enganche; su eje queda a T − 0,91 = 3,66 m de la proa, y de ahí a la popa hay 6,10 − 3,66 = 2,44 m, el voladizo trasero de la tabla. Su popa se alarga 2 mm, sin mover la proa: el bote mide 6,102 m (20,0 ft son 6,096 m) y su voladizo trasero, 2,442 m (8,0 ft son 2,438 m), y el largo total, 0,92 + 3,35 + 1,52 + 4,57 + 2,442 = 12,802 m. Una unidad arrastrada mide su voladizo delantero desde el enganche: −0,910 m"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila P/B: ancho 2,44 m, largo 12,80 m, voladizo delantero 0,91 m, voladizo trasero 2,44 m, WB1 3,35 m, S 1,52 m, T 4,57 m: la tabla no da vías ni neumáticos; Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, P/B: radio mínimo de diseño 7,26 m, radio de la línea central (CTR) 6,40 m, radio interior mínimo 2,44 m; Figura 2-31 «Minimum Turning Path for Passenger Car and Boat Trailer (P/B) Design Vehicle», p. 2-84: ángulo máximo de dirección 31,6°, ángulo de articulación 61,1°. Los mismos radios en pies (23,8, 21,0 y 8,0 ft) en la Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: AASHTO no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: en el automóvil, vía = 2,13 − 0,30 = 1,830 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La rueda delantera es la excepción: la tabla da el radio mínimo de diseño R, medido en la rueda delantera exterior, y el radio de la línea central CTR, medido en el centro del eje delantero, y de cada uno se toma el mayor entre su valor métrico y el de pies: R = 7,26 m (23,8 ft = 7,254 m) y CTR = 21,0 ft = 6,401 m (6,40 m en la tabla métrica). Juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 0,9867 m del centro del eje (L = 3,35 m), 0,078 m por dentro del costado del automóvil. Por decisión del mantenedor (2026-12-03), fiel a AASHTO, se toma ese valor, que deja la rueda en R y el eje en CTR a la vez: vía delantera = 2 × 0,9867 − 0,30 = 1,674 m, redondeada hacia arriba al milímetro. Solo en este automóvil y en el del P/T la rueda queda por dentro del costado: en el costado, con el mismo ángulo, su borde pasaría 0,07 m por fuera de R. En REDEVU, en cambio, los dos radios la ponían apenas 9 mm por dentro, y quedó en el costado. Es el mismo automóvil del P/T, pero sus radios dan otra vía delantera (1,592 m en el P/T). Las ruedas del remolque de bote van más afuera: con el borde en el costado, el modelo pasaría 16 mm por fuera del radio interior publicado en el giro mínimo de 180° (el menor entre el de la tabla, 2,44 m, y su valor en pies, 8,0 ft = 2,438 m). Su vía se abre 17 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,44 − 0,30 + 2 × 0,017 = 2,174 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-5b «Minimum Turning Radii of Design Vehicles (Metric Units)», p. 2-60, P/B: radio mínimo de diseño 7,26 m, radio de la línea central (CTR) 6,40 m, radio interior mínimo 2,44 m; Figura 2-31 «Minimum Turning Path for Passenger Car and Boat Trailer (P/B) Design Vehicle», p. 2-84: ángulo máximo de dirección 31,6°, ángulo de articulación 61,1°. Los mismos radios en pies (23,8, 21,0 y 8,0 ft) en la Tabla 2-5a «Minimum Turning Radii of Design Vehicles (U.S. Customary Units)», p. 2-59"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio de la línea central CTR, que AASHTO mide en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ = CTR, así que δ = asin(L / CTR), con L = 3,35 m (WB1) y CTR = 21,0 ft = 6,401 m, que da 31,559°, el 31,6° de la figura. La tabla métrica da 6,40 m: se toma el valor en pies, el mayor, que da el ángulo menor (lado seguro). El radio mínimo de diseño R, que AASHTO mide en la rueda delantera exterior, no fija el ángulo: solo sitúa esa rueda (ver la fuente de las vías), y también se toma el mayor, el métrico, 7,26 m (23,8 ft son 7,25 m); el borde exterior de la rueda pasa por él"
+
+[[sources]]
+document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)"
+locator = "Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, fila P/B: ancho 2,44 m, largo 12,80 m, voladizo delantero 0,91 m, voladizo trasero 2,44 m, WB1 3,35 m, S 1,52 m, T 4,57 m: la tabla da el largo y el ancho de las carrocerías"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

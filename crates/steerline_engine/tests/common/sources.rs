@@ -187,7 +187,8 @@ pub fn assert_sources_have_no_links(v: &Vehicle) {
 }
 
 /// The texts that explain a derived value or a height (`derived`) are in
-/// Spanish and write decimals with a comma.
+/// Spanish and write decimals with a comma. A number with two points or
+/// more is the number of a section, as AASHTO's 2.8.1, not a decimal.
 pub fn assert_derived_decimals_use_a_comma(v: &Vehicle) {
     let heights = v
         .units
@@ -201,14 +202,24 @@ pub fn assert_derived_decimals_use_a_comma(v: &Vehicle) {
     {
         let text = text.replace("295/80R22.5", "");
         let chars: Vec<char> = text.chars().collect();
-        for w in chars.windows(3) {
+        let mut i = 0;
+        while i < chars.len() {
+            if !chars[i].is_ascii_digit() {
+                i += 1;
+                continue;
+            }
+            // Each run of digits and points, without the point that ends a
+            // sentence after it.
+            let start = i;
+            while i < chars.len() && (chars[i].is_ascii_digit() || chars[i] == '.') {
+                i += 1;
+            }
+            let run: String = chars[start..i].iter().collect();
+            let run = run.trim_end_matches('.');
             assert!(
-                !(w[0].is_ascii_digit() && w[1] == '.' && w[2].is_ascii_digit()),
-                "{}: «{}{}{}» en «{text}»",
-                v.id,
-                w[0],
-                w[1],
-                w[2]
+                run.matches('.').count() != 1,
+                "{}: «{run}» en «{text}»",
+                v.id
             );
         }
     }
