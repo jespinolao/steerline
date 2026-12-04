@@ -115,6 +115,13 @@ impl ActionPrompt {
     }
 }
 
+/// `text` en una sola línea, con un espacio entre sus palabras: OCS corre
+/// lo que sigue a un salto de línea (Mayús+Enter en el id) como otro
+/// comando.
+fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// La línea que conduce desde `pt`, con las coordenadas como las escribe
 /// Rust (con punto decimal), que `commands::start_point` vuelve a leer.
 pub fn drive_from(pt: [f64; 3]) -> String {
@@ -157,7 +164,9 @@ impl InteractiveCommand for ActionPrompt {
                     }
                     Some(action) if rest.is_empty() => self.run(action),
                     // Como `>STLN <palabra> <resto>` en una línea.
-                    Some(_) => self.send(format!("STLN {} {rest}", word.to_uppercase())),
+                    Some(_) => {
+                        self.send(format!("STLN {} {}", word.to_uppercase(), one_line(rest)))
+                    }
                     None => {
                         let command = format!("STLN {}", word.to_uppercase());
                         self.note = Some(tr!("commands", "unknown", command = command));
@@ -166,7 +175,7 @@ impl InteractiveCommand for ActionPrompt {
                 }
             }
             Step::VehicleId(action) if text.is_empty() => self.run(action),
-            Step::VehicleId(action) => self.send(format!("STLN {action} {text}")),
+            Step::VehicleId(action) => self.send(format!("STLN {action} {}", one_line(text))),
         }
     }
 
@@ -288,6 +297,19 @@ mod tests {
             prompt.prompt(),
             "Comando desconocido: STLN VOLAR. Acción <DRIVE>:"
         );
+    }
+
+    /// Un salto de línea en lo escrito (Mayús+Enter en el id) no parte la
+    /// línea que se envía: OCS correría lo que sigue como otro comando.
+    #[test]
+    fn a_line_break_never_reaches_the_line() {
+        let mut prompt = ActionPrompt::default();
+        prompt.on_text_input("library");
+        let sent = line(prompt.on_text_input("ficha-x\nERASE"));
+        assert_eq!(sent, "STLN LIBRARY ficha-x ERASE");
+        assert!(matches!(parse(&sent), Some(Err(_))), "{sent}");
+        let sent = line(ActionPrompt::default().on_text_input("drive 1,2\r\nERASE"));
+        assert_eq!(sent, "STLN DRIVE 1,2 ERASE");
     }
 
     /// Las líneas que envía Steerline no se responden en la pregunta: no
