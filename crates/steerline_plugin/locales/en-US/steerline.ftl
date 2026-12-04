@@ -64,6 +64,7 @@ commands =
 ## in one line. The plugin adds the command, untranslated.
 
 help =
+    .ask = Asks for the action; Enter drives.
     .drive = Drives the current vehicle over the plan.
     .continue = Continues a path from where it ended.
     .continue-new = New path from the end of another, which stays as it is.

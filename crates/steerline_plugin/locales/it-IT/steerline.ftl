@@ -74,6 +74,7 @@ commands =
 ## in una riga. Il comando lo aggiunge il plugin, senza tradurlo.
 
 help =
+    .ask = Chiede l'azione; con Invio, conduce.
     .drive = Conduce il veicolo corrente sulla planimetria.
     .continue = Prosegue una traiettoria da dove è finita.
     .continue-new = Nuova traiettoria dalla fine di un'altra, che resta invariata.

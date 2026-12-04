@@ -893,7 +893,7 @@ impl BuiltinPlugin for Steerline {
             None => return false,
             Some(Err(error)) => host.push_error(&error),
             Some(Ok(Command::Library)) => self.library(host, commands::argument(input)),
-            Some(Ok(Command::Drive)) => self.drive(host),
+            Some(Ok(Command::Ask | Command::Drive)) => self.drive(host),
             Some(Ok(Command::Pick)) => self.pick(host, commands::argument(input)),
             Some(Ok(Command::Continue)) => self.resume(host, Resume::Extend),
             Some(Ok(Command::ContinueNew)) => self.resume(host, Resume::Branch),

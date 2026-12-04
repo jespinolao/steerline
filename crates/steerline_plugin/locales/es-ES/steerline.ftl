@@ -62,6 +62,7 @@ commands =
 ## comando, en una línea. El comando lo pone el complemento, sin traducir.
 
 help =
+    .ask = Pide la acción; con Enter, conduce.
     .drive = Conduce el vehículo actual por el plano.
     .continue = Sigue una trayectoria desde donde terminó.
     .continue-new = Trayectoria nueva desde el final de otra, que no cambia.

@@ -70,6 +70,7 @@ commands =
 ## 由插件添加，不翻译。
 
 help =
+    .ask = 询问操作；按 Enter 即驾驶。
     .drive = 在平面图上驾驶当前车辆。
     .continue = 从轨迹的终点继续该轨迹。
     .continue-new = 从另一条轨迹的终点开始新轨迹，原轨迹不变。

@@ -69,6 +69,7 @@ commands =
 ## in einer Zeile. Das Plugin setzt den Befehl unübersetzt davor.
 
 help =
+    .ask = Fragt nach der Aktion; Eingabe fährt.
     .drive = Fährt das aktuelle Fahrzeug über den Plan.
     .continue = Setzt eine Schleppkurve an ihrem Ende fort.
     .continue-new = Neue Schleppkurve ab dem Ende einer anderen, die unverändert bleibt.

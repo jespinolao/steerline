@@ -165,21 +165,21 @@ mod tests {
             .map(|(command, text)| (command.to_string(), text))
             .collect();
         assert_eq!(listed, list);
-        assert_eq!(listed.len(), 25);
+        assert_eq!(listed.len(), 26);
         assert_eq!(
             listed[..2],
             [
                 (
                     "STLN".to_string(),
-                    "Conduce el vehículo actual por el plano.".to_string()
+                    "Pide la acción; con Enter, conduce.".to_string()
                 ),
                 (
-                    "STLN CONTINUAR".to_string(),
-                    "Sigue una trayectoria desde donde terminó.".to_string()
+                    "STLN DRIVE".to_string(),
+                    "Conduce el vehículo actual por el plano.".to_string()
                 ),
             ]
         );
-        assert!(listed.iter().any(|(command, _)| command == "STLN COMANDOS"));
+        assert!(listed.iter().any(|(command, _)| command == "STLN COMMANDS"));
         assert!(dialog.prompt().contains("Comandos de Steerline"));
         assert!(matches!(
             dialog.on_dialog_response(DialogResponse::Submitted(Default::default())),
@@ -263,7 +263,7 @@ mod tests {
             english[0],
             (
                 "STLN".to_string(),
-                "Drives the current vehicle over the plan.".to_string()
+                "Asks for the action; Enter drives.".to_string()
             )
         );
     }

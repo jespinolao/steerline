@@ -68,6 +68,7 @@ commands =
 ## commande, en une ligne. L'extension ajoute la commande, non traduite.
 
 help =
+    .ask = Demande l'action ; Entrée conduit.
     .drive = Conduit le véhicule courant sur le plan.
     .continue = Poursuit une trajectoire là où elle s'est arrêtée.
     .continue-new = Nouvelle trajectoire depuis la fin d'une autre, qui ne change pas.
