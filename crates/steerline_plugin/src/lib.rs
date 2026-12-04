@@ -125,6 +125,9 @@ pub struct Steerline {
     free: Arc<Mutex<FreeSteer>>,
     /// Lo que dejó el último comando interactivo y espera `STLN FINISH <n>`.
     pending: Mailbox<Change>,
+    /// La selección de cuando se escribió `STLN`, para la línea que envía
+    /// la pregunta «Acción».
+    carry: action_prompt::Carry,
     /// La conducción en curso, para que `STLN FREE`, `STRAIGHT`, `ARC` y
     /// el cuadro `STEERING` la retomen.
     live: Live,
@@ -285,6 +288,7 @@ impl Steerline {
             vehicle: Mutex::new(remembered.unwrap_or_else(default_vehicle_id)),
             free: Arc::new(Mutex::new(FreeSteer::default())),
             pending: Mailbox::default(),
+            carry: action_prompt::Carry::default(),
             live: Live::default(),
             simulation_settings: simulate_command::LastSettings::default(),
             profile_settings: profile::LastSettings::default(),
@@ -848,12 +852,12 @@ impl Steerline {
         if let Err(error) = self.select(&vehicles, selection) {
             return host.push_error(&error);
         }
-        match then {
-            "DRIVE" => self.drive(host, None),
-            "TEMPLATE" => self.template(host, false),
-            "CORNER" => self.template(host, true),
-            "CUSTOM" => self.custom_vehicle(host, None),
-            "STEERING" => self.steering(host),
+        match commands::listed_action(then) {
+            Some("DRIVE") => self.drive(host, None),
+            Some("TEMPLATE") => self.template(host, false),
+            Some("CORNER") => self.template(host, true),
+            Some("CUSTOM") => self.custom_vehicle(host, None),
+            Some("STEERING") => self.steering(host),
             _ => {}
         }
     }
@@ -900,12 +904,17 @@ impl BuiltinPlugin for Steerline {
         Box::new(ribbon::SteerlineRibbon)
     }
     fn dispatch(&self, host: &mut dyn HostApi, input: &str) -> bool {
-        match commands::parse(input) {
+        let command = commands::parse(input);
+        if command.is_some() {
+            self.carry.restore(host, input);
+        }
+        match command {
             None => return false,
             Some(Err(error)) => host.push_error(&error),
             Some(Ok(Command::Library)) => self.library(host, commands::argument(input)),
             Some(Ok(Command::Ask)) => {
-                host.start_interactive(Box::new(action_prompt::ActionPrompt::default()))
+                let prompt = action_prompt::ActionPrompt::keeping(host, &self.carry);
+                host.start_interactive(Box::new(prompt))
             }
             Some(Ok(Command::Drive)) => self.drive(
                 host,
@@ -1443,6 +1452,25 @@ mod tests {
         let _ = std::fs::remove_dir_all(memory.parent().unwrap());
     }
 
+    /// `STLN PICK` sigue con el comando escrito en inglés o en español, sin
+    /// distinguir mayúsculas, como las demás líneas de Steerline.
+    #[test]
+    fn pick_goes_on_with_the_command_in_either_language() {
+        let (plugin, memory) = gone_plugin("gone-pick-es");
+        let mut host = empty_host();
+        let id = library::builtin().remove(0).id;
+        assert!(plugin.dispatch(&mut host, &format!("STLN PICK conducir:{id}")));
+        assert_eq!(plugin.current(), id);
+        let drive = host.started.pop().expect("la conducción");
+        assert!(
+            drive.prompt().contains("Punto inicial"),
+            "{}",
+            drive.prompt()
+        );
+        assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
+        let _ = std::fs::remove_dir_all(memory.parent().unwrap());
+    }
+
     #[test]
     fn cancelling_that_selector_draws_nothing_and_prints_nothing() {
         use ocs_plugin_api::dialog::DialogResponse;
@@ -1848,6 +1876,10 @@ mod tests {
         fn selection(&self) -> Vec<codec::Handle> {
             Doc::selection(&self.fake)
         }
+        fn set_selection(&mut self, handles: &[codec::Handle]) -> Result<(), String> {
+            self.fake.selected = handles.to_vec();
+            Ok(())
+        }
         fn create_xrecord(
             &mut self,
             path: &[&str],
@@ -2032,6 +2064,87 @@ mod tests {
             steerline_engine::free::Steering::Geometric { radius: None },
         )]);
         edit::apply(doc, Change::New(t)).unwrap().unwrap()
+    }
+
+    /// Un anfitrión de prueba con el dibujo vacío.
+    fn empty_host() -> FakeHost {
+        FakeHost {
+            fake: doc::fake::FakeDoc::with_insunits(6),
+            started: Vec::new(),
+            output: Vec::new(),
+        }
+    }
+
+    /// La línea que envía la pregunta «Acción» de `STLN` al responder
+    /// `word`.
+    fn answered(plugin: &Steerline, host: &mut FakeHost, word: &str) -> String {
+        assert!(plugin.dispatch(host, "STLN"));
+        let mut prompt = host.started.pop().expect("la pregunta «Acción»");
+        match prompt.on_text_input(word) {
+            CommandStep::Dispatch(line) => line,
+            step => panic!("«{word}» no envió una línea: {step:?}"),
+        }
+    }
+
+    /// Con una trayectoria seleccionada, la acción que se responde en
+    /// «Acción» la usa, como `>STLN SIMULATE` escrito en una línea: OCS
+    /// vacía la selección antes de correr la línea que envía un comando de
+    /// complemento (`handle_script`), y Steerline la vuelve a poner.
+    #[test]
+    fn the_action_prompt_keeps_the_selection_for_its_command() {
+        let plugin = Steerline::default();
+        let mut host = empty_host();
+        let t = drawn_trajectory(&mut host.fake);
+        let selected = vec![codec::Handle::new(t.entities[0])];
+        host.fake.selected = selected.clone();
+
+        let line = answered(&plugin, &mut host, "SIMULATE");
+        // Lo que hace OCS antes de correr la línea.
+        host.fake.selected.clear();
+        assert!(plugin.dispatch(&mut host, &line), "{line}");
+        let simulate = host.started.pop().expect("Simular");
+        assert!(simulate.modal_dialog().is_some(), "el cuadro de la elegida");
+        assert!(!simulate.needs_object_pick());
+        assert_eq!(host.fake.selected, selected);
+        assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
+    }
+
+    /// La selección guardada al escribir `STLN` es solo para la línea que
+    /// envía la pregunta, y una vez: Escape en la pregunta no la deja
+    /// guardada, otra línea de Steerline la descarta y una selección que ya
+    /// está no se cambia.
+    #[test]
+    fn the_kept_selection_is_only_for_the_line_the_prompt_sends() {
+        let plugin = Steerline::default();
+        let mut host = empty_host();
+        let t = drawn_trajectory(&mut host.fake);
+        let other = drawn_trajectory(&mut host.fake);
+        let selected = vec![codec::Handle::new(t.entities[0])];
+
+        host.fake.selected = selected.clone();
+        assert!(plugin.dispatch(&mut host, "STLN"));
+        drop(host.started.pop().expect("la pregunta «Acción»"));
+        host.fake.selected.clear();
+        assert!(plugin.dispatch(&mut host, "STLN SIMULATE"));
+        assert!(host.started.pop().expect("Simular").needs_object_pick());
+        assert!(host.fake.selected.is_empty(), "Escape no guarda nada");
+
+        host.fake.selected = selected.clone();
+        let line = answered(&plugin, &mut host, "SIMULATE");
+        host.fake.selected.clear();
+        assert!(plugin.dispatch(&mut host, "STLN COMMANDS"));
+        host.started.clear();
+        assert!(plugin.dispatch(&mut host, &line), "{line}");
+        assert!(host.started.pop().expect("Simular").needs_object_pick());
+        assert!(host.fake.selected.is_empty(), "otra línea la descarta");
+
+        host.fake.selected = selected.clone();
+        let line = answered(&plugin, &mut host, "SIMULATE");
+        let now = vec![codec::Handle::new(other.entities[0])];
+        host.fake.selected = now.clone();
+        assert!(plugin.dispatch(&mut host, &line), "{line}");
+        assert_eq!(host.fake.selected, now);
+        assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
     }
 
     /// Una tabla de fricción lateral que esta versión no conoce, guardada en
@@ -2438,20 +2551,30 @@ mod tests {
     }
 
     /// `STLN DRIVE x,y,z`, la línea de un clic en «Acción», empieza la
-    /// conducción con ese punto como inicial: ya pregunta la dirección.
+    /// conducción con ese punto como inicial: ya pregunta la dirección, y la
+    /// trayectoria parte de él.
     #[test]
     fn stln_drive_with_a_point_starts_driving_from_it() {
         let plugin = Steerline::default();
-        let mut host = FakeHost {
-            fake: doc::fake::FakeDoc::with_insunits(6),
-            started: Vec::new(),
-            output: Vec::new(),
-        };
+        let mut host = empty_host();
         assert!(plugin.dispatch(&mut host, "STLN DRIVE 10,20,0"));
-        let drive = host.started.pop().expect("la conducción");
+        let mut drive = host.started.pop().expect("la conducción");
         assert!(drive.modal_dialog().is_none());
         assert!(drive.prompt().contains("Dirección"), "{}", drive.prompt());
         assert!(host.started.is_empty());
+        drive.on_point([20.0, 20.0, 0.0]);
+        drive.on_point([40.0, 20.0, 0.0]);
+        let CommandStep::Dispatch(finish) = drive.on_enter() else {
+            panic!("se esperaba FINISH");
+        };
+        assert!(plugin.dispatch(&mut host, &finish), "{finish}");
+        let ids = store::ids(&host.fake);
+        let [id] = ids.as_slice() else {
+            panic!("una trayectoria: {ids:?}");
+        };
+        let start = store::load(&host.fake, id).unwrap().start;
+        assert_eq!((start.x, start.y, start.heading), (10.0, 20.0, 0.0));
+        assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
     }
 
     /// Un punto que no se lee es un error, y no empieza nada.

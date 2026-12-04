@@ -4,8 +4,14 @@
 //! Espacio o Enter envían, y arma la línea entera, como la escribiría el
 //! usuario. Enter sin palabra conduce; un clic conduce desde ese punto.
 //! `LIBRARY`, `VEHICLE` y `CUSTOM` preguntan después el id del vehículo.
+//! Con `>` delante, la respuesta lleva más que la palabra y corre como esa
+//! línea entera. La línea que envía encuentra la selección que había al
+//! escribir `STLN`.
 
-use ocs_plugin_api::host::{CommandStep, InteractiveCommand, InteractiveInputKind};
+use std::sync::{Arc, Mutex, MutexGuard};
+
+use codec::Handle;
+use ocs_plugin_api::host::{CommandStep, HostApi, InteractiveCommand, InteractiveInputKind};
 
 use crate::commands;
 use crate::edit::asking;
@@ -26,6 +32,87 @@ pub struct ActionPrompt {
     step: Step,
     /// El error de la última palabra, delante de la pregunta.
     note: Option<String>,
+    /// La selección de cuando se escribió `STLN`.
+    kept: Kept,
+}
+
+/// La selección de cuando se escribió `STLN`, en su pestaña, y dónde
+/// guardarla para la línea que envíe la pregunta.
+#[derive(Debug, Default)]
+struct Kept {
+    carry: Carry,
+    tab: u64,
+    handles: Vec<Handle>,
+}
+
+/// La selección guardada para la línea que envía la pregunta. OCS vacía la
+/// selección antes de correr la línea que envía un comando de complemento
+/// (`handle_script`); con lo guardado, la acción respondida en «Acción» ve
+/// la misma selección que escrita en una línea (`>STLN SIMULATE`).
+#[derive(Debug, Clone, Default)]
+pub struct Carry(Arc<Mutex<Option<Carried>>>);
+
+/// La selección guardada, con la línea y la pestaña para las que se guardó.
+#[derive(Debug)]
+struct Carried {
+    tab: u64,
+    line: String,
+    handles: Vec<Handle>,
+}
+
+impl Carry {
+    fn slot(&self) -> MutexGuard<'_, Option<Carried>> {
+        self.0.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Antes de correr `line`, la siguiente línea de Steerline: si es la que
+    /// envió la pregunta, en la misma pestaña, y OCS vació la selección, la
+    /// vuelve a poner. Sea cual sea la línea, lo guardado se descarta.
+    pub fn restore(&self, host: &mut dyn HostApi, line: &str) {
+        let Some(carried) = self.slot().take() else {
+            return;
+        };
+        if carried.tab == host.tab_id()
+            && carried.line.eq_ignore_ascii_case(line.trim())
+            && host.selection().is_empty()
+        {
+            // Si una entidad ya no está, OCS rechaza la selección entera, y
+            // la acción sigue como sin selección.
+            let _ = host.set_selection(&carried.handles);
+        }
+    }
+}
+
+impl ActionPrompt {
+    /// La pregunta de `STLN` escrito en `host`, que guarda en `carry` la
+    /// selección de ahora para la línea que envíe.
+    pub fn keeping(host: &dyn HostApi, carry: &Carry) -> ActionPrompt {
+        ActionPrompt {
+            kept: Kept {
+                carry: carry.clone(),
+                tab: host.tab_id(),
+                handles: host.selection(),
+            },
+            ..ActionPrompt::default()
+        }
+    }
+
+    /// Envía `line`, con la selección guardada para ella.
+    fn send(&self, line: String) -> CommandStep {
+        if !self.kept.handles.is_empty() {
+            *self.kept.carry.slot() = Some(Carried {
+                tab: self.kept.tab,
+                line: line.clone(),
+                handles: self.kept.handles.clone(),
+            });
+        }
+        CommandStep::Dispatch(line)
+    }
+
+    /// La línea de la acción `action`, sin nada más.
+    fn run(&self, action: &str) -> CommandStep {
+        self.send(format!("STLN {action}"))
+    }
 }
 
 /// La línea que conduce desde `pt`, con las coordenadas como las escribe
@@ -33,11 +120,6 @@ pub struct ActionPrompt {
 pub fn drive_from(pt: [f64; 3]) -> String {
     let [x, y, z] = pt;
     format!("STLN DRIVE {x},{y},{z}")
-}
-
-/// La línea de la acción `action`, sin nada más.
-fn run(action: &str) -> CommandStep {
-    CommandStep::Dispatch(format!("STLN {action}"))
 }
 
 impl InteractiveCommand for ActionPrompt {
@@ -60,34 +142,44 @@ impl InteractiveCommand for ActionPrompt {
     fn on_text_input(&mut self, text: &str) -> CommandStep {
         let text = text.trim();
         match self.step {
-            Step::Action => match commands::listed_action(text) {
-                Some(action) if commands::takes_vehicle_id(action) => {
-                    self.note = None;
-                    self.step = Step::VehicleId(action);
-                    CommandStep::NeedPoint
+            Step::Action => {
+                // Con `>` delante, la respuesta lleva más que la palabra.
+                let (word, rest) = text.split_once(char::is_whitespace).unwrap_or((text, ""));
+                let rest = rest.trim();
+                match commands::listed_action(word) {
+                    // El id se pregunta aparte aunque venga escrito: en esta
+                    // pregunta la calculadora de OCS cambia el texto
+                    // (`dg2018-b3-1` llega como `dg2018-b2`).
+                    Some(action) if commands::takes_vehicle_id(action) => {
+                        self.note = None;
+                        self.step = Step::VehicleId(action);
+                        CommandStep::NeedPoint
+                    }
+                    Some(action) if rest.is_empty() => self.run(action),
+                    // Como `>STLN <palabra> <resto>` en una línea.
+                    Some(_) => self.send(format!("STLN {} {rest}", word.to_uppercase())),
+                    None => {
+                        let command = format!("STLN {}", word.to_uppercase());
+                        self.note = Some(tr!("commands", "unknown", command = command));
+                        CommandStep::NeedPoint
+                    }
                 }
-                Some(action) => run(action),
-                None => {
-                    let command = format!("STLN {}", text.to_uppercase());
-                    self.note = Some(tr!("commands", "unknown", command = command));
-                    CommandStep::NeedPoint
-                }
-            },
-            Step::VehicleId(action) if text.is_empty() => run(action),
-            Step::VehicleId(action) => CommandStep::Dispatch(format!("STLN {action} {text}")),
+            }
+            Step::VehicleId(action) if text.is_empty() => self.run(action),
+            Step::VehicleId(action) => self.send(format!("STLN {action} {text}")),
         }
     }
 
     fn on_enter(&mut self) -> CommandStep {
         match self.step {
-            Step::Action => run("DRIVE"),
-            Step::VehicleId(action) => run(action),
+            Step::Action => self.run("DRIVE"),
+            Step::VehicleId(action) => self.run(action),
         }
     }
 
     fn on_point(&mut self, pt: [f64; 3]) -> CommandStep {
         match self.step {
-            Step::Action => CommandStep::Dispatch(drive_from(pt)),
+            Step::Action => self.send(drive_from(pt)),
             Step::VehicleId(_) => CommandStep::NeedPoint,
         }
     }
@@ -169,6 +261,33 @@ mod tests {
         let step = prompt.on_text_input("library");
         assert!(matches!(step, CommandStep::NeedPoint), "{step:?}");
         assert_eq!(prompt.prompt(), "Id del vehículo <ninguno>:");
+    }
+
+    /// Con `>` delante, la respuesta lleva más que la palabra: corre `STLN`
+    /// con todo, como `>STLN DRIVE 10,20` en una línea. LIBRARY, VEHICLE y
+    /// CUSTOM preguntan el id aparte: en esta pregunta la calculadora de OCS
+    /// cambia el texto (`dg2018-b3-1` llega como `dg2018-b2`, otro
+    /// vehículo), y en la del id no.
+    #[test]
+    fn a_word_with_more_text_runs_the_whole_line() {
+        assert_eq!(
+            line(ActionPrompt::default().on_text_input("drive 10,20")),
+            "STLN DRIVE 10,20"
+        );
+        let sent = line(ActionPrompt::default().on_text_input("continuar  nueva"));
+        assert_eq!(parse(&sent), Some(Ok(Command::ContinueNew)), "{sent}");
+        for text in ["LIBRARY dg2018-b2", "vehiculo e12", "custom propio-x"] {
+            let mut prompt = ActionPrompt::default();
+            let step = prompt.on_text_input(text);
+            assert!(matches!(step, CommandStep::NeedPoint), "{text}: {step:?}");
+            assert_eq!(prompt.prompt(), "Id del vehículo <ninguno>:", "{text}");
+        }
+        let mut prompt = ActionPrompt::default();
+        prompt.on_text_input("volar alto");
+        assert_eq!(
+            prompt.prompt(),
+            "Comando desconocido: STLN VOLAR. Acción <DRIVE>:"
+        );
     }
 
     /// Las líneas que envía Steerline no se responden en la pregunta: no
