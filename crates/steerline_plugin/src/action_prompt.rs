@@ -4,9 +4,7 @@
 //! Espacio o Enter envían, y arma la línea entera, como la escribiría el
 //! usuario. Enter sin palabra conduce; un clic conduce desde ese punto.
 //! `LIBRARY`, `VEHICLE` y `CUSTOM` preguntan después el id del vehículo.
-//! Con `>` delante, la respuesta lleva más que la palabra y corre como esa
-//! línea entera. La línea que envía encuentra la selección que había al
-//! escribir `STLN`.
+//! La línea que envía encuentra la selección que había al escribir `STLN`.
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
@@ -115,9 +113,9 @@ impl ActionPrompt {
     }
 }
 
-/// `text` en una sola línea, con un espacio entre sus palabras: OCS corre
-/// lo que sigue a un salto de línea (Mayús+Enter en el id) como otro
-/// comando.
+/// `text` en una sola línea, con un espacio entre sus palabras. En la
+/// pregunta del id, OCS deja los saltos de línea de un texto pegado, y
+/// correría lo que sigue a uno como otro comando.
 fn one_line(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
@@ -149,31 +147,22 @@ impl InteractiveCommand for ActionPrompt {
     fn on_text_input(&mut self, text: &str) -> CommandStep {
         let text = text.trim();
         match self.step {
-            Step::Action => {
-                // Con `>` delante, la respuesta lleva más que la palabra.
-                let (word, rest) = text.split_once(char::is_whitespace).unwrap_or((text, ""));
-                let rest = rest.trim();
-                match commands::listed_action(word) {
-                    // El id se pregunta aparte aunque venga escrito: en esta
-                    // pregunta la calculadora de OCS cambia el texto
-                    // (`dg2018-b3-1` llega como `dg2018-b2`).
-                    Some(action) if commands::takes_vehicle_id(action) => {
-                        self.note = None;
-                        self.step = Step::VehicleId(action);
-                        CommandStep::NeedPoint
-                    }
-                    Some(action) if rest.is_empty() => self.run(action),
-                    // Como `>STLN <palabra> <resto>` en una línea.
-                    Some(_) => {
-                        self.send(format!("STLN {} {}", word.to_uppercase(), one_line(rest)))
-                    }
-                    None => {
-                        let command = format!("STLN {}", word.to_uppercase());
-                        self.note = Some(tr!("commands", "unknown", command = command));
-                        CommandStep::NeedPoint
-                    }
+            // OCS entrega aquí una palabra cada vez: `>LIBRARY <id>` llega
+            // como `LIBRARY` y después el id, que responde su pregunta tal
+            // cual.
+            Step::Action => match commands::listed_action(text) {
+                Some(action) if commands::takes_vehicle_id(action) => {
+                    self.note = None;
+                    self.step = Step::VehicleId(action);
+                    CommandStep::NeedPoint
                 }
-            }
+                Some(action) => self.run(action),
+                None => {
+                    let command = format!("STLN {}", text.to_uppercase());
+                    self.note = Some(tr!("commands", "unknown", command = command));
+                    CommandStep::NeedPoint
+                }
+            },
             Step::VehicleId(action) if text.is_empty() => self.run(action),
             Step::VehicleId(action) => self.send(format!("STLN {action} {}", one_line(text))),
         }
@@ -272,44 +261,15 @@ mod tests {
         assert_eq!(prompt.prompt(), "Id del vehículo <ninguno>:");
     }
 
-    /// Con `>` delante, la respuesta lleva más que la palabra: corre `STLN`
-    /// con todo, como `>STLN DRIVE 10,20` en una línea. LIBRARY, VEHICLE y
-    /// CUSTOM preguntan el id aparte: en esta pregunta la calculadora de OCS
-    /// cambia el texto (`dg2018-b3-1` llega como `dg2018-b2`, otro
-    /// vehículo), y en la del id no.
-    #[test]
-    fn a_word_with_more_text_runs_the_whole_line() {
-        assert_eq!(
-            line(ActionPrompt::default().on_text_input("drive 10,20")),
-            "STLN DRIVE 10,20"
-        );
-        let sent = line(ActionPrompt::default().on_text_input("continuar  nueva"));
-        assert_eq!(parse(&sent), Some(Ok(Command::ContinueNew)), "{sent}");
-        for text in ["LIBRARY dg2018-b2", "vehiculo e12", "custom propio-x"] {
-            let mut prompt = ActionPrompt::default();
-            let step = prompt.on_text_input(text);
-            assert!(matches!(step, CommandStep::NeedPoint), "{text}: {step:?}");
-            assert_eq!(prompt.prompt(), "Id del vehículo <ninguno>:", "{text}");
-        }
-        let mut prompt = ActionPrompt::default();
-        prompt.on_text_input("volar alto");
-        assert_eq!(
-            prompt.prompt(),
-            "Comando desconocido: STLN VOLAR. Acción <DRIVE>:"
-        );
-    }
-
-    /// Un salto de línea en lo escrito (Mayús+Enter en el id) no parte la
-    /// línea que se envía: OCS correría lo que sigue como otro comando.
+    /// Un salto de línea pegado en el id no parte la línea que se envía:
+    /// OCS correría lo que sigue como otro comando.
     #[test]
     fn a_line_break_never_reaches_the_line() {
         let mut prompt = ActionPrompt::default();
         prompt.on_text_input("library");
-        let sent = line(prompt.on_text_input("ficha-x\nERASE"));
+        let sent = line(prompt.on_text_input("ficha-x\r\nERASE"));
         assert_eq!(sent, "STLN LIBRARY ficha-x ERASE");
         assert!(matches!(parse(&sent), Some(Err(_))), "{sent}");
-        let sent = line(ActionPrompt::default().on_text_input("drive 1,2\r\nERASE"));
-        assert_eq!(sent, "STLN DRIVE 1,2 ERASE");
     }
 
     /// Las líneas que envía Steerline no se responden en la pregunta: no
