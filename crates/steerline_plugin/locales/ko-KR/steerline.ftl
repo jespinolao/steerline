@@ -158,7 +158,7 @@ height =
     .declared = 사용자 입력
     .no-source = 출처 없음
 
-## STLN SETTINGS과 STLN STYLE: 대화상자와 그 세 부분
+## STLN SETTINGS와 STLN STYLE: 대화상자와 그 세 부분
 
 settings =
     .title = Steerline 설정
@@ -462,7 +462,7 @@ rear-steering =
     .no-bogie = { $unit }번 유닛에는 조향할 수 있는 대차가 없습니다.
     .bogie-error = { $unit }번 유닛의 대차: { $error }.
 
-## STLN STEERING와 숫자 대화상자가 함께 쓰는 문장. 각 $what은 문장의
+## STLN STEERING과 숫자 대화상자가 함께 쓰는 문장. 각 $what은 문장의
 ## 주어: "회전반경", "최고 속도".
 
 steering =
@@ -671,7 +671,7 @@ template =
     .bad-radius = 템플릿의 반경이 양수가 아닙니다
     .bad-length = 템플릿의 진입 또는 진출 길이가 0 m 이상의 숫자가 아닙니다
 
-## STLN TEMPLATE와 STLN CORNER: 대화상자
+## STLN TEMPLATE과 STLN CORNER: 대화상자
 
 template-dialog =
     .template-title = 회전 템플릿
