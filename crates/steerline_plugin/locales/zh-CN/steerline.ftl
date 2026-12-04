@@ -65,6 +65,8 @@ ribbon =
 commands =
     .extra-word = 多余的“{ $word }”。
     .unknown = 未知命令：{ $command }。
+    .action = 操作 <DRIVE>：
+    .vehicle-id = 车辆 ID <无>：
 
 ## “Steerline 命令”对话框 (STLN COMANDOS)：每个命令的作用，一行。命令
 ## 由插件添加，不翻译。

@@ -63,6 +63,8 @@ ribbon =
 commands =
     .extra-word = « { $word } » en trop.
     .unknown = Commande inconnue : { $command }.
+    .action = Action <DRIVE> :
+    .vehicle-id = Identifiant du véhicule <aucun> :
 
 ## La boîte « Commandes de Steerline » (STLN COMANDOS) : ce que fait chaque
 ## commande, en une ligne. L'extension ajoute la commande, non traduite.

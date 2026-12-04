@@ -69,6 +69,8 @@ ribbon =
 commands =
     .extra-word = «{ $word }» di troppo.
     .unknown = Comando sconosciuto: { $command }.
+    .action = Azione <DRIVE>:
+    .vehicle-id = Id del veicolo <nessuno>:
 
 ## La finestra «Comandi di Steerline» (STLN COMANDOS): cosa fa ogni comando,
 ## in una riga. Il comando lo aggiunge il plugin, senza tradurlo.

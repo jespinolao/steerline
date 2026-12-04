@@ -733,7 +733,7 @@ fn pick_an_entity() -> String {
 const NODE_MARK: f64 = 0.5;
 
 /// La solicitud `ask`, con el aviso del último paso delante si lo hay.
-fn asking(note: &Option<String>, ask: &str) -> String {
+pub(crate) fn asking(note: &Option<String>, ask: &str) -> String {
     match note {
         Some(note) => format!("{note} {ask}"),
         None => ask.to_string(),

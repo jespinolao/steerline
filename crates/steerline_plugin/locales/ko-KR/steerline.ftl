@@ -67,6 +67,8 @@ ribbon =
 commands =
     .extra-word = 불필요한 단어: "{ $word }".
     .unknown = 알 수 없는 명령: { $command }.
+    .action = 동작 <DRIVE>:
+    .vehicle-id = 차량 ID <없음>:
 
 ## "Steerline 명령" 대화상자(STLN COMANDOS): 각 명령이 하는 일을 한 줄로.
 ## 명령은 플러그인이 붙이며 번역하지 않는다.

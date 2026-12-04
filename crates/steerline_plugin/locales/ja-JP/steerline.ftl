@@ -65,6 +65,8 @@ ribbon =
 commands =
     .extra-word = 余分な語「{ $word }」があります。
     .unknown = 不明なコマンド: { $command }。
+    .action = 操作 <DRIVE>:
+    .vehicle-id = 車両 ID <なし>:
 
 ## 「Steerline コマンド」ダイアログ (STLN COMANDOS): 各コマンドの働きを
 ## 1 行で。コマンドはプラグインが付け、翻訳しない。

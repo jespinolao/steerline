@@ -2,6 +2,7 @@
 // Primero: `tr!` sirve a todos los módulos que siguen.
 #[macro_use]
 mod i18n;
+mod action_prompt;
 mod arrows;
 mod commands;
 mod commands_dialog;
@@ -41,7 +42,7 @@ use edit::{
     Change, ChangeVehicle, Delete, EditNodes, PlaceStamp, RemoveLast, ToggleModel, Uncouple,
 };
 use mailbox::Mailbox;
-use ocs_plugin_api::host::{BuiltinPlugin, HostApi};
+use ocs_plugin_api::host::{BuiltinPlugin, HostApi, InteractiveCommand};
 use ocs_plugin_api::manifest::{ApiVersion, PluginManifest};
 use ocs_plugin_api::ribbon::CadModule;
 use select_dialog::SelectVehicleDialog;
@@ -390,15 +391,25 @@ impl Steerline {
         *self.free.lock().unwrap_or_else(|e| e.into_inner())
     }
 
-    /// `STLN`: inicia directamente la conducción con el vehículo actual fijado.
-    fn drive(&self, host: &mut dyn HostApi) {
+    /// `STLN DRIVE`: la conducción con el vehículo actual fijado. Con `start`
+    /// (`STLN DRIVE x,y,z`, la línea de un clic en la pregunta «Acción»),
+    /// ese punto es el inicial y la conducción pide ya la dirección. Si el
+    /// vehículo actual ya no está, se abre el selector y el punto se
+    /// descarta.
+    fn drive(&self, host: &mut dyn HostApi, start: Option<[f64; 3]>) {
         let (vehicles, errors) = all_vehicles();
         for error in &errors {
             host.push_error(&rejected(error));
         }
         let tab = host.tab_id();
         match self.drive_command(host, tab, &vehicles, &errors) {
-            Ok(Begin::Ready(drive)) => host.start_interactive(Box::new(drive)),
+            Ok(Begin::Ready(mut drive)) => {
+                if let Some(start) = start {
+                    // Pide la dirección, como tras el clic del punto inicial.
+                    let _ = drive.on_point(start);
+                }
+                host.start_interactive(Box::new(drive))
+            }
             Ok(Begin::Choose(dialog)) => host.start_interactive(dialog),
             Err(error) => host.push_error(&error),
         }
@@ -838,7 +849,7 @@ impl Steerline {
             return host.push_error(&error);
         }
         match then {
-            "DRIVE" => self.drive(host),
+            "DRIVE" => self.drive(host, None),
             "TEMPLATE" => self.template(host, false),
             "CORNER" => self.template(host, true),
             "CUSTOM" => self.custom_vehicle(host, None),
@@ -893,7 +904,13 @@ impl BuiltinPlugin for Steerline {
             None => return false,
             Some(Err(error)) => host.push_error(&error),
             Some(Ok(Command::Library)) => self.library(host, commands::argument(input)),
-            Some(Ok(Command::Ask | Command::Drive)) => self.drive(host),
+            Some(Ok(Command::Ask)) => {
+                host.start_interactive(Box::new(action_prompt::ActionPrompt::default()))
+            }
+            Some(Ok(Command::Drive)) => self.drive(
+                host,
+                commands::argument(input).and_then(commands::start_point),
+            ),
             Some(Ok(Command::Pick)) => self.pick(host, commands::argument(input)),
             Some(Ok(Command::Continue)) => self.resume(host, Resume::Extend),
             Some(Ok(Command::ContinueNew)) => self.resume(host, Resume::Branch),
@@ -2385,6 +2402,73 @@ mod tests {
         }
     }
 
+    /// `STLN` solo empieza la pregunta «Acción», sin errores.
+    #[test]
+    fn stln_alone_starts_the_action_prompt() {
+        let plugin = Steerline::default();
+        let mut host = FakeHost {
+            fake: doc::fake::FakeDoc::with_insunits(6),
+            started: Vec::new(),
+            output: Vec::new(),
+        };
+        assert!(plugin.dispatch(&mut host, "STLN"));
+        let prompt = host.started.pop().expect("la pregunta");
+        assert_eq!(prompt.prompt(), "Acción <DRIVE>:");
+        assert!(host.started.is_empty());
+        assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
+    }
+
+    /// `STLN DRIVE x,y,z`, la línea de un clic en «Acción», empieza la
+    /// conducción con ese punto como inicial: ya pregunta la dirección.
+    #[test]
+    fn stln_drive_with_a_point_starts_driving_from_it() {
+        let plugin = Steerline::default();
+        let mut host = FakeHost {
+            fake: doc::fake::FakeDoc::with_insunits(6),
+            started: Vec::new(),
+            output: Vec::new(),
+        };
+        assert!(plugin.dispatch(&mut host, "STLN DRIVE 10,20,0"));
+        let drive = host.started.pop().expect("la conducción");
+        assert!(drive.modal_dialog().is_none());
+        assert!(drive.prompt().contains("Dirección"), "{}", drive.prompt());
+        assert!(host.started.is_empty());
+    }
+
+    /// Un punto que no se lee es un error, y no empieza nada.
+    #[test]
+    fn stln_drive_with_a_bad_point_is_an_error() {
+        let plugin = Steerline::default();
+        let mut host = FakeHost {
+            fake: doc::fake::FakeDoc::with_insunits(6),
+            started: Vec::new(),
+            output: Vec::new(),
+        };
+        assert!(plugin.dispatch(&mut host, "STLN DRIVE abc"));
+        assert!(host.started.is_empty());
+        assert_eq!(host.fake.errors, ["Sobra «abc»."]);
+    }
+
+    /// Con el vehículo actual fuera de la biblioteca, el punto se descarta:
+    /// se abre el selector, como con `STLN DRIVE`, y el vehículo no cambia.
+    #[test]
+    fn stln_drive_with_a_point_and_a_missing_vehicle_opens_the_selector() {
+        let (plugin, memory) = gone_plugin("gone-point");
+        for line in ["STLN DRIVE 10,20,0", "STLN DRIVE"] {
+            let mut host = FakeHost {
+                fake: doc::fake::FakeDoc::with_insunits(6),
+                started: Vec::new(),
+                output: Vec::new(),
+            };
+            assert!(plugin.dispatch(&mut host, line), "{line}");
+            let selector = host.started.pop().unwrap_or_else(|| panic!("{line}"));
+            assert!(selector.modal_dialog().is_some(), "{line}");
+            assert!(host.started.is_empty(), "{line}");
+        }
+        assert_eq!(plugin.current(), "ya-no-esta");
+        let _ = std::fs::remove_dir_all(memory.parent().unwrap());
+    }
+
     #[test]
     fn the_guide_names_the_internal_commands() {
         let guide = include_str!("../../../docs/guia.md");
@@ -3152,8 +3236,9 @@ mod tests {
 
     /// Lo que Steerline muestra en OCS, de cada parte: la descripción del
     /// manifiesto, los rótulos de la cinta, errores de la línea de comandos,
-    /// las solicitudes de cuatro cuadros y de una conducción, y los cuadros
-    /// mismos (el último, la lista de los comandos).
+    /// las solicitudes de cuatro cuadros, de la pregunta «Acción» y de una
+    /// conducción, y los cuadros mismos (el último, la lista de los
+    /// comandos).
     struct Shown {
         manifest: String,
         ribbon: Vec<&'static str>,
@@ -3205,11 +3290,14 @@ mod tests {
             prompts.push(command.prompt());
             dialogs.push(command.modal_dialog().unwrap_or_else(|| panic!("{line}")));
         }
-        // Antes de conducir: después, RETOMAR retomaría la conducción.
+        // Antes de conducir: después, RESUME retomaría la conducción.
         for line in ["STLN RESUME", "STLN NADA", "STLN LIBRARY ya-no-esta"] {
             assert!(plugin.dispatch(&mut host, line), "{line}");
         }
         assert!(plugin.dispatch(&mut host, "STLN"));
+        let ask = host.started.pop().expect("la pregunta «Acción»");
+        prompts.push(ask.prompt());
+        assert!(plugin.dispatch(&mut host, "STLN DRIVE"));
         let mut drive = host.started.pop().expect("la conducción");
         prompts.push(drive.prompt());
         for point in [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]] {

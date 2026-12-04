@@ -57,6 +57,8 @@ ribbon =
 commands =
     .extra-word = Sobra «{ $word }».
     .unknown = Comando desconocido: { $command }.
+    .action = Acción <DRIVE>:
+    .vehicle-id = Id del vehículo <ninguno>:
 
 ## El cuadro «Comandos de Steerline» (STLN COMANDOS): lo que hace cada
 ## comando, en una línea. El comando lo pone el complemento, sin traducir.
