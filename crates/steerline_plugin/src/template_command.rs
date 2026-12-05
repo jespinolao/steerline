@@ -457,6 +457,7 @@ impl TemplateCommand {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         }
     }
 }

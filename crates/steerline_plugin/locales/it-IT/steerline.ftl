@@ -791,6 +791,9 @@ store =
     .format-13 = i clic in modalità Libera senza trascinamento e i trascinamenti che seguono il cursore richiedono il formato 13 o successivo
     .format-14 = lo sterzo anteriore con articolazione del telaio richiede il formato 14 o successivo
     .format-15 = la pianta a rettangoli di un elemento richiede il formato 15 o successivo
+    .format-20 = il punto di sgancio richiede il formato 20 o successivo
+    .bad-uncoupling = sgancia al punto { $point } ma il suo ultimo clic è il { $last }
+    .uncoupled-rigid = sgancia un veicolo senza rimorchio
     .bad-profile = il suo profilo di velocità non è valido: { $why }
 
 ## STLN CUSTOM: la finestra «Crea veicolo»

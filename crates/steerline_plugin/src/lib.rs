@@ -1983,6 +1983,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 40.0, y: 0.0 },
@@ -2058,6 +2059,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -2439,6 +2441,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -2866,6 +2869,7 @@ mod tests {
                 initial_units: Vec::new(),
                 trails: Vec::new(),
                 model_3d: false,
+                uncoupled_at: None,
             };
             t.set_steps(steps);
             edit::apply(doc, Change::New(t)).unwrap().unwrap()
@@ -3253,6 +3257,7 @@ mod tests {
                 initial_units: Vec::new(),
                 trails: Vec::new(),
                 model_3d: false,
+                uncoupled_at: None,
             };
             t.set_steps(vec![(
                 steerline_engine::path::Click { x: 30.0, y: 50.0 },

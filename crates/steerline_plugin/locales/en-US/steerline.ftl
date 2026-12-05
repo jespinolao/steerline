@@ -778,6 +778,9 @@ store =
     .format-13 = Free clicks without a drag and drags that follow the cursor need format 13 or later
     .format-14 = front steering with frame articulation needs format 14 or later
     .format-15 = a unit's body plan of rectangles needs format 15 or later
+    .format-20 = the uncoupling point needs format 20 or later
+    .bad-uncoupling = it uncouples at point { $point } but its last click is { $last }
+    .uncoupled-rigid = it uncouples a vehicle with no trailer
     .bad-profile = its speed profile is not valid: { $why }
 
 ## STLN CUSTOM: the "Create vehicle" dialog

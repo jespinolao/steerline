@@ -789,6 +789,9 @@ store =
     .format-13 = Frei-Klicks ohne Ziehen und Ziehbewegungen, die dem Cursor folgen, erfordern Format 13 oder neuer
     .format-14 = die Vorderradlenkung mit Rahmenknickung erfordert Format 14 oder neuer
     .format-15 = der Grundriss aus Rechtecken eines Teilfahrzeugs erfordert Format 15 oder neuer
+    .format-20 = der Abkuppelpunkt erfordert Format 20 oder neuer
+    .bad-uncoupling = sie kuppelt bei Punkt { $point } ab, ihr letzter Klick ist aber Klick { $last }
+    .uncoupled-rigid = sie kuppelt ein Fahrzeug ohne Anhänger ab
     .bad-profile = ihr Geschwindigkeitsprofil ist ungültig: { $why }
 
 ## STLN CUSTOM: das Dialogfeld „Fahrzeug erstellen“

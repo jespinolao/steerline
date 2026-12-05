@@ -779,6 +779,9 @@ store =
     .format-13 = 自由模式下不带拖动的单击，以及跟随光标的拖动，需要格式 13 或更高版本
     .format-14 = 带车架铰接的前轮转向需要格式 14 或更高版本
     .format-15 = 由矩形组成的单元车身平面需要格式 15 或更高版本
+    .format-20 = 脱挂点需要格式 20 或更高版本
+    .bad-uncoupling = 在点 { $point } 脱挂，但最后一次单击是第 { $last } 次
+    .uncoupled-rigid = 对没有挂车的车辆脱挂
     .bad-profile = 其速度曲线无效：{ $why }
 
 ## STLN CUSTOM：“创建车辆”对话框

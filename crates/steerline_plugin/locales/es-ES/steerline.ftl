@@ -619,6 +619,9 @@ store =
     .format-13 = los clics Libre sin arrastre y los arrastres que siguen al cursor requieren el formato 13 o posterior
     .format-14 = la dirección delantera con articulación del bastidor requiere el formato 14 o posterior
     .format-15 = la planta de rectángulos de una unidad requiere el formato 15 o posterior
+    .format-20 = el punto de desenganche requiere el formato 20 o posterior
+    .bad-uncoupling = desengancha en el punto { $point } y su último clic es el { $last }
+    .uncoupled-rigid = desengancha un vehículo sin remolque
     .bad-profile = su perfil de velocidad no es válido: { $why }
 
 ## STLN CUSTOM: el cuadro «Crear vehículo»

@@ -788,6 +788,9 @@ store =
     .format-13 = les clics Libre sans glissement et les glissements qui suivent le curseur nécessitent le format 13 ou ultérieur
     .format-14 = la direction avant avec articulation du châssis nécessite le format 14 ou ultérieur
     .format-15 = le plan en rectangles d'un élément nécessite le format 15 ou ultérieur
+    .format-20 = le point de dételage nécessite le format 20 ou ultérieur
+    .bad-uncoupling = elle dételle au point { $point } mais son dernier clic est le { $last }
+    .uncoupled-rigid = elle dételle un véhicule sans remorque
     .bad-profile = son profil de vitesse n'est pas valide : { $why }
 
 ## STLN CUSTOM : la boîte « Créer un véhicule »

@@ -1889,6 +1889,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         }
     }
 
@@ -2055,6 +2056,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         let t = straight(&[(20.02, 0.0), (45.0, 0.0)]);
         let g = Geometry::with_silhouettes_every(&t, 10.0);
@@ -2180,6 +2182,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         }
     }
 

@@ -512,6 +512,7 @@ impl Drive {
             profile: self.base.as_ref().filter(|_| !copy).and_then(|b| b.profile),
             initial_units: self.initial.clone(),
             model_3d: self.base.as_ref().is_some_and(|t| t.model_3d),
+            uncoupled_at: None,
         };
         Some(match &self.base {
             Some(before) if !copy => Change::Redo {
