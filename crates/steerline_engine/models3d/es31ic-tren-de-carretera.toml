@@ -3,10 +3,12 @@
 # cascos y sus piezas) y, como remolque de ejes centrales, la caja furgón
 # del semirremolque del WB-20D de AASHTO con su bastidor trasero, su defensa
 # y sus faldones, sin patas de apoyo, a las medidas de cada unidad de su
-# archivo. La lanza queda entre las dos unidades, fuera de la envolvente de
-# cada una, y el modelo no la dibuja. Cambian los colores. x en fracciones
-# del largo de cada unidad desde su frente, z de la altura y u del
-# semiancho; radios y retiros en metros.
+# archivo. El remolque lleva su lanza en A, sin gato, hasta el enganche,
+# bajo la cola del camión, donde cuelga de un travesaño entre sus
+# largueros; el camión no lleva defensa trasera, que la lanza cruzaría al
+# girar, y su rueda de repuesto va entre sus ejes. Cambian los colores. x
+# en fracciones del largo de cada unidad desde su frente, z de la altura y
+# u del semiancho; radios y retiros en metros.
 base = "redevu-camion-2-ejes"
 vehicles = ["es31ic-tren-de-carretera"]
 style = "furgon"
@@ -284,21 +286,36 @@ kind = "faldones"
 axles = "traseros"
 bottom = 0.06813
 
+# La rueda de repuesto, bajo el bastidor entre los ejes: bajo la cola va el
+# enganche del remolque.
 [[heavy.parts]]
 kind = "cilindro"
 name = "neumático de repuesto"
 color = "trim"
 axis = "z"
-center = [0.91803, 0.0]
+center = [0.5, 0.0]
 span = [0.10219, 0.16545]
 radius = 0.48
 
+# Sin defensa trasera: al girar, la lanza del remolque la cruzaría. El
+# acoplador del remolque cuelga de un bulón en el enganche, 1,30 m delante
+# del final del camión, bajo un travesaño entre los largueros; el bulón,
+# vertical, gira con él.
 [[heavy.parts]]
-kind = "defensa"
-x = [0.98579, 0.99836]
-u = 0.88
-z = [0.10949, 0.14112]
-top = 0.26764
+kind = "cilindro"
+name = "bulón del enganche"
+color = "chassis"
+axis = "z"
+center = [0.87619, 0.0]
+span = [0.18447, 0.19333]
+radius = 0.04
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño del enganche"
+x = [0.8619, 0.89048]
+u = [-0.2939, 0.2939]
+z = [0.19333, 0.22222]
 
 # El remolque (unidad 1): la caja seca del WB-20D y sus piezas. Sus barras
 # de cierre van en el color del metal y no en el cromado: el conjunto queda
@@ -391,3 +408,18 @@ unit = 1
 kind = "faldones"
 axles = "traseros"
 bottom = 0.06813
+
+# Lanza en A del remolque, del enganche, 1,30 m delante del final del
+# camión, al bastidor del remolque: recta, de 0,66 a 0,80 m de alto, bajo
+# los largueros del camión (desde 0,81 m), y acodada desde el final de su
+# bastidor, 1,15 m detrás del enganche, hasta su travesaño, que toca por
+# debajo el frente de los largueros del remolque (1,20 m). Sin gato: al
+# girar, cruzaría los largueros del camión.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.03
+z = [0.1467, 0.1778]
+knee = 1.15
+rise = 0.0898
+jack = false
