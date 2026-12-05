@@ -3083,6 +3083,36 @@ mod tests {
     }
 
     #[test]
+    fn an_uncoupled_template_labels_the_turn_the_tractor_drives() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let (full, base) = (vehicle_named("aashto-wb-19"), a_template());
+        let mut t = trajectory("", &[]);
+        t.vehicle = full.clone();
+        t.set_steps(
+            template_clicks(&full, t.start, &base)
+                .into_iter()
+                .map(|c| (c, Steering::Arc))
+                .collect(),
+        );
+        t.template = Some(base);
+        t.uncoupled_at = Some(0);
+        let uncoupled = drawn(&mut doc, t);
+        let fixed = Template {
+            entry: Some(entry_length(&full, &base)),
+            exit: Some(exit_length(&full, &base)),
+            ..base
+        };
+        let alone = drawn_template(&mut doc, full.without_trailers().unwrap(), fixed);
+        let texts = |id: &str| {
+            let mut v = template_parts(&doc, id).1;
+            v.sort();
+            v
+        };
+        assert!(!texts(&uncoupled.id).is_empty());
+        assert_eq!(texts(&uncoupled.id), texts(&alone.id));
+    }
+
+    #[test]
     fn changing_the_vehicle_rebuilds_the_template() {
         let mut doc = FakeDoc::with_insunits(6);
         let vehicle = steerline_engine::library::builtin().remove(0);
@@ -4827,7 +4857,21 @@ mod tests {
             found.swap_remove(i);
         }
         if t.simulation.is_none() {
-            let lines = steerline_engine::plan_view::PlanView::aligned(&t.vehicle).len();
+            let lines = |v: &Vehicle| steerline_engine::plan_view::PlanView::aligned(v).len();
+            let whole = lines(&t.vehicle);
+            // Desenganchada, las plantas con una sola unidad son las del
+            // tractor solo, con sus propias líneas.
+            let tractor = t.vehicle.without_trailers().map_or(whole, |v| lines(&v));
+            let want: usize = plans_of(doc, t)
+                .iter()
+                .map(|(p, _)| {
+                    if p.units.len() == t.vehicle.units.len() {
+                        whole
+                    } else {
+                        tractor
+                    }
+                })
+                .sum();
             let silhouettes = doc
                 .doc
                 .entities()
@@ -4836,7 +4880,7 @@ mod tests {
                         && e.common().layer == draw::LAYER_VEHICLE
                 })
                 .count();
-            assert_eq!(silhouettes, plans_of(doc, t).len() * lines);
+            assert_eq!(silhouettes, want);
         }
     }
 
@@ -4934,6 +4978,20 @@ mod tests {
         let start = on.initial_poses().unwrap();
         assert_eq!(poses[0].units, start);
         assert!((start[0].heading - 0.3).abs() < 1e-12);
+    }
+
+    #[test]
+    fn models_3d_of_an_uncoupled_path_park_the_trailer_once() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        t.vehicle = vehicle_named("aashto-wb-19");
+        t.uncoupled_at = Some(0);
+        let first = drawn(&mut doc, t);
+        let on = with_models(&mut doc, first);
+        let poses = plan_poses(&doc, &on);
+        assert!(poses.len() > 1);
+        assert_eq!(poses.iter().filter(|p| p.units.len() == 2).count(), 1);
+        assert_models_at(&doc, &on, &poses);
     }
 
     #[test]

@@ -401,13 +401,22 @@ pub fn simulate_start(
 
 /// Cómo queda el vehículo de `t` al terminar su recorrido: la postura de cada
 /// unidad (`Trajectory::initial_units`), con las unidades como las deja el
-/// final, no alineadas. Vacío si el vehículo no se simula.
+/// final, no alineadas. Desenganchada, la del tractor solo, que es el que
+/// termina el recorrido. Vacío si el vehículo no se simula.
 pub fn end_units(t: &Trajectory) -> Vec<[f64; 3]> {
-    let path = trajectory_path(t);
+    let (path, ends) = solve_path_nodes(
+        &t.vehicle,
+        t.start,
+        t.start_steer(),
+        &t.steps(),
+        &t.trails,
+        &t.node_ends(),
+    );
     let initial = t.initial_poses();
-    simulate_start(&t.vehicle, &path, STEP, initial.as_deref())
+    let parts = Parts::of(&t.vehicle, &path, initial.as_deref(), cut_of(t, &ends));
+    parts
         .last()
-        .map(|frame| {
+        .map(|(_, frame)| {
             frame
                 .units
                 .iter()
@@ -465,6 +474,41 @@ pub fn solve_path_nodes(
     let (path, ends) = solve_path_ends(vehicle, start, start_steer, steps, trails);
     let at_nodes = nodes.iter().map(|&i| ends.get(i).copied().flatten());
     (path, at_nodes.collect())
+}
+
+/// El recorrido (m) desde el inicio hasta el nodo `k` (0 es el comienzo y k,
+/// el final del clic k del usuario), con `ends` el recorrido hasta el final
+/// de cada clic del usuario (`solve_path_nodes`): `None` si ese clic no se
+/// conduce o no existe.
+pub fn cut_from(ends: &[Option<f64>], k: usize) -> Option<f64> {
+    if k == 0 {
+        Some(0.0)
+    } else {
+        ends.get(k - 1).copied().flatten()
+    }
+}
+
+/// Dónde se desengancha `t`, en m de recorrido, con `node_ends` el recorrido
+/// hasta el final de cada clic del usuario (`solve_path_nodes`): su punto
+/// (`Trajectory::uncoupled_at`) si el vehículo tiene remolques.
+fn cut_of(t: &Trajectory, node_ends: &[Option<f64>]) -> Option<f64> {
+    let k = t.uncoupled_at.filter(|_| t.vehicle.units.len() >= 2)?;
+    cut_from(node_ends, k)
+}
+
+/// Dónde se desengancha `t`, en m de recorrido: `None` si no tiene punto, si
+/// el vehículo es rígido o si el clic del punto no se conduce.
+pub fn cut_at(t: &Trajectory) -> Option<f64> {
+    t.uncoupled_at?;
+    let (_, ends) = solve_path_nodes(
+        &t.vehicle,
+        t.start,
+        t.start_steer(),
+        &t.steps(),
+        &t.trails,
+        &t.node_ends(),
+    );
+    cut_of(t, &ends)
 }
 
 /// El recorrido dibujado de `steps` desde `start`, como `solve_path`, y cada
@@ -714,6 +758,8 @@ fn with_cusps(click_ends: &[f64], path: &Path) -> Vec<f64> {
 
 /// Lo que se dibuja de una trayectoria, con su huella exacta.
 pub struct Geometry {
+    /// Las posturas del recorrido. Desenganchada, las del vehículo entero
+    /// hasta el punto y después las del tractor solo, con una unidad.
     pub frames: Vec<Frame>,
     pub sweep: Sweep,
     pub plans: Vec<PositionedPlan>,
@@ -739,6 +785,9 @@ pub struct PositionedPlan {
     /// Si es solo una silueta de «Siluetas cada X m» de Estilo: no lleva
     /// modelo 3D.
     pub interval: bool,
+    /// Si es la planta del conjunto estacionado en el punto de desenganche:
+    /// hay una sola por trayectoria desenganchada, y siempre lleva modelo 3D.
+    pub parked: bool,
 }
 
 #[cfg(test)]
@@ -802,6 +851,7 @@ fn plans_at_clicks(
             units: frames[k].units.clone(),
             halves: frames[k].halves.clone(),
             interval: kept.binary_search(&k).is_err(),
+            parked: false,
         })
         .collect()
 }
@@ -843,6 +893,151 @@ pub fn with_interval(
         .collect()
 }
 
+/// Las posturas de un recorrido partido en su punto de desenganche: el
+/// vehículo entero hasta el punto, donde sus unidades remolcadas quedan
+/// estacionadas, y desde ahí el tractor solo (`Vehicle::without_trailers`)
+/// por el resto del mismo recorrido. Sin punto, el vehículo entero en todo
+/// el recorrido, como siempre.
+struct Parts<'a> {
+    vehicle: &'a Vehicle,
+    /// El vehículo entero hasta el corte (o en todo el recorrido, si va enganchado).
+    before: Vec<Frame>,
+    /// El tractor desde el corte, con `s` del recorrido entero.
+    after: Option<(Vehicle, Vec<Frame>)>,
+}
+
+impl<'a> Parts<'a> {
+    /// `vehicle` por `path`, partiendo de las posturas `initial` (o
+    /// alineado), y desenganchado a `cut` m del inicio. Va enganchado sin
+    /// corte, con un corte más allá del final, con un vehículo rígido o si no
+    /// se simula hasta el corte. En el comienzo (`cut` 0) el vehículo entero
+    /// tiene una sola postura, la de partida; el tractor parte de su postura
+    /// en el corte.
+    fn of(
+        vehicle: &'a Vehicle,
+        path: &Path,
+        initial: Option<&[UnitPose]>,
+        cut: Option<f64>,
+    ) -> Parts<'a> {
+        let travel: f64 = path.segments.iter().map(length).sum();
+        let split = cut
+            .filter(|&c| c <= travel + S_EPS)
+            .and_then(|c| Some((c, vehicle.without_trailers()?)));
+        if let Some((c, tractor)) = split {
+            let (first, rest) = split_at(path, c);
+            let mut before = simulate_start(vehicle, &first, STEP, initial);
+            if first.segments.is_empty() {
+                // Sin recorrido, `simulate` da dos posturas iguales.
+                before.truncate(1);
+            }
+            let at_cut = before.last().map(|last| (last.s, last.units[..1].to_vec()));
+            if let Some((from, lead)) = at_cut {
+                let mut after = simulate_from(&tractor, &rest, STEP, &lead);
+                for frame in &mut after {
+                    frame.s += from;
+                }
+                return Parts {
+                    vehicle,
+                    before,
+                    after: Some((tractor, after)),
+                };
+            }
+        }
+        Parts {
+            vehicle,
+            before: simulate_start(vehicle, path, STEP, initial),
+            after: None,
+        }
+    }
+
+    /// Si va enganchado en todo el recorrido.
+    fn is_coupled(&self) -> bool {
+        self.after.is_none()
+    }
+
+    /// Todas las posturas, en orden: las del vehículo entero y después las
+    /// del tractor, que repite la del corte con una sola unidad.
+    fn frames(&self) -> Vec<Frame> {
+        let after = self.after.iter().flat_map(|(_, frames)| frames);
+        self.before.iter().chain(after).cloned().collect()
+    }
+
+    /// El vehículo que termina el recorrido, el tractor si va desenganchado,
+    /// y su última postura.
+    fn last(&self) -> Option<(&Vehicle, &Frame)> {
+        match &self.after {
+            Some((tractor, frames)) => frames.last().map(|f| (tractor, f)),
+            None => self.before.last().map(|f| (self.vehicle, f)),
+        }
+    }
+
+    /// La huella de las posturas con `footprint` (`sweep::sweep`, o
+    /// `sweep::preview` en las vistas previas), con contornos cada
+    /// `frame_every` metros. Desenganchado, la del vehículo entero hasta el
+    /// corte unida a la del tractor después (`sweep::joined`).
+    fn sweep(&self, footprint: fn(&Vehicle, &[Frame], f64) -> Sweep, frame_every: f64) -> Sweep {
+        let before = footprint(self.vehicle, &self.before, frame_every);
+        let Some((tractor, after)) = &self.after else {
+            return before;
+        };
+        let joined = sweep::joined(&before, &footprint(tractor, after, frame_every));
+        // Desenganchado en el comienzo, el conjunto no se mueve: los
+        // contornos de su única postura entran enteros en la huella (no en una
+        // vista previa, que no tiene huella exacta).
+        match self.before.as_slice() {
+            [parked] if !joined.body.is_empty() => {
+                let outlines = Sweep {
+                    body: self
+                        .vehicle
+                        .units
+                        .iter()
+                        .zip(&parked.units)
+                        .map(|(unit, pose)| sweep::unit_outline(unit, pose))
+                        .collect(),
+                    ..Sweep::default()
+                };
+                sweep::joined(&joined, &outlines)
+            }
+            _ => joined,
+        }
+    }
+
+    /// Las plantas en las estaciones `stations` (las `main` primeras, de los
+    /// clics y las cúspides) y en los extremos de los tramos con aviso
+    /// `limit_ranges`, como `plans_at_clicks`. Desenganchado, en orden: las
+    /// del vehículo entero antes del corte, la del conjunto estacionado en él
+    /// (`PositionedPlan::parked`, siempre una) y las del tractor después; la
+    /// primera del tractor, en el corte, no se repite.
+    fn plans(
+        &self,
+        stations: &[f64],
+        main: usize,
+        limit_ranges: &[(f64, f64)],
+    ) -> Vec<PositionedPlan> {
+        let whole = plans_at_clicks(self.vehicle, &self.before, stations, main, limit_ranges);
+        let (Some((tractor, after)), Some(parked)) = (&self.after, self.before.last()) else {
+            return whole;
+        };
+        let cut = parked.s;
+        let mut plans: Vec<PositionedPlan> =
+            whole.into_iter().filter(|p| p.s < cut - S_EPS).collect();
+        plans.push(PositionedPlan {
+            s: cut,
+            paths: PlanView::new(self.vehicle).at_frame(parked),
+            units: parked.units.clone(),
+            halves: parked.halves.clone(),
+            interval: false,
+            parked: true,
+        });
+        plans.extend(
+            plans_at_clicks(tractor, after, stations, main, limit_ranges)
+                .into_iter()
+                .filter(|p| p.s > cut + S_EPS),
+        );
+        plans
+    }
+}
+
 impl Geometry {
     /// Lo que se dibuja de `t`, con una silueta por clic del usuario.
     #[cfg(test)]
@@ -852,7 +1047,8 @@ impl Geometry {
 
     /// Lo que se dibuja de `t`: una silueta por clic del usuario y en los
     /// avisos y, si `every` es positivo, también una cada `every` metros de
-    /// recorrido.
+    /// recorrido. Desenganchada, el vehículo entero hasta el punto, sus
+    /// remolques estacionados ahí una vez y el tractor solo después (`Parts`).
     pub fn with_silhouettes_every(t: &Trajectory, every: f64) -> Geometry {
         // Una silueta y una flecha por clic del usuario, no por punto del rastro.
         let (path, node_ends) = solve_path_nodes(
@@ -863,10 +1059,12 @@ impl Geometry {
             &t.trails,
             &t.node_ends(),
         );
+        let cut = cut_of(t, &node_ends);
         let click_ends: Vec<f64> = node_ends.into_iter().flatten().collect();
         let initial = t.initial_poses();
-        let frames = simulate_start(&t.vehicle, &path, STEP, initial.as_deref());
-        let sweep = sweep::sweep(&t.vehicle, &frames, crate::drive::DEFAULT_FRAME_EVERY);
+        let parts = Parts::of(&t.vehicle, &path, initial.as_deref(), cut);
+        let frames = parts.frames();
+        let sweep = parts.sweep(sweep::sweep, crate::drive::DEFAULT_FRAME_EVERY);
         let limit_ranges: Vec<(f64, f64)> = sweep
             .over_articulation
             .iter()
@@ -877,7 +1075,7 @@ impl Geometry {
         let travel: f64 = path.segments.iter().map(length).sum();
         let main = with_cusps(&click_ends, &path);
         let stations = with_interval(&main, &limit_ranges, &interval_stations(travel, every));
-        let plans = plans_at_clicks(&t.vehicle, &frames, &stations, main.len(), &limit_ranges);
+        let plans = parts.plans(&stations, main.len(), &limit_ranges);
         Geometry {
             polylines: path_polylines(&path),
             arrows: crate::arrows::arrow_poses(&path, &click_ends),
@@ -1231,6 +1429,85 @@ pub fn truncated(segments: &[Segment], reach: f64) -> Vec<Segment> {
     out
 }
 
+/// Los primeros `s` metros de `path` y el resto, que parte donde terminan
+/// aquellos. Un giro detenido (`Pivot`) justo en `s` va al resto; el tramo
+/// que cruza `s` se parte en dos.
+fn split_at(path: &Path, s: f64) -> (Path, Path) {
+    let mut first = Vec::new();
+    let mut rest = Vec::new();
+    let mut travel = 0.0;
+    for &segment in &path.segments {
+        let len = length(&segment);
+        if !rest.is_empty() {
+            // Una vez en el resto, todo lo que sigue va al resto.
+            rest.push(segment);
+        } else if matches!(segment, Segment::Pivot { .. }) {
+            if travel < s - S_EPS {
+                first.push(segment);
+            } else {
+                rest.push(segment);
+            }
+        } else if travel + len <= s + S_EPS {
+            first.push(segment);
+        } else if travel >= s - S_EPS {
+            rest.push(segment);
+        } else {
+            let left = s - travel;
+            let head = truncated(&[segment], left)[0];
+            let tail = match segment {
+                Segment::Straight { .. } => Segment::Straight { length: len - left },
+                Segment::Arc { radius, sweep } => Segment::Arc {
+                    radius,
+                    sweep: sweep.signum() * (len - left) / radius,
+                },
+                Segment::Transition {
+                    from_steer,
+                    to_steer,
+                    wheelbase,
+                    ..
+                } => Segment::Transition {
+                    length: len - left,
+                    from_steer: from_steer + (to_steer - from_steer) * left / len,
+                    to_steer,
+                    wheelbase,
+                },
+                Segment::Reverse {
+                    curvature,
+                    wheelbase,
+                    from_steer,
+                    rear_ratio,
+                    frame,
+                    ..
+                } => Segment::Reverse {
+                    length: len - left,
+                    curvature,
+                    wheelbase,
+                    // Sigue con la dirección con que termina el primer trozo.
+                    from_steer: reverse_steer(&head).unwrap_or(from_steer),
+                    rear_ratio,
+                    frame,
+                },
+                // No tiene largo: no cruza `s` (arriba).
+                Segment::Pivot { .. } => segment,
+            };
+            first.push(head);
+            rest.push(tail);
+        }
+        travel += len;
+    }
+    let start = end_pose(path.start, &first);
+    (
+        Path {
+            start: path.start,
+            segments: first,
+        },
+        Path {
+            start,
+            segments: rest,
+        },
+    )
+}
+
 /// Vista previa de `path` como `path_wires`, simulando a lo más sus
 /// primeros `reach` metros: si sigue más allá, su eje entero se ve como
 /// una línea de `PREVIEW_AXIS_POINTS` puntos.
@@ -1309,6 +1586,7 @@ mod tests {
     use steerline_engine::free::FreeSteer;
     use steerline_engine::kinematics::lead_steer_after;
     use steerline_engine::path::rear_guide_with_ratio;
+    use steerline_engine::sweep::unit_outline;
 
     #[test]
     fn a_transition_is_cut_and_drawn_as_straight_vertices() {
@@ -2304,6 +2582,293 @@ mod tests {
             .into_iter()
             .find(|v| v.id == id)
             .unwrap()
+    }
+
+    /// El vehículo `id` de la biblioteca desde el origen hacia +X con los
+    /// pasos `steps`, desenganchado en el nodo `at`.
+    fn uncoupled(id: &str, steps: Vec<(Click, Steering)>, at: Option<usize>) -> Trajectory {
+        let mut t = grader_driving(steps[0].0, steps[0].1);
+        t.vehicle = library(id);
+        t.set_steps(steps);
+        t.uncoupled_at = at;
+        t
+    }
+
+    /// La suma de las áreas con signo de los anillos `rings` (fórmula del
+    /// cordón): los exteriores antihorarios suman y los huecos restan.
+    fn area(rings: &[Vec<(f64, f64)>]) -> f64 {
+        rings
+            .iter()
+            .map(|ring| {
+                let n = ring.len();
+                (0..n)
+                    .map(|i| {
+                        let (a, b) = (ring[i], ring[(i + 1) % n]);
+                        a.0 * b.1 - b.0 * a.1
+                    })
+                    .sum::<f64>()
+                    / 2.0
+            })
+            .sum()
+    }
+
+    /// Si `p` queda dentro de los anillos `rings`, por la regla par-impar.
+    fn inside(rings: &[Vec<(f64, f64)>], p: (f64, f64)) -> bool {
+        let mut odd = false;
+        for ring in rings {
+            let n = ring.len();
+            for i in 0..n {
+                let (a, b) = (ring[i], ring[(i + 1) % n]);
+                if (a.1 > p.1) != (b.1 > p.1) {
+                    let x = a.0 + (p.1 - a.1) * (b.0 - a.0) / (b.1 - a.1);
+                    if p.0 < x {
+                        odd = !odd;
+                    }
+                }
+            }
+        }
+        odd
+    }
+
+    /// Un clic en modo arco en (`x`, `y`).
+    fn arc_to(x: f64, y: f64) -> (Click, Steering) {
+        (Click { x, y }, Steering::Arc)
+    }
+
+    #[test]
+    fn split_at_cuts_each_kind_of_segment_where_asked() {
+        let start = pose(1.0, 2.0, 0.3);
+        let segments = vec![
+            Segment::Straight { length: 10.0 },
+            Segment::Arc {
+                radius: 20.0,
+                sweep: -0.5,
+            },
+            Segment::Transition {
+                length: 10.0,
+                from_steer: 0.0,
+                to_steer: 0.3,
+                wheelbase: 5.0,
+            },
+            Segment::Reverse {
+                length: 10.0,
+                curvature: 0.05,
+                wheelbase: 5.0,
+                from_steer: 0.1,
+                rear_ratio: 0.0,
+                frame: None,
+            },
+        ];
+        let path = Path {
+            start,
+            segments: segments.clone(),
+        };
+        let travel: f64 = segments.iter().map(length).sum();
+        let end = end_pose(start, &segments);
+        let mut before = 0.0;
+        for seg in &segments {
+            let s = before + 4.0;
+            let (a, b) = split_at(&path, s);
+            let la: f64 = a.segments.iter().map(length).sum();
+            let lb: f64 = b.segments.iter().map(length).sum();
+            assert!(
+                (la - s).abs() < 1e-9 && (la + lb - travel).abs() < 1e-9,
+                "{seg:?}"
+            );
+            assert_eq!(a.start, start);
+            assert_eq!(b.start, end_pose(a.start, &a.segments));
+            let got = end_pose(b.start, &b.segments);
+            assert!(
+                (got.x - end.x).hypot(got.y - end.y) < 1e-6
+                    && (got.heading - end.heading).abs() < 1e-6,
+                "{seg:?}"
+            );
+            before += length(seg);
+        }
+        let pivot = Segment::Pivot {
+            from_steer: 0.0,
+            to_steer: 0.6,
+            turn: 0.4,
+        };
+        let turning = Path {
+            start,
+            segments: vec![
+                Segment::Straight { length: 10.0 },
+                pivot,
+                Segment::Straight { length: 5.0 },
+            ],
+        };
+        let (a, b) = split_at(&turning, 10.0);
+        assert_eq!((a.segments.len(), b.segments[0]), (1, pivot));
+        let (a, b) = split_at(&turning, 12.0);
+        assert_eq!(
+            a.segments,
+            vec![
+                Segment::Straight { length: 10.0 },
+                pivot,
+                Segment::Straight { length: 2.0 }
+            ]
+        );
+        assert_eq!(b.segments, vec![Segment::Straight { length: 3.0 }]);
+        assert!(split_at(&path, 0.0).0.segments.is_empty());
+        assert!(split_at(&path, travel).1.segments.is_empty());
+    }
+
+    #[test]
+    fn an_uncoupled_drawing_parks_the_trailer_once_at_the_end_of_its_click() {
+        let steps = vec![arc_to(30.0, 0.0), arc_to(50.0, 20.0)];
+        let t = uncoupled("aashto-wb-19", steps, Some(1));
+        let (_, ends) = solve_path_clicks(&t.vehicle, t.start, &t.steps());
+        let cut = cut_at(&t).unwrap();
+        assert!((cut - ends[0]).abs() < 1e-9);
+        let g = Geometry::of(&t);
+        let parked: Vec<&PositionedPlan> = g.plans.iter().filter(|p| p.parked).collect();
+        assert_eq!(parked.len(), 1);
+        assert!((parked[0].s - cut).abs() < 1e-6 && parked[0].units.len() == 2);
+        for p in &g.plans {
+            if p.s < cut - 1e-6 {
+                assert_eq!(p.units.len(), 2, "{}", p.s)
+            }
+            if p.s > cut + 1e-6 {
+                assert_eq!(p.units.len(), 1, "{}", p.s)
+            }
+        }
+        assert!(g.plans.iter().any(|p| p.s > cut + 1.0));
+        let tractor = t.vehicle.without_trailers().unwrap();
+        let n = crate::draw::front_wheel_traces(&tractor).len();
+        assert!(g.sweep.wheels[..n]
+            .iter()
+            .all(|w| w.len() == g.frames.len()));
+        assert!(g.sweep.wheels[n..].iter().all(|w| w.len() < g.frames.len()));
+        let alone = Trajectory {
+            vehicle: tractor,
+            uncoupled_at: None,
+            ..t.clone()
+        };
+        let whole = Trajectory {
+            uncoupled_at: None,
+            ..t.clone()
+        };
+        let a = |t: &Trajectory| area(&Geometry::of(t).sweep.body);
+        assert!(a(&alone) < a(&t) && a(&t) < a(&whole));
+    }
+
+    #[test]
+    fn an_uncoupled_path_with_reverse_on_both_sides_of_the_point_parks_the_trailer_at_the_cut() {
+        use steerline_engine::free::Reverse;
+        let l = library("aashto-wb-19").wheelbase();
+        // La marcha atrás en recto lleva el eje trasero al clic.
+        let back = |x: f64| (Click { x, y: 0.0 }, Steering::Reverse(Reverse::Straight));
+        let steps = vec![
+            arc_to(30.0, 0.0),
+            back(30.0 - l - 10.0),
+            arc_to(50.0, 0.0),
+            back(50.0 - l - 5.0),
+        ];
+        let t = uncoupled("aashto-wb-19", steps.clone(), Some(2));
+        let whole = Geometry::of(&uncoupled("aashto-wb-19", steps, None));
+        let g = Geometry::of(&t);
+        let cut = cut_at(&t).unwrap();
+        assert!(g.frames.iter().any(|f| f.reverse && f.s < cut - 1e-6));
+        assert!(g.frames.iter().any(|f| f.reverse && f.s > cut + 1e-6));
+        let parked = g.plans.iter().find(|p| p.parked).unwrap();
+        assert_eq!(parked.units.len(), 2);
+        let k = nearest_frame(&whole.frames, cut).unwrap();
+        for (p, q) in parked.units.iter().zip(&whole.frames[k].units) {
+            assert!(
+                (p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 0.05
+                    && (p.heading - q.heading).abs() < 0.01
+            );
+        }
+        assert!(g
+            .plans
+            .iter()
+            .filter(|p| p.s > cut + 1e-6)
+            .all(|p| p.units.len() == 1));
+    }
+
+    #[test]
+    fn uncoupling_at_the_start_parks_the_trailer_where_it_starts() {
+        let first = uncoupled(
+            "aashto-wb-19",
+            vec![arc_to(10.0, 0.0), arc_to(40.0, 25.0)],
+            None,
+        );
+        let end = end_pose(first.start, &trajectory_path(&first).segments);
+        let units = end_units(&first);
+        assert!((units[0][2] - units[1][2]).abs() > 1e-3, "parte girado");
+        let (sin, cos) = end.heading.sin_cos();
+        let mut t = uncoupled(
+            "aashto-wb-19",
+            vec![arc_to(end.x + 20.0 * cos, end.y + 20.0 * sin)],
+            Some(0),
+        );
+        t.start = end;
+        t.initial_units = units;
+        let initial = t.initial_poses().unwrap();
+        let g = Geometry::of(&t);
+        let same = |p: &UnitPose, q: &UnitPose| {
+            (p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 1e-9
+                && (p.heading - q.heading).abs() < 1e-9
+        };
+        assert!(g.plans[0].parked && g.plans[0].s == 0.0 && g.plans[0].units.len() == 2);
+        assert!(g.plans[0]
+            .units
+            .iter()
+            .zip(&initial)
+            .all(|(p, q)| same(p, q)));
+        assert!(g.plans[1..].iter().all(|p| !p.parked && p.units.len() == 1));
+        assert!(same(
+            &g.frames.iter().find(|f| f.units.len() == 1).unwrap().units[0],
+            &initial[0]
+        ));
+        // El remolque estacionado está dentro de la huella (a 1 cm del borde).
+        let trailer = unit_outline(&t.vehicle.units[1], &initial[1]);
+        let n = trailer.len() as f64;
+        let c = trailer
+            .iter()
+            .fold((0.0, 0.0), |a, p| (a.0 + p.0 / n, a.1 + p.1 / n));
+        for &(x, y) in &trailer {
+            let d = (c.0 - x).hypot(c.1 - y);
+            assert!(
+                inside(
+                    &g.sweep.body,
+                    (x + 0.01 * (c.0 - x) / d, y + 0.01 * (c.1 - y) / d)
+                ),
+                "({x}, {y})"
+            );
+        }
+    }
+
+    #[test]
+    fn every_towed_unit_stays_parked_at_the_point() {
+        let steps = vec![arc_to(30.0, 0.0), arc_to(60.0, 15.0)];
+        let t = uncoupled("aashto-wb-20d", steps.clone(), Some(1));
+        let whole = Geometry::of(&uncoupled("aashto-wb-20d", steps, None));
+        let g = Geometry::of(&t);
+        let cut = cut_at(&t).unwrap();
+        let parked: Vec<&PositionedPlan> = g.plans.iter().filter(|p| p.parked).collect();
+        assert_eq!((parked.len(), parked[0].units.len()), (1, 4));
+        let k = nearest_frame(&whole.frames, cut).unwrap();
+        for (p, q) in parked[0].units.iter().zip(&whole.frames[k].units) {
+            assert!(
+                (p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 0.05
+                    && (p.heading - q.heading).abs() < 0.01
+            );
+        }
+        assert!(g
+            .plans
+            .iter()
+            .filter(|p| p.s > cut + 1e-6)
+            .all(|p| p.units.len() == 1));
+        let tractor = t.vehicle.without_trailers().unwrap();
+        let full_length = g
+            .sweep
+            .wheels
+            .iter()
+            .filter(|w| w.len() == g.frames.len())
+            .count();
+        assert_eq!(full_length, crate::draw::front_wheel_traces(&tractor).len());
     }
 
     /// Al resolver de nuevo una trayectoria (`walk`, como en Editar, Quitar,
