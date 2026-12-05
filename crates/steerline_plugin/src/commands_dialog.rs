@@ -1,14 +1,14 @@
-//! `STLN COMANDOS` (el botón «Comandos», junto a la tuerca): el cuadro
+//! `STLN COMMANDS` (el botón «Comandos», junto a la tuerca): el cuadro
 //! «Comandos de Steerline», con la lista de los comandos que se escriben y lo
 //! que hace cada uno (`commands::help`), solo para leerla. No abre el buzón
 //! ni escribe en el dibujo. Pulsado en medio de una conducción, que OCS deja
 //! guardada para atender el botón, al cerrarse la retoma como el cuadro
-//! Volante, con `STLN RETOMAR`.
+//! Volante, con `STLN RESUME`.
 
 use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogResponse, TextStyle, VerticalAlign};
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
 
-/// `STLN COMANDOS`.
+/// `STLN COMMANDS`.
 #[derive(Default)]
 pub struct CommandsDialog {
     /// Hay una conducción guardada que retomar al cerrar el cuadro.
@@ -165,21 +165,21 @@ mod tests {
             .map(|(command, text)| (command.to_string(), text))
             .collect();
         assert_eq!(listed, list);
-        assert_eq!(listed.len(), 25);
+        assert_eq!(listed.len(), 26);
         assert_eq!(
             listed[..2],
             [
                 (
                     "STLN".to_string(),
-                    "Conduce el vehículo actual por el plano.".to_string()
+                    "Pide la acción; con Enter, conduce.".to_string()
                 ),
                 (
-                    "STLN CONTINUAR".to_string(),
-                    "Sigue una trayectoria desde donde terminó.".to_string()
+                    "STLN DRIVE".to_string(),
+                    "Conduce el vehículo actual por el plano.".to_string()
                 ),
             ]
         );
-        assert!(listed.iter().any(|(command, _)| command == "STLN COMANDOS"));
+        assert!(listed.iter().any(|(command, _)| command == "STLN COMMANDS"));
         assert!(dialog.prompt().contains("Comandos de Steerline"));
         assert!(matches!(
             dialog.on_dialog_response(DialogResponse::Submitted(Default::default())),
@@ -198,7 +198,7 @@ mod tests {
     }
 
     /// Con una conducción guardada que retomar, el cuadro la retoma al
-    /// cerrarse, con su botón o con Escape, como Volante: con `STLN RETOMAR`.
+    /// cerrarse, con su botón o con Escape, como Volante: con `STLN RESUME`.
     #[test]
     fn closing_resumes_a_kept_drive_with_retomar() {
         for response in [
@@ -263,7 +263,7 @@ mod tests {
             english[0],
             (
                 "STLN".to_string(),
-                "Drives the current vehicle over the plan.".to_string()
+                "Asks for the action; Enter drives.".to_string()
             )
         );
     }

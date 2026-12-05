@@ -1,4 +1,4 @@
-//! `STLN SIMULAR`: la trayectoria dibujada que se simula y su
+//! `STLN SIMULATE`: la trayectoria dibujada que se simula y su
 //! cuadro «Simular» (velocidad, volante, peralte y fricción); al
 //! aceptarlo, se simula con esos ajustes. La simulación se guarda con la
 //! trayectoria y se dibuja encima, en `STEERLINE-SIMULACION`.
@@ -6,11 +6,11 @@
 //! Primero la trayectoria y después el cuadro, que así trae el tiempo de
 //! tope a tope de su vehículo (`lock_to_lock_choice`). OCS abre el cuadro de
 //! un comando de complemento solo al empezarlo o tras otro cuadro: al elegir
-//! la trayectoria, el comando termina y envía `STLN SIMULAR <id>`,
+//! la trayectoria, el comando termina y envía `STLN SIMULATE <id>`,
 //! que empieza con el cuadro de esa trayectoria. Con una trayectoria
 //! seleccionada al empezar, el cuadro es el suyo, sin pedirla, como en
-//! `VEHICULO`. Escribe como los demás: deja el cambio en el buzón y pide
-//! `STLN TERMINAR <n>`, en un solo paso de deshacer.
+//! `VEHICLE`. Escribe como los demás: deja el cambio en el buzón y pide
+//! `STLN FINISH <n>`, en un solo paso de deshacer.
 
 use std::sync::{Arc, Mutex};
 
@@ -110,7 +110,7 @@ fn not_simulated(t: &crate::store::Trajectory) -> Option<String> {
 
 /// La línea que abre el cuadro de la trayectoria `id`.
 pub(crate) fn simulate_line(id: &str) -> String {
-    format!("STLN SIMULAR {id}")
+    format!("STLN SIMULATE {id}")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -123,7 +123,7 @@ enum Stage {
     Closed,
 }
 
-/// `STLN SIMULAR [id]`.
+/// `STLN SIMULATE [id]`.
 pub struct SimulateCommand {
     catalog: Catalog,
     stage: Stage,
@@ -147,7 +147,7 @@ pub struct SimulateCommand {
 }
 
 impl SimulateCommand {
-    /// `STLN SIMULAR`: con una trayectoria seleccionada que se
+    /// `STLN SIMULATE`: con una trayectoria seleccionada que se
     /// simula, su cuadro; si no, primero pide la trayectoria. Sin
     /// trayectorias en el dibujo, no empieza.
     pub fn start<D: Doc + ?Sized>(
@@ -166,7 +166,7 @@ impl SimulateCommand {
         ))
     }
 
-    /// `STLN SIMULAR <id>`, la que envía `start` al elegir la
+    /// `STLN SIMULATE <id>`, la que envía `start` al elegir la
     /// trayectoria: el cuadro de la trayectoria `id`. Lee solo esa: `start`
     /// ya avisó de las demás que no se pueden leer. No empieza si no está en
     /// el dibujo, no se puede leer o no se simula.
@@ -477,11 +477,11 @@ mod tests {
     }
 
     /// Lo que pide `c` al elegir la trayectoria `t`: abrir su cuadro con
-    /// `STLN SIMULAR <id>`. El comando termina.
+    /// `STLN SIMULATE <id>`. El comando termina.
     fn pick(c: &mut SimulateCommand, t: &Trajectory) -> String {
         let step = c.on_object_pick(Handle::new(t.entities[0]), [0.0; 3]);
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba SIMULAR <id>: {step:?}");
+            panic!("se esperaba SIMULATE <id>: {step:?}");
         };
         assert_eq!(parse(&line), Some(Ok(Command::Simulate)), "{line}");
         assert_eq!(argument(&line), Some(t.id.as_str()), "{line}");
@@ -529,10 +529,10 @@ mod tests {
     /// Escribe lo que dejó el comando al aceptar el cuadro.
     fn finish(step: CommandStep, mailbox: &Mailbox<Change>, doc: &mut FakeDoc) -> Trajectory {
         let CommandStep::Dispatch(line) = step else {
-            panic!("se esperaba TERMINAR: {step:?}");
+            panic!("se esperaba FINISH: {step:?}");
         };
         let Some(Ok(Command::Finish(generation))) = parse(&line) else {
-            panic!("no es TERMINAR: {line}");
+            panic!("no es FINISH: {line}");
         };
         apply(doc, mailbox.claim(generation, 0).unwrap())
             .unwrap()
@@ -950,7 +950,7 @@ mod tests {
         assert_eq!(error, "El dibujo no tiene trayectorias de Steerline.");
     }
 
-    /// `STLN SIMULAR <id>` con un id que no está en el dibujo no
+    /// `STLN SIMULATE <id>` con un id que no está en el dibujo no
     /// empieza.
     #[test]
     fn an_id_that_is_not_in_the_drawing_is_refused() {

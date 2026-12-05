@@ -59,11 +59,14 @@ ribbon =
 commands =
     .extra-word = Unexpected "{ $word }".
     .unknown = Unknown command: { $command }.
+    .action = Action <DRIVE>:
+    .vehicle-id = Vehicle id <none>:
 
-## The "Steerline commands" dialog (STLN COMANDOS): what each command does,
+## The "Steerline commands" dialog (STLN COMMANDS): what each command does,
 ## in one line. The plugin adds the command, untranslated.
 
 help =
+    .ask = Asks for the action; Enter drives.
     .drive = Drives the current vehicle over the plan.
     .continue = Continues a path from where it ended.
     .continue-new = New path from the end of another, which stays as it is.
@@ -104,7 +107,7 @@ steerline =
     .rejected = Custom vehicle rejected: { $reason }
     .current-vehicle-missing = The current vehicle "{ $id }" is not found.
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline has nothing to finish.
@@ -147,7 +150,7 @@ height =
     .declared = declared
     .no-source = no source
 
-## STLN CONFIGURACION and STLN ESTILO: the dialog, with its three
+## STLN SETTINGS and STLN STYLE: the dialog, with its three
 ## sections
 
 settings =
@@ -188,7 +191,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = The drawing's side friction table was saved by a newer Steerline.
 
-## STLN BIBLIOTECA: the vehicle library dialog
+## STLN LIBRARY: the vehicle library dialog
 
 library =
     .title = Vehicle library — Select the current vehicle
@@ -451,7 +454,7 @@ rear-steering =
     .no-bogie = Unit { $unit } has no steerable bogie.
     .bogie-error = Bogie of unit { $unit }: { $error }.
 
-## STLN VOLANTE and what the number dialogs share. Each $what is the
+## STLN STEERING and what the number dialogs share. Each $what is the
 ## subject of the sentence: "The turning radius", "The maximum speed".
 
 steering =
@@ -471,7 +474,7 @@ steering =
     .friction-range = The side friction ({ $value }) must be between { $low } and { $high }.
     .no-curve = The superelevation ({ $superelevation } %) and the friction ({ $friction }) add up to zero or less.
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = Simulate
@@ -492,7 +495,7 @@ simulate =
     .miss-tolerance-not-a-number = The reach tolerance must be a number.
     .miss-tolerance-range = The reach tolerance ({ $value } m) must be between { $low } and { $high } m.
 
-## STLN PERFIL: the dialog and the graph it draws
+## STLN PROFILE: the dialog and the graph it draws
 
 profile =
     .title = Speed profile
@@ -576,7 +579,7 @@ edit =
     .single-segment = Path { $path } has a single segment.
     .sheet-point = Sheet point:
 
-## STLN: driving. In brackets, the current mode and radius.
+## STLN DRIVE: driving. In brackets, the current mode and radius.
 
 drive =
     .no-paths = The drawing has no paths.
@@ -618,7 +621,7 @@ geometry =
     .clicks-do-not-match = The path could not be simulated: its clicks do not match the drawn path.
     .not-simulated = The path could not be simulated.
 
-## STLN FICHA: the table it draws, "Label: value". The source is the one
+## STLN SHEET: the table it draws, "Label: value". The source is the one
 ## in the vehicle data, untranslated.
 
 stamp =
@@ -661,7 +664,7 @@ template =
     .bad-radius = the radius of its template is not a positive number
     .bad-length = an entry or exit length of its template is not a number of 0 m or more
 
-## STLN PLANTILLA and STLN ESQUINA: the dialogs
+## STLN TEMPLATE and STLN CORNER: the dialogs
 
 template-dialog =
     .template-title = Turn template
@@ -777,7 +780,7 @@ store =
     .format-15 = a unit's body plan of rectangles needs format 15 or later
     .bad-profile = its speed profile is not valid: { $why }
 
-## STLN PROPIO: the "Create vehicle" dialog
+## STLN CUSTOM: the "Create vehicle" dialog
 
 # .suggested-name: the suggested name, the base vehicle's followed by the mark.
 # .own-vehicle-of and .copy-*: what is written in the custom vehicle's file, its source.

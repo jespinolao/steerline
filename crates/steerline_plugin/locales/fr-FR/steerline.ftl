@@ -63,11 +63,14 @@ ribbon =
 commands =
     .extra-word = « { $word } » en trop.
     .unknown = Commande inconnue : { $command }.
+    .action = Action <DRIVE> :
+    .vehicle-id = Identifiant du véhicule <aucun> :
 
-## La boîte « Commandes de Steerline » (STLN COMANDOS) : ce que fait chaque
+## La boîte « Commandes de Steerline » (STLN COMMANDS) : ce que fait chaque
 ## commande, en une ligne. L'extension ajoute la commande, non traduite.
 
 help =
+    .ask = Demande l'action ; Entrée conduit.
     .drive = Conduit le véhicule courant sur le plan.
     .continue = Poursuit une trajectoire là où elle s'est arrêtée.
     .continue-new = Nouvelle trajectoire depuis la fin d'une autre, qui ne change pas.
@@ -108,7 +111,7 @@ steerline =
     .rejected = Véhicule personnalisé refusé : { $reason }
     .current-vehicle-missing = Le véhicule courant « { $id } » est introuvable.
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline n'a rien à terminer.
@@ -152,7 +155,7 @@ height =
     .declared = déclarée
     .no-source = sans source
 
-## STLN CONFIGURACION et STLN ESTILO : la boîte de dialogue, avec ses trois
+## STLN SETTINGS et STLN STYLE : la boîte de dialogue, avec ses trois
 ## sections
 
 settings =
@@ -194,7 +197,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
-## STLN BIBLIOTECA : la boîte de la bibliothèque de véhicules
+## STLN LIBRARY : la boîte de la bibliothèque de véhicules
 
 library =
     .title = Bibliothèque de véhicules — Sélectionner le véhicule courant
@@ -460,7 +463,7 @@ rear-steering =
     .no-bogie = L'élément { $unit } n'a pas de bogie directeur.
     .bogie-error = Bogie de l'élément { $unit } : { $error }.
 
-## STLN VOLANTE et ce que partagent les boîtes de nombres. Chaque $what est
+## STLN STEERING et ce que partagent les boîtes de nombres. Chaque $what est
 ## le sujet de la phrase : « Le rayon de braquage », « La vitesse maximale ».
 
 steering =
@@ -480,7 +483,7 @@ steering =
     .friction-range = Le frottement transversal ({ $value }) doit être compris entre { $low } et { $high }.
     .no-curve = La somme du dévers ({ $superelevation } %) et du frottement ({ $friction }) est nulle ou négative.
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = Simuler
@@ -501,7 +504,7 @@ simulate =
     .miss-tolerance-not-a-number = La marge d'atteinte doit être un nombre.
     .miss-tolerance-range = La marge d'atteinte ({ $value } m) doit être comprise entre { $low } et { $high } m.
 
-## STLN PERFIL : la boîte de dialogue et le graphique qu'elle dessine
+## STLN PROFILE : la boîte de dialogue et le graphique qu'elle dessine
 
 profile =
     .title = Profil de vitesse
@@ -586,7 +589,7 @@ edit =
     .single-segment = La trajectoire { $path } n'a qu'un seul tronçon.
     .sheet-point = Point de la fiche :
 
-## STLN : conduire. Entre crochets, le mode et le rayon en vigueur.
+## STLN DRIVE : conduire. Entre crochets, le mode et le rayon en vigueur.
 
 drive =
     .no-paths = Le dessin n'a pas de trajectoires.
@@ -628,7 +631,7 @@ geometry =
     .clicks-do-not-match = La trajectoire n'a pas pu être simulée : ses clics ne correspondent pas au tracé dessiné.
     .not-simulated = La trajectoire n'a pas pu être simulée.
 
-## STLN FICHA : le tableau qu'elle dessine, « Étiquette : valeur ». La
+## STLN SHEET : le tableau qu'elle dessine, « Étiquette : valeur ». La
 ## source est celle des données du véhicule, non traduite.
 
 stamp =
@@ -671,7 +674,7 @@ template =
     .bad-radius = le rayon de son gabarit n'est pas un nombre positif
     .bad-length = une longueur d'entrée ou de sortie de son gabarit n'est pas un nombre de 0 m ou plus
 
-## STLN PLANTILLA et STLN ESQUINA : les boîtes de dialogue
+## STLN TEMPLATE et STLN CORNER : les boîtes de dialogue
 
 template-dialog =
     .template-title = Gabarit de giration
@@ -787,7 +790,7 @@ store =
     .format-15 = le plan en rectangles d'un élément nécessite le format 15 ou ultérieur
     .bad-profile = son profil de vitesse n'est pas valide : { $why }
 
-## STLN PROPIO : la boîte « Créer un véhicule »
+## STLN CUSTOM : la boîte « Créer un véhicule »
 
 # .suggested-name : le nom proposé, celui du véhicule de base suivi de la marque.
 # .own-vehicle-of et .copy-* : ce qui s'écrit dans le fichier du véhicule personnalisé, sa source.

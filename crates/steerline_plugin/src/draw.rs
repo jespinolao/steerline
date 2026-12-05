@@ -27,9 +27,9 @@ pub const LAYER_WHEELS: &str = "STEERLINE-RUEDAS";
 pub const LAYER_VEHICLE: &str = "STEERLINE-VEHICULO";
 pub const LAYER_STAMP: &str = "STEERLINE-FICHA";
 pub const LAYER_TEMPLATE: &str = "STEERLINE-PLANTILLA";
-/// La simulación de una trayectoria (`STLN SIMULAR`).
+/// La simulación de una trayectoria (`STLN SIMULATE`).
 pub const LAYER_SIMULATION: &str = "STEERLINE-SIMULACION";
-/// El perfil de velocidad de una trayectoria (`STLN PERFIL`).
+/// El perfil de velocidad de una trayectoria (`STLN PROFILE`).
 pub const LAYER_SPEED: &str = "STEERLINE-VELOCIDAD";
 /// Las mallas 3D del vehículo (`STLN 3D`).
 pub const LAYER_MODEL: &str = "STEERLINE-VEHICULO-3D";

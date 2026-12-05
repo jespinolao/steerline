@@ -1632,15 +1632,24 @@ pub struct Report {
 const ENVELOPE_TOLERANCE: f64 = 1e-8;
 
 /// El tramo delante del frente de la unidad `index` que puede ocupar su
-/// lanza (`pesado::Part::Lanza`): en una unidad arrastrada cuyo enganche
-/// queda delante de su frente (voladizo delantero negativo) y que no va
-/// unida por un fuelle, su largo hasta el enganche y su semiancho, el de
-/// la V de la planta en el frente. Queda dentro del largo del vehículo.
+/// lanza: en una unidad arrastrada cuyo enganche queda delante de su frente
+/// (voladizo delantero negativo) y cuya ficha de forma pesada (la que sigue
+/// el modelo, `spec::for_vehicle`) declara una lanza en esa unidad
+/// (`pesado::Part::Lanza` con su `unit`), su largo hasta el enganche y su
+/// semiancho, el de la V de la planta en el frente. Queda dentro del largo
+/// del vehículo. Una unidad sin lanza en su ficha (la segunda unidad de un
+/// bus articulado) no tiene ese tramo.
 fn drawbar_room(vehicle: &Vehicle, index: usize) -> Option<(f64, f64)> {
     let unit = vehicle.units.get(index)?;
-    (index > 0
-        && unit.front_overhang < 0.0
-        && vehicle.silhouette_kind() != Silhouette::BusArticulado)
+    let drawbar = spec::for_vehicle(vehicle.catalogue_id())
+        .and_then(|s| s.heavy.as_ref())
+        .is_some_and(|heavy| {
+            heavy
+                .parts
+                .iter()
+                .any(|p| matches!(p, pesado::Part::Lanza { .. }) && p.unit() == index)
+        });
+    (index > 0 && unit.front_overhang < 0.0 && drawbar)
         .then(|| (-unit.front_overhang, DRAWBAR_SPREAD * unit.width))
 }
 
@@ -2790,7 +2799,7 @@ mod tests {
     /// rectángulos, `Unit::body`, el de ella ahí). Solo una rueda sale del
     /// ancho, y solo dentro del rectángulo de su neumático en planta; y
     /// solo la lanza de un remolque sale de su frente, hasta su enganche y
-    /// dentro de la V de la planta (`drawbar_room`).
+    /// dentro del semiancho de la V en el frente (`drawbar_room`).
     #[test]
     fn every_vertex_stays_in_its_unit_envelope() {
         for v in catalogue_and_custom() {
@@ -2799,6 +2808,7 @@ mod tests {
             for (index, (unit, meshes)) in v.units.iter().zip(&model.units).enumerate() {
                 let height = unit.height.as_ref().unwrap().metres;
                 let front = unit.rear_axle.position;
+                let room = drawbar_room(&v, index);
                 let tyres: Vec<Wheel> = plan
                     .unit_paths(index)
                     .iter()
@@ -2809,8 +2819,7 @@ mod tests {
                     let e = 1e-8;
                     assert!((-e..=height + e).contains(&z), "{} z={z}", v.id);
                     if x > front + e {
-                        let (reach, half) =
-                            drawbar_room(&v, index).unwrap_or_else(|| panic!("{} x={x}", v.id));
+                        let (reach, half) = room.unwrap_or_else(|| panic!("{} x={x}", v.id));
                         assert!(
                             x <= front + reach + e && y.abs() <= half + e,
                             "{} unidad {index}: ({x}, {y}, {z}) fuera de la lanza",
@@ -2837,6 +2846,33 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    /// Solo una unidad cuya ficha de forma declara su lanza tiene el tramo
+    /// delante de su frente (`drawbar_room`), hasta su enganche: los
+    /// remolques del P/T, del P/B y del MH/B de AASHTO y el del tren de
+    /// carretera de la 3.1-IC. La segunda unidad de un bus articulado, con
+    /// su enganche también delante de su frente, no lo tiene.
+    #[test]
+    fn only_a_drawbar_declared_in_the_sheet_has_room_ahead_of_its_unit() {
+        let library = builtin();
+        let towed = |id: &str| {
+            let v = library.iter().find(|v| v.id == id).unwrap();
+            (v.units[1].front_overhang, drawbar_room(v, 1))
+        };
+        for id in [
+            "aashto-p-t",
+            "aashto-p-b",
+            "aashto-mh-b",
+            "es31ic-tren-de-carretera",
+        ] {
+            let (overhang, room) = towed(id);
+            assert_eq!(room.map(|(reach, _)| reach), Some(-overhang), "{id}");
+        }
+        for id in ["redevu-bus-articulado-clase-c", "es31ic-autobus-articulado"] {
+            let (overhang, room) = towed(id);
+            assert!(overhang < 0.0 && room.is_none(), "{id}");
         }
     }
 

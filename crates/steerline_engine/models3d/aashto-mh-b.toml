@@ -9,7 +9,6 @@
 base = "aashto-mh"
 vehicles = ["aashto-mh-b"]
 style = "casa rodante"
-doors = 1
 
 [heavy.colors]
 cargo = [238, 238, 234]
@@ -75,13 +74,14 @@ u = [-0.13, 0.13]
 z = [0.80, 1.0]
 round = 0.05
 
-# Remolque: largueros bajo el casco y guardabarros sobre sus ruedas.
+# Remolque: largueros bajo el casco, desde la proa, en la línea de los
+# brazos de la lanza, y guardabarros sobre sus ruedas.
 [[heavy.parts]]
 unit = 1
 kind = "bastidor"
-x = [0.02, 0.85]
+x = [0.0, 0.85]
 z = [0.17, 0.22]
-half = 0.55
+half = 0.62
 web = 0.08
 
 [[heavy.parts]]
@@ -89,9 +89,10 @@ unit = 1
 kind = "guardabarros"
 
 # Lanza en A hasta el enganche, en la cola de la casa rodante, a la misma
-# altura que en el P/B, con su travesaño sobre el frente de los largueros.
+# altura que en el P/B: sus brazos se apoyan en los largueros, y su
+# travesaño, en el frente de ellos.
 [[heavy.parts]]
 unit = 1
 kind = "lanza"
-x = 0.03
+x = 0.015
 z = [0.19, 0.23]

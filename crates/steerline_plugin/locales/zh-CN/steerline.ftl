@@ -65,11 +65,14 @@ ribbon =
 commands =
     .extra-word = 多余的“{ $word }”。
     .unknown = 未知命令：{ $command }。
+    .action = 操作 <DRIVE>：
+    .vehicle-id = 车辆 ID <无>：
 
-## “Steerline 命令”对话框 (STLN COMANDOS)：每个命令的作用，一行。命令
+## “Steerline 命令”对话框 (STLN COMMANDS)：每个命令的作用，一行。命令
 ## 由插件添加，不翻译。
 
 help =
+    .ask = 询问操作；按 Enter 即驾驶。
     .drive = 在平面图上驾驶当前车辆。
     .continue = 从轨迹的终点继续该轨迹。
     .continue-new = 从另一条轨迹的终点开始新轨迹，原轨迹不变。
@@ -110,7 +113,7 @@ steerline =
     .rejected = 自定义车辆被拒绝：{ $reason }
     .current-vehicle-missing = 找不到当前车辆“{ $id }”。
 
-## STLN TERMINAR
+## STLN FINISH
 
 mailbox =
     .nothing = Steerline 没有需要完成的操作。
@@ -153,7 +156,7 @@ height =
     .declared = 用户输入
     .no-source = 无来源
 
-## STLN CONFIGURACION 和 STLN ESTILO：对话框及其三个部分
+## STLN SETTINGS 和 STLN STYLE：对话框及其三个部分
 
 settings =
     .title = Steerline 设置
@@ -192,7 +195,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
-## STLN BIBLIOTECA：车辆库对话框
+## STLN LIBRARY：车辆库对话框
 
 library =
     .title = 车辆库 — 选择当前车辆
@@ -454,7 +457,7 @@ rear-steering =
     .no-bogie = 单元 { $unit } 没有可转向的轴组。
     .bogie-error = 单元 { $unit } 的转向轴组：{ $error }。
 
-## STLN VOLANTE 以及数值对话框共用的文本。每个 $what 是句子的主语：
+## STLN STEERING 以及数值对话框共用的文本。每个 $what 是句子的主语：
 ## “转弯半径”“最高车速”。
 
 steering =
@@ -474,7 +477,7 @@ steering =
     .friction-range = 横向力系数 f（{ $value }）必须在 { $low } 与 { $high } 之间。
     .no-curve = 超高（{ $superelevation } %）与横向力系数 f（{ $friction }）之和不大于零。
 
-## STLN SIMULAR
+## STLN SIMULATE
 
 simulate =
     .title = 模拟
@@ -495,7 +498,7 @@ simulate =
     .miss-tolerance-not-a-number = 到达容差必须是数字。
     .miss-tolerance-range = 到达容差（{ $value } m）必须在 { $low } 与 { $high } m 之间。
 
-## STLN PERFIL：对话框及其绘制的图表
+## STLN PROFILE：对话框及其绘制的图表
 
 profile =
     .title = 速度曲线
@@ -579,7 +582,7 @@ edit =
     .single-segment = 轨迹 { $path } 只有一个轨迹段。
     .sheet-point = 指定参数表插入点：
 
-## STLN：驾驶。方括号中为当前模式和半径。
+## STLN DRIVE：驾驶。方括号中为当前模式和半径。
 
 drive =
     .no-paths = 图形中没有轨迹。
@@ -621,7 +624,7 @@ geometry =
     .clicks-do-not-match = 无法模拟该轨迹：其单击点与绘制的轨迹不符。
     .not-simulated = 无法模拟该轨迹。
 
-## STLN FICHA：绘制的表格，“标签：值”。来源为车辆数据中的来源，不翻译。
+## STLN SHEET：绘制的表格，“标签：值”。来源为车辆数据中的来源，不翻译。
 ## 中文界面下，此表用英语绘制。
 
 stamp =
@@ -663,7 +666,7 @@ template =
     .bad-radius = 其模板的半径不是正数
     .bad-length = 其模板的驶入或驶出长度不是数字或小于 0 m
 
-## STLN PLANTILLA 和 STLN ESQUINA：对话框
+## STLN TEMPLATE 和 STLN CORNER：对话框
 
 template-dialog =
     .template-title = 转弯模板
@@ -778,7 +781,7 @@ store =
     .format-15 = 由矩形组成的单元车身平面需要格式 15 或更高版本
     .bad-profile = 其速度曲线无效：{ $why }
 
-## STLN PROPIO：“创建车辆”对话框
+## STLN CUSTOM：“创建车辆”对话框
 
 # .suggested-name：建议的名称，即基础车辆的名称加上标记。
 # .own-vehicle-of 和 .copy-*：写入自定义车辆文件的内容，即其来源。中文界面下用英语书写，因为参数表会绘制来源。
