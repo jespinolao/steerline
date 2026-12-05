@@ -460,9 +460,11 @@ pub enum Part {
     /// (`plan_view::DRAWBAR_SPREAD`), que siguen bajo la unidad hasta `x`,
     /// donde un travesaño los une sobre el bastidor; de `z[0]` a `z[1]`, y
     /// el gato de apoyo recogido sobre ellos si cabe delante del frente (en
-    /// una lanza de 0,30 m o más). Con `rise`, la lanza va acodada: recta
-    /// hasta `knee` (m detrás del enganche) y, desde ahí, subiendo `rise`
-    /// (fracción de la altura) hasta `x`, donde su travesaño queda más alto.
+    /// una lanza de 0,30 m o más); con `jack = false`, sin gato. Con
+    /// `rise`, la lanza va acodada: recta hasta `knee` (m detrás del
+    /// enganche) y, desde ahí, subiendo `rise` (fracción de la altura) hasta
+    /// `x`, donde su travesaño queda más alto. Un `knee` en `x` o detrás de
+    /// él la deja recta, y sin `rise` no se admite.
     Lanza {
         #[serde(default)]
         unit: usize,
@@ -476,6 +478,8 @@ pub enum Part {
         knee: f64,
         #[serde(default)]
         rise: f64,
+        #[serde(default = "yes")]
+        jack: bool,
     },
     /// Parabrisas envolvente de un bote: un vidrio curvo en planta, del
     /// centro, en `x[0]`, a sus extremos, en `x[1]` y a ±`u`, adonde llega de
@@ -739,6 +743,9 @@ impl Heavy {
                 }
                 // Su travesaño, subido, no pasa del alto de la unidad.
                 in_range("heavy.parts lanza.rise", &[*rise], 0.0, 1.0 - z[1])?;
+                if *knee > 0.0 && *rise == 0.0 {
+                    return Err("heavy.parts lanza.knee: sin rise, la lanza no tiene codo".into());
+                }
             }
             if let Part::Parabrisas { x, u, z, rake, .. } = p {
                 in_range("heavy.parts parabrisas.x", x, 0.0, 1.0)?;
@@ -802,11 +809,13 @@ mod tests {
         assert!(toml::from_str::<Heavy>(&unknown).is_err());
     }
 
-    /// El ancho de los perfiles de una lanza es un número positivo: ni cero
-    /// ni negativo, ni infinito ni `nan` (que TOML admite).
+    /// Una lanza admite perfiles de ancho positivo (ni cero ni negativo, ni
+    /// infinito ni `nan`, que TOML admite), un codo (`knee`) que no sea
+    /// negativo y solo con su subida (`rise`), y una subida que lleve su
+    /// travesaño hasta el alto de la unidad, no más.
     #[test]
-    fn a_drawbar_web_is_a_positive_number() {
-        let check = |web: &str| {
+    fn a_drawbar_checks_its_web_knee_and_rise() {
+        let check = |fields: &str| {
             let text = format!(
                 r#"
                 [colors]
@@ -822,15 +831,35 @@ mod tests {
                 unit = 1
                 kind = "lanza"
                 x = 0.03
-                z = [0.19, 0.23]
-                web = {web}
+                z = [0.19, 0.25]
+                {fields}
                 "#
             );
             toml::from_str::<Heavy>(&text).unwrap().check()
         };
-        assert!(check("0.08").is_ok());
-        for web in ["0.0", "-0.08", "inf", "nan"] {
-            assert!(check(web).is_err(), "{web}");
+        for fields in [
+            "",
+            "web = 0.08",
+            "knee = 1.15\nrise = 0.09",
+            "rise = 0.75",
+            "jack = false",
+        ] {
+            assert!(check(fields).is_ok(), "{fields}");
+        }
+        for fields in [
+            "web = 0.0",
+            "web = -0.08",
+            "web = inf",
+            "web = nan",
+            "knee = -0.1\nrise = 0.09",
+            "knee = inf\nrise = 0.09",
+            "knee = nan\nrise = 0.09",
+            "knee = 1.15",
+            "rise = -0.01",
+            "rise = nan",
+            "rise = 0.76",
+        ] {
+            assert!(check(fields).is_err(), "{fields}");
         }
     }
 }

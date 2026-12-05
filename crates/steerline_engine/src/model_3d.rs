@@ -2853,7 +2853,9 @@ mod tests {
     /// delante de su frente (`drawbar_room`), hasta su enganche: los
     /// remolques del P/T, del P/B y del MH/B de AASHTO y el del tren de
     /// carretera de la 3.1-IC. La segunda unidad de un bus articulado, con
-    /// su enganche también delante de su frente, no lo tiene.
+    /// su enganche también delante de su frente, no lo tiene, ni un
+    /// semirremolque cuya ficha pesada no declara lanza, aunque su enganche
+    /// quede delante de su frente.
     #[test]
     fn only_a_drawbar_declared_in_the_sheet_has_room_ahead_of_its_unit() {
         let library = builtin();
@@ -2874,6 +2876,80 @@ mod tests {
             let (overhang, room) = towed(id);
             assert!(overhang < 0.0 && room.is_none(), "{id}");
         }
+        let mut semi = library
+            .iter()
+            .find(|v| v.id == "aashto-wb-20d")
+            .unwrap()
+            .clone();
+        semi.units[1].front_overhang = -1.0;
+        assert!(drawbar_room(&semi, 1).is_none());
+    }
+
+    /// La lanza del tren de carretera de la 3.1-IC, sin gato, va recta del
+    /// enganche a su codo, bajo los largueros del camión: nada en ese tramo
+    /// pasa de la palanca del acoplador, 0,06 m sobre sus perfiles. Desde el
+    /// codo sube hasta su fin, donde su travesaño toca por debajo los
+    /// largueros del remolque (a menos de 1 mm).
+    #[test]
+    fn the_road_train_drawbar_runs_straight_to_its_knee_and_then_rises() {
+        let v = builtin()
+            .into_iter()
+            .find(|v| v.id == "es31ic-tren-de-carretera")
+            .unwrap();
+        let heavy = spec::for_vehicle(v.catalogue_id())
+            .and_then(|s| s.heavy.as_ref())
+            .unwrap();
+        let (end, z, knee, rise, jack) = heavy
+            .parts
+            .iter()
+            .find_map(|p| match p {
+                pesado::Part::Lanza {
+                    unit: 1,
+                    x,
+                    z,
+                    knee,
+                    rise,
+                    jack,
+                    ..
+                } => Some((*x, *z, *knee, *rise, *jack)),
+                _ => None,
+            })
+            .unwrap();
+        assert!(!jack && knee > 0.0 && rise > 0.0);
+        let rails = heavy
+            .parts
+            .iter()
+            .find_map(|p| match p {
+                pesado::Part::Bastidor { unit: 1, z, .. } => Some(z[0]),
+                _ => None,
+            })
+            .unwrap();
+        let unit = &v.units[1];
+        let (l, h) = (unit.length, unit.height.as_ref().unwrap().metres);
+        let gap = (rails - (z[1] + rise)) * h;
+        assert!((0.0..0.001).contains(&gap), "{gap}");
+        let front = unit.rear_axle.position;
+        let hitch = front - unit.front_overhang;
+        let bend = hitch - knee;
+        let model = VehicleModel::new(&v).unwrap();
+        let points: Vec<[f64; 3]> = model.units[1]
+            .iter()
+            .flat_map(|m| m.vertices.iter().copied())
+            .collect();
+        let e = 1e-6;
+        for &[x, y, zv] in points.iter().filter(|p| p[0] > front + e) {
+            assert!(zv >= z[0] * h - e, "({x}, {y}, {zv}) bajo la lanza");
+            if x >= bend - e {
+                assert!(zv <= z[1] * h + 0.06 + e, "({x}, {y}, {zv}) sobre la lanza");
+            }
+        }
+        let has = |x: f64, zv: f64| {
+            points
+                .iter()
+                .any(|p| (p[0] - x).abs() < e && (p[2] - zv).abs() < e)
+        };
+        assert!(has(bend, z[1] * h), "el codo");
+        assert!(has(front - end * l, (z[1] + rise) * h), "el fin");
     }
 
     /// Ninguna parte del modelo de una unidad con planta de rectángulos
