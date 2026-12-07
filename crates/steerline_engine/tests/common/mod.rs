@@ -2,7 +2,9 @@
 //! turn at full lock with the centre of the front axle on its smallest
 //! circle, and a straight exit; centre (0, radius). Shared by the tests that
 //! hold a built-in vehicle to a published 180° turn (aashto.rs, redevu.rs,
-//! dg2018.rs). Each of them reads only some of the fields.
+//! dg2018.rs). Each of them reads only some of the fields. `table_turn`
+//! drives instead the turn of the DG-2018 tables, with the outer front wheel
+//! on the published radius from the start of the turn.
 #![allow(dead_code)]
 
 pub mod design;
@@ -17,7 +19,7 @@ use steerline_engine::path::{Path, Pose, Segment};
 use steerline_engine::sweep::{preview, unit_outline};
 
 pub struct Turn {
-    /// Radius of the centre of the front axle.
+    /// Radius of the centre of the front axle at full lock.
     pub centreline: f64,
     /// Innermost point of any body or wheel, from the start of the turn on.
     pub inner: f64,
@@ -32,6 +34,9 @@ pub struct Turn {
     /// degrees, with more than two units (in a double, between the
     /// semi-trailer and the trailer's box on its dolly); 0 otherwise.
     pub last_articulation: f64,
+    /// Largest articulation reached at each joint, from the front, in
+    /// degrees (empty for a rigid vehicle).
+    pub articulations: Vec<f64>,
 }
 
 /// The built-in vehicle `id`, which must exist.
@@ -66,7 +71,104 @@ pub fn minimum_turn_of(v: &steerline_engine::Vehicle) -> Turn {
             Segment::Straight { length: exit },
         ],
     };
-    let frames = simulate(v, &path, 0.01);
+    measured(v, &path, approach, radius)
+}
+
+/// The 180° turn of the DG-2018 tables (MTC, Manual de Carreteras: Diseño
+/// Geométrico DG-2018, §202.04, p. 28): the outer front wheel follows the
+/// vehicle's minimum turning radius. The outer edge of that wheel runs
+/// straight, then on the circle of radius `radius` for 180° from the start of
+/// the turn, then straight again; the vehicle steers as it must for that,
+/// from straight ahead. Same approach, exit, centre (0, radius) and measures
+/// as `minimum_turn`; `centreline` is the radius of the front axle at full
+/// lock.
+pub fn table_turn(id: &str, radius: f64) -> Turn {
+    table_turn_of(&vehicle(id), radius)
+}
+
+/// `table_turn` for a vehicle that need not be in the library.
+pub fn table_turn_of(v: &steerline_engine::Vehicle, radius: f64) -> Turn {
+    let (approach, exit) = (40.0, 50.0);
+    let l = v.wheelbase();
+    let axle = v.units[0]
+        .steer_axle
+        .as_ref()
+        .expect("a steered front axle");
+    // From the centre of the front axle to the outer edge of its tyre, on the
+    // right: the outer side of a left turn.
+    let d = (axle.track + axle.tyre_width) / 2.0;
+    // Direction of travel of that edge after `s` metres of it: along x, then
+    // round the circle.
+    let along = |s: f64| ((s - approach) / radius).clamp(0.0, PI).sin_cos();
+    // The rear axle centre (x, y) and the heading of the first unit change,
+    // per metre of the edge, so that the edge moves along its path and the
+    // rear axle does not slip sideways.
+    let rate = |p: [f64; 3], s: f64| -> [f64; 3] {
+        let (ty, tx) = along(s);
+        let (sin, cos) = p[2].sin_cos();
+        let turn = (ty * cos - tx * sin) / l;
+        let ahead = tx * cos + ty * sin - d * turn;
+        [ahead * cos, ahead * sin, turn]
+    };
+    // The centre of the front axle and its direction of travel.
+    let front = |p: [f64; 3], s: f64| -> ((f64, f64), f64) {
+        let r = rate(p, s);
+        let (sin, cos) = p[2].sin_cos();
+        (
+            (p[0] + l * cos, p[1] + l * sin),
+            (r[1] + l * r[2] * cos).atan2(r[0] - l * r[2] * sin),
+        )
+    };
+    let shifted =
+        |p: [f64; 3], k: [f64; 3], h: f64| -> [f64; 3] { std::array::from_fn(|i| p[i] + h * k[i]) };
+    let ds = 0.01;
+    let n = ((approach + radius * PI + exit) / ds).ceil() as usize;
+    let mut p = [-approach - l, d, 0.0];
+    let mut points = Vec::with_capacity(n + 1);
+    for k in 0..=n {
+        let s = k as f64 * ds;
+        points.push(front(p, s));
+        // Runge-Kutta, fourth order.
+        let k1 = rate(p, s);
+        let k2 = rate(shifted(p, k1, ds / 2.0), s + ds / 2.0);
+        let k3 = rate(shifted(p, k2, ds / 2.0), s + ds / 2.0);
+        let k4 = rate(shifted(p, k3, ds), s + ds);
+        p = std::array::from_fn(|i| p[i] + ds / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]));
+    }
+    // The path of the centre of the front axle: one arc between each two
+    // points, which leaves the first with its direction and ends on the
+    // second.
+    let segments = points
+        .windows(2)
+        .map(|w| {
+            let ((a, from), (b, to)) = (w[0], w[1]);
+            let chord = (b.0 - a.0).hypot(b.1 - a.1);
+            let turned = (to - from + PI).rem_euclid(2.0 * PI) - PI;
+            if turned.abs() < 1e-12 {
+                Segment::Straight { length: chord }
+            } else {
+                Segment::Arc {
+                    radius: chord / (2.0 * (turned.abs() / 2.0).sin()),
+                    sweep: turned,
+                }
+            }
+        })
+        .collect();
+    let ((x, y), heading) = points[0];
+    let path = Path {
+        start: Pose { x, y, heading },
+        segments,
+    };
+    Turn {
+        centreline: v.min_front_axle_radius(),
+        ..measured(v, &path, approach, radius)
+    }
+}
+
+/// The measures of a turn centred on (0, `radius`) that starts after
+/// `approach` metres of `path`.
+fn measured(v: &steerline_engine::Vehicle, path: &Path, approach: f64, radius: f64) -> Turn {
+    let frames = simulate(v, path, 0.01);
     let sw = preview(v, &frames, 5.0);
     let from_centre = |p: &(f64, f64)| p.0.hypot(p.1 - radius);
     let from = frames
@@ -106,6 +208,16 @@ pub fn minimum_turn_of(v: &steerline_engine::Vehicle) -> Turn {
         .map(|f| f.articulation.iter().skip(1).sum::<f64>().abs())
         .fold(0.0, f64::max)
         .to_degrees();
+    let articulations = (1..v.units.len())
+        .map(|joint| {
+            frames
+                .iter()
+                .filter_map(|f| f.articulation.get(joint - 1))
+                .map(|a| a.abs())
+                .fold(0.0, f64::max)
+                .to_degrees()
+        })
+        .collect();
     Turn {
         centreline: radius,
         inner: inner.min(inner_wheel),
@@ -113,6 +225,7 @@ pub fn minimum_turn_of(v: &steerline_engine::Vehicle) -> Turn {
         outer,
         articulation,
         last_articulation,
+        articulations,
     }
 }
 

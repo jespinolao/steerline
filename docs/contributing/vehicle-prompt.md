@@ -117,6 +117,8 @@ For such a bus, the ring caps the safe side of its turn:
 - The ring never moves a dimension. A value measured on the maker's drawing, such as an articulation, stays at its measurement rounded to the safe side. Where ρ is not known, the model guides a sharp corner on 12,50 m, while the real bus guides its rounded front there, a wider turn; so a model built on such a measurement may come inside 5,30 m with its corner guided on 12,50 m. Then say so in `derived`, and list the bus in `MEASURED_INSIDE` in `tests/eu_ring.rs`, which checks only the outer circle for it.
 - The design vehicles of the standards are design envelopes, not homologated vehicles: the ring does not apply to them.
 
+The Andean Community's Decision 491, in force in Bolivia, Colombia, Ecuador and Peru, sets the same ring for buses (Appendix 1, 3.1.7), but only for a bus authorized for international passenger transport: it ties the ring to each vehicle's authorization, not to its type, and does not reach city buses. No maker's sheet declares that authorization, so the Andean ring caps no turn and has no list in `tests/eu_ring.rs`.
+
 ### Example
 
 A vehicle from Steerline's library: the Hino 300 616 tipper, from Hino Australia's sheet.

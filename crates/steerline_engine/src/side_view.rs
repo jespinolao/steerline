@@ -193,6 +193,10 @@ pub(crate) fn front_group(id: &str, index: usize) -> &'static [f64] {
         ("ficha-camion-mixer-arocs-3236", 0) => &[0.0, 1.750],
         // El eje direccional del bus es el primero de los dos (ver su ficha).
         ("ficha-bus-marcopolo-paradiso-1800dd", 0) => &[0.0, 1.400],
+        // El eje direccional equivalente del B4-1 del DG-2018 va al centro
+        // de sus dos ejes delanteros, a 1,70 m, medidos a escala en la
+        // Figura 202.19 (p. 50).
+        ("dg2018-b4-1", 0) => &[-0.85, 0.85],
         _ => &[0.0],
     }
 }
@@ -207,6 +211,12 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
     match (id, index) {
         ("dg2018-t3s3", 1) => &[-1.22, 0.0, 1.22],
         ("dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12", 0) => TANDEM,
+        // DG-2018: los dos ejes traseros del B4-1, a 1,66 m (Figura 202.19,
+        // p. 50), y los tándem del T3S2S2, a 1,50 m (Figura 202.43, p. 78),
+        // medidos a escala; el T3S2S1S2, que el manual no dibuja, lleva los
+        // del T3S2S2.
+        ("dg2018-b4-1", 0) => &[-0.83, 0.83],
+        ("dg2018-t3s2s2", 0..=2) | ("dg2018-t3s2s1s2", 0 | 1 | 3) => &[-0.75, 0.75],
         ("redevu-tracto-semirremolque" | "aashto-wb-19" | "aashto-wb-20", 0 | 1) => TANDEM,
         ("aashto-wb-12", 1) => TANDEM,
         // El tándem del remolque casa rodante del P/T de AASHTO: sus ejes a
@@ -257,11 +267,15 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// Si la unidad `index` del vehículo de la biblioteca `id` es un antetren
 /// convertidor («converter dolly»): la unidad 2 del doble semirremolque
 /// WB-20D de AASHTO, de un eje, y la de los tractos con semirremolque y
-/// remolque DE-2545 y DE-2970 de la SCT, de dos.
+/// remolque DE-2545 y DE-2970 de la SCT, de dos; del DG-2018, la unidad 2
+/// del T3S2S1S2 y el antetren del remolque del C2R1, su unidad 1, de un eje.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
     matches!(
         (id, index),
-        ("aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970", 2)
+        (
+            "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2",
+            2
+        ) | ("dg2018-c2r1", 1)
     )
 }
 
@@ -1387,7 +1401,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 129);
+        assert_eq!(vehicles.len(), 134);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
