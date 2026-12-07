@@ -811,6 +811,23 @@ fn nearest(t: &Trajectory, at: Click) -> usize {
         .map_or(0, |(i, _)| i)
 }
 
+/// Un círculo de `NODE_MARK` en cada punto de `t` (los de `nodes`), con el
+/// más cercano a `cursor` en `WARNING_COLOR`: lo que se elige con un clic.
+/// Lo usan `EDIT`, al elegir el punto que se mueve, y `UNCOUPLE`.
+fn node_marks(t: &Trajectory, cursor: Click) -> Vec<PreviewWire> {
+    let scale = 1.0 / t.meters_per_unit;
+    let drawing = |c: &Click| [c.x * scale, c.y * scale, 0.0];
+    let closest = nearest(t, cursor);
+    nodes(t)
+        .iter()
+        .enumerate()
+        .map(|(i, c)| {
+            let color = (i == closest).then_some(WARNING_COLOR);
+            PreviewWire::circle(drawing(c), NODE_MARK * scale, color)
+        })
+        .collect()
+}
+
 /// La solicitud de la nueva posición del punto `node` (0 es el inicial).
 fn new_position(node: usize) -> String {
     if node == 0 {
@@ -904,20 +921,9 @@ impl EditNodes {
 
     fn preview(&self, t: &Trajectory, cursor: Click) -> Vec<PreviewWire> {
         let scale = 1.0 / t.meters_per_unit;
-        let drawing = |c: &Click| [c.x * scale, c.y * scale, 0.0];
         match self.stage {
             EditStage::Pick => Vec::new(),
-            EditStage::Node => {
-                let closest = nearest(t, cursor);
-                nodes(t)
-                    .iter()
-                    .enumerate()
-                    .map(|(i, c)| {
-                        let color = (i == closest).then_some(WARNING_COLOR);
-                        PreviewWire::circle(drawing(c), NODE_MARK * scale, color)
-                    })
-                    .collect()
-            }
+            EditStage::Node => node_marks(t, cursor),
             EditStage::Position => {
                 // Una sola vuelta por los clics, como al dibujarla
                 // (`geometry::walk`): da el recorrido, sin los clics que ya no
@@ -1145,8 +1151,9 @@ fn same_unit_for_start(previous: &Unit, next: &Unit) -> bool {
 
 /// Las posturas iniciales (`Trajectory::initial_units`) de `t` rehecha con
 /// `vehicle`. Se conservan las de las unidades delanteras que no cambian
-/// (al desenganchar, el tractor parte como estaba); si cambia alguna, eran
-/// las de otro vehículo y la trayectoria parte alineada.
+/// (un vehículo igual salvo en sus unidades traseras, como el tractor de
+/// uno articulado, parte como estaba); si cambia alguna, eran las de otro
+/// vehículo y la trayectoria parte alineada.
 fn initial_units_with(vehicle: &Vehicle, t: &Trajectory) -> Vec<[f64; 3]> {
     let n = vehicle.units.len();
     let same_front = t.initial_units.len() == t.vehicle.units.len()
@@ -1167,9 +1174,11 @@ fn initial_units_with(vehicle: &Vehicle, t: &Trajectory) -> Vec<[f64; 3]> {
 /// con el largo y el radio mínimo del vehículo nuevo y la marca se conserva;
 /// una plantilla se calcula de nuevo. Con `keep_lengths`, los rectos de
 /// entrada y de salida de una plantilla conservan los metros que tenían con el
-/// vehículo anterior (al desenganchar, el giro no se mueve aunque el tractor
-/// sea más corto); si no, siguen al vehículo nuevo como siempre. `Err` es
-/// por qué no se puede.
+/// vehículo anterior (el giro no se mueve aunque el vehículo nuevo sea más
+/// corto); si no, siguen al vehículo nuevo como siempre. El punto de
+/// desenganche (`Trajectory::uncoupled_at`) se conserva, salvo que
+/// `vehicle` no tenga remolque que dejar: entonces se quita. `Err` es por qué
+/// no se puede.
 fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_lengths: bool) -> Result<Change, String> {
     if let Some(template) = t.template {
         let template = if keep_lengths {
@@ -1193,6 +1202,9 @@ fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_lengths: bool) -> Result<Cha
                 .map(|c| (c, Steering::Arc))
                 .collect(),
         );
+        if vehicle.units.len() < 2 {
+            after.uncoupled_at = None;
+        }
         return Ok(Change::Redo { before: t, after });
     }
     let units = initial_units_with(vehicle, &t);
@@ -1214,6 +1226,9 @@ fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_lengths: bool) -> Result<Cha
     };
     let dropped: Vec<usize> = settled.dropped.iter().map(|&(i, _)| i).collect();
     after.set_steps_dropping(settled.steps, &dropped);
+    if vehicle.units.len() < 2 {
+        after.uncoupled_at = None;
+    }
     Ok(Change::Redo { before: t, after })
 }
 
@@ -1300,12 +1315,16 @@ pub fn no_trailer() -> String {
     tr!("edit", "no-trailer")
 }
 
-/// `STLN UNCOUPLE`: rehacer la trayectoria elegida, de un vehículo
-/// articulado, con la unidad delantera sola (`Vehicle::without_trailers`).
-/// Los clics se resuelven de nuevo con la misma unidad delantera, así que los
-/// tramos quedan igual; solo desaparecen los remolques de la huella.
+/// `STLN UNCOUPLE`: elegir una trayectoria de un vehículo articulado y el
+/// punto donde se desengancha (el más cercano de los suyos, como en `EDIT`).
+/// El conjunto llega hasta ese punto, deja ahí sus remolques y sigue solo el
+/// tractor. Nada se rehace: el vehículo y los clics quedan como estaban y solo
+/// cambia `Trajectory::uncoupled_at`, en un solo paso de deshacer. Desenganchar
+/// en el mismo punto no cambia nada; en otro, mueve el punto.
 pub struct Uncouple {
     catalog: Catalog,
+    /// La trayectoria elegida, tal como está guardada.
+    picked: Option<Trajectory>,
     note: Option<String>,
     ticket: Ticket<Change>,
 }
@@ -1314,6 +1333,7 @@ impl Uncouple {
     pub fn start<D: Doc + ?Sized>(doc: &mut D, ticket: Ticket<Change>) -> Result<Uncouple, String> {
         Ok(Uncouple {
             catalog: Catalog::load_some(doc)?,
+            picked: None,
             note: None,
             ticket,
         })
@@ -1322,12 +1342,35 @@ impl Uncouple {
 
 impl InteractiveCommand for Uncouple {
     fn prompt(&self) -> String {
-        asking(&self.note, &tr!("edit", "pick-path-to-uncouple"))
+        let ask = match self.picked {
+            None => tr!("edit", "pick-path-to-uncouple"),
+            Some(_) => tr!("edit", "pick-uncoupling-point"),
+        };
+        asking(&self.note, &ask)
     }
 
-    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
-        self.note = Some(pick_an_entity());
-        CommandStep::NeedPoint
+    fn on_point(&mut self, pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        let Some(t) = self.picked.clone() else {
+            self.note = Some(pick_an_entity());
+            return CommandStep::NeedPoint;
+        };
+        let Some(click) = crate::units::in_metres(pt, t.meters_per_unit) else {
+            self.note = Some(tr!("common", "point-not-valid"));
+            return CommandStep::NeedPoint;
+        };
+        let k = nearest(&t, click);
+        if t.uncoupled_at == Some(k) {
+            // Ya se desengancha ahí: no hay nada que escribir.
+            return CommandStep::Done;
+        }
+        self.ticket.post(Change::Redo {
+            before: t.clone(),
+            after: Trajectory {
+                uncoupled_at: Some(k),
+                ..t
+            },
+        })
     }
 
     fn on_enter(&mut self) -> CommandStep {
@@ -1335,28 +1378,29 @@ impl InteractiveCommand for Uncouple {
     }
 
     fn needs_object_pick(&self) -> bool {
-        true
+        self.picked.is_none()
     }
 
     fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
         self.note = None;
-        let t = match self.catalog.picked(handle) {
-            Ok(t) => t.clone(),
-            Err(why) => {
-                self.note = Some(why);
-                return CommandStep::NeedPoint;
-            }
-        };
-        let Some(alone) = t.vehicle.without_trailers() else {
-            self.note = Some(no_trailer());
+        if self.picked.is_some() {
             return CommandStep::NeedPoint;
+        }
+        match self.catalog.picked(handle) {
+            Ok(t) if t.vehicle.units.len() < 2 => self.note = Some(no_trailer()),
+            Ok(t) => self.picked = Some(t.clone()),
+            Err(why) => self.note = Some(why),
+        }
+        CommandStep::NeedPoint
+    }
+
+    fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {
+        let Some(t) = &self.picked else {
+            return Vec::new();
         };
-        match redo_with(&alone, t, true) {
-            Ok(change) => self.ticket.post(change),
-            Err(why) => {
-                self.note = Some(why);
-                CommandStep::NeedPoint
-            }
+        match crate::units::in_metres(pt, t.meters_per_unit) {
+            Some(cursor) => node_marks(t, cursor),
+            None => Vec::new(),
         }
     }
 }
@@ -2231,6 +2275,7 @@ mod tests {
             Box::new(Delete::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(RemoveLast::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(Uncouple::start(&mut doc, mailbox.open(0)).unwrap()),
         ];
         for mut c in commands {
             assert!(matches!(
@@ -2257,6 +2302,7 @@ mod tests {
             Box::new(Delete::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(RemoveLast::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(Uncouple::start(&mut doc, mailbox.open(0)).unwrap()),
         ];
         for mut c in commands {
             assert!(matches!(
@@ -2283,6 +2329,7 @@ mod tests {
         assert!(ChangeVehicle::start(&mut doc, vehicle, mailbox.open(0)).is_err());
         assert!(Delete::start(&mut doc, mailbox.open(0)).is_err());
         assert!(RemoveLast::start(&mut doc, mailbox.open(0)).is_err());
+        assert!(Uncouple::start(&mut doc, mailbox.open(0)).is_err());
     }
 
     #[test]
@@ -4450,73 +4497,154 @@ mod tests {
         assert!(err.contains("hasta el punto 2"), "{err}");
     }
 
-    #[test]
-    fn uncoupling_redoes_the_trajectory_with_the_lead_unit_alone() {
-        let mut doc = FakeDoc::with_insunits(6);
-        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+    /// A trajectory of the whole `aashto-wb-19` (a tractor and a trailer)
+    /// through `clicks`.
+    fn wb19(clicks: &[(f64, f64)]) -> Trajectory {
+        let mut t = trajectory("", clicks);
         t.vehicle = vehicle_named("aashto-wb-19");
-        assert!(t.vehicle.units.len() > 1);
-        let first = drawn(&mut doc, t);
+        t
+    }
+
+    /// Uncouples `t` at the point nearest to `near`, with `STLN UNCOUPLE`, and
+    /// returns what it wrote.
+    fn uncouple_near(doc: &mut FakeDoc, t: &Trajectory, near: (f64, f64)) -> Trajectory {
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(doc, mailbox.open(0)).unwrap();
+        let picked = c.on_object_pick(Handle::new(t.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(picked, CommandStep::NeedPoint), "{picked:?}");
+        let step = c.on_point(pt(near.0, near.1));
+        finish(step, &mailbox, doc).unwrap().unwrap()
+    }
+
+    #[test]
+    fn uncoupling_asks_for_the_point_and_keeps_the_whole_vehicle() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, wb19(&[(20.0, 0.0), (40.0, 4.0)]));
         let groups = doc.undo_groups.len();
         let mailbox = Mailbox::default();
         let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
         assert!(c.needs_object_pick());
-        assert!(c.prompt().contains("sin remolque"), "{}", c.prompt());
-        let step = c.on_object_pick(Handle::new(first.entities[1]), pt(0.0, 0.0));
-        let redone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-
-        assert_eq!(redone.vehicle.units.len(), 1);
-        assert_eq!(redone.vehicle.units[0], first.vehicle.units[0]);
-        assert_eq!(redone.vehicle.id, "aashto-wb-19-sin-remolque");
+        assert_eq!(c.prompt(), "Elija la trayectoria a desenganchar:");
+        assert!(matches!(
+            c.on_object_pick(Handle::new(first.entities[1]), pt(0.0, 0.0)),
+            CommandStep::NeedPoint
+        ));
+        assert!(!c.needs_object_pick());
+        assert_eq!(c.prompt(), "Elija el punto donde desenganchar:");
+        let marks = format!("{:?}", node_marks(&first, Click { x: 19.0, y: 1.0 }));
+        assert_eq!(format!("{:?}", c.on_cursor_move(pt(19.0, 1.0))), marks);
+        let redone = finish(c.on_point(pt(19.0, 1.0)), &mailbox, &mut doc)
+            .unwrap()
+            .unwrap();
+        assert_eq!(redone.uncoupled_at, Some(1));
         assert_eq!(
-            redone.vehicle.name,
-            format!("{} (sin remolque)", first.vehicle.name)
+            (&redone.vehicle, &redone.clicks, &redone.id),
+            (&first.vehicle, &first.clicks, &first.id)
         );
-        assert_eq!(redone.vehicle.validate(), Ok(()));
-        // Los pasos no cambian: es la misma unidad delantera.
-        assert_eq!(redone.clicks, first.clicks);
-        assert_eq!(redone.steps(), first.steps());
-        assert_eq!(redone.id, first.id);
-        // El registro guardado es el mismo y se lee de vuelta.
         let stored = store::load(&doc, &first.id).unwrap();
         assert_eq!(stored, redone);
         only(&doc, &stored);
-        for h in &first.entities {
-            assert!(doc.doc.get_entity(Handle::new(*h)).is_none(), "quedó {h:x}");
-        }
         one_more_steerline_step(&doc, groups);
         assert!(doc.errors.is_empty(), "{:?}", doc.errors);
     }
 
-    /// Uncoupling a template keeps its turn where it was: the entry and exit
-    /// straights keep the metres they had with the whole vehicle, so the steps
-    /// are the same. VEHICLE still makes them follow the new vehicle.
     #[test]
-    fn uncoupling_a_template_keeps_the_turn_in_place() {
+    fn uncoupling_a_template_keeps_it_a_template() {
         let mut doc = FakeDoc::with_insunits(6);
-        let full = vehicle_named("aashto-wb-19");
-        let first = drawn_template(&mut doc, full.clone(), a_template());
-        let mailbox = Mailbox::default();
-        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
-        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
-        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-        assert_eq!(alone.vehicle.units.len(), 1);
-        assert_eq!(alone.clicks.len(), first.clicks.len());
-        for (a, b) in alone.clicks.iter().zip(&first.clicks) {
-            assert!((a.x - b.x).hypot(a.y - b.y) < 1e-9, "{a:?} / {b:?}");
-        }
-        assert_eq!(alone.steps().len(), first.steps().len());
-        assert_eq!(alone.steering, first.steering);
-        assert_eq!(alone.nodes, first.nodes);
-        let template = alone.template.expect("still a template");
-        let base = a_template();
-        assert_eq!(template.entry, Some(entry_length(&full, &base)));
-        assert_eq!(template.exit, Some(exit_length(&full, &base)));
+        let first = drawn_template(&mut doc, vehicle_named("aashto-wb-19"), a_template());
+        let alone = uncouple_near(&mut doc, &first, (first.start.x, first.start.y));
+        assert_eq!(alone.uncoupled_at, Some(0));
         assert_eq!(
-            (template.angle_deg, template.side),
-            (base.angle_deg, base.side)
+            (alone.template, &alone.vehicle, alone.steps()),
+            (first.template, &first.vehicle, first.steps())
         );
         assert_eq!(store::load(&doc, &first.id).unwrap(), alone);
+    }
+
+    #[test]
+    fn uncoupling_again_moves_the_point_and_the_same_point_changes_nothing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, wb19(&[(20.0, 0.0), (40.0, 4.0)]));
+        let once = uncouple_near(&mut doc, &first, (20.0, 0.0));
+        assert_eq!(once.uncoupled_at, Some(1));
+        let twice = uncouple_near(&mut doc, &once, (40.0, 4.0));
+        assert_eq!(twice.uncoupled_at, Some(2));
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        c.on_object_pick(Handle::new(twice.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(c.on_point(pt(40.0, 4.0)), CommandStep::Done));
+        assert!(mailbox.is_empty());
+        assert_eq!(doc.undo_groups.len(), groups);
+        assert_eq!(store::load(&doc, &twice.id).unwrap(), twice);
+    }
+
+    #[test]
+    fn editing_removing_or_changing_the_vehicle_keeps_or_drops_the_point() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            Trajectory {
+                uncoupled_at: Some(2),
+                ..wb19(&[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0)])
+            },
+        );
+        let mailbox = Mailbox::default();
+        let (_, step) = edit(&mut doc, &mailbox, &first, (60.0, 4.0), (62.0, 8.0));
+        let edited = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(edited.uncoupled_at, Some(2));
+        let shorter = apply(&mut doc, Change::RemoveLast(edited.clone()))
+            .unwrap()
+            .unwrap();
+        assert_eq!(shorter.uncoupled_at, Some(2));
+        let shortest = apply(&mut doc, Change::RemoveLast(shorter))
+            .unwrap()
+            .unwrap();
+        assert_eq!(shortest.uncoupled_at, None);
+        let point_with = |v: &Vehicle| match redo_with(v, edited.clone(), false).unwrap() {
+            Change::Redo { after, .. } => after.uncoupled_at,
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(
+            point_with(&vehicle_named("redevu-bus-articulado-clase-c")),
+            Some(2)
+        );
+        assert_eq!(
+            point_with(&steerline_engine::library::builtin().remove(0)),
+            None
+        );
+    }
+
+    #[test]
+    fn an_uncoupled_path_survives_reopening_and_undo() {
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.undoable = true;
+        let first = drawn(&mut doc, wb19(&[(20.0, 0.0), (40.0, 4.0)]));
+        let uncoupled = uncouple_near(&mut doc, &first, (20.0, 0.0));
+        let silhouettes = |doc: &FakeDoc, id: &str| {
+            doc.doc
+                .entities()
+                .filter(|e| {
+                    store::id_of(e).as_deref() == Some(id)
+                        && e.common().layer == draw::LAYER_VEHICLE
+                })
+                .count()
+        };
+        let n = silhouettes(&doc, &uncoupled.id);
+        for saved in [doc.saved(), doc.saved_dxf()] {
+            let mut again = FakeDoc {
+                doc: saved,
+                ..FakeDoc::default()
+            };
+            let loaded = store::load(&again, &uncoupled.id).unwrap();
+            assert_eq!(loaded, uncoupled);
+            assert_eq!(silhouettes(&again, &loaded.id), n);
+            let redrawn = redraw(&mut again, &loaded).unwrap();
+            assert_eq!(redrawn.uncoupled_at, Some(1));
+            assert_eq!(silhouettes(&again, &redrawn.id), n);
+        }
+        doc.undo();
+        assert_eq!(store::load(&doc, &first.id).unwrap().uncoupled_at, None);
     }
 
     #[test]
@@ -4547,75 +4675,6 @@ mod tests {
         };
         assert!(why.ends_with("no tiene ningún tramo."), "{why:?}");
         assert!(!why.contains('\n') && !why.contains("  "), "{why:?}");
-    }
-
-    #[test]
-    fn the_uncoupled_footprint_is_the_lead_units() {
-        let mut doc = FakeDoc::with_insunits(6);
-        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
-        t.vehicle = vehicle_named("aashto-wb-19");
-        let full = drawn(&mut doc, t);
-        // Área de la caja que contiene la huella (anillos de la carrocería).
-        let extent = |doc: &FakeDoc, t: &Trajectory| {
-            let (mut x0, mut x1, mut y0, mut y1) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
-            for &h in &t.entities {
-                if let Some(EntityType::LwPolyline(p)) = doc.doc.get_entity(Handle::new(h)) {
-                    if p.common.layer == draw::LAYER_BODY {
-                        for v in &p.vertices {
-                            x0 = x0.min(v.location.x);
-                            x1 = x1.max(v.location.x);
-                            y0 = y0.min(v.location.y);
-                            y1 = y1.max(v.location.y);
-                        }
-                    }
-                }
-            }
-            (x1 - x0) * (y1 - y0)
-        };
-        let full_extent = extent(&doc, &full);
-        // La unidad delantera es la misma: cada contorno suyo por cuadro y
-        // cada traza de sus ruedas ya estaban, igual, en el dibujo completo.
-        let rings = |doc: &FakeDoc, t: &Trajectory, layer: &str| -> Vec<Vec<(f64, f64)>> {
-            t.entities
-                .iter()
-                .filter_map(|&h| match doc.doc.get_entity(Handle::new(h)) {
-                    Some(EntityType::LwPolyline(p)) if p.common.layer == layer => Some(
-                        p.vertices
-                            .iter()
-                            .map(|v| (v.location.x, v.location.y))
-                            .collect(),
-                    ),
-                    _ => None,
-                })
-                .collect()
-        };
-        let same = |a: &[(f64, f64)], b: &[(f64, f64)]| {
-            a.len() == b.len()
-                && a.iter()
-                    .zip(b)
-                    .all(|(p, q)| (p.0 - q.0).abs() < 1e-9 && (p.1 - q.1).abs() < 1e-9)
-        };
-        let full_layers: Vec<_> = [draw::LAYER_VEHICLE, draw::LAYER_WHEELS]
-            .map(|layer| rings(&doc, &full, layer))
-            .into();
-        let mailbox = Mailbox::default();
-        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
-        let step = c.on_object_pick(Handle::new(full.entities[0]), pt(0.0, 0.0));
-        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-        let alone_extent = extent(&doc, &alone);
-        assert!(alone_extent > 0.0 && alone_extent < full_extent);
-
-        for (layer, of_full) in [draw::LAYER_VEHICLE, draw::LAYER_WHEELS]
-            .into_iter()
-            .zip(&full_layers)
-        {
-            let of_alone = rings(&doc, &alone, layer);
-            assert!(!of_alone.is_empty(), "{layer}");
-            assert!(of_alone.len() < of_full.len(), "{layer}");
-            for ring in &of_alone {
-                assert!(of_full.iter().any(|r| same(r, ring)), "{layer}: {ring:?}");
-            }
-        }
     }
 
     /// Una trayectoria que parte con el vehículo girado, como la deja
@@ -4757,7 +4816,7 @@ mod tests {
     }
 
     #[test]
-    fn uncoupling_a_branched_trajectory_keeps_the_tractor_where_it_was() {
+    fn uncoupling_a_branched_trajectory_keeps_its_start() {
         let mut doc = FakeDoc::with_insunits(6);
         // An articulated trajectory that ends turning, and a new one that
         // starts where it ended, with the units as it left them.
@@ -4777,19 +4836,20 @@ mod tests {
         assert!((t.initial_units[0][2] - t.initial_units[1][2]).abs() > 1e-3);
         let branched = drawn(&mut doc, t);
 
-        let mailbox = Mailbox::default();
-        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
-        let step = c.on_object_pick(Handle::new(branched.entities[0]), pt(0.0, 0.0));
-        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let alone = uncouple_near(&mut doc, &branched, (branched.start.x, branched.start.y));
+        assert_eq!(alone.uncoupled_at, Some(0));
 
-        // The lead unit is the same, so it starts as it was; the trailer is gone.
-        assert_eq!(alone.initial_units, vec![branched.initial_units[0]]);
+        // The whole combination parks at the start, as it was left.
+        assert_eq!(alone.initial_units, branched.initial_units);
+        let frame = first_frame(&alone);
+        let poses = alone.initial_poses().unwrap();
+        assert_eq!(frame.units.len(), 2);
+        assert_eq!(frame.units.len(), poses.len());
+        for (p, q) in frame.units.iter().zip(&poses) {
+            assert!((p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 1e-9);
+            assert!((p.heading - q.heading).abs() < 1e-9);
+        }
         assert_eq!(store::load(&doc, &alone.id).unwrap(), alone);
-        let (was, is) = (first_frame(&branched), first_frame(&alone));
-        assert_eq!(is.units.len(), 1);
-        let (p, q) = (&was.units[0], &is.units[0]);
-        assert!((p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1) < 1e-9);
-        assert!((p.heading - q.heading).abs() < 1e-9);
         assert!(doc.errors.is_empty(), "{:?}", doc.errors);
     }
 
@@ -5058,40 +5118,6 @@ mod tests {
         assert!(poses.len() > 1);
         assert_eq!(poses.iter().filter(|p| p.units.len() == 2).count(), 1);
         assert_models_at(&doc, &on, &poses);
-    }
-
-    #[test]
-    fn uncoupling_keeps_the_3d_models_with_the_lead_unit_of_the_catalogue_model() {
-        let mut doc = FakeDoc::with_insunits(6);
-        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
-        t.vehicle = vehicle_named("aashto-wb-19");
-        let first = drawn(&mut doc, t);
-        let full = with_models(&mut doc, first);
-        let mailbox = Mailbox::default();
-        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
-        let step = c.on_object_pick(Handle::new(full.entities[1]), pt(0.0, 0.0));
-        let alone = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-        assert!(alone.model_3d);
-        assert_eq!(alone.vehicle.id, "aashto-wb-19-sin-remolque");
-        assert_eq!(alone.vehicle.units[0].height, full.vehicle.units[0].height);
-        let poses = plan_poses(&doc, &alone);
-        assert_models_at(&doc, &alone, &poses);
-        // The tractor's meshes are those of the full model's tractor, at the
-        // same poses: the steps are the same.
-        let whole = VehicleModel::new(&full.vehicle).unwrap();
-        let per_pose = whole.units[0].len();
-        assert_eq!(meshes_of(&doc, &alone.id).len(), poses.len() * per_pose);
-        let full_poses = plan_poses(&doc, &full);
-        assert_eq!(full_poses.len(), poses.len());
-        for (a, b) in full_poses.iter().zip(&poses) {
-            assert_eq!(a.units[0], b.units[0]);
-            let tractor: Vec<Vec<[f64; 3]>> = whole
-                .at(&a.units)
-                .take(per_pose)
-                .map(|m| m.vertices)
-                .collect();
-            assert_eq!(meshes_at(&alone, std::slice::from_ref(b)), tractor);
-        }
     }
 
     /// A trajectory of an uncoupled vehicle saved before the heights existed

@@ -38,8 +38,8 @@ pub enum Command {
     /// `STLN VEHICLE [id]`: rehacer una trayectoria dibujada con el
     /// vehículo `id` (sin él, el que se elija en la biblioteca).
     ChangeVehicle,
-    /// `STLN UNCOUPLE`: rehacer una trayectoria de un vehículo
-    /// articulado solo con su unidad delantera.
+    /// `STLN UNCOUPLE`: desenganchar en un punto elegido una trayectoria de
+    /// un vehículo articulado: desde ahí sigue solo el tractor.
     Uncouple,
     /// `STLN DELETE`: quitar una trayectoria dibujada.
     Delete,
@@ -483,7 +483,7 @@ mod tests {
             ),
             (
                 "STLN UNCOUPLE",
-                "Rehace una trayectoria articulada solo con el tractor.",
+                "Deja el remolque en un punto y sigue solo con el tractor.",
             ),
             (
                 "STLN FREE",
@@ -593,7 +593,7 @@ mod tests {
             english[8],
             (
                 "STLN UNCOUPLE",
-                "Redoes an articulated path with the tractor only.".to_string()
+                "Leaves the trailer at a point and goes on with the tractor only.".to_string()
             )
         );
     }

@@ -611,8 +611,8 @@ impl Steerline {
         }
     }
 
-    /// `STLN UNCOUPLE`: rehace una trayectoria articulada solo con
-    /// su unidad delantera.
+    /// `STLN UNCOUPLE`: desengancha una trayectoria articulada en un punto
+    /// elegido: el conjunto llega hasta él y desde ahí sigue solo el tractor.
     fn uncouple(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
         match Uncouple::start(host, ticket) {
