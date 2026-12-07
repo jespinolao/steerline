@@ -1,0 +1,143 @@
+# Tracto con semirremolque portaautos CG 22,40 m (DNIT): ficha de forma del
+# modelo 3D. Vehículo de diseño: la tractora de cabina avanzada y el
+# semirremolque furgón del vehículo articulado de la Norma 3.1-IC, a las
+# medidas de cada unidad de su archivo: tracto de dos ejes y semirremolque
+# con un tándem. El cegonheiro lleva vehículos en dos pisos abiertos, pero la
+# biblioteca no tiene un modelo de portaautos: el semirremolque es un furgón
+# que llena la envolvente del cegonheiro cargado, hasta su alto de 4,95 m.
+# Cambian los colores, los peldaños y las patas de apoyo. x en fracciones del
+# largo de cada unidad desde su frente, z de la altura y u del semiancho;
+# radios y retiros en metros.
+base = "es31ic-vehiculo-articulado"
+vehicles = ["br-dnit-cg"]
+style = "tracto"
+
+[colors]
+paint = [190, 170, 206]
+paint_note = "color de catálogo: lila claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [216, 222, 228]
+cargo_note = "semirremolque gris azulado muy claro (vehículo de diseño, sin catálogo)"
+
+# Las piezas del vehículo articulado de la 3.1-IC, salvo los peldaños y las
+# patas de apoyo.
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.05241, 0.995]
+z = [0.18978, 0.24331]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "quinta_rueda"
+z = 0.30414
+radius = 0.45
+
+[[heavy.parts]]
+# Estanque más adentro que en el WB-20D: la tractora mide 2,49 m de ancho
+# y el estanque, de radio en metros, no sale de su costado.
+kind = "estanque"
+x = [0.44025, 0.69182]
+u = 0.69
+z = 0.17032
+radius = 0.3625
+side = "izquierda"
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.44025, 0.587]
+u = 0.73
+z = 0.16545
+radius = 0.3125
+side = "derecha"
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.60797, 0.7086]
+u = [-0.95, -0.5]
+z = [0.10219, 0.20925]
+round = 0.02
+
+[[heavy.parts]]
+kind = "escape"
+x = 0.45283
+u = 0.8
+z = [0.25547, 0.98297]
+radius = 0.065
+side = "derecha"
+
+# Peldaños tras la rueda delantera, que va 1,495 m detrás del frente: de
+# 2,01 a 2,39 m, ante la cara trasera de la cabina (2,45 m).
+[[heavy.parts]]
+kind = "peldanos"
+color = "metal"
+x = [0.345, 0.41]
+z = [0.11679, 0.20925, 0.3017]
+u = 1.0
+depth = 0.24
+top = 0.34063
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.00419
+z = 0.47445
+u = 1.0
+size = [0.1, 0.09, 0.5]
+arm = 0.86
+
+[[heavy.parts]]
+kind = "caja"
+name = "visera"
+color = "paint"
+x = [0.01677, 0.05451]
+u = [-0.88, 0.88]
+z = [0.73358, 0.74818]
+round = 0.02
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+width = 0.62
+clear = 0.06
+sweep = 110.0
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06813
+
+# Largueros desde delante del tándem hasta la cola (en el WB-20D, el eje
+# va al final del semirremolque).
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.55, 0.99078]
+z = [0.26764, 0.30657]
+half = 0.5
+web = 0.08
+
+# Patas de apoyo 2,46 m detrás del pivote: la cola del tracto, 1,09 m
+# detrás de él, no llega a más de 1,65 m al girar.
+[[heavy.parts]]
+unit = 1
+kind = "patas"
+x = 0.19
+u = 0.42
+z = [0.0438, 0.30657]
+
+[[heavy.parts]]
+unit = 1
+kind = "defensa"
+x = [0.99, 0.9975]
+u = 0.88
+z = [0.13382, 0.16058]
+top = 0.30657
+
+[[heavy.parts]]
+unit = 1
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06813

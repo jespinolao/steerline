@@ -1636,7 +1636,12 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
     );
     let interurban = matches!(
         id,
-        "redevu-bus-interurbano" | "aashto-bus-12" | "dg2018-b2" | "dg2018-b3-1"
+        "redevu-bus-interurbano"
+            | "aashto-bus-12"
+            | "dg2018-b2"
+            | "dg2018-b3-1"
+            | "br-dnit-o"
+            | "br-dnit-or"
     );
     let nose = if is_rosa {
         0.74

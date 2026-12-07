@@ -54,7 +54,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 129] = [
+const PUBLISHED: [(&str, f64, &str); 138] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -548,6 +548,22 @@ const PUBLISHED: [(&str, f64, &str); 129] = [
     ("mx-sct-de-1980", 13.72, "«Radio de giro mínimo = 13.72 m»"),
     ("mx-sct-de-2545", 13.72, "«Radio de giro mínimo = 13.72 m»"),
     ("mx-sct-de-2970", 15.72, "«Radio de giro mínimo = 15.72 m»"),
+    // DNIT's IPR 740 (2010), Tabela 25 and Figuras 46 to 60: the radius of the
+    // outer front wheel («Raio mín. da roda externa dianteira»), whose path
+    // its templates draw at the outer face of the outer front tyre (p. 180),
+    // to two decimals in the figures. Each vehicle also has its RED, the
+    // radius of the centre of the front axle, which gives a larger angle: the
+    // wheel's radius governs, and tests/dnit.rs checks that the centre of the
+    // front axle does not turn inside the RED.
+    ("br-dnit-vp", 7.30, "«7,30m»"),
+    ("br-dnit-co", 12.80, "«12,80m»"),
+    ("br-dnit-o", 12.80, "«12,80m»"),
+    ("br-dnit-or", 13.80, "«Raio mín. externo = 13,80 m»"),
+    ("br-dnit-ca", 13.74, "«Raio mín. externo = 13,74 m»"),
+    ("br-dnit-bt7", 13.74, "«Raio mín. ext = 13,74 m»"),
+    ("br-dnit-cg", 13.74, "«Raio mín. externo = 13,74 m»"),
+    ("br-dnit-bt9", 14.81, "«Raio mín. externo = 14,81 m»"),
+    ("br-dnit-btl", 16.61, "«Raio mín. externo = 16,61 m»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (

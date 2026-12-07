@@ -29,7 +29,7 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 
 ## Punti di forza
 
-- **Circa 130 veicoli**: veicoli di progetto delle norme pubblicate (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC spagnola, il 道路構造令 giapponese (Kozorei), il 도로구조규칙 coreano (Gujo Gyuchik), la JTG D20 cinese e il manuale di progettazione stradale della SCT messicana) e veicoli di serie, autobus, autocarri e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
+- **Circa 140 veicoli**: veicoli di progetto delle norme pubblicate (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC spagnola, il 道路構造令 giapponese (Kozorei), il 도로구조규칙 coreano (Gujo Gyuchik), la JTG D20 cinese, il manuale di progettazione stradale della SCT messicana e il manuale degli attraversamenti urbani del DNIT brasiliano) e veicoli di serie, autobus, autocarri e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
 - **Ogni misura ha la sua fonte**: ogni valore indica il documento da cui proviene.
 - **Rimorchi e veicoli articolati**: autoarticolati, doppi semirimorchi e autosnodati, con le posizioni oltre il limite di articolazione disegnate in rosso.
 - **Sterzo posteriore e articolazione**: ruote posteriori sterzanti in controfase, sterzo sul solo asse posteriore (carrelli elevatori, reach stacker), pale e dumper ad articolazione centrale, motolivellatrici che sterzano le ruote anteriori e articolano il telaio, e sterzo a slittamento.
