@@ -931,6 +931,11 @@ impl EditNodes {
                     &after.trails,
                 );
                 let path = geometry::walked_path(after.start, &walked);
+                // El punto de desenganche, en el final de su clic si se sigue
+                // conduciendo, como al dibujarla: desde ahí, el tractor solo.
+                let cut = after.uncoupled_at.and_then(|k| {
+                    geometry::cut_from(&geometry::walked_ends(&walked, &after.node_ends()), k)
+                });
                 let mut wires = geometry::bounded_wires_from(
                     &after.vehicle,
                     crate::drive::DEFAULT_FRAME_EVERY,
@@ -939,6 +944,7 @@ impl EditNodes {
                     self.reach,
                     &[],
                     after.initial_poses().as_deref(),
+                    cut,
                 );
                 if let Some(index) = step_of(&after, self.node) {
                     let (at, steer, solved) = {
@@ -4118,6 +4124,7 @@ mod tests {
                 e.reach,
                 &[],
                 after.initial_poses().as_deref(),
+                None,
             );
             assert_eq!(
                 format!("{:?}", &preview[..want.len()]),
@@ -4125,6 +4132,65 @@ mod tests {
                 "{to:?}"
             );
         }
+    }
+
+    /// La vista previa de `EDIT` de una trayectoria desenganchada conserva el
+    /// punto: el conjunto hasta el final de su clic y el tractor solo después,
+    /// como lo dibujará el clic.
+    #[test]
+    fn the_edit_preview_keeps_the_uncoupling_point() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0), (60.0, 4.0)]);
+        t.vehicle = vehicle_named("aashto-wb-19");
+        t.uncoupled_at = Some(2);
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        e.on_point(pt(60.0, 4.0));
+        let preview = e.on_cursor_move(pt(62.0, 8.0));
+        let (after, _) = e.moved(&first, Click { x: 62.0, y: 8.0 });
+        assert_eq!(after.uncoupled_at, Some(2));
+        let walked = geometry::walk(
+            &after.vehicle,
+            after.start,
+            after.start_steer(),
+            &after.steps(),
+            &after.trails,
+        );
+        let ends = geometry::walked_ends(&walked, &after.node_ends());
+        let solved = geometry::solve_path_nodes(
+            &after.vehicle,
+            after.start,
+            after.start_steer(),
+            &after.steps(),
+            &after.trails,
+            &after.node_ends(),
+        );
+        assert_eq!(ends, solved.1);
+        let cut = geometry::cut_from(&ends, 2);
+        assert!(cut.is_some());
+        let path = geometry::walked_path(after.start, &walked);
+        let want = |cut| {
+            geometry::bounded_wires_from(
+                &after.vehicle,
+                crate::drive::DEFAULT_FRAME_EVERY,
+                1.0 / after.meters_per_unit,
+                &path,
+                e.reach,
+                &[],
+                after.initial_poses().as_deref(),
+                cut,
+            )
+        };
+        assert_eq!(
+            format!("{:?}", &preview[..want(cut).len()]),
+            format!("{:?}", want(cut))
+        );
+        assert_ne!(
+            format!("{:?}", &preview[..want(None).len()]),
+            format!("{:?}", want(None))
+        );
     }
 
     #[test]

@@ -255,6 +255,27 @@ pub fn walked_path(start: Pose, walked: &[Walked]) -> Path {
     Path { start, segments }
 }
 
+/// Por cada paso de `walked` (de `walk`) de índice `nodes` (los clics del
+/// usuario, `Trajectory::node_ends`), el recorrido (m) desde el inicio hasta
+/// donde termina; `None` si ese paso no se conduce. Es lo que da
+/// `solve_path_nodes` con los mismos pasos, sin resolverlos otra vez.
+pub fn walked_ends(walked: &[Walked], nodes: &[usize]) -> Vec<Option<f64>> {
+    let mut ends = Vec::with_capacity(walked.len());
+    let mut travel = 0.0;
+    for w in walked {
+        let Some(more) = segments_of(w.solved.clone()) else {
+            ends.push(None);
+            continue;
+        };
+        travel += more.iter().map(length).sum::<f64>();
+        ends.push(Some(travel));
+    }
+    nodes
+        .iter()
+        .map(|&i| ends.get(i).copied().flatten())
+        .collect()
+}
+
 /// `walk`, que termina en el primer paso cuyos tramos cumplen `stop`, sin
 /// seguir desde él: así un tramo de kilómetros no se arrastra entero para
 /// saber la dirección con que parte el siguiente.
@@ -1329,7 +1350,12 @@ fn front_axle(vehicle: &Vehicle, frame: &Frame) -> (f64, f64) {
 
 /// Vista en planta en la postura de `frame`, en unidades del dibujo.
 fn vehicle_wires(plan: &PlanView, frame: &Frame, scale: f64) -> Vec<PreviewWire> {
-    plan.at_frame(frame)
+    plan_wires(plan.at_frame(frame), scale)
+}
+
+/// Las líneas `paths` de una planta, en unidades del dibujo.
+fn plan_wires(paths: Vec<PlanPath>, scale: f64) -> Vec<PreviewWire> {
+    paths
         .into_iter()
         .map(|path| {
             let mut points: Vec<[f64; 3]> = path
@@ -1355,11 +1381,13 @@ pub fn path_wires_with_clicks(
     path: &Path,
     click_ends: &[f64],
 ) -> Vec<PreviewWire> {
-    path_wires_from(vehicle, frame_every, scale, path, click_ends, None)
+    path_wires_from(vehicle, frame_every, scale, path, click_ends, None, None)
 }
 
 /// `path_wires_with_clicks`, con el vehículo partiendo en las posturas
-/// `initial` en vez de alineado.
+/// `initial` en vez de alineado, y desenganchado a `cut` m del inicio de
+/// `path`, como al dibujarlo (`Parts`): hasta ahí el vehículo entero, sus
+/// unidades remolcadas estacionadas ahí una vez y desde ahí el tractor solo.
 pub fn path_wires_from(
     vehicle: &Vehicle,
     frame_every: f64,
@@ -1367,12 +1395,16 @@ pub fn path_wires_from(
     path: &Path,
     click_ends: &[f64],
     initial: Option<&[UnitPose]>,
+    cut: Option<f64>,
 ) -> Vec<PreviewWire> {
-    let frames = simulate_start(vehicle, path, STEP, initial);
-    let Some(last) = frames.last() else {
+    let parts = Parts::of(vehicle, path, initial, cut);
+    // El vehículo que termina el recorrido (el tractor, si va desenganchado)
+    // y su última postura.
+    let Some((ends_with, last)) = parts.last() else {
         return Vec::new();
     };
-    let sw = sweep::preview(vehicle, &frames, frame_every);
+    let frames = parts.frames();
+    let sw = parts.sweep(sweep::preview, frame_every);
     let line = |points: &[(f64, f64)], color| PreviewWire::Polyline {
         points: points
             .iter()
@@ -1396,19 +1428,29 @@ pub fn path_wires_from(
             .collect();
         wires.push(line(&stretch, Some(LIMIT_COLOR)));
     }
-    let plan = PlanView::new(vehicle);
-    // Silueta en el punto inicial (s = 0)
-    if let Some(first) = frames.first() {
-        wires.extend(vehicle_wires(&plan, first, scale));
-    }
-    // Siluetas en cada clic ya confirmado y en cada cúspide
-    for s in with_cusps(click_ends, path) {
-        if let Some(k) = nearest_frame(&frames, s) {
-            wires.extend(vehicle_wires(&plan, &frames[k], scale));
+    if parts.is_coupled() {
+        let plan = PlanView::new(vehicle);
+        // Silueta en el punto inicial (s = 0)
+        if let Some(first) = frames.first() {
+            wires.extend(vehicle_wires(&plan, first, scale));
+        }
+        // Siluetas en cada clic ya confirmado y en cada cúspide
+        for s in with_cusps(click_ends, path) {
+            if let Some(k) = nearest_frame(&frames, s) {
+                wires.extend(vehicle_wires(&plan, &frames[k], scale));
+            }
+        }
+    } else {
+        // Desenganchado, las plantas del dibujo: el vehículo entero en el
+        // inicio y en los clics y cúspides antes del punto, el conjunto
+        // estacionado en él y el tractor solo en los de después.
+        for plan in parts.plans(&with_cusps(click_ends, path), usize::MAX, &[]) {
+            wires.extend(plan_wires(plan.paths, scale));
         }
     }
-    // Silueta activa en la posición del cursor (fin provisional)
-    wires.extend(vehicle_wires(&plan, last, scale));
+    // Silueta activa en la posición del cursor (fin provisional), la del
+    // vehículo que termina el recorrido
+    wires.extend(vehicle_wires(&PlanView::new(ends_with), last, scale));
     wires
 }
 
@@ -1563,11 +1605,22 @@ pub fn bounded_wires_with_clicks(
     reach: f64,
     click_ends: &[f64],
 ) -> Vec<PreviewWire> {
-    bounded_wires_from(vehicle, frame_every, scale, path, reach, click_ends, None)
+    bounded_wires_from(
+        vehicle,
+        frame_every,
+        scale,
+        path,
+        reach,
+        click_ends,
+        None,
+        None,
+    )
 }
 
 /// `bounded_wires_with_clicks`, con el vehículo partiendo en las posturas
-/// `initial` en vez de alineado.
+/// `initial` en vez de alineado, y desenganchado a `cut` m del inicio de
+/// `path` (`path_wires_from`).
+#[allow(clippy::too_many_arguments)]
 pub fn bounded_wires_from(
     vehicle: &Vehicle,
     frame_every: f64,
@@ -1576,16 +1629,19 @@ pub fn bounded_wires_from(
     reach: f64,
     click_ends: &[f64],
     initial: Option<&[UnitPose]>,
+    cut: Option<f64>,
 ) -> Vec<PreviewWire> {
     let travel: f64 = path.segments.iter().map(length).sum();
     if travel <= reach {
-        return path_wires_from(vehicle, frame_every, scale, path, click_ends, initial);
+        return path_wires_from(vehicle, frame_every, scale, path, click_ends, initial, cut);
     }
     let near = Path {
         start: path.start,
         segments: truncated(&path.segments, reach),
     };
-    let mut wires = path_wires_from(vehicle, frame_every, scale, &near, click_ends, initial);
+    // El corte se mide desde el mismo inicio: más allá de lo que se simula,
+    // todo lo simulado va enganchado.
+    let mut wires = path_wires_from(vehicle, frame_every, scale, &near, click_ends, initial, cut);
     let axis = sample(path, travel / PREVIEW_AXIS_POINTS);
     wires.push(PreviewWire::new(
         axis.iter()
