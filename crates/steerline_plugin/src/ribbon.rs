@@ -695,6 +695,7 @@ mod tests {
                     "创建\n车辆",
                     "車両を\n作成",
                     "차량\n만들기",
+                    "Criar\nveículo",
                 ],
             ),
             // Un ítem de menú, en una sola línea.
@@ -709,6 +710,7 @@ mod tests {
                     "删除轨迹段",
                     "区間を削除",
                     "구간 삭제",
+                    "Remover trecho",
                 ],
             ),
             (
@@ -722,12 +724,14 @@ mod tests {
                     "更换\n车辆",
                     "車両を\n変更",
                     "차량\n변경",
+                    "Trocar\nveículo",
                 ],
             ),
             (
                 "STLN DRIVE",
                 [
                     "Conducir", "Drive", "Conduire", "Fahren", "Conduci", "驾驶", "走行", "주행",
+                    "Conduzir",
                 ],
             ),
             (
@@ -741,6 +745,7 @@ mod tests {
                     "三维视图",
                     "3D ビュー",
                     "3D 보기",
+                    "Vista 3D",
                 ],
             ),
             (
@@ -754,6 +759,7 @@ mod tests {
                     "设置",
                     "設定",
                     "설정",
+                    "Configurações",
                 ],
             ),
             (
@@ -767,6 +773,7 @@ mod tests {
                     "命令",
                     "コマンド",
                     "명령",
+                    "Comandos",
                 ],
             ),
         ];

@@ -136,8 +136,8 @@ fn the_vehicle_prompt_example_is_the_library_file_it_names() {
 }
 
 /// The names the prompt shows for its example, in English, French, German,
-/// Italian, simplified Chinese, Japanese and Korean and in that order, are the
-/// ones their catalogues have.
+/// Italian, simplified Chinese, Japanese, Korean and Brazilian Portuguese and
+/// in that order, are the ones their catalogues have.
 #[test]
 fn the_vehicle_prompt_names_are_the_catalogues() {
     let prompt = fs::read_to_string(repo_root().join(VEHICLE_PROMPT)).unwrap();
@@ -147,7 +147,7 @@ fn the_vehicle_prompt_names_are_the_catalogues() {
         shown.push(lines.next().unwrap());
     }
     let tags = [
-        "en-US", "fr-FR", "de-DE", "it-IT", "zh-CN", "ja-JP", "ko-KR",
+        "en-US", "fr-FR", "de-DE", "it-IT", "zh-CN", "ja-JP", "ko-KR", "pt-BR",
     ];
     assert_eq!(shown.len(), tags.len(), "{shown:?}");
     let key = shown[0].split(" = ").next().unwrap();
