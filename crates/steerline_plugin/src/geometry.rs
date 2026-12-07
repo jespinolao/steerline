@@ -1,5 +1,7 @@
 //! La geometría de una trayectoria a partir de sus clics: el recorrido, la
 //! huella, lo que se dibuja de ella y su vista previa.
+use std::borrow::Cow;
+
 use ocs_plugin_api::host::PreviewWire;
 use steerline_engine::free::{solve_curve, FreeSteer, Reverse, Steering};
 use steerline_engine::kinematics::{simulate, simulate_from, units_at_from, Frame, UnitPose};
@@ -171,6 +173,27 @@ fn segments_of(solved: Solved) -> Option<Vec<Segment>> {
     }
 }
 
+/// Los tramos de `solved`, sin copiarlos (`segments_of`).
+fn solved_segments(solved: &Solved) -> Option<&[Segment]> {
+    match solved {
+        Solved::Segments(s) | Solved::Clamped { segments: s, .. } => Some(s.as_slice()),
+        Solved::Rejected(_) => None,
+    }
+}
+
+/// Por cada paso, con sus tramos (`solved_segments`), el recorrido (m) desde
+/// el inicio hasta donde terminan; `None` el que no se conduce.
+fn running_ends<'a>(steps: impl IntoIterator<Item = Option<&'a [Segment]>>) -> Vec<Option<f64>> {
+    let mut travel = 0.0;
+    steps
+        .into_iter()
+        .map(|segments| {
+            travel += segments?.iter().map(length).sum::<f64>();
+            Some(travel)
+        })
+        .collect()
+}
+
 /// El tramo de un clic Libre sin arrastre `step` (un `Steering::Waypoint`)
 /// que parte de `at` con la dirección `steer`, resuelto de nuevo cuando el
 /// clic siguiente `next` también lo es: llega a su punto con la tangente del
@@ -260,16 +283,7 @@ pub fn walked_path(start: Pose, walked: &[Walked]) -> Path {
 /// donde termina; `None` si ese paso no se conduce. Es lo que da
 /// `solve_path_nodes` con los mismos pasos, sin resolverlos otra vez.
 pub fn walked_ends(walked: &[Walked], nodes: &[usize]) -> Vec<Option<f64>> {
-    let mut ends = Vec::with_capacity(walked.len());
-    let mut travel = 0.0;
-    for w in walked {
-        let Some(more) = segments_of(w.solved.clone()) else {
-            ends.push(None);
-            continue;
-        };
-        travel += more.iter().map(length).sum::<f64>();
-        ends.push(Some(travel));
-    }
+    let ends = running_ends(walked.iter().map(|w| solved_segments(&w.solved)));
     nodes
         .iter()
         .map(|&i| ends.get(i).copied().flatten())
@@ -465,18 +479,13 @@ fn solve_path_ends(
     steps: &[Step],
     trails: &[Vec<Click>],
 ) -> (Path, Vec<Option<f64>>) {
-    let mut segments = Vec::new();
-    let mut ends = Vec::new();
-    let mut travel = 0.0;
-    for w in walk(vehicle, start, start_steer, steps, trails) {
-        let Some(more) = segments_of(w.solved) else {
-            ends.push(None);
-            continue;
-        };
-        travel += more.iter().map(length).sum::<f64>();
-        ends.push(Some(travel));
-        segments.extend(more);
-    }
+    let walked = walk(vehicle, start, start_steer, steps, trails);
+    let ends = running_ends(walked.iter().map(|w| solved_segments(&w.solved)));
+    let segments = walked
+        .into_iter()
+        .filter_map(|w| segments_of(w.solved))
+        .flatten()
+        .collect();
     (Path { start, segments }, ends)
 }
 
@@ -807,7 +816,8 @@ pub struct PositionedPlan {
     /// modelo 3D.
     pub interval: bool,
     /// Si es la planta del conjunto estacionado en el punto de desenganche:
-    /// hay una sola por trayectoria desenganchada, y siempre lleva modelo 3D.
+    /// hay a lo más una por trayectoria desenganchada, y siempre lleva modelo
+    /// 3D.
     pub parked: bool,
 }
 
@@ -931,9 +941,9 @@ impl<'a> Parts<'a> {
     /// `vehicle` por `path`, partiendo de las posturas `initial` (o
     /// alineado), y desenganchado a `cut` m del inicio. Va enganchado sin
     /// corte, con un corte más allá del final, con un vehículo rígido o si no
-    /// se simula hasta el corte. En el comienzo (`cut` 0) el vehículo entero
-    /// tiene una sola postura, la de partida; el tractor parte de su postura
-    /// en el corte.
+    /// se simula hasta el corte o desde él. En el comienzo (`cut` 0) el
+    /// vehículo entero tiene una sola postura, la de partida; el tractor parte
+    /// de su postura en el corte.
     fn of(
         vehicle: &'a Vehicle,
         path: &Path,
@@ -954,14 +964,20 @@ impl<'a> Parts<'a> {
             let at_cut = before.last().map(|last| (last.s, last.units[..1].to_vec()));
             if let Some((from, lead)) = at_cut {
                 let mut after = simulate_from(&tractor, &rest, STEP, &lead);
-                for frame in &mut after {
-                    frame.s += from;
+                // El tractor tiene la unidad delantera del conjunto, así que
+                // sigue donde este siguió. Si no diera posturas, el conjunto
+                // entero hasta el final (abajo), el lado seguro.
+                debug_assert!(!after.is_empty());
+                if !after.is_empty() {
+                    for frame in &mut after {
+                        frame.s += from;
+                    }
+                    return Parts {
+                        vehicle,
+                        before,
+                        after: Some((tractor, after)),
+                    };
                 }
-                return Parts {
-                    vehicle,
-                    before,
-                    after: Some((tractor, after)),
-                };
             }
         }
         Parts {
@@ -977,10 +993,13 @@ impl<'a> Parts<'a> {
     }
 
     /// Todas las posturas, en orden: las del vehículo entero y después las
-    /// del tractor, que repite la del corte con una sola unidad.
-    fn frames(&self) -> Vec<Frame> {
-        let after = self.after.iter().flat_map(|(_, frames)| frames);
-        self.before.iter().chain(after).cloned().collect()
+    /// del tractor, que repite la del corte con una sola unidad. Enganchado,
+    /// sin copiarlas.
+    fn frames(&self) -> Cow<'_, [Frame]> {
+        match &self.after {
+            None => Cow::Borrowed(self.before.as_slice()),
+            Some((_, after)) => Cow::Owned(self.before.iter().chain(after).cloned().collect()),
+        }
     }
 
     /// El vehículo que termina el recorrido, el tractor si va desenganchado,
@@ -1084,7 +1103,7 @@ impl Geometry {
         let click_ends: Vec<f64> = node_ends.into_iter().flatten().collect();
         let initial = t.initial_poses();
         let parts = Parts::of(&t.vehicle, &path, initial.as_deref(), cut);
-        let frames = parts.frames();
+        let frames = parts.frames().into_owned();
         let sweep = parts.sweep(sweep::sweep, crate::drive::DEFAULT_FRAME_EVERY);
         let limit_ranges: Vec<(f64, f64)> = sweep
             .over_articulation
@@ -1148,7 +1167,9 @@ impl Simulation {
     /// las deja ahí la trayectoria dibujada. Desenganchada, como el dibujo
     /// (`Parts`): el tramo que contiene el punto (`host_stretch`) se parte en
     /// él, donde las unidades remolcadas quedan estacionadas; los tramos
-    /// anteriores van enganchados y los siguientes, con el tractor solo.
+    /// anteriores van enganchados y los siguientes, con el tractor solo. Si la
+    /// simulación no llega al punto (un último clic no alcanzado), va
+    /// enganchada entera.
     #[cfg(test)]
     pub fn of(t: &Trajectory, settings: &FreeSteer) -> Result<Simulation, String> {
         Simulation::with_silhouettes_every(t, settings, 0.0)
@@ -1185,11 +1206,7 @@ impl Simulation {
         // y el tramo simulado que lo contiene.
         let tractor = vehicle.without_trailers();
         let ends: Vec<Option<f64>> = steps.iter().map(|s| s.s_end).collect();
-        let split = t
-            .uncoupled_at
-            .filter(|_| tractor.is_some())
-            .and_then(|node| cut_from(&ends, node))
-            .map(|cut| (cut, host_stretch(&restarts, cut)));
+        let split = cut_of(t, &ends).map(|cut| (cut, host_stretch(&restarts, cut)));
         let stretches = simulated
             .stretches
             .iter()
@@ -1248,7 +1265,8 @@ impl Simulation {
 /// inicio de lo dibujado, con `restarts` donde vuelve a partir cada tramo
 /// después del primero (en m de lo dibujado): el último que parte en el corte
 /// o antes. Un corte en el final de un clic no alcanzado cae en el tramo que
-/// vuelve a partir ahí.
+/// vuelve a partir ahí. Si la simulación no llega al punto (un último clic no
+/// alcanzado), ese tramo no existe y la simulación va enganchada entera.
 fn host_stretch(restarts: &[f64], cut: f64) -> usize {
     restarts
         .iter()
@@ -1403,6 +1421,7 @@ pub fn path_wires_from(
     let Some((ends_with, last)) = parts.last() else {
         return Vec::new();
     };
+    let end_plan = PlanView::new(ends_with);
     let frames = parts.frames();
     let sw = parts.sweep(sweep::preview, frame_every);
     let line = |points: &[(f64, f64)], color| PreviewWire::Polyline {
@@ -1429,15 +1448,15 @@ pub fn path_wires_from(
         wires.push(line(&stretch, Some(LIMIT_COLOR)));
     }
     if parts.is_coupled() {
-        let plan = PlanView::new(vehicle);
+        // Enganchado, el vehículo que termina el recorrido es `vehicle`.
         // Silueta en el punto inicial (s = 0)
         if let Some(first) = frames.first() {
-            wires.extend(vehicle_wires(&plan, first, scale));
+            wires.extend(vehicle_wires(&end_plan, first, scale));
         }
         // Siluetas en cada clic ya confirmado y en cada cúspide
         for s in with_cusps(click_ends, path) {
             if let Some(k) = nearest_frame(&frames, s) {
-                wires.extend(vehicle_wires(&plan, &frames[k], scale));
+                wires.extend(vehicle_wires(&end_plan, &frames[k], scale));
             }
         }
     } else {
@@ -1450,7 +1469,7 @@ pub fn path_wires_from(
     }
     // Silueta activa en la posición del cursor (fin provisional), la del
     // vehículo que termina el recorrido
-    wires.extend(vehicle_wires(&PlanView::new(ends_with), last, scale));
+    wires.extend(vehicle_wires(&end_plan, last, scale));
     wires
 }
 
@@ -1516,7 +1535,11 @@ pub fn truncated(segments: &[Segment], reach: f64) -> Vec<Segment> {
 
 /// Los primeros `s` metros de `path` y el resto, que parte donde terminan
 /// aquellos. Un giro detenido (`Pivot`) justo en `s` va al resto; el tramo
-/// que cruza `s` se parte en dos.
+/// que cruza `s` se parte en dos. Solo corre con un vehículo con remolques
+/// (`Parts::of`), cuya unidad 0 no admite contrafase, dirección solo trasera,
+/// deslizamiento ni bastidor articulado (`RearSteering::validate` los reserva
+/// a un solo cuerpo): sus tramos en marcha atrás llevan `rear_ratio` 0 y
+/// ningún `frame`.
 fn split_at(path: &Path, s: f64) -> (Path, Path) {
     let mut first = Vec::new();
     let mut rest = Vec::new();
@@ -3031,6 +3054,161 @@ mod tests {
                 "{k}"
             );
         }
+    }
+
+    /// Desenganchada en el final de su último clic: las mismas plantas que
+    /// enganchada, la última del conjunto estacionado, y la misma huella.
+    #[test]
+    fn uncoupling_at_the_last_click_parks_the_whole_combination_at_the_end() {
+        let steps = vec![arc_to(30.0, 0.0), arc_to(50.0, 20.0)];
+        let coupled = Geometry::of(&uncoupled("aashto-wb-19", steps.clone(), None));
+        let g = Geometry::of(&uncoupled("aashto-wb-19", steps, Some(2)));
+        assert_eq!(g.frame_s(), coupled.frame_s());
+        let last = g.plans.last().unwrap();
+        assert!(last.parked && last.units.len() == 2);
+        assert_eq!(g.plans.iter().filter(|p| p.parked).count(), 1);
+        let (a, b) = (area(&g.sweep.body), area(&coupled.sweep.body));
+        assert!((a - b).abs() <= 1e-6 * b.abs(), "{a} / {b}");
+    }
+
+    /// La vista previa desenganchada dibuja una vez el conjunto estacionado
+    /// en el punto, y su silueta activa es la del tractor solo.
+    #[test]
+    fn an_uncoupled_preview_draws_the_parked_combination_once_and_ends_with_the_tractor() {
+        let steps = vec![arc_to(30.0, 0.0), arc_to(50.0, 20.0)];
+        let t = uncoupled("aashto-wb-19", steps, Some(1));
+        let (path, ends) = solve_path_clicks(&t.vehicle, t.start, &t.steps());
+        let cut = cut_at(&t).unwrap();
+        let wires = path_wires_from(&t.vehicle, 5.0, 1.0, &path, &ends, None, Some(cut));
+        let parts = Parts::of(&t.vehicle, &path, None, Some(cut));
+        let at_cut = parts.before.last().unwrap();
+        assert!((at_cut.s - cut).abs() < 1e-6);
+        let parked = vehicle_wires(&PlanView::new(&t.vehicle), at_cut, 1.0);
+        let parked_text = format!("{parked:?}");
+        let times = wires
+            .windows(parked.len())
+            .filter(|w| format!("{w:?}") == parked_text)
+            .count();
+        assert_eq!(times, 1);
+        let (tractor, last) = parts.last().unwrap();
+        assert_eq!(tractor.units.len(), 1);
+        let active = vehicle_wires(&PlanView::new(tractor), last, 1.0);
+        assert_eq!(
+            format!("{:?}", &wires[wires.len() - active.len()..]),
+            format!("{active:?}")
+        );
+    }
+
+    /// Un WB-19 cuyo segundo clic gira el volante detenido (`Waypoint`), que
+    /// Simular no alcanza, y dos clics más en recto, que sí alcanza.
+    fn missing_its_second_click() -> Vec<(Click, Steering)> {
+        let mut steps = vec![
+            arc_to(20.0, 0.0),
+            (
+                Click { x: 40.0, y: 12.0 },
+                Steering::Waypoint { radius: None },
+            ),
+        ];
+        let start = pose(0.0, 0.0, 0.0);
+        let path = solve_path(&library("aashto-wb-19"), start, &steps);
+        let end = end_pose(start, &path.segments);
+        let (sin, cos) = end.heading.sin_cos();
+        let ahead = |d: f64| arc_to(end.x + d * cos, end.y + d * sin);
+        steps.extend([ahead(20.0), ahead(40.0)]);
+        steps
+    }
+
+    /// Simulada con un clic no alcanzado en medio, el tramo que contiene el
+    /// punto se parte en él: en el final del clic no alcanzado (el tramo que
+    /// vuelve a partir ahí), en un clic posterior (a sus metros desde que
+    /// vuelve a partir) y antes del no alcanzado (los tramos siguientes, el
+    /// tractor solo).
+    #[test]
+    fn an_uncoupled_simulation_with_a_missed_click_splits_the_stretch_that_holds_the_point() {
+        let steps = missing_its_second_click();
+        let settings = FreeSteer::default();
+        let coupled = uncoupled("aashto-wb-19", steps.clone(), None);
+        let (_, drawn) = drawn_steps(
+            &coupled.vehicle,
+            coupled.start,
+            coupled.start_steer(),
+            &coupled.steps(),
+            &coupled.trails,
+            &coupled.node_ends(),
+        );
+        let whole = Simulation::of(&coupled, &settings).unwrap();
+        assert_eq!(whole.simulated.missed, vec![1]);
+        assert_eq!(whole.stretches.len(), 2);
+        let restarts: Vec<f64> = whole
+            .simulated
+            .missed
+            .iter()
+            .map(|&i| drawn[i].s_end.unwrap())
+            .collect();
+        for k in [1, 2, 3] {
+            let cut = drawn[k - 1].s_end.unwrap();
+            let host = host_stretch(&restarts, cut);
+            let from = host.checked_sub(1).map_or(0.0, |j| restarts[j]);
+            let u = Simulation::of(
+                &uncoupled("aashto-wb-19", steps.clone(), Some(k)),
+                &settings,
+            )
+            .unwrap();
+            assert_eq!(u.stretches.len(), 2, "{k}");
+            let parked: Vec<(usize, f64, usize)> = u
+                .stretches
+                .iter()
+                .enumerate()
+                .flat_map(|(i, s)| {
+                    s.plans
+                        .iter()
+                        .filter(|p| p.parked)
+                        .map(move |p| (i, p.s, p.units.len()))
+                })
+                .collect();
+            assert_eq!(parked.len(), 1, "{k}: {parked:?}");
+            let (stretch, at, units) = parked[0];
+            assert_eq!((stretch, units), (host, 2), "{k}");
+            assert!(
+                (at - (cut - from)).abs() < 1e-6,
+                "{k}: {at} / {}",
+                cut - from
+            );
+            // Antes del punto, el conjunto; después, el tractor solo.
+            for (i, s) in u.stretches.iter().enumerate() {
+                for p in s.plans.iter().filter(|p| !p.parked) {
+                    let with_trailer = i < host || (i == host && p.s < at);
+                    let want = if with_trailer { 2 } else { 1 };
+                    assert_eq!(p.units.len(), want, "{k}: tramo {i}, s = {}", p.s);
+                }
+            }
+            match k {
+                // En el final del clic no alcanzado: el corte cae en el
+                // reinicio, al comienzo del tramo que vuelve a partir ahí.
+                2 => assert!(host == 1 && cut == restarts[0] && at.abs() < 1e-9),
+                // En un clic posterior: el tramo parte después del inicio.
+                3 => assert!(host == 1 && from > 0.0 && at > 1.0),
+                // Antes del no alcanzado: el tramo siguiente, el tractor solo.
+                _ => assert_eq!(host, 0),
+            }
+        }
+    }
+
+    /// Con el punto en el final del último clic y ese clic no alcanzado, la
+    /// simulación no llega al punto: va enganchada entera, sin conjunto
+    /// estacionado. El dibujo sí lo estaciona.
+    #[test]
+    fn an_uncoupled_simulation_that_misses_its_last_click_stays_coupled() {
+        let mut steps = missing_its_second_click();
+        steps.truncate(2);
+        let t = uncoupled("aashto-wb-19", steps, Some(2));
+        let sim = Simulation::of(&t, &FreeSteer::default()).unwrap();
+        assert_eq!(sim.simulated.missed, vec![1]);
+        let plans: Vec<&PositionedPlan> = sim.stretches.iter().flat_map(|s| &s.plans).collect();
+        assert!(!plans.is_empty());
+        assert!(plans.iter().all(|p| !p.parked && p.units.len() == 2));
+        let g = Geometry::of(&t);
+        assert_eq!(g.plans.iter().filter(|p| p.parked).count(), 1);
     }
 
     /// Al resolver de nuevo una trayectoria (`walk`, como en Editar, Quitar,

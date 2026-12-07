@@ -387,7 +387,8 @@ pub fn preview(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
 
 /// Huella de un recorrido partido en una postura: `before` es la del vehículo
 /// completo hasta el corte y `after` la de sus primeras unidades desde el
-/// corte, con sus `s` ya desplazadas al recorrido entero. El contorno es la
+/// corte, con sus `s` ya desplazadas al recorrido entero; las dos, del mismo
+/// tipo (`sweep` o `preview`). El contorno es la
 /// unión de los dos (vacío si los dos lo están, como en `preview`). Las
 /// envolventes `body_left` y `body_right` son las de `before`; las de `after`
 /// pasan a `later_sides`, como un tramo más. De cada rueda, la traza de
@@ -400,6 +401,9 @@ pub fn joined(before: &Sweep, after: &Sweep) -> Sweep {
     if *after == Sweep::default() {
         return before.clone();
     }
+    // Las trazas de `after` son las de las primeras unidades de `before`: una
+    // de más se perdería.
+    debug_assert!(after.wheels.len() <= before.wheels.len());
     let rings: Vec<Vec<[f64; 2]>> = before
         .body
         .iter()
