@@ -3213,25 +3213,23 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// 184 veces en los 32 vehículos con cascos de regiones que había antes
-    /// del C2R1, el T3S2S2 y el T3S2S1S2 del DG-2018. El tope deja lugar
-    /// para fichas nuevas, no para que corra en cada celda (hay miles).
+    /// @@CUTS@@ veces en los 41 vehículos con cascos de regiones. El tope deja
+    /// lugar para fichas nuevas, no para que corra en cada celda (hay miles).
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 35);
+        assert_eq!(vehicles.len(), 41);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();
         }
         let cuts = EXACT.with(|e| *e.borrow());
-        eprintln!("cortes exactos en los 35 vehículos pesados: {cuts}");
+        eprintln!("cortes exactos en los 41 vehículos pesados: {cuts}");
         assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
     }
 
-    /// Los modelos de los 35 vehículos con cascos de regiones se arman en
-    /// menos de 1 s (los 32 de antes del C2R1, el T3S2S2 y el T3S2S1S2, unos
-    /// 0,8 s con la máquina ocupada).
+    /// Los modelos de los 41 vehículos con cascos de regiones se arman en
+    /// menos de 1 s (@@SECS@@ con la máquina ocupada).
     #[test]
     #[ignore = "tiempo: correr en release con --ignored"]
     fn heavy_models_build_fast() {
@@ -3244,7 +3242,7 @@ mod tests {
             }
             best = best.min(t.elapsed());
         }
-        eprintln!("modelos de los 35 vehículos pesados: {best:?}");
+        eprintln!("modelos de los 41 vehículos pesados: {best:?}");
         assert!(best < std::time::Duration::from_secs(1), "{best:?}");
     }
 

@@ -1,0 +1,92 @@
+# Bitrén de 7 ejes BT7 19,80 m (DNIT): el Bitrem de 7 eixos, vehículo de
+# proyecto BT7 del Manual de projeto geométrico de travessias urbanas del DNIT
+# (IPR 740, 2010), Tabela 25 y Figuras 53 y 54: tracto de tres ejes con dos
+# semirremolques de dos, unidos por dos quintas ruedas, una combinación
+# homologada por la Portaria nº 86/2006 del DENATRAN. Radios publicados: rueda
+# delantera exterior 13,74 m y RED 12,50 m (centro del eje delantero); interior
+# 6,75 m en el giro de 180°, que el modelo no alcanza con ningún ángulo que
+# respete la rueda publicada. El voladizo trasero del tracto (1,35 m) y el
+# frente y la cola del primer semirremolque y el frente del segundo son
+# supuestos. El alto es el máximo legal que da el manual, en las tres unidades.
+id = "br-dnit-bt7"
+name = "Bitrén de 7 ejes BT7 19,80 m (DNIT)"
+class = "Bitrem de 7 eixos (BT7)"
+# atan(4.1525 / (sqrt(13.74² - 4.1525²) - 1.245)) = 19.308°
+max_steer = 0.336984996132
+silueta = "semirremolque"
+
+[[units]]
+length = 6.9975
+width = 2.490
+height = { metres = 4.40, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 175: el alto máximo legal de los vehículos, 4,40 m, «incluída a carga»; la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El manual no da el alto de sus vehículos de proyecto: solo el máximo legal, 4,40 m con la carga (p. 175). Se toma ese máximo, del lado seguro, en las cajas y también en el tracto, cuya cabina, con su deflector de techo, puede acercarse a él." }
+front_overhang = 1.495
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.3625
+
+[units.steer_axle]
+position = 1.495
+track = 2.190
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.6475
+track = 2.190
+tyre_width = 0.30
+
+[[units]]
+length = 9.415
+width = 2.600
+height = { metres = 4.40, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 175: el alto máximo legal de los vehículos, 4,40 m, «incluída a carga»; la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El máximo legal del manual, 4,40 m con la carga (p. 175), aplicado a la caja del primer semirremolque." }
+front_overhang = 1.300
+rear_overhang = 1.125
+corner_chamfer = 0.0
+towed_from_hitch = 6.990
+hitch_from_rear_axle = 0.625
+
+[units.rear_axle]
+position = 8.290
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 8.200
+width = 2.600
+height = { metres = 4.40, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 175: el alto máximo legal de los vehículos, 4,40 m, «incluída a carga»; la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El máximo legal del manual, 4,40 m con la carga (p. 175), aplicado a la caja del segundo semirremolque." }
+front_overhang = 1.300
+rear_overhang = 2.300
+corner_chamfer = 0.0
+towed_from_hitch = 4.600
+
+[units.rear_axle]
+position = 5.900
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Bitrem de 7 eixos (BT7)»: «Largura total» 2,6 y «Comprimento total» 19,8; Figura 53, p. 193, rotulada «Bitrem de 7 Eixos - 19,80 m»: planta acotada, de adelante hacia atrás, con «1,495» (del frente al eje delantero), «4,1525» (del eje delantero al centro del tándem del tracto), «0,3625» (el primer pivote, por delante de ese centro), «6,990» (del primer pivote al centro del tándem del primer semirremolque), «0,625» (el segundo enganche, por detrás de ese centro, sobre su último eje), «4,600» (del segundo pivote al centro del tándem del segundo semirremolque) y «2,300» (de ese centro a la cola); largo «19,80», ancho «2,60», tracto «2,49»; 5.1.5 «Veículos-tipo», pp. 177 y 178: «cavalo mecânico com 3 eixos, tracionando, por meio de duas articulações, 2 semi-reboques de 2 eixos»; 5.1.1, p. 171: las CVC siguen «as composições e dimensões homologadas pela Portaria nº 86 do DENATRAN, de 20 de dezembro de 2006»; MINVU, Manual de Vialidad Urbana REDEVU (edición 2009), lámina 2.02.402G, p. 35 (del frente del semirremolque al pivote 1,30 m); AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018), Figura 2-23 «Minimum Turning Path for Interstate Semitrailer (WB-62 [WB-19]) Design Vehicle», p. 2-76 (cota de 1,35 m [4,4 ft] junto al tándem del tracto)"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, y cada unidad lleva el ancho que le acota la figura; las posiciones de los enganches se midieron a escala sobre ella. (1) Tracto: voladizo delantero 1,495 m, distancia entre ejes 4,1525 m, hasta el centro de su tándem, y el primer pivote 0,3625 m por delante de ese centro (desplazamiento −0,3625 m). La figura no acota cuánto sobresale el bastidor del tracto detrás de su tándem: se supone 1,35 m desde su centro, la cota que la figura del WB-62 de AASHTO 2018 rotula junto al tándem del tracto, el mismo supuesto de los tractos de la biblioteca; largo 1,495 + 4,1525 + 1,35 = 6,9975 m. (2) Primer semirremolque: 6,99 m del primer pivote al centro de su tándem y el segundo enganche 0,625 m detrás de ese centro, sobre su último eje, así que sus ejes quedan a 2 × 0,625 = 1,25 m. La figura no acota su frente ni su cola. Se supone el frente 1,30 m por delante del pivote, el del semirremolque de la lámina G de REDEVU, la referencia más ancha de la región (un frente más largo solo ensancha la huella), y la cola 0,50 m detrás de su último eje, para que la unidad contenga su rueda: voladizo trasero 0,625 + 0,50 = 1,125 m desde el centro del tándem y largo 1,30 + 6,99 + 1,125 = 9,415 m; esa cola queda bajo el frente del segundo semirremolque. (3) Segundo semirremolque: frente 1,30 m por delante del segundo enganche (el mismo supuesto), 4,60 m de él al centro de su tándem y cola de 2,30 m desde ese centro; largo 1,30 + 4,60 + 2,30 = 8,20 m. La figura no acota la separación de los ejes del tándem del tracto ni la del tándem del segundo semirremolque: la vista lateral los dibuja a 1,25 m, como los del primero. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 1,495 + 4,1525 − 0,3625 + 6,99 + 0,625 + 4,60 + 2,30 = 19,80 m"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Figura 53, p. 193: anchos de «2,49» (tracto) y «2,60» (semirremolques); la figura no acota las vías ni los neumáticos; «RED=12,50m» y «Raio mín. ext = 13,74 m»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda va en el costado de la carrocería de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,49 − 0,30 = 2,190 m en el tracto y 2,60 − 0,30 = 2,300 m en los semirremolques. Así las trazas de las ruedas quedan iguales o por fuera de las reales. En la rueda delantera, R y el RED juntos pondrían el punto que traza R a √(R² − L²) − √(RED² − L²) = 1,307 m del centro del eje, por fuera del costado del tracto; con la rueda en el costado, R da el ángulo menor (ver la fuente de max_steer). Las vías de los semirremolques no se abren: ninguna apertura razonable lleva el modelo al radio interior de la figura (ver la fuente de max_steer)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Figura 53, p. 193: «RED=12,50m», «Raio mín. ext = 13,74 m» y «6,75m» (radio interior), en el giro de 180°; Figura 54, p. 194: «Remin = 13,74 m» y «Rimin = 6,75m»; Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Bitrem de 7 eixos (BT7)»: «Raio mín. da roda externa dianteira» 13,7, «Raio de giro do eixo dianteiro (RED)» 12,5 y «Raio mín. da roda interna traseira» 6,8; 5.1.6 «Gabaritos dos veículos de projeto», p. 180: «Admite-se que o centro do eixo dianteiro do veículo percorre uma curva circular de raio mínimo (RED)», y los gabaritos dibujan «a trajetória da face externa do pneu dianteiro externo»; 5.1.3, p. 174: el radio mínimo de giro es «o raio da trajetória descrita pela roda externa dianteira»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios del giro mínimo: el de la rueda delantera exterior, R = 13,74 m (la figura; la tabla lo redondea a 13,7), que sus gabaritos trazan por la cara exterior del neumático (p. 180), y el RED = 12,50 m, el del centro del eje delantero (p. 180). Cada uno da un ángulo, con L = 4,1525 m, del eje delantero al centro del tándem del tracto: el RED, δ = asen(L / RED) = 19,402°; R, con el borde exterior de la rueda delantera exterior a d = 1,245 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(4,1525 / (13,0975 − 1,245)) = 19,308°. Se toma el menor, el de R, redondeado hacia abajo: es una decisión del complemento, del lado seguro. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 12,559 m, 0,059 m por fuera del RED, nunca por dentro. Con ese ángulo, en el giro de 180°, la trayectoria interior del modelo pasa a 7,320 m, 0,570 m por fuera de los 6,75 m de la figura (la tabla los da como 6,8); su esquina delantera exterior pasa a 14,263 m, y los ángulos entre el tracto y el primer semirremolque y entre los dos semirremolques llegan a 33,6° y 30,0°. Ningún ángulo que respete la rueda publicada alcanza ese interior: con el del RED, que pondría la rueda delantera exterior a 13,681 m, por dentro de R, el giro de 180° solo bajaría a 7,239 m, y ni un giro sin fin pasaría de 7,037 m. Se mantiene el ángulo de R, el que no gira más cerrado que la rueda publicada, y la prueba admite esa diferencia (crates/steerline_engine/tests/dnit.rs): es una decisión del complemento"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Bitrem de 7 eixos (BT7)»: «Largura total» 2,6 y «Comprimento total» 19,8: la tabla da el largo y el ancho del conjunto"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 53] = [
+const BUILTIN_FILES: [(&str, &str); 62] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -376,6 +376,39 @@ const BUILTIN_FILES: [(&str, &str); 53] = [
     (
         "mx-sct-de-2970.toml",
         include_str!("../vehicles/mx-sct-de-2970.toml"),
+    ),
+    (
+        "br-dnit-vp.toml",
+        include_str!("../vehicles/br-dnit-vp.toml"),
+    ),
+    (
+        "br-dnit-co.toml",
+        include_str!("../vehicles/br-dnit-co.toml"),
+    ),
+    ("br-dnit-o.toml", include_str!("../vehicles/br-dnit-o.toml")),
+    (
+        "br-dnit-or.toml",
+        include_str!("../vehicles/br-dnit-or.toml"),
+    ),
+    (
+        "br-dnit-ca.toml",
+        include_str!("../vehicles/br-dnit-ca.toml"),
+    ),
+    (
+        "br-dnit-bt7.toml",
+        include_str!("../vehicles/br-dnit-bt7.toml"),
+    ),
+    (
+        "br-dnit-cg.toml",
+        include_str!("../vehicles/br-dnit-cg.toml"),
+    ),
+    (
+        "br-dnit-bt9.toml",
+        include_str!("../vehicles/br-dnit-bt9.toml"),
+    ),
+    (
+        "br-dnit-btl.toml",
+        include_str!("../vehicles/br-dnit-btl.toml"),
     ),
 ];
 

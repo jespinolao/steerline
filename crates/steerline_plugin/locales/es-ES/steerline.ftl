@@ -251,6 +251,7 @@ category =
     .kr-gujo = Corea — Gujo Gyuchik
     .cn-jtg-d20 = China — JTG D20
     .mx-sct = México — SCT
+    .br-dnit = Brasil — DNIT
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

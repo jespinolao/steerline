@@ -242,6 +242,20 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("mx-sct-c", 0)
         | ("mx-sct-de-1890" | "mx-sct-de-1980", 1)
         | ("mx-sct-de-2545" | "mx-sct-de-2970", 1..=3) => TANDEM,
+        // Vehículos de proyecto del DNIT (IPR 740, Figuras 49 a 60). Las
+        // figuras acotan los ejes del tándem del OR a 1,22 m y los del
+        // semirremolque del CG a 1,25 m. El segundo enganche del BT7, 0,625 m
+        // detrás del centro del tándem de su primer semirremolque, va sobre
+        // su último eje (ejes a 1,25 m), y el del BT9 y del BTL, 1,24 m detrás
+        // del centro del eje triple, también (ejes a 1,24 m). Los demás grupos
+        // se suponen iguales: los tándem de los tractos y del segundo
+        // semirremolque del BT7, a 1,25 m, y los ejes triples del CA y de los
+        // segundos semirremolques del BT9 y del BTL, a 1,24 m.
+        ("br-dnit-or", 0) => TANDEM,
+        ("br-dnit-bt7", 0..=2) | ("br-dnit-bt9" | "br-dnit-btl", 0) | ("br-dnit-cg", 1) => {
+            &[-0.625, 0.625]
+        }
+        ("br-dnit-ca", 1) | ("br-dnit-bt9" | "br-dnit-btl", 1 | 2) => &[-1.24, 0.0, 1.24],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1401,7 +1415,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 137);
+        assert_eq!(vehicles.len(), 146);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
