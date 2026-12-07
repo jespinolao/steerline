@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 129);
+    assert_eq!(ids.len(), 132);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 129);
+    assert_eq!(ids.len(), 132);
 }
 
 #[test]

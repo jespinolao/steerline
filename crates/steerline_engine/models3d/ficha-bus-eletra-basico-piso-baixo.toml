@@ -1,0 +1,239 @@
+# Eletra e-Bus Básico Piso Baixo: ficha de forma del modelo 3D. Bus urbano
+# eléctrico de entrada baja, de la forma del Mercedes-Benz O 500 U de la
+# biblioteca, con el carenado a todo lo largo del techo, la banda negra de
+# las ventanas, sus tres puertas a la derecha (la delantera delante del eje,
+# la central entre los ejes y la trasera detrás del eje trasero), la toma de
+# aire arriba en las esquinas traseras y la cola con su letrero, su rejilla
+# y los pilotos en las esquinas. x en fracciones del largo desde el frente,
+# z en fracciones de la altura total (con el carenado del techo), t en
+# fracciones del semiancho del contorno en planta y u en fracciones del
+# semiancho del vehículo. Forma ilustrativa dentro de la envolvente de
+# cálculo.
+base = "mercedes-benz-o500u"
+vehicles = ["ficha-bus-eletra-basico-piso-baixo"]
+style = "bus urbano de entrada baja"
+doors = 3
+pods = []
+
+[colors]
+paint = [156, 200, 112]
+paint_note = "color de catálogo del modelo: verde con la banda de ventanas negra, de las imágenes de Eletra, en tonos suaves"
+livery = [156, 200, 112]
+glass = [112, 126, 140]
+
+# Carenado del techo a todo lo largo; la cintura bajo los vidrios.
+[profile]
+upper = [
+    [0.0, 0.955], [0.004, 0.975], [0.01, 0.988], [0.02, 0.996], [0.04, 1.0],
+    [0.96, 1.0], [0.985, 0.996], [1.0, 0.986],
+]
+belt = [[0.0, 0.38], [1.0, 0.38]]
+rail = [[0.0, 0.935], [0.02, 0.952], [0.98, 0.953], [1.0, 0.946]]
+
+# Banda negra de las ventanas, bajo el carenado verde: a la derecha baja
+# hasta sobre los pasos de rueda; a la izquierda queda más alta, salvo bajo
+# la ventana del conductor, donde baja hasta delante de la rueda.
+[[regions]]
+name = "banda de ventanas, derecha"
+color = "trim"
+sides = "right"
+sharp = true
+side = [[0.012, 0.33], [0.985, 0.33], [0.985, 0.90], [0.012, 0.90]]
+
+[[regions]]
+name = "banda de ventanas, izquierda"
+color = "trim"
+sides = "left"
+sharp = true
+side = [
+    [0.012, 0.27], [0.16, 0.27], [0.235, 0.39], [0.985, 0.39], [0.985, 0.90],
+    [0.012, 0.90],
+]
+
+# Vidrios con sus pilares: a la derecha, entre las puertas; a la izquierda,
+# la ventana del conductor y las del salón hasta la toma de aire.
+[[regions]]
+name = "ventanas, derecha"
+color = "glass"
+band = "side"
+sides = "right"
+sharp = true
+mullion = 0.06
+mullions = [0.235, 0.355, 0.684]
+side = [[0.115, 0.42], [0.793, 0.42], [0.793, 0.84], [0.115, 0.84]]
+
+[[regions]]
+name = "ventana del conductor"
+color = "glass"
+band = "side"
+sides = "left"
+sharp = true
+side = [[0.016, 0.44], [0.126, 0.44], [0.126, 0.76], [0.016, 0.76]]
+
+[[regions]]
+name = "ventanas, izquierda"
+color = "glass"
+band = "side"
+sides = "left"
+sharp = true
+mullion = 0.06
+mullions = [0.287, 0.41, 0.53, 0.614, 0.733]
+side = [[0.166, 0.42], [0.90, 0.42], [0.90, 0.84], [0.166, 0.84]]
+
+# Frente: la máscara negra del parabrisas y del letrero entre las esquinas
+# verdes, con el panel bajo el parabrisas; parabrisas de una pieza, letrero,
+# la franja oscura entre los faros y los faros en cuña en las esquinas.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, 0.287], [0.95, 0.287], [0.95, 0.99], [-0.1, 0.99]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+front = [[-0.1, 0.40], [0.84, 0.40], [0.84, 0.83], [-0.1, 0.83]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.85], [0.76, 0.85], [0.76, 0.945], [-0.1, 0.945]]
+
+[[regions]]
+name = "franja baja"
+color = "trim"
+cap = true
+sharp = true
+front = [
+    [-0.1, 0.203], [0.40, 0.207], [0.74, 0.24], [0.74, 0.272], [0.40, 0.235],
+    [-0.1, 0.229],
+]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.008]
+frame = 0.012
+splits = [0.85, -0.85]
+front = [[0.74, 0.182], [1.05, 0.219], [1.05, 0.308], [0.74, 0.263]]
+
+# Puertas a la derecha, de dos hojas vidriadas casi hasta el piso, con su
+# marco oscuro.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.0675]
+side = [[0.02, 0.088], [0.115, 0.088], [0.115, 0.79], [0.02, 0.79]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.0675]
+side = [[0.0225, 0.12], [0.1125, 0.12], [0.1125, 0.765], [0.0225, 0.765]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.522]
+side = [[0.470, 0.088], [0.574, 0.088], [0.574, 0.79], [0.470, 0.79]]
+
+[[regions]]
+name = "vidrios de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.522]
+side = [[0.4725, 0.12], [0.5715, 0.12], [0.5715, 0.765], [0.4725, 0.765]]
+
+[[regions]]
+name = "puerta trasera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.8425]
+side = [[0.793, 0.088], [0.892, 0.088], [0.892, 0.79], [0.793, 0.79]]
+
+[[regions]]
+name = "vidrios de la puerta trasera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.8425]
+side = [[0.7955, 0.12], [0.8895, 0.12], [0.8895, 0.765], [0.7955, 0.765]]
+
+# Toma de aire arriba en las esquinas traseras, de lamas horizontales, y a
+# la derecha, abajo detrás de la puerta trasera, la rejilla de la tapa.
+[[regions]]
+name = "toma de aire"
+color = "trim"
+sharp = true
+stripes = 5
+side = [[0.924, 0.60], [0.961, 0.60], [0.961, 0.76], [0.924, 0.76]]
+
+[[regions]]
+name = "rejilla baja"
+sides = "right"
+sharp = true
+stripes = 5
+side = [[0.934, 0.175], [0.972, 0.175], [0.972, 0.32], [0.934, 0.32]]
+
+# Cola: el arco negro bajo el carenado del techo, la tapa de arriba con el
+# letrero y su rejilla, la tapa de abajo y los pilotos en las esquinas.
+[[regions]]
+name = "arco del techo"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, 0.89], [1.05, 0.89], [1.05, 0.94], [-0.1, 0.94]]
+
+[[regions]]
+name = "tapa superior"
+cap = true
+sharp = true
+rear = [[-0.1, 0.545], [0.83, 0.545], [0.83, 0.87], [-0.1, 0.87]]
+
+[[regions]]
+name = "letrero trasero"
+color = "glass"
+cap = true
+sharp = true
+frame = 0.02
+rear = [[-0.1, 0.685], [0.30, 0.685], [0.30, 0.81], [-0.1, 0.81]]
+
+[[regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 3
+rear = [[-0.1, 0.60], [0.32, 0.60], [0.32, 0.67], [-0.1, 0.67]]
+
+[[regions]]
+name = "tapa inferior"
+cap = true
+sharp = true
+rear = [[-0.1, 0.20], [0.83, 0.20], [0.83, 0.535], [-0.1, 0.535]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.992, 1.0]
+rear = [[0.86, 0.20], [1.05, 0.20], [1.05, 0.83], [0.86, 0.83]]

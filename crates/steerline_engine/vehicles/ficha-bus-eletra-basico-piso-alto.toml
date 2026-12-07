@@ -1,0 +1,77 @@
+# Eletra e-Bus Básico Piso Alto, bus urbano eléctrico de piso alto y 2 ejes,
+# sobre el chasis Mercedes-Benz O500 M, con carrocería Caio e-Millennium y
+# puertas a los dos lados. Las medidas son las de la ficha en línea de
+# Eletra, que no da el giro; el giro es el del chasis, de la hoja «Dados
+# Básicos» de Mercedes-Benz do Brasil, que da dos círculos: entre bordillos
+# («Entre guias»), que no dice en qué punto del neumático se mide, y entre
+# paredes. Leído en el centro de la huella de la rueda delantera exterior, el
+# de entre bordillos da el ángulo menor y manda (ver la fuente de max_steer).
+id = "ficha-bus-eletra-basico-piso-alto"
+name = "Eletra e-Bus Básico Piso Alto (Brasil)"
+class = "Bus"
+# Círculo entre bordillos del chasis, en el centro de la huella, con la vía
+# más angosta razonable: atan(5.95 / (sqrt(10.5² - 5.95²) - 2.043 / 2)) =
+# 37.948°, redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.662315
+silueta = "bus"
+
+[[units]]
+length = 12.000
+width = 2.530
+height = { metres = 3.840, basis = "published", document = "Eletra · ficha en línea del Ônibus Básico Piso Alto (consultada el 7-12-2026)", locator = "«Especificações Técnicas»: «Altura (mm)» 3.840" }
+front_overhang = 2.735
+rear_overhang = 3.315
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.735
+track = 2.235
+tyre_width = 0.295
+
+[units.rear_axle]
+position = 8.685
+track = 1.850
+# Ruedas dobles: el par del O 500 U, con los neumáticos de este bus, a ras
+# del costado (ver su fuente).
+tyre_width = 0.680
+
+[[sources]]
+document = "Eletra · ficha en línea del Ônibus Básico Piso Alto (consultada el 7-12-2026)"
+locator = "«Especificações Técnicas»: «Comprimento (mm)» 12.000, «Largura (mm)» 2.530, «Balanço dianteiro (mm)» 2.735 y «Balanço traseiro (mm)» 3.315; «Plataforma de chassi» «MBB 0500 M – Piso Alto» y «Carroceria» «Caio/e-Millennium»; la ficha separa los miles con punto"
+variant = { OtherMarket = "Brasil" }
+fields = ["length", "width", "front_overhang", "rear_overhang"]
+
+[[sources]]
+document = "Eletra · ficha en línea del Ônibus Básico Piso Alto (consultada el 7-12-2026) · Mercedes-Benz do Brasil · O500 M 1928/59 Super Padron, «Dados Básicos» (dos páginas, diciembre de 2025)"
+locator = "Eletra, «Especificações Técnicas»: «Comprimento (mm)» 12.000, «Balanço dianteiro (mm)» 2.735 y «Balanço traseiro (mm)» 3.315, sin la distancia entre ejes · O500 M 1928/59, p. 1, planta acotada del chasis: entre ejes «5.950»"
+variant = { OtherMarket = "Brasil" }
+fields = ["wheelbase"]
+derived = "La ficha de Eletra no da la distancia entre ejes: es el largo menos los dos voladizos, 12,000 − 2,735 − 3,315 = 5,950 m, la que acota la planta del chasis O500 M de Mercedes-Benz do Brasil sobre el que se construye el bus («Plataforma de chassi» «MBB 0500 M – Piso Alto»)"
+
+[[sources]]
+document = "Mercedes-Benz do Brasil · O500 M 1928/59 Super Padron, «Dados Básicos» (dos páginas, diciembre de 2025)"
+locator = "p. 1, «Eixos»: «Dianteiro» «MB FO 7,5 / C22,5»; p. 2, «Rodas e pneus»: «Roda» «8.25 x 22,5 de aço» y «Pneus» «295/80 R 22.5»; la hoja no publica las vías"
+variant = { OtherMarket = "Brasil" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumático 295/80 R22,5: 0,295 m de sección nominal. La hoja no publica la vía delantera: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,530 − 0,295 = 2,235 m. El ángulo se calcula con la más angosta razonable (ver la fuente de max_steer)"
+
+[[sources]]
+document = "Mercedes-Benz do Brasil · O500 M 1928/59 Super Padron, «Dados Básicos» (dos páginas, diciembre de 2025) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "O500 M 1928/59, p. 1: la planta del chasis dibuja ruedas dobles en el eje trasero, «Traseiro» «MB RO 440 - 13R / S 22,5», y la vista trasera acota «2.464»; p. 2, «Pneus» «295/80 R 22.5»; la hoja no publica la vía trasera · O500U 1826/59, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Brasil" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "El eje trasero lleva ruedas dobles, como dibuja la planta del chasis, y la hoja no publica su vía. El par se toma del O 500 U de la biblioteca, cuya ficha argentina acota su par de ruedas dobles de 275 mm de sección: 2,464 − 1,824 = 0,640 m de ancho, dos neumáticos de 0,275 m con 0,090 m entre ellos. Con los neumáticos de 295 mm de este bus, el par mide 2 × 0,295 + 0,090 = 0,680 m. La vista trasera del chasis acota 2,464 m, menos que los 2,530 m de la carrocería: el par se pone con su borde exterior en el costado de la carrocería, el lado seguro: vía trasera = 2,53 − 0,68 = 1,850 m"
+
+[[sources]]
+document = "Mercedes-Benz do Brasil · O500 M 1928/59 Super Padron, «Dados Básicos» (dos páginas, diciembre de 2025) · Eletra · ficha en línea del Ônibus Básico Piso Alto (consultada el 7-12-2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "O500 M 1928/59, p. 1, junto a la planta del chasis, «Circulo de Viragem»: «Entre paredes Ø 24,0 m» y «Entre guias Ø 21,0 m», en metros («exceto o circulo de viragem (em metros)»); vista trasera del chasis: «2.464»; «Eixos»: «Dianteiro» «MB FO 7,5 / C22,5»; la hoja no da el ángulo de giro · Eletra, «Especificações Técnicas»: «Plataforma de chassi» «MBB 0500 M – Piso Alto», «Largura (mm)» 2.530 y «Balanço dianteiro (mm)» 2.735; la ficha no da el giro · O500U 1826/59, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Brasil" }
+fields = ["max_steer"]
+derived = "Eletra no publica el giro del bus. Lo da la hoja del chasis sobre el que se construye, el O500 M 1928/59 de Mercedes-Benz do Brasil, con dos círculos de giro: el de entre bordillos («Entre guias»), Ø 21,0 m (R = 10,5 m), que no dice en qué punto del neumático se mide, y el de entre paredes, Ø 24,0 m (R = 12,0 m), el que barre la carrocería. El bus conserva el eje delantero, la batalla y los neumáticos del chasis, así que el círculo entre bordillos, que trazan las ruedas, vale para él; el de entre paredes depende de la carrocería. La hoja no publica la vía delantera, y el ángulo sale menor con una vía más angosta: se calcula con la más angosta razonable, sacada del ancho de la vista trasera del chasis, 2,464 m, con las ruedas delanteras a la distancia de ese ancho a que van en el O 500 U de la biblioteca, cuya ficha argentina acota un ancho de 2,515 m y una vía delantera de 2,094 m: 2,464 − (2,515 − 2,094) = 2,043 m. Con L = 5,950 m, a = 2,735 m (el voladizo delantero del bus) y w = 2,530 m, las dos lecturas dan: la de entre bordillos, en el centro de la huella de la rueda delantera exterior, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, la lectura que gira más abierto: el eje trasero gira con radio √(10,5² − L²) − 2,043 / 2 = 7,6299 m y δ = atan(L / 7,6299) = 37,948°; la de entre paredes, con la esquina viva sobre 12,0 m: √(12,0² − (L + a)²) − w / 2 = 7,0157 m y δ = 40,301°. Manda la de entre bordillos, el ángulo menor, que el archivo guarda redondeado hacia abajo. Ni la hoja ni la ficha de Eletra dan el radio de las esquinas delanteras: se conserva la esquina viva (ρ = 0). Un frente redondeado pasa por dentro de esa esquina, y con él la lectura de entre paredes daría un ángulo menor: 39,824° con ρ = 0,20 m y 39,360° con ρ = 0,40 m, los dos mayores que el de entre bordillos, que sigue mandando mientras ρ no pase de 1,04 m. Con la vía del archivo, a ras del costado (2,235 m), el centro de la huella de la rueda delantera exterior pasa a 10,579 m, 7,9 cm por fuera del círculo entre bordillos, y la esquina delantera exterior, a 12,432 m, 43,2 cm por fuera del círculo entre paredes. La hoja nombra el eje delantero, MB FO 7,5 / C22,5, sin su ángulo de giro: el giro no se limita. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Eletra · ficha en línea del Ônibus Básico Piso Alto (consultada el 7-12-2026)"
+locator = "«Especificações Técnicas»: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Brasil" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

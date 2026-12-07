@@ -166,6 +166,9 @@ fn the_class_values_of_auckland_transport() {
         ("ficha-bus-irizar-ie-tram-12", 6.0),
         ("ficha-bus-volvo-access-euro-6", 6.0),
         ("ficha-bus-volvo-procity-euro-6", 6.0),
+        ("ficha-bus-eletra-basico-piso-baixo", 6.0),
+        ("ficha-bus-eletra-basico-piso-alto", 6.0),
+        ("ficha-bus-eletra-escolar", 6.0),
         // Buses articulados de la clase «Bus articulado», hasta 19 m.
         ("ficha-bus-mercedes-benz-ecitaro-g", 6.0),
         ("ficha-bus-irizar-ie-tram-18", 6.0),
