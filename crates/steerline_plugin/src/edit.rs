@@ -29,9 +29,7 @@ use crate::mailbox::Ticket;
 use crate::select_dialog::{Answer, SelectVehicleDialog};
 use crate::stamp;
 use crate::store::{self, Trajectory};
-use crate::template::{
-    entry_length, exit_length, template_center, template_clicks, template_labels, Template,
-};
+use crate::template::{entry_length, template_center, template_clicks, template_labels, Template};
 
 /// Por qué no se simula una plantilla.
 pub fn template_not_simulated() -> String {
@@ -1172,19 +1170,19 @@ fn initial_units_with(vehicle: &Vehicle, t: &Trajectory) -> Vec<[f64; 3]> {
 
 /// El cambio que rehace `t` con `vehicle`: sus clics se resuelven de nuevo
 /// con el largo y el radio mínimo del vehículo nuevo y la marca se conserva;
-/// una plantilla se calcula de nuevo. Con `keep_lengths`, los rectos de
-/// entrada y de salida de una plantilla conservan los metros que tenían con el
-/// vehículo anterior (el giro no se mueve aunque el vehículo nuevo sea más
-/// corto); si no, siguen al vehículo nuevo como siempre. El punto de
-/// desenganche (`Trajectory::uncoupled_at`) se conserva, salvo que
-/// `vehicle` no tenga remolque que dejar: entonces se quita. `Err` es por qué
-/// no se puede.
-fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_lengths: bool) -> Result<Change, String> {
+/// una plantilla se calcula de nuevo. Los rectos de entrada y de salida de una
+/// plantilla que el usuario no fijó siguen al vehículo nuevo; con `keep_turn`,
+/// el de entrada conserva los metros que tenía con el vehículo anterior, para
+/// que el giro no se mueva. El punto de desenganche
+/// (`Trajectory::uncoupled_at`) sigue a su clic, y retrocede si desaparecen
+/// clics antes (`Trajectory::set_steps_dropping`); se quita si ese clic
+/// desaparece o si `vehicle` no tiene remolque que dejar. `Err` es por qué no
+/// se puede.
+fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_turn: bool) -> Result<Change, String> {
     if let Some(template) = t.template {
-        let template = if keep_lengths {
+        let template = if keep_turn {
             Template {
                 entry: Some(entry_length(&t.vehicle, &template)),
-                exit: Some(exit_length(&t.vehicle, &template)),
                 ..template
             }
         } else {
@@ -1310,7 +1308,7 @@ impl InteractiveCommand for ChangeVehicle {
     }
 }
 
-/// Error de que la trayectoria elegida no tiene remolque que quitar.
+/// Error de que la trayectoria elegida no tiene remolque.
 pub fn no_trailer() -> String {
     tr!("edit", "no-trailer")
 }
@@ -1412,10 +1410,11 @@ fn not_uncoupled() -> String {
 
 /// El cambio que vuelve a enganchar `t`. Con punto de desenganche
 /// (`Trajectory::uncoupled_at`), solo lo quita: nada se rehace. Una trayectoria
-/// de antes, rehecha con el vehículo sin remolques (`{id}-sin-remolque`), se
-/// rehace con el completo, que se busca en `vehicles` por su id de biblioteca
-/// (`rejected` son los archivos del usuario que se rechazaron, para el error).
-/// `Err` es por qué no se puede.
+/// de antes, rehecha con el vehículo sin remolques (`names::is_uncoupled`: id
+/// `{id}-sin-remolque` y la marca en el nombre), se rehace con el completo, que
+/// se busca en `vehicles` por su id de biblioteca (`rejected` son los archivos
+/// del usuario que se rechazaron, para el error); una plantilla conserva su
+/// giro (`redo_with` con `keep_turn`). `Err` es por qué no se puede.
 pub(crate) fn coupled(
     t: Trajectory,
     vehicles: &[Vehicle],
@@ -1430,18 +1429,14 @@ pub(crate) fn coupled(
             },
         });
     }
-    if t.vehicle.catalogue_id() == t.vehicle.id {
+    if !crate::names::is_uncoupled(&t.vehicle) {
         return Err(not_uncoupled());
     }
-    let mut full = crate::find(vehicles, t.vehicle.catalogue_id())
+    let full = crate::find(vehicles, t.vehicle.catalogue_id())
         .map_err(|e| crate::not_found(e, rejected))?
         .clone();
     if full.units.len() < 2 {
         return Err(no_trailer());
-    }
-    // La consigna de dirección trasera que tenía el tractor se conserva.
-    if same_unit_for_start(&full.units[0], &t.vehicle.units[0]) {
-        full.units[0] = t.vehicle.units[0].clone();
     }
     redo_with(&full, t, true)
 }
@@ -1800,7 +1795,8 @@ mod tests {
     use crate::mailbox::Mailbox;
     use crate::store;
     use crate::template::{
-        template_center, template_clicks, template_labels, vehicle_length, Side, Template,
+        exit_length, template_center, template_clicks, template_labels, vehicle_length, Side,
+        Template,
     };
     use crate::units::decimal;
     use codec::entities::{LwPolyline, LwVertex};
@@ -4631,16 +4627,16 @@ mod tests {
         assert!(err.contains("hasta el punto 2"), "{err}");
     }
 
-    /// A trajectory of the whole `aashto-wb-19` (a tractor and a trailer)
-    /// through `clicks`.
+    /// Una trayectoria del `aashto-wb-19` entero (tracto y semirremolque) por
+    /// `clicks`.
     fn wb19(clicks: &[(f64, f64)]) -> Trajectory {
         let mut t = trajectory("", clicks);
         t.vehicle = vehicle_named("aashto-wb-19");
         t
     }
 
-    /// Uncouples `t` at the point nearest to `near`, with `STLN UNCOUPLE`, and
-    /// returns what it wrote.
+    /// Desengancha `t` en el punto más cercano a `near` con `STLN UNCOUPLE` y
+    /// devuelve lo que escribió.
     fn uncouple_near(doc: &mut FakeDoc, t: &Trajectory, near: (f64, f64)) -> Trajectory {
         let mailbox = Mailbox::default();
         let mut c = Uncouple::start(doc, mailbox.open(0)).unwrap();
@@ -4754,7 +4750,6 @@ mod tests {
         let mut doc = FakeDoc::with_insunits(6);
         doc.undoable = true;
         let first = drawn(&mut doc, wb19(&[(20.0, 0.0), (40.0, 4.0)]));
-        let uncoupled = uncouple_near(&mut doc, &first, (20.0, 0.0));
         let silhouettes = |doc: &FakeDoc, id: &str| {
             doc.doc
                 .entities()
@@ -4764,7 +4759,11 @@ mod tests {
                 })
                 .count()
         };
+        let before = silhouettes(&doc, &first.id);
+        let uncoupled = uncouple_near(&mut doc, &first, (20.0, 0.0));
         let n = silhouettes(&doc, &uncoupled.id);
+        // Después del punto, el tractor solo: otras siluetas.
+        assert_ne!(n, before);
         for saved in [doc.saved(), doc.saved_dxf()] {
             let mut again = FakeDoc {
                 doc: saved,
@@ -4779,6 +4778,32 @@ mod tests {
         }
         doc.undo();
         assert_eq!(store::load(&doc, &first.id).unwrap().uncoupled_at, None);
+        // Y el dibujo vuelve a ser el del conjunto enganchado.
+        assert_eq!(silhouettes(&doc, &first.id), before);
+    }
+
+    #[test]
+    fn uncoupling_asks_for_a_path_first_and_rejects_a_point_that_is_not_valid() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, wb19(&[(20.0, 0.0), (40.0, 4.0)]));
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        // Un punto antes de elegir la trayectoria: la pide.
+        assert!(matches!(c.on_point(pt(20.0, 0.0)), CommandStep::NeedPoint));
+        assert!(c.prompt().starts_with(&pick_an_entity()), "{}", c.prompt());
+        assert!(c.needs_object_pick());
+        let picked = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(picked, CommandStep::NeedPoint), "{picked:?}");
+        assert!(!c.needs_object_pick());
+        // Un punto que no es un número.
+        assert!(matches!(
+            c.on_point([f64::NAN, 0.0, 0.0]),
+            CommandStep::NeedPoint
+        ));
+        let not_valid = tr!("common", "point-not-valid");
+        assert!(c.prompt().starts_with(&not_valid), "{}", c.prompt());
+        assert!(mailbox.is_empty());
+        assert_eq!(store::load(&doc, &first.id).unwrap(), first);
     }
 
     #[test]
@@ -4850,13 +4875,74 @@ mod tests {
         let full = vehicle_named("aashto-wb-19");
         let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
         t.vehicle = full.without_trailers().unwrap();
+        // Parte girado, como lo deja «Continuar como nueva» (`STLN BRANCH`).
+        let wheelbase = t.vehicle.wheelbase();
+        let heading: f64 = 0.3;
+        t.initial_units = vec![[
+            -wheelbase * heading.cos(),
+            -wheelbase * heading.sin(),
+            heading,
+        ]];
         let old = drawn(&mut doc, t);
+        assert_eq!(old.initial_units.len(), 1);
         let (_, step, mailbox) = couple_with(&mut doc, steerline_engine::library::builtin(), &old);
         let whole = finish(step, &mailbox, &mut doc).unwrap().unwrap();
         assert_eq!(whole.vehicle.id, "aashto-wb-19");
         assert_eq!(whole.vehicle.units, full.units);
         assert_eq!((whole.uncoupled_at, &whole.clicks), (None, &old.clicks));
+        // Las posturas de partida eran las del tractor solo: se descartan.
         assert!(whole.initial_units.is_empty());
+    }
+
+    #[test]
+    fn coupling_a_tractor_template_keeps_its_turn_and_lets_the_trailer_straighten() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let full = vehicle_named("aashto-wb-19");
+        let tractor = full.without_trailers().unwrap();
+        let base = a_template();
+        assert_eq!((base.entry, base.exit), (None, None));
+        let first = drawn_template(&mut doc, tractor.clone(), base);
+        let (_, step, mailbox) =
+            couple_with(&mut doc, steerline_engine::library::builtin(), &first);
+        let whole = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(whole.vehicle.units, full.units);
+        let tpl = whole.template.expect("sigue siendo una plantilla");
+        // El giro no se mueve: el recto de entrada conserva el largo del tractor.
+        assert_eq!(tpl.entry, Some(vehicle_length(&tractor)));
+        assert_eq!(whole.clicks[0], first.clicks[0]);
+        // La salida, que no se fijó, sigue al conjunto: dos largos suyos, para
+        // que el semirremolque se enderece.
+        assert_eq!(tpl.exit, None);
+        assert_eq!(
+            exit_length(&whole.vehicle, &tpl),
+            2.0 * vehicle_length(&full)
+        );
+        let n = whole.clicks.len();
+        let (a, b) = (whole.clicks[n - 2], whole.clicks[n - 1]);
+        let out = (b.x - a.x).hypot(b.y - a.y);
+        assert!((out - 2.0 * vehicle_length(&full)).abs() < 1e-6, "{out}");
+    }
+
+    #[test]
+    fn changing_the_vehicle_of_an_uncoupled_template_keeps_the_point_only_with_a_trailer() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn_template(&mut doc, vehicle_named("aashto-wb-19"), a_template());
+        let uncoupled = Trajectory {
+            uncoupled_at: Some(2),
+            ..first
+        };
+        let redone = |v: &Vehicle| match redo_with(v, uncoupled.clone(), false).unwrap() {
+            Change::Redo { after, .. } => (after.template.is_some(), after.uncoupled_at),
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(
+            redone(&vehicle_named("redevu-bus-articulado-clase-c")),
+            (true, Some(2))
+        );
+        assert_eq!(
+            redone(&steerline_engine::library::builtin().remove(0)),
+            (true, None)
+        );
     }
 
     #[test]
@@ -4864,8 +4950,25 @@ mod tests {
         let mut doc = FakeDoc::with_insunits(6);
         let attached = drawn(&mut doc, wb19(&[(20.0, 0.0)]));
         let rigid = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
-        for t in [&attached, &rigid] {
-            let (c, step, mailbox) = couple_with(&mut doc, steerline_engine::library::builtin(), t);
+        // Un vehículo propio hecho desde el tractor del WB-19 lleva el id
+        // `propio-aashto-wb-19-sin-remolque`, pero su nombre no termina en la
+        // marca. La biblioteca tiene además uno propio hecho desde el WB-19
+        // entero, con el id `propio-aashto-wb-19`.
+        let full = vehicle_named("aashto-wb-19");
+        let tractor = full.without_trailers().unwrap();
+        let own = |base: &Vehicle| {
+            let draft = crate::custom::Draft::of(base, &[]);
+            crate::custom::build(base, &draft, &[]).unwrap().0
+        };
+        let mut t = trajectory("", &[(20.0, 0.0)]);
+        t.vehicle = own(&tractor);
+        assert_eq!(t.vehicle.id, "propio-aashto-wb-19-sin-remolque");
+        let mine = drawn(&mut doc, t);
+        let mut vehicles = steerline_engine::library::builtin();
+        vehicles.push(own(&full));
+        assert!(vehicles.iter().any(|v| v.id == "propio-aashto-wb-19"));
+        for t in [&attached, &rigid, &mine] {
+            let (c, step, mailbox) = couple_with(&mut doc, vehicles.clone(), t);
             assert!(matches!(step, CommandStep::NeedPoint));
             assert!(
                 c.prompt()
@@ -4883,11 +4986,11 @@ mod tests {
         let mut t = trajectory("", &[(20.0, 0.0)]);
         t.vehicle = vehicle_named("aashto-wb-19").without_trailers().unwrap();
         let old = drawn(&mut doc, t);
-        let others: Vec<Vehicle> = steerline_engine::library::builtin()
+        let mut others: Vec<Vehicle> = steerline_engine::library::builtin()
             .into_iter()
             .filter(|v| v.id != "aashto-wb-19")
             .collect();
-        let (c, step, mailbox) = couple_with(&mut doc, others, &old);
+        let (c, step, mailbox) = couple_with(&mut doc, others.clone(), &old);
         assert!(matches!(step, CommandStep::NeedPoint));
         assert!(
             c.prompt()
@@ -4895,6 +4998,16 @@ mod tests {
             "{}",
             c.prompt()
         );
+        assert!(mailbox.is_empty());
+
+        // Con un `aashto-wb-19` rígido (un archivo del usuario con ese id), no
+        // hay remolque que enganchar.
+        let mut rigid = old.vehicle.clone();
+        rigid.id = "aashto-wb-19".into();
+        others.push(rigid);
+        let (c, step, mailbox) = couple_with(&mut doc, others, &old);
+        assert!(matches!(step, CommandStep::NeedPoint));
+        assert!(c.prompt().starts_with(&no_trailer()), "{}", c.prompt());
         assert!(mailbox.is_empty());
     }
 
@@ -5073,7 +5186,7 @@ mod tests {
         let alone = uncouple_near(&mut doc, &branched, (branched.start.x, branched.start.y));
         assert_eq!(alone.uncoupled_at, Some(0));
 
-        // The whole combination parks at the start, as it was left.
+        // El conjunto entero queda estacionado en el comienzo, como quedó.
         assert_eq!(alone.initial_units, branched.initial_units);
         let frame = first_frame(&alone);
         let poses = alone.initial_poses().unwrap();
