@@ -1,22 +1,34 @@
 //! The Peruvian design vehicles (MTC, Manual de Carreteras: Diseño
 //! Geométrico DG-2018, Tablas 202.02 to 202.11) against the 180° row of
-//! their turning tables: a straight approach, a 180° turn at full lock and a
-//! straight exit, as the Figuras 202.xx draw it. Each vehicle's `max_steer`
-//! is derived from the published minimum radius of the outer wheel (Tabla
-//! 202.01, tests/published_radius.rs); here the rest of the footprint must
-//! be at least as wide as the table's, the articulation the published one,
-//! and the steering angle the printed one.
+//! their turning tables: a straight approach, a 180° turn and a straight
+//! exit, as the Figuras 202.xx draw it. Each vehicle's `max_steer` is derived
+//! from the published minimum radius of the outer wheel (Tabla 202.01,
+//! tests/published_radius.rs); here the rest of the footprint must be at
+//! least as wide as the table's, each articulation the published one, and
+//! the steering angle the printed one.
 
 mod common;
 
-use common::{minimum_turn, rear_track_opened, vehicle};
+use common::{minimum_turn, rear_track_opened, table_turn, vehicle, Turn};
 
 /// What the table prints on the inside: the innermost point of the vehicle
-/// (I) or of its inner rear wheel (J). The bus tables print only J.
+/// (I) or of its inner rear wheel (J). The bus tables print only J; the
+/// articulated bus, I.
 #[derive(Clone, Copy, Debug)]
 enum Inside {
     Vehicle,
     Wheel,
+}
+
+/// How the 180° turn is driven.
+#[derive(Clone, Copy, Debug)]
+enum Drive {
+    /// The library's (`minimum_turn`): the centre of the front axle on its
+    /// smallest circle from the start of the turn.
+    FullLock,
+    /// The tables' own (`table_turn`, §202.04, p. 28): the outer edge of the
+    /// outer front wheel on the published radius from the start of the turn.
+    OuterWheel(f64),
 }
 
 /// One row of a turning table, at 180°: radii in metres, angles in degrees.
@@ -28,18 +40,21 @@ struct Row {
     inside: f64,
     which: Inside,
     steer: f64,
-    articulation: Option<f64>,
+    /// Largest articulation at each joint, from the front.
+    articulations: &'static [f64],
+    drive: Drive,
 }
 
-/// Tablas 202.03, 202.04, 202.07 and 202.11, at 180°.
-const TABLE: [Row; 4] = [
+/// Tablas 202.03 to 202.11, at 180°.
+const TABLE: [Row; 9] = [
     Row {
         id: "dg2018-b2",
         e: 14.37,
         inside: 7.30,
         which: Inside::Wheel,
         steer: 39.3,
-        articulation: None,
+        articulations: &[],
+        drive: Drive::FullLock,
     },
     Row {
         id: "dg2018-b3-1",
@@ -47,7 +62,26 @@ const TABLE: [Row; 4] = [
         inside: 8.87,
         which: Inside::Wheel,
         steer: 33.2,
-        articulation: None,
+        articulations: &[],
+        drive: Drive::FullLock,
+    },
+    Row {
+        id: "dg2018-b4-1",
+        e: 15.72,
+        inside: 8.74,
+        which: Inside::Wheel,
+        steer: 34.1,
+        articulations: &[],
+        drive: Drive::FullLock,
+    },
+    Row {
+        id: "dg2018-ba-1",
+        e: 14.33,
+        inside: 7.72,
+        which: Inside::Vehicle,
+        steer: 31.4,
+        articulations: &[33.6],
+        drive: Drive::FullLock,
     },
     Row {
         id: "dg2018-t2s1",
@@ -55,7 +89,40 @@ const TABLE: [Row; 4] = [
         inside: 2.22,
         which: Inside::Vehicle,
         steer: 25.9,
-        articulation: Some(65.4),
+        articulations: &[65.4],
+        drive: Drive::FullLock,
+    },
+    // Its whole chain is published (hitch, drawbar and trailer), so nothing
+    // is left to fit, and the library's turn does not give its table: 0,48 m
+    // outside I, with articulations of 21,2° and 49,9°. The tables' own turn
+    // gives the row (E 13,740 m, I 1,789 m, 22,2° and 52,3°). Stated in its
+    // file.
+    Row {
+        id: "dg2018-c2r1",
+        e: 13.74,
+        inside: 1.79,
+        which: Inside::Vehicle,
+        steer: 50.1,
+        articulations: &[22.2, 52.3],
+        drive: Drive::OuterWheel(12.80),
+    },
+    Row {
+        id: "dg2018-t3s2s2",
+        e: 14.22,
+        inside: 5.53,
+        which: Inside::Vehicle,
+        steer: 23.2,
+        articulations: &[35.8, 47.0],
+        drive: Drive::FullLock,
+    },
+    Row {
+        id: "dg2018-t3s2s1s2",
+        e: 14.22,
+        inside: 6.68,
+        which: Inside::Vehicle,
+        steer: 23.4,
+        articulations: &[29.9, 20.3, 32.9],
+        drive: Drive::FullLock,
     },
     Row {
         id: "dg2018-t3s3",
@@ -63,7 +130,8 @@ const TABLE: [Row; 4] = [
         inside: 3.24,
         which: Inside::Vehicle,
         steer: 23.2,
-        articulation: Some(62.1),
+        articulations: &[62.1],
+        drive: Drive::FullLock,
     },
 ];
 
@@ -73,9 +141,15 @@ const TABLE: [Row; 4] = [
 /// at most this far inside it, in metres, so that a change shows.
 const INNER_FIT: f64 = 0.003;
 
-/// The semitrailers whose kingpin, ahead of the drive axle, is fitted to the
-/// published inside radius I: Tabla 202.01 gives the axle spacings only.
-const FITTED_KINGPIN: [&str; 2] = ["dg2018-t2s1", "dg2018-t3s3"];
+/// The tractor-semitrailers whose kingpin, ahead of the drive axle, is fitted
+/// to the published inside radius I: Tabla 202.01 gives the axle spacings
+/// only.
+const FITTED_KINGPIN: [&str; 4] = [
+    "dg2018-t2s1",
+    "dg2018-t3s2s2",
+    "dg2018-t3s2s1s2",
+    "dg2018-t3s3",
+];
 
 /// The tables print the radii to the centimetre. E depends only on the
 /// published radius of the outer wheel R, the wheelbase L and the front
@@ -92,13 +166,21 @@ const ARTICULATION_SLACK: f64 = 1.0;
 /// How far the printed steering angle may be from the model's, in degrees.
 const STEER_SLACK: f64 = 0.1;
 
-/// The B2 and B3-1 print an angle below the one their published radius of
-/// the outer wheel and wheelbase give (39,3° against 40,13° for the B2; 33,2°
-/// against 33,44° for the B3-1): in their tables the angle still rises from
-/// the 150° row to the 180° one, so it is the largest reached in that turn,
-/// not the lock. The radius rules: the model turns with the larger angle, the
-/// side on which the inner path is wider. Stated in each vehicle's file.
-const STEER_FROM_THE_RADIUS: [&str; 2] = ["dg2018-b2", "dg2018-b3-1"];
+/// These print an angle below the one their published radius of the outer
+/// wheel and wheelbase give (39,3° against 40,13° for the B2; 33,2° against
+/// 33,44° for the B3-1; 34,1° against 34,45° for the B4-1; 31,4° against
+/// 31,56° for the BA-1; 50,1° against 53,58° for the C2R1): in their tables
+/// the angle still rises from the 150° row to the 180° one, so it is the
+/// largest reached in that turn, not the lock. The radius rules: the model
+/// turns with the larger angle, the side on which the inner path is wider.
+/// Stated in each vehicle's file.
+const STEER_FROM_THE_RADIUS: [&str; 5] = [
+    "dg2018-b2",
+    "dg2018-b3-1",
+    "dg2018-b4-1",
+    "dg2018-ba-1",
+    "dg2018-c2r1",
+];
 
 /// The angle the tables print: that of the outer front wheel, the line from
 /// the turn centre to its outer edge against the rear axle line,
@@ -113,6 +195,13 @@ fn printed_angle(id: &str) -> f64 {
     (l / (l / v.max_steer.tan() + d)).atan().to_degrees()
 }
 
+fn driven(id: &str, drive: Drive) -> Turn {
+    match drive {
+        Drive::FullLock => minimum_turn(id),
+        Drive::OuterWheel(radius) => table_turn(id, radius),
+    }
+}
+
 #[test]
 fn the_180_degree_turn_is_at_least_as_wide_as_the_table() {
     let mut failures = Vec::new();
@@ -122,18 +211,19 @@ fn the_180_degree_turn_is_at_least_as_wide_as_the_table() {
         inside,
         which,
         steer,
-        articulation,
+        articulations,
+        drive,
     } in TABLE
     {
-        let t = minimum_turn(id);
+        let t = driven(id, drive);
         let angle = printed_angle(id);
         let inner = match which {
             Inside::Vehicle => t.inner,
             Inside::Wheel => t.inner_wheel,
         };
         println!(
-            "{id}: E {:.3} m, {which:?} inside {inner:.4} m, steering {angle:.2}°, articulation {:.2}°",
-            t.outer, t.articulation
+            "{id} ({drive:?}): E {:.3} m, {which:?} inside {inner:.4} m, steering {angle:.2}°, articulations {:.2?}°",
+            t.outer, t.articulations
         );
         if t.outer < e - ROUNDING {
             failures.push(format!(
@@ -163,11 +253,18 @@ fn the_180_degree_turn_is_at_least_as_wide_as_the_table() {
                 "{id}: steering {angle:.2}° against the printed {steer}°"
             ));
         }
-        if let Some(a) = articulation {
-            if t.articulation < a - ARTICULATION_SLACK {
+        if t.articulations.len() != articulations.len() {
+            failures.push(format!(
+                "{id}: {} joints, and the table prints {}",
+                t.articulations.len(),
+                articulations.len()
+            ));
+        }
+        for (joint, (reached, &a)) in t.articulations.iter().zip(articulations).enumerate() {
+            if *reached < a - ARTICULATION_SLACK {
                 failures.push(format!(
-                    "{id}: articulation {:.2}° against the published {a}°",
-                    t.articulation
+                    "{id}: articulation {reached:.2}° at joint {} against the published {a}°",
+                    joint + 1
                 ));
             }
         }

@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 132);
+    assert_eq!(ids.len(), 137);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 132);
+    assert_eq!(ids.len(), 137);
 }
 
 #[test]
@@ -359,6 +359,7 @@ fn every_builtin_names_its_silhouette() {
             | "aashto-mh-b"
             | "dg2018-b2"
             | "dg2018-b3-1"
+            | "dg2018-b4-1"
             | "es31ic-autobus-rigido" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -370,12 +371,15 @@ fn every_builtin_names_its_silhouette() {
             | "kr-gujo-vehiculo-pequeno"
             | "kr-gujo-camion"
             | "cn-jtg-d20-camion"
+            | "dg2018-c2r1"
             | "mx-sct-c" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
             | "aashto-wb-20d"
             | "dg2018-t2s1"
+            | "dg2018-t3s2s2"
+            | "dg2018-t3s2s1s2"
             | "dg2018-t3s3"
             | "redevu-tracto-semirremolque"
             | "es31ic-vehiculo-articulado"
@@ -386,6 +390,7 @@ fn every_builtin_names_its_silhouette() {
             | "mx-sct-de-2545"
             | "mx-sct-de-2970" => Semirremolque,
             "redevu-bus-articulado-clase-c"
+            | "dg2018-ba-1"
             | "es31ic-autobus-articulado"
             | "cn-jtg-d20-bus-articulado" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)

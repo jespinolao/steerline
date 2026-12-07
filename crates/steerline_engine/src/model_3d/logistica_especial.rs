@@ -7,6 +7,9 @@
 //! - `mx-sct-de-2545` y `mx-sct-de-2970`: el antetren convertidor de dos ejes
 //!   de los tractos con semirremolque y remolque de la SCT, el mismo con el
 //!   tándem; lo demás, también con su ficha de forma pesada.
+//! - `dg2018-t3s2s1s2` y `dg2018-c2r1`: el antetren convertidor de un eje del
+//!   semirremolque remolque y del remolque simple del DG-2018, el del WB-20D
+//!   con su cola más atrás; lo demás, también con su ficha de forma pesada.
 //! - `ficha-portuario-kalmar-drg450`: el reach stacker Kalmar DRG450-60S5 en la
 //!   postura de transporte, con un contenedor ISO de 40 pies atravesado
 //!   adelante: ruedas gemelas delanteras bajo guardabarros curvos, cabina EGO
@@ -80,8 +83,8 @@ pub(super) fn build(
     spec: Option<&Spec>,
     index: usize,
 ) -> (Hub, WheelPaints) {
-    // Del WB-20D, del DE-2545 y del DE-2970 solo llega aquí su antetren
-    // convertidor (unidad 2).
+    // Del WB-20D, del DE-2545, del DE-2970 y del T3S2S1S2 y del C2R1 del
+    // DG-2018 solo llega aquí su antetren convertidor (`is_converter_dolly`).
     if crate::side_view::is_converter_dolly(c.id, index) {
         return build_converter_dolly(b, c, spec, index);
     }
@@ -210,14 +213,15 @@ fn port_wheel_smooth(
 }
 
 // ============================================================================
-// AASHTO WB-20D y SCT DE-2545 y DE-2970 · antetren convertidor (unidad 2)
+// AASHTO WB-20D, SCT DE-2545 y DE-2970 y DG-2018 · antetren convertidor
 // ============================================================================
 
 /// Altura del ojo de la lanza (m): las 34 pulgadas de los antetrenes
 /// convertidores de Wabash y Silver Eagle.
 const DOLLY_EYE_HEIGHT: f64 = 0.864;
 
-/// Unidad 2 del WB-20D, de un eje, y del DE-2545 y del DE-2970, de dos:
+/// Unidad 2 del WB-20D, de un eje, y del DE-2545 y del DE-2970, de dos, y
+/// del DG-2018 la unidad 2 del T3S2S1S2 y la 1 del C2R1, de un eje:
 /// antetren convertidor («converter dolly») con la forma de los de Wabash y
 /// Silver Eagle (acero galvanizado): ojo de enganche con su caja amortiguada,
 /// lanza en A de dos perfiles hasta el primer eje, pata de apoyo, bastidor

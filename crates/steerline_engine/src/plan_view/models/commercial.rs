@@ -1134,12 +1134,13 @@ pub(super) fn converter_dolly(sketch: &mut Sketch<'_>) {
 }
 
 /// Antetren convertidor de dos ejes de los tractos con semirremolque y
-/// remolque de la SCT: el del WB-20D (`converter_dolly`) con el tándem de su
-/// grupo (`group`, desde el eje equivalente). Sus cotas, en metros, son las
-/// de aquel desde su eje (2,13 m de 2,68): el fin de la lanza 0,656 m y el
-/// frente de los guardabarros 0,5756 m delante del primer eje, la cola de
-/// los guardabarros 0,4964 m detrás del último y la quinta rueda de 0,4148 m
-/// delante a 0,3624 m detrás del eje equivalente, el centro del tándem.
+/// remolque de la SCT, y de un eje de los del DG-2018: el del WB-20D
+/// (`converter_dolly`) con los ejes de su grupo (`group`, desde el eje
+/// equivalente). Sus cotas, en metros, son las de aquel desde su eje (2,13 m
+/// de 2,68): el fin de la lanza 0,656 m y el frente de los guardabarros
+/// 0,5756 m delante del primer eje, la cola de los guardabarros 0,4964 m
+/// detrás del último y la quinta rueda de 0,4148 m delante a 0,3624 m detrás
+/// del eje equivalente, el centro del tándem; la barra trasera, en la cola.
 pub(super) fn tandem_converter_dolly(sketch: &mut Sketch<'_>, group: &[f64]) {
     let length = sketch.unit.length;
     let axle = sketch.unit.rear_axle.position;
@@ -1647,7 +1648,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
     );
     let interurban = matches!(
         id,
-        "redevu-bus-interurbano" | "aashto-bus-12" | "dg2018-b2" | "dg2018-b3-1"
+        "redevu-bus-interurbano" | "aashto-bus-12" | "dg2018-b2" | "dg2018-b3-1" | "dg2018-b4-1"
     );
     let nose = if is_rosa {
         0.74
@@ -1867,6 +1868,23 @@ pub(super) fn motor_home(sketch: &mut Sketch<'_>) {
 
 pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0);
+}
+
+/// Primer semirremolque de un tren doble B: la caja hasta `to` metros del
+/// frente, como la de `roof_box`, y detrás el bastidor que lleva la quinta
+/// rueda del segundo, como el de un tracto (`tractor_with_cab`).
+pub(super) fn lead_semitrailer(sketch: &mut Sketch<'_>, to: f64) {
+    let to = to / sketch.unit.length;
+    sketch.shell(
+        &[(0.0, 0.93), (0.016, 1.0), (to - 0.015, 1.0), (to, 0.96)],
+        Role::Body,
+    );
+    sketch.rect(0.026, to - 0.024, -0.87, 0.87);
+    sketch.shell(
+        &[(to, 0.43), (to + 0.045, 0.54), (0.96, 0.54), (1.0, 0.46)],
+        Role::Body,
+    );
+    sketch.pair(&[(to + 0.02, 0.35), (0.962, 0.35)]);
 }
 
 /// Parabrisas envolvente de un bote, en metros desde el frente y el eje: su

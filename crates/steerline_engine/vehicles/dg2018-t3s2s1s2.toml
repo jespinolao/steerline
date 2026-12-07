@@ -1,0 +1,118 @@
+# Semirremolque remolque T3S2S1S2 23,00 m (DG-2018): vehículo de diseño T3S2S1S2 del Manual de Carreteras DG-2018 del Perú (MTC).
+# Radios publicados, a 180°: rueda exterior 13,70 m, exterior del vehículo (E) 14,22 m,
+# interior del vehículo (I) 6,68 m.
+# Tracto, semirremolque, antetren convertidor de un eje y remolque. El manual no lo dibuja:
+# sus voladizos son supuestos, tomados de vehículos de la misma norma y de otras;
+# el pivote del tracto, 0,034 m por delante de su eje motriz, se ajustó al radio interior publicado.
+# El manual da los ángulos de articulación del giro, no topes: no se fijan.
+id = "dg2018-t3s2s1s2"
+name = "Semirremolque remolque T3S2S1S2 23,00 m (DG-2018)"
+class = "T3S2S1S2"
+# atan(5.45 / (sqrt(13.7² - 5.45²) - 1.3000)) = 25.809°
+max_steer = 0.45045344356134526
+silueta = "semirremolque"
+
+[[units]]
+length = 8.670
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Semirremolque remolque (T3S2S1S2)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»", derived = "Altura total del conjunto según la norma, aplicada también al tracto (lado seguro): la tabla da una sola altura para el conjunto y no desglosa la del tracto. El modelo 3D dibuja la cabina hasta esa altura." }
+front_overhang = 1.200
+rear_overhang = 2.020
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.034
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.650
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 8.434
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Semirremolque remolque (T3S2S1S2)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»", derived = "Altura total del conjunto según la norma, aplicada a la caja del semirremolque." }
+front_overhang = 1.300
+rear_overhang = 1.400
+corner_chamfer = 0.0
+towed_from_hitch = 5.734
+hitch_from_rear_axle = 1.400
+
+[units.rear_axle]
+position = 7.034
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 2.930
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el manual no da la altura del antetren. Se toma la del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de la quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; el piso del remolque se apoya sobre ella." }
+front_overhang = 0.000
+rear_overhang = 0.780
+corner_chamfer = 0.0
+towed_from_hitch = 2.150
+hitch_from_rear_axle = 0.0
+
+[units.rear_axle]
+position = 2.150
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 8.400
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Semirremolque remolque (T3S2S1S2)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»", derived = "Altura total del conjunto según la norma, aplicada a la caja del remolque." }
+front_overhang = 1.300
+rear_overhang = 1.400
+corner_chamfer = 0.0
+towed_from_hitch = 5.700
+
+[units.rear_axle]
+position = 7.000
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Semirremolque remolque (T3S2S1S2)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 5,45 / 5,70 / 1,40 / 2,15 / 5,70 m, vuelo trasero 1,40 m, radio mínimo de la rueda exterior 13,70 m; Tabla 202.10 «Semirremolque-Remolque (T3S2S2) Radios máximos/mínimos y ángulos», p. 84: tres ángulos de articulación (camión, semirremolque y remolque); Figuras 202.49 a 202.54 «Giro mínimo para semirremolques remolques (T3S2S2)», pp. 85 a 90: dibujan el T3S2S2"
+variant = "Standard"
+fields = ["width", "wheelbase", "towed_from_hitch"]
+derived = "La separación de ejes se lee así: 5,45 m entre los ejes del tracto, 5,70 m de su eje trasero al del semirremolque, 1,40 m de ese eje al enganche de su cola, 2,15 m del enganche al eje del antetren convertidor (la lanza) y 5,70 m de la quinta rueda del antetren, sobre su eje, al eje del remolque. Con los vuelos de la tabla cierra el largo total: 1,20 + 5,45 + 5,70 + 1,40 + 2,15 + 5,70 + 1,40 = 23,00 m; su tabla de giro da los tres ángulos de articulación de esas cuatro unidades. Esa tabla y las figuras de su giro llevan en el título el código del semirremolque doble, (T3S2S2), y las figuras dibujan sus cotas: el vehículo no tiene figura propia y se modela sin ellas. Con el pivote del tracto 0,034 m por delante de su eje trasero (ver la fuente del enganche), del pivote al eje del semirremolque hay 5,70 + 0,034 = 5,734 m. Ancho de la tabla en las cuatro unidades"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Semirremolque remolque (T3S2S1S2)»: separación ejes 5,45 / 5,70 / 1,40 / 2,15 / 5,70 m; Tabla 202.10 «Semirremolque-Remolque (T3S2S2) Radios máximos/mínimos y ángulos», p. 84, a 180°: radio máximo exterior del vehículo (E) 14,22 m, radio mínimo interior del vehículo (I) 6,68 m, ángulo máximo de dirección 23,4°, ángulo máximo de articulación del camión 29,9°, del semirremolque 20,3° y del remolque 32,9°"
+variant = "Standard"
+fields = ["hitch_from_rear_axle"]
+derived = "Ajustado para reproducir el radio interior publicado; la norma no da la posición del pivote, como en el T2S1 y el T3S3. La tabla da las separaciones entre ejes, y no dónde va el pivote del tracto. Un pivote a una distancia a por delante del eje trasero del tracto alarga a 5,70 + a la distancia del pivote al eje del semirremolque, y el conjunto se cierra más hacia el centro. Con el pivote sobre el eje (a = 0) y las ruedas en el costado, como dice la tabla, el modelo pasaba 20 mm por fuera del radio interior publicado en el giro de 180° (6,700 m frente a I = 6,68 m). Se toma el menor a, al milímetro, con el que el modelo pasa por ese radio o por dentro: a = 0,034 m, que da 6,6799 m (prueba crates/steerline_engine/tests/dg2018.rs). Por eso hitch_from_rear_axle vale −0,034 m en el tracto: negativo, por delante del eje. El enganche del semirremolque queda donde lo pone la tabla, 1,40 m detrás de su eje, en su cola, y la quinta rueda del antetren, sobre su eje, como en el antetren convertidor del WB-20D de AASHTO en la biblioteca. Con ellos el modelo llega a articulaciones de 29,8°, 20,2° y 32,7° en el giro de 180°, frente a los 29,9°, 20,3° y 32,9° de la tabla"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Semirremolque remolque (T3S2S1S2)»: largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 5,45 / 5,70 / 1,40 / 2,15 / 5,70 m, vuelo trasero 1,40 m; la tabla no da cuánto sobresale el tracto detrás de su eje motriz, ni el frente de los semirremolques, ni el bastidor del antetren; Figura 202.43 «Giro mínimo para semirremolques dobles (T3S2S2) Trayectoria 30º», p. 78 (el tracto del T3S2S2 termina 2,02 m detrás de su eje motriz); Figura 202.37 «Giro mínimo para remolques simples (C2R1) Trayectoria 30º», p. 71 (el bastidor del antetren del C2R1 termina 0,78 m detrás de su eje); MINVU, Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana (REDEVU, edición 2009), lámina 2.02.402G, p. 35 (del frente del semirremolque al pivote 1,30 m)"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Supuestos del complemento, porque el manual no dibuja este vehículo; de cada medida se toma la mayor de las que hay, del lado seguro. Tracto: voladizo delantero 1,20 m (tabla) y su cola 2,02 m detrás del centro de su eje trasero, la del tracto del T3S2S2 de la misma norma, medida en su figura, mayor que los 1,35 m de AASHTO que llevan el T2S1 y el T3S3: largo 1,20 + 5,45 + 2,02 = 8,670 m. Semirremolque y remolque: su frente 1,30 m delante del pivote, el del semirremolque de la lámina G de REDEVU, como en el T2S1 y el T3S3, mayor que los 1,26 m del primer semirremolque del T3S2S2; su cola, 1,40 m detrás de su eje, donde la tabla pone el enganche del semirremolque y el vuelo trasero del remolque. Largo del semirremolque 1,30 + 5,734 + 1,40 = 8,434 m (con el pivote ajustado; una unidad arrastrada mide su voladizo delantero desde el enganche) y del remolque, 1,30 + 5,70 + 1,40 = 8,400 m. Antetren: el ojo de la lanza en el enganche (voladizo delantero 0) y su bastidor hasta 0,78 m detrás del eje, el del antetren del C2R1 de la misma norma, medido en su figura, mayor que los 0,55 m que se suponen en el antetren del WB-20D de AASHTO: largo 2,15 + 0,78 = 2,930 m"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Semirremolque remolque (T3S2S1S2)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 5,45 / 5,70 / 1,40 / 2,15 / 5,70 m, vuelo trasero 1,40 m, radio mínimo de la rueda exterior 13,70 m: con vuelo lateral 0,00 m y ancho ejes igual al ancho total, el borde exterior de las ruedas va en el costado de la carrocería; la tabla no da el ancho de los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La tabla da un ancho sobre los ejes de 2,60 m, igual al ancho total, y un vuelo lateral de 0,00 m: el borde exterior de cada rueda queda en el costado de la carrocería (vía + ancho de neumático = ancho). El neumático de 0,30 m es un supuesto del complemento: vía = 2,60 − 0,30 = 2,300 m. Las ruedas de las unidades arrastradas también quedan en el costado: el radio interior publicado se alcanza con la posición del pivote, que la tabla no da (ver la fuente del enganche)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Semirremolque remolque (T3S2S1S2)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 5,45 / 5,70 / 1,40 / 2,15 / 5,70 m, vuelo trasero 1,40 m, radio mínimo de la rueda exterior 13,70 m; Tabla 202.10 «Semirremolque-Remolque (T3S2S2) Radios máximos/mínimos y ángulos», p. 84, a 180°: radio máximo exterior del vehículo (E) 14,22 m, radio mínimo interior del vehículo (I) 6,68 m, ángulo máximo de dirección 23,4°; §202.04 «Giro mínimo de vehículos tipo», p. 28: la trayectoria exterior la sigue la rueda delantera exterior y la interior, la rueda trasera interior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de la rueda exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 13,70 m, L = 5,45 m y d = 1,300 m (del centro del eje al borde exterior del neumático, en el costado), que da 25,809°. El manual imprime el ángulo de la rueda delantera exterior: el de la recta del centro del giro al borde exterior de esa rueda con la línea del eje trasero, atan(L / (√(R² − L²))) = asen(L / R), que da 23,441°, el 23,4° de la tabla (prueba crates/steerline_engine/tests/dg2018.rs)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27: la tabla da el largo y el ancho del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

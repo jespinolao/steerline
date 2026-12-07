@@ -29,6 +29,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
     match (id, index) {
         ("aashto-wb-20d", 0) => return commercial::cabover_tractor(sketch, 1.98),
         ("aashto-wb-20d", 2) => return commercial::converter_dolly(sketch),
+        // El primer semirremolque del T3S2S2 del DG-2018, un tren doble B:
+        // su caja llega a 8,00 m del frente, 0,82 m antes del frente del
+        // segundo, y detrás va el bastidor con su quinta rueda.
+        ("dg2018-t3s2s2", 1) => return commercial::lead_semitrailer(sketch, 8.0),
         // El automóvil del P/T y del P/B de AASHTO arrastra su remolque: se
         // dibuja como la F-150 de cabina simple, a sus medidas.
         ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
@@ -36,7 +40,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
         // frente de furgón, como en su modelo 3D.
         ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
-        ("mx-sct-de-2545" | "mx-sct-de-2970", 2) => {
+        // Los antetrenes de la SCT, de dos ejes, y los del DG-2018, de uno
+        // (el del T3S2S1S2 y el del remolque del C2R1), cuya cola pasa más
+        // atrás del eje que la del WB-20D.
+        ("mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2", 2) | ("dg2018-c2r1", 1) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
         }

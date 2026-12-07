@@ -201,7 +201,8 @@ Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velo
 
 ## Lo que falta
 
-- **Austroads** (Australia y Nueva Zelanda), el **DG-2018** (Perú) y el manual del **DNER** (Brasil): no están, porque no se leyeron sus tablas de fricción lateral en los documentos oficiales.
+- **Austroads** (Australia y Nueva Zelanda) y el manual del **DNER** (Brasil): no están, porque no se leyeron sus tablas de fricción lateral en los documentos oficiales.
+- **El DG-2018** (Perú): no está. Su tabla, la Tabla 302.02 «Radios mínimos y peraltes máximos para diseño de carreteras» (p. 129), se leyó en el manual, pero no se agregó.
 - **La JTG D20-2017** (China), la norma de trazado de carreteras: no trae tabla de fricción lateral. La que se deduce de los radios mínimos de su tabla 7.3.2 sube y baja con la velocidad, porque sus radios pequeños están redondeados, y Steerline pide una f que no suba con la velocidad: no está.
 - **Alemania:** sus directrices de trazado (RAL 2012, RAA 2008 y RASt 06, de la FGSV) son de pago y no se leyeron. No se sabe si traen la fricción, explícita o implícita.
 - **Reino Unido:** el CD 109 del DMRB no publica fricción lateral. La que se deduce de sus radios y peraltes depende del escalón de radio, no de la velocidad, así que no sirve como tabla por velocidad.
