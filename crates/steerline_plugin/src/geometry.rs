@@ -1124,7 +1124,10 @@ impl Simulation {
     /// recorrido de nuevo con la velocidad y el volante de `settings`. El
     /// primer tramo parte alineado, como la trayectoria; cada tramo que
     /// vuelve a partir tras un clic no alcanzado parte con las unidades como
-    /// las deja ahí la trayectoria dibujada.
+    /// las deja ahí la trayectoria dibujada. Desenganchada, como el dibujo
+    /// (`Parts`): el tramo que contiene el punto (`host_stretch`) se parte en
+    /// él, donde las unidades remolcadas quedan estacionadas; los tramos
+    /// anteriores van enganchados y los siguientes, con el tractor solo.
     #[cfg(test)]
     pub fn of(t: &Trajectory, settings: &FreeSteer) -> Result<Simulation, String> {
         Simulation::with_silhouettes_every(t, settings, 0.0)
@@ -1157,22 +1160,46 @@ impl Simulation {
             .collect();
         let initial = t.initial_poses();
         let restart_units = units_at_from(vehicle, &drawn, STEP, initial.as_deref(), &restarts);
+        // Desenganchada, el punto (en m de lo dibujado, en el final de su clic)
+        // y el tramo simulado que lo contiene.
+        let tractor = vehicle.without_trailers();
+        let ends: Vec<Option<f64>> = steps.iter().map(|s| s.s_end).collect();
+        let split = t
+            .uncoupled_at
+            .filter(|_| tractor.is_some())
+            .and_then(|node| cut_from(&ends, node))
+            .map(|cut| (cut, host_stretch(&restarts, cut)));
         let stretches = simulated
             .stretches
             .iter()
             .enumerate()
             .map(|(k, stretch)| {
-                let (from, frames) = match k.checked_sub(1) {
-                    None => (
-                        0.0,
-                        simulate_start(vehicle, stretch, STEP, initial.as_deref()),
-                    ),
-                    Some(j) => (
-                        restarts[j],
-                        simulate_from(vehicle, stretch, STEP, &restart_units[j]),
-                    ),
+                let (from, start) = match k.checked_sub(1) {
+                    None => (0.0, initial.as_deref()),
+                    Some(j) => (restarts[j], Some(restart_units[j].as_slice())),
                 };
                 let travel: f64 = stretch.segments.iter().map(length).sum();
+                // Las `s` de las posturas, como las de `click_ends` y
+                // `limited`, se miden desde el inicio del tramo.
+                let parts = match (split, &tractor) {
+                    // Después del tramo del punto, el tractor solo, desde su
+                    // postura donde vuelve a partir.
+                    (Some((_, host)), Some(tractor)) if k > host => Parts::of(
+                        tractor,
+                        stretch,
+                        start.and_then(|units| units.get(..1)),
+                        None,
+                    ),
+                    // El tramo del punto se parte en él.
+                    (Some((cut, host)), _) if k == host => Parts::of(
+                        vehicle,
+                        stretch,
+                        start,
+                        Some((cut - from).clamp(0.0, travel)),
+                    ),
+                    // Antes del punto, o sin él, enganchado, como siempre.
+                    _ => Parts::of(vehicle, stretch, start, None),
+                };
                 let click_ends: Vec<f64> = steps
                     .iter()
                     .filter_map(|s| s.s_end)
@@ -1186,7 +1213,7 @@ impl Simulation {
                     .map(|&(_, a, b)| (a, b))
                     .collect();
                 let interval = interval_stations(travel, every);
-                simulated_stretch(vehicle, &frames, &click_ends, &interval, &limited)
+                simulated_stretch(&parts, &click_ends, &interval, &limited)
             })
             .collect();
         Ok(Simulation {
@@ -1196,18 +1223,30 @@ impl Simulation {
     }
 }
 
-/// Lo que se dibuja de un tramo simulado de `frames`, con los clics que
+/// El tramo simulado que contiene el punto de desenganche, a `cut` m del
+/// inicio de lo dibujado, con `restarts` donde vuelve a partir cada tramo
+/// después del primero (en m de lo dibujado): el último que parte en el corte
+/// o antes. Un corte en el final de un clic no alcanzado cae en el tramo que
+/// vuelve a partir ahí.
+fn host_stretch(restarts: &[f64], cut: f64) -> usize {
+    restarts
+        .iter()
+        .rposition(|&r| r <= cut + S_EPS)
+        .map_or(0, |j| j + 1)
+}
+
+/// Lo que se dibuja de un tramo simulado con las posturas de `parts` (partidas
+/// en el punto de desenganche, si el tramo lo contiene), con los clics que
 /// terminan en él a `click_ends` m de su inicio, una silueta más en cada
 /// estación de `interval` (ver `with_interval`) y el volante limitado en
 /// `limited`.
 fn simulated_stretch(
-    vehicle: &Vehicle,
-    frames: &[Frame],
+    parts: &Parts,
     click_ends: &[f64],
     interval: &[f64],
     limited: &[(f64, f64)],
 ) -> SimulatedStretch {
-    let sweep = sweep::sweep(vehicle, frames, crate::drive::DEFAULT_FRAME_EVERY);
+    let sweep = parts.sweep(sweep::sweep, crate::drive::DEFAULT_FRAME_EVERY);
     let limit_ranges: Vec<(f64, f64)> = sweep
         .over_articulation
         .iter()
@@ -1215,8 +1254,12 @@ fn simulated_stretch(
         .copied()
         .collect();
     let stations = with_interval(click_ends, &limit_ranges, interval);
-    let plans = plans_at_clicks(vehicle, frames, &stations, click_ends.len(), &limit_ranges);
-    let axle: Vec<(f64, f64)> = frames.iter().map(|f| front_axle(vehicle, f)).collect();
+    let plans = parts.plans(&stations, click_ends.len(), &limit_ranges);
+    let frames = parts.frames();
+    let axle: Vec<(f64, f64)> = frames
+        .iter()
+        .map(|f| front_axle(parts.vehicle, f))
+        .collect();
     // De la postura en `a` o antes a la postura en `b` o después: ningún
     // tramo limitado se pierde, por corto que sea.
     let last = frames.len().saturating_sub(1);
@@ -2869,6 +2912,69 @@ mod tests {
             .filter(|w| w.len() == g.frames.len())
             .count();
         assert_eq!(full_length, crate::draw::front_wheel_traces(&tractor).len());
+    }
+
+    #[test]
+    fn the_stretch_that_holds_the_cut_is_the_last_one_starting_at_or_before_it() {
+        let restarts = [10.0, 20.0, 30.0];
+        for (cut, host) in [
+            (0.0, 0),
+            (5.0, 0),
+            (10.0, 1),
+            (15.0, 1),
+            (20.0, 2),
+            (35.0, 3),
+        ] {
+            assert_eq!(host_stretch(&restarts, cut), host, "{cut}");
+        }
+        assert_eq!(host_stretch(&[], 7.0), 0);
+    }
+
+    #[test]
+    fn an_uncoupled_simulation_parks_the_trailer_at_the_end_of_its_click() {
+        let steps = vec![arc_to(30.0, 0.0), arc_to(60.0, 15.0)];
+        let settings = FreeSteer::default();
+        let coupled = uncoupled("aashto-wb-19", steps.clone(), None);
+        let whole = Simulation::of(&coupled, &settings).unwrap();
+        assert!(whole.simulated.missed.is_empty());
+        let (_, drawn) = drawn_steps(
+            &coupled.vehicle,
+            coupled.start,
+            coupled.start_steer(),
+            &coupled.steps(),
+            &coupled.trails,
+            &coupled.node_ends(),
+        );
+        for k in [1, 0] {
+            let u = Simulation::of(
+                &uncoupled("aashto-wb-19", steps.clone(), Some(k)),
+                &settings,
+            )
+            .unwrap();
+            let cut = if k == 0 {
+                0.0
+            } else {
+                drawn[k - 1].s_end.unwrap()
+            };
+            let plans: Vec<&PositionedPlan> = u.stretches.iter().flat_map(|s| &s.plans).collect();
+            let parked: Vec<&&PositionedPlan> = plans.iter().filter(|p| p.parked).collect();
+            assert_eq!(parked.len(), 1, "{k}");
+            assert!(
+                (parked[0].s - cut).abs() < 1e-6 && parked[0].units.len() == 2,
+                "{k}"
+            );
+            assert!(
+                plans
+                    .iter()
+                    .filter(|p| p.s > cut + 1e-6)
+                    .all(|p| p.units.len() == 1),
+                "{k}"
+            );
+            assert!(
+                area(&u.stretches[0].sweep.body) < area(&whole.stretches[0].sweep.body),
+                "{k}"
+            );
+        }
     }
 
     /// Al resolver de nuevo una trayectoria (`walk`, como en Editar, Quitar,
