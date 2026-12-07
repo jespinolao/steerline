@@ -184,6 +184,7 @@ standard =
     .cn-cjj-37 = CJJ 37-2012 (中国)
     .mx-nom-004 = NOM-004-SEDATU-2023 (墨西哥)
     .mx-sct-2018 = SCT 2018, intersecciones (墨西哥)
+    .pe-dg-2018 = DG-2018 (秘鲁)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -195,6 +196,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .pe-dg-2018-short = DG-2018
     .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
 ## STLN LIBRARY：车辆库对话框

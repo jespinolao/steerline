@@ -1288,6 +1288,7 @@ mod tests {
                 "Fricción: según la tabla NOM-004-SEDATU-2023",
             ),
             (Standard::MxSct2018, "Fricción: según la tabla SCT 2018"),
+            (Standard::PeDg2018, "Fricción: según la tabla DG-2018"),
         ] {
             let settings = SpeedSettings {
                 standard,

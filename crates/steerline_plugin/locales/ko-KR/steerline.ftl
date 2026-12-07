@@ -187,6 +187,7 @@ standard =
     .cn-cjj-37 = CJJ 37-2012 (중국)
     .mx-nom-004 = NOM-004-SEDATU-2023 (멕시코)
     .mx-sct-2018 = SCT 2018, intersecciones (멕시코)
+    .pe-dg-2018 = DG-2018 (페루)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -198,6 +199,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .pe-dg-2018-short = DG-2018
     .newer = 도면의 횡방향미끄럼마찰계수 표가 더 새로운 Steerline으로 저장되었습니다.
 
 ## STLN LIBRARY: 차량 라이브러리 대화상자

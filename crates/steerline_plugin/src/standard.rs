@@ -143,7 +143,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// (EE. UU.)», «Norma 3.1-IC (España)», «Sétra 2006, confort (Francia)»,
 /// «DM 2001 extraurbane (Italia)», «DM 2001 urbane (Italia)», «Kozorei
 /// (Japón)», «Gujo Gyuchik (Corea)», «CJJ 37-2012 (China)»,
-/// «NOM-004-SEDATU-2023 (México)» o «SCT 2018, intersecciones (México)».
+/// «NOM-004-SEDATU-2023 (México)», «SCT 2018, intersecciones (México)» o
+/// «DG-2018 (Perú)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -157,13 +158,14 @@ pub fn option_name(standard: Standard) -> String {
         Standard::CnCjj37 => tr!("standard", "cn-cjj-37"),
         Standard::MxNom004 => tr!("standard", "mx-nom-004"),
         Standard::MxSct2018 => tr!("standard", "mx-sct-2018"),
+        Standard::PeDg2018 => tr!("standard", "pe-dg-2018"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
-/// «NOM-004-SEDATU-2023» o «SCT 2018».
+/// «NOM-004-SEDATU-2023», «SCT 2018» o «DG-2018».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -177,6 +179,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::CnCjj37 => tr!("standard", "cn-cjj-37-short"),
         Standard::MxNom004 => tr!("standard", "mx-nom-004-short"),
         Standard::MxSct2018 => tr!("standard", "mx-sct-2018-short"),
+        Standard::PeDg2018 => tr!("standard", "pe-dg-2018-short"),
     }
 }
 
@@ -341,7 +344,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 11]| {
+        let named = |options: [&str; 12]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -354,8 +357,9 @@ mod tests {
                 "CJJ 37-2012",
                 "NOM-004-SEDATU-2023",
                 "SCT 2018",
+                "DG-2018",
             ];
-            std::array::from_fn::<_, 11, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 12, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -371,6 +375,7 @@ mod tests {
                 "CJJ 37-2012 (China)",
                 "NOM-004-SEDATU-2023 (México)",
                 "SCT 2018, intersecciones (México)",
+                "DG-2018 (Perú)",
             ])
         );
         assert_eq!(
@@ -387,6 +392,7 @@ mod tests {
                 "CJJ 37-2012 (China)",
                 "NOM-004-SEDATU-2023 (Mexico)",
                 "SCT 2018, intersecciones (Mexico)",
+                "DG-2018 (Peru)",
             ])
         );
         assert_eq!(
@@ -403,6 +409,7 @@ mod tests {
                 "CJJ 37-2012 (Chine)",
                 "NOM-004-SEDATU-2023 (Mexique)",
                 "SCT 2018, intersecciones (Mexique)",
+                "DG-2018 (Pérou)",
             ])
         );
         assert_eq!(
@@ -419,6 +426,7 @@ mod tests {
                 "CJJ 37-2012 (China)",
                 "NOM-004-SEDATU-2023 (Mexiko)",
                 "SCT 2018, intersecciones (Mexiko)",
+                "DG-2018 (Peru)",
             ])
         );
         assert_eq!(
@@ -435,6 +443,7 @@ mod tests {
                 "CJJ 37-2012 (Cina)",
                 "NOM-004-SEDATU-2023 (Messico)",
                 "SCT 2018, intersecciones (Messico)",
+                "DG-2018 (Perù)",
             ])
         );
         assert_eq!(
@@ -451,6 +460,7 @@ mod tests {
                 "CJJ 37-2012 (中国)",
                 "NOM-004-SEDATU-2023 (墨西哥)",
                 "SCT 2018, intersecciones (墨西哥)",
+                "DG-2018 (秘鲁)",
             ])
         );
         assert_eq!(
@@ -467,6 +477,7 @@ mod tests {
                 "CJJ 37-2012 (中国)",
                 "NOM-004-SEDATU-2023 (メキシコ)",
                 "SCT 2018, intersecciones (メキシコ)",
+                "DG-2018 (ペルー)",
             ])
         );
         assert_eq!(
@@ -483,6 +494,7 @@ mod tests {
                 "CJJ 37-2012 (중국)",
                 "NOM-004-SEDATU-2023 (멕시코)",
                 "SCT 2018, intersecciones (멕시코)",
+                "DG-2018 (페루)",
             ])
         );
     }

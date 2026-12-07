@@ -482,7 +482,8 @@ mod tests {
                 "Gujo Gyuchik (Corea)",
                 "CJJ 37-2012 (China)",
                 "NOM-004-SEDATU-2023 (México)",
-                "SCT 2018, intersecciones (México)"
+                "SCT 2018, intersecciones (México)",
+                "DG-2018 (Perú)"
             ]
         );
         assert_eq!(index, 0);

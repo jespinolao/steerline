@@ -185,6 +185,7 @@ standard =
     .cn-cjj-37 = CJJ 37-2012 (中国)
     .mx-nom-004 = NOM-004-SEDATU-2023 (メキシコ)
     .mx-sct-2018 = SCT 2018, intersecciones (メキシコ)
+    .pe-dg-2018 = DG-2018 (ペルー)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -196,6 +197,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .pe-dg-2018-short = DG-2018
     .newer = 図面の横すべり摩擦係数の表はより新しい Steerline で保存されています。
 
 ## STLN LIBRARY: 車両ライブラリのダイアログ

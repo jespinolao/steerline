@@ -187,6 +187,7 @@ standard =
     .cn-cjj-37 = CJJ 37-2012 (China)
     .mx-nom-004 = NOM-004-SEDATU-2023 (Mexiko)
     .mx-sct-2018 = SCT 2018, intersecciones (Mexiko)
+    .pe-dg-2018 = DG-2018 (Peru)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -198,6 +199,7 @@ standard =
     .cn-cjj-37-short = CJJ 37-2012
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
+    .pe-dg-2018-short = DG-2018
     .newer = Die Tabelle der Seitenreibungsbeiwerte in der Zeichnung wurde von einem neueren Steerline gespeichert.
 
 ## STLN LIBRARY: das Dialogfeld der Fahrzeugbibliothek
