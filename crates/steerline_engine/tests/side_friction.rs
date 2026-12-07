@@ -271,22 +271,66 @@ fn dg_2018_is_its_table_302_02() {
     }
 }
 
+/// Brasil: el DNER 1999, Quadro 5.4.3.1, p. 71. Llana de 60 a 70 km/h y de
+/// 80 a 90 km/h. Frente a la de AASHTO, más baja de 30 a 60 km/h, igual a 70
+/// y 80 km/h y más alta de 90 a 120 km/h.
+#[test]
+fn dner_1999_is_its_quadro_5_4_3_1() {
+    let rows = [
+        (30.0, 0.20),
+        (40.0, 0.18),
+        (50.0, 0.16),
+        (60.0, 0.15),
+        (70.0, 0.15),
+        (80.0, 0.14),
+        (90.0, 0.14),
+        (100.0, 0.13),
+        (110.0, 0.12),
+        (120.0, 0.11),
+    ];
+    assert_eq!(Standard::BrDner1999.table(), &rows);
+    assert!(close(table_friction(Standard::BrDner1999, 35.0).0, 0.19));
+    assert!(close(table_friction(Standard::BrDner1999, 65.0).0, 0.15));
+    assert!(close(table_friction(Standard::BrDner1999, 85.0).0, 0.14));
+    assert!(close(table_friction(Standard::BrDner1999, 115.0).0, 0.115));
+    let both = |v| {
+        (
+            table_friction(Standard::BrDner1999, v).0,
+            table_friction(Standard::Aashto, v).0,
+        )
+    };
+    for v in [30.0, 40.0, 50.0, 60.0] {
+        let (brazil, aashto) = both(v);
+        assert!(brazil < aashto, "{v} km/h: {brazil} / {aashto}");
+    }
+    for v in [70.0, 80.0] {
+        let (brazil, aashto) = both(v);
+        assert!(close(brazil, aashto), "{v} km/h: {brazil} / {aashto}");
+    }
+    for v in [90.0, 100.0, 110.0, 120.0] {
+        let (brazil, aashto) = both(v);
+        assert!(brazil > aashto, "{v} km/h: {brazil} / {aashto}");
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
 /// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018,
-/// 18,5 km/h con la 3.1-IC, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO
-/// y el MOP y 24,7 km/h con la SCT.
+/// 18,5 km/h con la 3.1-IC, 19,5 km/h con la DNER 1999, 23,1 km/h con la
+/// NOM-004, unos 24 km/h con AASHTO y el MOP y 24,7 km/h con la SCT.
 #[test]
 fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
     assert!((at(Standard::JpKozorei) - (127.0 * 15.0 * 0.15_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::KrGujo) - (127.0 * 15.0 * 0.16_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::PeDg2018) - (127.0 * 15.0 * 0.17_f64).sqrt()).abs() < 1e-6);
+    assert!((at(Standard::BrDner1999) - (127.0 * 15.0 * 0.20_f64).sqrt()).abs() < 1e-6);
     assert!((16.85..16.95).contains(&at(Standard::JpKozorei)));
     assert!((17.4..17.5).contains(&at(Standard::KrGujo)));
     assert!((at(Standard::CnCjj37) - at(Standard::KrGujo)).abs() < 1e-6);
     assert!((17.95..18.05).contains(&at(Standard::PeDg2018)));
+    assert!((19.45..19.55).contains(&at(Standard::BrDner1999)));
     assert!((23.0..23.2).contains(&at(Standard::MxNom004)));
     assert!((24.6..24.8).contains(&at(Standard::MxSct2018)));
     for standard in Standard::ALL {
@@ -314,6 +358,7 @@ fn below_its_table_the_first_row_rules() {
     assert_eq!(table_friction(Standard::MxNom004, 15.0), (0.280, false));
     assert_eq!(table_friction(Standard::MxSct2018, 10.0), (0.32, false));
     assert_eq!(table_friction(Standard::PeDg2018, 20.0), (0.17, false));
+    assert_eq!(table_friction(Standard::BrDner1999, 20.0), (0.20, false));
 }
 
 #[test]
@@ -330,13 +375,14 @@ fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::MxNom004, 90.0), (0.140, true));
     assert_eq!(table_friction(Standard::MxSct2018, 80.0), (0.15, true));
     assert_eq!(table_friction(Standard::PeDg2018, 140.0), (0.08, true));
+    assert_eq!(table_friction(Standard::BrDner1999, 130.0), (0.11, true));
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
 /// bisección: hace falta que f no suba con la velocidad. Baja, salvo en los
-/// tramos llanos de las tablas de Japón, de Corea, de China y del Perú, que
-/// la publican igual en varias velocidades; ninguna sube, y cada una baja en
-/// total.
+/// tramos llanos de las tablas de Japón, de Corea, de China, del Perú y de
+/// Brasil, que la publican igual en varias velocidades; ninguna sube, y cada
+/// una baja en total.
 #[test]
 fn every_table_rises_in_speed_and_never_rises_in_friction() {
     for standard in Standard::ALL {
@@ -393,7 +439,7 @@ fn each_standard_is_saved_by_its_id() {
 /// Las normas de antes de Italia, Japón y Corea se guardan y se leen como
 /// antes: el mismo id, el mismo lugar en la lista y la misma de por defecto.
 /// Las nuevas van al final: primero las de Italia, luego las de Japón y de
-/// Corea, luego las de China y de México, y luego la del Perú.
+/// Corea, luego las de China y de México, y luego la del Perú y la de Brasil.
 #[test]
 fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [
@@ -428,7 +474,10 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
         Standard::ALL[8..11],
         [Standard::CnCjj37, Standard::MxNom004, Standard::MxSct2018]
     );
-    assert_eq!(Standard::ALL[11..], [Standard::PeDg2018]);
+    assert_eq!(
+        Standard::ALL[11..],
+        [Standard::PeDg2018, Standard::BrDner1999]
+    );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
     assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
     assert_eq!(Standard::JpKozorei.id(), "kozorei-2021");
@@ -437,6 +486,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::MxNom004.id(), "nom-004-sedatu-2023");
     assert_eq!(Standard::MxSct2018.id(), "sct-2018");
     assert_eq!(Standard::PeDg2018.id(), "dg-2018");
+    assert_eq!(Standard::BrDner1999.id(), "dner-1999");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

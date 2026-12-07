@@ -35,10 +35,10 @@ use steerline_engine::Vehicle;
 /// (`Standard::CnCjj37`, `Standard::MxNom004` y `Standard::MxSct2018`), que
 /// el formato 18 no conoce; el 20, el punto donde se desengancha el remolque
 /// (`Trajectory::uncoupled_at`), que el formato 19 dejaría caer: dibujaría
-/// enganchada una trayectoria desenganchada; el 21, la tabla del Perú
-/// (`Standard::PeDg2018`), que el formato 20 no conoce. Un Steerline anterior
-/// rechaza un formato más nuevo en vez de dejar caer esos campos o de tomar
-/// el registro por dañado.
+/// enganchada una trayectoria desenganchada; el 21, las tablas del Perú y de
+/// Brasil (`Standard::PeDg2018` y `Standard::BrDner1999`), que el formato 20
+/// no conoce. Un Steerline anterior rechaza un formato más nuevo en vez de
+/// dejar caer esos campos o de tomar el registro por dañado.
 pub const FORMAT_VERSION: u32 = 21;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -1317,37 +1317,41 @@ mod tests {
         }
     }
 
-    /// La tabla del Perú llegó con el formato 21: un registro que la guarda,
-    /// en la simulación o en el perfil, dice 21 o más, que un Steerline del
-    /// formato 20 rechaza como más nuevo, en vez de tomar por dañada la norma
-    /// que no conoce.
+    /// Las tablas del Perú y de Brasil llegaron con el formato 21: un registro
+    /// que guarda una, en la simulación o en el perfil, dice 21 o más, que un
+    /// Steerline del formato 20 rechaza como más nuevo, en vez de tomar por
+    /// dañada la norma que no conoce.
     #[test]
-    fn the_table_of_peru_is_written_as_format_21() {
+    fn the_tables_of_peru_and_brazil_are_written_as_format_21() {
         use steerline_engine::side_friction::Standard;
         const _: () = assert!(FORMAT_VERSION >= 21);
-        let standard = Standard::PeDg2018;
-        let mut t = trajectory("T-34", 2);
-        t.simulation = Some(FreeSteer {
-            speed_kmh: 30.0,
-            standard,
-            ..FreeSteer::default()
-        });
-        t.profile = Some(Profile {
-            settings: steerline_engine::speed::SpeedSettings {
+        for (standard, id) in [
+            (Standard::PeDg2018, "dg-2018"),
+            (Standard::BrDner1999, "dner-1999"),
+        ] {
+            let mut t = trajectory("T-34", 2);
+            t.simulation = Some(FreeSteer {
+                speed_kmh: 30.0,
                 standard,
-                ..steerline_engine::speed::SpeedSettings::default()
-            },
-            marks_every: 10.0,
-            at: Click { x: 0.0, y: 0.0 },
-        });
-        let value = record_json(&t);
-        assert_eq!(value["version"], u64::from(FORMAT_VERSION));
-        assert_eq!(value["simulation"]["standard"], "dg-2018");
-        assert_eq!(value["profile"]["settings"]["standard"], "dg-2018");
-        let back = decode(&encode(&t)).unwrap();
-        assert_eq!(back, t);
-        assert_eq!(back.simulation.unwrap().standard, standard);
-        assert_eq!(back.profile.unwrap().settings.standard, standard);
+                ..FreeSteer::default()
+            });
+            t.profile = Some(Profile {
+                settings: steerline_engine::speed::SpeedSettings {
+                    standard,
+                    ..steerline_engine::speed::SpeedSettings::default()
+                },
+                marks_every: 10.0,
+                at: Click { x: 0.0, y: 0.0 },
+            });
+            let value = record_json(&t);
+            assert_eq!(value["version"], u64::from(FORMAT_VERSION));
+            assert_eq!(value["simulation"]["standard"], id);
+            assert_eq!(value["profile"]["settings"]["standard"], id);
+            let back = decode(&encode(&t)).unwrap();
+            assert_eq!(back, t);
+            assert_eq!(back.simulation.unwrap().standard, standard);
+            assert_eq!(back.profile.unwrap().settings.standard, standard);
+        }
     }
 
     #[test]

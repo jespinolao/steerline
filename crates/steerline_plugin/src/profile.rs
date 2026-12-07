@@ -1289,6 +1289,7 @@ mod tests {
             ),
             (Standard::MxSct2018, "Fricción: según la tabla SCT 2018"),
             (Standard::PeDg2018, "Fricción: según la tabla DG-2018"),
+            (Standard::BrDner1999, "Fricción: según la tabla DNER 1999"),
         ] {
             let settings = SpeedSettings {
                 standard,

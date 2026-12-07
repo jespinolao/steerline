@@ -6,7 +6,7 @@
 //! dos filas se interpola en línea recta; bajo la primera fila rige la
 //! primera y sobre la última, la última. En ninguna tabla f sube con la
 //! velocidad: baja o, en los tramos llanos de las de Japón, de Corea, de
-//! China y del Perú, se mantiene.
+//! China, del Perú y de Brasil, se mantiene.
 
 use serde::{Deserialize, Serialize};
 
@@ -62,6 +62,10 @@ pub enum Standard {
     /// (Perú): la fricción de su tabla de radios mínimos.
     #[serde(rename = "dg-2018")]
     PeDg2018,
+    /// Basada en el Manual de projeto geométrico de rodovias rurais del DNER
+    /// (Brasil, 1999): su cuadro de la fricción transversal máxima admisible.
+    #[serde(rename = "dner-1999")]
+    BrDner1999,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -272,9 +276,33 @@ const PE_DG2018: &[(f64, f64)] = &[
     (130.0, 0.08),
 ];
 
+/// La del *Manual de projeto geométrico de rodovias rurais* del DNER (Brasil),
+/// IPR 706, 1999, aprobado por la Resolución nº 15/99 de su Conselho
+/// Administrativo: Quadro 5.4.3.1 «Valores máximos admissíveis de
+/// coeficientes de atrito transversal», p. 71, fila «Coeficiente de atrito
+/// transversal fmax» por velocidad directriz, una sola f con cualquier peralte
+/// máximo (de 4 a 12 %, p. 98). La calcula con la fórmula de Steerline (la
+/// misma página). Llana de 60 a 70 km/h y de 80 a 90 km/h; más baja que la de
+/// AASHTO hasta 60 km/h y más alta desde 90 km/h. No cubre sobre 120 km/h ni
+/// bajo 30 km/h, y bajo 30 km/h el manual no da fila ni regla: rige la
+/// primera, como en todas las tablas. El DNIT la repite hasta 110 km/h en el
+/// IPR 740 (2010), Tabela 44, p. 237.
+const BR_DNER1999: &[(f64, f64)] = &[
+    (30.0, 0.20),
+    (40.0, 0.18),
+    (50.0, 0.16),
+    (60.0, 0.15),
+    (70.0, 0.15),
+    (80.0, 0.14),
+    (90.0, 0.14),
+    (100.0, 0.13),
+    (110.0, 0.12),
+    (120.0, 0.11),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 12] = [
+    pub const ALL: [Standard; 13] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -287,6 +315,7 @@ impl Standard {
         Standard::MxNom004,
         Standard::MxSct2018,
         Standard::PeDg2018,
+        Standard::BrDner1999,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -304,6 +333,7 @@ impl Standard {
             Standard::MxNom004 => MX_NOM004,
             Standard::MxSct2018 => MX_SCT2018,
             Standard::PeDg2018 => PE_DG2018,
+            Standard::BrDner1999 => BR_DNER1999,
         }
     }
 
@@ -322,6 +352,7 @@ impl Standard {
             Standard::MxNom004 => "nom-004-sedatu-2023",
             Standard::MxSct2018 => "sct-2018",
             Standard::PeDg2018 => "dg-2018",
+            Standard::BrDner1999 => "dner-1999",
         }
     }
 

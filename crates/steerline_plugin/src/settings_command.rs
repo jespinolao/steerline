@@ -483,7 +483,8 @@ mod tests {
                 "CJJ 37-2012 (China)",
                 "NOM-004-SEDATU-2023 (México)",
                 "SCT 2018, intersecciones (México)",
-                "DG-2018 (Perú)"
+                "DG-2018 (Perú)",
+                "DNER 1999 (Brasil)"
             ]
         );
         assert_eq!(index, 0);

@@ -187,6 +187,7 @@ standard =
     .mx-nom-004 = NOM-004-SEDATU-2023 (Mexique)
     .mx-sct-2018 = SCT 2018, intersecciones (Mexique)
     .pe-dg-2018 = DG-2018 (Pérou)
+    .br-dner-1999 = DNER 1999 (Brésil)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -199,6 +200,7 @@ standard =
     .mx-nom-004-short = NOM-004-SEDATU-2023
     .mx-sct-2018-short = SCT 2018
     .pe-dg-2018-short = DG-2018
+    .br-dner-1999-short = DNER 1999
     .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
 ## STLN LIBRARY : la boîte de la bibliothèque de véhicules
