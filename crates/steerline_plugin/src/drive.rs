@@ -169,9 +169,10 @@ struct Checkpoint {
     steps: usize,
     nodes: usize,
     trails: usize,
-    /// Los tramos desde `cut`: un clic Libre por clics puede resolver de
-    /// nuevo el clic anterior, cuyos tramos empiezan ahí.
-    cut: usize,
+    /// Desde qué tramo de `segments` va `tail`, los tramos que había desde
+    /// ahí: un clic Libre por clics puede resolver de nuevo el clic anterior,
+    /// cuyos tramos empiezan ahí.
+    tail_from: usize,
     tail: Vec<Segment>,
     steer: f64,
     travel: f64,
@@ -1177,15 +1178,15 @@ impl Drive {
 impl Drive {
     /// Cómo está la conducción ahora, antes de un clic del usuario.
     fn checkpoint(&self) -> Checkpoint {
-        let cut = self
+        let tail_from = self
             .last_waypoint
             .map_or(self.segments.len(), |p| p.segments);
         Checkpoint {
             steps: self.clicks.len(),
             nodes: self.nodes.len(),
             trails: self.trails.len(),
-            cut,
-            tail: self.segments[cut..].to_vec(),
+            tail_from,
+            tail: self.segments[tail_from..].to_vec(),
             steer: self.steer,
             travel: self.travel,
             click_ends: self.click_ends.len(),
@@ -1200,7 +1201,7 @@ impl Drive {
         self.steering.truncate(c.steps);
         self.nodes.truncate(c.nodes);
         self.trails.truncate(c.trails);
-        self.segments.truncate(c.cut);
+        self.segments.truncate(c.tail_from);
         self.segments.extend(c.tail);
         self.steer = c.steer;
         self.travel = c.travel;
@@ -4867,21 +4868,59 @@ mod tests {
     }
 
     /// Continuar una trayectoria desenganchada: la vista previa lleva el
-    /// tractor solo después del punto, como lo dibujará el clic.
+    /// tractor solo después del punto, como lo dibujará el clic. Con el punto
+    /// en el primer clic y en el último.
     #[test]
     fn the_preview_after_the_uncoupling_point_draws_the_tractor_alone() {
+        for k in [1, 2] {
+            let mut doc = FakeDoc::with_insunits(6);
+            let out = outbox();
+            let t = uncoupled_two_clicks(&mut doc, &out, k);
+            let mut d = picking(&mut doc, &out, Resume::Extend, &t);
+            let before = d.clone();
+            let cursor = pt(62.0, 50.0);
+            let preview = d.on_cursor_move(cursor);
+            d.on_point(cursor);
+            assert_eq!(d.clicks.len(), 3, "{k}: {}", d.prompt());
+            let ends = before.click_ends.clone();
+            let cut = before.cut(&ends);
+            assert_eq!(cut, Some(ends[k - 1]), "{k}");
+            let wires = |cut| {
+                geometry::bounded_wires_from(
+                    &d.vehicle,
+                    d.frame_every,
+                    d.scale,
+                    &Path {
+                        start: d.start.unwrap(),
+                        segments: d.segments.clone(),
+                    },
+                    before.travel + PREVIEW_REACH,
+                    &ends,
+                    before.initial_poses().as_deref(),
+                    cut,
+                )
+            };
+            assert_eq!(format!("{preview:?}"), format!("{:?}", wires(cut)), "{k}");
+            assert_ne!(format!("{preview:?}"), format!("{:?}", wires(None)), "{k}");
+        }
+    }
+
+    /// Desenganchada en su comienzo (el nodo 0), Continuar lleva en la vista
+    /// previa el tractor solo desde el comienzo y conserva el punto, y Copiar
+    /// también lo conserva.
+    #[test]
+    fn continuing_and_copying_a_path_uncoupled_at_its_start_keep_the_point() {
         let mut doc = FakeDoc::with_insunits(6);
         let out = outbox();
-        let t = uncoupled_two_clicks(&mut doc, &out, 1);
+        let t = uncoupled_two_clicks(&mut doc, &out, 0);
         let mut d = picking(&mut doc, &out, Resume::Extend, &t);
+        assert_eq!(d.cut_click, Some(0));
+        assert_eq!(d.cut(&d.click_ends), Some(0.0));
         let before = d.clone();
         let cursor = pt(62.0, 50.0);
         let preview = d.on_cursor_move(cursor);
         d.on_point(cursor);
         assert_eq!(d.clicks.len(), 3, "{}", d.prompt());
-        let ends = before.click_ends.clone();
-        let cut = before.cut(&ends);
-        assert_eq!(cut, Some(ends[0]));
         let wires = |cut| {
             geometry::bounded_wires_from(
                 &d.vehicle,
@@ -4892,13 +4931,52 @@ mod tests {
                     segments: d.segments.clone(),
                 },
                 before.travel + PREVIEW_REACH,
-                &ends,
+                &before.click_ends,
                 before.initial_poses().as_deref(),
                 cut,
             )
         };
-        assert_eq!(format!("{preview:?}"), format!("{:?}", wires(cut)));
+        assert_eq!(format!("{preview:?}"), format!("{:?}", wires(Some(0.0))));
         assert_ne!(format!("{preview:?}"), format!("{:?}", wires(None)));
+        let longer = enter_and_finish(&mut d, &mut doc, &out);
+        assert_eq!(
+            (&longer.id, longer.uncoupled_at, &longer.vehicle),
+            (&t.id, Some(0), &t.vehicle)
+        );
+        let mut c = picking(&mut doc, &out, Resume::Copy, &longer);
+        assert_eq!(c.cut_click, Some(0));
+        let copy = enter_and_finish(&mut c, &mut doc, &out);
+        assert_ne!(copy.id, longer.id);
+        assert_eq!(copy.uncoupled_at, Some(0));
+    }
+
+    /// Continuar como nueva desde una trayectoria cuyo clic del punto no se
+    /// conduce (aquí, detrás del vehículo): no hay corte, así que parte con el
+    /// vehículo entero, como lo deja el final.
+    #[test]
+    fn branching_from_a_path_whose_point_is_not_driven_keeps_the_whole_vehicle() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let out = outbox();
+        let mut t = drawn_turning(&mut doc, &out);
+        t.set_steps(vec![
+            (Click { x: 30.0, y: 0.0 }, Steering::Arc),
+            (Click { x: 10.0, y: 0.0 }, Steering::Arc),
+            (Click { x: 55.0, y: 20.0 }, Steering::Arc),
+        ]);
+        t.initial_units.clear();
+        t.uncoupled_at = Some(2);
+        let t = crate::edit::redraw(&mut doc, &t).unwrap();
+        assert_eq!(t.uncoupled_at, Some(2));
+        assert!(t.vehicle.units.len() >= 2);
+        assert_eq!(geometry::cut_at(&t), None);
+        let mut b = picking(&mut doc, &out, Resume::Branch, &t);
+        assert_eq!(b.vehicle, t.vehicle);
+        b.on_point(pt(62.0, 50.0));
+        let new = enter_and_finish(&mut b, &mut doc, &out);
+        assert_eq!(new.vehicle, t.vehicle);
+        assert_eq!(new.uncoupled_at, None);
+        assert_eq!(new.initial_units, geometry::end_units(&t));
+        assert_eq!(new.initial_units.len(), t.vehicle.units.len());
     }
 
     /// Continuar conserva el punto y el vehículo completo; Copiar conserva el
