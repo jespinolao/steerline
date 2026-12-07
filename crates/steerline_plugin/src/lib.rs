@@ -39,7 +39,7 @@ use commands::Command;
 use doc::{Doc, DrawingId};
 use drive::{Drive, Live, Mode, Resume, DEFAULT_FRAME_EVERY};
 use edit::{
-    Change, ChangeVehicle, Delete, EditNodes, PlaceStamp, RemoveLast, ToggleModel, Uncouple,
+    Change, ChangeVehicle, Couple, Delete, EditNodes, PlaceStamp, RemoveLast, ToggleModel, Uncouple,
 };
 use mailbox::Mailbox;
 use ocs_plugin_api::host::{BuiltinPlugin, HostApi, InteractiveCommand};
@@ -236,7 +236,7 @@ fn library_vehicles() -> (Vec<Vehicle>, Vec<library::FileError>) {
 /// El mensaje de un id sin vehículo: el error y, si hay archivos de la carpeta
 /// del usuario que se rechazaron, por qué (el vehículo buscado puede ser uno
 /// de ellos). `rejected` son esos porqués, ya redactados (`engine_text`).
-fn not_found(error: String, rejected: &[String]) -> String {
+pub(crate) fn not_found(error: String, rejected: &[String]) -> String {
     if rejected.is_empty() {
         return error;
     }
@@ -249,7 +249,7 @@ fn not_found(error: String, rejected: &[String]) -> String {
 }
 
 /// El vehículo `id` de `vehicles` (sin distinguir mayúsculas si no hay uno exacto).
-fn find<'a>(vehicles: &'a [Vehicle], id: &str) -> Result<&'a Vehicle, String> {
+pub(crate) fn find<'a>(vehicles: &'a [Vehicle], id: &str) -> Result<&'a Vehicle, String> {
     vehicles
         .iter()
         .find(|v| v.id == id)
@@ -621,6 +621,17 @@ impl Steerline {
         }
     }
 
+    /// `STLN COUPLE`: vuelve a enganchar el remolque de una trayectoria
+    /// desenganchada: la rehace con el conjunto entero.
+    fn couple(&self, host: &mut dyn HostApi) {
+        let (vehicles, rejected) = all_vehicles();
+        let ticket = self.pending.open(host.tab_id());
+        match Couple::start(host, vehicles, rejected, ticket) {
+            Ok(command) => host.start_interactive(Box::new(command)),
+            Err(error) => host.push_error(&error),
+        }
+    }
+
     /// `STLN CUSTOM [id]`: abre el cuadro de un vehículo propio a partir
     /// del vehículo `id` o, sin él, del actual.
     fn custom_vehicle(&self, host: &mut dyn HostApi, id: Option<&str>) {
@@ -930,6 +941,7 @@ impl BuiltinPlugin for Steerline {
                 self.change_vehicle(host, commands::argument(input))
             }
             Some(Ok(Command::Uncouple)) => self.uncouple(host),
+            Some(Ok(Command::Couple)) => self.couple(host),
             Some(Ok(Command::Delete)) => self.delete(host),
             Some(Ok(Command::RemoveLast)) => self.remove_last(host),
             Some(Ok(Command::Stamp)) => self.stamp(host),

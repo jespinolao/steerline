@@ -1405,6 +1405,115 @@ impl InteractiveCommand for Uncouple {
     }
 }
 
+/// Error de que la trayectoria elegida no está desenganchada.
+fn not_uncoupled() -> String {
+    tr!("edit", "not-uncoupled")
+}
+
+/// El cambio que vuelve a enganchar `t`. Con punto de desenganche
+/// (`Trajectory::uncoupled_at`), solo lo quita: nada se rehace. Una trayectoria
+/// de antes, rehecha con el vehículo sin remolques (`{id}-sin-remolque`), se
+/// rehace con el completo, que se busca en `vehicles` por su id de biblioteca
+/// (`rejected` son los archivos del usuario que se rechazaron, para el error).
+/// `Err` es por qué no se puede.
+pub(crate) fn coupled(
+    t: Trajectory,
+    vehicles: &[Vehicle],
+    rejected: &[String],
+) -> Result<Change, String> {
+    if t.uncoupled_at.is_some() {
+        return Ok(Change::Redo {
+            before: t.clone(),
+            after: Trajectory {
+                uncoupled_at: None,
+                ..t
+            },
+        });
+    }
+    if t.vehicle.catalogue_id() == t.vehicle.id {
+        return Err(not_uncoupled());
+    }
+    let mut full = crate::find(vehicles, t.vehicle.catalogue_id())
+        .map_err(|e| crate::not_found(e, rejected))?
+        .clone();
+    if full.units.len() < 2 {
+        return Err(no_trailer());
+    }
+    // La consigna de dirección trasera que tenía el tractor se conserva.
+    if same_unit_for_start(&full.units[0], &t.vehicle.units[0]) {
+        full.units[0] = t.vehicle.units[0].clone();
+    }
+    redo_with(&full, t, true)
+}
+
+/// `STLN COUPLE`: elegir una trayectoria desenganchada y volver a enganchar su
+/// remolque. Con un punto de desenganche, solo se quita; una de antes, rehecha
+/// con el vehículo sin remolques, se rehace con el completo. Todo en un solo
+/// paso de deshacer.
+pub struct Couple {
+    catalog: Catalog,
+    /// Los vehículos de la biblioteca, donde se busca el completo.
+    vehicles: Vec<Vehicle>,
+    /// Por qué se rechazaron los archivos del usuario, ya redactado.
+    rejected: Vec<String>,
+    note: Option<String>,
+    ticket: Ticket<Change>,
+}
+
+impl Couple {
+    pub fn start<D: Doc + ?Sized>(
+        doc: &mut D,
+        vehicles: Vec<Vehicle>,
+        rejected: Vec<String>,
+        ticket: Ticket<Change>,
+    ) -> Result<Couple, String> {
+        Ok(Couple {
+            catalog: Catalog::load_some(doc)?,
+            vehicles,
+            rejected,
+            note: None,
+            ticket,
+        })
+    }
+}
+
+impl InteractiveCommand for Couple {
+    fn prompt(&self) -> String {
+        asking(&self.note, &tr!("edit", "pick-path-to-couple"))
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        self.note = Some(pick_an_entity());
+        CommandStep::NeedPoint
+    }
+
+    fn on_enter(&mut self) -> CommandStep {
+        CommandStep::Cancel
+    }
+
+    fn needs_object_pick(&self) -> bool {
+        true
+    }
+
+    fn on_object_pick(&mut self, handle: Handle, _pt: [f64; 3]) -> CommandStep {
+        self.note = None;
+        let t = match self.catalog.picked(handle) {
+            Ok(t) => t.clone(),
+            Err(why) => {
+                self.note = Some(why);
+                return CommandStep::NeedPoint;
+            }
+        };
+        match coupled(t, &self.vehicles, &self.rejected) {
+            Ok(change) => self.ticket.post(change),
+            Err(why) => {
+                self.note = Some(why);
+                CommandStep::NeedPoint
+            }
+        }
+    }
+}
+
 fn missing_height() -> String {
     tr!("edit", "missing-height")
 }
@@ -2276,6 +2385,15 @@ mod tests {
             Box::new(RemoveLast::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(Uncouple::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(
+                Couple::start(
+                    &mut doc,
+                    steerline_engine::library::builtin(),
+                    Vec::new(),
+                    mailbox.open(0),
+                )
+                .unwrap(),
+            ),
         ];
         for mut c in commands {
             assert!(matches!(
@@ -2303,6 +2421,15 @@ mod tests {
             Box::new(RemoveLast::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(PlaceStamp::start(&mut doc, mailbox.open(0)).unwrap()),
             Box::new(Uncouple::start(&mut doc, mailbox.open(0)).unwrap()),
+            Box::new(
+                Couple::start(
+                    &mut doc,
+                    steerline_engine::library::builtin(),
+                    Vec::new(),
+                    mailbox.open(0),
+                )
+                .unwrap(),
+            ),
         ];
         for mut c in commands {
             assert!(matches!(
@@ -2330,6 +2457,13 @@ mod tests {
         assert!(Delete::start(&mut doc, mailbox.open(0)).is_err());
         assert!(RemoveLast::start(&mut doc, mailbox.open(0)).is_err());
         assert!(Uncouple::start(&mut doc, mailbox.open(0)).is_err());
+        assert!(Couple::start(
+            &mut doc,
+            steerline_engine::library::builtin(),
+            Vec::new(),
+            mailbox.open(0)
+        )
+        .is_err());
     }
 
     #[test]
@@ -4662,6 +4796,106 @@ mod tests {
         assert_eq!(no_trailer(), "El vehículo no tiene remolque.");
         assert_eq!(doc.undo_groups.len(), groups);
         assert_eq!(store::load(&doc, &first.id).unwrap(), before);
+    }
+
+    /// Abre `STLN COUPLE` con `vehicles` como biblioteca y elige la primera
+    /// entidad de `t`. Devuelve el comando, el paso de la elección y el buzón.
+    fn couple_with(
+        doc: &mut FakeDoc,
+        vehicles: Vec<Vehicle>,
+        t: &Trajectory,
+    ) -> (Couple, CommandStep, Mailbox<Change>) {
+        let mailbox = Mailbox::default();
+        let mut c = Couple::start(doc, vehicles, Vec::new(), mailbox.open(0)).unwrap();
+        let step = c.on_object_pick(Handle::new(t.entities[0]), pt(0.0, 0.0));
+        (c, step, mailbox)
+    }
+
+    #[test]
+    fn coupling_removes_the_point_in_one_undo() {
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.undoable = true;
+        let first = drawn(
+            &mut doc,
+            Trajectory {
+                uncoupled_at: Some(1),
+                ..wb19(&[(20.0, 0.0), (40.0, 4.0)])
+            },
+        );
+        let groups = doc.undo_groups.len();
+        let mailbox = Mailbox::default();
+        let mut c = Couple::start(
+            &mut doc,
+            steerline_engine::library::builtin(),
+            Vec::new(),
+            mailbox.open(0),
+        )
+        .unwrap();
+        assert_eq!(c.prompt(), "Elija la trayectoria a enganchar:");
+        let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        let whole = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(whole.uncoupled_at, None);
+        assert_eq!(
+            (&whole.vehicle, whole.steps()),
+            (&first.vehicle, first.steps())
+        );
+        one_more_steerline_step(&doc, groups);
+        doc.undo();
+        assert_eq!(store::load(&doc, &first.id).unwrap().uncoupled_at, Some(1));
+    }
+
+    #[test]
+    fn coupling_an_old_uncoupled_path_redoes_it_with_the_whole_vehicle() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let full = vehicle_named("aashto-wb-19");
+        let mut t = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        t.vehicle = full.without_trailers().unwrap();
+        let old = drawn(&mut doc, t);
+        let (_, step, mailbox) = couple_with(&mut doc, steerline_engine::library::builtin(), &old);
+        let whole = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(whole.vehicle.id, "aashto-wb-19");
+        assert_eq!(whole.vehicle.units, full.units);
+        assert_eq!((whole.uncoupled_at, &whole.clicks), (None, &old.clicks));
+        assert!(whole.initial_units.is_empty());
+    }
+
+    #[test]
+    fn coupling_a_path_that_is_not_uncoupled_says_so() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let attached = drawn(&mut doc, wb19(&[(20.0, 0.0)]));
+        let rigid = drawn(&mut doc, trajectory("", &[(20.0, 0.0)]));
+        for t in [&attached, &rigid] {
+            let (c, step, mailbox) = couple_with(&mut doc, steerline_engine::library::builtin(), t);
+            assert!(matches!(step, CommandStep::NeedPoint));
+            assert!(
+                c.prompt()
+                    .starts_with("La trayectoria no está desenganchada."),
+                "{}",
+                c.prompt()
+            );
+            assert!(mailbox.is_empty());
+        }
+    }
+
+    #[test]
+    fn coupling_without_the_whole_vehicle_says_which_is_missing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0)]);
+        t.vehicle = vehicle_named("aashto-wb-19").without_trailers().unwrap();
+        let old = drawn(&mut doc, t);
+        let others: Vec<Vehicle> = steerline_engine::library::builtin()
+            .into_iter()
+            .filter(|v| v.id != "aashto-wb-19")
+            .collect();
+        let (c, step, mailbox) = couple_with(&mut doc, others, &old);
+        assert!(matches!(step, CommandStep::NeedPoint));
+        assert!(
+            c.prompt()
+                .starts_with("No hay un vehículo con id «aashto-wb-19»."),
+            "{}",
+            c.prompt()
+        );
+        assert!(mailbox.is_empty());
     }
 
     #[test]
