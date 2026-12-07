@@ -33,7 +33,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 - **Cada medida tem a sua fonte**: cada valor diz de que documento vem.
 - **Reboques e veículos articulados**: caminhões-tratores com semirreboque, combinações de dois semirreboques e ônibus articulados, com as posições que passam do limite de articulação em vermelho.
 - **Direção traseira e articulação do chassi**: direção traseira em contrafase, direção somente traseira (empilhadeiras, reach stackers), carregadeiras e caminhões articulados no centro, motoniveladoras que esterçam as rodas dianteiras e articulam o chassi, e giro por deslizamento.
-- **Modos de condução**: livre, arco de raio fixo e reto, para a frente ou em marcha a ré, além de gabaritos de giro e giros em esquina.
+- **Modos de condução**: livre, arco de raio fixo e reto, para a frente ou em marcha à ré, além de gabaritos de giro e giros em esquina.
 - **Simulação e perfil de velocidade**: simule uma trajetória com uma velocidade, um tempo de batente a batente do volante, superelevação e atrito transversal, e desenhe a velocidade de operação ao longo dela. O atrito transversal vem de uma tabela escolhida em cada desenho, baseada no Manual de Carreteras do MOP (Chile), em A Policy on Geometric Design of Highways and Streets da AASHTO, 2018 (EUA), na Norma 3.1-IC (Espanha), no DM 5 novembre 2001 (Itália), nos comentários do 道路構造令 (Kozorei, Japão) e do 도로구조규칙 (Gujo Gyuchik, Coreia), na CJJ 37-2012 (China), na NOM-004-SEDATU-2023 e no Manual de Proyecto Geométrico de Carreteras da SCT, 2018 (México) ou, derivada dos seus raios mínimos, no Sétra 2006 (França).
 - **Planta, vista lateral e 3D**: uma ficha do veículo com a sua planta, a sua vista lateral e as suas cotas, e modelos 3D ao longo da trajetória.
 - **Unidades por desenho**: conforme o desenho ou escolhidas para ele entre as unidades que o OCS oferece (milímetros, centímetros, metros, quilômetros, polegadas, pés, milhas e jardas).
@@ -48,7 +48,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 ## Como funciona
 
 1. Escolha um veículo com **Biblioteca**, na guia **Steerline** da faixa de opções.
-2. Clique no seu percurso sobre a planta: o ponto inicial, a direção e depois cada ponto seguinte. No modo livre, o veículo pode parar a cada clique e esterçar as rodas, e segue com o volante fixo até o clique seguinte; um caminho arrastado com o cursor é seguido tal como foi desenhado. Ctrl+Z desfaz o último clique, e o botão **Marcha a ré** alterna entre marcha para a frente e marcha a ré.
+2. Clique no seu percurso sobre a planta: o ponto inicial, a direção e depois cada ponto seguinte. No modo livre, o veículo pode parar a cada clique e esterçar as rodas, e segue com o volante fixo até o clique seguinte; um caminho arrastado com o cursor é seguido tal como foi desenhado. Ctrl+Z desfaz o último clique, e o botão **Marcha à ré** alterna entre marcha para a frente e marcha à ré.
 3. O Steerline desenha o arraste e varredura, os rastros das rodas e as silhuetas do veículo como entidades comuns do OCS, em camadas próprias.
 4. Edite os pontos, simule a trajetória a uma velocidade ou veja-a em 3D. A trajetória fica salva no desenho.
 

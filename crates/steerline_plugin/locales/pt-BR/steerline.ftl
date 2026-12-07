@@ -7,10 +7,12 @@
 # o mesmo nome. Os números chegam já escritos, com a vírgula decimal.
 #
 # Terminologia: a da Resolução CONTRAN nº 882/2021 e a dos manuais do DNIT
-# e do DNER: desenho de arraste e varredura, gabarito de giro, veículo de
-# projeto, distância entre eixos, balanço dianteiro e traseiro, raio de giro,
-# esterçamento máximo, superelevação, atrito transversal, caminhão-trator,
-# semirreboque, reboque e engate. A bitola vem das fichas dos fabricantes.
+# e do DNER (desenho de arraste e varredura, veículo de projeto, distância
+# entre eixos, balanço dianteiro e traseiro, raio de giro, superelevação,
+# atrito transversal, caminhão-trator, semirreboque, reboque e engate); onde
+# não têm termo, a dos DERs estaduais (trajetória de giro, gabarito de giro),
+# a de uma especificação federal de ônibus (esterçamento máximo) e a das
+# fichas dos fabricantes (bitola).
 # “Varredura” sozinha é o comando SWEEP do OCS: aqui vai sempre em “arraste
 # e varredura”. “Arquivo”, não “ficheiro”, como no OCS.
 
@@ -47,7 +49,7 @@ ribbon =
     .free = Livre
     .straight = Reto
     .arc = Arco
-    .reverse = Marcha a ré
+    .reverse = Marcha à ré
     .edit = Editar
     .remove-segment = Remover trecho
     .change-vehicle =
@@ -88,7 +90,7 @@ help =
     .free = Modo padrão: o veículo segue o cursor.
     .straight = Ao conduzir, cada ponto segue a direção atual.
     .arc = Arco de raio fixo; o ponto fixa o seu ângulo.
-    .reverse = Ao conduzir, alterna entre marcha a ré e marcha para a frente.
+    .reverse = Ao conduzir, alterna entre marcha à ré e marcha para a frente.
     .steering = Ajuste avançado: raio de giro do Livre e do Arco.
     .sheet = Ficha do veículo junto à trajetória.
     .simulate = Simula uma trajetória com velocidade e a desenha por cima.
@@ -127,7 +129,7 @@ mailbox =
 ## O que se lembra entre sessões
 
 remember =
-    .not-saved = Não foi possível lembrar o veículo atual em { $path }.
+    .not-saved = Não foi possível salvar o veículo atual em { $path }.
 
 ## Unidades do desenho: os nomes do OCS (seu catálogo pt-BR)
 
@@ -222,14 +224,14 @@ library =
     .width = Largura
     .max-width = Largura máxima
     .wheelbase = Distância entre eixos
-    .wheelbase-unit-1 = Entre eixos · unidade 1
+    .wheelbase-unit-1 = Entre-eixos · unidade 1
     .front-overhang = Balanço dianteiro
     .front-overhang-unit-1 = Balanço diant. · unidade 1
     .rear-overhang = Balanço traseiro
     .rear-overhang-unit-1 = Balanço tras. · unidade 1
     .overall-height = Altura total
     .height-of-unit = Altura · unidade { $unit }
-    .no-data = Sem dado
+    .no-data = Sem dados
     .min-front-axle-radius = Raio mín. do eixo dianteiro
     .outer-tyre-radius = Raio até a borda do pneu dianteiro externo
     .max-steer = Esterçamento máximo
@@ -292,7 +294,7 @@ vehicle =
     .aashto-mh = Motor-casa MH 9,15 m (AASHTO)
     .aashto-mh-b = Motor-casa com reboque de barco MH/B 16,16 m (AASHTO)
     .aashto-p-b = Automóvel com reboque de barco P/B 12,80 m (AASHTO)
-    .aashto-p-t = Automóvel com reboque de camping P/T 14,84 m (AASHTO)
+    .aashto-p-t = Automóvel com trailer P/T 14,84 m (AASHTO)
     .aashto-su-12 = Caminhão de 3 eixos SU-12 12,04 m (AASHTO)
     .aashto-wb-12 = Caminhão-trator com semirreboque WB-12 13,87 m (AASHTO)
     .aashto-wb-19 = Caminhão-trator com semirreboque WB-19 21,03 m (AASHTO)
@@ -513,7 +515,7 @@ profile =
     .prompt = Preencha a caixa de diálogo “Perfil de velocidade”:
     .graph-point = Ponto do gráfico:
     .pick-an-entity = Selecione uma entidade de uma trajetória do Steerline.
-    .reverse = Não há perfil de velocidade com marcha a ré.
+    .reverse = Não há perfil de velocidade com marcha à ré.
     .not-drawn = Não foi possível desenhar: { $error }
     .max-speed = Velocidade máxima (km/h):
     .start-speed = Velocidade inicial (km/h):
@@ -550,7 +552,7 @@ edit =
     .not-steerline = Não é uma trajetória do Steerline.
     .pasted-copy = Essa entidade é uma cópia colada da trajetória { $path }.
     .template-not-simulated = Os gabaritos não são simulados.
-    .reverse-not-simulated = A marcha a ré não é simulada.
+    .reverse-not-simulated = A marcha à ré não é simulada.
     .missing-height = Falta a altura de uma unidade: não é possível desenhar em 3D.
     .no-trailer = O veículo não tem reboque.
     .not-uncoupled = A trajetória não está desengatada.
@@ -605,9 +607,9 @@ drive =
     .next-free = Próximo ponto [modo livre, { $radius }] (Enter para concluir):
     .next-arc = Próximo ponto [modo arco, { $arc }] (Enter para concluir):
     .next-straight = Próximo ponto [modo reto] (Enter para concluir):
-    .next-reverse-free = Próximo ponto do eixo traseiro, em marcha a ré [modo livre, { $radius }] (Enter para concluir):
-    .next-reverse-arc = Próximo ponto do eixo traseiro, em marcha a ré [modo arco, { $arc }] (Enter para concluir):
-    .next-reverse-straight = Próximo ponto do eixo traseiro, em marcha a ré [modo reto] (Enter para concluir):
+    .next-reverse-free = Próximo ponto do eixo traseiro, em marcha à ré [modo livre, { $radius }] (Enter para concluir):
+    .next-reverse-arc = Próximo ponto do eixo traseiro, em marcha à ré [modo arco, { $arc }] (Enter para concluir):
+    .next-reverse-straight = Próximo ponto do eixo traseiro, em marcha à ré [modo reto] (Enter para concluir):
     .radius = raio { $value } m
     .min-radius = raio mínimo { $value } m
     .rear-radius = raio do eixo traseiro { $value } m
@@ -816,7 +818,7 @@ custom =
     .angles = Ângulos (graus)
     .length = Comprimento total (m):
     .width = Largura da carroceria (m):
-    .height = Altura total (m, 0 sem dado):
+    .height = Altura total (m, 0 = sem dados):
     .front-overhang = Balanço dianteiro (do para-choque ao eixo) (m):
     .front-of-hitch = Frente adiante do engate (m; negativo se começar atrás dele):
     .wheelbase = Distância entre eixos (m):
