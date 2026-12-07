@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú, el 2026-12-07.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -160,9 +160,25 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 |---|---|---|---|---|---|---|
 | f | 0,32 | 0,27 | 0,23 | 0,20 | 0,17 | 0,15 |
 
+## DG-2018 (Perú)
+
+**Basada en** el MTC (Perú), *Manual de Carreteras: Diseño Geométrico* DG-2018, aprobado por la R.D. N° 03-2018-MTC/14 («Revisada y Corregida a Enero de 2018»): la Tabla 302.02 «Radios mínimos y peraltes máximos para diseño de carreteras», p. 129, columna «ƒ máx.», por velocidad de diseño, de 30 a 130 km/h. Recopilada el 2026-12-07.
+
+- **Su nombre.** «DG-2018», el código del manual, como en el nombre de sus vehículos de diseño.
+- **La relación.** La misma de Steerline: el apartado 302.04.02 «Radios mínimos» (p. 128) calcula la tabla con Rmín = V² / (127 · (Pmáx + fmáx)), con Pmáx el peralte máximo en tanto por uno.
+- **Una sola f por velocidad.** La tabla repite la misma f con cada peralte máximo: 4 % en área urbana, 6 % en área rural con peligro de hielo, 8 % en área rural plana u ondulada y 12 % en área rural accidentada o escarpada. El 12 % pasa del peralte que admite Steerline, de −10 a 10 %, como el de AASHTO.
+- **Frente a AASHTO:** de 30 a 70 km/h es más baja (0,17 frente a 0,28 a 30 km/h y 0,14 frente a 0,15 a 70 km/h); desde 80 km/h es igual.
+- **Llana en dos tramos:** 0,17 de 30 a 40 km/h y 0,14 de 70 a 80 km/h.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,17, como el propio manual: la Tabla 302.03 «Fricción transversal máxima en curvas» (p. 132), la de las carreteras de tercera clase, rotula esa fila «30 (ó menos)». En una curva de 15 m sin peralte, la tabla da 18,0 km/h (véase abajo).
+- **Las intersecciones.** La Tabla 502.04 «Radios mínimos en intersecciones canalizadas según peraltes mínimos y máximos aceptables» (p. 226) da, de 25 a 65 km/h, los valores de la tabla del MOP de arriba: no se agrega aparte.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,17 | 0,17 | 0,16 | 0,15 | 0,14 | 0,14 | 0,13 | 0,12 | 0,11 | 0,09 | 0,08 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,5 km/h con la Norma 3.1-IC, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, 18,5 km/h con la Norma 3.1-IC, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

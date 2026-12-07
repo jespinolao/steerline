@@ -568,7 +568,7 @@ Vías y radios exterior / interior del giro de 180°, en metros, y articulacione
 
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, y la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, y el DG-2018 del Perú), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 

@@ -33,7 +33,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 - **트레일러와 연결차량**: 세미트레일러, 더블 트레일러, 굴절버스를 지원하며, 굴절각의 한계를 넘는 자세는 빨간색으로 그립니다.
 - **뒷바퀴 조향과 차체 굴절**: 역위상 뒷바퀴 조향, 뒷바퀴만의 조향(지게차, 리치 스태커), 중앙 굴절식 로더와 덤퍼, 앞바퀴를 조향하고 차체를 굴절시키는 모터 그레이더, 스키드 스티어.
 - **주행 모드**: 자유, 고정 반경 원호, 직진을 전진 또는 후진으로 쓸 수 있으며, 표준 회전 템플릿과 코너 회전도 있습니다.
-- **시뮬레이션과 속도 프로파일**: 속도, 조향 록투록 시간, 편경사, 횡방향미끄럼마찰계수를 주어 궤적을 시뮬레이션하고, 궤적을 따라 운영속도를 그립니다. 횡방향미끄럼마찰계수는 도면마다 고르는 표에서 가져옵니다. 이 표는 MOP의 Manual de Carreteras(칠레), AASHTO의 A Policy on Geometric Design of Highways and Streets, 2018(미국), Norma 3.1-IC(스페인), DM 5 novembre 2001(이탈리아), 일본 道路構造令(Kozorei)과 한국 도로구조규칙(Gujo Gyuchik)의 해설, CJJ 37-2012(중국), NOM-004-SEDATU-2023과 SCT의 Manual de Proyecto Geométrico de Carreteras, 2018(멕시코), 또는 그 최소 곡선반경에서 유도한 Sétra 2006(프랑스)을 바탕으로 합니다.
+- **시뮬레이션과 속도 프로파일**: 속도, 조향 록투록 시간, 편경사, 횡방향미끄럼마찰계수를 주어 궤적을 시뮬레이션하고, 궤적을 따라 운영속도를 그립니다. 횡방향미끄럼마찰계수는 도면마다 고르는 표에서 가져옵니다. 이 표는 MOP의 Manual de Carreteras(칠레), AASHTO의 A Policy on Geometric Design of Highways and Streets, 2018(미국), Norma 3.1-IC(스페인), DM 5 novembre 2001(이탈리아), 일본 道路構造令(Kozorei)과 한국 도로구조규칙(Gujo Gyuchik)의 해설, CJJ 37-2012(중국), NOM-004-SEDATU-2023과 SCT의 Manual de Proyecto Geométrico de Carreteras, 2018(멕시코), MTC의 Manual de Carreteras: Diseño Geométrico DG-2018(페루), 또는 그 최소 곡선반경에서 유도한 Sétra 2006(프랑스)을 바탕으로 합니다.
 - **평면도, 측면도, 3D**: 평면도, 측면도, 치수를 담은 차량 제원표와 궤적을 따라 배치하는 3D 모델.
 - **도면별 단위**: 도면의 단위를 쓰거나, OCS가 제공하는 단위(밀리미터, 센티미터, 미터, 킬로미터, 인치, 피트, 마일, 야드) 가운데 도면마다 고를 수 있습니다.
 

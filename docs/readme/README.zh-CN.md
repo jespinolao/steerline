@@ -33,7 +33,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 - **挂车和铰接车辆**：铰接列车、双挂列车和铰接客车，超出铰接角极限的姿态以红色绘制。
 - **后轴转向和铰接转向**：后轮反相转向、仅后轴转向（叉车、正面吊）、中央铰接式装载机和自卸车、前轮转向加车架铰接的平地机，以及滑移转向。
 - **驾驶模式**：自由、固定半径的圆弧和直行，可前进或倒车，另有标准转弯模板和街角转弯。
-- **模拟和速度曲线**：以给定的车速、转向盘全程转动时间、超高和横向力系数 f 模拟轨迹，并沿轨迹绘制运行速度。横向力系数 f 取自每个图形选定的取值表，其依据为 MOP 的《Manual de Carreteras》（智利）、AASHTO 的《A Policy on Geometric Design of Highways and Streets》（2018 年，美国）、Norma 3.1-IC（西班牙）、DM 5 novembre 2001（意大利）、日本《道路構造令》（Kozorei）和韩国《도로구조규칙》（Gujo Gyuchik）的解说、CJJ 37-2012（中国）、NOM-004-SEDATU-2023 和 SCT 的《Manual de Proyecto Geométrico de Carreteras》（2018 年，墨西哥），或由其最小圆曲线半径推导的 Sétra 2006（法国）。
+- **模拟和速度曲线**：以给定的车速、转向盘全程转动时间、超高和横向力系数 f 模拟轨迹，并沿轨迹绘制运行速度。横向力系数 f 取自每个图形选定的取值表，其依据为 MOP 的《Manual de Carreteras》（智利）、AASHTO 的《A Policy on Geometric Design of Highways and Streets》（2018 年，美国）、Norma 3.1-IC（西班牙）、DM 5 novembre 2001（意大利）、日本《道路構造令》（Kozorei）和韩国《도로구조규칙》（Gujo Gyuchik）的解说、CJJ 37-2012（中国）、NOM-004-SEDATU-2023 和 SCT 的《Manual de Proyecto Geométrico de Carreteras》（2018 年，墨西哥）、MTC 的《Manual de Carreteras: Diseño Geométrico》DG-2018（秘鲁），或由其最小圆曲线半径推导的 Sétra 2006（法国）。
 - **平面图、侧视图和三维**：车辆参数表，包含平面图、侧视图和尺寸标注，以及沿轨迹放置的三维模型。
 - **按图形设置单位**：采用图形的单位，或从 OCS 提供的单位中为图形选择（毫米、厘米、米、公里、英寸、英尺、英里和码）。
 
