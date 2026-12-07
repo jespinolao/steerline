@@ -1587,14 +1587,17 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
     sketch.pair(&[(0.4696, 0.5973), (0.9365, 0.5973)]);
 }
 
-/// Lo que llevan sobre el techo los buses japoneses y los de México: tramos
-/// desde y hasta, en metros desde el frente, su semiancho, en fracciones del
-/// semiancho de la unidad, y si lleva rejillas. Como lo dibujan los planos
-/// de sus fabricantes: en los japoneses, el climatizador de los diésel (con
-/// la escotilla delantera de los Isuzu) y, en los eléctricos, la cubierta
-/// delantera del techo y sus dos equipos de atrás; en el Volvo Access, sus
-/// tres salidas de emergencia y sus tres domos. El Volvo Procity y el ie tram
-/// 12 m, de techo liso, no llevan nada a la vista.
+/// Lo que llevan sobre el techo los buses japoneses, los de México y los de
+/// Brasil: tramos desde y hasta, en metros desde el frente, su semiancho, en
+/// fracciones del semiancho de la unidad, y si lleva rejillas. Como lo
+/// dibujan los planos de sus fabricantes: en los japoneses, el climatizador
+/// de los diésel (con la escotilla delantera de los Isuzu) y, en los
+/// eléctricos, la cubierta delantera del techo y sus dos equipos de atrás; en
+/// el Volvo Access, sus tres salidas de emergencia y sus tres domos. En el
+/// Eletra Escolar, como lo muestran las imágenes de Eletra: la caja con
+/// rejillas de adelante, la cubierta del techo y el climatizador de atrás. El
+/// Volvo Procity y el ie tram 12 m, de techo liso, y los Eletra Básico, cuyo
+/// carenado cubre el techo, no llevan nada a la vista.
 fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
     Some(match id {
         "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
@@ -1624,7 +1627,15 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (8.16, 8.87, 0.32, false),
             (9.26, 9.83, 0.26, false),
         ],
-        "ficha-bus-volvo-procity-euro-6" | "ficha-bus-irizar-ie-tram-12" => &[],
+        "ficha-bus-eletra-escolar" => &[
+            (3.41, 4.04, 0.55, true),
+            (4.12, 7.77, 0.70, false),
+            (7.85, 10.75, 0.80, true),
+        ],
+        "ficha-bus-volvo-procity-euro-6"
+        | "ficha-bus-irizar-ie-tram-12"
+        | "ficha-bus-eletra-basico-piso-baixo"
+        | "ficha-bus-eletra-basico-piso-alto" => &[],
         _ => return None,
     })
 }

@@ -218,7 +218,10 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "ficha-tracto-hino-ss-2848"
         | "ficha-bus-marcopolo-paradiso-1800dd"
         | "ficha-bus-volvo-access-euro-6"
-        | "ficha-bus-volvo-procity-euro-6" => tyre(295., 80., 22.5),
+        | "ficha-bus-volvo-procity-euro-6"
+        | "ficha-bus-eletra-basico-piso-baixo"
+        | "ficha-bus-eletra-basico-piso-alto" => tyre(295., 80., 22.5),
+        "ficha-bus-eletra-escolar" => tyre(275., 80., 22.5),
         "ficha-bus-mercedes-benz-ecitaro"
         | "ficha-bus-mercedes-benz-ecitaro-g"
         | "ficha-bus-iveco-urbanway-12-gnc"

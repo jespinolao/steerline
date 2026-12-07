@@ -1,0 +1,70 @@
+# Eletra e-Bus Escolar, bus escolar eléctrico de piso alto y 2 ejes, sobre el
+# chasis Mercedes-Benz OF 1721L, con carrocería Caio e-Millennium. Las medidas
+# son las de la ficha en línea de Eletra, que no da el giro; el giro es el del
+# chasis, de la hoja «Dados Básicos» de Mercedes-Benz do Brasil, que da dos
+# círculos: entre bordillos («Entre guias»), que no dice en qué punto del
+# neumático se mide, y entre paredes. Leído en el centro de la huella de la
+# rueda delantera exterior, el de entre bordillos da el ángulo menor y manda
+# (ver la fuente de max_steer).
+id = "ficha-bus-eletra-escolar"
+name = "Eletra e-Bus Escolar (Brasil)"
+class = "Bus"
+# Círculo entre bordillos del chasis, en el centro de la huella, con la vía
+# más angosta razonable: atan(5.95 / (sqrt(9.8² - 5.95²) - 2.057 / 2)) =
+# 41.360°, redondeado hacia abajo, el lado que gira más abierto.
+max_steer = 0.721864
+silueta = "bus"
+
+[[units]]
+length = 11.380
+width = 2.530
+height = { metres = 3.670, basis = "published", document = "Eletra · ficha en línea del Ônibus Escolar (consultada el 7-12-2026)", locator = "«Especificações Técnicas»: «Altura (mm)» 3.670" }
+front_overhang = 2.605
+rear_overhang = 2.825
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.605
+track = 2.250
+tyre_width = 0.28
+
+[units.rear_axle]
+position = 8.555
+track = 1.890
+# Ruedas dobles: el par del O 500 U, de los mismos neumáticos, a ras del
+# costado (ver su fuente).
+tyre_width = 0.640
+
+[[sources]]
+document = "Eletra · ficha en línea del Ônibus Escolar (consultada el 7-12-2026)"
+locator = "«Especificações Técnicas»: «Comprimento (mm)» 11.380, «Largura (mm)» 2.530, «Entre eixos (mm)» 5.950, «Balanço dianteiro (mm)» 2.605 y «Balanço traseiro (mm)» 2.825; «Plataforma de chassi» «MBB OF 1721L – Piso Alto» y «Carroceria» «Caio/e-Millennium»; la ficha separa los miles con punto"
+variant = { OtherMarket = "Brasil" }
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+
+[[sources]]
+document = "Mercedes-Benz do Brasil · OF 1721L/59, «Dados Básicos» (dos páginas, marzo de 2026)"
+locator = "p. 1, «Eixos»: «Dianteiro» «MB VL3/8 D-6,5»; p. 2, «Rodas e pneus»: «Rodas» «Aço - 7.5 x 22.5» y «Pneus» «275/80 R 22.5»; la hoja no publica las vías"
+variant = { OtherMarket = "Brasil" }
+fields = ["steer_axle.track", "steer_axle.tyre_width"]
+derived = "Neumáticos 275/80 R22,5, de 275 mm de sección nominal; 0,28 m redondea hacia arriba ese ancho: un neumático más ancho solo ensancha la huella de las ruedas. La hoja no publica la vía delantera: el archivo la toma a ras del costado, la más ancha, para que la traza de la rueda no quede más angosta que la real: vía = 2,530 − 0,28 = 2,250 m. El ángulo se calcula con la más angosta razonable (ver la fuente de max_steer)"
+
+[[sources]]
+document = "Mercedes-Benz do Brasil · OF 1721L/59, «Dados Básicos» (dos páginas, marzo de 2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "OF 1721L/59, p. 1: la planta del chasis dibuja ruedas dobles en el eje trasero, «Traseiro» «MB R 390-11,5/ S22,5», y la vista trasera acota «2.478»; p. 2, «Pneus» «275/80 R 22.5»; la hoja no publica la vía trasera · O500U 1826/59, p. 2, plano acotado del chasis, vista trasera: ruedas dobles 275 / 80 R 22.5, vía «1824» entre los centros de los pares y ancho «2464»"
+variant = { OtherMarket = "Brasil" }
+fields = ["rear_axle.track", "rear_axle.tyre_width"]
+derived = "El eje trasero lleva ruedas dobles, como dibuja la planta del chasis, y la hoja no publica su vía. El par se toma del O 500 U de la biblioteca, cuya ficha argentina acota su par de ruedas dobles con los mismos neumáticos, de 275 mm de sección: 2,464 − 1,824 = 0,640 m de ancho, dos neumáticos de 0,275 m con 0,090 m entre ellos. La vista trasera del chasis acota 2,478 m, menos que los 2,530 m de la carrocería: el par se pone con su borde exterior en el costado de la carrocería, el lado seguro: vía trasera = 2,53 − 0,64 = 1,890 m"
+
+[[sources]]
+document = "Mercedes-Benz do Brasil · OF 1721L/59, «Dados Básicos» (dos páginas, marzo de 2026) · Eletra · ficha en línea del Ônibus Escolar (consultada el 7-12-2026) · Mercedes-Benz Camiones y Buses Argentina S.A.U. · O500U 1826/59, ficha técnica (fecha de impresión: febrero de 2022)"
+locator = "OF 1721L/59, p. 1, junto a la planta del chasis, «Circulo de Viragem»: «Entre paredes Ø 22,8 m» y «Entre guias Ø 19,6 m», en metros («exceto o circulo de viragem (em metros)»); vista trasera del chasis: «2.478»; «Eixos»: «Dianteiro» «MB VL3/8 D-6,5»; la hoja no da el ángulo de giro · Eletra, «Especificações Técnicas»: «Plataforma de chassi» «MBB OF 1721L – Piso Alto», «Largura (mm)» 2.530, «Entre eixos (mm)» 5.950 y «Balanço dianteiro (mm)» 2.605; la ficha no da el giro · O500U 1826/59, p. 2, plano acotado del chasis: ancho «2515» y vía delantera «2094»"
+variant = { OtherMarket = "Brasil" }
+fields = ["max_steer"]
+derived = "Eletra no publica el giro del bus. Lo da la hoja del chasis sobre el que se construye, el OF 1721L/59 de Mercedes-Benz do Brasil, con dos círculos de giro: el de entre bordillos («Entre guias»), Ø 19,6 m (R = 9,8 m), que no dice en qué punto del neumático se mide, y el de entre paredes, Ø 22,8 m (R = 11,4 m), el que barre la carrocería. El bus conserva el eje delantero, la batalla y los neumáticos del chasis, así que el círculo entre bordillos, que trazan las ruedas, vale para él; el de entre paredes depende de la carrocería. La hoja no publica la vía delantera, y el ángulo sale menor con una vía más angosta: se calcula con la más angosta razonable, sacada del ancho de la vista trasera del chasis, 2,478 m, con las ruedas delanteras a la distancia de ese ancho a que van en el O 500 U de la biblioteca, cuya ficha argentina acota un ancho de 2,515 m y una vía delantera de 2,094 m: 2,478 − (2,515 − 2,094) = 2,057 m. Con L = 5,950 m, a = 2,605 m (el voladizo delantero del bus) y w = 2,530 m, las dos lecturas dan: la de entre bordillos, en el centro de la huella de la rueda delantera exterior, donde lo miden ISO 7457, SAE J695 y el ensayo japonés, la lectura que gira más abierto: el eje trasero gira con radio √(9,8² − L²) − 2,057 / 2 = 6,7585 m y δ = atan(L / 6,7585) = 41,360°; la de entre paredes, con la esquina viva sobre 11,4 m: √(11,4² − (L + a)²) − w / 2 = 6,2697 m y δ = 43,501°. Manda la de entre bordillos, el ángulo menor, que el archivo guarda redondeado hacia abajo. Ni la hoja ni la ficha de Eletra dan el radio de las esquinas delanteras: se conserva la esquina viva (ρ = 0). Un frente redondeado pasa por dentro de esa esquina, y con él la lectura de entre paredes daría un ángulo menor: 42,941° con ρ = 0,20 m y 42,395° con ρ = 0,40 m, los dos mayores que el de entre bordillos, que sigue mandando mientras ρ no pase de 0,79 m. Con la vía del archivo, a ras del costado (2,250 m), el centro de la huella de la rueda delantera exterior pasa a 9,877 m, 7,7 cm por fuera del círculo entre bordillos, y la esquina delantera exterior, a 11,729 m, 32,9 cm por fuera del círculo entre paredes. La hoja nombra el eje delantero, MB VL3/8 D-6,5, sin su ángulo de giro: el giro no se limita. El modelo nunca gira más cerrado que lo publicado"
+
+[[sources]]
+document = "Eletra · ficha en línea del Ônibus Escolar (consultada el 7-12-2026)"
+locator = "«Especificações Técnicas»: la ficha no publica esquinas biseladas"
+variant = { OtherMarket = "Brasil" }
+fields = ["corner_chamfer"]
+derived = "0,0: la carrocería se modela como rectángulo, el contorno nunca queda más angosto que la unidad real"

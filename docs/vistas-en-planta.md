@@ -1,6 +1,6 @@
 # Vistas en planta de Steerline
 
-La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 129 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
+La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 132 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
 
 La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
 
@@ -19,6 +19,7 @@ Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de 
 - En el MH y el MH/B de AASHTO, la casa rodante se dibuja con frente de furgón, como en su modelo 3D: la nariz con sus faros, el pie y el borde del parabrisas y, sobre él, el techo, que se abre hasta la caja.
 - En los siete buses japoneses, lo que llevan sobre el techo sigue los planos de sus fabricantes: el climatizador de los diésel, con la escotilla delantera de los Isuzu, y, en el Toyota SORA y el Isuzu Erga EV, la cubierta delantera del techo y sus dos equipos de atrás ([fuentes-buses-japon.md](fuentes-buses-japon.md)).
 - En los tres buses de México, el Volvo Access lleva sobre el techo las tres salidas de emergencia y los tres domos que dibuja su ficha; el Volvo Procity, cuyo dibujo no muestra nada sobre el techo, y el Irizar ie tram 12 m, de techo liso, no llevan nada a la vista ([fuentes-buses-mexico.md](fuentes-buses-mexico.md)).
+- En los tres buses de Brasil, el Eletra e-Bus Escolar lleva sobre el techo lo que muestran las imágenes de Eletra: la caja con rejillas de adelante, la cubierta de los equipos y el climatizador de atrás; los Básico Piso Baixo y Piso Alto, cuyo carenado cubre el techo a todo lo largo, no llevan nada a la vista ([fuentes-buses-brasil.md](fuentes-buses-brasil.md)).
 
 ## Referencias
 
