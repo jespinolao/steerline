@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20 y SCT)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT y DNIT)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -259,22 +259,38 @@ El MH/B llega a 0,9° menos de articulación que su figura, dentro de esa tolera
 
 ## Vehículos de diseño del Perú (DG-2018)
 
-Recopilado el 2026-11-17. Fuente: MTC (Perú), *Manual de Carreteras: Diseño Geométrico* DG-2018, aprobado por la R.D. N° 03-2018-MTC/14 («Revisada y Corregida a Enero de 2018»), Sección 202 «Vehículos de diseño».
+Recopilado el 2026-11-17; el B4-1, el BA-1, el C2R1, el T3S2S2 y el T3S2S1S2, el 2026-12-07. Fuente: MTC (Perú), *Manual de Carreteras: Diseño Geométrico* DG-2018, aprobado por la R.D. N° 03-2018-MTC/14 («Revisada y Corregida a Enero de 2018»), Sección 202 «Vehículos de diseño». Las páginas citadas son las impresas en el manual.
 
 Se usan:
-- la Tabla 202.01, «Datos básicos de los vehículos de tipo M…» (p. 38): alto, ancho, vuelo lateral, ancho sobre los ejes, largo, vuelos, separaciones entre ejes y radio mínimo de la rueda exterior; el texto de la p. 37 da también la altura de 4,10 m del vehículo pesado;
-- las tablas de giro de cada vehículo, en la fila de 180°: Tabla 202.03 (B2, p. 46), Tabla 202.04 (B3-1, p. 53), Tabla 202.07 (T2S1, p. 74) y Tabla 202.11 (T3S3, p. 102), con el radio máximo exterior del vehículo (E), el radio mínimo interior del vehículo (I) o de la rueda (J), el ángulo máximo de dirección y, en los semirremolques, el ángulo máximo de articulación;
-- las figuras del giro de 180°: Figura 202.12 (B2, p. 52), Figura 202.18 (B3-1, p. 59) y Figura 202.36 (T2S1, p. 80);
-- el §202.04 (p. 39): el giro de 180° queda definido por la rueda delantera exterior (trayectoria exterior) y la rueda trasera interior (trayectoria interior).
+- la Tabla 202.01, «Datos básicos de los vehículos de tipo M…» (p. 27): alto, ancho, vuelo lateral, ancho sobre los ejes, largo, vuelos, separaciones entre ejes y radio mínimo de la rueda exterior; el texto de la p. 25 da también la altura de 4,10 m del vehículo pesado;
+- las tablas de giro de cada vehículo, en la fila de 180°: Tabla 202.03 (B2, p. 35), Tabla 202.04 (B3-1, p. 42), Tabla 202.05 (B4-1, p. 49), Tabla 202.06 (BA-1, p. 56), Tabla 202.07 (T2S1, p. 63), Tabla 202.08 (C2R1, p. 70), Tabla 202.09 (T3S2S2, p. 77), Tabla 202.10 (T3S2S1S2, p. 84) y Tabla 202.11 (T3S3, p. 91), con el radio máximo exterior del vehículo (E), el radio mínimo interior del vehículo (I) o de la rueda (J), el ángulo máximo de dirección y, en los articulados, el ángulo máximo de cada articulación;
+- las figuras del giro de 180°: Figura 202.12 (B2, p. 41), Figura 202.18 (B3-1, p. 48), Figura 202.24 (B4-1, p. 55), Figura 202.30 (BA-1, p. 62), Figura 202.36 (T2S1, p. 69), Figura 202.42 (C2R1, p. 76) y Figura 202.48 (T3S2S2, p. 83);
+- la elevación y la planta de las figuras de 30° y de 60°, con el largo total acotado, donde se midió lo que la tabla no da: Figura 202.19 (B4-1, p. 50), Figura 202.26 (BA-1, p. 58), Figura 202.37 (C2R1, p. 71) y Figura 202.43 (T3S2S2, p. 78);
+- el §202.04 (p. 28): el giro de 180° queda definido por la rueda delantera exterior (trayectoria exterior) y la rueda trasera interior (trayectoria interior).
 
 | Id | Vehículo | Ancho | Largo | Vuelo del. | Separación de ejes | Vuelo tras. | Rueda exterior | E | Interior | Dirección | Articulación |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `dg2018-b2` | Ómnibus de dos ejes (B2) | 2,60 | 13,20 | 2,30 | 8,25 | 2,65 | 12,80 | 14,37 | J 7,30 | 39,3° | — |
 | `dg2018-b3-1` | Ómnibus de tres ejes (B3-1) | 2,60 | 14,00 | 2,40 | 7,55 | 4,05 | 13,70 | 15,15 | J 8,87 | 33,2° | — |
+| `dg2018-b4-1` | Ómnibus de cuatro ejes (B4-1) | 2,60 | 15,00 | 3,20 | 7,75 | 4,05 | 13,70 | 15,72 | J 8,74 | 34,1° | — |
+| `dg2018-ba-1` | Ómnibus articulado (BA-1) | 2,60 | 18,30 | 2,60 | 6,70 / 1,90 / 4,00 | 3,10 | 12,80 | 14,33 | I 7,72 | 31,4° | 33,6° |
 | `dg2018-t2s1` | Semirremolque simple (T2S1) | 2,60 | 20,50 | 1,20 | 6,00 / 12,50 | 0,80 | 13,70 | 14,27 | I 2,22 | 25,9° | 65,4° |
+| `dg2018-c2r1` | Remolque simple (C2R1) | 2,60 | 23,00 | 1,20 | 10,30 / 0,80 / 2,15 / 7,75 | 0,80 | 12,80 | 13,74 | I 1,79 | 50,1° | 22,2° / 52,3° |
+| `dg2018-t3s2s2` | Semirremolque doble (T3S2S2) | 2,60 | 23,00 | 1,20 | 5,40 / 6,80 / 1,40 / 6,80 | 1,40 | 13,70 | 14,22 | I 5,53 | 23,2° | 35,8° / 47,0° |
+| `dg2018-t3s2s1s2` | Semirremolque remolque (T3S2S1S2) | 2,60 | 23,00 | 1,20 | 5,45 / 5,70 / 1,40 / 2,15 / 5,70 | 1,40 | 13,70 | 14,22 | I 6,68 | 23,4° | 29,9° / 20,3° / 32,9° |
 | `dg2018-t3s3` | Semirremolque simple (T3S3) | 2,60 | 20,50 | 1,20 | 5,40 / 11,90 | 2,00 | 13,70 (truncado) | 14,22 | I 3,24 | 23,2° | 62,1° |
 
-Medidas en metros. En todos, el vuelo lateral es 0,00 m y el ancho sobre los ejes es 2,60 m, igual al ancho: el borde exterior de las ruedas va en el costado de la carrocería. El manual no trae figuras del T3S3: la nota bajo la Figura 202.54 (p. 101) dice que para él «pueden utilizarse» las del T2S1.
+Medidas en metros. En todos, el vuelo lateral es 0,00 m y el ancho sobre los ejes es 2,60 m, igual al ancho: el borde exterior de las ruedas va en el costado de la carrocería. Las separaciones de ejes se leen de adelante hacia atrás:
+- en el BA-1, entre los ejes de la carrocería delantera, de su eje trasero a la articulación y de ella al eje de la carrocería trasera;
+- en el C2R1, entre los ejes del camión, de su eje trasero al enganche, la lanza hasta el eje delantero del remolque y de ese eje, bajo la tornamesa, al eje trasero del remolque;
+- en el T3S2S2, entre los ejes del tracto, de su eje trasero al del primer semirremolque, de ese eje a la quinta rueda que el primer semirremolque lleva detrás y de ella al eje del segundo;
+- en el T3S2S1S2, entre los ejes del tracto, de su eje trasero al del semirremolque, de ese eje al enganche de su cola, la lanza hasta el eje del antetren convertidor y de la quinta rueda del antetren, sobre su eje, al eje del remolque.
+
+Con los vuelos, cada fila cierra su largo total. La tabla de giro de cada articulado da un ángulo por articulación, de adelante hacia atrás: el del C2R1, el del camión con la lanza y el de la lanza con la caja del remolque, y el del T3S2S1S2, el del tracto, el del semirremolque y el del remolque.
+
+El manual no trae figuras del T3S3: la nota bajo la Figura 202.54 (p. 90) dice que para él «pueden utilizarse» las del T2S1. Tampoco trae las del T3S2S1S2: su tabla de giro, la Tabla 202.10 (p. 84), lleva en el título el código del T3S2S2, como las Figuras 202.49 a 202.54 (pp. 85 a 90), «Giro mínimo para semirremolques remolques», que dibujan las cotas del T3S2S2.
+
+El manual da el BA-1 por similar al A-BUS de AASHTO (nota bajo la Tabla 202.06, p. 56), que está en la biblioteca como el bus articulado de REDEVU, con casi sus medidas (2,60 × 18,30 m, frente a 2,59 × 18,29 m). Su giro no es el mismo: 12,80 m en la rueda exterior, 14,33 m en el exterior (E) y 7,72 m en el interior, frente a 11,88, 13,52 y 6,46 m en la lámina 2.02.402F de REDEVU. Por eso el BA-1 tiene su propio archivo.
 
 ### Lo que la biblioteca deriva o supone
 
@@ -283,45 +299,64 @@ Medidas en metros. En todos, el vuelo lateral es 0,00 m y el ancho sobre los eje
   - el de los demás semirremolques de la tabla;
   - el único que reproduce la tabla de giro del T3S3: con 13,70 m salen 23,21° de dirección y E = 14,216 m (tabla: 23,2° y 14,22 m); con 12,80 m saldrían 24,95° y 13,35 m.
 - **Ángulo de dirección:** se deriva del radio de la rueda exterior, con la rueda en el costado, como en REDEVU. El manual imprime otro ángulo: el de la rueda delantera exterior, asen(L / R). Así lo reproduce el modelo:
-  - T2S1: 25,97° (tabla: 25,9°); T3S3: 23,21° (23,2°). El vehículo ligero de la Tabla 202.02 también cierra así (27,76° frente a 27,7°).
-  - B2: 40,13° (tabla: 39,3°); B3-1: 33,44° (33,2°). En sus tablas ese ángulo todavía sube de la fila de 150° a la de 180° (38,7° y 39,3°; 32,9° y 33,2°): es el mayor que alcanzan en ese giro, no el tope de la dirección. Los semirremolques, en cambio, repiten el suyo en las dos filas. Manda el radio publicado, que es el lado seguro: con 39,3° como tope, la rueda del B2 pasaría por fuera de los 12,80 m y la trayectoria interior quedaría más angosta.
-- **Ejes múltiples:** cada grupo (el par trasero del B3-1, el tándem del T3S3 y su trídem) se trata con un eje equivalente en su centro, y cada separación de la tabla como la distancia a ese eje. El manual da el B3-1 por similar al BUS-14 [BUS-45] de AASHTO, de eje trasero doble. Con esas distancias el modelo reproduce el radio exterior E de las tablas.
-- **Pivote de los semirremolques: ajustado para reproducir el radio interior publicado; la norma no da la posición del pivote.** La tabla da las separaciones entre ejes (6,00 / 12,50 m y 5,40 / 11,90 m), no dónde va el pivote. Con el eje del semirremolque a la distancia de la tabla del eje trasero del tracto, un pivote a una distancia a por delante de ese eje alarga a 12,50 + a (11,90 + a en el T3S3) la distancia del pivote al eje del semirremolque, y el semirremolque se cierra más hacia el centro: a giro estable, su eje gira con radio √(Rr² + a² − (12,50 + a)²) = √(Rr² − 12,50² − 25 × a), en el T2S1, con Rr el radio del eje trasero del tracto. Con el pivote sobre el eje (a = 0) y las ruedas en el costado, como dice la tabla, el modelo pasaba por fuera del radio interior publicado. Se toma el menor a, al milímetro, con el que pasa por él o por dentro:
+  - T2S1: 25,97° (tabla: 25,9°); T3S2S2: 23,21° (23,2°); T3S2S1S2: 23,44° (23,4°); T3S3: 23,21° (23,2°). El vehículo ligero de la Tabla 202.02 también cierra así (27,76° frente a 27,7°).
+  - B2: 40,13° (tabla: 39,3°); B3-1: 33,44° (33,2°); B4-1: 34,45° (34,1°); BA-1: 31,56° (31,4°); C2R1: 53,58° (50,1°). En sus tablas ese ángulo todavía sube de la fila de 150° a la de 180° (38,7° y 39,3°; 32,9° y 33,2°; 33,8° y 34,1°; 31,2° y 31,4°; 48,3° y 50,1°): es el mayor que alcanzan en ese giro, no el tope de la dirección. Los semirremolques, en cambio, repiten el suyo en las dos filas. Manda el radio publicado, que es el lado seguro: con 39,3° como tope, la rueda del B2 pasaría por fuera de los 12,80 m y la trayectoria interior quedaría más angosta. Así, el tope de la dirección del C2R1 es de 58,551°, el ángulo que dan sus 12,80 m de radio y sus 10,30 m entre ejes.
+- **Ejes múltiples:** cada grupo (el par trasero del B3-1, los dos pares del B4-1, los tándem del T3S2S2, del T3S2S1S2 y del T3S3 y el trídem del T3S3) se trata con un eje equivalente en su centro, y cada separación de la tabla como la distancia a ese eje. El manual da el B3-1 por similar al BUS-14 [BUS-45] de AASHTO, de eje trasero doble. La Figura 202.19 (p. 50) dibuja el B4-1 con dos ejes delanteros y dos traseros, y lleva las cotas del vuelo delantero, de la separación y del vuelo trasero al centro de cada par: su eje direccional equivalente va en el centro del par delantero, a 3,20 m del frente. La Figura 202.43 (p. 78) acota las separaciones del T3S2S2 al centro de cada tándem. Con esas distancias el modelo reproduce el radio exterior E de las tablas.
+- **Carrocerías del BA-1: medidas a escala** en la planta de la Figura 202.26 (p. 58), con su largo total acotado (18,30 m) como escala, porque la tabla no da dónde terminan junto a la articulación: la delantera termina 0,74 m antes de la articulación, 10,46 m detrás del frente, y la trasera empieza 0,73 m detrás de ella (0,739 m medidos), redondeadas al centímetro hacia las carrocerías más largas. El fuelle entre ellas lo cubre la huella de la articulación.
+- **Remolque del C2R1: dos unidades,** como gira: su antetren, la lanza con el eje delantero, que el camión arrastra desde el enganche, y la caja, apoyada en la tornamesa sobre ese eje. La tabla no da dónde terminan el antetren ni dónde empieza la caja; se midieron a escala en la Figura 202.37 (p. 71), con su largo total acotado (23,00 m) como escala, y se redondearon al centímetro hacia las unidades más largas: el bastidor del antetren, hasta 0,78 m detrás de su eje (0,754 m en la elevación y 0,770 m en la planta), y el frente de la caja, 0,59 m delante de ese eje (0,589 m en la elevación; la planta lo dibuja más atrás). El camión termina en su enganche, 0,80 m detrás de su eje trasero, como lo dibuja la figura.
+- **El T3S2S2, un tren doble B:** el primer semirremolque lleva la quinta rueda del segundo 1,40 m detrás de su eje, como dice la tabla. Lo que la tabla no da se midió a escala en la planta de la Figura 202.43 (p. 78), con su largo total acotado (23,00 m) como escala, y se redondeó al centímetro hacia las unidades más largas: la cola del tracto, 2,02 m detrás de su eje trasero (2,010 m medidos); el frente del primer semirremolque, 1,26 m delante del pivote (1,254 m), y su cola, 2,28 m detrás de su eje (2,278 m), más atrás que la quinta rueda; el frente del segundo, 0,68 m delante de su pivote (0,674 m), sobre la cola del primero. La planta y el modelo 3D dibujan la caja del primer semirremolque hasta 8,00 m de su frente y, detrás, el bastidor con la quinta rueda.
+- **El T3S2S1S2, sin figura propia:** lo que la tabla no da es supuesto, y de cada medida se toma la mayor de las que hay: la cola del tracto, 2,02 m detrás de su eje trasero, la del tracto del T3S2S2; el frente del semirremolque y del remolque, 1,30 m delante del pivote, como en el T2S1 y el T3S3 (más que los 1,26 m del primer semirremolque del T3S2S2); su cola, 1,40 m detrás de su eje, donde la tabla pone el enganche del semirremolque y el vuelo trasero del remolque; el antetren, el del C2R1, con su bastidor hasta 0,78 m detrás del eje (más que los 0,55 m que se suponen en el del WB-20D de AASHTO) y la quinta rueda sobre su eje, como en el del WB-20D.
+- **Pivote de los semirremolques: ajustado para reproducir el radio interior publicado; la norma no da la posición del pivote.** La tabla da las separaciones entre ejes (6,00 / 12,50 m y 5,40 / 11,90 m en el T2S1 y el T3S3), no dónde va el pivote. Con el eje del semirremolque a la distancia de la tabla del eje trasero del tracto, un pivote a una distancia a por delante de ese eje alarga a 12,50 + a (11,90 + a en el T3S3) la distancia del pivote al eje del semirremolque, y el semirremolque se cierra más hacia el centro: a giro estable, su eje gira con radio √(Rr² + a² − (12,50 + a)²) = √(Rr² − 12,50² − 25 × a), en el T2S1, con Rr el radio del eje trasero del tracto. En el T3S2S2 y el T3S2S1S2 se ajusta el pivote del primer semirremolque, sobre el tracto, que alarga del mismo modo a 6,80 + a y a 5,70 + a la distancia del pivote al eje del primer semirremolque; el resto de su cadena (la quinta rueda del primer semirremolque del T3S2S2, el enganche del semirremolque y la lanza del antetren del T3S2S1S2) lo da la tabla. Con el pivote sobre el eje (a = 0) y las ruedas en el costado, como dice la tabla, el modelo pasaba por fuera del radio interior publicado. Se toma el menor a, al milímetro, con el que pasa por él o por dentro:
 
   | Id | Interior con a = 0 (publicado) | a | Interior con a (publicado) | Articulación (publicada) |
   |---|---|---|---|---|
   | `dg2018-t2s1` | 2,299 (2,22) | 0,069 m | 2,219 (2,22) | 64,7° (65,4°) |
+  | `dg2018-t3s2s2` | 5,561 (5,53) | 0,044 m | 5,530 (5,53) | 35,7° / 46,7° (35,8° / 47,0°) |
+  | `dg2018-t3s2s1s2` | 6,700 (6,68) | 0,034 m | 6,680 (6,68) | 29,8° / 20,2° / 32,7° (29,9° / 20,3° / 32,9°) |
   | `dg2018-t3s3` | 3,297 (3,24) | 0,051 m | 3,240 (3,24) | 61,6° (62,1°) |
 
-  En el archivo del vehículo, `hitch_from_rear_axle` vale −a (negativo: por delante del eje).
-- **Voladizo trasero del tracto: 1,35 m, supuesto,** como en los tractos de AASHTO.
-- **Frente del semirremolque: 1,30 m por delante del pivote, supuesto.** La tabla no da el largo del semirremolque. Es el frente del semirremolque de la lámina G de REDEVU, la referencia más ancha de la región (los semirremolques de AASHTO dan 0,76 y 0,91 m): un frente más largo solo ensancha la huella. Ningún radio publicado depende de él.
-- **Neumáticos:** 0,30 m, supuesto. En los semirremolques todas las ruedas quedan en el costado, como dice la tabla. En los ómnibus, donde el radio interior de la tabla lo pide, las ruedas traseras se abren lo justo para que el modelo pase por él o por dentro, aunque la tabla las ponga en el costado (no hay otra medida sin dato que ajustar):
+  En el archivo del vehículo, `hitch_from_rear_axle` vale −a (negativo: por delante del eje). En el C2R1 no hay enganche que ajustar: toda su cadena está publicada (ver «Cómo se comprueban»).
+- **Voladizo trasero del tracto:** en el T2S1 y el T3S3, 1,35 m, supuesto, como en los tractos de AASHTO; en el T3S2S2, 2,02 m, medido en su figura, y en el T3S2S1S2, el mismo.
+- **Frente del semirremolque: 1,30 m por delante del pivote, supuesto,** en el T2S1, el T3S3 y el T3S2S1S2 (en el T3S2S2 se midió en su figura). La tabla no da el largo del semirremolque. Es el frente del semirremolque de la lámina G de REDEVU, la referencia más ancha de la región (los semirremolques de AASHTO dan 0,76 y 0,91 m): un frente más largo solo ensancha la huella. Ningún radio publicado depende de él.
+- **Neumáticos:** 0,30 m, supuesto. En los semirremolques, en el C2R1 y en el BA-1 todas las ruedas quedan en el costado, como dice la tabla. En los ómnibus rígidos, donde el radio interior de la tabla lo pide, las ruedas traseras se abren lo justo para que el modelo pase por él o por dentro, aunque la tabla las ponga en el costado (no hay otra medida sin dato que ajustar):
 
   | Id | Interior con el borde en el costado (publicado) | Apertura por lado |
   |---|---|---|
   | `dg2018-b2` | J 7,359 (7,30) | 60 mm |
   | `dg2018-b3-1` | J 8,887 (8,87) | 18 mm |
+  | `dg2018-b4-1` | J 8,765 (8,74) | 25 mm |
 
-  La del B2 es mayor que las de AASHTO (de 2 a 27 mm). El manual no describe cómo se calcularon sus giros más allá de las figuras; el modelo de la biblioteca recorre una recta, media vuelta a giro máximo y otra recta. Donde los dos difieren, se ensancha el modelo hasta el publicado.
+  La del B2 es mayor que las de AASHTO (de 2 a 27 mm). El BA-1 pasa por dentro de su radio interior con las ruedas en el costado (7,674 m frente a I = 7,72 m), del lado seguro. El §202.04 dice que la trayectoria exterior la sigue la rueda delantera exterior y la determina el radio de giro mínimo; el modelo de la biblioteca recorre una recta, media vuelta con el centro del eje delantero en su círculo mínimo y otra recta. Donde los dos difieren, se ensancha el modelo hasta el publicado, salvo en el C2R1, que no tiene medida sin dato que ajustar y se comprueba con el giro de las tablas (ver abajo).
+- **Altura:** 4,10 m en cada unidad, la del conjunto (Tabla 202.01, p. 27, y el texto de la p. 25), salvo en los antetrenes del C2R1 y del T3S2S1S2, que el manual no acota: 1,25 m, como el del WB-20D de AASHTO ([alturas-vehiculos.md](alturas-vehiculos.md)).
 - **Esquinas:** vivas (chaflán 0). **Articulación:** el manual da la que se alcanza en el giro, no un tope, así que no se fija.
 
 ### Cómo se comprueban
 
-La prueba `crates/steerline_engine/tests/dg2018.rs` reproduce el giro de 180° de cada tabla, igual que la de los tractos de AASHTO. El modelo da:
+La prueba `crates/steerline_engine/tests/dg2018.rs` reproduce el giro de 180° de cada tabla, igual que la de los tractos de AASHTO: una recta, media vuelta con el centro del eje delantero en su círculo mínimo desde el inicio del giro y otra recta. El C2R1 se conduce con el giro de las propias tablas (§202.04, p. 28): el borde exterior de la rueda delantera exterior recorre el círculo de 12,80 m desde el inicio del giro. Toda su cadena está publicada (enganche, lanza y caja), así que no queda medida que ajustar, y con el giro de la biblioteca pasaría 0,48 m por fuera del radio interior publicado (2,270 m frente a I = 1,79 m), con articulaciones de 21,2° y 49,9° frente a 22,2° y 52,3°. El modelo da:
 
 | Id | E (publicado) | Interior (publicado) | Dirección (impresa) | Articulación (publicada) |
 |---|---|---|---|---|
 | `dg2018-b2` | 14,375 (14,37) | J 7,299 (7,30) | 40,13° (39,3°) | — |
 | `dg2018-b3-1` | 15,147 (15,15) | J 8,869 (8,87) | 33,44° (33,2°) | — |
+| `dg2018-b4-1` | 15,718 (15,72) | J 8,740 (8,74) | 34,45° (34,1°) | — |
+| `dg2018-ba-1` | 14,326 (14,33) | I 7,674 (7,72) | 31,56° (31,4°) | 34,2° (33,6°) |
 | `dg2018-t2s1` | 14,266 (14,27) | I 2,219 (2,22) | 25,97° (25,9°) | 64,7° (65,4°) |
+| `dg2018-c2r1` | 13,740 (13,74) | I 1,789 (1,79) | 53,58° (50,1°) | 22,2° / 52,3° (22,2° / 52,3°) |
+| `dg2018-t3s2s2` | 14,216 (14,22) | I 5,530 (5,53) | 23,21° (23,2°) | 35,7° / 46,7° (35,8° / 47,0°) |
+| `dg2018-t3s2s1s2` | 14,220 (14,22) | I 6,680 (6,68) | 23,44° (23,4°) | 29,8° / 20,2° / 32,7° (29,9° / 20,3° / 32,9°) |
 | `dg2018-t3s3` | 14,216 (14,22) | I 3,240 (3,24) | 23,21° (23,2°) | 61,6° (62,1°) |
+
+En el giro de las tablas, la rueda delantera exterior del C2R1 llega a los 50,1° impresos.
 
 La prueba exige:
 - que E no quede por dentro del publicado más que su redondeo al centímetro (5 mm): a giro estable, E = √(R² + 2 × L × V + V²), con R el radio de la rueda exterior, L la distancia entre ejes y V el vuelo delantero (con el borde de la rueda en el costado, el ancho se cancela), así que no queda nada que ajustar;
-- que el interior no quede por fuera del publicado, ni más de 3 mm por dentro donde se ajustó una medida para alcanzarlo (la vía trasera de los ómnibus, el pivote de los semirremolques);
-- que el ángulo de la rueda exterior quede a menos de 0,1° del impreso, salvo en el B2 y el B3-1, donde debe quedar por encima;
-- que la articulación no quede más de 1° por debajo de la publicada.
+- que el interior no quede por fuera del publicado, ni más de 3 mm por dentro donde se ajustó una medida para alcanzarlo (la vía trasera del B2, del B3-1 y del B4-1, el pivote de los semirremolques);
+- que el ángulo de la rueda exterior quede a menos de 0,1° del impreso, salvo en el B2, el B3-1, el B4-1, el BA-1 y el C2R1, donde debe quedar por encima;
+- que cada articulación no quede más de 1° por debajo de la publicada.
+
+### El anillo andino
+
+La Decisión 491 de la Comunidad Andina (Gaceta Oficial del Acuerdo de Cartagena N° 640, 12-02-2001), el reglamento andino de pesos y dimensiones de los vehículos del transporte internacional por carretera, que rige en Bolivia, Colombia, Ecuador y el Perú, pone a los ómnibus el anillo de la UE: «Todos los tipos de ómnibus o autobús deberán inscribirse en una corona circular de un radio exterior de 12,50 m y de un radio interior de 5,30 m» (Apéndice 1, 3.1.7, p. 5). Pero lo ata a la habilitación de cada bus para el transporte internacional de pasajeros, no a la homologación de su tipo, y no alcanza a los buses urbanos: el reglamento rige ese transporte en vehículos de más de 8 500 kg de tara (Anexo, art. 2 b, p. 2), y su art. 3 aplica el Apéndice 1 a los ómnibus habilitados para él. Ninguna ficha de la biblioteca declara esa habilitación, así que el anillo andino no limita el giro de ningún bus ni tiene lista en `crates/steerline_engine/tests/eu_ring.rs`, como la tienen los buses homologados en la UE, en Gran Bretaña, en Corea y en China. Los vehículos de diseño del DG-2018, que son envolventes de proyecto y no buses habilitados, quedan fuera.
 
 ## Vehículos patrón de España (Norma 3.1-IC)
 
@@ -387,7 +422,7 @@ Medidas en metros, como las da la tabla.
 - **Ejes:** la tabla da un solo 軸距 por vehículo, así que cada unidad lleva un solo eje trasero.
 - **Semirremolque:**
   - **Pivote sobre el eje trasero del tracto, supuesto.** La tabla no dice dónde va. Es la única posición en que coinciden las dos lecturas posibles de sus cotas, con el 前軸距 del eje delantero al pivote o al eje trasero del tracto: las dos dan un tracto de 4 m entre ejes y 9 m del pivote al eje del semirremolque, y la cadena suma el largo, 1,3 + 4 + 9 + 2,2 = 16,5 m. Es la disposición que el comentario coreano declara para su semirremolque de diseño (abajo) y la de la cota 0,00 de la lámina 2.02.402G de REDEVU (p. 35), del pivote al centro del eje doble del tracto; la fuente del pivote cita los dos documentos.
-  - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques del DG-2018.
+  - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques simples del DG-2018.
   - **Altura: 4,1 m en las dos unidades.** La tabla da 3,8 m y 4,1 m en los 重要物流道路, los del contenedor de 40 pies de techo alto: se toma la mayor, y en el tracto también, porque la tabla da una sola altura para el conjunto.
   - **Articulación:** la tabla no da un tope, así que no se fija.
 - **Esquinas:** vivas (chaflán 0).
@@ -429,7 +464,7 @@ Medidas en metros. La figura 1-3 dibuja el tracto con un eje delantero de ruedas
 - **Tándems:** el del camión y el del semirremolque se tratan con un eje equivalente en su centro, al que la figura lleva el 축간거리 y desde donde mide el 뒷내민길이. La vista lateral dibuja sus dos ejes a 1,05 m, medidos a escala en la figura 1-3, en el camión, que la figura dibuja a escala (13,0 m en 331,4 px; sus ejes traseros, a 26,8 px). La figura dibuja el tándem del semirremolque igual, pero el semirremolque no está a escala: sus 9,0 y 2,2 m miden 8,0 y 3,2 m.
 - **Semirremolque:**
   - **Pivote sobre el eje trasero del tracto,** el «as = 0» del comentario (pp. 262–263).
-  - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques del DG-2018: ni la tabla ni la figura los dan.
+  - **Voladizo trasero del tracto: 1,35 m, y frente del semirremolque: 1,30 m por delante del pivote, supuestos,** como en los semirremolques simples del DG-2018: ni la tabla ni la figura los dan.
   - **Altura: 4,0 m en las dos unidades,** la del conjunto.
   - **Articulación:** ningún documento da un tope, así que no se fija.
 - **Esquinas:** vivas (chaflán 0).
@@ -566,16 +601,88 @@ Vías y radios exterior / interior del giro de 180°, en metros, y articulacione
 - **El C3R4-48 de la Figura III.10** (p. 97), que dibuja sus trayectorias a deflexiones de 30° a 180° con el ángulo máximo de dirección de 30,0°: no acota la distancia entre los ejes del camión, y aunque imprime 17,10 m del centro de giro al camión, por la línea de su eje delantero, y 18,53 m a la trayectoria exterior, no rotula un radio de giro ni un CTR.
 - **Las designaciones de la Tabla I.1** (p. 12, «de acuerdo con la NOM 012 SCT-2-2014»), **de las tablas de ampliación III.4 a III.7** (pp. 112 a 115) **y de la Tabla III.13** (p. 185): DE-2836, DE-2434, DE-1760, DE-1594, DE-846 y DE-790. No coinciden con las de la Tabla III.2 ni entre ellas (el DE-2434 es un C3-R3 de 28,5 m en la Tabla I.1 y un «C3-S3 de 20.80 m» en la III.13), y ninguna tiene su giro.
 
+## Vehículos de proyecto de Brasil (DNIT)
+
+Recopilado el 2026-12-07. Fuente: DNIT, Instituto de Pesquisas Rodoviárias, *Manual de projeto geométrico de travessias urbanas* (IPR. Publ., 740), Rio de Janeiro, 2010, aprobado por la Diretoria Colegiada del DNIT el 30 de agosto de 2010. Las páginas son las que imprime el pie de cada una; en el capítulo 5, el índice del manual da una más.
+- 5.1.5 «Veículos-tipo», pp. 177 y 178: sus «nove tipos básicos». Para el automóvil, los rígidos menores y los buses urbanos no articulados, el VP, el CO y el O, «são recomendados aqueles usados pela AASHTO, com designações mais apropriadas ao nosso idioma». El OR es el bus de larga distancia y de turismo, con el largo máximo de un vehículo no articulado, y las combinaciones (CA, BT7, CG, BT9 y BTL) son las que homologó la Portaria nº 86 del DENATRAN, de 20 de diciembre de 2006 (5.1.1, p. 171);
+- la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179: el ancho, el largo, el «Raio mín. da roda externa dianteira» (R), el «Raio de giro do eixo dianteiro (RED)» y el «Raio mín. da roda interna traseira» de cada uno, redondeados a 0,1 m;
+- 5.1.6 «Gabaritos dos veículos de projeto», p. 180: el RED es el radio del centro del eje delantero («Admite-se que o centro do eixo dianteiro do veículo percorre uma curva circular de raio mínimo (RED)»), y los gabaritos dibujan «a trajetória da face externa do pneu dianteiro externo»; 5.1.3, p. 174: el radio mínimo de giro es «o raio da trajetória descrita pela roda externa dianteira»;
+- las Figuras 46 a 60, pp. 186 a 200: la planta acotada de cada vehículo y su giro de 180°, con los radios a dos decimales; desde el OR, una segunda figura con las trayectorias a 30°, 60°, 90°, 120° y 150°;
+- pp. 175 y 176: los altos máximos legales, 4,40 m «incluída a carga» y 4,95 m en los cegonheiros (Res. CONTRAN 305/2009). El manual no da el alto de ningún vehículo de proyecto.
+
+Se agregan los nueve. El VP, el CO y el O están también, con las mismas cotas y los mismos radios y sin el RED, en los manuales anteriores del DNIT: el *Manual de projeto de interseções* (IPR 718, 2.ª edición, 2005; Tabela 6, p. 80, y Figuras 11 a 13, pp. 81 y 82) y el *Manual de projeto geométrico de rodovias rurais* (DNER, IPR 706, 1999; Quadro 5.2.4.1, p. 47, y Figuras 5.2.4.1 a 5.2.4.3, pp. 48 y 49). Se citan por el IPR 740, y su archivo dice que los anteriores dan lo mismo. Ninguno de los nueve es idéntico a un vehículo de AASHTO de la biblioteca: el VP tiene 3,40 m entre ejes, y el P, 3,35 m; el CO, 2,60 m de ancho, y el SU, 2,44 m; el O no tiene las cotas ni los radios del CITY-BUS ni los del BUS-12.
+
+| Id | Vehículo (fila de la Tabela 25) | Figuras | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | R | RED | Mín. / máx. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `br-dnit-vp` | Veículo leve (VP) | 46 (p. 186) | 2,10 | 5,80 | 0,90 | 3,40 | — | 1,50 | 7,30 | 6,4 | 4,70 / 7,90 |
+| `br-dnit-co` | Cam./Ônibus conv. (CO) | 47 (p. 187) | 2,60 | 9,10 | 1,20 | 6,10 | — | 1,80 | 12,80 | 11,5 | 8,70 / 13,40 |
+| `br-dnit-o` | Ônibus urbano longo (O) | 48 (p. 188) | 2,60 | 12,20 | 2,10 | 7,60 | — | 2,50 | 12,80 | 11,5 | 7,10 / 14,40 |
+| `br-dnit-or` | Ônibus rodoviário (OR) | 49 y 50 (pp. 189 y 190) | 2,60 | 14,00 | 1,87 | 8,79 | — | 3,34 | 13,80 | 12,50 | 7,68 / — |
+| `br-dnit-ca` | Carreta (CA) | 51 y 52 (pp. 191 y 192) | 2,49 / 2,60 | 18,60 | 0,91 | 3,81 + 9,68 | 0 | 4,20 | 13,74 | 12,5 | 6,15 / — |
+| `br-dnit-bt7` | Bitrem de 7 eixos (BT7) | 53 y 54 (pp. 193 y 194) | 2,49 / 2,60 | 19,80 | 1,495 | 4,1525 + 6,99 + 4,60 | −0,3625 y +0,625 | 2,30 | 13,74 | 12,50 | 6,75 / — |
+| `br-dnit-cg` | Cegonheiro (CG) | 55 y 56 (pp. 195 y 196) | 2,49 / 2,60 | 22,40 | 1,495 | 3,55 + 14,04 | −0,31 | 3,625 | 13,74 | 12,5 | 1,56 / — |
+| `br-dnit-bt9` | Bitrem de 9 eixos (BT9) | 57 y 58 (pp. 197 y 198) | 2,49 / 2,60 | 25,00 | 1,495 | 4,3775 + 8,54 + 7,64 | −0,2275 y +1,24 | 1,935 | 14,81 | 13,6 | 4,46 / — |
+| `br-dnit-btl` | Bitrem longo/ Rodotr. (BTL) | 59 y 60 (pp. 199 y 200) | 2,49 / 2,60 | 30,00 | 1,495 | 4,3775 + 10,891 + 9,362 | −0,2275 y +1,24 | 2,862 | 16,61 | 15,36 | 3,93 / — |
+
+Medidas en metros, de las figuras. «Entre ejes» va del eje delantero al eje trasero, o al centro del grupo de ejes traseros, y, en cada semirremolque, de su pivote al centro de su grupo de ejes; en el OR, 8,18 m hasta el primer eje del tándem y la mitad de sus 1,22 m. «Enganches» da dónde va cada pivote, desde el eje trasero de la unidad que tira o el centro de su grupo de ejes: por delante (−) o por detrás (+); el segundo de los bitrenes va sobre el último eje del primer semirremolque. El voladizo trasero es el de la última unidad, desde el centro de su grupo de ejes. R es el radio mínimo de la rueda delantera exterior, y el RED, el del centro del eje delantero: con un decimal, el de la tabla, donde la figura no lo da (VP, CO y O), lo tapa (BT9) o lo deja ilegible (CA y CG); los del OR y del BTL, borrosos, se leen «12,50m» y «15,36m» (la tabla, 12,5 y 15,4). Mín. es el radio interior del giro de 180° de la figura, y máx., el de la trayectoria del voladizo delantero, que solo imprimen las figuras del VP, el CO y el O. La tabla redondea a 0,1 m lo que las figuras dan con dos decimales (13,74 → 13,7; 6,75 → 6,8): se toman las figuras.
+
+### Lo que la biblioteca deriva o supone
+
+- **Dos radios, dos ángulos: se toma el menor.** El manual da dos radios del giro mínimo: R, el de la rueda delantera exterior, que sus gabaritos trazan por la cara exterior del neumático, y el RED, el del centro del eje delantero (p. 180). Por decisión del mantenedor (2026-12-09), R se lee en el borde exterior del neumático delantero exterior, nunca en el centro de su huella. Cada radio da un ángulo: el RED, δ = asen(L / RED); R, con el borde exterior de la rueda a d del centro del eje, δ = atan(L / (√(R² − L²) − d)). Se toma el menor, redondeado hacia abajo, del lado seguro: ese borde pasa por R, y el centro del eje delantero no gira más cerrado que el RED. En los nueve gobierna R, y el centro del eje delantero pasa entre 0,026 y 0,325 m por fuera del RED (tabla de abajo). Los dos radios juntos pondrían el punto que traza R a √(R² − L²) − √(RED² − L²) del centro del eje: de 1,272 a 1,307 m en las combinaciones, la mitad de 2,60 m, por fuera del costado de los tractos de 2,49 m; 1,504, 1,669 y 1,751 m en el CO, el O y el OR, por fuera de su costado de 2,60 m; 1,038 m en el VP, el costado de su carrocería de 2,10 m, por fuera de las ruedas que dibuja su figura. La rueda del modelo va más adentro (abajo), y con ella R da el ángulo menor. Por la misma decisión, el ángulo sale de R y no del RED: con el del RED, la rueda delantera exterior de los nueve pasaría por dentro de R, y la esquina delantera exterior del VP y del CO no llegaría al máximo de su figura ni en un giro sin fin (7,770 y 13,243 m frente a 7,90 y 13,40). El archivo de cada vehículo da su cálculo.
+- **Vías y neumáticos: la rueda en el costado.** Ninguna figura da las vías ni los neumáticos. Con un neumático de 0,30 m, el borde exterior de cada rueda va en el costado de la carrocería de su unidad: vía = 2,60 − 0,30 = 2,300 m, y 2,190 m en los tractos de 2,49 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. Las ruedas delanteras del VP van donde las dibuja su figura, con 1,80 m sobre sus caras exteriores (vía 1,500 m): con el borde más afuera, R daría un ángulo mayor. Las del semirremolque del CA y del CG se abren (abajo).
+- **La trayectoria interior.** Como en los tractos de AASHTO, la trayectoria interior del modelo en el giro de 180° pasa por el mínimo de la figura o por dentro:
+  - el VP y el CO pasan por dentro, con la rueda en el costado;
+  - el CA y el CG pasaban 0,212 y 0,114 m por fuera: la vía de su semirremolque se abre 213 y 114 mm por lado (2,726 y 2,528 m), lo justo para pasar por él. Es el método de los tractos de AASHTO, no su escala: ninguna otra rueda trasera de la biblioteca se abre más de 60 mm por lado (el B2 del DG-2018), y en la planta las ruedas del semirremolque quedan 0,213 y 0,114 m por fuera de su caja de 2,60 m. El mantenedor aceptó estas aperturas (2026-12-09);
+  - el O, el OR y los tres bitrenes no lo alcanzan con ningún ángulo que respete la rueda publicada, ni con el del RED, que la pondría por dentro de R, y abrir sus ruedas lo justo las llevaría entre 0,52 y 1,51 m por fuera del costado. Sus figuras no cierran con sus propias cotas: aun girando sin fin con el ángulo del RED, el interior del O, del BT7 y del BT9 no baja de 7,331, 7,037 y 4,707 m, y sus figuras dan 7,10, 6,75 y 4,46 m. El del OR y el del BTL sí bajarían girando sin fin, pero en el giro de 180°, con el ángulo del RED, quedan en 7,782 y 5,352 m, y sus figuras dan 7,68 y 3,93 m. Por decisión del mantenedor (2026-12-09), los cinco giran con el ángulo de R, que no gira más cerrado que la rueda publicada, y el modelo pasa por fuera del mínimo: 0,694 m en el O, 0,523 m en el OR, 0,570 m en el BT7, 1,410 m en el BT9 y 1,509 m en el BTL. Es una excepción a la regla del lado seguro, que declara `AGENTS.md` («The DNIT's figures»), y la prueba deja cada diferencia a la vista. En los bitrenes, un giro más largo cierra más: sin fin, el BTL llegaría a 2,403 m.
+- **El máximo del O.** La Figura 48 imprime un máximo de 14,40 m que su propia planta no alcanza con la rueda en R: en un giro sin fin, su esquina delantera exterior no pasa de √(R² + 2 · L · a + a²) = 14,148 m, con a = 2,10 m, el voladizo delantero. El modelo pasa a 14,139 m. Pasar por los 14,40 m pediría 39,127°, que abriría el interior a 8,043 m. La misma decisión del mantenedor deja esa diferencia, 0,261 m, a la vista en la prueba.
+- **Tándems y ejes triples: un eje equivalente en su centro.** Las figuras acotan los ejes del tándem del OR a 1,22 m y los del semirremolque del CG a 1,25 m. El segundo enganche de los bitrenes va sobre el último eje del primer semirremolque: 0,625 m detrás del centro de su tándem en el BT7 (ejes a 1,25 m) y 1,24 m detrás del centro de su eje triple en el BT9 y el BTL (ejes a 1,24 m). Los demás grupos se suponen iguales: 1,25 m en los tándems de los tractos y del segundo semirremolque del BT7, y 1,24 m en los ejes triples del CA y de los segundos semirremolques del BT9 y del BTL. Así los dibujan la vista lateral, la planta y el modelo 3D. En el OR no se usa la cota de 0,30 m junto al primer eje del tándem, que no dice a qué se refiere.
+- **Pivotes, frentes y colas.** Las figuras ponen los pivotes; donde no rotulan de dónde parte una cota, se midió a escala sobre la figura. El pivote del CA va sobre el eje motriz, y el del CG, 0,31 m por delante de él; los de los bitrenes, 0,3625 m (BT7) y 0,2275 m (BT9 y BTL) por delante del centro del tándem del tracto. Las figuras del CA y del CG acotan la cola de su tracto (0,71 m detrás del pivote y 0,78 m detrás del eje motriz) y el frente de su semirremolque (0,80 y 1,105 m por delante del pivote; en el CG, ese frente queda detrás de la cabina de 2,30 m y de los 1,33 m que la figura acota de ahí al semirremolque). Lo demás se supone:
+  - la cola de los tractos de los bitrenes, 1,35 m detrás del centro de su tándem, la cota de la figura del WB-62 de AASHTO, como en los demás tractos de la biblioteca;
+  - el frente de los semirremolques de los bitrenes, 1,30 m por delante de su pivote, el del semirremolque de la lámina G de REDEVU, la referencia más ancha de la región: un frente más largo solo ensancha la huella;
+  - la cola del primer semirremolque de los bitrenes, 0,50 m detrás de su último eje, para que la unidad contenga su rueda; queda bajo el frente del segundo.
+- **Anchos:** 2,49 m en los tractos y 2,60 m en las demás unidades, como los acotan las figuras; 2,10 m en el VP.
+- **Altura.** El manual no da el alto de sus vehículos de proyecto (ver [alturas-vehiculos.md](alturas-vehiculos.md)):
+  - 4,40 m, el máximo legal con la carga (p. 175), en el CO, el O, el OR, el CA y los tres bitrenes, en cada unidad y también en el tracto. El CO adapta el SU de AASHTO, que llega a 4,1 m, pero su clase incluye camiones que llegan al alto legal;
+  - 4,95 m en las dos unidades del CG, el máximo de los cegonheiros (p. 176);
+  - 1,923 m en el VP, el del automóvil de 5,79 m de REDEVU, de la misma planta: el de la Chevrolet Suburban 2026, mayor que los 1,30 m del P de AASHTO.
+- **Articulación:** las figuras no dan ángulos entre las unidades, así que no se fijan. Los que alcanza el modelo en el giro de 180° van en la tabla de abajo.
+- **Esquinas:** vivas (chaflán 0).
+- **Dibujos:** el VP toma la forma del automóvil de 5,79 m de REDEVU; el CO, la del camión de 2 ejes de REDEVU, con un furgón; el O, la del bus interurbano de REDEVU; el OR, la del autobús rígido de 3 ejes de la Norma 3.1-IC, con las ventanas y las bodegas del BUS-12 de AASHTO y la puerta delantera más corta, que termina antes del paso de su rueda delantera, a 1,87 m del frente; el CA y el CG, la del vehículo articulado de la Norma 3.1-IC. El CG lleva vehículos en dos pisos abiertos, pero la biblioteca no tiene un modelo de portaautos: su semirremolque es una caja cerrada hasta los 4,95 m, la envolvente con la carga. Los bitrenes llevan el tracto del WB-20D de AASHTO; la caja de su primer semirremolque termina 1,90, 2,45 y 3,05 m (BT7, BT9 y BTL) antes de la quinta rueda que lleva atrás, sobre una plataforma baja, y el segundo es una caja como las del WB-20D. La planta dibuja el primer semirremolque con su caja hasta la cola, el contorno del cálculo. Cambian los colores.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior del neumático delantero exterior de cada uno en R, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/dnit.rs` comprueba el nombre, que termina en «(DNIT)», la clase, que es su fila de la Tabela 25, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral y dónde va cada enganche. Comprueba además que cada uno gire menos que el ángulo del RED, con el centro del eje delantero por fuera del RED y a lo más 0,33 m, y que trace el giro de 180° de su figura: su trayectoria interior pasa por el mínimo o por dentro (en el CA y el CG, que abren su vía, a lo más 3 mm por dentro), salvo en el O, el OR y los bitrenes, que pasan por fuera a lo más lo que da la tabla de abajo, redondeado hacia arriba (0,70, 0,53, 0,58, 1,42 y 1,52 m), y la prueba avisa si lo alcanzan; y su esquina delantera exterior no pasa más de 3 cm por dentro del máximo del VP y del CO, ni más de 0,27 m por dentro del del O.
+
+| Id | L | Ángulo del RED | Ángulo de R, el del modelo | Centro del eje delantero (RED) | Mín.: figura / modelo | Esquina del. ext.: figura / modelo | Articulación |
+|---|---|---|---|---|---|---|---|
+| `br-dnit-vp` | 3,40 | 32,090° | 31,447° | 6,517 (6,4) | 4,70 / 4,519 | 7,90 / 7,885 | — |
+| `br-dnit-co` | 6,10 | 32,035° | 31,503° | 11,674 (11,5) | 8,70 / 8,670 | 13,40 / 13,413 | — |
+| `br-dnit-o` | 7,60 | 41,366° | 40,181° | 11,779 (11,5) | 7,10 / 7,794 | 14,40 / 14,139 | — |
+| `br-dnit-or` | 8,79 | 44,684° | 43,267° | 12,825 (12,50) | 7,68 / 8,203 | — / 15,051 | — |
+| `br-dnit-ca` | 3,81 | 17,746° | 17,675° | 12,549 (12,5) | 6,15 / 6,149 | — / 14,020 | 49,1° |
+| `br-dnit-bt7` | 4,1525 | 19,402° | 19,308° | 12,559 (12,50) | 6,75 / 7,320 | — / 14,263 | 33,6° y 30,0° |
+| `br-dnit-cg` | 3,55 | 16,499° | 16,443° | 12,541 (12,5) | 1,56 / 1,560 | — / 14,200 | 68,7° |
+| `br-dnit-bt9` | 4,3775 | 18,776° | 18,740° | 13,626 (13,6) | 4,46 / 5,870 | — / 15,319 | 38,9° y 46,9° |
+| `br-dnit-btl` | 4,3775 | 16,558° | 16,500° | 15,413 (15,36) | 3,93 / 5,439 | — / 17,065 | 43,9° y 50,5° |
+
+L y radios del giro de 180°, en metros. L va del eje delantero al eje trasero, o al centro del tándem del tracto o del bus. Los ángulos del modelo van redondeados hacia abajo; con el RED de la tabla, 15,4 m, el del BTL sería 16,514°. La articulación va entre el tracto y el primer semirremolque y, en los bitrenes, entre los dos semirremolques. Las cifras del modelo son las del archivo de cada vehículo, y la prueba las imprime.
+
+### Lo que no se agregó
+
+- **El SR y el RE de los manuales anteriores:** el semirremolque SR del IPR 706 (1999; Quadro 5.2.4.1, p. 47, y Figura 5.2.4.4, p. 50) y del IPR 718 (2005; Tabela 6, p. 80, y Figura 14, p. 83), que el IPR 740 reemplaza por sus combinaciones (p. 270), y el RE, con remolque, del IPR 718 (Tabela 6, p. 80, y Figura 15, p. 84). Quedan pendientes: ninguno da el RED, el pivote del SR no está acotado y sus cotas suman 16,70 m, no los 16,8 de su largo, y la figura del RE dibuja un tractor de dos ejes, no el «caminhão trator trucado» que describe el texto (p. 79).
+
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, los comentarios del 道路構造令 y del 도로구조규칙, «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, y la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú y el manual del DNER de 1999, de Brasil), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 
 - **Manual de Carreteras, Volumen 3 (MOP).** REDEVU remite a él para los vehículos tipo, pero no se encontró publicado.
-- **Los demás vehículos del DG-2018** (vehículo ligero, B4-1, BA-1, C2R1, T3S2S2 y T3S2S1S2). El BA-1 repite el A-BUS de AASHTO, que ya está en la biblioteca como el bus articulado de REDEVU.
+- **El vehículo ligero del DG-2018** (Tabla 202.02), que el manual da por similar al vehículo P de AASHTO.
 - **El comentario japonés de la Japan Road Association** («道路構造令の解説と運用», marzo de 2021, de pago): traería, probablemente, el pivote, las vías y el punto de medida del radio de los vehículos de diseño japoneses, que hoy son supuestos o lecturas de la biblioteca.
 - **Los otros tres vehículos del comentario coreano** (el bus de los carriles bus, el bus articulado del BRT y el camión con remolque): sin altura publicada (ver arriba).
 - **Los otros dos vehículos de la JTG D20** (el 大型客车 y el 铰接列车): sus figuras no cuadran con el modelo de la biblioteca (ver arriba).
 - **La JTG B01-2014,** la norma técnica de carreteras china, de la que la JTG D20 toma sus vehículos de diseño (comentario 10.4.1): no se leyó.
 - **Los demás vehículos de proyecto del manual de la SCT** (el TS, el CR y el C3R4-48): sin todas sus cotas o sin su giro (ver arriba).
+- **El SR y el RE de los manuales anteriores del DNIT** (IPR 706, 1999, e IPR 718, 2005): sin el RED, y el SR sin su pivote (ver arriba).

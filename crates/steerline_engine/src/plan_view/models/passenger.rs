@@ -265,7 +265,7 @@ fn profile(id: &str) -> &'static Profile {
         | "kr-gujo-turismo"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
-        "redevu-auto-579" => &DESIGN_LARGE,
+        "redevu-auto-579" | "br-dnit-vp" => &DESIGN_LARGE,
         _ => &DESIGN_CAR,
     }
 }

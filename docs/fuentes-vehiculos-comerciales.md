@@ -32,7 +32,7 @@ Ejecute `STLN LIBRARY` para listar los perfiles y `STLN LIBRARY <id>` para selec
 | Bus | Fuso Rosa SWB Deluxe · 22 plazas | Australia | 6,99 | 3,995 | 205/85R16LT | 12,6 m · diámetro entre bordillos | Fuso Australia, ficha técnica del Rosa SWB Deluxe |
 | Bus | Fuso Rosa LWB Standard · batalla 4,55 m | Australia | 7,73 | 4,55 | 205/85R16LT | 14,2 m · diámetro entre bordillos | Fuso Australia, ficha técnica del Rosa LWB Standard |
 
-Los buses urbanos homologados en la UE, de Irizar, Mercedes-Benz, IVECO, Heuliez, Bluebus y Volvo, tienen su documento: [fuentes-buses-ue.md](fuentes-buses-ue.md). También los del Reino Unido, de Alexander Dennis, de Mercedes-Benz y de Wrightbus, [fuentes-buses-reino-unido.md](fuentes-buses-reino-unido.md), los de Italia, de Menarini, [fuentes-buses-italia.md](fuentes-buses-italia.md), los de Japón, de Isuzu, Mitsubishi Fuso y Toyota, [fuentes-buses-japon.md](fuentes-buses-japon.md), y los de México, de Volvo e Irizar, [fuentes-buses-mexico.md](fuentes-buses-mexico.md).
+Los buses urbanos homologados en la UE, de Irizar, Mercedes-Benz, IVECO, Heuliez, Bluebus y Volvo, tienen su documento: [fuentes-buses-ue.md](fuentes-buses-ue.md). También los del Reino Unido, de Alexander Dennis, de Mercedes-Benz y de Wrightbus, [fuentes-buses-reino-unido.md](fuentes-buses-reino-unido.md), los de Italia, de Menarini, [fuentes-buses-italia.md](fuentes-buses-italia.md), los de Japón, de Isuzu, Mitsubishi Fuso y Toyota, [fuentes-buses-japon.md](fuentes-buses-japon.md), los de México, de Volvo e Irizar, [fuentes-buses-mexico.md](fuentes-buses-mexico.md), y los de Brasil, de Eletra, [fuentes-buses-brasil.md](fuentes-buses-brasil.md).
 
 ## Interpretación de las fichas
 

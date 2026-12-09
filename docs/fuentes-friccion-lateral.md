@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -160,13 +160,82 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 |---|---|---|---|---|---|---|
 | f | 0,32 | 0,27 | 0,23 | 0,20 | 0,17 | 0,15 |
 
+## DG-2018 (Perú)
+
+**Basada en** el MTC (Perú), *Manual de Carreteras: Diseño Geométrico* DG-2018, aprobado por la R.D. N° 03-2018-MTC/14 («Revisada y Corregida a Enero de 2018»): la Tabla 302.02 «Radios mínimos y peraltes máximos para diseño de carreteras», p. 129, columna «ƒ máx.», por velocidad de diseño, de 30 a 130 km/h. Recopilada el 2026-12-07. Las páginas citadas son las impresas en el manual.
+
+- **Su nombre.** «DG-2018», el código del manual, como en el nombre de sus vehículos de diseño.
+- **La relación.** La misma de Steerline: el apartado 302.04.02 «Radios mínimos» (p. 128) calcula la tabla con Rmín = V² / (127 · (Pmáx + fmáx)), con Pmáx el peralte máximo en tanto por uno.
+- **Una sola f por velocidad.** La tabla repite la misma f con cada peralte máximo: 4 % en área urbana, 6 % en área rural con peligro de hielo, 8 % en área rural plana u ondulada y 12 % en área rural accidentada o escarpada. El 12 % pasa del peralte que admite Steerline, de −10 a 10 %, como el de AASHTO.
+- **Los radios de la tabla.** La Tabla 302.02 imprime también, por velocidad y peralte máximo, el radio calculado con esa fórmula, con un decimal, y el redondeado, en múltiplos de 5 m (abajo). Con la f de Steerline, la fórmula da al decimal 42 de los 44 radios calculados. Los otros dos no salen con la f de su fila, aunque las otras tres filas de su velocidad sí: a 80 km/h con 6 %, la tabla imprime 252,9 y la fórmula da 251,97; a 90 km/h con 6 %, imprime 335,9 y la fórmula da 335,68. A 100 km/h con 4 % imprime «492.10», con un segundo decimal que la fórmula no da (492,13); al decimal de la columna, 492,1, sí sale.
+- **El redondeo.** El manual no dice cómo redondea, y no siempre va al múltiplo de 5 m más cercano: 82,0 da 85. Cada radio redondeado es uno de los dos múltiplos de 5 m entre los que cae el de la fórmula (prueba `dg_2018_friction_gives_the_radii_of_its_table_302_02`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Frente a AASHTO:** de 30 a 70 km/h es más baja (0,17 frente a 0,28 a 30 km/h y 0,14 frente a 0,15 a 70 km/h); desde 80 km/h es igual.
+- **Llana en dos tramos:** 0,17 de 30 a 40 km/h y 0,14 de 70 a 80 km/h.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,17, como el propio manual: la Tabla 302.03 «Fricción transversal máxima en curvas» (p. 132), la de las carreteras de tercera clase, rotula esa fila «30 (ó menos)». En una curva de 15 m sin peralte, la tabla da 18,0 km/h (véase abajo).
+- **Las intersecciones.** La Tabla 502.04 «Radios mínimos en intersecciones canalizadas según peraltes mínimos y máximos aceptables» (p. 226) da, de 25 a 65 km/h, los valores de la tabla del MOP de arriba: no se agrega aparte.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,17 | 0,17 | 0,16 | 0,15 | 0,14 | 0,14 | 0,13 | 0,12 | 0,11 | 0,09 | 0,08 |
+
+Radios mínimos de la Tabla 302.02 (p. 129), calculado / redondeado, en m, por peralte máximo:
+
+| km/h | 4 % | 6 % | 8 % | 12 % |
+|---|---|---|---|---|
+| 30 | 33,7 / 35 | 30,8 / 30 | 28,3 / 30 | 24,4 / 25 |
+| 40 | 60,0 / 60 | 54,8 / 55 | 50,4 / 50 | 43,4 / 45 |
+| 50 | 98,4 / 100 | 89,5 / 90 | 82,0 / 85 | 70,3 / 70 |
+| 60 | 149,2 / 150 | 135,0 / 135 | 123,2 / 125 | 105,0 / 105 |
+| 70 | 214,3 / 215 | 192,9 / 195 | 175,4 / 175 | 148,4 / 150 |
+| 80 | 280,0 / 280 | 252,9 / 255 | 229,1 / 230 | 193,8 / 195 |
+| 90 | 375,2 / 375 | 335,9 / 335 | 303,7 / 305 | 255,1 / 255 |
+| 100 | 492,10 / 495 | 437,4 / 440 | 393,7 / 395 | 328,1 / 330 |
+| 110 | 635,2 / 635 | 560,4 / 560 | 501,5 / 500 | 414,2 / 415 |
+| 120 | 872,2 / 875 | 755,9 / 755 | 667,0 / 670 | 539,9 / 540 |
+| 130 | 1 108,9 / 1 110 | 950,5 / 950 | 831,7 / 835 | 665,4 / 665 |
+
+## DNER 1999 (Brasil)
+
+**Basada en** el DNER (Brasil), *Manual de projeto geométrico de rodovias rurais* (IPR 706), 1999, aprobado por la Resolución nº 15/99 de su Conselho Administrativo: el Quadro 5.4.3.1 «Valores máximos admissíveis de coeficientes de atrito transversal», p. 71, por velocidad directriz, de 30 a 120 km/h. Recopilada el 2026-12-07.
+
+- **Su nombre.** «DNER 1999», el organismo que publicó el manual y su año.
+- **La relación.** La misma de Steerline: la misma página da Rmin = V² / [127 (emax + fmax)], con emax el peralte máximo en m/m.
+- **Los radios del cuadro.** La misma página imprime, en el Quadro 5.4.3.2 «Valores dos raios mínimos em função das taxas máximas de superelevação (em metros)», el radio mínimo de esa fórmula por velocidad y peralte máximo, de 4 a 12 %, solo redondeado, en múltiplos de 5 m (abajo). El manual no dice cómo redondea, y no siempre va al múltiplo más cercano: con la f del Quadro 5.4.3.1, 41,99 m da 45 (40 km/h con 12 %) y 492,98 m da 490 (120 km/h con 12 %). Cada radio impreso es uno de los dos múltiplos de 5 m entre los que cae el de la fórmula. Desde 50 km/h, eso fija la f a la centésima; a 30 y 40 km/h, con radios de 20 a 60 m, no (prueba `dner_1999_friction_gives_the_radii_of_its_quadro_5_4_3_2`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Una sola f por velocidad,** con cualquier peralte máximo. El manual elige el peralte máximo de 4 a 12 % según la clase y el entorno de la vía (apartado 5.4.5.4, p. 98), con un mínimo de 2 % (p. 97). El 12 %, que reserva para mejoras, pasa del peralte que admite Steerline, de −10 a 10 %, como el de AASHTO.
+- **Frente a AASHTO:** más baja de 30 a 60 km/h (0,20 frente a 0,28 a 30 km/h), igual a 70 y 80 km/h y más alta de 90 a 120 km/h (0,11 frente a 0,09 a 120 km/h).
+- **Llana en dos tramos:** 0,15 de 60 a 70 km/h y 0,14 de 80 a 90 km/h.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,20, por su regla general: el manual no da fila ni regla bajo 30 km/h, y su texto (p. 70) solo dice que a baja velocidad los conductores toleran más incomodidad. En una curva de 15 m sin peralte, la tabla da 19,5 km/h (véase abajo).
+- **La repite el DNIT** hasta 110 km/h: el *Manual de projeto geométrico de travessias urbanas* (IPR 740, 2010), Tabela 44, p. 237.
+- **La de intersecciones del DNIT no está,** porque sigue a la de AASHTO. La Tabela 41 «Raios mínimos para curvas em interseções» del *Manual de projeto de interseções* (IPR 718), 2.ª ed. (2005), p. 244, da 0,32; 0,28; 0,23; 0,19; 0,17 y 0,15, de 25 a 70 km/h. De 30 a 70 km/h son los valores de la tabla de AASHTO de arriba, que a 25 km/h interpola 0,315. No es la de la SCT, que da 0,27 a 30 km/h y 0,20 a 50 km/h.
+- **El 0,50 no es una fila.** El «coeficiente de atrito transversal máximo de 0,50» que el IPR 718 adopta para las velocidades bajas (p. 242) es el extremo de la curva de su Figura 90 (p. 243), a unos 7 km/h. A 15 y 20 km/h, esa curva da 0,40 y 0,35, los valores de AASHTO 2018 (leídos en la figura).
+- **Tampoco está la de los ramales de 2010:** la Tabela 46 del IPR 740, «para ramos de interseções» (p. 238), es la de AASHTO de 30 a 80 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,20 | 0,18 | 0,16 | 0,15 | 0,15 | 0,14 | 0,14 | 0,13 | 0,12 | 0,11 |
+
+Radios mínimos del Quadro 5.4.3.2 (p. 71), en m, por peralte máximo:
+
+| km/h | 4 % | 6 % | 8 % | 10 % | 12 % |
+|---|---|---|---|---|---|
+| 30 | 30 | 25 | 25 | 25 | 20 |
+| 40 | 60 | 55 | 50 | 45 | 45 |
+| 50 | 100 | 90 | 80 | 75 | 70 |
+| 60 | 150 | 135 | 125 | 115 | 105 |
+| 70 | 205 | 185 | 170 | 155 | 145 |
+| 80 | 280 | 250 | 230 | 210 | 195 |
+| 90 | 355 | 320 | 290 | 265 | 245 |
+| 100 | 465 | 415 | 375 | 345 | 315 |
+| 110 | 595 | 530 | 475 | 435 | 400 |
+| 120 | 755 | 665 | 595 | 540 | 490 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,5 km/h con la Norma 3.1-IC, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, 18,5 km/h con la Norma 3.1-IC, 19,5 km/h con la DNER 1999, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 
-- **Austroads** (Australia y Nueva Zelanda), el **DG-2018** (Perú) y el manual del **DNER** (Brasil): no están, porque no se leyeron sus tablas de fricción lateral en los documentos oficiales.
+- **Austroads** (Australia y Nueva Zelanda): no está, porque no se leyó su tabla de fricción lateral en los documentos oficiales.
 - **La JTG D20-2017** (China), la norma de trazado de carreteras: no trae tabla de fricción lateral. La que se deduce de los radios mínimos de su tabla 7.3.2 sube y baja con la velocidad, porque sus radios pequeños están redondeados, y Steerline pide una f que no suba con la velocidad: no está.
 - **Alemania:** sus directrices de trazado (RAL 2012, RAA 2008 y RASt 06, de la FGSV) son de pago y no se leyeron. No se sabe si traen la fricción, explícita o implícita.
 - **Reino Unido:** el CD 109 del DMRB no publica fricción lateral. La que se deduce de sus radios y peraltes depende del escalón de radio, no de la velocidad, así que no sirve como tabla por velocidad.

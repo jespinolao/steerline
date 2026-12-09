@@ -1,0 +1,59 @@
+# Camión o bus convencional CO 9,10 m (DNIT): el vehículo de proyecto CO del
+# Manual de projeto geométrico de travessias urbanas del DNIT (IPR 740, 2010),
+# Tabela 25 y Figura 47: el camión rígido de AASHTO con la designación del
+# manual. Radios publicados: rueda delantera exterior 12,80 m y RED 11,5 m
+# (centro del eje delantero); interior 8,70 m y máximo 13,40 m en el giro de
+# 180°. Los manuales anteriores del DNIT (IPR 718, 2005, e IPR 706, 1999) dan
+# el mismo vehículo, sin el RED. El alto es el máximo legal que da el manual.
+id = "br-dnit-co"
+name = "Camión o bus convencional CO 9,10 m (DNIT)"
+class = "Cam./Ônibus conv. (CO)"
+# atan(6.10 / (sqrt(12.80² - 6.10²) - 1.30)) = 31.503°
+max_steer = 0.549836708374
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.600
+height = { metres = 4.40, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 175: el alto máximo legal de los vehículos, 4,40 m, «incluída a carga»; la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El manual no da el alto de sus vehículos de proyecto: solo el máximo legal, 4,40 m con la carga (p. 175). El CO adapta el camión rígido de AASHTO (5.1.5 «Veículos-tipo», p. 177), el SU, que AASHTO acota hasta en 4,1 m (edición 2001; 4,11 m en la de 2018). Pero su clase, la de los camiones y buses convencionales de dos ejes (p. 177), incluye camiones que llegan al alto legal: se toma 4,40 m, del lado seguro." }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cam./Ônibus conv. (CO)»: «Largura total» 2,6 y «Comprimento total» 9,1; Figura 47, p. 187: planta acotada con «1.20» del frente al eje delantero, «6.10» entre ejes, «1.80» del eje trasero a la cola, «9.10» de largo y «2.60» de ancho, y el eje trasero de rueda doble; 5.1.5 «Veículos-tipo», p. 177: para el VP, el CO y el O, «são recomendados aqueles usados pela AASHTO, com designações mais apropriadas ao nosso idioma»"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+derived = "Las cotas de la figura cierran el largo de la tabla: 1,20 + 6,10 + 1,80 = 9,10 m. Los manuales anteriores del DNIT dan el mismo vehículo, con las mismas cotas y radios y sin el RED: el Manual de projeto de interseções (IPR 718, 2005; Tabela 6, p. 80, y Figura 12, p. 81) y el Manual de projeto geométrico de rodovias rurais (DNER, IPR 706, 1999; Quadro 5.2.4.1, p. 47, y Figura 5.2.4.2, p. 48)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Figura 47, p. 187: ancho «2.60»; la figura no acota las vías ni los neumáticos; Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cam./Ônibus conv. (CO)»: «Raio mín. da roda externa dianteira» 12,8 y «Raio de giro do eixo dianteiro (RED)» 11,5"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. R y el RED juntos pondrían el punto que traza R a √(R² − L²) − √(RED² − L²) = 1,504 m del centro del eje, por fuera del costado; con la rueda en el costado, R da el ángulo menor (ver la fuente de max_steer)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cam./Ônibus conv. (CO)»: «Raio mín. da roda externa dianteira» 12,8, «Raio de giro do eixo dianteiro (RED)» 11,5 y «Raio mín. da roda interna traseira» 8,7; Figura 47, p. 187: «12,80m» (rueda delantera exterior, mín.), «8,70m» (interior, mín.) y «13,40m» (máx., «Percurso do balanço dianteiro»); 5.1.6 «Gabaritos dos veículos de projeto», p. 180: «Admite-se que o centro do eixo dianteiro do veículo percorre uma curva circular de raio mínimo (RED)», y los gabaritos dibujan «a trajetória da face externa do pneu dianteiro externo»; 5.1.3, p. 174: el radio mínimo de giro es «o raio da trajetória descrita pela roda externa dianteira»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios del giro mínimo: el de la rueda delantera exterior, R = 12,80 m, que sus gabaritos trazan por la cara exterior del neumático (p. 180), y el RED = 11,50 m, el del centro del eje delantero (p. 180). Cada uno da un ángulo, con L = 6,10 m: el RED, δ = asen(L / RED) = 32,035°; R, con el borde exterior de la rueda delantera exterior a d = 1,30 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(6,10 / (11,2530 − 1,30)) = 31,503°. Se toma el menor, el de R, redondeado hacia abajo: es una decisión del mantenedor (2026-12-09), del lado seguro. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,674 m, 0,174 m por fuera del RED, nunca por dentro. Con ese ángulo, en el giro de 180°, la trayectoria interior del modelo pasa a 8,670 m, por dentro de los 8,70 m de la figura, y su esquina delantera exterior a 13,413 m, por fuera de los 13,40 m (prueba crates/steerline_engine/tests/dnit.rs)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cam./Ônibus conv. (CO)»: «Largura total» 2,6 y «Comprimento total» 9,1: la tabla da el largo y el ancho de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

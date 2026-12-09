@@ -1,0 +1,12 @@
+# Vehículo liviano VP 5,80 m (DNIT): ficha de forma del modelo 3D. Vehículo
+# de diseño con la planta del automóvil 5,79 m de REDEVU: la forma de esa
+# ficha, una Chevrolet Suburban, a las medidas de su archivo. Solo cambia el
+# color.
+base = "redevu-auto-579"
+vehicles = ["br-dnit-vp"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [178, 206, 202]
+paint_note = "color de catálogo: verde agua claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

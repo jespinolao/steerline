@@ -54,7 +54,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 129] = [
+const PUBLISHED: [(&str, f64, &str); 146] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -454,6 +454,28 @@ const PUBLISHED: [(&str, f64, &str); 129] = [
         8.0479,
         "«Radio de giro (exterior, llanta delantera) (mm)» 8,000",
     ),
+    // Eletra publishes no turning figure: its buses take the «Entre guias»
+    // (kerb-to-kerb) circle of the Mercedes-Benz do Brasil chassis they are
+    // built on, which does not say where on the tyre (`AT_TYRE_CENTRE`); the
+    // chassis's «Entre paredes» circle is a clearance (`CLEARANCE`). With the
+    // narrowest plausible track for the angle (2,094 m, the narrower that
+    // Mercedes-Benz publishes for the O 500 U's front axle; on the others,
+    // 0,421 m inside the chassis's rear-view width, the larger of the O 500
+    // U's two gaps between its width and its front track, 0,421 m in front
+    // view and 0,370 m in rear view, for the narrower track) and the
+    // file's (2,101 m, the wider; flush with the side), the tyre centre passes
+    // 2,9 mm, 7,9 cm and 7,7 cm wider than R = 10,5, 10,5 and 9,8 m.
+    (
+        "ficha-bus-eletra-basico-piso-baixo",
+        10.5028,
+        "«Entre guias Ø 21,0 m»",
+    ),
+    (
+        "ficha-bus-eletra-basico-piso-alto",
+        10.5792,
+        "«Entre guias Ø 21,0 m»",
+    ),
+    ("ficha-bus-eletra-escolar", 9.8768, "«Entre guias Ø 19,6 m»"),
     ("redevu-auto-468", 7.55, "rueda delantera exterior 7,55 m"),
     ("redevu-auto-579", 7.31, "rueda delantera exterior 7,31 m"),
     (
@@ -506,7 +528,32 @@ const PUBLISHED: [(&str, f64, &str); 129] = [
         "radio mínimo de la rueda exterior 13,70 m",
     ),
     (
+        "dg2018-b4-1",
+        13.70,
+        "radio mínimo de la rueda exterior 13,70 m",
+    ),
+    (
+        "dg2018-ba-1",
+        12.80,
+        "radio mínimo de la rueda exterior 12,80 m",
+    ),
+    (
         "dg2018-t2s1",
+        13.70,
+        "radio mínimo de la rueda exterior 13,70 m",
+    ),
+    (
+        "dg2018-c2r1",
+        12.80,
+        "radio mínimo de la rueda exterior 12,80 m",
+    ),
+    (
+        "dg2018-t3s2s2",
+        13.70,
+        "radio mínimo de la rueda exterior 13,70 m",
+    ),
+    (
+        "dg2018-t3s2s1s2",
         13.70,
         "radio mínimo de la rueda exterior 13,70 m",
     ),
@@ -548,6 +595,22 @@ const PUBLISHED: [(&str, f64, &str); 129] = [
     ("mx-sct-de-1980", 13.72, "«Radio de giro mínimo = 13.72 m»"),
     ("mx-sct-de-2545", 13.72, "«Radio de giro mínimo = 13.72 m»"),
     ("mx-sct-de-2970", 15.72, "«Radio de giro mínimo = 15.72 m»"),
+    // DNIT's IPR 740 (2010), Tabela 25 and Figuras 46 to 60: the radius of the
+    // outer front wheel («Raio mín. da roda externa dianteira»), whose path
+    // its templates draw at the outer face of the outer front tyre (p. 180),
+    // to two decimals in the figures. Each vehicle also has its RED, the
+    // radius of the centre of the front axle, which gives a larger angle: the
+    // wheel's radius governs, and tests/dnit.rs checks that the centre of the
+    // front axle does not turn inside the RED.
+    ("br-dnit-vp", 7.30, "«7,30m»"),
+    ("br-dnit-co", 12.80, "«12,80m»"),
+    ("br-dnit-o", 12.80, "«12,80m»"),
+    ("br-dnit-or", 13.80, "«Raio mín. externo = 13,80 m»"),
+    ("br-dnit-ca", 13.74, "«Raio mín. externo = 13,74 m»"),
+    ("br-dnit-bt7", 13.74, "«Raio mín. ext = 13,74 m»"),
+    ("br-dnit-cg", 13.74, "«Raio mín. externo = 13,74 m»"),
+    ("br-dnit-bt9", 14.81, "«Raio mín. externo = 14,81 m»"),
+    ("br-dnit-btl", 16.61, "«Raio mín. externo = 16,61 m»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -684,7 +747,7 @@ const WALL: [(&str, f64, &str); 5] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 26] = [
+const CLEARANCE: [(&str, f64, &str); 29] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -812,6 +875,20 @@ const CLEARANCE: [(&str, f64, &str); 26] = [
         10.0,
         "«Radio de giro (exterior, defensa) (mm)» 10,000",
     ),
+    // The «Entre paredes» circles of the Mercedes-Benz do Brasil chassis
+    // under Eletra's buses: the «Entre guias» circle governs, and the square
+    // corner of their longer bodies passes 43,4, 43,2 and 32,9 cm outside.
+    (
+        "ficha-bus-eletra-basico-piso-baixo",
+        12.0,
+        "«Entre paredes Ø 24,0 m»",
+    ),
+    (
+        "ficha-bus-eletra-basico-piso-alto",
+        12.0,
+        "«Entre paredes Ø 24,0 m»",
+    ),
+    ("ficha-bus-eletra-escolar", 11.4, "«Entre paredes Ø 22,8 m»"),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a
@@ -970,7 +1047,7 @@ const COUNTERPHASE_ONLY: [&str; 1] = ["ficha-manipulador-manitou-mt-625-h"];
 /// Korea's are read there, for the reasons their comments below give. With
 /// a published radius R, a wheelbase L and a tyre width w the outer edge
 /// passes at hypot(sqrt(R² − L²) + w/2, L).
-const AT_TYRE_CENTRE: [&str; 68] = [
+const AT_TYRE_CENTRE: [&str; 71] = [
     "ficha-ambulancia-sprinter-419",
     // The sweeper's kerb-to-kerb circles do not say where on the tyre either.
     "ficha-barredora-schmidt-swingo-200",
@@ -1045,6 +1122,11 @@ const AT_TYRE_CENTRE: [&str; 68] = [
     // Nor Volvo Buses México's radius «exterior, llanta delantera».
     "ficha-bus-volvo-access-euro-6",
     "ficha-bus-volvo-procity-euro-6",
+    // Nor Mercedes-Benz do Brasil's «Entre guias» circles, applied to the
+    // Eletra buses built on its chassis.
+    "ficha-bus-eletra-basico-piso-baixo",
+    "ficha-bus-eletra-basico-piso-alto",
+    "ficha-bus-eletra-escolar",
     // Nor Karsan's kerb-to-kerb radius of the Citymood 12.
     "ficha-bus-menarini-citymood-12",
     // Nor Irizar's single diameter of the ie tram 12 m: read there, its

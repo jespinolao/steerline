@@ -1,6 +1,7 @@
 //! The design vehicles of a standard against the table that defines them:
 //! their dimensions and heights, the axles of their side view and the king
-//! pin of their semi-trailer. Shared by kozorei.rs and gujo.rs.
+//! pin of their semi-trailer. Shared by kozorei.rs, gujo.rs, jtg_d20.rs,
+//! sct.rs and dnit.rs.
 
 use steerline_engine::side_view::{side_view, straight_length, Stroke};
 

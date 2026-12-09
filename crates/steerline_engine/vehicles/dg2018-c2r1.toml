@@ -1,0 +1,96 @@
+# Remolque simple C2R1 23,00 m (DG-2018): vehículo de diseño C2R1 del Manual de Carreteras DG-2018 del Perú (MTC).
+# Radios publicados, a 180°: rueda exterior 12,80 m, exterior del vehículo (E) 13,74 m,
+# interior del vehículo (I) 1,79 m.
+# Tres unidades: el camión, el antetren del remolque (lanza y eje delantero, que gira bajo la
+# tornamesa) y la caja del remolque, apoyada en la tornamesa.
+# Toda la cadena del giro está publicada: la prueba lo conduce con el giro de las propias tablas.
+# El manual da los ángulos de articulación del giro, no topes: no se fijan.
+id = "dg2018-c2r1"
+name = "Remolque simple C2R1 23,00 m (DG-2018)"
+class = "C2R1"
+# atan(10.3 / (sqrt(12.8² - 10.3²) - 1.3000)) = 58.551°
+max_steer = 1.0219007920961227
+silueta = "camion"
+
+[[units]]
+length = 12.300
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Remolque simple (C2R1)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»", derived = "Altura total del conjunto según la norma, aplicada al camión: la tabla da una sola altura para el conjunto." }
+front_overhang = 1.200
+rear_overhang = 0.800
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.800
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 11.500
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 2.930
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el manual no da la altura del antetren. Se toma la del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre ella." }
+front_overhang = 0.000
+rear_overhang = 0.780
+corner_chamfer = 0.0
+towed_from_hitch = 2.150
+hitch_from_rear_axle = 0.0
+
+[units.rear_axle]
+position = 2.150
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 9.140
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Remolque simple (C2R1)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»", derived = "Altura total del conjunto según la norma, aplicada a la caja del remolque." }
+front_overhang = 0.590
+rear_overhang = 0.800
+corner_chamfer = 0.0
+towed_from_hitch = 7.750
+
+[units.rear_axle]
+position = 8.340
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Remolque simple (C2R1)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 10,30 / 0,80 / 2,15 / 7,75 m, vuelo trasero 0,80 m, radio mínimo de la rueda exterior 12,80 m; Tabla 202.08 «Remolque simple (C2R1) Radios máximos/mínimos y ángulos», p. 70: un ángulo máximo de articulación del camión y otro del remolque"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La separación de ejes se lee así: 10,30 m entre los ejes del camión, 0,80 m de su eje trasero al enganche, 2,15 m del enganche al eje delantero del remolque (la lanza) y 7,75 m de ese eje, bajo la tornamesa, al eje trasero del remolque. Con los vuelos de la tabla cierra el largo total: 1,20 + 10,30 + 0,80 + 2,15 + 7,75 + 0,80 = 23,00 m. El remolque se modela con dos unidades, como gira: su antetren, la lanza con el eje delantero, que arrastra el camión desde el enganche, y la caja, apoyada en la tornamesa sobre ese eje. Por eso su tabla de giro da dos ángulos de articulación, el del camión con la lanza y el de la lanza con la caja. Ancho de la tabla en las tres unidades"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Remolque simple (C2R1)»: largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 10,30 / 0,80 / 2,15 / 7,75 m, vuelo trasero 0,80 m; la tabla no da dónde terminan el antetren y el frente de la caja del remolque; Figura 202.37 «Giro mínimo para remolques simples (C2R1) Trayectoria 30º», p. 71: elevación y planta del vehículo, con su largo total acotado (23,00 m)"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Camión: voladizo delantero 1,20 m y 0,80 m de su eje trasero al enganche (tabla), que la figura dibuja en la cola: largo 1,20 + 10,30 + 0,80 = 12,300 m. Lo demás se midió a escala en la figura, con su largo total acotado como escala (23,00 m), y se redondea al centímetro hacia el lado seguro, con las unidades más largas. Antetren: el ojo de la lanza en el enganche (voladizo delantero 0) y su bastidor hasta 0,754 m detrás del eje en la elevación y 0,770 m en la planta: 0,78 m; largo 2,15 + 0,78 = 2,930 m. Caja del remolque: la elevación dibuja el frente de su plataforma 0,589 m delante del eje del antetren, y la planta, más atrás: se toma la elevación, 0,59 m, el voladizo delantero, que se mide desde el enganche, la tornamesa; su voladizo trasero es el de la tabla, 0,80 m; largo 0,59 + 7,75 + 0,80 = 9,140 m"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Remolque simple (C2R1)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 10,30 / 0,80 / 2,15 / 7,75 m, vuelo trasero 0,80 m, radio mínimo de la rueda exterior 12,80 m: con vuelo lateral 0,00 m y ancho ejes igual al ancho total, el borde exterior de las ruedas va en el costado de la carrocería; la tabla no da el ancho de los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La tabla da un ancho sobre los ejes de 2,60 m, igual al ancho total, y un vuelo lateral de 0,00 m: el borde exterior de cada rueda queda en el costado de la carrocería (vía + ancho de neumático = ancho). El neumático de 0,30 m es un supuesto del complemento: vía = 2,60 − 0,30 = 2,300 m, en los cuatro ejes"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Remolque simple (C2R1)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 23,00 m, vuelo delantero 1,20 m, separación ejes 10,30 / 0,80 / 2,15 / 7,75 m, vuelo trasero 0,80 m, radio mínimo de la rueda exterior 12,80 m; Figura 202.42 «Giro mínimo para remolques simples (C2R1) Trayectoria 180º», p. 76: «Radio mínimo de giro 12.80 m»; Tabla 202.08 «Remolque simple (C2R1) Radios máximos/mínimos y ángulos», p. 70, a 180°: radio máximo exterior del vehículo (E) 13,74 m, radio mínimo interior del vehículo (I) 1,79 m, ángulo máximo de dirección 50,1°, ángulo máximo de articulación del camión 22,2° y del remolque 52,3°; a 150°: 48,3°; §202.04 «Giro mínimo de vehículos tipo», p. 28: la trayectoria exterior la sigue la rueda delantera exterior y la determina el radio de giro mínimo del vehículo; la interior, la rueda trasera interior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de la rueda exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 12,80 m, L = 10,30 m y d = 1,300 m (del centro del eje al borde exterior del neumático, en el costado), que da 58,551°. El manual imprime el ángulo de la rueda delantera exterior: el de la recta del centro del giro al borde exterior de esa rueda con la línea del eje trasero, atan(L / (√(R² − L²))) = asen(L / R), que da 53,580°, y la tabla imprime 50,1°. Como en los ómnibus, en su tabla de giro ese ángulo todavía sube de 150° a 180° (48,3° y 50,1°): es el mayor que alcanza en ese giro, no el tope de la dirección. Manda el radio publicado, y es el lado seguro. Toda la cadena del giro está publicada (enganche, lanza y caja), así que no queda ninguna medida por ajustar al radio interior. Con el giro de la biblioteca, con el centro del eje delantero en su círculo mínimo desde el inicio del giro, el modelo pasaría 0,48 m por fuera del radio interior publicado (2,270 m frente a I = 1,79 m) y articularía 21,2° y 49,9°, frente a 22,2° y 52,3°: la tabla no sale de ese giro. Sale del giro de las propias tablas («Giro mínimo de vehículos tipo», p. 28), en que el borde exterior de la rueda delantera exterior recorre el círculo de 12,80 m desde el inicio del giro: con él, el modelo reproduce su fila de 180° (E 13,740 m, I 1,789 m, articulaciones de 22,2° y 52,3° y un ángulo de dirección de 50,1°). La prueba conduce así al C2R1 (crates/steerline_engine/tests/dg2018.rs)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27: la tabla da el largo y el ancho del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

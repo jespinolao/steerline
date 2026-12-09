@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 129);
+    assert_eq!(ids.len(), 146);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 129);
+    assert_eq!(ids.len(), 146);
 }
 
 #[test]
@@ -347,7 +347,7 @@ fn every_builtin_names_its_silhouette() {
         let want = match v.id.as_str() {
             "redevu-auto-468" | "redevu-auto-579" | "ficha-bicicleta" | "es31ic-turismo"
             | "jp-kozorei-turismo" | "kr-gujo-turismo" | "cn-jtg-d20-turismo" | "aashto-p-t"
-            | "aashto-p-b" => Auto,
+            | "aashto-p-b" | "br-dnit-vp" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -359,7 +359,10 @@ fn every_builtin_names_its_silhouette() {
             | "aashto-mh-b"
             | "dg2018-b2"
             | "dg2018-b3-1"
-            | "es31ic-autobus-rigido" => Bus,
+            | "dg2018-b4-1"
+            | "es31ic-autobus-rigido"
+            | "br-dnit-o"
+            | "br-dnit-or" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
             | "es31ic-furgon"
@@ -370,12 +373,16 @@ fn every_builtin_names_its_silhouette() {
             | "kr-gujo-vehiculo-pequeno"
             | "kr-gujo-camion"
             | "cn-jtg-d20-camion"
-            | "mx-sct-c" => Camion,
+            | "dg2018-c2r1"
+            | "mx-sct-c"
+            | "br-dnit-co" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
             | "aashto-wb-20d"
             | "dg2018-t2s1"
+            | "dg2018-t3s2s2"
+            | "dg2018-t3s2s1s2"
             | "dg2018-t3s3"
             | "redevu-tracto-semirremolque"
             | "es31ic-vehiculo-articulado"
@@ -384,8 +391,14 @@ fn every_builtin_names_its_silhouette() {
             | "mx-sct-de-1890"
             | "mx-sct-de-1980"
             | "mx-sct-de-2545"
-            | "mx-sct-de-2970" => Semirremolque,
+            | "mx-sct-de-2970"
+            | "br-dnit-ca"
+            | "br-dnit-bt7"
+            | "br-dnit-cg"
+            | "br-dnit-bt9"
+            | "br-dnit-btl" => Semirremolque,
             "redevu-bus-articulado-clase-c"
+            | "dg2018-ba-1"
             | "es31ic-autobus-articulado"
             | "cn-jtg-d20-bus-articulado" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)

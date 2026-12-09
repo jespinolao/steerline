@@ -1,0 +1,60 @@
+# Bus urbano largo O 12,20 m (DNIT): el vehículo de proyecto O del Manual de
+# projeto geométrico de travessias urbanas del DNIT (IPR 740, 2010), Tabela 25
+# y Figura 48: el bus urbano de AASHTO con la designación del manual. Radios
+# publicados: rueda delantera exterior 12,80 m y RED 11,5 m (centro del eje
+# delantero); interior 7,10 m y máximo 14,40 m en el giro de 180°, que el
+# modelo no alcanza con ningún ángulo que respete la rueda publicada. Los
+# manuales anteriores del DNIT (IPR 718, 2005, e IPR 706, 1999) dan el mismo
+# vehículo, sin el RED. El alto es el máximo legal que da el manual.
+id = "br-dnit-o"
+name = "Bus urbano largo O 12,20 m (DNIT)"
+class = "Ônibus urbano longo (O)"
+# atan(7.60 / (sqrt(12.80² - 7.60²) - 1.30)) = 40.181°
+max_steer = 0.70128651211
+silueta = "bus"
+
+[[units]]
+length = 12.200
+width = 2.600
+height = { metres = 4.40, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 175: el alto máximo legal de los vehículos, 4,40 m, «incluída a carga»; la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El manual no da el alto de sus vehículos de proyecto: solo el máximo legal, 4,40 m con la carga (p. 175). El O adapta el bus urbano de AASHTO (5.1.5 «Veículos-tipo», p. 177), el CITY-BUS, que AASHTO acota en 3,2 m (edición 2001). Pero su clase, la de los rígidos mayores, incluye los camiones de tres ejes («trucão», p. 177), que llegan al alto legal: se toma 4,40 m, del lado seguro." }
+front_overhang = 2.100
+rear_overhang = 2.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Ônibus urbano longo (O)»: «Largura total» 2,6 y «Comprimento total» 12,2; Figura 48, p. 188: planta acotada con «2.10» del frente al eje delantero, «7.60» entre ejes, «2.50» del eje trasero a la cola, «12.20» de largo y «2.60» de ancho, y el eje trasero de rueda doble; 5.1.5 «Veículos-tipo», p. 177: para el VP, el CO y el O, «são recomendados aqueles usados pela AASHTO, com designações mais apropriadas ao nosso idioma»"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+derived = "Las cotas de la figura cierran el largo de la tabla: 2,10 + 7,60 + 2,50 = 12,20 m. Los manuales anteriores del DNIT dan el mismo vehículo, con las mismas cotas y radios y sin el RED: el Manual de projeto de interseções (IPR 718, 2005; Tabela 6, p. 80, y Figura 13, p. 82) y el Manual de projeto geométrico de rodovias rurais (DNER, IPR 706, 1999; Quadro 5.2.4.1, p. 47, y Figura 5.2.4.3, p. 49)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Figura 48, p. 188: ancho «2.60»; la figura no acota las vías ni los neumáticos; Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Ônibus urbano longo (O)»: «Raio mín. da roda externa dianteira» 12,8 y «Raio de giro do eixo dianteiro (RED)» 11,5"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m. Así las trazas de las ruedas quedan iguales o por fuera de las reales. R y el RED juntos pondrían el punto que traza R a √(R² − L²) − √(RED² − L²) = 1,669 m del centro del eje, por fuera del costado; con la rueda en el costado, R da el ángulo menor (ver la fuente de max_steer)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Ônibus urbano longo (O)»: «Raio mín. da roda externa dianteira» 12,8, «Raio de giro do eixo dianteiro (RED)» 11,5 y «Raio mín. da roda interna traseira» 7,1; Figura 48, p. 188: «12,80m» (rueda delantera exterior, mín.), «7,10m» (interior, mín.) y «14,40m» (máx., «Percurso do balanço dianteiro»); 5.1.6 «Gabaritos dos veículos de projeto», p. 180: «Admite-se que o centro do eixo dianteiro do veículo percorre uma curva circular de raio mínimo (RED)», y los gabaritos dibujan «a trajetória da face externa do pneu dianteiro externo»; 5.1.3, p. 174: el radio mínimo de giro es «o raio da trajetória descrita pela roda externa dianteira»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios del giro mínimo: el de la rueda delantera exterior, R = 12,80 m, que sus gabaritos trazan por la cara exterior del neumático (p. 180), y el RED = 11,50 m, el del centro del eje delantero (p. 180). Cada uno da un ángulo, con L = 7,60 m: el RED, δ = asen(L / RED) = 41,366°; R, con el borde exterior de la rueda delantera exterior a d = 1,30 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(7,60 / (10,2995 − 1,30)) = 40,181°. Se toma el menor, el de R, redondeado hacia abajo: es una decisión del mantenedor (2026-12-09), del lado seguro. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,779 m, 0,279 m por fuera del RED, nunca por dentro. Con ese ángulo, en el giro de 180°, la trayectoria interior del modelo pasa a 7,794 m, 0,694 m por fuera de los 7,10 m de la figura, y su esquina delantera exterior a 14,139 m, 0,261 m por dentro de los 14,40 m. Con esta planta, ningún ángulo da a la vez la rueda publicada y esos dos radios: el interior de 7,10 m pide, en un giro sin fin, 42,138°, más que el ángulo del RED, con la rueda delantera exterior a 12,323 m, por dentro de R; con el ángulo del RED, el giro de 180° solo bajaría a 7,442 m. El máximo de 14,40 m pide 39,127°, que abriría el interior a 8,043 m; con el ángulo de R, en un giro sin fin, la esquina no pasa de √(R² + 2 · L · a + a²) = 14,148 m, con a = 2,10 m, el voladizo delantero. Se mantiene el ángulo de R, el que no gira más cerrado que la rueda publicada, como en los demás vehículos del DNIT, con las ruedas en el costado, aunque la huella quede más angosta que la de la figura: es una decisión del mantenedor (2026-12-09), una excepción a la regla del lado seguro que declara AGENTS.md, y la prueba admite esas dos diferencias (crates/steerline_engine/tests/dnit.rs)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Ônibus urbano longo (O)»: «Largura total» 2,6 y «Comprimento total» 12,2: la tabla da el largo y el ancho de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

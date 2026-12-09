@@ -193,6 +193,10 @@ pub(crate) fn front_group(id: &str, index: usize) -> &'static [f64] {
         ("ficha-camion-mixer-arocs-3236", 0) => &[0.0, 1.750],
         // El eje direccional del bus es el primero de los dos (ver su ficha).
         ("ficha-bus-marcopolo-paradiso-1800dd", 0) => &[0.0, 1.400],
+        // El eje direccional equivalente del B4-1 del DG-2018 va al centro
+        // de sus dos ejes delanteros, a 1,70 m, medidos a escala en la
+        // Figura 202.19 (p. 50).
+        ("dg2018-b4-1", 0) => &[-0.85, 0.85],
         _ => &[0.0],
     }
 }
@@ -207,6 +211,12 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
     match (id, index) {
         ("dg2018-t3s3", 1) => &[-1.22, 0.0, 1.22],
         ("dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12", 0) => TANDEM,
+        // DG-2018: los dos ejes traseros del B4-1, a 1,66 m (Figura 202.19,
+        // p. 50), y los tándem del T3S2S2, a 1,50 m (Figura 202.43, p. 78),
+        // medidos a escala; el T3S2S1S2, que el manual no dibuja, lleva los
+        // del T3S2S2.
+        ("dg2018-b4-1", 0) => &[-0.83, 0.83],
+        ("dg2018-t3s2s2", 0..=2) | ("dg2018-t3s2s1s2", 0 | 1 | 3) => &[-0.75, 0.75],
         ("redevu-tracto-semirremolque" | "aashto-wb-19" | "aashto-wb-20", 0 | 1) => TANDEM,
         ("aashto-wb-12", 1) => TANDEM,
         // El tándem del remolque casa rodante del P/T de AASHTO: sus ejes a
@@ -232,6 +242,20 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("mx-sct-c", 0)
         | ("mx-sct-de-1890" | "mx-sct-de-1980", 1)
         | ("mx-sct-de-2545" | "mx-sct-de-2970", 1..=3) => TANDEM,
+        // Vehículos de proyecto del DNIT (IPR 740, Figuras 49 a 60). Las
+        // figuras acotan los ejes del tándem del OR a 1,22 m y los del
+        // semirremolque del CG a 1,25 m. El segundo enganche del BT7, 0,625 m
+        // detrás del centro del tándem de su primer semirremolque, va sobre
+        // su último eje (ejes a 1,25 m), y el del BT9 y del BTL, 1,24 m detrás
+        // del centro del eje triple, también (ejes a 1,24 m). Los demás grupos
+        // se suponen iguales: los tándem de los tractos y del segundo
+        // semirremolque del BT7, a 1,25 m, y los ejes triples del CA y de los
+        // segundos semirremolques del BT9 y del BTL, a 1,24 m.
+        ("br-dnit-or", 0) => TANDEM,
+        ("br-dnit-bt7", 0..=2) | ("br-dnit-bt9" | "br-dnit-btl", 0) | ("br-dnit-cg", 1) => {
+            &[-0.625, 0.625]
+        }
+        ("br-dnit-ca", 1) | ("br-dnit-bt9" | "br-dnit-btl", 1 | 2) => &[-1.24, 0.0, 1.24],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -257,11 +281,15 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// Si la unidad `index` del vehículo de la biblioteca `id` es un antetren
 /// convertidor («converter dolly»): la unidad 2 del doble semirremolque
 /// WB-20D de AASHTO, de un eje, y la de los tractos con semirremolque y
-/// remolque DE-2545 y DE-2970 de la SCT, de dos.
+/// remolque DE-2545 y DE-2970 de la SCT, de dos; del DG-2018, la unidad 2
+/// del T3S2S1S2 y el antetren del remolque del C2R1, su unidad 1, de un eje.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
     matches!(
         (id, index),
-        ("aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970", 2)
+        (
+            "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2",
+            2
+        ) | ("dg2018-c2r1", 1)
     )
 }
 
@@ -576,22 +604,18 @@ impl Placed<'_> {
     /// Centros de rueda dibujados. Los grupos se abren alrededor de su eje
     /// equivalente sin cambiar el largo del vehículo ni su simulación.
     pub fn drawing_axles(&self) -> Vec<f64> {
+        // Cada rueda del grupo, a 0,5 m o más de los extremos de la unidad,
+        // con 1 nm de holgura: el último eje del primer semirremolque del BTL
+        // del DNIT queda justo a 0,5 m de su cola, y la suma lo pasaría.
+        let inside = |x: f64| (0.5 - 1e-9..=self.unit.length - 0.5 + 1e-9).contains(&x);
         let rear = self.unit.rear_axle.position;
-        let group = if self
-            .rear_group
-            .iter()
-            .all(|d| (0.5..=self.unit.length - 0.5).contains(&(rear + d)))
-        {
+        let group = if self.rear_group.iter().all(|d| inside(rear + d)) {
             self.rear_group
         } else {
             &[0.0]
         };
         let f_group = if let Some(a) = &self.unit.steer_axle {
-            if self
-                .front_group
-                .iter()
-                .all(|d| (0.5..=self.unit.length - 0.5).contains(&(a.position + d)))
-            {
+            if self.front_group.iter().all(|d| inside(a.position + d)) {
                 self.front_group
             } else {
                 &[0.0]
@@ -1387,7 +1411,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 129);
+        assert_eq!(vehicles.len(), 146);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
@@ -1434,7 +1458,7 @@ mod tests {
                     || v.id == "mercedes-benz-o500u"
             })
             .collect();
-        assert_eq!(models.len(), 84);
+        assert_eq!(models.len(), 87);
         for vehicle in models {
             assert!(side_view(vehicle).model_specific, "{}", vehicle.id);
         }
