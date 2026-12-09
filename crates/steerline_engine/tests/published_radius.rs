@@ -459,7 +459,7 @@ const PUBLISHED: [(&str, f64, &str); 146] = [
     // built on, which does not say where on the tyre (`AT_TYRE_CENTRE`); the
     // chassis's «Entre paredes» circle is a clearance (`CLEARANCE`). With the
     // narrowest plausible track for the angle (2,094 m, the narrower that
-    // Mercedes-Benz publishes for the O500 U's front axle; on the others,
+    // Mercedes-Benz publishes for the O 500 U's front axle; on the others,
     // 0,421 m inside the chassis's rear-view width, the larger of the O 500
     // U's two gaps between its width and its front track, 0,421 m in front
     // view and 0,370 m in rear view, for the narrower track) and the

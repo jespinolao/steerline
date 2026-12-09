@@ -3,9 +3,9 @@
 //! circle, and a straight exit; centre (0, radius). Shared by the tests that
 //! hold a built-in vehicle to a published 180° turn (aashto.rs, redevu.rs,
 //! dg2018.rs, sct.rs and dnit.rs). Each of them reads only some of the
-//! fields. `table_turn`
-//! drives instead the turn of the DG-2018 tables, with the outer front wheel
-//! on the published radius from the start of the turn.
+//! fields. `table_turn` drives instead the turn of the DG-2018 tables, with
+//! the outer front wheel on the published radius from the start of the
+//! turn.
 #![allow(dead_code)]
 
 pub mod design;

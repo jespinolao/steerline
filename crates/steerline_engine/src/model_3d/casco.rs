@@ -3229,26 +3229,42 @@ mod tests {
     }
 
     /// Los modelos de los vehículos con cascos de regiones se arman, en
-    /// promedio, en menos de 30 ms cada uno: el tope crece con la biblioteca.
-    /// Los 32 de antes del DG-2018 y del DNIT tardaban unos 0,8 s con la
-    /// máquina ocupada; los 41 de hoy, 1,04 s (1,11 s con la máquina
-    /// ocupada), y ninguno de los nueve nuevos pasa de 31 ms.
+    /// promedio, en menos de 35 ms cada uno, y ninguno en más de 150 ms: el
+    /// primer tope crece con la biblioteca, y el segundo ve a uno solo que se
+    /// vuelva lento. Medidos uno por uno con la máquina en reposo, los 41 de
+    /// hoy suman 1,01 s: los 32 de antes del DG-2018 y del DNIT, 0,77 s, y
+    /// ninguno de los nueve nuevos pasa de 31 ms; el más lento, el MH/B de
+    /// AASHTO, tarda 83 ms.
     #[test]
     #[ignore = "tiempo: correr en release con --ignored"]
     fn heavy_models_build_fast() {
         let vehicles = heavy();
-        let mut best = std::time::Duration::MAX;
-        for _ in 0..3 {
-            let t = std::time::Instant::now();
-            for v in &vehicles {
-                VehicleModel::new(v).unwrap();
-            }
-            best = best.min(t.elapsed());
-        }
         let n = vehicles.len();
-        eprintln!("modelos de los {n} vehículos pesados: {best:?}");
-        let budget = std::time::Duration::from_millis(30) * n as u32;
-        assert!(best < budget, "{best:?} en {n} vehículos (tope {budget:?})");
+        let mut total = std::time::Duration::ZERO;
+        let mut slowest = (std::time::Duration::ZERO, "");
+        for v in &vehicles {
+            let mut best = std::time::Duration::MAX;
+            for _ in 0..3 {
+                let t = std::time::Instant::now();
+                VehicleModel::new(v).unwrap();
+                best = best.min(t.elapsed());
+            }
+            total += best;
+            if best > slowest.0 {
+                slowest = (best, v.catalogue_id());
+            }
+        }
+        let (slow, id) = slowest;
+        eprintln!("{n} modelos pesados en {total:?}; el más lento, {id}: {slow:?}");
+        let budget = std::time::Duration::from_millis(35) * n as u32;
+        assert!(
+            total < budget,
+            "{total:?} en {n} vehículos (tope {budget:?})"
+        );
+        assert!(
+            slow < std::time::Duration::from_millis(150),
+            "{id}: {slow:?}"
+        );
     }
 
     /// El burlete de la esquina de un vidrio (un trozo de un casco de la

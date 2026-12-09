@@ -232,7 +232,8 @@ const INNER_UNREACHED: [(&str, f64); 5] = [
 /// The O's figure prints a «máx» of 14,40 m that its own plan does not reach
 /// within the published radius of the outer front wheel: at steady lock its
 /// front corner turns at √(R² + 2 L a + a²) = 14,148 m, with a the front
-/// overhang. How far inside it, in metres, its outer path may fall.
+/// overhang. How far inside it, in metres, its outer path may fall, by the
+/// same decision (AGENTS.md, «The DNIT's figures»).
 const OUTER_UNREACHED: [(&str, f64); 1] = [("br-dnit-o", 0.27)];
 
 /// Turned at full lock, each model traces its figure's 180° turn: its inner
