@@ -20,7 +20,7 @@ fn min_radius(v: f64, e: f64, f: f64) -> f64 {
 /// `r`. Así redondean sus radios mínimos el DG-2018 y el DNER, que no dicen
 /// su regla: unas veces al múltiplo más cercano y otras al otro.
 fn rounded_to_5_m(r: f64, rounded: u32) -> bool {
-    rounded % 5 == 0 && (f64::from(rounded) - r).abs() < 5.0
+    rounded.is_multiple_of(5) && (f64::from(rounded) - r).abs() < 5.0
 }
 
 #[test]
