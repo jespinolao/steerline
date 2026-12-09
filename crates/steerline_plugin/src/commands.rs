@@ -38,9 +38,12 @@ pub enum Command {
     /// `STLN VEHICLE [id]`: rehacer una trayectoria dibujada con el
     /// vehículo `id` (sin él, el que se elija en la biblioteca).
     ChangeVehicle,
-    /// `STLN UNCOUPLE`: rehacer una trayectoria de un vehículo
-    /// articulado solo con su unidad delantera.
+    /// `STLN UNCOUPLE`: desenganchar en un punto elegido una trayectoria de
+    /// un vehículo articulado: desde ahí sigue solo el tractor.
     Uncouple,
+    /// `STLN COUPLE`: vuelve a enganchar el remolque de una trayectoria
+    /// desenganchada.
+    Couple,
     /// `STLN DELETE`: quitar una trayectoria dibujada.
     Delete,
     /// `STLN REMOVE`: quitar el último tramo de una trayectoria dibujada.
@@ -127,6 +130,7 @@ const ACTIONS: &[Action] = &[
     action("REMOVE", &["QUITAR"], Command::RemoveLast),
     action("VEHICLE", &["VEHICULO", "VEHÍCULO"], Command::ChangeVehicle),
     action("UNCOUPLE", &["DESENGANCHAR"], Command::Uncouple),
+    action("COUPLE", &["ENGANCHAR"], Command::Couple),
     action("FREE", &["LIBRE"], Command::Mode(Mode::Free)),
     action("STRAIGHT", &["RECTO"], Command::Mode(Mode::Straight)),
     action("ARC", &["ARCO"], Command::Mode(Mode::Arc)),
@@ -279,6 +283,7 @@ pub fn help() -> Vec<(&'static str, String)> {
         ("STLN REMOVE", tr!("help", "remove-segment")),
         ("STLN VEHICLE [id]", tr!("help", "change-vehicle")),
         ("STLN UNCOUPLE", tr!("help", "uncouple")),
+        ("STLN COUPLE", tr!("help", "couple")),
         ("STLN FREE", tr!("help", "free")),
         ("STLN STRAIGHT", tr!("help", "straight")),
         ("STLN ARC", tr!("help", "arc")),
@@ -483,7 +488,11 @@ mod tests {
             ),
             (
                 "STLN UNCOUPLE",
-                "Rehace una trayectoria articulada solo con el tractor.",
+                "Deja el remolque en un punto y sigue solo con el tractor.",
+            ),
+            (
+                "STLN COUPLE",
+                "Vuelve a enganchar el remolque de una trayectoria desenganchada.",
             ),
             (
                 "STLN FREE",
@@ -593,7 +602,14 @@ mod tests {
             english[8],
             (
                 "STLN UNCOUPLE",
-                "Redoes an articulated path with the tractor only.".to_string()
+                "Leaves the trailer at a point and goes on with the tractor only.".to_string()
+            )
+        );
+        assert_eq!(
+            english[9],
+            (
+                "STLN COUPLE",
+                "Recouples the trailer of an uncoupled path.".to_string()
             )
         );
     }
@@ -645,6 +661,15 @@ mod tests {
         assert_eq!(parse("stln uncouple"), Some(Ok(Command::Uncouple)));
         assert!(matches!(parse("STLN UNCOUPLE x"), Some(Err(_))));
         assert!(listed("STLN UNCOUPLE"));
+    }
+
+    #[test]
+    fn couple_couples_again_and_is_listed() {
+        for line in ["STLN COUPLE", "stln couple", "STLN ENGANCHAR"] {
+            assert_eq!(parse(line), Some(Ok(Command::Couple)), "{line}");
+        }
+        assert!(matches!(parse("STLN COUPLE x"), Some(Err(_))));
+        assert!(listed("STLN COUPLE"));
     }
 
     #[test]

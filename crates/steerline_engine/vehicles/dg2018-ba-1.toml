@@ -1,0 +1,79 @@
+# Ómnibus articulado BA-1 18,30 m (DG-2018): vehículo de diseño BA-1 del Manual de Carreteras DG-2018 del Perú (MTC).
+# Radios publicados, a 180°: rueda exterior 12,80 m, exterior del vehículo (E) 14,33 m,
+# interior del vehículo (I) 7,72 m.
+# Las carrocerías se midieron en la planta de su figura; el fuelle entre ellas lo cubre la huella de la articulación.
+# El manual da el ángulo de articulación del giro, no un tope: no se fija.
+id = "dg2018-ba-1"
+name = "Ómnibus articulado BA-1 18,30 m (DG-2018)"
+class = "BA-1"
+# atan(6.7 / (sqrt(12.8² - 6.7²) - 1.3000)) = 34.894°
+max_steer = 0.6090126637766251
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.460
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Ómnibus articulado (BA-1)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»" }
+front_overhang = 2.600
+rear_overhang = 1.160
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.900
+
+[units.steer_axle]
+position = 2.600
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.300
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 6.370
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018", locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, columna Alto total, fila «Ómnibus articulado (BA-1)»: 4,10 m; también en el texto, p. 25: «h6: altura del techo del vehículo pesado: 4.10 m»", derived = "Altura total del vehículo según la norma, aplicada también a la carrocería trasera: la tabla da una sola altura." }
+front_overhang = -0.730
+rear_overhang = 3.100
+corner_chamfer = 0.0
+towed_from_hitch = 4.000
+
+[units.rear_axle]
+position = 3.270
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Ómnibus articulado (BA-1)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 18,30 m, vuelo delantero 2,60 m, separación ejes 6,70 / 1,90 / 4,00 m, vuelo trasero 3,10 m, radio mínimo de la rueda exterior 12,80 m"
+variant = "Standard"
+fields = ["width", "wheelbase", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La separación de ejes se lee así: 6,70 m entre los ejes de la carrocería delantera, 1,90 m de su eje trasero a la articulación y 4,00 m de la articulación al eje de la carrocería trasera. Con los vuelos de la tabla cierra el largo total: 2,60 + 6,70 + 1,90 + 4,00 + 3,10 = 18,30 m. Ancho de la tabla en las dos carrocerías"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Ómnibus articulado (BA-1)»: largo total 18,30 m, vuelo delantero 2,60 m, separación ejes 6,70 / 1,90 / 4,00 m, vuelo trasero 3,10 m; la tabla no da dónde terminan las carrocerías junto a la articulación; Figura 202.26 «Giro mínimo para ómnibus articulados (BA-1) Trayectoria 60º», p. 58: planta del vehículo con su largo total acotado (18,30 m)"
+variant = "Standard"
+fields = ["length", "front_overhang", "rear_overhang"]
+derived = "Medido a escala en la planta del vehículo de la figura, con su largo total acotado como escala (18,30 m): la carrocería delantera termina 10,460 m detrás del frente y la trasera empieza 11,939 m detrás de él; la articulación queda a 2,60 + 6,70 + 1,90 = 11,20 m del frente. Se redondea al centímetro hacia el lado seguro, con las carrocerías más largas. Carrocería delantera: voladizo delantero 2,60 m (tabla), largo 10,46 m y voladizo trasero 10,46 − 2,60 − 6,70 = 1,160 m. Carrocería trasera: empieza 0,73 m detrás de la articulación (0,739 m medidos), así que su voladizo delantero, que se mide desde el enganche, vale −0,73 m; su voladizo trasero es el de la tabla, 3,10 m; largo 18,30 − 11,20 − 0,73 = 6,370 m, con el eje a 4,00 − 0,73 = 3,270 m de su frente. El fuelle entre las dos carrocerías lo cubre la huella de la articulación"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Ómnibus articulado (BA-1)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 18,30 m, vuelo delantero 2,60 m, separación ejes 6,70 / 1,90 / 4,00 m, vuelo trasero 3,10 m, radio mínimo de la rueda exterior 12,80 m: con vuelo lateral 0,00 m y ancho ejes igual al ancho total, el borde exterior de las ruedas va en el costado de la carrocería; la tabla no da el ancho de los neumáticos; Tabla 202.06 «Ómnibus articulado (BA-1) Radios máximos/mínimos y ángulos», p. 56, a 180°: radio máximo exterior del vehículo (E) 14,33 m, radio mínimo interior del vehículo (I) 7,72 m, ángulo máximo de dirección 31,4°, ángulo máximo de articulación 33,6°"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La tabla da un ancho sobre los ejes de 2,60 m, igual al ancho total, y un vuelo lateral de 0,00 m: el borde exterior de cada rueda queda en el costado de la carrocería (vía + ancho de neumático = ancho). El neumático de 0,30 m es un supuesto del complemento: vía = 2,60 − 0,30 = 2,300 m. Así el modelo pasa por dentro del radio interior publicado en el giro de 180° (7,674 m frente a I = 7,72 m), del lado seguro: no hay nada que ajustar (prueba crates/steerline_engine/tests/dg2018.rs)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27, fila «Ómnibus articulado (BA-1)»: alto 4,10 m, ancho total 2,60 m, vuelo lateral 0,00 m, ancho ejes 2,60 m, largo total 18,30 m, vuelo delantero 2,60 m, separación ejes 6,70 / 1,90 / 4,00 m, vuelo trasero 3,10 m, radio mínimo de la rueda exterior 12,80 m; Figura 202.30 «Giro mínimo para ómnibus articulados (BA-1) Trayectoria 180º», p. 62: «Radio mínimo de giro 12.80 m»; Tabla 202.06 «Ómnibus articulado (BA-1) Radios máximos/mínimos y ángulos», p. 56, a 180°: radio máximo exterior del vehículo (E) 14,33 m, radio mínimo interior del vehículo (I) 7,72 m, ángulo máximo de dirección 31,4°, ángulo máximo de articulación 33,6°; a 150°: 31,2° y 32,7°; §202.04 «Giro mínimo de vehículos tipo», p. 28: la trayectoria exterior la sigue la rueda delantera exterior y la interior, la rueda trasera interior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de la rueda exterior R, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 12,80 m, L = 6,70 m y d = 1,300 m (del centro del eje al borde exterior del neumático, en el costado), que da 34,894°. El manual imprime el ángulo de la rueda delantera exterior: el de la recta del centro del giro al borde exterior de esa rueda con la línea del eje trasero, atan(L / (√(R² − L²))) = asen(L / R), que da 31,563°, y la tabla imprime 31,4°. Como en los ómnibus rígidos, en su tabla de giro ese ángulo todavía sube de 150° a 180° (31,2° y 31,4°): es el mayor que alcanza en ese giro, no el tope de la dirección. Manda el radio publicado, y es el lado seguro. Con él el modelo da, en el giro de 180°, E = 14,326 m (14,33 m en la tabla) y una articulación de 34,2° (33,6° en la tabla) (prueba crates/steerline_engine/tests/dg2018.rs)"
+
+[[sources]]
+document = "MTC (Perú), Manual de Carreteras: Diseño Geométrico DG-2018, R.D. N° 03-2018-MTC/14, revisada y corregida a enero de 2018"
+locator = "Tabla 202.01 «Datos básicos de los vehículos de tipo M utilizados para el dimensionamiento de carreteras», p. 27: la tabla da el largo y el ancho del vehículo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

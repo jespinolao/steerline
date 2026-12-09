@@ -1,0 +1,248 @@
+# Eletra e-Bus Escolar: ficha de forma del modelo 3D. Bus eléctrico escolar
+# de piso alto, de la forma del Mercedes-Benz O 500 U de la biblioteca, con
+# la banda negra de las ventanas, la banda negra «ESCOLAR» por los costados
+# y la cola, una puerta a la derecha entre los ejes y, sobre el techo, una
+# caja baja con su rejilla adelante, la cubierta de los equipos al medio y
+# el climatizador atrás, el más alto. Cola sin luneta. x en fracciones del
+# largo desde el frente, z en fracciones de la altura total (con el
+# climatizador), t en fracciones del semiancho del contorno en planta y u en
+# fracciones del semiancho del vehículo. Forma ilustrativa dentro de la
+# envolvente de cálculo.
+base = "mercedes-benz-o500u"
+vehicles = ["ficha-bus-eletra-escolar"]
+style = "bus escolar de piso alto"
+doors = 1
+
+[colors]
+paint = [238, 196, 104]
+paint_note = "color de catálogo del modelo: amarillo escolar con la banda de ventanas y la banda «ESCOLAR» negras, de las imágenes de Eletra, en tonos suaves"
+livery = [238, 196, 104]
+glass = [112, 126, 140]
+
+# Techo bajo los equipos; la cintura bajo los vidrios.
+[profile]
+upper = [
+    [0.0, 0.83], [0.004, 0.842], [0.01, 0.851], [0.02, 0.857], [0.04, 0.86],
+    [0.96, 0.86], [0.985, 0.856], [1.0, 0.847],
+]
+belt = [[0.0, 0.49], [1.0, 0.49]]
+rail = [[0.0, 0.80], [0.02, 0.813], [0.98, 0.814], [1.0, 0.807]]
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.002
+z = 0.44
+length = 0.010
+height = 0.13
+color = "trim"
+width = 0.07
+arm = [[0.02, 0.93, 0.80], [0.009, 0.955, 0.805], [0.006, 0.965, 0.76], [0.007, 0.968, 0.57]]
+
+# Techo: adelante una caja baja con su rejilla, al medio la cubierta de los
+# equipos y atrás el climatizador, el más alto, con sus rejillas.
+[[pods]]
+name = "caja de la rejilla"
+x = [0.30, 0.355]
+width = 0.55
+top = 0.97
+round = 0.10
+edge = 0.04
+vents = [[0.31, 0.345]]
+
+[[pods]]
+name = "cubierta de los equipos"
+x = [0.362, 0.683]
+width = 0.70
+top = 0.94
+round = 0.20
+edge = 0.06
+
+[[pods]]
+name = "climatizador"
+x = [0.69, 0.945]
+width = 0.80
+top = 1.0
+round = 0.25
+edge = 0.08
+vents = [[0.86, 0.89], [0.90, 0.93]]
+
+# Banda negra de las ventanas, que adelante baja bajo la primera ventana
+# hasta la banda «ESCOLAR», y la banda «ESCOLAR», que da la vuelta a la
+# cola.
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+sharp = true
+side = [
+    [0.044, 0.34], [0.17, 0.34], [0.17, 0.484], [0.958, 0.484], [0.958, 0.798],
+    [0.044, 0.798],
+]
+
+[[regions]]
+name = "banda escolar"
+color = "trim"
+sharp = true
+side = [[0.044, 0.34], [1.1, 0.34], [1.1, 0.465], [0.044, 0.465]]
+
+# Vidrios con sus pilares: a la derecha, la ventana de adelante y la de
+# delante de la puerta y, detrás de ella, una angosta y cuatro más; a la
+# izquierda, la ventana del conductor y seis más.
+[[regions]]
+name = "ventanas delanteras, derecha"
+color = "glass"
+band = "side"
+sides = "right"
+sharp = true
+mullion = 0.06
+mullions = [0.1755]
+side = [[0.051, 0.505], [0.298, 0.505], [0.298, 0.776], [0.051, 0.776]]
+
+[[regions]]
+name = "ventanas traseras, derecha"
+color = "glass"
+band = "side"
+sides = "right"
+sharp = true
+mullion = 0.06
+mullions = [0.4575, 0.58, 0.7065, 0.827]
+side = [[0.431, 0.505], [0.943, 0.505], [0.943, 0.776], [0.431, 0.776]]
+
+[[regions]]
+name = "ventana del conductor"
+color = "glass"
+band = "side"
+sides = "left"
+sharp = true
+side = [[0.051, 0.505], [0.165, 0.505], [0.165, 0.776], [0.051, 0.776]]
+
+[[regions]]
+name = "ventanas, izquierda"
+color = "glass"
+band = "side"
+sides = "left"
+sharp = true
+mullion = 0.06
+mullions = [0.33, 0.4575, 0.58, 0.7065, 0.827]
+side = [[0.20, 0.505], [0.943, 0.505], [0.943, 0.776], [0.20, 0.776]]
+
+# Frente: la máscara negra del parabrisas y del letrero entre las esquinas
+# amarillas, con el panel bajo el parabrisas; parabrisas de dos piezas,
+# letrero, la franja oscura entre los faros y dos faros redondos en cada
+# esquina.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, 0.29], [0.95, 0.29], [0.95, 0.99], [-0.1, 0.99]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+splits = [0.0]
+mullion = 0.05
+front = [[-0.1, 0.345], [0.84, 0.345], [0.84, 0.715], [-0.1, 0.715]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.735], [0.76, 0.735], [0.76, 0.79], [-0.1, 0.79]]
+
+[[regions]]
+name = "franja baja"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, 0.205], [0.64, 0.205], [0.64, 0.22], [-0.1, 0.22]]
+
+[[regions]]
+name = "faro interior"
+color = "headlamp"
+cap = true
+frame = 0.012
+front = [
+    [0.755, 0.225], [0.739, 0.2384], [0.70, 0.244], [0.661, 0.2384], [0.645, 0.225],
+    [0.661, 0.2116], [0.70, 0.206], [0.739, 0.2116],
+]
+
+[[regions]]
+name = "faro exterior"
+color = "headlamp"
+cap = true
+frame = 0.012
+front = [
+    [0.85, 0.245], [0.838, 0.2549], [0.81, 0.259], [0.782, 0.2549], [0.77, 0.245],
+    [0.782, 0.2351], [0.81, 0.231], [0.838, 0.2351],
+]
+
+# Puerta a la derecha, entre los ejes, de dos hojas vidriadas con su marco
+# oscuro y un travesaño al medio.
+[[regions]]
+name = "puerta"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.3605]
+side = [[0.307, 0.088], [0.414, 0.088], [0.414, 0.79], [0.307, 0.79]]
+
+[[regions]]
+name = "vidrios altos de la puerta"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.3605]
+side = [[0.3095, 0.47], [0.4115, 0.47], [0.4115, 0.77], [0.3095, 0.77]]
+
+[[regions]]
+name = "vidrios bajos de la puerta"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.3605]
+side = [[0.3095, 0.12], [0.4115, 0.12], [0.4115, 0.45], [0.3095, 0.45]]
+
+# Rejillas bajas a la derecha, delante de la rueda trasera: dos tapas de
+# lamas horizontales.
+[[regions]]
+name = "rejillas bajas"
+sides = "right"
+sharp = true
+stripes = 6
+mullions = [0.583]
+side = [[0.536, 0.10], [0.630, 0.10], [0.630, 0.245], [0.536, 0.245]]
+
+# Cola sin luneta: la tapa de arriba, la luz de freno alta bajo ella y los
+# pilotos en las esquinas, arriba y abajo.
+[[regions]]
+name = "tapa superior"
+cap = true
+sharp = true
+rear = [[-0.1, 0.55], [0.83, 0.55], [0.83, 0.79], [-0.1, 0.79]]
+
+[[regions]]
+name = "luz de freno alta"
+color = "taillamp"
+cap = true
+sharp = true
+rear = [[-0.1, 0.533], [0.10, 0.533], [0.10, 0.545], [-0.1, 0.545]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.99, 1.0]
+rear = [[0.70, 0.56], [1.05, 0.56], [1.05, 0.585], [0.70, 0.585]]
+
+[[regions]]
+name = "pilotos bajos"
+color = "taillamp"
+x = [0.99, 1.0]
+rear = [[0.70, 0.105], [1.05, 0.105], [1.05, 0.125], [0.70, 0.125]]

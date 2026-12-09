@@ -1,0 +1,13 @@
+# Bus urbano largo O 12,20 m (DNIT): ficha de forma del modelo 3D. Vehículo
+# de diseño: el CITY-BUS de AASHTO, como el bus interurbano 12,20 m de
+# REDEVU, con la forma de esa ficha a las medidas de su archivo. Cambian los
+# colores.
+base = "redevu-bus-interurbano"
+vehicles = ["br-dnit-o"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [238, 239, 236]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franjas en verde hoja suave, sin logos"
+livery = [150, 186, 120]

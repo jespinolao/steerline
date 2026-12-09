@@ -2,9 +2,9 @@ use std::collections::HashMap;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
 use steerline_engine::free::{solve_free, FreeSteer};
-use steerline_engine::kinematics::{simulate, Frame, UnitPose};
+use steerline_engine::kinematics::{simulate, simulate_from, Frame, UnitPose};
 use steerline_engine::path::{end_pose, length, Click, Path, Pose, Segment, Solved};
-use steerline_engine::sweep::{preview, sweep, unit_outline, Sweep};
+use steerline_engine::sweep::{joined, preview, sweep, unit_outline, Sweep};
 use steerline_engine::{Axle, BodyPart, Source, Unit, Variant, Vehicle};
 
 const ORIGIN: Pose = Pose {
@@ -1152,4 +1152,73 @@ fn the_tyres_of_a_body_plan_stay_inside_its_sweep_at_full_lock() {
             );
         }
     }
+}
+
+#[test]
+fn joined_sweep_is_the_combination_up_to_the_cut_and_the_tractor_after() {
+    let v = articulated(70.0);
+    let tractor = v.without_trailers().unwrap();
+    let a = Path {
+        start: ORIGIN,
+        segments: vec![Segment::Straight { length: 20.0 }],
+    };
+    let b = Path {
+        start: end_pose(ORIGIN, &a.segments),
+        segments: vec![Segment::Arc {
+            radius: 12.0,
+            sweep: FRAC_PI_2,
+        }],
+    };
+    let before = simulate(&v, &a, STEP);
+    let cut = before.last().unwrap().clone();
+    let mut after = simulate_from(&tractor, &b, STEP, &cut.units[..1]);
+    for f in &mut after {
+        f.s += cut.s;
+    }
+    let (sa, sb) = (sweep(&v, &before, 5.0), sweep(&tractor, &after, 5.0));
+    let j = joined(&sa, &sb);
+    let region = Region::from_rings(&j.body);
+    assert_within(
+        "unidos",
+        "conjunto",
+        worst_outside(&v, &a, &region, |_| false),
+    );
+    assert_within(
+        "unidos",
+        "tractor",
+        worst_outside(&tractor, &b, &region, |_| false),
+    );
+    // El remolque no siguió: donde lo deja el recorrido entero queda fuera.
+    let whole = Path {
+        start: ORIGIN,
+        segments: [a.segments.clone(), b.segments.clone()].concat(),
+    };
+    let end = simulate(&v, &whole, STEP).last().unwrap().clone();
+    assert!(unit_outline(&v.units[1], &end.units[1])
+        .iter()
+        .any(|&p| region.outside_by(p) > 0.5));
+    for (i, trace) in j.wheels.iter().enumerate() {
+        let want = sa.wheels[i].len() + sb.wheels.get(i).map_or(0, Vec::len);
+        assert_eq!(trace.len(), want, "traza {i}");
+    }
+    assert_eq!(
+        (&j.body_left, &j.body_right),
+        (&sa.body_left, &sa.body_right)
+    );
+    assert_eq!(
+        j.later_sides.len(),
+        sa.later_sides.len() + 1 + sb.later_sides.len()
+    );
+    assert_eq!(j.frames.len(), sa.frames.len() + sb.frames.len());
+}
+
+#[test]
+fn joined_with_an_empty_sweep_is_the_other() {
+    let (_, s) = run(
+        &articulated(70.0),
+        vec![Segment::Straight { length: 10.0 }],
+        5.0,
+    );
+    assert_eq!(joined(&Sweep::default(), &s), s);
+    assert_eq!(joined(&s, &Sweep::default()), s);
 }

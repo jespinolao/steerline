@@ -1,0 +1,75 @@
+# Tracto con semirremolque portaautos CG 22,40 m (DNIT): el Cegonheiro,
+# vehículo de proyecto CG del Manual de projeto geométrico de travessias urbanas
+# del DNIT (IPR 740, 2010), Tabela 25 y Figuras 55 y 56: tracto de dos ejes con
+# semirremolque portaautos de dos, una combinación homologada por la Portaria
+# nº 86/2006 del DENATRAN. Radios publicados: rueda delantera exterior 13,74 m
+# y RED 12,5 m (centro del eje delantero); interior 1,56 m en el giro de 180°.
+# El alto es el máximo legal de los cegonheiros que da el manual, en las dos
+# unidades.
+id = "br-dnit-cg"
+name = "Tracto con semirremolque portaautos CG 22,40 m (DNIT)"
+class = "Cegonheiro (CG)"
+# atan(3.55 / (sqrt(13.74² - 3.55²) - 1.245)) = 16.443°
+max_steer = 0.286985736911
+silueta = "semirremolque"
+
+[[units]]
+length = 5.825
+width = 2.490
+height = { metres = 4.95, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 176: el alto máximo de los cegonheiros, 4,95 m (Res. CONTRAN 305/2009); la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El manual no da el alto de sus vehículos de proyecto: solo los máximos legales, 4,40 m con la carga (p. 175) y 4,95 m en los cegonheiros (p. 176). Se toma el de los cegonheiros, del lado seguro, en la caja y también en el tracto, como en los tractos con semirremolque de la biblioteca." }
+front_overhang = 1.495
+rear_overhang = 0.780
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.310
+
+[units.steer_axle]
+position = 1.495
+track = 2.190
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.045
+track = 2.190
+tyre_width = 0.30
+
+[[units]]
+length = 18.770
+width = 2.600
+height = { metres = 4.95, basis = "design", document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010", locator = "p. 176: el alto máximo de los cegonheiros, 4,95 m (Res. CONTRAN 305/2009); la Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, no da el alto", derived = "El máximo legal de los cegonheiros que da el manual, 4,95 m (p. 176), aplicado al semirremolque portaautos con su carga." }
+front_overhang = 1.105
+rear_overhang = 3.625
+corner_chamfer = 0.0
+towed_from_hitch = 14.040
+
+[units.rear_axle]
+position = 15.145
+track = 2.528
+tyre_width = 0.30
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cegonheiro (CG)»: «Largura total» 2,6 y «Comprimento total» 22,4; Figura 55, p. 195, rotulada «Cegonheiro - 22,40 m»: planta acotada con «1,495» (del frente al eje delantero), «3,550» (del eje delantero al eje motriz), «0,310» (el pivote, por delante del eje motriz), «0,780» (la cola del tracto detrás del eje motriz), «1,105» (el frente del semirremolque delante del pivote), «14,040» (del pivote al centro del tándem), «1,250» (entre los ejes del tándem), «3,000» (del último eje a la cola), «3,625» (del centro del tándem a la cola), «2,300» (la cabina) y «1,330» (de la cabina al frente del semirremolque); largo «22,400», ancho «2,60», tracto «2,49»; 5.1.5 «Veículos-tipo», pp. 177 y 178: el «Cegonheiro» o «CTV – Combinação de Transporte de Veículos»; 5.1.1, p. 171: las CVC siguen «as composições e dimensões homologadas pela Portaria nº 86 do DENATRAN, de 20 de dezembro de 2006»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "El tándem del semirremolque se trata con un eje equivalente en su centro, y cada unidad lleva el ancho que le acota la figura; los puntos de los que parten las cotas se midieron a escala sobre ella. (1) Tracto: voladizo delantero 1,495 m, distancia entre ejes 3,55 m y cola de 0,78 m detrás del eje motriz; el pivote, 0,31 m por delante del eje motriz (desplazamiento −0,31 m); largo 1,495 + 3,55 + 0,78 = 5,825 m. (2) Semirremolque: frente 1,105 m por delante del pivote, 14,04 m del pivote al centro del tándem, cuyos ejes quedan a 1,25 m, y cola de 3,625 m desde ese centro (3,00 m desde el último eje); largo 1,105 + 14,04 + 3,625 = 18,77 m. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 1,495 + 3,55 − 0,31 + 14,04 + 3,625 = 22,40 m; el frente del semirremolque queda a 1,495 + 3,55 − 0,31 − 1,105 = 3,63 m del frente del tracto, la cabina de 2,30 m más los 1,33 m que la figura acota de ahí al semirremolque"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Figura 55, p. 195: anchos de «2,49» (tracto) y «2,60» (semirremolque); la figura no acota las vías ni los neumáticos; «Raio mín. externo = 13,74 m» y «1,56 m» (radio interior); Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cegonheiro (CG)»: «Raio de giro do eixo dianteiro (RED)» 12,5"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda va en el costado de la carrocería de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,49 − 0,30 = 2,190 m en el tracto. Así las trazas de las ruedas quedan iguales o por fuera de las reales. En la rueda delantera, R y el RED juntos pondrían el punto que traza R a √(R² − L²) − √(RED² − L²) = 1,288 m del centro del eje, por fuera del costado del tracto; con la rueda en el costado, R da el ángulo menor (ver la fuente de max_steer). Las ruedas del semirremolque van más afuera: con el borde en el costado, vía 2,300 m, el modelo pasaría 0,114 m por fuera del radio interior de la figura, 1,56 m, en su giro de 180°. Su vía se abre 114 mm por lado, lo justo para que el modelo pase por ese radio o por dentro: vía = 2,60 − 0,30 + 2 × 0,114 = 2,528 m (prueba crates/steerline_engine/tests/dnit.rs). El mantenedor aceptó esta apertura (2026-12-09), aunque ninguna otra rueda trasera de la biblioteca se abre más de 60 mm por lado (el B2 del DG-2018)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Figura 55, p. 195: «Raio mín. externo = 13,74 m» y «1,56 m» (radio interior), en el giro de 180°; el valor del RED es ilegible; Figura 56, p. 196: «Remin = 13,74 m» y «Rimin = 1,56 m»; Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cegonheiro (CG)»: «Raio mín. da roda externa dianteira» 13,7, «Raio de giro do eixo dianteiro (RED)» 12,5 y «Raio mín. da roda interna traseira» 1,6; 5.1.6 «Gabaritos dos veículos de projeto», p. 180: «Admite-se que o centro do eixo dianteiro do veículo percorre uma curva circular de raio mínimo (RED)», y los gabaritos dibujan «a trajetória da face externa do pneu dianteiro externo»; 5.1.3, p. 174: el radio mínimo de giro es «o raio da trajetória descrita pela roda externa dianteira»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios del giro mínimo: el de la rueda delantera exterior, R = 13,74 m (la figura; la tabla lo redondea a 13,7), que sus gabaritos trazan por la cara exterior del neumático (p. 180), y el RED = 12,50 m, el del centro del eje delantero (p. 180; la tabla, porque en la figura es ilegible). Cada uno da un ángulo, con L = 3,55 m, la distancia entre ejes del tracto: el RED, δ = asen(L / RED) = 16,499°; R, con el borde exterior de la rueda delantera exterior a d = 1,245 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(3,55 / (13,2735 − 1,245)) = 16,443°. Se toma el menor, el de R, redondeado hacia abajo: es una decisión del mantenedor (2026-12-09), del lado seguro. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 12,541 m, 0,041 m por fuera del RED, nunca por dentro. Con ese ángulo, en el giro de 180°, la trayectoria interior del modelo, con la vía del semirremolque abierta (ver la fuente de las vías), pasa a 1,560 m, frente a los 1,56 m de la figura (la tabla los da como 1,6); su esquina delantera exterior pasa a 14,200 m, y el ángulo entre el tracto y el semirremolque llega a 68,7° (prueba crates/steerline_engine/tests/dnit.rs)"
+
+[[sources]]
+document = "DNIT, Instituto de Pesquisas Rodoviárias · Manual de projeto geométrico de travessias urbanas (IPR. Publ., 740), Rio de Janeiro, 2010"
+locator = "Tabela 25 «Principais dimensões básicas dos veículos de projeto (m)», p. 179, fila «Cegonheiro (CG)»: «Largura total» 2,6 y «Comprimento total» 22,4: la tabla da el largo y el ancho del conjunto"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

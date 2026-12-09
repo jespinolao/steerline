@@ -33,9 +33,13 @@ use steerline_engine::Vehicle;
 /// `Standard::ItUrban`, `Standard::JpKozorei` y `Standard::KrGujo`), que el
 /// formato 17 no conoce; el 19, las tablas de China y de México
 /// (`Standard::CnCjj37`, `Standard::MxNom004` y `Standard::MxSct2018`), que
-/// el formato 18 no conoce. Un Steerline anterior rechaza un formato más
-/// nuevo en vez de dejar caer esos campos o de tomar el registro por dañado.
-pub const FORMAT_VERSION: u32 = 19;
+/// el formato 18 no conoce; el 20, el punto donde se desengancha el remolque
+/// (`Trajectory::uncoupled_at`), que el formato 19 dejaría caer: dibujaría
+/// enganchada una trayectoria desenganchada; el 21, las tablas del Perú y de
+/// Brasil (`Standard::PeDg2018` y `Standard::BrDner1999`), que el formato 20
+/// no conoce. Un Steerline anterior rechaza un formato más nuevo en vez de
+/// dejar caer esos campos o de tomar el registro por dañado.
+pub const FORMAT_VERSION: u32 = 21;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
 /// si no hay una por unidad de `vehicle` o alguna no es un número.
@@ -126,6 +130,14 @@ pub struct Trajectory {
     /// dos campos sin avisar, y así rechaza el registro por ser más nuevo.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub model_3d: bool,
+    /// El punto donde se desengancha el remolque (`STLN UNCOUPLE`): un índice
+    /// de nodo, donde 0 es el comienzo de la trayectoria y k el final del
+    /// clic k del usuario. Hasta ahí el vehículo va completo; desde ahí, solo
+    /// el tractor sigue, y las unidades sueltas quedan estacionadas. Vacío es
+    /// enganchado hasta el final. Existe desde el formato 20: un Steerline del
+    /// formato 19 lo dejaría caer y dibujaría enganchada la trayectoria.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub uncoupled_at: Option<usize>,
 }
 
 /// La dirección δ con que parte un vehículo `vehicle` que está en `start`
@@ -170,11 +182,13 @@ impl Trajectory {
     /// Reemplaza los clics y su modo de conducción. Con otros pasos, los nodos
     /// y los rastros ya no valen: todos los pasos pasan a ser clics del
     /// usuario, sin rastro. Para quitar pasos conservando los nodos y los
-    /// rastros, `set_steps_dropping`.
+    /// rastros, `set_steps_dropping`. El punto de desenganche se queda si sigue
+    /// habiendo ese clic: todos los pasos nuevos son clics del usuario.
     pub fn set_steps(&mut self, steps: Vec<(Click, Steering)>) {
         self.nodes.clear();
         self.trails.clear();
         (self.clicks, self.steering) = steps.into_iter().unzip();
+        self.uncoupled_at = self.uncoupled_at.filter(|&k| k <= self.clicks.len());
     }
 
     /// El rastro del paso `i` (`trails`): vacío si no tiene.
@@ -188,9 +202,26 @@ impl Trajectory {
     /// el paso que cerraba un clic del usuario se quitó, el último paso de ese
     /// clic que queda lo cierra (el clic se acorta); si no queda ninguno, el
     /// clic desaparece. El último paso siempre es un nodo. Los pasos que quedan
-    /// conservan su rastro.
+    /// conservan su rastro. El punto de desenganche sigue en su clic: si ese
+    /// clic desaparece, se pierde, y si desaparecen clics antes, retrocede.
     pub fn set_steps_dropping(&mut self, steps: Vec<(Click, Steering)>, dropped: &[usize]) {
         let kept = |i: &usize| !dropped.contains(i);
+        // Qué clics del usuario desaparecen: todos sus pasos están en `dropped`.
+        let mut gone = Vec::new();
+        let mut first = 0;
+        for end in self.node_ends() {
+            gone.push((first..=end).all(|i| dropped.contains(&i)));
+            first = end + 1;
+        }
+        let uncoupled_at = self.uncoupled_at.and_then(|k| {
+            if k == 0 {
+                Some(0)
+            } else if k > gone.len() || gone[k - 1] {
+                None
+            } else {
+                Some(k - gone[..k - 1].iter().filter(|&&g| g).count())
+            }
+        });
         let trails: Vec<Vec<Click>> = std::mem::take(&mut self.trails)
             .into_iter()
             .enumerate()
@@ -213,6 +244,7 @@ impl Trajectory {
         self.set_steps(steps);
         self.nodes = nodes;
         self.trails = trails;
+        self.uncoupled_at = uncoupled_at;
     }
 
     /// El número (desde 1) del clic del usuario al que pertenece el paso `step`.
@@ -250,6 +282,8 @@ impl Trajectory {
         self.steering.truncate(len);
         self.nodes.truncate(len);
         self.trails.truncate(len);
+        let clicks = self.node_ends().len();
+        self.uncoupled_at = self.uncoupled_at.filter(|&k| k <= clicks);
     }
 }
 
@@ -486,6 +520,17 @@ fn checked(t: Trajectory) -> Result<Trajectory, String> {
     });
     let problem = problem.or_else(|| {
         (t.version < 15 && needs_format_15(&t.vehicle)).then(|| tr!("store", "format-15"))
+    });
+    let problem = problem.or_else(|| {
+        let k = t.uncoupled_at?;
+        if t.version < 20 {
+            Some(tr!("store", "format-20"))
+        } else if t.vehicle.units.len() < 2 {
+            Some(tr!("store", "uncoupled-rigid"))
+        } else {
+            let last = t.node_ends().len();
+            (k > last).then(|| tr!("store", "bad-uncoupling", point = k, last = last))
+        }
     });
     let problem = problem.or_else(|| {
         t.vehicle
@@ -796,6 +841,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         }
     }
 
@@ -899,7 +945,7 @@ mod tests {
             (Click { x: 5.0, y: 3.0 }, free),
             (Click { x: 9.0, y: 3.0 }, table),
         ]);
-        assert_eq!(FORMAT_VERSION, 19);
+        assert_eq!(FORMAT_VERSION, 21);
         let back = decode(&encode(&t)).unwrap();
         assert_eq!(back, t);
         assert_eq!(back.steering, vec![Steering::Arc, free, table]);
@@ -936,7 +982,7 @@ mod tests {
 
     #[test]
     fn format_6_round_trips_a_fixed_arc_and_format_5_opens_unchanged() {
-        assert_eq!(FORMAT_VERSION, 19);
+        assert_eq!(FORMAT_VERSION, 21);
         let old = decode(&[XRecordEntry::string(TEXT_CODE, FORMAT_5_JSON)]).unwrap();
         assert_eq!(old.version, 5);
         assert_eq!(old.clicks.len(), 3);
@@ -1154,6 +1200,160 @@ mod tests {
         }
     }
 
+    /// `trajectory` con el semirremolque `aashto-wb-19`: un vehículo con remolque.
+    fn with_trailer(clicks: usize) -> Trajectory {
+        let mut t = trajectory("T1", clicks);
+        t.vehicle = steerline_engine::library::builtin()
+            .into_iter()
+            .find(|v| v.id == "aashto-wb-19")
+            .unwrap();
+        t
+    }
+
+    /// El JSON que `encode` escribe para `t`.
+    fn record_json(t: &Trajectory) -> serde_json::Value {
+        let json: String = encode(t)
+            .iter()
+            .map(|e| match &e.value {
+                XRecordValue::String(s) => s.as_str(),
+                other => panic!("{other:?}"),
+            })
+            .collect();
+        serde_json::from_str(&json).unwrap()
+    }
+
+    #[test]
+    fn the_uncoupling_point_is_written_as_format_20() {
+        const _: () = assert!(FORMAT_VERSION >= 20);
+        let mut t = with_trailer(3);
+        t.uncoupled_at = Some(1);
+        let value = record_json(&t);
+        assert_eq!(value["uncoupled_at"], 1);
+        assert_eq!(value["version"], u64::from(FORMAT_VERSION));
+        assert_eq!(decode(&encode(&t)).unwrap(), t);
+        t.uncoupled_at = None;
+        assert!(record_json(&t).get("uncoupled_at").is_none());
+    }
+
+    #[test]
+    fn an_uncoupling_point_is_refused_before_format_20_on_a_rigid_vehicle_or_past_the_last_click() {
+        let mut t = with_trailer(3);
+        for k in [0, 3] {
+            t.uncoupled_at = Some(k);
+            assert!(decode(&encode(&t)).is_ok(), "{k}");
+        }
+        t.version = 19;
+        let err = decode(&encode(&t)).unwrap_err();
+        assert!(
+            err.contains("dañada") && err.contains("formato 20"),
+            "{err}"
+        );
+        t.uncoupled_at = None;
+        assert!(
+            decode(&encode(&t)).is_ok(),
+            "sin punto, el formato 19 se lee"
+        );
+        t.version = FORMAT_VERSION;
+        t.uncoupled_at = Some(4);
+        let err = decode(&encode(&t)).unwrap_err();
+        assert!(
+            err.contains("punto 4") && err.contains("último clic es el 3"),
+            "{err}"
+        );
+        let mut rigid = trajectory("T2", 3);
+        rigid.uncoupled_at = Some(1);
+        let err = decode(&encode(&rigid)).unwrap_err();
+        assert!(
+            err.contains("dañada") && err.contains("sin remolque"),
+            "{err}"
+        );
+    }
+
+    #[test]
+    fn changing_the_steps_keeps_the_uncoupling_point_on_its_click() {
+        let without = |t: &Trajectory, gone: &[usize]| -> Vec<(Click, Steering)> {
+            t.steps()
+                .into_iter()
+                .enumerate()
+                .filter(|(i, _)| !gone.contains(i))
+                .map(|(_, s)| s)
+                .collect()
+        };
+        let mut t = trajectory("T-cut", 4);
+        t.uncoupled_at = Some(3);
+        for (gone, want) in [(1, Some(2)), (2, None), (3, Some(3))] {
+            let mut u = t.clone();
+            u.set_steps_dropping(without(&t, &[gone]), &[gone]);
+            assert_eq!(u.uncoupled_at, want, "{gone}");
+        }
+        let mut start = Trajectory {
+            uncoupled_at: Some(0),
+            ..t.clone()
+        };
+        start.set_steps_dropping(without(&t, &[0]), &[0]);
+        assert_eq!(start.uncoupled_at, Some(0));
+        let mut u = t.clone();
+        u.truncate_steps(3);
+        assert_eq!(u.uncoupled_at, Some(3));
+        u.truncate_steps(2);
+        assert_eq!(u.uncoupled_at, None);
+        let mut u = t.clone();
+        u.set_steps(t.steps());
+        assert_eq!(u.uncoupled_at, Some(3));
+        u.set_steps(t.steps()[..2].to_vec());
+        assert_eq!(u.uncoupled_at, None);
+        // Con nodos: el clic 1 son los pasos 0 y 1; el clic 2, los pasos 2 y 3.
+        let mut n = trajectory("T-cut-nodes", 4);
+        n.nodes = vec![false, true, false, true];
+        n.uncoupled_at = Some(2);
+        for (gone, want) in [
+            (vec![2], Some(2)),
+            (vec![2, 3], None),
+            (vec![0, 1], Some(1)),
+        ] {
+            let mut u = n.clone();
+            u.set_steps_dropping(without(&n, &gone), &gone);
+            assert_eq!(u.uncoupled_at, want, "{gone:?}");
+        }
+    }
+
+    /// Las tablas del Perú y de Brasil llegaron con el formato 21: un registro
+    /// que guarda una, en la simulación o en el perfil, dice 21 o más, que un
+    /// Steerline del formato 20 rechaza como más nuevo, en vez de tomar por
+    /// dañada la norma que no conoce.
+    #[test]
+    fn the_tables_of_peru_and_brazil_are_written_as_format_21() {
+        use steerline_engine::side_friction::Standard;
+        const _: () = assert!(FORMAT_VERSION >= 21);
+        for (standard, id) in [
+            (Standard::PeDg2018, "dg-2018"),
+            (Standard::BrDner1999, "dner-1999"),
+        ] {
+            let mut t = trajectory("T-34", 2);
+            t.simulation = Some(FreeSteer {
+                speed_kmh: 30.0,
+                standard,
+                ..FreeSteer::default()
+            });
+            t.profile = Some(Profile {
+                settings: steerline_engine::speed::SpeedSettings {
+                    standard,
+                    ..steerline_engine::speed::SpeedSettings::default()
+                },
+                marks_every: 10.0,
+                at: Click { x: 0.0, y: 0.0 },
+            });
+            let value = record_json(&t);
+            assert_eq!(value["version"], u64::from(FORMAT_VERSION));
+            assert_eq!(value["simulation"]["standard"], id);
+            assert_eq!(value["profile"]["settings"]["standard"], id);
+            let back = decode(&encode(&t)).unwrap();
+            assert_eq!(back, t);
+            assert_eq!(back.simulation.unwrap().standard, standard);
+            assert_eq!(back.profile.unwrap().settings.standard, standard);
+        }
+    }
+
     #[test]
     fn the_simulation_options_round_trip_and_old_records_open_with_the_defaults() {
         let mut t = trajectory("T-23", 2);
@@ -1264,7 +1464,7 @@ mod tests {
 
     #[test]
     fn format_7_round_trips_a_geometric_click_and_old_free_clicks_solve_as_before() {
-        assert_eq!(FORMAT_VERSION, 19);
+        assert_eq!(FORMAT_VERSION, 21);
         let mut t = trajectory("T-19", 0);
         let geo = Steering::Geometric { radius: None };
         let fixed = Steering::Geometric { radius: Some(8.0) };
@@ -1327,7 +1527,7 @@ mod tests {
         );
         assert!(matches!(older.steering[1], Steering::Free(f) if f.friction == Some(0.15)));
 
-        assert_eq!(FORMAT_VERSION, 19);
+        assert_eq!(FORMAT_VERSION, 21);
         let mut t = trajectory("T-15", 2);
         t.stamp = Some(Click { x: 3.25, y: -8.5 });
         t.template = Some(Template {
@@ -2609,7 +2809,7 @@ mod tests {
     /// seguido) se guardan desde el formato 13 y se leen igual.
     #[test]
     fn format_13_round_trips_the_new_libre_clicks() {
-        assert_eq!(FORMAT_VERSION, 19);
+        assert_eq!(FORMAT_VERSION, 21);
         let mut t = trajectory("T-27", 0);
         t.set_steps(vec![
             (
@@ -2905,7 +3105,7 @@ mod tests {
     #[test]
     fn format_14_round_trips_the_grader_with_its_frame_articulation() {
         use steerline_engine::RearSteering;
-        assert_eq!(FORMAT_VERSION, 19);
+        assert_eq!(FORMAT_VERSION, 21);
         let mut t = trajectory("T-30", 2);
         t.vehicle = grader();
         assert!(matches!(

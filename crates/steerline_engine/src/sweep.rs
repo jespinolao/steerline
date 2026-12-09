@@ -385,6 +385,72 @@ pub fn preview(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
     parts(vehicle, frames, frame_every)
 }
 
+/// Huella de un recorrido partido en una postura: `before` es la del vehículo
+/// completo hasta el corte y `after` la de sus primeras unidades desde el
+/// corte, con sus `s` ya desplazadas al recorrido entero; las dos, del mismo
+/// tipo (`sweep` o `preview`). El contorno es la
+/// unión de los dos (vacío si los dos lo están, como en `preview`). Las
+/// envolventes `body_left` y `body_right` son las de `before`; las de `after`
+/// pasan a `later_sides`, como un tramo más. De cada rueda, la traza de
+/// `before` sigue con la de `after`; las de los remolques, que no siguen,
+/// quedan solo con la de `before`. Una huella vacía deja la otra tal cual.
+pub fn joined(before: &Sweep, after: &Sweep) -> Sweep {
+    if *before == Sweep::default() {
+        return after.clone();
+    }
+    if *after == Sweep::default() {
+        return before.clone();
+    }
+    // Las trazas de `after` son las de las primeras unidades de `before`: una
+    // de más se perdería.
+    debug_assert!(after.wheels.len() <= before.wheels.len());
+    let rings: Vec<Vec<[f64; 2]>> = before
+        .body
+        .iter()
+        .chain(&after.body)
+        .map(|ring| ring.iter().map(|&(x, y)| [x, y]).collect())
+        .collect();
+    let body = if rings.is_empty() {
+        Vec::new()
+    } else {
+        union(&rings)
+            .into_iter()
+            .map(|ring| ring.into_iter().map(|[x, y]| (x, y)).collect())
+            .collect()
+    };
+    let mut later_sides = before.later_sides.clone();
+    if !after.body_left.is_empty() {
+        later_sides.push((after.body_left.clone(), after.body_right.clone()));
+    }
+    later_sides.extend(after.later_sides.iter().cloned());
+    let wheels = before
+        .wheels
+        .iter()
+        .enumerate()
+        .map(|(i, trace)| {
+            let mut trace = trace.clone();
+            if let Some(next) = after.wheels.get(i) {
+                trace.extend_from_slice(next);
+            }
+            trace
+        })
+        .collect();
+    Sweep {
+        body,
+        body_left: before.body_left.clone(),
+        body_right: before.body_right.clone(),
+        later_sides,
+        wheels,
+        frames: [before.frames.clone(), after.frames.clone()].concat(),
+        over_articulation: [
+            before.over_articulation.clone(),
+            after.over_articulation.clone(),
+        ]
+        .concat(),
+        folded: [before.folded.clone(), after.folded.clone()].concat(),
+    }
+}
+
 /// `preview` de un vehículo ya validado.
 fn parts(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
     let mut runs = reference_runs(vehicle, frames)

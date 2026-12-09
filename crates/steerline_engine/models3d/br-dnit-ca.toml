@@ -1,0 +1,16 @@
+# Tracto con semirremolque CA 18,60 m (DNIT): ficha de forma del modelo 3D.
+# Vehículo de diseño: la tractora de cabina avanzada y el semirremolque
+# furgón del vehículo articulado de la Norma 3.1-IC, a las medidas de cada
+# unidad de su archivo: tracto de dos ejes y semirremolque de tres. Cambian
+# los colores.
+base = "es31ic-vehiculo-articulado"
+vehicles = ["br-dnit-ca"]
+style = "tracto"
+
+[colors]
+paint = [222, 200, 150]
+paint_note = "color de catálogo: amarillo ocre claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 222, 216]
+cargo_note = "semirremolque blanco grisáceo (vehículo de diseño, sin catálogo)"

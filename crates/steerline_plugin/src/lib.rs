@@ -39,7 +39,7 @@ use commands::Command;
 use doc::{Doc, DrawingId};
 use drive::{Drive, Live, Mode, Resume, DEFAULT_FRAME_EVERY};
 use edit::{
-    Change, ChangeVehicle, Delete, EditNodes, PlaceStamp, RemoveLast, ToggleModel, Uncouple,
+    Change, ChangeVehicle, Couple, Delete, EditNodes, PlaceStamp, RemoveLast, ToggleModel, Uncouple,
 };
 use mailbox::Mailbox;
 use ocs_plugin_api::host::{BuiltinPlugin, HostApi, InteractiveCommand};
@@ -236,7 +236,7 @@ fn library_vehicles() -> (Vec<Vehicle>, Vec<library::FileError>) {
 /// El mensaje de un id sin vehículo: el error y, si hay archivos de la carpeta
 /// del usuario que se rechazaron, por qué (el vehículo buscado puede ser uno
 /// de ellos). `rejected` son esos porqués, ya redactados (`engine_text`).
-fn not_found(error: String, rejected: &[String]) -> String {
+pub(crate) fn not_found(error: String, rejected: &[String]) -> String {
     if rejected.is_empty() {
         return error;
     }
@@ -249,7 +249,7 @@ fn not_found(error: String, rejected: &[String]) -> String {
 }
 
 /// El vehículo `id` de `vehicles` (sin distinguir mayúsculas si no hay uno exacto).
-fn find<'a>(vehicles: &'a [Vehicle], id: &str) -> Result<&'a Vehicle, String> {
+pub(crate) fn find<'a>(vehicles: &'a [Vehicle], id: &str) -> Result<&'a Vehicle, String> {
     vehicles
         .iter()
         .find(|v| v.id == id)
@@ -611,11 +611,22 @@ impl Steerline {
         }
     }
 
-    /// `STLN UNCOUPLE`: rehace una trayectoria articulada solo con
-    /// su unidad delantera.
+    /// `STLN UNCOUPLE`: desengancha una trayectoria articulada en un punto
+    /// elegido: el conjunto llega hasta él y desde ahí sigue solo el tractor.
     fn uncouple(&self, host: &mut dyn HostApi) {
         let ticket = self.pending.open(host.tab_id());
         match Uncouple::start(host, ticket) {
+            Ok(command) => host.start_interactive(Box::new(command)),
+            Err(error) => host.push_error(&error),
+        }
+    }
+
+    /// `STLN COUPLE`: vuelve a enganchar el remolque de una trayectoria
+    /// desenganchada: la rehace con el conjunto entero.
+    fn couple(&self, host: &mut dyn HostApi) {
+        let (vehicles, rejected) = all_vehicles();
+        let ticket = self.pending.open(host.tab_id());
+        match Couple::start(host, vehicles, rejected, ticket) {
             Ok(command) => host.start_interactive(Box::new(command)),
             Err(error) => host.push_error(&error),
         }
@@ -930,6 +941,7 @@ impl BuiltinPlugin for Steerline {
                 self.change_vehicle(host, commands::argument(input))
             }
             Some(Ok(Command::Uncouple)) => self.uncouple(host),
+            Some(Ok(Command::Couple)) => self.couple(host),
             Some(Ok(Command::Delete)) => self.delete(host),
             Some(Ok(Command::RemoveLast)) => self.remove_last(host),
             Some(Ok(Command::Stamp)) => self.stamp(host),
@@ -1351,13 +1363,14 @@ mod tests {
 
     #[test]
     fn wire_schema_matches_the_supported_host() {
-        // OCS 2026.48 escribe este esquema de transporte y rechaza el
+        // OCS 2026.49 escribe este esquema de transporte y rechaza el
         // complemento si no coincide. Cambia junto con los pines de
         // ocs_plugin_api y opencaddocument en Cargo.toml y con la revisión
-        // de la biblioteca de dibujo que traen, que fija Cargo.lock.
+        // de la biblioteca de dibujo que fija opencaddocument y anota
+        // Cargo.lock.
         assert_eq!(
             ocs_plugin_api::version_info::wire_schema(),
-            "41d34bfbff82b9d1"
+            "a7aaeb1c3d6954d0"
         );
     }
 
@@ -1983,6 +1996,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 40.0, y: 0.0 },
@@ -2058,6 +2072,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -2439,6 +2454,7 @@ mod tests {
             initial_units: Vec::new(),
             trails: Vec::new(),
             model_3d: false,
+            uncoupled_at: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -2866,6 +2882,7 @@ mod tests {
                 initial_units: Vec::new(),
                 trails: Vec::new(),
                 model_3d: false,
+                uncoupled_at: None,
             };
             t.set_steps(steps);
             edit::apply(doc, Change::New(t)).unwrap().unwrap()
@@ -3253,6 +3270,7 @@ mod tests {
                 initial_units: Vec::new(),
                 trails: Vec::new(),
                 model_3d: false,
+                uncoupled_at: None,
             };
             t.set_steps(vec![(
                 steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -3461,12 +3479,11 @@ mod tests {
         "tests::a_language_change_in_ocs_shows_everything_in_the_new_language";
 
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
-    /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
-    /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán, a
-    /// italiano, a chino, a japonés y a coreano, y se vuelve al castellano:
-    /// cada vez, Steerline muestra todo en el idioma nuevo, como en su
-    /// catálogo, la cinta y los cuadros incluidos.
+    /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852, desde la 2026.49).
+    /// Aquí OCS empieza en castellano, se cambia a inglés, luego a francés, a
+    /// alemán, a italiano, a chino, a japonés, a coreano y a portugués, y se
+    /// vuelve al castellano: cada vez, Steerline muestra todo en el idioma
+    /// nuevo, como en su catálogo, la cinta y los cuadros incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3480,6 +3497,7 @@ mod tests {
                 ("zh-CN", Language::Chinese),
                 ("ja-JP", Language::Japanese),
                 ("ko-KR", Language::Korean),
+                ("pt-BR", Language::Portuguese),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3554,6 +3572,10 @@ mod tests {
             Language::Chinese => (["车辆", "轨迹", "设置"], "Steerline 设置"),
             Language::Japanese => (["車両", "軌跡", "設定"], "Steerline 設定"),
             Language::Korean => (["차량", "궤적", "설정"], "Steerline 설정"),
+            Language::Portuguese => (
+                ["Veículo", "Trajetória", "Configurações"],
+                "Configurações do Steerline",
+            ),
         };
         assert_eq!(groups, want);
         assert_eq!(started.dialogs[0].title, settings);

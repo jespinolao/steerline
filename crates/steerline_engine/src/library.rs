@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 48] = [
+const BUILTIN_FILES: [(&str, &str); 62] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -261,8 +261,28 @@ const BUILTIN_FILES: [(&str, &str); 48] = [
         include_str!("../vehicles/dg2018-b3-1.toml"),
     ),
     (
+        "dg2018-b4-1.toml",
+        include_str!("../vehicles/dg2018-b4-1.toml"),
+    ),
+    (
+        "dg2018-ba-1.toml",
+        include_str!("../vehicles/dg2018-ba-1.toml"),
+    ),
+    (
         "dg2018-t2s1.toml",
         include_str!("../vehicles/dg2018-t2s1.toml"),
+    ),
+    (
+        "dg2018-c2r1.toml",
+        include_str!("../vehicles/dg2018-c2r1.toml"),
+    ),
+    (
+        "dg2018-t3s2s2.toml",
+        include_str!("../vehicles/dg2018-t3s2s2.toml"),
+    ),
+    (
+        "dg2018-t3s2s1s2.toml",
+        include_str!("../vehicles/dg2018-t3s2s1s2.toml"),
     ),
     (
         "dg2018-t3s3.toml",
@@ -357,6 +377,39 @@ const BUILTIN_FILES: [(&str, &str); 48] = [
         "mx-sct-de-2970.toml",
         include_str!("../vehicles/mx-sct-de-2970.toml"),
     ),
+    (
+        "br-dnit-vp.toml",
+        include_str!("../vehicles/br-dnit-vp.toml"),
+    ),
+    (
+        "br-dnit-co.toml",
+        include_str!("../vehicles/br-dnit-co.toml"),
+    ),
+    ("br-dnit-o.toml", include_str!("../vehicles/br-dnit-o.toml")),
+    (
+        "br-dnit-or.toml",
+        include_str!("../vehicles/br-dnit-or.toml"),
+    ),
+    (
+        "br-dnit-ca.toml",
+        include_str!("../vehicles/br-dnit-ca.toml"),
+    ),
+    (
+        "br-dnit-bt7.toml",
+        include_str!("../vehicles/br-dnit-bt7.toml"),
+    ),
+    (
+        "br-dnit-cg.toml",
+        include_str!("../vehicles/br-dnit-cg.toml"),
+    ),
+    (
+        "br-dnit-bt9.toml",
+        include_str!("../vehicles/br-dnit-bt9.toml"),
+    ),
+    (
+        "br-dnit-btl.toml",
+        include_str!("../vehicles/br-dnit-btl.toml"),
+    ),
 ];
 
 macro_rules! vehicle_files {
@@ -366,7 +419,7 @@ macro_rules! vehicle_files {
 }
 
 /// Fichas comerciales agrupadas por tipo de vehículo.
-const COMMERCIAL_FILES: [(&str, &str); 61] = vehicle_files![
+const COMMERCIAL_FILES: [(&str, &str); 64] = vehicle_files![
     "ficha-automovil-toyota-auris.toml",
     "ficha-automovil-toyota-aygo-x.toml",
     "ficha-automovil-toyota-corolla-hatch-2023.toml",
@@ -381,6 +434,9 @@ const COMMERCIAL_FILES: [(&str, &str); 61] = vehicle_files![
     "ficha-bus-alexander-dennis-enviro400ev.toml",
     "ficha-bus-alexander-dennis-enviro400ev-londres.toml",
     "ficha-bus-bluebus-12.toml",
+    "ficha-bus-eletra-basico-piso-alto.toml",
+    "ficha-bus-eletra-basico-piso-baixo.toml",
+    "ficha-bus-eletra-escolar.toml",
     "ficha-bus-fuso-aero-star-mp38fkfw.toml",
     "ficha-bus-fuso-aero-star-mp38fmfw.toml",
     "ficha-bus-fuso-rosa-lwb-standard.toml",

@@ -19,7 +19,7 @@ Never guess. A value that the sheet does not give, and that cannot be calculated
 ### What to give back
 
 1. The vehicle file, `<id>.toml`, in a single TOML block.
-2. The vehicle's names in English, French, German, Italian, simplified Chinese, Japanese and Korean, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl`, `it-IT/steerline.ftl`, `zh-CN/steerline.ftl`, `ja-JP/steerline.ftl` and `ko-KR/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English, Chinese, Japanese and Korean names write decimals with a point; French, German and Italian names, with a comma. Chinese, Japanese and Korean names keep the Spanish name's « · » and its ASCII parentheses, never full-width ones. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
+2. The vehicle's names in English, French, German, Italian, simplified Chinese, Japanese, Korean and Brazilian Portuguese, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl`, `it-IT/steerline.ftl`, `zh-CN/steerline.ftl`, `ja-JP/steerline.ftl`, `ko-KR/steerline.ftl` and `pt-BR/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English, Chinese, Japanese and Korean names write decimals with a point; French, German, Italian and Portuguese names, with a comma. Chinese, Japanese and Korean names keep the Spanish name's « · » and its ASCII parentheses, never full-width ones. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
 3. **Missing or uncertain**: each value you could not find or calculate, and each value you are unsure of, with the reason.
 4. If the sheet gives the time the steering wheel takes to turn from lock to lock, that time and where the sheet gives it. It is not part of the file.
 
@@ -116,6 +116,8 @@ For such a bus, the ring caps the safe side of its turn:
 - If only the plan's square corner goes beyond 12,50 m, and the arc of the bus's rounded front, with a ρ taken from the maker's own figures or plan drawing as above, passes on or inside it, the ring does not cap the turn: keep the safe-side reading, give both radii in `derived`, and list the bus in `RING_INSIDE` in `tests/published_radius.rs`, which checks that the arc passes within 12,50 m and the square corner beyond it.
 - The ring never moves a dimension. A value measured on the maker's drawing, such as an articulation, stays at its measurement rounded to the safe side. Where ρ is not known, the model guides a sharp corner on 12,50 m, while the real bus guides its rounded front there, a wider turn; so a model built on such a measurement may come inside 5,30 m with its corner guided on 12,50 m. Then say so in `derived`, and list the bus in `MEASURED_INSIDE` in `tests/eu_ring.rs`, which checks only the outer circle for it.
 - The design vehicles of the standards are design envelopes, not homologated vehicles: the ring does not apply to them.
+
+The Andean Community's Decision 491, in force in Bolivia, Colombia, Ecuador and Peru, sets the same ring for buses (Appendix 1, 3.1.7), but only for a bus authorized for international passenger transport: it ties the ring to each vehicle's authorization, not to its type, and does not reach city buses. No maker's sheet declares that authorization, so the Andean ring caps no turn and has no list in `tests/eu_ring.rs`.
 
 ### Example
 
@@ -229,4 +231,10 @@ Its Korean name, for `ko-KR/steerline.ftl`:
 
 ```text
     .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 숏 덤프 · 축간거리 2.525 m (호주)
+```
+
+Its Brazilian Portuguese name, for `pt-BR/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 basculante curto · distância entre eixos 2,525 m (Austrália)
 ```

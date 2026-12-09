@@ -6,7 +6,8 @@
   <a href="README.it.md">Italiano</a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a>
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.pt-BR.md">Português (Brasil)</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -28,12 +29,12 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 
 ## Points forts
 
-- **Environ 130 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC espagnole, le 道路構造令 japonais (Kozorei), le 도로구조규칙 coréen (Gujo Gyuchik), la JTG D20 chinoise et le manuel de conception routière de la SCT mexicaine) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
+- **Environ 150 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC espagnole, le 道路構造令 japonais (Kozorei), le 도로구조규칙 coréen (Gujo Gyuchik), la JTG D20 chinoise, le manuel de conception routière de la SCT mexicaine et le manuel des traversées urbaines du DNIT brésilien) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
 - **Chaque dimension a sa source** : chaque valeur indique le document dont elle provient.
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.
 - **Modes de conduite** : libre, arc de rayon fixe et tout droit, en marche avant ou arrière, plus des gabarits de giration et des girations en carrefour.
-- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis), la Norma 3.1-IC (Espagne), le DM 5 novembre 2001 (Italie), les commentaires du 道路構造令 (Kozorei, Japon) et du 도로구조규칙 (Gujo Gyuchik, Corée), la CJJ 37-2012 (Chine), la NOM-004-SEDATU-2023 et le Manual de Proyecto Geométrico de Carreteras de la SCT, 2018 (Mexique) ou, déduite de ses rayons minimaux, le rapport Sétra 2006 (France).
+- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis), la Norma 3.1-IC (Espagne), le DM 5 novembre 2001 (Italie), les commentaires du 道路構造令 (Kozorei, Japon) et du 도로구조규칙 (Gujo Gyuchik, Corée), la CJJ 37-2012 (Chine), la NOM-004-SEDATU-2023 et le Manual de Proyecto Geométrico de Carreteras de la SCT, 2018 (Mexique), le Manual de Carreteras: Diseño Geométrico DG-2018 du MTC (Pérou), le Manual de projeto geométrico de rodovias rurais du DNER, 1999 (Brésil) ou, déduite de ses rayons minimaux, le rapport Sétra 2006 (France).
 - **Plan, vue de côté et 3D** : une fiche du véhicule avec son plan, sa vue de côté et ses cotes, et des modèles 3D le long de la trajectoire.
 - **Unités par dessin** : celles du dessin, ou choisies pour lui parmi les unités qu'offre OCS (millimètres, centimètres, mètres, kilomètres, pouces, pieds, milles et yards).
 
@@ -55,7 +56,7 @@ Le guide d'utilisation complet se trouve dans [docs/guide.md](../guide.md) (en a
 
 ## Installation
 
-Steerline nécessite **OCS 2026.48** (API d'extensions 33) sous Windows, Linux ou macOS, en x86_64 ou ARM. Chaque modification est testée sous Windows, Linux et macOS. Chaque version compile une bibliothèque pour chaque système et architecture, et teste chacune avant de la publier. Dans OCS même, il a été utilisé sous Windows x86_64 et sous Linux ; macOS n'a pas encore été essayé.
+Steerline nécessite **OCS 2026.49** (API d'extensions 46) sous Windows, Linux ou macOS, en x86_64 ou ARM. Chaque modification est testée sous Windows, Linux et macOS. Chaque version compile une bibliothèque pour chaque système et architecture, et teste chacune avant de la publier. Dans OCS même, il a été utilisé sous Windows x86_64 et sous Linux ; macOS n'a pas encore été essayé.
 
 1. Dans OCS, ouvrez le gestionnaire d'extensions : **Extensions** sur la page d'accueil, ou la commande `PLUGINS`.
 2. Sous **Ajouter à partir de GitHub**, collez `https://github.com/jespinolao/steerline` et choisissez **Ajouter un dépôt**.
@@ -64,7 +65,7 @@ Steerline nécessite **OCS 2026.48** (API d'extensions 33) sous Windows, Linux o
 
 ## Langues
 
-Steerline parle la langue choisie dans OCS : espagnol, anglais, français, allemand, italien, chinois simplifié, japonais ou coréen. Toute autre langue, y compris le chinois traditionnel, affiche l'anglais. En chinois, en japonais et en coréen, les textes que Steerline dessine (la fiche du véhicule, le profil de vitesse et les étiquettes des gabarits) sont en anglais, car les polices du dessin peuvent ne pas en avoir les caractères ; les noms que vous donnez à vos propres véhicules sont dessinés tels que vous les avez écrits. Avec OCS 2026.48, un changement de langue atteint Steerline au redémarrage d'OCS. À partir de la version d'OCS qui suit la 2026.48 (PR #3852 d'OCS), un Steerline compilé pour elle suit le changement sans redémarrer OCS : OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
+Steerline parle la langue choisie dans OCS : espagnol, anglais, français, allemand, italien, chinois simplifié, japonais, coréen ou portugais du Brésil. Tout portugais, y compris celui du Portugal, affiche le portugais du Brésil ; toute autre langue, y compris le chinois traditionnel, affiche l'anglais. En chinois, en japonais et en coréen, les textes que Steerline dessine (la fiche du véhicule, le profil de vitesse et les étiquettes des gabarits) sont en anglais, car les polices du dessin peuvent ne pas en avoir les caractères ; les noms que vous donnez à vos propres véhicules sont dessinés tels que vous les avez écrits. Un changement de langue atteint Steerline sans redémarrer OCS : depuis OCS 2026.49 (PR #3852 d'OCS), OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
 
 ## Contribuer
 

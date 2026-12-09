@@ -1,0 +1,14 @@
+# Camión o bus convencional CO 9,10 m (DNIT): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del camión de 2 ejes de REDEVU, de cabina
+# avanzada con furgón, a las medidas de su archivo. Cambian los colores.
+base = "redevu-camion-2-ejes"
+vehicles = ["br-dnit-co"]
+style = "furgon"
+
+[colors]
+paint = [176, 198, 222]
+paint_note = "color de catálogo: azul cielo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [226, 224, 216]
+cargo_note = "furgón marfil claro (vehículo de diseño, sin catálogo)"

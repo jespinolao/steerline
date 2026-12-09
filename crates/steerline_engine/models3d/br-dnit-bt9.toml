@@ -1,0 +1,17 @@
+# Bitrén de 9 ejes BT9 25,00 m (DNIT): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del bitrén de 7 ejes BT7 del DNIT, a las
+# medidas de cada unidad de su archivo: tracto con tándem y dos
+# semirremolques con eje triple. El furgón del primer semirremolque termina
+# 2,45 m delante de su enganche; las patas de apoyo quedan 3,33 m detrás del
+# primer pivote y 2,62 m detrás del segundo. Cambian los colores.
+base = "br-dnit-bt7"
+vehicles = ["br-dnit-bt9"]
+style = "tracto"
+
+[colors]
+paint = [200, 214, 170]
+paint_note = "color de catálogo: verde pistacho claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 220, 212]
+cargo_note = "semirremolques gris cálido claro (vehículo de diseño, sin catálogo)"

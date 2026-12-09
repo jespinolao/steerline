@@ -36,7 +36,7 @@ fn tool(id: &'static str, label: String, icon: IconKind) -> ToolDef {
 
 /// Un corte de columna entre botones pequeños. OCS los apila de a tres por
 /// columna y cierra la columna en curso al llegar a un ítem grande
-/// (ui/ribbon/mod.rs, `render_group`); la API 33 no tiene un corte propio.
+/// (ui/ribbon/mod.rs, `render_group`); la API 46 no tiene un corte propio.
 /// Una grilla sin columnas cuenta como grande y OCS la dibuja como una fila
 /// vacía, sin ancho (ui/ribbon/widgets.rs, `large_item`): sin botón, ícono,
 /// contorno, ayuda emergente, tecla ni menú, y nada que pulsar. Solo suma el
@@ -133,6 +133,11 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
                             "STLN UNCOUPLE",
                             text(tr!("ribbon", "uncouple")),
                             icon!("desenganchar"),
+                        ),
+                        (
+                            "STLN COUPLE",
+                            text(tr!("ribbon", "couple")),
+                            icon!("enganchar"),
                         ),
                         // El que destruye, al final. borrar.svg deriva del ícono
                         // de borrar de Open CAD Studio (GPL-3.0), modificado en
@@ -438,11 +443,11 @@ mod tests {
         }
     }
 
-    /// Editar, Quitar tramo, Desenganchar y Borrar van en un solo menú,
-    /// como Continuar: su id no es un comando y la cara corre el último ítem
-    /// elegido (al empezar, Editar). Borrar, el que destruye, va al final.
+    /// Editar, Quitar tramo, Desenganchar, Enganchar y Borrar van en un solo
+    /// menú, como Continuar: su id no es un comando y la cara corre el último
+    /// ítem elegido (al empezar, Editar). Borrar, el que destruye, va al final.
     #[test]
-    fn editar_has_a_menu_with_remove_uncouple_and_delete() {
+    fn editar_has_a_menu_with_remove_uncouple_couple_and_delete() {
         use crate::i18n::{speaking, Language};
         let (label, items, default) = menu(EDIT_MENU);
         assert_eq!(label, FOLLOW_CHOSEN);
@@ -458,6 +463,7 @@ mod tests {
                 ("STLN EDIT", "Editar"),
                 ("STLN REMOVE", "Quitar tramo"),
                 ("STLN UNCOUPLE", "Desenganchar"),
+                ("STLN COUPLE", "Enganchar"),
                 ("STLN DELETE", "Borrar"),
             ]
         );
@@ -469,10 +475,11 @@ mod tests {
                 IconKind::Glyph(glyph) => panic!("Glifo de texto en vez de ícono: {glyph}"),
             })
             .collect();
-        let want: [&[u8]; 4] = [
+        let want: [&[u8]; 5] = [
             include_bytes!("../icons/editar.svg"),
             include_bytes!("../icons/quitar.svg"),
             include_bytes!("../icons/desenganchar.svg"),
+            include_bytes!("../icons/enganchar.svg"),
             include_bytes!("../icons/borrar.svg"),
         ];
         assert_eq!(icons, want);
@@ -504,7 +511,10 @@ mod tests {
             .unwrap();
         assert_eq!(label, FOLLOW_CHOSEN);
         let labels: Vec<_> = items.iter().map(|(_, l, _)| *l).collect();
-        assert_eq!(labels, ["Edit", "Remove segment", "Uncouple", "Delete"]);
+        assert_eq!(
+            labels,
+            ["Edit", "Remove segment", "Uncouple", "Couple", "Delete"]
+        );
     }
 
     /// La cara del menú Editar corre el último ítem elegido, y la API de la
@@ -685,6 +695,7 @@ mod tests {
                     "创建\n车辆",
                     "車両を\n作成",
                     "차량\n만들기",
+                    "Criar\nveículo",
                 ],
             ),
             // Un ítem de menú, en una sola línea.
@@ -699,6 +710,7 @@ mod tests {
                     "删除轨迹段",
                     "区間を削除",
                     "구간 삭제",
+                    "Remover trecho",
                 ],
             ),
             (
@@ -712,12 +724,14 @@ mod tests {
                     "更换\n车辆",
                     "車両を\n変更",
                     "차량\n변경",
+                    "Trocar\nveículo",
                 ],
             ),
             (
                 "STLN DRIVE",
                 [
                     "Conducir", "Drive", "Conduire", "Fahren", "Conduci", "驾驶", "走行", "주행",
+                    "Conduzir",
                 ],
             ),
             (
@@ -731,6 +745,7 @@ mod tests {
                     "三维视图",
                     "3D ビュー",
                     "3D 보기",
+                    "Vista 3D",
                 ],
             ),
             (
@@ -744,6 +759,7 @@ mod tests {
                     "设置",
                     "設定",
                     "설정",
+                    "Configurações",
                 ],
             ),
             (
@@ -757,6 +773,7 @@ mod tests {
                     "命令",
                     "コマンド",
                     "명령",
+                    "Comandos",
                 ],
             ),
         ];

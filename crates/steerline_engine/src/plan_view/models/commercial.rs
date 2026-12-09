@@ -1134,12 +1134,13 @@ pub(super) fn converter_dolly(sketch: &mut Sketch<'_>) {
 }
 
 /// Antetren convertidor de dos ejes de los tractos con semirremolque y
-/// remolque de la SCT: el del WB-20D (`converter_dolly`) con el tándem de su
-/// grupo (`group`, desde el eje equivalente). Sus cotas, en metros, son las
-/// de aquel desde su eje (2,13 m de 2,68): el fin de la lanza 0,656 m y el
-/// frente de los guardabarros 0,5756 m delante del primer eje, la cola de
-/// los guardabarros 0,4964 m detrás del último y la quinta rueda de 0,4148 m
-/// delante a 0,3624 m detrás del eje equivalente, el centro del tándem.
+/// remolque de la SCT, y de un eje de los del DG-2018: el del WB-20D
+/// (`converter_dolly`) con los ejes de su grupo (`group`, desde el eje
+/// equivalente). Sus cotas, en metros, son las de aquel desde su eje (2,13 m
+/// de 2,68): el fin de la lanza 0,656 m y el frente de los guardabarros
+/// 0,5756 m delante del primer eje, la cola de los guardabarros 0,4964 m
+/// detrás del último y la quinta rueda de 0,4148 m delante a 0,3624 m detrás
+/// del eje equivalente, el centro del tándem; la barra trasera, en la cola.
 pub(super) fn tandem_converter_dolly(sketch: &mut Sketch<'_>, group: &[f64]) {
     let length = sketch.unit.length;
     let axle = sketch.unit.rear_axle.position;
@@ -1587,14 +1588,17 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
     sketch.pair(&[(0.4696, 0.5973), (0.9365, 0.5973)]);
 }
 
-/// Lo que llevan sobre el techo los buses japoneses y los de México: tramos
-/// desde y hasta, en metros desde el frente, su semiancho, en fracciones del
-/// semiancho de la unidad, y si lleva rejillas. Como lo dibujan los planos
-/// de sus fabricantes: en los japoneses, el climatizador de los diésel (con
-/// la escotilla delantera de los Isuzu) y, en los eléctricos, la cubierta
-/// delantera del techo y sus dos equipos de atrás; en el Volvo Access, sus
-/// tres salidas de emergencia y sus tres domos. El Volvo Procity y el ie tram
-/// 12 m, de techo liso, no llevan nada a la vista.
+/// Lo que llevan sobre el techo los buses japoneses, los de México y los de
+/// Brasil: tramos desde y hasta, en metros desde el frente, su semiancho, en
+/// fracciones del semiancho de la unidad, y si lleva rejillas. Como lo
+/// dibujan los planos de sus fabricantes: en los japoneses, el climatizador
+/// de los diésel (con la escotilla delantera de los Isuzu) y, en los
+/// eléctricos, la cubierta delantera del techo y sus dos equipos de atrás; en
+/// el Volvo Access, sus tres salidas de emergencia y sus tres domos. En el
+/// Eletra Escolar, como lo muestran las imágenes de Eletra: la caja con
+/// rejillas de adelante, la cubierta del techo y el climatizador de atrás. El
+/// Volvo Procity y el ie tram 12 m, de techo liso, y los Eletra Básico, cuyo
+/// carenado cubre el techo, no llevan nada a la vista.
 fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
     Some(match id {
         "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
@@ -1624,7 +1628,15 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (8.16, 8.87, 0.32, false),
             (9.26, 9.83, 0.26, false),
         ],
-        "ficha-bus-volvo-procity-euro-6" | "ficha-bus-irizar-ie-tram-12" => &[],
+        "ficha-bus-eletra-escolar" => &[
+            (3.41, 4.04, 0.55, true),
+            (4.12, 7.77, 0.70, false),
+            (7.85, 10.75, 0.80, true),
+        ],
+        "ficha-bus-volvo-procity-euro-6"
+        | "ficha-bus-irizar-ie-tram-12"
+        | "ficha-bus-eletra-basico-piso-baixo"
+        | "ficha-bus-eletra-basico-piso-alto" => &[],
         _ => return None,
     })
 }
@@ -1636,7 +1648,13 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
     );
     let interurban = matches!(
         id,
-        "redevu-bus-interurbano" | "aashto-bus-12" | "dg2018-b2" | "dg2018-b3-1"
+        "redevu-bus-interurbano"
+            | "aashto-bus-12"
+            | "dg2018-b2"
+            | "dg2018-b3-1"
+            | "dg2018-b4-1"
+            | "br-dnit-o"
+            | "br-dnit-or"
     );
     let nose = if is_rosa {
         0.74
@@ -1856,6 +1874,23 @@ pub(super) fn motor_home(sketch: &mut Sketch<'_>) {
 
 pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0);
+}
+
+/// Primer semirremolque de un tren doble B: la caja hasta `to` metros del
+/// frente, como la de `roof_box`, y detrás el bastidor que lleva la quinta
+/// rueda del segundo, como el de un tracto (`tractor_with_cab`).
+pub(super) fn lead_semitrailer(sketch: &mut Sketch<'_>, to: f64) {
+    let to = to / sketch.unit.length;
+    sketch.shell(
+        &[(0.0, 0.93), (0.016, 1.0), (to - 0.015, 1.0), (to, 0.96)],
+        Role::Body,
+    );
+    sketch.rect(0.026, to - 0.024, -0.87, 0.87);
+    sketch.shell(
+        &[(to, 0.43), (to + 0.045, 0.54), (0.96, 0.54), (1.0, 0.46)],
+        Role::Body,
+    );
+    sketch.pair(&[(to + 0.02, 0.35), (0.962, 0.35)]);
 }
 
 /// Parabrisas envolvente de un bote, en metros desde el frente y el eje: su
