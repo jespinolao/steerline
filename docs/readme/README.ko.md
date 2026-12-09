@@ -56,7 +56,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 
 ## 설치
 
-Steerline에는 Windows, Linux, macOS(x86_64 또는 ARM)의 **OCS 2026.49**(플러그인 API 46)이 필요합니다. 모든 변경은 Windows, Linux, macOS에서 테스트합니다. 각 릴리스는 시스템과 아키텍처마다 라이브러리를 빌드하고, 배포하기 전에 각각을 테스트합니다. OCS에서는 Windows x86_64와 Linux에서 사용되었으며, macOS에서는 아직 사용해 보지 않았습니다.
+Steerline에는 Windows, Linux, macOS(x86_64 또는 ARM)의 **OCS 2026.49**(플러그인 API 46)가 필요합니다. 모든 변경은 Windows, Linux, macOS에서 테스트합니다. 각 릴리스는 시스템과 아키텍처마다 라이브러리를 빌드하고, 배포하기 전에 각각을 테스트합니다. OCS에서는 Windows x86_64와 Linux에서 사용되었으며, macOS에서는 아직 사용해 보지 않았습니다.
 
 1. OCS에서 플러그인 관리자를 엽니다. 시작 페이지의 **플러그인** 또는 `PLUGINS` 명령입니다.
 2. **GitHub에서 추가** 아래의 입력란에 `https://github.com/jespinolao/steerline`을 붙여 넣고 **저장소 추가**를 선택합니다.

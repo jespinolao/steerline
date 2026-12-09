@@ -13,7 +13,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 steerline_engine = { path = "../steerline_engine" }
 # Fijados a la versión de OCS soportada (2026.49, API 46). Cambian juntos los tres pines:
-# ocs_plugin_api, opencaddocument y la revisión de acadrust que trae (la fija Cargo.lock).
+# ocs_plugin_api, opencaddocument y la revisión de acadrust que este fija y Cargo.lock anota.
 # opencaddocument lleva la revisión escrita igual que en el Cargo.toml de ocs_plugin_api:
 # escrita de otra forma cuenta como otra fuente y quedan dos opencaddocument.
 ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "b261dd3cec12fae011c9560deeac9fa09ecbc1a7", features = ["host"] }
