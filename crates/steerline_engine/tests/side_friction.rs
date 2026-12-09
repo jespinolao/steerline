@@ -10,6 +10,19 @@ fn close(a: f64, b: f64) -> bool {
     (a - b).abs() < 1e-12
 }
 
+/// El radio mínimo de la velocidad `v`, en km/h, con el peralte `e` y la
+/// fricción `f`: R = v² / (127 · (e + f)), en m.
+fn min_radius(v: f64, e: f64, f: f64) -> f64 {
+    v * v / (127.0 * (e + f))
+}
+
+/// `rounded`, en m, es un múltiplo de 5 m y uno de los dos entre los que cae
+/// `r`. Así redondean sus radios mínimos el DG-2018 y el DNER, que no dicen
+/// su regla: unas veces al múltiplo más cercano y otras al otro.
+fn rounded_to_5_m(r: f64, rounded: u32) -> bool {
+    rounded % 5 == 0 && (f64::from(rounded) - r).abs() < 5.0
+}
+
 #[test]
 fn mop_keeps_its_table() {
     let rows = [
@@ -271,6 +284,107 @@ fn dg_2018_is_its_table_302_02() {
     }
 }
 
+/// Perú: la Tabla 302.02 del DG-2018 (p. 129) imprime también, por velocidad
+/// y peralte máximo, el radio calculado con R = V² / (127 · (e + f)), con un
+/// decimal, y el redondeado, en múltiplos de 5 m. Con la f de Steerline, R da
+/// al decimal cada radio calculado menos dos, que no salen con la f de su
+/// fila, aunque las otras tres filas de su velocidad sí: a 80 km/h con 6 %,
+/// 252,9 por 251,97, y a 90 km/h con 6 %, 335,9 por 335,68. El manual no dice
+/// cómo redondea, ni va siempre al múltiplo más cercano (82,0 da 85): cada
+/// radio redondeado es uno de los dos múltiplos de 5 m entre los que cae R.
+#[test]
+fn dg_2018_friction_gives_the_radii_of_its_table_302_02() {
+    let speeds = [
+        30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0,
+    ];
+    // Por peralte máximo, el radio calculado y el redondeado de cada
+    // velocidad, en m. A 100 km/h con 4 %, la tabla imprime «492.10», con un
+    // segundo decimal que R no da (492,13): va al decimal de su columna.
+    let radii = [
+        (
+            0.04,
+            [
+                (33.7, 35),
+                (60.0, 60),
+                (98.4, 100),
+                (149.2, 150),
+                (214.3, 215),
+                (280.0, 280),
+                (375.2, 375),
+                (492.1, 495),
+                (635.2, 635),
+                (872.2, 875),
+                (1108.9, 1110),
+            ],
+        ),
+        (
+            0.06,
+            [
+                (30.8, 30),
+                (54.8, 55),
+                (89.5, 90),
+                (135.0, 135),
+                (192.9, 195),
+                (252.9, 255),
+                (335.9, 335),
+                (437.4, 440),
+                (560.4, 560),
+                (755.9, 755),
+                (950.5, 950),
+            ],
+        ),
+        (
+            0.08,
+            [
+                (28.3, 30),
+                (50.4, 50),
+                (82.0, 85),
+                (123.2, 125),
+                (175.4, 175),
+                (229.1, 230),
+                (303.7, 305),
+                (393.7, 395),
+                (501.5, 500),
+                (667.0, 670),
+                (831.7, 835),
+            ],
+        ),
+        (
+            0.12,
+            [
+                (24.4, 25),
+                (43.4, 45),
+                (70.3, 70),
+                (105.0, 105),
+                (148.4, 150),
+                (193.8, 195),
+                (255.1, 255),
+                (328.1, 330),
+                (414.2, 415),
+                (539.9, 540),
+                (665.4, 665),
+            ],
+        ),
+    ];
+    // Los dos radios calculados que R no da: (peralte, km/h).
+    let misprinted = [(0.06, 80.0), (0.06, 90.0)];
+    for (e, row) in radii {
+        for (&v, &(calculated, rounded)) in speeds.iter().zip(row.iter()) {
+            let r = min_radius(v, e, table_friction(Standard::PeDg2018, v).0);
+            let named = misprinted.iter().any(|&(p, s)| close(p, e) && close(s, v));
+            assert_eq!(
+                close((r * 10.0).round() / 10.0, calculated),
+                !named,
+                "{v} km/h, e {e}: {r} / {calculated}"
+            );
+            assert!(
+                rounded_to_5_m(r, rounded),
+                "{v} km/h, e {e}: {r} / {rounded}"
+            );
+        }
+    }
+}
+
 /// Brasil: el DNER 1999, Quadro 5.4.3.1, p. 71. Llana de 60 a 70 km/h y de
 /// 80 a 90 km/h. Frente a la de AASHTO, más baja de 30 a 60 km/h, igual a 70
 /// y 80 km/h y más alta de 90 a 120 km/h.
@@ -313,6 +427,43 @@ fn dner_1999_is_its_quadro_5_4_3_1() {
     }
 }
 
+/// Brasil: el Quadro 5.4.3.2 del DNER 1999 (p. 71) imprime, por velocidad y
+/// peralte máximo, el radio mínimo de R = V² / (127 · (e + f)), solo
+/// redondeado, en múltiplos de 5 m. El manual no dice cómo redondea, ni va
+/// siempre al múltiplo más cercano (41,99 m da 45 y 492,98 m da 490): con la
+/// f de Steerline, cada radio impreso es uno de los dos múltiplos de 5 m entre
+/// los que cae R. Desde 50 km/h, eso fija la f a la centésima; a 30 y
+/// 40 km/h, con radios de 20 a 60 m, no.
+#[test]
+fn dner_1999_friction_gives_the_radii_of_its_quadro_5_4_3_2() {
+    let speeds = [
+        30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0,
+    ];
+    // Por peralte máximo, el radio redondeado de cada velocidad, en m.
+    let radii = [
+        (0.04, [30, 60, 100, 150, 205, 280, 355, 465, 595, 755]),
+        (0.06, [25, 55, 90, 135, 185, 250, 320, 415, 530, 665]),
+        (0.08, [25, 50, 80, 125, 170, 230, 290, 375, 475, 595]),
+        (0.10, [25, 45, 75, 115, 155, 210, 265, 345, 435, 540]),
+        (0.12, [20, 45, 70, 105, 145, 195, 245, 315, 400, 490]),
+    ];
+    let fits = |v: f64, f: f64, i: usize| {
+        radii
+            .iter()
+            .all(|&(e, row)| rounded_to_5_m(min_radius(v, e, f), row[i]))
+    };
+    for (i, &v) in speeds.iter().enumerate() {
+        let f = table_friction(Standard::BrDner1999, v).0;
+        assert!(fits(v, f, i), "{v} km/h, f {f}");
+        // Desde 50 km/h, una centésima más o menos ya no cabe.
+        if v >= 50.0 {
+            for other in [f - 0.01, f + 0.01] {
+                assert!(!fits(v, other, i), "{v} km/h, f {other}");
+            }
+        }
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
@@ -325,11 +476,13 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((at(Standard::JpKozorei) - (127.0 * 15.0 * 0.15_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::KrGujo) - (127.0 * 15.0 * 0.16_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::PeDg2018) - (127.0 * 15.0 * 0.17_f64).sqrt()).abs() < 1e-6);
+    assert!((at(Standard::Es31Ic) - (127.0 * 15.0 * 0.180_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::BrDner1999) - (127.0 * 15.0 * 0.20_f64).sqrt()).abs() < 1e-6);
     assert!((16.85..16.95).contains(&at(Standard::JpKozorei)));
     assert!((17.4..17.5).contains(&at(Standard::KrGujo)));
     assert!((at(Standard::CnCjj37) - at(Standard::KrGujo)).abs() < 1e-6);
     assert!((17.95..18.05).contains(&at(Standard::PeDg2018)));
+    assert!((18.45..18.55).contains(&at(Standard::Es31Ic)));
     assert!((19.45..19.55).contains(&at(Standard::BrDner1999)));
     assert!((23.0..23.2).contains(&at(Standard::MxNom004)));
     assert!((24.6..24.8).contains(&at(Standard::MxSct2018)));
