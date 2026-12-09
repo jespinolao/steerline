@@ -4,9 +4,11 @@
 # a ese largo y a sus cuatro ejes), a las medidas de su archivo. Sus regiones
 # son las de esa ficha, salvo las juntas de las bodegas, que quedan entre sus
 # propios ejes: entre el segundo delantero y el primero trasero, en el mismo
-# lugar relativo que en ella. Cambian el color, al blanco de flota del B3-1,
-# y las llantas, de acero como las del B3-1. x en fracciones del largo desde
-# el frente y z en fracciones de la altura total, como en la ficha base.
+# lugar relativo que en ella. Cambia el color, al blanco de flota del B3-1.
+# Las llantas son las de la ficha base, de aluminio: las de acero del B3-1,
+# en cuatro ejes, pasarían del presupuesto de vértices del bus. x en
+# fracciones del largo desde el frente y z en fracciones de la altura total,
+# como en la ficha base.
 base = "ficha-bus-marcopolo-paradiso-1800dd"
 vehicles = ["dg2018-b4-1"]
 style = "bus interurbano de dos pisos"
@@ -14,11 +16,6 @@ style = "bus interurbano de dos pisos"
 [colors]
 paint = [240, 240, 237]
 paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; sin franjas ni logos"
-
-[wheels]
-rim = "acero"
-spokes = 10
-cover = false
 
 # Las regiones de la ficha base; las juntas de las bodegas, llevadas de
 # entre sus ejes (4,08 y 10,82 m del frente) a entre los del B4-1 (4,05 y

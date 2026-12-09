@@ -604,22 +604,18 @@ impl Placed<'_> {
     /// Centros de rueda dibujados. Los grupos se abren alrededor de su eje
     /// equivalente sin cambiar el largo del vehículo ni su simulación.
     pub fn drawing_axles(&self) -> Vec<f64> {
+        // Cada rueda del grupo, a 0,5 m o más de los extremos de la unidad,
+        // con 1 nm de holgura: el último eje del primer semirremolque del BTL
+        // del DNIT queda justo a 0,5 m de su cola, y la suma lo pasaría.
+        let inside = |x: f64| (0.5 - 1e-9..=self.unit.length - 0.5 + 1e-9).contains(&x);
         let rear = self.unit.rear_axle.position;
-        let group = if self
-            .rear_group
-            .iter()
-            .all(|d| (0.5..=self.unit.length - 0.5).contains(&(rear + d)))
-        {
+        let group = if self.rear_group.iter().all(|d| inside(rear + d)) {
             self.rear_group
         } else {
             &[0.0]
         };
         let f_group = if let Some(a) = &self.unit.steer_axle {
-            if self
-                .front_group
-                .iter()
-                .all(|d| (0.5..=self.unit.length - 0.5).contains(&(a.position + d)))
-            {
+            if self.front_group.iter().all(|d| inside(a.position + d)) {
                 self.front_group
             } else {
                 &[0.0]
