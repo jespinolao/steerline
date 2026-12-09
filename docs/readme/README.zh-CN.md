@@ -56,7 +56,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 
 ## 安装
 
-Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.48**（插件 API 33）。每项更改都在 Windows、Linux 和 macOS 上测试。每个版本都为每种系统和架构编译一个库，并在发布前逐一测试。在 OCS 中，它已在 Windows x86_64 和 Linux 上使用过；尚未在 macOS 上试用。
+Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.49**（插件 API 46）。每项更改都在 Windows、Linux 和 macOS 上测试。每个版本都为每种系统和架构编译一个库，并在发布前逐一测试。在 OCS 中，它已在 Windows x86_64 和 Linux 上使用过；尚未在 macOS 上试用。
 
 1. 在 OCS 中打开插件管理器：起始页上的 **插件**，或 `PLUGINS` 命令。
 2. 在 **从 GitHub 添加** 下，粘贴 `https://github.com/jespinolao/steerline`，然后选择 **添加仓库**。
@@ -65,7 +65,7 @@ Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.
 
 ## 语言
 
-Steerline 使用 OCS 中选择的语言：西班牙语、英语、法语、德语、意大利语、简体中文、日语、韩语或巴西葡萄牙语。任何葡萄牙语（包括欧洲葡萄牙语）都显示巴西葡萄牙语；其他任何语言（包括繁体中文）都显示英语。使用中文、日语或韩语界面时，Steerline 绘制到图形中的文字（车辆参数表、速度曲线和模板标注）使用英语，因为图形字体可能没有这些语言的字符；您为自己的车辆起的名称按输入的原样绘制。使用 OCS 2026.48 时，更改语言后要重新启动 OCS，Steerline 才会切换。从 2026.48 之后的 OCS 版本起（OCS PR #3852），为该版本编译的 Steerline 无需重新启动 OCS 即可跟随更改：OCS 会以新语言重新启动其插件。用户指南有英语版 [docs/guide.md](../guide.md) 和西班牙语版 [docs/guia.md](../guia.md)。
+Steerline 使用 OCS 中选择的语言：西班牙语、英语、法语、德语、意大利语、简体中文、日语、韩语或巴西葡萄牙语。任何葡萄牙语（包括欧洲葡萄牙语）都显示巴西葡萄牙语；其他任何语言（包括繁体中文）都显示英语。使用中文、日语或韩语界面时，Steerline 绘制到图形中的文字（车辆参数表、速度曲线和模板标注）使用英语，因为图形字体可能没有这些语言的字符；您为自己的车辆起的名称按输入的原样绘制。更改语言后，Steerline 无需重新启动 OCS 即可切换：自 OCS 2026.49 起（OCS PR #3852），OCS 会以新语言重新启动其插件。用户指南有英语版 [docs/guide.md](../guide.md) 和西班牙语版 [docs/guia.md](../guia.md)。
 
 ## 参与贡献
 

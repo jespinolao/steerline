@@ -1,11 +1,11 @@
 [plugin]
 id = "cl.steerline"
 name = "Steerline"
-version = "1.0.3"
+version = "1.0.4"
 description = "Vehicle swept-path analysis for Open CAD Studio"
 
 [opencad]
-api_version = 33
+api_version = 46
 ribbon_order = 27
 command_prefixes = ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]
 xdata_apps = ["STEERLINE"]

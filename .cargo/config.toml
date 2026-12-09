@@ -1,4 +1,4 @@
-# La biblioteca de C de MSVC va dentro de la DLL, como en OCS 2026.48: Steerline
+# La biblioteca de C de MSVC va dentro de la DLL, como en OCS 2026.49: Steerline
 # carga en un Windows sin el Visual C++ Redistributable.
 [target.x86_64-pc-windows-msvc]
 rustflags = ["-Ctarget-feature=+crt-static"]

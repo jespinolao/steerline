@@ -1363,13 +1363,13 @@ mod tests {
 
     #[test]
     fn wire_schema_matches_the_supported_host() {
-        // OCS 2026.48 escribe este esquema de transporte y rechaza el
+        // OCS 2026.49 escribe este esquema de transporte y rechaza el
         // complemento si no coincide. Cambia junto con los pines de
         // ocs_plugin_api y opencaddocument en Cargo.toml y con la revisión
         // de la biblioteca de dibujo que traen, que fija Cargo.lock.
         assert_eq!(
             ocs_plugin_api::version_info::wire_schema(),
-            "41d34bfbff82b9d1"
+            "a7aaeb1c3d6954d0"
         );
     }
 
@@ -3478,12 +3478,11 @@ mod tests {
         "tests::a_language_change_in_ocs_shows_everything_in_the_new_language";
 
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
-    /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852: desde la versión
-    /// que sigue a la 2026.48; en la 2026.48, al reiniciar OCS). Aquí OCS
-    /// empieza en castellano, se cambia a inglés, luego a francés, a alemán, a
-    /// italiano, a chino, a japonés, a coreano y a portugués, y se vuelve al
-    /// castellano: cada vez, Steerline muestra todo en el idioma nuevo, como
-    /// en su catálogo, la cinta y los cuadros incluidos.
+    /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852, desde la 2026.49).
+    /// Aquí OCS empieza en castellano, se cambia a inglés, luego a francés, a
+    /// alemán, a italiano, a chino, a japonés, a coreano y a portugués, y se
+    /// vuelve al castellano: cada vez, Steerline muestra todo en el idioma
+    /// nuevo, como en su catálogo, la cinta y los cuadros incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};

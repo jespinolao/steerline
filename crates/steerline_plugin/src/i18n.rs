@@ -11,8 +11,7 @@
 //! muestra se arma en él, salvo lo que se dibuja en un idioma que no se
 //! escribe con letras latinas: eso va en inglés (`drawing`). Al cambiar de
 //! idioma, OCS inicia de nuevo sus complementos con el idioma nuevo (OCS
-//! #3852, desde la versión que sigue a la 2026.48); en la 2026.48, el cambio
-//! llega al reiniciar OCS.
+//! #3852, desde la 2026.49).
 
 use std::cell::Cell;
 use std::sync::OnceLock;

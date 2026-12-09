@@ -56,7 +56,7 @@ La guida d'uso completa è in [docs/guide.md](../guide.md) (inglese) e in [docs/
 
 ## Installazione
 
-Steerline richiede **OCS 2026.48** (API dei plugin 33) su Windows, Linux o macOS, su x86_64 o ARM. Ogni modifica viene provata su Windows, Linux e macOS. Ogni versione compila una libreria per ciascun sistema e architettura, e la prova prima di pubblicarla. In OCS stesso è stato usato su Windows x86_64 e su Linux; macOS non è stato ancora provato.
+Steerline richiede **OCS 2026.49** (API dei plugin 46) su Windows, Linux o macOS, su x86_64 o ARM. Ogni modifica viene provata su Windows, Linux e macOS. Ogni versione compila una libreria per ciascun sistema e architettura, e la prova prima di pubblicarla. In OCS stesso è stato usato su Windows x86_64 e su Linux; macOS non è stato ancora provato.
 
 1. In OCS, aprire il gestore dei plugin: **Plugin** nella pagina iniziale, o il comando `PLUGINS`.
 2. In **Aggiungi da GitHub**, incollare `https://github.com/jespinolao/steerline` e scegliere **Aggiungi archivio**.
@@ -65,7 +65,7 @@ Steerline richiede **OCS 2026.48** (API dei plugin 33) su Windows, Linux o macOS
 
 ## Lingue
 
-Steerline parla la lingua scelta in OCS: spagnolo, inglese, francese, tedesco, italiano, cinese semplificato, giapponese, coreano o portoghese brasiliano. Con qualsiasi portoghese, compreso quello europeo, mostra il portoghese brasiliano; con qualsiasi altra lingua, compreso il cinese tradizionale, mostra l'inglese. In cinese, giapponese e coreano, i testi che Steerline disegna (la scheda tecnica del veicolo, il profilo di velocità e le etichette delle svolte tipo) sono in inglese, perché i font del disegno potrebbero non averne i caratteri; i nomi che si danno ai propri veicoli si disegnano come sono stati scritti. Con OCS 2026.48, Steerline recepisce un cambio di lingua al riavvio di OCS. Dalla versione di OCS successiva alla 2026.48 (PR #3852 di OCS), uno Steerline compilato per quella versione segue il cambio senza riavviare OCS: OCS riavvia i suoi plugin con la nuova lingua. La guida d'uso è in inglese, [docs/guide.md](../guide.md), e in spagnolo, [docs/guia.md](../guia.md).
+Steerline parla la lingua scelta in OCS: spagnolo, inglese, francese, tedesco, italiano, cinese semplificato, giapponese, coreano o portoghese brasiliano. Con qualsiasi portoghese, compreso quello europeo, mostra il portoghese brasiliano; con qualsiasi altra lingua, compreso il cinese tradizionale, mostra l'inglese. In cinese, giapponese e coreano, i testi che Steerline disegna (la scheda tecnica del veicolo, il profilo di velocità e le etichette delle svolte tipo) sono in inglese, perché i font del disegno potrebbero non averne i caratteri; i nomi che si danno ai propri veicoli si disegnano come sono stati scritti. Steerline recepisce un cambio di lingua senza riavviare OCS: da OCS 2026.49 (PR #3852 di OCS), OCS riavvia i suoi plugin con la nuova lingua. La guida d'uso è in inglese, [docs/guide.md](../guide.md), e in spagnolo, [docs/guia.md](../guia.md).
 
 ## Contribuire
 

@@ -36,7 +36,7 @@ fn tool(id: &'static str, label: String, icon: IconKind) -> ToolDef {
 
 /// Un corte de columna entre botones pequeños. OCS los apila de a tres por
 /// columna y cierra la columna en curso al llegar a un ítem grande
-/// (ui/ribbon/mod.rs, `render_group`); la API 33 no tiene un corte propio.
+/// (ui/ribbon/mod.rs, `render_group`); la API 46 no tiene un corte propio.
 /// Una grilla sin columnas cuenta como grande y OCS la dibuja como una fila
 /// vacía, sin ancho (ui/ribbon/widgets.rs, `large_item`): sin botón, ícono,
 /// contorno, ayuda emergente, tecla ni menú, y nada que pulsar. Solo suma el
