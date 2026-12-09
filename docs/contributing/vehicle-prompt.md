@@ -19,7 +19,7 @@ Never guess. A value that the sheet does not give, and that cannot be calculated
 ### What to give back
 
 1. The vehicle file, `<id>.toml`, in a single TOML block.
-2. The vehicle's names in English, French, German, Italian, simplified Chinese, Japanese and Korean, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl`, `it-IT/steerline.ftl`, `zh-CN/steerline.ftl`, `ja-JP/steerline.ftl` and `ko-KR/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English, Chinese, Japanese and Korean names write decimals with a point; French, German and Italian names, with a comma. Chinese, Japanese and Korean names keep the Spanish name's « · » and its ASCII parentheses, never full-width ones. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
+2. The vehicle's names in English, French, German, Italian, simplified Chinese, Japanese, Korean and Brazilian Portuguese, one line each for the `vehicle` message of `crates/steerline_plugin/locales/en-US/steerline.ftl`, `fr-FR/steerline.ftl`, `de-DE/steerline.ftl`, `it-IT/steerline.ftl`, `zh-CN/steerline.ftl`, `ja-JP/steerline.ftl`, `ko-KR/steerline.ftl` and `pt-BR/steerline.ftl`, which keep their ids in alphabetical order: `    .<id> = <name>`. Each translates the Spanish `name`: the make and model stay as they are, and the variant and the market are translated. English, Chinese, Japanese and Korean names write decimals with a point; French, German, Italian and Portuguese names, with a comma. Chinese, Japanese and Korean names keep the Spanish name's « · » and its ASCII parentheses, never full-width ones. If the sheet's market is not yet in the `market` message of those files, add a line for it too in each: `    .<market in lower case, without accents, words joined by hyphens> = <name>`.
 3. **Missing or uncertain**: each value you could not find or calculate, and each value you are unsure of, with the reason.
 4. If the sheet gives the time the steering wheel takes to turn from lock to lock, that time and where the sheet gives it. It is not part of the file.
 
@@ -229,4 +229,10 @@ Its Korean name, for `ko-KR/steerline.ftl`:
 
 ```text
     .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 숏 덤프 · 축간거리 2.525 m (호주)
+```
+
+Its Brazilian Portuguese name, for `pt-BR/steerline.ftl`:
+
+```text
+    .ficha-camion-hino-300-616-tolva-2525 = Hino 300 616 basculante curto · distância entre eixos 2,525 m (Austrália)
 ```

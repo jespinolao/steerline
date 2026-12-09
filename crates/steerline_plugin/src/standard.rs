@@ -485,5 +485,21 @@ mod tests {
                 "SCT 2018, intersecciones (멕시코)",
             ])
         );
+        assert_eq!(
+            names(Language::Portuguese),
+            named([
+                "MOP (Chile)",
+                "AASHTO (EUA)",
+                "Norma 3.1-IC (Espanha)",
+                "Sétra 2006, confort (França)",
+                "DM 2001 extraurbane (Itália)",
+                "DM 2001 urbane (Itália)",
+                "Kozorei (Japão)",
+                "Gujo Gyuchik (Coreia)",
+                "CJJ 37-2012 (China)",
+                "NOM-004-SEDATU-2023 (México)",
+                "SCT 2018, intersecciones (México)",
+            ])
+        );
     }
 }

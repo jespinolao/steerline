@@ -1,7 +1,7 @@
 //! Ningún texto para el usuario queda escrito en el código del complemento:
 //! todos están en los catálogos. La prueba lee cada archivo de `src`, sin sus
 //! pruebas, y busca literales que parezcan prosa en castellano, francés,
-//! alemán, italiano, chino, japonés o coreano.
+//! alemán, italiano, portugués, chino, japonés o coreano.
 
 use std::path::Path;
 
@@ -183,14 +183,15 @@ fn context(source: &str, at: usize, body: &str) -> (usize, String, String) {
 }
 
 /// Las letras y los signos que solo usa la prosa de los idiomas de
-/// Steerline: los del castellano, del francés, del alemán y del italiano.
-const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”ìòÌÒ";
+/// Steerline: los del castellano, del francés, del alemán, del italiano y
+/// del portugués.
+const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”ìòÌÒãõÃÕ";
 
 /// Si `text` parece prosa para el usuario: letras con tilde, eñe o signos
-/// del castellano, el francés, el alemán o el italiano, cualquier letra o
-/// signo del chino, el japonés o el coreano, dos palabras seguidas con
-/// minúsculas, o una sola palabra con mayúscula inicial. Las marcas `{…}` de
-/// `format!` no cuentan, ni un texto que es marcado SVG.
+/// del castellano, el francés, el alemán, el italiano o el portugués,
+/// cualquier letra o signo del chino, el japonés o el coreano, dos palabras
+/// seguidas con minúsculas, o una sola palabra con mayúscula inicial. Las
+/// marcas `{…}` de `format!` no cuentan, ni un texto que es marcado SVG.
 fn is_prose(text: &str) -> bool {
     let mut plain = String::new();
     let mut depth = 0;
@@ -283,6 +284,10 @@ fn the_detector_tells_prose_from_keys() {
         "così",
         "però",
         "COSÌ",
+        // Y en portugués, también con solo una «ã» o una «õ».
+        "não",
+        "põe",
+        "NÃO",
         // Y en chino, en japonés y en coreano, con o sin la marca de un
         // valor.
         "车辆",
