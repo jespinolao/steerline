@@ -150,8 +150,9 @@ fn the_king_pins_are_where_the_figures_put_them() {
 /// (vehicle, RED, «mín» inner radius, «máx» outer radius), in metres, as each
 /// figure prints them (Figuras 46 to 60, pp. 186 to 200), to two decimals
 /// where Tabela 25 rounds them to one. The RED is the table's where a figure
-/// hides it or prints it unreadable (CA, CG, BT9). Only the VP, the CO and the
-/// O print the outer path of the front overhang.
+/// does not print it (VP, CO, O), hides it (BT9) or prints it unreadable (CA,
+/// CG). Only the VP, the CO and the O print the outer path of the front
+/// overhang.
 const FIGURES: [(&str, f64, f64, Option<f64>); 9] = [
     ("br-dnit-vp", 6.40, 4.70, Some(7.90)),
     ("br-dnit-co", 11.50, 8.70, Some(13.40)),
@@ -204,8 +205,10 @@ fn the_centre_of_the_front_axle_does_not_turn_inside_the_red() {
 const SLACK: f64 = 0.03;
 
 /// The semi-trailers of the CA and the CG open their rear wheels just enough
-/// for the model's inner path to pass through the figure's or inside it
-/// (each vehicle's file says by how much), as on the AASHTO tractors: never
+/// for the model's inner path to pass through the figure's or inside it,
+/// with the method of the AASHTO tractors: 213 and 114 mm per side, where no
+/// other rear wheel of the library opens more than 60 mm, accepted by the
+/// maintainer (2026-12-09; each vehicle's file gives the calculation). Never
 /// outside it, and at most this far inside, in metres, so that a change
 /// shows.
 const INNER_FIT: f64 = 0.003;
@@ -215,8 +218,9 @@ const INNER_FIT: f64 = 0.003;
 /// would put that wheel inside it (each vehicle's file gives the numbers):
 /// how far outside the figure's, in metres, the model's inner path may pass.
 /// Opening the rear wheels to reach it would put them 0,52 to 1,51 m beyond
-/// the body side. The radius of the wheel governs (each file says why), and
-/// the difference stays in sight here.
+/// the body side. The radius of the wheel governs, by the maintainer's
+/// decision (2026-12-09), an exception AGENTS.md declares («The DNIT's
+/// figures»), and the difference stays in sight here.
 const INNER_UNREACHED: [(&str, f64); 5] = [
     ("br-dnit-o", 0.70),
     ("br-dnit-or", 0.53),

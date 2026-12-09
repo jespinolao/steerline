@@ -3213,7 +3213,7 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// @@CUTS@@ veces en los 41 vehículos con cascos de regiones. El tope deja
+    /// 216 veces en los 41 vehículos con cascos de regiones. El tope deja
     /// lugar para fichas nuevas, no para que corra en cada celda (hay miles).
     #[test]
     fn exact_cuts_stay_few() {
