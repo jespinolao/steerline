@@ -51,6 +51,7 @@ ribbon =
         Fahrzeug
         wechseln
     .uncouple = Abkuppeln
+    .couple = Ankuppeln
     .sheet = Datenblatt
     .simulate = Simulieren
     .profile = Profil
@@ -79,7 +80,8 @@ help =
     .edit = Ändert die Klicks einer Schleppkurve.
     .remove-segment = Entfernt den letzten Abschnitt einer gezeichneten Schleppkurve.
     .change-vehicle = Erstellt eine Schleppkurve mit diesem oder einem Bibliotheksfahrzeug neu.
-    .uncouple = Erstellt eine Schleppkurve mit Anhänger nur mit dem Zugfahrzeug neu.
+    .uncouple = Stellt den Anhänger an einem Punkt ab; nur das Zugfahrzeug fährt weiter.
+    .couple = Kuppelt den Anhänger einer abgekuppelten Schleppkurve wieder an.
     .free = Standardmodus: Das Fahrzeug folgt dem Cursor.
     .straight = Beim Fahren behält jeder Punkt die aktuelle Richtung bei.
     .arc = Bogen mit festem Radius; der Punkt legt seinen Winkel fest.
@@ -553,6 +555,7 @@ edit =
     .reverse-not-simulated = Rückwärtsfahrt wird nicht simuliert.
     .missing-height = Einem Teilfahrzeug fehlt die Höhe: Es wird nicht in 3D gezeichnet.
     .no-trailer = Das Fahrzeug hat keinen Anhänger.
+    .not-uncoupled = Die Schleppkurve ist nicht abgekuppelt.
     .invalid-vehicle = Das Fahrzeug „{ $vehicle }“ ist ungültig ({ $reason }).
     .invalid-vehicle-of-path = Das Fahrzeug „{ $vehicle }“ der Schleppkurve { $path } ist ungültig ({ $reason }).
     .segment-too-long-in-path = Schleppkurve { $path }: Der Abschnitt bis Punkt { $point } ist { $travel } m lang; das Maximum ist 2 km.
@@ -585,7 +588,9 @@ edit =
     .no-segment-left = Mit dem Punkt dort bleibt kein Abschnitt übrig.
     .no-segment-with-vehicle = Mit { $vehicle } hat die Schleppkurve { $path } keinen Abschnitt.
     .pick-path-to-redo-with = Wählen Sie die Schleppkurve, die mit { $vehicle } ({ $id }) neu erstellt werden soll:
-    .pick-path-to-uncouple = Wählen Sie die Schleppkurve, die ohne Anhänger neu erstellt werden soll:
+    .pick-path-to-uncouple = Wählen Sie die abzukuppelnde Schleppkurve:
+    .pick-uncoupling-point = Wählen Sie den Abkuppelpunkt:
+    .pick-path-to-couple = Wählen Sie die anzukuppelnde Schleppkurve:
     .pick-path-to-delete = Wählen Sie die zu löschende Schleppkurve:
     .single-segment = Die Schleppkurve { $path } hat nur einen Abschnitt.
     .sheet-point = Punkt des Datenblatts:
@@ -789,6 +794,9 @@ store =
     .format-13 = Frei-Klicks ohne Ziehen und Ziehbewegungen, die dem Cursor folgen, erfordern Format 13 oder neuer
     .format-14 = die Vorderradlenkung mit Rahmenknickung erfordert Format 14 oder neuer
     .format-15 = der Grundriss aus Rechtecken eines Teilfahrzeugs erfordert Format 15 oder neuer
+    .format-20 = der Abkuppelpunkt erfordert Format 20 oder neuer
+    .bad-uncoupling = sie kuppelt bei Punkt { $point } ab, ihr letzter Klick ist aber Klick { $last }
+    .uncoupled-rigid = sie kuppelt ein Fahrzeug ohne Anhänger ab
     .bad-profile = ihr Geschwindigkeitsprofil ist ungültig: { $why }
 
 ## STLN CUSTOM: das Dialogfeld „Fahrzeug erstellen“

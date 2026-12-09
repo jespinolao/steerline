@@ -134,6 +134,11 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
                             text(tr!("ribbon", "uncouple")),
                             icon!("desenganchar"),
                         ),
+                        (
+                            "STLN COUPLE",
+                            text(tr!("ribbon", "couple")),
+                            icon!("enganchar"),
+                        ),
                         // El que destruye, al final. borrar.svg deriva del ícono
                         // de borrar de Open CAD Studio (GPL-3.0), modificado en
                         // 2026.
@@ -438,11 +443,11 @@ mod tests {
         }
     }
 
-    /// Editar, Quitar tramo, Desenganchar y Borrar van en un solo menú,
-    /// como Continuar: su id no es un comando y la cara corre el último ítem
-    /// elegido (al empezar, Editar). Borrar, el que destruye, va al final.
+    /// Editar, Quitar tramo, Desenganchar, Enganchar y Borrar van en un solo
+    /// menú, como Continuar: su id no es un comando y la cara corre el último
+    /// ítem elegido (al empezar, Editar). Borrar, el que destruye, va al final.
     #[test]
-    fn editar_has_a_menu_with_remove_uncouple_and_delete() {
+    fn editar_has_a_menu_with_remove_uncouple_couple_and_delete() {
         use crate::i18n::{speaking, Language};
         let (label, items, default) = menu(EDIT_MENU);
         assert_eq!(label, FOLLOW_CHOSEN);
@@ -458,6 +463,7 @@ mod tests {
                 ("STLN EDIT", "Editar"),
                 ("STLN REMOVE", "Quitar tramo"),
                 ("STLN UNCOUPLE", "Desenganchar"),
+                ("STLN COUPLE", "Enganchar"),
                 ("STLN DELETE", "Borrar"),
             ]
         );
@@ -469,10 +475,11 @@ mod tests {
                 IconKind::Glyph(glyph) => panic!("Glifo de texto en vez de ícono: {glyph}"),
             })
             .collect();
-        let want: [&[u8]; 4] = [
+        let want: [&[u8]; 5] = [
             include_bytes!("../icons/editar.svg"),
             include_bytes!("../icons/quitar.svg"),
             include_bytes!("../icons/desenganchar.svg"),
+            include_bytes!("../icons/enganchar.svg"),
             include_bytes!("../icons/borrar.svg"),
         ];
         assert_eq!(icons, want);
@@ -504,7 +511,10 @@ mod tests {
             .unwrap();
         assert_eq!(label, FOLLOW_CHOSEN);
         let labels: Vec<_> = items.iter().map(|(_, l, _)| *l).collect();
-        assert_eq!(labels, ["Edit", "Remove segment", "Uncouple", "Delete"]);
+        assert_eq!(
+            labels,
+            ["Edit", "Remove segment", "Uncouple", "Couple", "Delete"]
+        );
     }
 
     /// La cara del menú Editar corre el último ítem elegido, y la API de la

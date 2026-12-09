@@ -56,6 +56,7 @@ ribbon =
         Cambia
         veicolo
     .uncouple = Sgancia
+    .couple = Aggancia
     .sheet = Scheda tecnica
     .simulate = Simula
     .profile = Profilo
@@ -84,7 +85,8 @@ help =
     .edit = Modifica i clic di una traiettoria.
     .remove-segment = Rimuove l'ultimo tratto di una traiettoria disegnata.
     .change-vehicle = Rifà una traiettoria con quel veicolo o con uno della libreria.
-    .uncouple = Rifà la traiettoria di un veicolo articolato con il solo elemento anteriore.
+    .uncouple = Lascia il rimorchio in un punto e prosegue con il solo elemento anteriore.
+    .couple = Riaggancia il rimorchio di una traiettoria sganciata.
     .free = Modalità predefinita: il veicolo segue il cursore.
     .straight = Durante la guida, ogni punto mantiene la direzione attuale.
     .arc = Arco di raggio fisso; il punto ne determina l'angolo.
@@ -555,6 +557,7 @@ edit =
     .reverse-not-simulated = La retromarcia non può essere simulata.
     .missing-height = Manca l'altezza di un elemento: il veicolo non viene disegnato in 3D.
     .no-trailer = Il veicolo non ha rimorchio.
+    .not-uncoupled = La traiettoria non è sganciata.
     .invalid-vehicle = Il veicolo «{ $vehicle }» non è valido ({ $reason }).
     .invalid-vehicle-of-path = Il veicolo «{ $vehicle }» della traiettoria { $path } non è valido ({ $reason }).
     .segment-too-long-in-path = Traiettoria { $path }: il tratto fino al punto { $point } misura { $travel } m; il massimo è 2 km.
@@ -587,7 +590,9 @@ edit =
     .no-segment-left = Con il punto lì non resta nessun tratto.
     .no-segment-with-vehicle = Con { $vehicle } la traiettoria { $path } non ha nessun tratto.
     .pick-path-to-redo-with = Selezionare la traiettoria da rifare con { $vehicle } ({ $id }):
-    .pick-path-to-uncouple = Selezionare la traiettoria da rifare senza rimorchio:
+    .pick-path-to-uncouple = Selezionare la traiettoria da sganciare:
+    .pick-uncoupling-point = Selezionare il punto di sgancio:
+    .pick-path-to-couple = Selezionare la traiettoria da agganciare:
     .pick-path-to-delete = Selezionare la traiettoria da eliminare:
     .single-segment = La traiettoria { $path } ha un solo tratto.
     .sheet-point = Punto della scheda tecnica:
@@ -791,6 +796,9 @@ store =
     .format-13 = i clic in modalità Libera senza trascinamento e i trascinamenti che seguono il cursore richiedono il formato 13 o successivo
     .format-14 = lo sterzo anteriore con articolazione del telaio richiede il formato 14 o successivo
     .format-15 = la pianta a rettangoli di un elemento richiede il formato 15 o successivo
+    .format-20 = il punto di sgancio richiede il formato 20 o successivo
+    .bad-uncoupling = sgancia al punto { $point } ma il suo ultimo clic è il { $last }
+    .uncoupled-rigid = sgancia un veicolo senza rimorchio
     .bad-profile = il suo profilo di velocità non è valido: { $why }
 
 ## STLN CUSTOM: la finestra «Crea veicolo»

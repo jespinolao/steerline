@@ -44,6 +44,7 @@ ribbon =
         Cambiar
         vehículo
     .uncouple = Desenganchar
+    .couple = Enganchar
     .sheet = Ficha
     .simulate = Simular
     .profile = Perfil
@@ -72,7 +73,8 @@ help =
     .edit = Modifica los clics de una trayectoria.
     .remove-segment = Quita el último tramo de una trayectoria dibujada.
     .change-vehicle = Rehace una trayectoria con ese vehículo o con uno de la biblioteca.
-    .uncouple = Rehace una trayectoria articulada solo con el tractor.
+    .uncouple = Deja el remolque en un punto y sigue solo con el tractor.
+    .couple = Vuelve a enganchar el remolque de una trayectoria desenganchada.
     .free = Modo por defecto: el vehículo sigue al cursor.
     .straight = Al conducir, cada punto sigue la dirección actual.
     .arc = Arco de radio fijo; el punto fija su ángulo.
@@ -383,6 +385,7 @@ edit =
     .reverse-not-simulated = No se simula con marcha atrás.
     .missing-height = Falta la altura de una unidad: no se dibuja en 3D.
     .no-trailer = El vehículo no tiene remolque.
+    .not-uncoupled = La trayectoria no está desenganchada.
     .invalid-vehicle = El vehículo «{ $vehicle }» no es válido ({ $reason }).
     .invalid-vehicle-of-path = El vehículo «{ $vehicle }» de la trayectoria { $path } no es válido ({ $reason }).
     .segment-too-long-in-path = Trayectoria { $path }: el tramo hasta el punto { $point } mide { $travel } m: el máximo es 2 km.
@@ -415,7 +418,9 @@ edit =
     .no-segment-left = Con el punto ahí no queda ningún tramo.
     .no-segment-with-vehicle = Con { $vehicle } la trayectoria { $path } no tiene ningún tramo.
     .pick-path-to-redo-with = Elija la trayectoria a rehacer con { $vehicle } ({ $id }):
-    .pick-path-to-uncouple = Elija la trayectoria a rehacer sin remolque:
+    .pick-path-to-uncouple = Elija la trayectoria a desenganchar:
+    .pick-uncoupling-point = Elija el punto donde desenganchar:
+    .pick-path-to-couple = Elija la trayectoria a enganchar:
     .pick-path-to-delete = Elija la trayectoria a borrar:
     .single-segment = La trayectoria { $path } tiene un solo tramo.
     .sheet-point = Punto de la ficha:
@@ -619,6 +624,9 @@ store =
     .format-13 = los clics Libre sin arrastre y los arrastres que siguen al cursor requieren el formato 13 o posterior
     .format-14 = la dirección delantera con articulación del bastidor requiere el formato 14 o posterior
     .format-15 = la planta de rectángulos de una unidad requiere el formato 15 o posterior
+    .format-20 = el punto de desenganche requiere el formato 20 o posterior
+    .bad-uncoupling = desengancha en el punto { $point } y su último clic es el { $last }
+    .uncoupled-rigid = desengancha un vehículo sin remolque
     .bad-profile = su perfil de velocidad no es válido: { $why }
 
 ## STLN CUSTOM: el cuadro «Crear vehículo»

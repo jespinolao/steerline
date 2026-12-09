@@ -46,6 +46,7 @@ ribbon =
         Change
         vehicle
     .uncouple = Uncouple
+    .couple = Couple
     .sheet = Sheet
     .simulate = Simulate
     .profile = Profile
@@ -74,7 +75,8 @@ help =
     .edit = Changes the clicks of a path.
     .remove-segment = Removes the last segment of a drawn path.
     .change-vehicle = Redoes a path with that vehicle or with one from the library.
-    .uncouple = Redoes an articulated path with the tractor only.
+    .uncouple = Leaves the trailer at a point and goes on with the tractor only.
+    .couple = Recouples the trailer of an uncoupled path.
     .free = Default mode: the vehicle follows the cursor.
     .straight = While driving, each point keeps the current heading.
     .arc = Fixed-radius arc; the point sets its angle.
@@ -542,6 +544,7 @@ edit =
     .reverse-not-simulated = Reverse driving is not simulated.
     .missing-height = A unit has no height: it is not drawn in 3D.
     .no-trailer = The vehicle has no trailer.
+    .not-uncoupled = The path is not uncoupled.
     .invalid-vehicle = The vehicle "{ $vehicle }" is not valid ({ $reason }).
     .invalid-vehicle-of-path = The vehicle "{ $vehicle }" of path { $path } is not valid ({ $reason }).
     .segment-too-long-in-path = Path { $path }: the segment to point { $point } is { $travel } m long: the maximum is 2 km.
@@ -574,7 +577,9 @@ edit =
     .no-segment-left = With the point there, no segment is left.
     .no-segment-with-vehicle = With { $vehicle }, path { $path } has no segment.
     .pick-path-to-redo-with = Select the path to redo with { $vehicle } ({ $id }):
-    .pick-path-to-uncouple = Select the path to redo without trailer:
+    .pick-path-to-uncouple = Select the path to uncouple:
+    .pick-uncoupling-point = Select the uncoupling point:
+    .pick-path-to-couple = Select the path to couple:
     .pick-path-to-delete = Select the path to delete:
     .single-segment = Path { $path } has a single segment.
     .sheet-point = Sheet point:
@@ -778,6 +783,9 @@ store =
     .format-13 = Free clicks without a drag and drags that follow the cursor need format 13 or later
     .format-14 = front steering with frame articulation needs format 14 or later
     .format-15 = a unit's body plan of rectangles needs format 15 or later
+    .format-20 = the uncoupling point needs format 20 or later
+    .bad-uncoupling = it uncouples at point { $point } but its last click is { $last }
+    .uncoupled-rigid = it uncouples a vehicle with no trailer
     .bad-profile = its speed profile is not valid: { $why }
 
 ## STLN CUSTOM: the "Create vehicle" dialog

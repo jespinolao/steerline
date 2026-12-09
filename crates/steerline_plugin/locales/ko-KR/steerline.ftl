@@ -54,6 +54,7 @@ ribbon =
         차량
         변경
     .uncouple = 연결 분리
+    .couple = 연결
     .sheet = 제원표
     .simulate = 시뮬레이션
     .profile = 속도 프로파일
@@ -82,7 +83,8 @@ help =
     .edit = 궤적의 클릭 지점을 수정합니다.
     .remove-segment = 그린 궤적의 마지막 구간을 삭제합니다.
     .change-vehicle = 지정한 차량 또는 라이브러리의 차량으로 궤적을 다시 만듭니다.
-    .uncouple = 연결자동차의 궤적을 견인자동차만으로 다시 만듭니다.
+    .uncouple = 트레일러를 한 점에 두고 견인자동차만으로 계속 갑니다.
+    .couple = 연결 분리한 궤적에 트레일러를 다시 연결합니다.
     .free = 기본 모드: 차량이 커서를 따라갑니다.
     .straight = 주행 중 각 점에서 현재 방향을 유지합니다.
     .arc = 반경이 고정된 원호. 점이 각도를 정합니다.
@@ -550,6 +552,7 @@ edit =
     .reverse-not-simulated = 후진은 시뮬레이션하지 않습니다.
     .missing-height = 높이가 없는 유닛이 있습니다: 3D로 그리지 않습니다.
     .no-trailer = 차량에 트레일러가 없습니다.
+    .not-uncoupled = 궤적이 연결 분리되어 있지 않습니다.
     .invalid-vehicle = "{ $vehicle }" 차량이 올바르지 않습니다({ $reason }).
     .invalid-vehicle-of-path = { $path } 궤적의 "{ $vehicle }" 차량이 올바르지 않습니다({ $reason }).
     .segment-too-long-in-path = { $path } 궤적: { $point }번 점까지의 구간 길이는 { $travel } m입니다. 최대는 2 km입니다.
@@ -582,7 +585,9 @@ edit =
     .no-segment-left = 점이 그 위치에 있으면 구간이 남지 않습니다.
     .no-segment-with-vehicle = { $vehicle } 차량으로는 { $path } 궤적에 구간이 없습니다.
     .pick-path-to-redo-with = { $vehicle }({ $id }) 차량으로 다시 만들 궤적 선택:
-    .pick-path-to-uncouple = 트레일러 없이 다시 만들 궤적 선택:
+    .pick-path-to-uncouple = 연결을 분리할 궤적 선택:
+    .pick-uncoupling-point = 연결을 분리할 점 선택:
+    .pick-path-to-couple = 연결할 궤적 선택:
     .pick-path-to-delete = 삭제할 궤적 선택:
     .single-segment = { $path } 궤적에는 구간이 하나뿐입니다.
     .sheet-point = 제원표 삽입점 지정:
@@ -784,6 +789,9 @@ store =
     .format-13 = 드래그 없는 자유 모드 클릭과 커서를 따라가는 드래그에는 형식 13 이상이 필요합니다
     .format-14 = 차체 굴절이 있는 앞바퀴 조향에는 형식 14 이상이 필요합니다
     .format-15 = 직사각형으로 된 유닛 차체 평면에는 형식 15 이상이 필요합니다
+    .format-20 = 연결 분리 점에는 형식 20 이상이 필요합니다
+    .bad-uncoupling = { $point }번 점에서 연결 분리하지만 마지막 클릭은 { $last }번입니다
+    .uncoupled-rigid = 트레일러가 없는 차량을 연결 분리합니다
     .bad-profile = 속도 프로파일이 올바르지 않습니다: { $why }
 
 ## STLN CUSTOM: "차량 만들기" 대화상자

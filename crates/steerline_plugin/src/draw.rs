@@ -489,8 +489,9 @@ pub const MAX_MODEL_MESHES: usize = 200;
 /// Las plantas de `plans` que llevan modelo 3D, y cuántas podrían llevarlo:
 /// las que no son solo de «Siluetas cada X m» (`PositionedPlan::interval`).
 /// Si con `per_pose` mallas cada una pasan de `MAX_MODEL_MESHES`, se toman
-/// las que caben (al menos dos: la primera y la última) repartidas por
-/// igual a lo largo de la lista.
+/// las que caben (al menos la primera, la estacionada en el punto de
+/// desenganche, `PositionedPlan::parked`, y la última) repartidas por igual
+/// a lo largo de la lista, en su orden.
 pub fn model_poses<'a>(
     plans: impl IntoIterator<Item = &'a PositionedPlan>,
     per_pose: usize,
@@ -501,10 +502,25 @@ pub fn model_poses<'a>(
     if n <= fit {
         return (all, n);
     }
-    let picked = (0..fit)
-        .map(|i| all[(i * (n - 1) + (fit - 1) / 2) / (fit - 1)])
+    let mut picked: Vec<usize> = (0..fit)
+        .map(|i| (i * (n - 1) + (fit - 1) / 2) / (fit - 1))
         .collect();
-    (picked, n)
+    // La estacionada siempre lleva su modelo: si no quedó, entre la primera y
+    // la última o en lugar de la elegida interior más cercana (la primera, en
+    // un empate).
+    if let Some(parked) = all
+        .iter()
+        .position(|p| p.parked)
+        .filter(|k| !picked.contains(k))
+    {
+        if fit == 2 {
+            picked.insert(1, parked);
+        } else if let Some(j) = (1..fit - 1).min_by_key(|&j| picked[j].abs_diff(parked)) {
+            picked[j] = parked;
+            picked.sort_unstable();
+        }
+    }
+    (picked.into_iter().map(|k| all[k]).collect(), n)
 }
 
 /// Mallas reales de OCS en las posturas que generaron las plantas: las
@@ -659,6 +675,7 @@ mod tests {
             units: Vec::new(),
             halves: Vec::new(),
             interval: false,
+            parked: false,
             paths: offsets
                 .iter()
                 .map(|&x| PlanPath {
@@ -1018,6 +1035,7 @@ mod tests {
             units: Vec::new(),
             halves: Vec::new(),
             interval: false,
+            parked: false,
             paths: vec![
                 line(true, Role::Body),
                 line(false, Role::Detail),
@@ -1247,6 +1265,7 @@ mod tests {
             units: Vec::new(),
             halves: Vec::new(),
             interval,
+            parked: false,
         };
         let plans: Vec<PositionedPlan> = (0..50).map(|k| at(f64::from(k), k % 2 == 1)).collect();
         // 25 poses that are not interval ones; 10 meshes each: 20 fit.
@@ -1263,5 +1282,29 @@ mod tests {
         // Never fewer than the first and the last.
         let (poses, _) = model_poses(&plans, 1000);
         assert_eq!(poses.iter().map(|p| p.s).collect::<Vec<_>>(), [0.0, 48.0]);
+    }
+
+    #[test]
+    fn model_poses_always_keep_the_parked_plan() {
+        let plans: Vec<PositionedPlan> = (0..50)
+            .map(|k| PositionedPlan {
+                s: f64::from(k),
+                paths: Vec::new(),
+                units: Vec::new(),
+                halves: Vec::new(),
+                interval: k % 2 == 1,
+                parked: k == 14,
+            })
+            .collect();
+        let (poses, all) = model_poses(&plans, 10);
+        let s: Vec<f64> = poses.iter().map(|p| p.s).collect();
+        assert_eq!((s.len(), all), (20, 25));
+        assert!(s.contains(&14.0) && s.windows(2).all(|w| w[0] < w[1]));
+        assert_eq!((s[0], s[19]), (0.0, 48.0));
+        let (poses, _) = model_poses(&plans, 1000);
+        assert_eq!(
+            poses.iter().map(|p| p.s).collect::<Vec<_>>(),
+            [0.0, 14.0, 48.0]
+        );
     }
 }

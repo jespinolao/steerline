@@ -67,6 +67,14 @@ fn without_mark(name: &str) -> Option<&str> {
         .find_map(|mark| name.strip_suffix(mark.as_str()))
 }
 
+/// Si `v` es un vehículo sin remolques (`Vehicle::without_trailers`): su id
+/// termina en `-sin-remolque` y su nombre, en la marca (`names.uncoupled`) de
+/// algún idioma. Un vehículo propio hecho desde uno así lleva ese id, pero su
+/// nombre no termina en la marca: no lo es, como en `localized`.
+pub(crate) fn is_uncoupled(v: &Vehicle) -> bool {
+    v.id.ends_with(UNCOUPLED_ID_SUFFIX) && without_mark(&v.name).is_some()
+}
+
 /// `vehicles` con su nombre en el idioma de Steerline.
 pub fn localize(mut vehicles: Vec<Vehicle>) -> Vec<Vehicle> {
     for vehicle in &mut vehicles {
@@ -293,8 +301,9 @@ mod tests {
 
     /// Una trayectoria guarda el vehículo con el nombre del idioma en que se
     /// eligió. Dibujada de nuevo en otro idioma, un vehículo incluido lleva el
-    /// nombre de ese otro idioma, también sin remolques: elegido así, o
-    /// desenganchado después (`STLN UNCOUPLE`, sobre el guardado).
+    /// nombre de ese otro idioma, también sin remolques: elegido así, o sin
+    /// remolques después (`STLN BRANCH` desde una trayectoria desenganchada, o
+    /// un desenganche de antes del formato 20).
     #[test]
     fn a_saved_vehicle_is_named_in_the_language_it_is_drawn_in() {
         let full = builtin()

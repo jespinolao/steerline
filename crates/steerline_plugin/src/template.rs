@@ -310,15 +310,24 @@ fn labels(
     };
     // Las dos últimas trazas son las del último eje: la rueda trasera
     // interior es la del lado del centro.
-    let rear_inner = sweep.wheels.len().saturating_sub(match t.side {
+    let from_end = match t.side {
         Side::Left => 2,
         Side::Right => 1,
-    });
+    };
     let (mut wheel, mut body, mut inner, mut rear) = (None, None, None, None);
     for (i, f) in frames.iter().enumerate() {
         if f.s < from_s {
             continue;
         }
+        // El último eje es el de las trazas que llegan a este cuadro: después
+        // del punto de desenganche, las de los remolques ya terminaron y es
+        // el del tractor solo.
+        let rear_inner = sweep
+            .wheels
+            .iter()
+            .take_while(|w| w.len() > i)
+            .count()
+            .saturating_sub(from_end);
         let in_arc = f.s <= arc_end;
         for (k, (unit, pose)) in vehicle.units.iter().zip(&f.units).enumerate() {
             for p in unit_outline(unit, pose) {

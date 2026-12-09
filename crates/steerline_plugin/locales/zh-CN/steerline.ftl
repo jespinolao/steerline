@@ -52,6 +52,7 @@ ribbon =
         更换
         车辆
     .uncouple = 脱挂
+    .couple = 挂接
     .sheet = 参数表
     .simulate = 模拟
     .profile = 速度曲线
@@ -80,7 +81,8 @@ help =
     .edit = 修改轨迹的单击点。
     .remove-segment = 删除已绘轨迹的最后一段。
     .change-vehicle = 用指定的车辆或车辆库中的车辆重做轨迹。
-    .uncouple = 仅用牵引车重做铰接车辆的轨迹。
+    .uncouple = 在某点留下挂车，仅用牵引车继续行驶。
+    .couple = 将脱挂轨迹的挂车重新挂接。
     .free = 默认模式：车辆跟随光标。
     .straight = 驾驶时，每个点保持当前方向。
     .arc = 固定半径的圆弧；点确定其角度。
@@ -545,6 +547,7 @@ edit =
     .reverse-not-simulated = 倒车不进行模拟。
     .missing-height = 有一个单元没有高度：不绘制三维车辆。
     .no-trailer = 该车辆没有挂车。
+    .not-uncoupled = 该轨迹未脱挂。
     .invalid-vehicle = 车辆“{ $vehicle }”无效（{ $reason }）。
     .invalid-vehicle-of-path = 轨迹 { $path } 的车辆“{ $vehicle }”无效（{ $reason }）。
     .segment-too-long-in-path = 轨迹 { $path }：到点 { $point } 的轨迹段长 { $travel } m，最大为 2 km。
@@ -577,7 +580,9 @@ edit =
     .no-segment-left = 点在该位置时，不剩任何轨迹段。
     .no-segment-with-vehicle = 使用 { $vehicle } 时，轨迹 { $path } 没有轨迹段。
     .pick-path-to-redo-with = 选择要用 { $vehicle }（{ $id }）重做的轨迹：
-    .pick-path-to-uncouple = 选择要不带挂车重做的轨迹：
+    .pick-path-to-uncouple = 选择要脱挂的轨迹：
+    .pick-uncoupling-point = 选择脱挂点：
+    .pick-path-to-couple = 选择要挂接的轨迹：
     .pick-path-to-delete = 选择要删除的轨迹：
     .single-segment = 轨迹 { $path } 只有一个轨迹段。
     .sheet-point = 指定参数表插入点：
@@ -779,6 +784,9 @@ store =
     .format-13 = 自由模式下不带拖动的单击，以及跟随光标的拖动，需要格式 13 或更高版本
     .format-14 = 带车架铰接的前轮转向需要格式 14 或更高版本
     .format-15 = 由矩形组成的单元车身平面需要格式 15 或更高版本
+    .format-20 = 脱挂点需要格式 20 或更高版本
+    .bad-uncoupling = 在点 { $point } 脱挂，但最后一次单击是第 { $last } 次
+    .uncoupled-rigid = 对没有挂车的车辆脱挂
     .bad-profile = 其速度曲线无效：{ $why }
 
 ## STLN CUSTOM：“创建车辆”对话框

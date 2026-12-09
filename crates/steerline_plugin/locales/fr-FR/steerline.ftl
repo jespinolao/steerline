@@ -50,6 +50,7 @@ ribbon =
         Changer de
         véhicule
     .uncouple = Dételer
+    .couple = Atteler
     .sheet = Fiche
     .simulate = Simuler
     .profile = Profil
@@ -78,7 +79,8 @@ help =
     .edit = Modifie les clics d'une trajectoire.
     .remove-segment = Retire le dernier tronçon d'une trajectoire dessinée.
     .change-vehicle = Refait une trajectoire avec ce véhicule ou un de la bibliothèque.
-    .uncouple = Refait une trajectoire articulée avec le seul tracteur.
+    .uncouple = Laisse la remorque en un point et continue avec le seul tracteur.
+    .couple = Réattelle la remorque d'une trajectoire dételée.
     .free = Mode par défaut : le véhicule suit le curseur.
     .straight = En conduisant, chaque point garde la direction actuelle.
     .arc = Arc de rayon fixe ; le point fixe son angle.
@@ -552,6 +554,7 @@ edit =
     .reverse-not-simulated = La marche arrière n'est pas simulée.
     .missing-height = Un élément n'a pas de hauteur : il n'est pas dessiné en 3D.
     .no-trailer = Le véhicule n'a pas de remorque.
+    .not-uncoupled = La trajectoire n'est pas dételée.
     .invalid-vehicle = Le véhicule « { $vehicle } » n'est pas valide ({ $reason }).
     .invalid-vehicle-of-path = Le véhicule « { $vehicle } » de la trajectoire { $path } n'est pas valide ({ $reason }).
     .segment-too-long-in-path = Trajectoire { $path } : le tronçon jusqu'au point { $point } mesure { $travel } m ; le maximum est de 2 km.
@@ -584,7 +587,9 @@ edit =
     .no-segment-left = Avec le point à cet endroit, il ne reste aucun tronçon.
     .no-segment-with-vehicle = Avec { $vehicle }, la trajectoire { $path } n'a aucun tronçon.
     .pick-path-to-redo-with = Sélectionnez la trajectoire à refaire avec { $vehicle } ({ $id }) :
-    .pick-path-to-uncouple = Sélectionnez la trajectoire à refaire sans remorque :
+    .pick-path-to-uncouple = Sélectionnez la trajectoire à dételer :
+    .pick-uncoupling-point = Sélectionnez le point de dételage :
+    .pick-path-to-couple = Sélectionnez la trajectoire à atteler :
     .pick-path-to-delete = Sélectionnez la trajectoire à supprimer :
     .single-segment = La trajectoire { $path } n'a qu'un seul tronçon.
     .sheet-point = Point de la fiche :
@@ -788,6 +793,9 @@ store =
     .format-13 = les clics Libre sans glissement et les glissements qui suivent le curseur nécessitent le format 13 ou ultérieur
     .format-14 = la direction avant avec articulation du châssis nécessite le format 14 ou ultérieur
     .format-15 = le plan en rectangles d'un élément nécessite le format 15 ou ultérieur
+    .format-20 = le point de dételage nécessite le format 20 ou ultérieur
+    .bad-uncoupling = elle dételle au point { $point } mais son dernier clic est le { $last }
+    .uncoupled-rigid = elle dételle un véhicule sans remorque
     .bad-profile = son profil de vitesse n'est pas valide : { $why }
 
 ## STLN CUSTOM : la boîte « Créer un véhicule »

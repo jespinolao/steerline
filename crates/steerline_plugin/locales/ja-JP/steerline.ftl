@@ -52,6 +52,7 @@ ribbon =
         車両を
         変更
     .uncouple = 連結解除
+    .couple = 連結
     .sheet = 諸元表
     .simulate = シミュレーション
     .profile = 速度プロファイル
@@ -80,7 +81,8 @@ help =
     .edit = 軌跡のクリック点を変更します。
     .remove-segment = 描画済みの軌跡の最後の区間を削除します。
     .change-vehicle = 指定した車両またはライブラリの車両で軌跡を作り直します。
-    .uncouple = 連結車の軌跡をけん引自動車だけで作り直します。
+    .uncouple = トレーラを一点に残し、けん引自動車だけで進みます。
+    .couple = 連結解除した軌跡にトレーラを再び連結します。
     .free = 既定のモード: 車両がカーソルに追従します。
     .straight = 走行中、各点で現在の方向を保ちます。
     .arc = 半径一定の円弧。点で角度を決めます。
@@ -548,6 +550,7 @@ edit =
     .reverse-not-simulated = 後退を含む軌跡はシミュレーションできません。
     .missing-height = 高さのないユニットがあります: 3D では描画しません。
     .no-trailer = この車両にはトレーラがありません。
+    .not-uncoupled = この軌跡は連結解除されていません。
     .invalid-vehicle = 車両「{ $vehicle }」は無効です ({ $reason })。
     .invalid-vehicle-of-path = 軌跡 { $path } の車両「{ $vehicle }」は無効です ({ $reason })。
     .segment-too-long-in-path = 軌跡 { $path }: 点 { $point } までの区間の長さは { $travel } m です。最大は 2 km です。
@@ -580,7 +583,9 @@ edit =
     .no-segment-left = その位置に点を置くと、区間が残りません。
     .no-segment-with-vehicle = { $vehicle } では、軌跡 { $path } に区間がありません。
     .pick-path-to-redo-with = { $vehicle } ({ $id }) で作り直す軌跡を選択:
-    .pick-path-to-uncouple = トレーラなしで作り直す軌跡を選択:
+    .pick-path-to-uncouple = 連結を解除する軌跡を選択:
+    .pick-uncoupling-point = 連結を解除する点を選択:
+    .pick-path-to-couple = 連結する軌跡を選択:
     .pick-path-to-delete = 削除する軌跡を選択:
     .single-segment = 軌跡 { $path } には区間が 1 つしかありません。
     .sheet-point = 諸元表の挿入点を指定:
@@ -782,6 +787,9 @@ store =
     .format-13 = ドラッグなしのフリーのクリックと、カーソルに追従するドラッグには形式 13 以降が必要です
     .format-14 = 車体屈折を伴う前輪かじ取には形式 14 以降が必要です
     .format-15 = 長方形で構成したユニットの車体平面形には形式 15 以降が必要です
+    .format-20 = 連結解除の点には形式 20 以降が必要です
+    .bad-uncoupling = 点 { $point } で連結解除しますが、最後のクリックは { $last } 番目です
+    .uncoupled-rigid = トレーラのない車両を連結解除しています
     .bad-profile = 速度プロファイルが無効です: { $why }
 
 ## STLN CUSTOM: 「車両の作成」ダイアログ
