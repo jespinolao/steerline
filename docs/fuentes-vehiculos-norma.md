@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT y DNIT)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT y RTS 18)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -673,6 +673,79 @@ L y radios del giro de 180°, en metros. L va del eje delantero al eje trasero, 
 ### Lo que no se agregó
 
 - **El SR y el RE de los manuales anteriores:** el semirremolque SR del IPR 706 (1999; Quadro 5.2.4.1, p. 47, y Figura 5.2.4.4, p. 50) y del IPR 718 (2005; Tabela 6, p. 80, y Figura 14, p. 83), que el IPR 740 reemplaza por sus combinaciones (p. 270), y el RE, con remolque, del IPR 718 (Tabela 6, p. 80, y Figura 15, p. 84). Quedan pendientes: ninguno da el RED, el pivote del SR no está acotado y sus cotas suman 16,70 m, no los 16,8 de su largo, y la figura del RE dibuja un tractor de dos ejes, no el «caminhão trator trucado» que describe el texto (p. 79).
+
+## Vehículos de diseño de Nueva Zelanda (RTS 18)
+
+Recopilado el 2026-12-21. Fuente: Land Transport New Zealand, *New Zealand on-road tracking curves for heavy motor vehicles*, serie *Road and traffic guidelines*, RTS 18, agosto de 2007 (ISSN 1170-5337, ISBN 978-0-478-30910-2, en la portada). Tiene dos partes (p. 4): una guía de 20 páginas y 17 láminas a 1:250, *2007 on-road tracking curves*:
+- pp. 6 a 10, «The design vehicles»: una figura acotada en milímetros de cada uno de sus cuatro vehículos de diseño, todos de 2500 mm de ancho, con una vista lateral y una foto que sirven para identificarlos (p. 6). Las láminas repiten las mismas cotas en su recuadro «DESIGN VEHICLE DIMENSIONS (mm)»;
+- p. 9: las curvas del semirremolque se trazaron con 9,4 m del pivote al eje trasero equivalente, 0,9 m más que el máximo legal de entonces (8,5 m, nota 2), con el voladizo trasero «teórico» reducido en lo mismo, y esos 9,4 m solo valen marchando hacia adelante;
+- p. 13: las curvas son de baja velocidad (bajo 20 km/h la velocidad no suele contar, nota 4), y la parte más adelantada de la carrocería guía el giro, con las ruedas directrices girando lo necesario;
+- p. 14: las curvas siguen las partes más exteriores de la carrocería y no traen holgura: pide sumar al menos 0,5 m a cada lado;
+- p. 15, Table 1: los radios de las láminas, de 10 a 25 m en el camión rígido mediano y de 12,5 a 25 m en los otros tres. Todo vehículo debe poder girar con 12,5 m de radio, como exige la ley, y solo el camión mediano tiene una lámina más cerrada;
+- las láminas 1 a 17: los giros de 30°, 60°, 90°, 120°, 150° y 180° de un vehículo a uno de esos radios, con una flecha del centro del giro a la envolvente exterior, rotulada con el radio, y un recuadro que dice que la envolvente es el extremo de la carrocería, no la trayectoria de ninguna rueda. No dan velocidad, ángulo ni tope de dirección, tiempo de tope a tope, alturas, vías ni neumáticos.
+
+Se agregan los cuatro, con «(RTS 18)» en su nombre. La guía reemplaza un documento parecido de octubre de 1995 (p. 4), y sus vehículos responden a la *Land Transport Rule: Vehicle Dimensions and Mass 2002*, Rule 41001 (p. 5): su semirremolque, de 18 m según el texto (pp. 8 y 12) y de 17,90 m según la figura y sus láminas, es anterior a los 19 m que la regla de 2016, vigente desde el 1 de febrero de 2017 (cl. 1.2(1), p. 1), admite para un tracto con semirremolque (*Land Transport Rule: Vehicle Dimensions and Mass 2016*, Rule 41001/2016, Schedule 2, p. 85). Para las combinaciones sin curva propia, la guía remite a las de sus vehículos (pp. 11 y 12): el bus urbano de dos ejes, de unos 11,3 m, usa la del camión rígido grande; el camión con remolque y los trenes A y B, la del semirremolque, y los rígidos de más de 11,5 m, la del bus de turismo.
+
+| Id | Vehículo (figura) | Láminas | Ancho | Largo | Vol. del. | Entre ejes | Vol. tras. | Radios de sus láminas |
+|---|---|---|---|---|---|---|---|---|
+| `nz-rts18-camion-mediano` | Medium rigid truck (p. 6) | 1 a 5 | 2,50 | 8,00 | 1,25 | 5,00 | 1,75 | 10; 12,5; 15; 20 y 25 |
+| `nz-rts18-camion-grande` | Large rigid truck (p. 7) | 6 a 9 | 2,50 | 11,50 | 1,30 | 6,40 + 1,40; 7,10 al centro del tándem | 2,40 | 12,5; 15; 20 y 25 |
+| `nz-rts18-semirremolque` | Semi-trailer (p. 8) | 10 a 13 | 2,50 | 17,90 | 1,40 | tracto 3,70 + 1,40, pivote 0,30 detrás del primer eje motriz; semirremolque de 14,11, «8500*» del pivote al grupo, de cuatro ejes a 1,30 | 0,75 | 12,5; 15; 20 y 25 |
+| `nz-rts18-bus-turismo` | Tour coach (p. 10) | 14 a 17 | 2,50 | 12,60 | 2,35 | 6,25 + 1,35; 6,70 a un eje equivalente | 2,65 | 12,5; 15; 20 y 25 |
+
+Medidas en metros, de las figuras y de las láminas. «Entre ejes» da las cotas del eje delantero a cada eje trasero y la del eje equivalente que imprime la figura; el voladizo trasero va desde el último eje. La cola del tracto del semirremolque va 0,80 m detrás de su último eje motriz.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la carrocería.** El radio de cada lámina lo recorre la esquina delantera exterior de la carrocería: la envolvente es la de la carrocería, y su arco exterior, en régimen, mide el radio rotulado, de −1,1 % a +1,1 % según la escala que se tome, el largo del vehículo o la barra de la lámina (lectura del dibujo, en las 17); si lo recorriera el centro del frente o la rueda delantera exterior, mediría de un 5 % a un 12 % más. Por decisión del mantenedor (2026-12-21), cada vehículo gira con el menor radio de sus propias láminas, 10 m el camión mediano y 12,5 m los otros tres, con la esquina delantera exterior de su planta sobre él (`BODY_ONLY`): δ = atan(L / (√(R² − (L + a)²) − w / 2)). Las láminas dibujan las plantas con esquinas vivas, así que ρ = 0 es la del propio vehículo de diseño, sin el frente redondeado de un bus real. Es el giro de esa lámina, no un tope: la RTS 18 no da ninguno, un vehículo real puede girar más cerrado (el tracto del semirremolque, a 12,5 m, gira solo 24,1°), y el ángulo menor es el del lado seguro.
+- **Entre ejes: la que barre más hacia adentro.** Las láminas no siguen todas las cotas impresas (lectura del dibujo: un modelo cinemático, con la esquina delantera exterior sobre la envolvente exterior dibujada, ajustado a la envolvente interior de cada lámina, y la envolvente interior en régimen en las de 20 y 25 m). Por decisión del mantenedor (2026-12-21), en cada vehículo se toma, de la cota impresa y del ajuste a sus láminas, la que barre más hacia adentro:
+  - el camión mediano, los 5,00 m impresos, que sus láminas confirman (de 4,95 a 5,05 m en régimen);
+  - el camión grande, los 7,10 m impresos al centro del tándem, la regla de la biblioteca: sus láminas se trazaron como si su eje equivalente estuviera a unos 6,65 m (de 6,55 a 6,65 m en régimen), que con 12,5 m de radio barrería 0,389 m menos hacia adentro;
+  - el semirremolque, los 9,4 m del pivote al eje equivalente que fija el texto (p. 9) y que sus láminas confirman (de 9,3 a 9,4 m en régimen), y no el centro de su grupo de cuatro ejes, a 9,80 m del pivote, donde la biblioteca pone el eje de un grupo sin otra cota: con 9,80 m barrería más hacia adentro que sus láminas (en régimen, 0,25 m más con 20 m de radio y 0,18 m más con 25 m), pero la RTS 18 fija su eje en 9,4 m y sus curvas lo siguen. La guía advierte que esos 9,4 m, y el voladizo trasero que les corresponde, solo valen marchando hacia adelante (p. 9): Steerline no los corrige, y en la marcha atrás usa los mismos;
+  - el bus de turismo, unos 7,2 m, el ajuste a sus láminas (de 7,20 a 7,30 m ajustando toda la envolvente interior y de 7,13 a 7,19 m en régimen), y no los 6,70 m impresos, 0,45 m detrás del eje motriz, ni los 6,925 m del centro de sus dos ejes traseros: con 12,5 m de radio barrerían 0,557 y 0,315 m menos hacia adentro. Los 6,70 m coinciden con el eje trasero que la regla neozelandesa de 2016 da a dos ejes de los que uno tiene el doble de neumáticos, a dos tercios del camino del de menos neumáticos al de más (definición «Rear axis» (b)(ii), p. 75): el de arrastre, de ruedas simples, y el motriz, de gemelas, como los dibujan las láminas (lectura nuestra; la RTS 18 no lo dice).
+- **Vías y neumáticos: medidos en el dibujo.** Ninguna figura da vías ni neumáticos. Por decisión del mantenedor (2026-12-21), se toman como valores derivados, medidos en la planta de partida de cada lámina, con el vehículo recto: del centro de la línea del costado a la cara interior de cada rueda, con el ancho impreso de 2500 mm entre las dos líneas de los costados como escala (±0,02 m). En cada eje se toma la mayor lectura de sus láminas, redondeada hacia arriba al centímetro, con la cara exterior de la rueda en el costado, como la dibujan las láminas (vía = 2,50 − neumático). Un par de ruedas gemelas cuenta como un solo neumático ancho por lado, como en la biblioteca; el eje trasero equivalente del bus lleva el par de su eje motriz, el más ancho, y su eje de arrastre, de neumáticos simples (de 0,259 a 0,294 m), se dibuja con él. No mueven ningún ángulo, que sale de la carrocería:
+
+  | Id | Eje | Lecturas | Neumático | Vía |
+  |---|---|---|---|---|
+  | `nz-rts18-camion-mediano` | delantero | 0,266 a 0,285 | 0,29 | 2,210 |
+  | | trasero, gemelas | 0,511 a 0,536 | 0,54 | 1,960 |
+  | `nz-rts18-camion-grande` | delantero | 0,267 a 0,291 | 0,30 | 2,200 |
+  | | tándem, gemelas | 0,514 a 0,536 | 0,54 | 1,960 |
+  | `nz-rts18-semirremolque` | delantero del tracto | 0,274 a 0,300 | 0,30 | 2,200 |
+  | | tándem motriz, gemelas | 0,516 a 0,537 | 0,54 | 1,960 |
+  | | cuatro ejes del semirremolque, gemelas | 0,497 a 0,549 | 0,55 | 1,950 |
+  | `nz-rts18-bus-turismo` | delantero | 0,261 a 0,286 | 0,29 | 2,210 |
+  | | motriz, gemelas | 0,503 a 0,546 | 0,55 | 1,950 |
+
+  En metros; las lecturas, en las láminas de cada vehículo.
+- **Tándems y grupos.** Cada grupo de ejes se trata con un eje equivalente (arriba): en el centro del tándem del camión grande y del tracto, cuyos ejes van a 1,40 m; 1,55 m detrás del primer eje del grupo del semirremolque, de cuatro ejes a 1,30 m, y 0,95 m detrás del eje motriz del bus, cuyo eje de arrastre va 1,35 m detrás de este. La vista lateral, la planta y el modelo 3D dibujan cada eje donde lo acota la figura.
+- **El semirremolque.** El tracto mide 1,40 + 3,70 + 1,40 + 0,80 = 7,30 m, la suma de sus cotas (la planta de las láminas lo dibuja de unos 7,2 m, bajo el semirremolque). El pivote va 0,30 m detrás del primer eje motriz, la cota que termina donde empieza la «8500*»: a 5,40 m del frente, 0,40 m delante del centro del tándem. El frente del semirremolque va 1,61 m delante del pivote, y su primer eje, 7,85 m detrás. La figura imprime «8500*» del pivote al punto medio de los dos primeros ejes del grupo, el máximo legal de entonces, y remite al texto, que da los 9,4 m.
+- **Alturas.** Ninguna figura acota el alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)). Por decisión del mantenedor (2026-12-21), el camión mediano, el grande y el bus toman 4,3 m, el máximo de la *Land Transport Rule: Vehicle Dimensions and Mass 2016* (Schedule 2, p. 86), como los vehículos de proyecto del DNIT y de la SCT toman el de su país; el semirremolque, en sus dos unidades, 4,371 m, el que imprime Auckland Transport para su semirremolque de comprobación de las mismas cotas de largo, aunque de 2,55 m de ancho (*Transport Design Manual – Vehicle Tracking Envelopes*, versión 2, lámina VT0204, p. 13 del PDF). Los altos dibujados quedan por debajo.
+- **Tiempo de tope a tope.** La RTS 18 no da ninguno: toman los 6 s de la norma, como los demás vehículos de diseño (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
+- **Articulación:** la figura del semirremolque no da un tope, así que no se fija.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las láminas.
+- **Dibujos:** el camión mediano toma la forma del camión de 2 ejes de REDEVU, con la baranda lateral 0,27 m antes de su rueda trasera, como en REDEVU; el grande, la del SU-12 de AASHTO, con la baranda 0,18 m antes de su tándem y la caja del paso de rueda centrada sobre su eje delantero, como en el SU-12; el semirremolque, el tracto y el semirremolque del vehículo articulado de la Norma 3.1-IC, con los estanques y la caja de baterías del tracto 0,11 m antes de su tándem, como en el tracto del BT7 del DNIT; el bus de turismo, la del autobús rígido de 3 ejes de la Norma 3.1-IC. Cambian los colores.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en el radio de su lámina, con hasta 1 mm por fuera (`BODY_ONLY`).
+- `crates/steerline_engine/tests/rts18.rs` comprueba el nombre, que termina en «(RTS 18)», la clase, que es su nombre en la guía, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, el pivote y los 9,4 m del semirremolque, y que cada uno gire con el ángulo del menor radio de sus láminas, redondeado hacia abajo.
+- `crates/steerline_engine/tests/lock_to_lock.rs` comprueba que toman los 6 s de la norma.
+
+| Id | L | R | Ángulo | Eje trasero | Costado interior | Eje delantero |
+|---|---|---|---|---|---|---|
+| `nz-rts18-camion-mediano` | 5,00 | 10,0 | 37,330° | 6,556 | 5,306 | 8,245 |
+| `nz-rts18-camion-grande` | 7,10 | 12,5 | 41,565° | 8,007 | 6,757 | 10,701 |
+| `nz-rts18-semirremolque` | 4,40 | 12,5 | 24,129° | 9,823 | 8,573 | 10,763 |
+| `nz-rts18-bus-turismo` | 7,20 | 12,5 | 46,573° | 6,815 | 5,565 | 9,914 |
+
+L va del eje delantero al eje trasero equivalente (en el semirremolque, el del tracto). Radios del giro a tope, en régimen, en metros: del eje trasero equivalente, del costado interior de la unidad delantera (en el semirremolque, el del tracto; el semirremolque pasa más adentro) y del centro del eje delantero. Los ángulos van redondeados hacia abajo.
+
+### Lo que no se agregó
+
+- **Las combinaciones que la guía solo nombra** (pp. 11 y 12): el tren B de 20 m, el camión con remolque de 19 a 20 m, el tren A y el bus urbano de dos ejes de unos 11,3 m. No tienen figura ni láminas: la guía los remite a las curvas de sus vehículos.
+- **El coche de turismo de 13,5 m con eje trasero direccional,** que una exención admitió (p. 10, nota 3): sin figura ni lámina.
+- **Los vehículos de la guía de octubre de 1995,** que la RTS 18 reemplaza (p. 4): no se leyó.
 
 ## Fricción lateral
 

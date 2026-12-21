@@ -1655,6 +1655,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "dg2018-b4-1"
             | "br-dnit-o"
             | "br-dnit-or"
+            | "nz-rts18-bus-turismo"
     );
     let nose = if is_rosa {
         0.74

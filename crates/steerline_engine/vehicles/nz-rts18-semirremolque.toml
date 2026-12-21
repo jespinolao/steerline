@@ -1,0 +1,85 @@
+# Tracto con semirremolque 17,90 m (RTS 18): el «Semi-trailer», vehículo de
+# diseño de Land Transport New Zealand, New Zealand on-road tracking curves for
+# heavy motor vehicles (RTS 18, agosto de 2007), figura de la p. 8 y láminas 10
+# a 13 de sus curvas de 2007: tracto con un eje delantero y un tándem motriz, y
+# semirremolque de cuatro ejes, de 2,5 m de ancho. El texto dice 18 m (pp. 8 y
+# 12); la figura y sus láminas, 17 900 mm. Del pivote al eje trasero
+# equivalente del semirremolque, los 9,4 m del texto (p. 9), con que se
+# trazaron las curvas, y no el centro de su grupo de ejes. Su radio menor,
+# 12,5 m (lámina 10), lo recorre la esquina delantera exterior del tracto. El
+# alto es el que imprime Auckland Transport para su semirremolque de cotas
+# iguales, en las dos unidades.
+id = "nz-rts18-semirremolque"
+name = "Tracto con semirremolque 17,90 m (RTS 18)"
+class = "Semi-trailer"
+# atan(4.4 / (sqrt(12.5² - 5.8²) - 1.25)) = 24.129°
+max_steer = 0.421132069122
+silueta = "semirremolque"
+
+[[units]]
+length = 7.300
+width = 2.500
+height = { metres = 4.371, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0204, aprobada el 14-08-2024)", locator = "lámina VT0204 «AT Check Vehicle - 17.9m - Semi-Trailer», p. 13 del PDF: «Overall Body Height» 4.371m, con «Overall Length» 17.900m, «Overall Width» 2.550m y las cotas «1.4m», «3.7m», «1.4m», «5.4m», «14.11m», «7.85m», «1.3m», «1.3m», «1.3m» y «0.75m»", derived = "La RTS 18 no da el alto de sus vehículos de diseño: su figura (p. 8) y sus láminas solo los dibujan, para identificarlos. Se toma el que imprime Auckland Transport para su semirremolque de comprobación de las mismas cotas de largo (el tracto de 1,4 + 3,7 + 1,4 m, el pivote a 5,4 m del frente y el semirremolque de 14,11 m, con 7,85 m del pivote al primero de sus cuatro ejes, a 1,3 m, y 0,75 m de cola), aunque de 2,55 m de ancho: 4,371 m, más que el máximo legal de Nueva Zelanda, 4,3 m (Land Transport Rule: Vehicle Dimensions and Mass 2016, Schedule 2), del lado seguro. Se aplica también al tracto, como en los demás tractos de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto." }
+front_overhang = 1.400
+rear_overhang = 1.500
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.400
+
+[units.steer_axle]
+position = 1.400
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.800
+track = 1.960
+tyre_width = 0.54
+
+[[units]]
+length = 14.110
+width = 2.500
+height = { metres = 4.371, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0204, aprobada el 14-08-2024)", locator = "lámina VT0204 «AT Check Vehicle - 17.9m - Semi-Trailer», p. 13 del PDF: «Overall Body Height» 4.371m, con «Overall Length» 17.900m, «Overall Width» 2.550m y el semirremolque de «14.11m»", derived = "El alto que imprime Auckland Transport para su semirremolque de comprobación de las mismas cotas de largo, 4,371 m, más que el máximo legal de Nueva Zelanda, 4,3 m, aplicado a la caja del semirremolque." }
+front_overhang = 1.610
+rear_overhang = 3.100
+corner_chamfer = 0.0
+towed_from_hitch = 9.400
+
+[units.rear_axle]
+position = 11.010
+track = 1.950
+tyre_width = 0.55
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "«Semi-trailer», p. 8: figura acotada con «17900» de largo, «14110» (el semirremolque), «1400» (del frente al eje delantero del tracto), «3700» (al primer eje motriz), «1400» (entre los ejes motrices), «800» (del último eje motriz a la cola del tracto), «300» (del primer eje motriz al pivote), «8500*» (del pivote al grupo del semirremolque), «1300», «1300», «1300» (entre sus cuatro ejes) y «750» (del último a la cola), con «* Refer to text», y «All dimensions are in millimetres. Vehicle width is 2500 mm.»; las mismas cotas en el recuadro «DESIGN VEHICLE DIMENSIONS (mm)» de las láminas 10 a 13 de sus curvas, «2007 on-road tracking curves», con «VEHICLE WIDTH 2500»; pp. 8 y 12: «18 metres in length»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle"]
+derived = "Se toman las cotas de la figura y de sus láminas, 17 900 mm de largo, y no los 18 m del texto. Tracto: un eje delantero y un tándem motriz de 1,40 m entre ejes; largo 1,40 + 3,70 + 1,40 + 0,80 = 7,30 m (la planta de las láminas lo dibuja de unos 7,2 m, bajo el semirremolque: se toma la suma de sus cotas, la mayor). El tándem se trata con un eje equivalente en su centro, como en la biblioteca: 3,70 + 0,70 = 4,40 m del eje delantero, y voladizo trasero desde él, 0,70 + 0,80 = 1,500 m. El pivote va 0,30 m detrás del primer eje motriz (la cota «300», que termina donde empieza la «8500*»), a 1,40 + 3,70 + 0,30 = 5,40 m del frente: 0,40 m delante del centro del tándem (desplazamiento −0,40). Semirremolque: su frente queda a 17,90 − 14,11 = 3,79 m del frente del tracto, 5,40 − 3,79 = 1,61 m delante del pivote; sus cuatro ejes, a 1,30 m, el último a 0,75 m de la cola, empiezan a 17,90 − 5,40 − 0,75 − 3 × 1,30 = 7,85 m del pivote. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 5,40 + 7,85 + 3 × 1,30 + 0,75 = 17,90 m"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "p. 9: «the distance between the trailer's rear axis and kingpin has been increased to 9.4 metres for the preparation of the tracking curves, which is 0.9 metre longer than the maximum legal length. A corresponding reduction has been made in the vehicle's theoretical rear overhang.»; «the 9.4 metre distance is only appropriate when the vehicle is travelling in a forward direction»; nota 2: la Rule 41001 fija 8,5 m del pivote al eje trasero del semirremolque; figura de la p. 8: «8500*», «* Refer to text»"
+variant = "Standard"
+fields = ["towed_from_hitch", "rear_overhang"]
+derived = "La figura imprime «8500*» desde el pivote hasta el punto medio de los dos primeros ejes del grupo (7,85 + 0,65 = 8,50 m, lectura del dibujo y cálculo propio): el máximo legal de entonces, con una nota que remite al texto. El texto dice que las curvas se prepararon con 9,4 m del pivote al eje trasero equivalente, 0,9 m más que ese máximo, para representar mejor el comportamiento del grupo de cuatro ejes, con el voladizo trasero «teórico» reducido en lo mismo, y que esos 9,4 m solo valen marchando hacia adelante: para una marcha atrás habría que corregirlos (p. 9). Sus láminas lo confirman: en régimen, la envolvente interior de las de 20 y 25 m corresponde a unos 9,3 a 9,4 m (lectura del dibujo). Por decisión del mantenedor (2026-12-21), se toman los 9,4 m: el eje equivalente queda 1,55 m detrás del primer eje del grupo, 0,25 m detrás del segundo, y no en su centro, 7,85 + 1,95 = 9,80 m detrás del pivote, donde la biblioteca lo pone en un grupo de ejes sin otra cota. Con 9,80 m el semirremolque barrería más hacia adentro que sus láminas (en régimen, 0,25 m más con 20 m de radio y 0,18 m más con 25 m), pero la RTS 18 fija su eje en 9,4 m y sus curvas lo siguen. Voladizo trasero desde ese eje: 14,11 − 1,61 − 9,40 = 3,100 m (con 8,50 m serían 4,00 m). La vista lateral, la planta y el modelo 3D dibujan los cuatro ejes donde los acota la figura"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "láminas 10 a 13 de «2007 on-road tracking curves» (SEMI-TRAILER, a 1:250): la planta del tracto y del semirremolque, rectos en su partida, con sus ruedas dibujadas como rectángulos grises que llegan al costado de cada unidad; la RTS 18 no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo: la RTS 18 no da vías ni neumáticos. Medidos en la planta de partida de las láminas 10 a 13, con el conjunto recto, del centro de la línea del costado a la cara interior de cada rueda, con el ancho impreso de 2500 mm entre las líneas de los dos costados como escala: el neumático delantero del tracto, de 0,274 a 0,300 m; los pares de gemelas del tándem motriz, de 0,516 a 0,537 m, y los de los cuatro ejes del semirremolque, de 0,497 a 0,549 m (±0,02 m). Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, del lado seguro, con su cara exterior en el costado, como lo dibujan las láminas: neumático delantero de 0,30 m, vía 2,50 − 0,30 = 2,200 m; par motriz de 0,54 m, un solo neumático ancho por lado, como en la biblioteca, vía 2,50 − 0,54 = 1,960 m; par del semirremolque de 0,55 m, vía 2,50 − 0,55 = 1,950 m. No mueven el ángulo, que sale de la carrocería del tracto (ver la fuente de max_steer)"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "lámina 10 de 17 de «2007 on-road tracking curves», «VEHICLE: SEMI-TRAILER», «TURN: 12.5m RADIUS»: la flecha «12.5m radius» va del centro «+» del giro a la envolvente exterior, y el recuadro dice «THIS SWEPT PATH ENVELOPE SHOWS THE EXTREMITY OF THE VEHICLE'S BODY AND DOES NOT SHOW THE PATH FOLLOWED BY ANY WHEELS»; Table 1, p. 15: láminas 10 a 13, de 12,5 a 25 m, y «all vehicles have a legal requirement to be able to execute a 12.5 metre radius turn»; p. 13: «The forward-most part of the vehicle's body controls the direction of the vehicle throughout the turn»; p. 14: «The tracking curves show the paths followed by the outermost parts of the vehicle's body»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La RTS 18 no da ángulo ni tope de dirección: sus curvas son de baja velocidad, y la parte más adelantada de la carrocería guía el giro, con las ruedas girando lo necesario (p. 13). El radio de cada lámina lo recorre la esquina delantera exterior de la carrocería del tracto: la envolvente es la de la carrocería, no la de ninguna rueda, y su arco exterior, en régimen, mide el radio rotulado, de −1,1 % a +1,1 % según la escala que se use (lectura del dibujo); si lo recorriera el centro del frente o la rueda delantera exterior, mediría de un 5 % a un 12 % más. Por decisión del mantenedor (2026-12-21), se toma el menor radio de sus láminas, R = 12,5 m (lámina 10), el giro que la ley exige a todo vehículo (p. 15), con la esquina delantera exterior de la planta del tracto sobre él: las láminas la dibujan viva, así que ρ = 0 es la del propio vehículo de diseño. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 4,40 m (del eje delantero del tracto al centro de su tándem), a = 1,40 m y w = 2,50 m: atan(4,40 / (√(12,5² − 5,80²) − 1,25)) = atan(4,40 / (11,0729 − 1,25)) = 24,129°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el giro de esa lámina, no el tope del tracto, que puede girar bastante más: el ángulo menor es el del lado seguro, y el modelo no gira más cerrado que la lámina. A giro máximo, el centro del tándem gira con radio 9,823 m y el centro del eje delantero, a 10,763 m. La figura no da un tope de articulación, así que no se fija"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "láminas 10 a 13 de «2007 on-road tracking curves»: las plantas del tracto y del semirremolque, rectángulos de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantas de sus láminas"

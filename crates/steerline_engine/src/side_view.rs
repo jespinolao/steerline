@@ -256,6 +256,16 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
             &[-0.625, 0.625]
         }
         ("br-dnit-ca", 1) | ("br-dnit-bt9" | "br-dnit-btl", 1 | 2) => &[-1.24, 0.0, 1.24],
+        // Vehículos de diseño de la RTS 18 neozelandesa (2007, figuras de
+        // las pp. 7, 8 y 10): los tándems del camión rígido grande y del
+        // tracto, a 1,40 m, alrededor de su centro; los cuatro ejes del
+        // semirremolque, a 1,30 m, alrededor de su eje equivalente, 9,4 m
+        // detrás del pivote y 1,55 m detrás del primero; el motriz y el de
+        // arrastre del bus de turismo, a 1,35 m, 0,95 m delante y 0,40 m
+        // detrás de su eje equivalente, a 7,2 m del delantero.
+        ("nz-rts18-camion-grande" | "nz-rts18-semirremolque", 0) => &[-0.70, 0.70],
+        ("nz-rts18-semirremolque", 1) => &[-1.55, -0.25, 1.05, 2.35],
+        ("nz-rts18-bus-turismo", 0) => &[-0.95, 0.40],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1411,7 +1421,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 146);
+        assert_eq!(vehicles.len(), 150);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

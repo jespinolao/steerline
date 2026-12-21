@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 146);
+    assert_eq!(ids.len(), 150);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 146);
+    assert_eq!(ids.len(), 150);
 }
 
 #[test]
@@ -362,7 +362,8 @@ fn every_builtin_names_its_silhouette() {
             | "dg2018-b4-1"
             | "es31ic-autobus-rigido"
             | "br-dnit-o"
-            | "br-dnit-or" => Bus,
+            | "br-dnit-or"
+            | "nz-rts18-bus-turismo" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
             | "es31ic-furgon"
@@ -375,7 +376,9 @@ fn every_builtin_names_its_silhouette() {
             | "cn-jtg-d20-camion"
             | "dg2018-c2r1"
             | "mx-sct-c"
-            | "br-dnit-co" => Camion,
+            | "br-dnit-co"
+            | "nz-rts18-camion-mediano"
+            | "nz-rts18-camion-grande" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -396,7 +399,8 @@ fn every_builtin_names_its_silhouette() {
             | "br-dnit-bt7"
             | "br-dnit-cg"
             | "br-dnit-bt9"
-            | "br-dnit-btl" => Semirremolque,
+            | "br-dnit-btl"
+            | "nz-rts18-semirremolque" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
             | "es31ic-autobus-articulado"

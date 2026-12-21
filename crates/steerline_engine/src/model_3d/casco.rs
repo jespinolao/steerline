@@ -3213,18 +3213,19 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// 216 veces en los 41 vehículos con cascos de regiones. El tope deja
-    /// lugar para fichas nuevas, no para que corra en cada celda (hay miles).
+    /// 216 veces en los 41 vehículos con cascos de regiones de antes de los
+    /// tres de la RTS 18. El tope deja lugar para fichas nuevas, no para que
+    /// corra en cada celda (hay miles).
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 41);
+        assert_eq!(vehicles.len(), 44);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();
         }
         let cuts = EXACT.with(|e| *e.borrow());
-        eprintln!("cortes exactos en los 41 vehículos pesados: {cuts}");
+        eprintln!("cortes exactos en los 44 vehículos pesados: {cuts}");
         assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
     }
 
@@ -3232,9 +3233,9 @@ mod tests {
     /// promedio, en menos de 35 ms cada uno, y ninguno en más de 150 ms: el
     /// primer tope crece con la biblioteca, y el segundo ve a uno solo que se
     /// vuelva lento. Medidos uno por uno con la máquina en reposo, los 41 de
-    /// hoy suman 1,01 s: los 32 de antes del DG-2018 y del DNIT, 0,77 s, y
-    /// ninguno de los nueve nuevos pasa de 31 ms; el más lento, el MH/B de
-    /// AASHTO, tarda 83 ms.
+    /// antes de la RTS 18 sumaban 1,01 s: los 32 de antes del DG-2018 y del
+    /// DNIT, 0,77 s, y ninguno de esos nueve pasaba de 31 ms; el más lento,
+    /// el MH/B de AASHTO, tarda 83 ms.
     #[test]
     #[ignore = "tiempo: correr en release con --ignored"]
     fn heavy_models_build_fast() {
