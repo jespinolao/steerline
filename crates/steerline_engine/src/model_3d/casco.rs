@@ -3213,9 +3213,10 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// 216 veces en los 41 vehículos con cascos de regiones de antes de los
-    /// nueve de Austroads y los tres de la RTS 18, hoy 53. El tope deja lugar
-    /// para fichas nuevas, no para que corra en cada celda (hay miles).
+    /// 255 veces en los 53 vehículos con cascos de regiones (216 en los 41
+    /// de antes de los nueve de Austroads y los tres de la RTS 18). El tope
+    /// deja lugar para fichas nuevas, no para que corra en cada celda (hay
+    /// miles).
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
@@ -3226,7 +3227,7 @@ mod tests {
         }
         let cuts = EXACT.with(|e| *e.borrow());
         eprintln!("cortes exactos en los 53 vehículos pesados: {cuts}");
-        assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
+        assert!((1..=300).contains(&cuts), "{cuts} cortes exactos");
     }
 
     /// Los modelos de los vehículos con cascos de regiones se arman, en

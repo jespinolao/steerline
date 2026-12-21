@@ -31,28 +31,28 @@ track = 2.240
 tyre_width = 0.26
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Figure 2.3 «Service vehicle (8.8 m)», p. 4: planta acotada con «1500» del frente al eje delantero, «5000» entre ejes, «2300» del eje trasero a la cola, «8800» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3"
 variant = "Standard"
 fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
 derived = "Las cotas de la figura cierran el largo: 1,50 + 5,00 + 2,30 = 8,80 m."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Figure 2.3 «Service vehicle (8.8 m)», p. 4: «2500» de ancho; la figura dibuja los neumáticos, simples en los dos ejes, a ras del costado, sin acotarlos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 2,50 m del ancho como escala. Los dos ejes llevan neumáticos simples de 0,254 m, con la cara exterior en el costado; la vía, de centro a centro, es 2,246 m. El neumático se redondea hacia arriba al centímetro, 0,26 m, con la cara exterior en el costado (vía + ancho de neumático = ancho): vía = 2,50 − 0,26 = 2,240 m en los dos ejes. El borde exterior de la rueda delantera queda a 1,25 m del centro del eje, donde lo dibuja la figura, y la traza de la rueda trasera interior, igual o por dentro de la que da la figura."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Appendix A «List of Turning Templates Available», p. 19, «Service vehicle (8.8 m)»: «9 m radius, 5 km/h», 12,5 m, 15 m, 20 m y 30 m; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11, y su nota 1: en el radio mínimo absoluto el conductor no lleva la dirección a tope en el sitio"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas y como mide la ADR 43/04 el círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11), y el ángulo sale del radio menor de las plantillas del vehículo: R = 9 m, con L = 5,00 m. Con el borde exterior de la rueda delantera exterior a d = 1,25 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(5,00 / (7,4833 − 1,25)) = 38,735°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 7,991 m. El radio de una plantilla no es el giro a tope: la guía dice que en su radio mínimo el conductor no lleva la dirección a tope (p. 11), así que el ángulo real del vehículo puede ser mayor. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 38,16°."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Figure 2.3 «Service vehicle (8.8 m)», p. 4: la carrocería, un rectángulo de «8800» por «2500»"
 variant = "Standard"
 fields = ["corner_chamfer"]

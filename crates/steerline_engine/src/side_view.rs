@@ -375,7 +375,7 @@ type KeptViews = Mutex<Vec<(Vehicle, Option<SideView>)>>;
 static PROJECTED: KeptViews = Mutex::new(Vec::new());
 /// Vistas generadas que se guardan; al pasar de este número se olvida la
 /// más antigua.
-const KEPT_VIEWS: usize = 160;
+const KEPT_VIEWS: usize = 256;
 
 /// Genera una vista lateral de frente a cola con las cotas longitudinales del
 /// vehículo: la de su modelo 3D (la misma malla que se ve en 3D; una copia
@@ -2146,9 +2146,10 @@ mod tests {
             .sum()
     }
 
-    /// Cada vista de un modelo 3D es liviana: a lo más 400 trazos (el carro
-    /// de bomberos con escala, el más detallado, lleva unos 340), y ninguna
-    /// polilínea de menos de un centímetro.
+    /// Cada vista de un modelo 3D es liviana: a lo más 450 trazos (el tren
+    /// de carretera tipo I de Austroads, de cuatro unidades, lleva unos 405,
+    /// y el carro de bomberos con escala, unos 340), y ninguna polilínea de
+    /// menos de un centímetro.
     #[test]
     fn projected_views_stay_light() {
         let mut most = (0, String::new());
@@ -2169,7 +2170,7 @@ mod tests {
             }
         }
         eprintln!("la vista con más trazos: {} ({})", most.0, most.1);
-        assert!(most.0 <= 400, "{most:?}");
+        assert!(most.0 <= 450, "{most:?}");
     }
 
     /// Lo que `mark_kept_views` suma al largo de cada vista guardada.

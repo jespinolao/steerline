@@ -1655,11 +1655,11 @@ fn drawbar_room(vehicle: &Vehicle, index: usize) -> Option<(f64, f64)> {
 }
 
 /// Vértices y aristas visibles por unidad: 8 000 y 9 000; una unidad de un
-/// bus (más larga, con ventanas, puertas y equipos del techo), 12 000 y
+/// bus (más larga, con ventanas, puertas y equipos del techo), 13 000 y
 /// 9 000; una unidad de un vehículo pesado con ficha de forma (cabina con sus
 /// vidrios hundidos, chasis, estanques y ruedas gemelas), 16 000 y 18 000.
 const UNIT_BUDGET: (usize, usize) = (8000, 9000);
-const BUS_UNIT_BUDGET: (usize, usize) = (12_000, 9000);
+const BUS_UNIT_BUDGET: (usize, usize) = (13_000, 9000);
 const HEAVY_UNIT_BUDGET: (usize, usize) = (16_000, 18_000);
 
 /// Presupuesto (vértices, aristas visibles) del modelo del vehículo.
@@ -3077,10 +3077,10 @@ mod tests {
             let model = VehicleModel::new(&v).unwrap();
             let meshes = VehicleModel::aligned(&v).unwrap();
             let vertices: usize = meshes.iter().map(|m| m.vertices.len()).sum();
-            // Hasta 8 000 por unidad (12 000 en un bus): un automóvil con
-            // ficha de forma lleva sus vidrios hundidos, costuras y pliegues
-            // (vértices separados). Una unidad pesada con ficha, hasta 16 000
-            // (`budget`).
+            // Hasta 8 000 por unidad (13 000 en un bus; el rígido largo de
+            // Austroads, de 14,5 m, unos 12 500): un automóvil con ficha de
+            // forma lleva sus vidrios hundidos, costuras y pliegues (vértices
+            // separados). Una unidad pesada con ficha, hasta 16 000 (`budget`).
             let (budget, _) = budget(&v);
             assert!(vertices <= budget, "{} {vertices}", v.id);
             let max_meshes = 14.max(7 * v.units.len());

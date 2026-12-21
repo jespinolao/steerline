@@ -705,7 +705,7 @@ Medidas en metros, de las figuras. «Entre ejes» va del eje delantero al eje tr
 
 ### Lo que la biblioteca deriva o supone
 
-- **El radio, en el borde exterior del neumático.** La guía mide el radio de sus plantillas en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21) se lee en el borde exterior, como en los vehículos de diseño de las otras normas, que quedan fuera de `AT_TYRE_CENTRE`, y como mide la ADR 43/04 su círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11). Las ruedas delanteras de los pesados llegan al costado, así que ese borde queda a 1,25 m del centro del eje; las del automóvil, a 0,92 m, la mitad de su cota de 1,84 m. Leído en el centro de la huella, cada ángulo sería de 0,1° a 0,6° menor.
+- **El radio, en el borde exterior del neumático.** La guía mide el radio de sus plantillas en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21) se lee en el borde exterior, como en los vehículos de diseño de las otras normas, que quedan fuera de `AT_TYRE_CENTRE` salvo los de Japón y Corea, que se leen en el centro de la huella, y como mide la ADR 43/04 su círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11). Las ruedas delanteras de los pesados llegan al costado, así que ese borde queda a 1,25 m del centro del eje; las del automóvil, a 0,92 m, la mitad de su cota de 1,84 m. Leído en el centro de la huella, cada ángulo sería de 0,1° a 0,6° menor.
 - **El ángulo, del radio menor de sus plantillas.** δ = atan(L / (√(R² − L²) − d)), redondeado hacia abajo, con R el radio menor de las plantillas del vehículo, L la distancia entre ejes (al centro del grupo trasero) y d la distancia de ese borde al centro del eje (decisión del mantenedor, 2026-12-21). El radio de una plantilla no es el giro a tope: la guía dice que en su radio mínimo absoluto el conductor no necesita llegar al tope de la dirección (p. 11, y su nota 1). El ángulo que sale de él es el menor que da la guía, del lado seguro, y el real de cada vehículo puede ser mayor; el archivo de cada uno lo dice.
 - **El automóvil con remolque gira con su plantilla de 12,5 m** (15,231°), la menor del conjunto; el mismo automóvil, solo, gira en 6,3 m (33,589°). Es el ángulo menor, como en el P/T de AASHTO, que gira con el radio de su propia fila (decisión del mantenedor, 2026-12-21).
 - **El tren de carretera tipo I y el tritrén giran con sus plantillas de 15 m,** las únicas que tienen bajo 20 m (decisión del mantenedor, 2026-12-21). Así sus tractos giran en unos 30 m de diámetro, medidos en el borde exterior del neumático, más que los 25 m que la ADR 43/04 exige a todo vehículo. Como vehículos de diseño, quedan fuera de esa prueba (`tests/adr_43.rs`), que es para los vehículos de carretera con ficha australiana. Con 12,5 m, el radio que la guía fija al camión rígido y al tracto con semirremolque de 19 m, saldrían 28,87° y 26,10°.
@@ -796,9 +796,9 @@ Medidas en metros, de las figuras y de las láminas. «Entre ejes» da las cotas
 | Id | L | R | Ángulo | Eje trasero | Costado interior | Eje delantero |
 |---|---|---|---|---|---|---|
 | `nz-rts18-camion-mediano` | 5,00 | 10,0 | 37,330° | 6,556 | 5,306 | 8,245 |
-| `nz-rts18-camion-grande` | 7,10 | 12,5 | 41,565° | 8,007 | 6,757 | 10,701 |
+| `nz-rts18-camion-grande` | 7,10 | 12,5 | 41,564° | 8,007 | 6,757 | 10,701 |
 | `nz-rts18-semirremolque` | 4,40 | 12,5 | 24,129° | 9,823 | 8,573 | 10,763 |
-| `nz-rts18-bus-turismo` | 7,20 | 12,5 | 46,573° | 6,815 | 5,565 | 9,914 |
+| `nz-rts18-bus-turismo` | 7,20 | 12,5 | 46,572° | 6,815 | 5,565 | 9,914 |
 
 L va del eje delantero al eje trasero equivalente (en el semirremolque, el del tracto). Radios del giro a tope, en régimen, en metros: del eje trasero equivalente, del costado interior de la unidad delantera (en el semirremolque, el del tracto; el semirremolque pasa más adentro) y del centro del eje delantero. Los ángulos van redondeados hacia abajo.
 

@@ -51,35 +51,35 @@ track = 1.880
 tyre_width = 0.62
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Figure 2.7 «Prime mover and semi-trailer (19 m)», p. 4: planta acotada, de adelante hacia atrás, con «1600» del frente al eje delantero, «5300» del eje delantero al centro del tándem del tracto, «200» de la quinta rueda, por delante de ese centro, «1400» del pivote al frente del semirremolque, «9500» del pivote al centro del eje triple, «1300» entre los ejes del tándem y del eje triple, «2800» de ese centro a la cola, «19000» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
 derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, al que la figura acota las distancias. (1) Tracto: voladizo delantero 1,60 m y 5,30 m al centro del tándem; la quinta rueda, 0,20 m por delante de ese centro (desplazamiento −0,20 m). La figura no acota el fin del tracto; se midió en ella, que es vectorial, con la cota de 19,00 m como escala: su cabina, de todo el ancho, llega a 4,20 m del frente, y detrás sigue un bastidor de 0,94 m de ancho que termina, con la cola de sus neumáticos traseros, a 8,109 m del frente, 1,209 m detrás del centro del tándem. Se redondea hacia arriba al centímetro: voladizo trasero 1,21 m y largo 1,60 + 5,30 + 1,21 = 8,11 m, todo del ancho de la cabina (lado seguro). (2) Semirremolque: frente 1,40 m por delante del pivote, 9,50 m del pivote al centro del eje triple y cola de 2,80 m desde ese centro; largo 1,40 + 9,50 + 2,80 = 13,70 m. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 1,60 + 5,30 − 0,20 + 9,50 + 2,80 = 19,00 m."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Figure 2.7 «Prime mover and semi-trailer (19 m)», p. 4: «2500» de ancho, impreso en el semirremolque; el tracto está dibujado del mismo ancho, y la figura dibuja los neumáticos, simples delante y gemelos en los demás ejes, a ras del costado, sin acotarlos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 2,50 m del ancho como escala. (1) Eje delantero: neumáticos de 0,279 m con la cara exterior en el costado; vía de centro a centro, 2,221 m. El neumático se redondea hacia arriba al centímetro, 0,28 m, con la cara exterior en el costado (vía + ancho de neumático = ancho): vía = 2,50 − 0,28 = 2,220 m, con el borde exterior de la rueda a 1,25 m del centro del eje, donde lo dibuja la figura. (2) Tándem y eje triple: dos neumáticos de 0,279 m por lado con un hueco de unos 0,056 m; el par mide 0,614 m, con la cara exterior en el costado y los centros de los pares a 1,885 m. Steerline representa cada par por una sola huella: 0,614 m, redondeado hacia arriba al centímetro, 0,62 m, con la cara exterior en el costado: vía = 2,50 − 0,62 = 1,880 m. Así las trazas de las ruedas traseras quedan iguales o por dentro de las que da la figura."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Appendix A «List of Turning Templates Available», p. 20, «Prime mover and semi-trailer (19 m)»: «12.5 m radius, 5 km/h», 15 m, 20 m y 30 m; 3.1 «Turning Radius», p. 11: para el tracto con semirremolque de 19 m el radio mínimo absoluto es de 12,5 m, el círculo de giro que le exige la ADR 43/04, y en ese radio el conductor no lleva la dirección a tope en el sitio (y la nota 1); 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas y como mide la ADR 43/04 el círculo de giro, que la guía iguala a este radio mínimo absoluto (p. 11), y el ángulo sale del radio menor de las plantillas del vehículo: R = 12,5 m, con L = 5,30 m, la distancia entre ejes del tracto, al centro de su tándem. Con el borde exterior de la rueda delantera exterior a d = 1,25 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(5,30 / (11,3208 − 1,25)) = 27,757°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,380 m. El radio de una plantilla no es el giro a tope: la guía dice que en este radio mínimo el conductor no lleva la dirección a tope (p. 11), así que el ángulo real del tracto puede ser mayor. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 27,43°."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "3.5 «Software Parameters», p. 14: donde haya articulación, el ángulo máximo de articulación de los programas de trayectorias se fija en 70°, el ángulo en el pivote entre el vehículo y la espina del remolque"
 variant = "Standard"
 fields = ["max_articulation"]
 derived = "Tope de la articulación que la guía fija para los programas de trayectorias, 70°: 1,221730 rad, redondeado hacia abajo."
 
 [[sources]]
-document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
 locator = "Figure 2.7 «Prime mover and semi-trailer (19 m)», p. 4: la cabina del tracto y el semirremolque, rectángulos de todo el ancho"
 variant = "Standard"
 fields = ["corner_chamfer"]

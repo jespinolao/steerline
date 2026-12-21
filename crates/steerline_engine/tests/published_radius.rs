@@ -620,16 +620,48 @@ const PUBLISHED: [(&str, f64, &str); 162] = [
     // 6.3 m; the A-double and the B-triple, with their 15 m templates, the
     // only ones they have under 20 m.
     ("au-austroads-automovil", 6.3, "«6.3 m radius»"),
-    ("au-austroads-automovil-remolque", 12.5, "«12.5 m radius, 5 km/h»"),
-    ("au-austroads-vehiculo-servicio", 9.0, "«9 m radius, 5 km/h»"),
-    ("au-austroads-camion-bus-rigido", 12.5, "«12.5 m radius, 5 km/h»"),
-    ("au-austroads-bus-rigido-largo", 12.5, "«12.5 m radius, 5 km/h»"),
-    ("au-austroads-bus-articulado", 12.5, "«12.5 m radius, 5 km/h»"),
-    ("au-austroads-semirremolque", 12.5, "«12.5 m radius, 5 km/h»"),
-    ("au-austroads-semirremolque-largo", 12.5, "«12.5 m radius, 5 km/h»"),
+    (
+        "au-austroads-automovil-remolque",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-vehiculo-servicio",
+        9.0,
+        "«9 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-camion-bus-rigido",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-bus-rigido-largo",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-bus-articulado",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-semirremolque",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-semirremolque-largo",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
     ("au-austroads-bitren-25", 12.5, "«12.5 m radius, 5 km/h»"),
     ("au-austroads-bitren-26", 12.5, "«12.5 m radius, 5 km/h»"),
-    ("au-austroads-tren-tipo-1", 15.0, "«15 m radius, 5 to 15 km/h»"),
+    (
+        "au-austroads-tren-tipo-1",
+        15.0,
+        "«15 m radius, 5 to 15 km/h»",
+    ),
     ("au-austroads-tritren", 15.0, "«15 m radius, 5 to 15 km/h»"),
     // New Zealand's RTS 18 (2007), sheets 1, 6, 10 and 14 of its tracking
     // curves: the smallest radius of each vehicle's sheets, traced by the

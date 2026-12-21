@@ -797,7 +797,8 @@ mod tests {
     }
 
     /// La ficha de cada vehículo lleva a lo más unos cientos de entidades: la
-    /// más cargada, la del carro de bomberos con escala, unas 390.
+    /// más cargada, la del tren de carretera tipo I de Austroads, de cuatro
+    /// unidades, unas 490; la del carro de bomberos con escala, unas 390.
     #[test]
     fn every_stamp_stays_light() {
         let mut most = (0, String::new());
@@ -808,7 +809,7 @@ mod tests {
             }
         }
         eprintln!("la ficha con más entidades: {} ({})", most.0, most.1);
-        assert!(most.0 <= 450, "{most:?}");
+        assert!(most.0 <= 500, "{most:?}");
     }
 
     #[test]

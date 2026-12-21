@@ -63,7 +63,7 @@ You are helping me write a shape sheet for Steerline, a swept-path plugin for Op
   - Lines that reach the lip of a wheel arch meet it at a clear angle.
 - **Colours.** `paint` is the model's catalogue colour, made lighter and less saturated, and `paint_note` names it in Spanish: «color de catálogo del modelo: …». Trim is dark grey, not black, and glass is light blue-grey. Steerline draws the shape's lines in black over soft shading, so strong colours hide the details.
 - **Edges.** Only the lines of the shape show: outlines, creases, window seals, lamps, door and bumper shut lines, wheel arches and rims. The inner edges of a surface stay hidden.
-- **Size of the mesh.** A unit has at most 8 000 vertices and 9 000 visible edges; a bus unit, 12 000 and 9 000; a unit of a heavy vehicle (a sheet with `[heavy]`), 16 000 and 18 000.
+- **Size of the mesh.** A unit has at most 8 000 vertices and 9 000 visible edges; a bus unit, 13 000 and 9 000; a unit of a heavy vehicle (a sheet with `[heavy]`), 16 000 and 18 000.
 - **No reference.** The sheet records no reference or source: its dimensions come from my vehicle file.
 - **Language.** Comments and notes are in Spanish, with a decimal comma.
 - **Nothing invented.** Never add a part that my vehicle does not have. When you are not sure of a part, leave it out and tell me.
