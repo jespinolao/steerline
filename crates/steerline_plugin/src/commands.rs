@@ -53,7 +53,7 @@ pub enum Command {
     /// `STLN SIMULATE [id]`: la trayectoria que se simula (la
     /// seleccionada o la que se elija) y su cuadro «Simular». Al elegirla,
     /// el comando envía `STLN SIMULATE <id>`, que abre el cuadro de esa
-    /// trayectoria: OCS abre el cuadro de un comando al empezarlo.
+    /// trayectoria.
     Simulate,
     /// `STLN PROFILE`: el cuadro «Perfil de velocidad», la trayectoria y
     /// el punto de su gráfico.

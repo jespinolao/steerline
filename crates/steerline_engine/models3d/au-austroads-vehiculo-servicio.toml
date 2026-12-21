@@ -5,9 +5,12 @@
 # neumático gemelo interior. Su alto, 3,48 m, es menor que los 4,11 m de
 # REDEVU: la cabina, el bastidor, el piso del furgón y las piezas conservan
 # sus alturas en metros, y el furgón sube hasta ese alto, a la misma
-# distancia del techo su riel y sus puertas traseras. Los cascos y las
-# piezas de REDEVU, con esas alturas. x en fracciones del largo desde el
-# frente, z de la altura total y u del semiancho; radios y retiros en
+# distancia del techo su riel y sus puertas traseras. Su eje delantero va
+# más atrás: la cabina llega, como en REDEVU, 0,82 m detrás de él, y el
+# estanque, la caja de baterías, el silenciador y la baranda empiezan 0,28 m
+# más atrás; la baranda termina 0,27 m antes de la rueda trasera. Los cascos
+# y las piezas de REDEVU, con esas medidas. x en fracciones del largo desde
+# el frente, z de la altura total y u del semiancho; radios y retiros en
 # metros.
 base = "redevu-camion-2-ejes"
 vehicles = ["au-austroads-vehiculo-servicio"]
@@ -238,7 +241,7 @@ web = 0.07
 
 [[heavy.parts]]
 kind = "estanque"
-x = [0.25355, 0.35191]
+x = [0.28537, 0.38373]
 u = 0.70492
 z = 0.17816
 radius = 0.29
@@ -248,7 +251,7 @@ rectangular = true
 [[heavy.parts]]
 kind = "caja"
 name = "caja de baterías"
-x = [0.25355, 0.31475]
+x = [0.28537, 0.34657]
 u = [-0.92623, -0.45902]
 z = [0.11494, 0.26436]
 round = 0.02
@@ -259,12 +262,12 @@ name = "silenciador"
 color = "metal"
 axis = "x"
 center = [-0.70492, 0.17816]
-span = [0.32787, 0.40437]
+span = [0.35969, 0.43619]
 radius = 0.22
 
 [[heavy.parts]]
 kind = "baranda"
-x = [0.43169, 0.71585]
+x = [0.46351, 0.651]
 z = [0.15805, 0.24713]
 u = 0.985
 top = 0.31609

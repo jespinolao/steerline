@@ -1058,10 +1058,9 @@ enum Waiting {
 /// el registro queda una copia completa de sus medidas), por los mismos
 /// clics, que se resuelven de nuevo con el largo y el radio mínimo del
 /// vehículo nuevo. Sin `id` (el botón «Cambiar vehículo»), el vehículo se
-/// elige primero en la biblioteca: OCS abre el cuadro de un comando de
-/// complemento al empezarlo, no tras elegir una entidad. Después se rehace
-/// la trayectoria que estaba seleccionada al empezar o, si no había una sola,
-/// la que se elija.
+/// elige primero en la biblioteca, el cuadro con que empieza el comando.
+/// Después se rehace la trayectoria que estaba seleccionada al empezar o, si
+/// no había una sola, la que se elija.
 pub struct ChangeVehicle {
     waiting: Waiting,
     /// La trayectoria seleccionada en OCS al empezar el comando.

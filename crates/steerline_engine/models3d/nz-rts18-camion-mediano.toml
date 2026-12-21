@@ -24,7 +24,7 @@ inner_duals = true
 cargo = [228, 226, 220]
 cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"
 
-# Las piezas de REDEVU a las alturas del vehículo de servicio; la baranda
+# Las piezas de REDEVU en las fracciones del vehículo de servicio; la baranda
 # termina antes.
 
 [[heavy.parts]]

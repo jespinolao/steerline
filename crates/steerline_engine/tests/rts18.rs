@@ -15,13 +15,14 @@ use common::vehicle;
 /// overall length (the figure's 17,90 m on the semi-trailer, whose text says
 /// 18 m); the width of each unit, 2,50 m («Vehicle width is 2500 mm»); the
 /// heights, which the guide does not give, by the maintainer's rule of
-/// 2026-12-21: without a readable maker's sheet, those Auckland Transport
-/// prints for its design vehicles of each class (its 8,3 m and 11,5 m trucks
-/// and its 14,5 m coach), rounded up to the centimetre, and on the
-/// semi-trailer New Zealand's legal 4,3 m, which the 4,371 m Auckland
-/// Transport prints for its own of the same lengths exceeds; the drawn axles
-/// from the front, at the figures' spacings, and the king pin from the
-/// front.
+/// 2026-12-21: on the medium truck, its own drawing's, read to scale on sheet
+/// 1, higher than the 3,471 m Auckland Transport prints for its 8,3 m truck;
+/// on the large truck and the coach, without a readable maker's sheet, those
+/// Auckland Transport prints for its 11,5 m truck and its 14,5 m coach,
+/// rounded up to the centimetre; and on the semi-trailer New Zealand's legal
+/// 4,3 m, which the 4,371 m Auckland Transport prints for its own of the same
+/// lengths exceeds; the drawn axles from the front, at the figures'
+/// spacings, and the king pin from the front.
 const DESIGNS: [Design; 4] = [
     Design {
         id: "nz-rts18-camion-mediano",

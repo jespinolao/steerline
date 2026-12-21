@@ -76,13 +76,13 @@ rect = [0.82, 0.92, 0.49, 0.68]
 round = 0.05
 frame = 0.015
 
-# La puerta, solo a la izquierda: su cierre y su ventana.
+# La puerta, solo a la izquierda: su cierre, de esquinas rectas y hasta el
+# faldón, para que su línea no se corte, y su ventana.
 [[heavy.shells.regions]]
 name = "puerta"
 view = "side"
 side = "izquierda"
-rect = [0.29, 0.34, 0.25, 0.83]
-round = 0.05
+rect = [0.29, 0.34, 0.245, 0.83]
 
 [[heavy.shells.regions]]
 name = "ventana de la puerta"

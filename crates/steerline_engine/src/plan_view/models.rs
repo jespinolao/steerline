@@ -71,8 +71,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             // detrás de él, como la del camión de 2 ejes de REDEVU (2,04 m
             // de cabina y 1,22 m de voladizo), y no se queda delante del eje.
             "kr-gujo-camion" => return commercial::truck_with_cab(sketch, 3.32),
-            // El del camión o bus rígido de Austroads va a 2,20 m: su cabina
-            // llega también 0,82 m detrás de él.
+            // El del vehículo de servicio de Austroads va a 1,50 m y el de su
+            // camión o bus rígido, a 2,20 m: su cabina llega también 0,82 m
+            // detrás de él.
+            "au-austroads-vehiculo-servicio" => return commercial::truck_with_cab(sketch, 2.32),
             "au-austroads-camion-bus-rigido" => return commercial::truck_with_cab(sketch, 3.02),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
