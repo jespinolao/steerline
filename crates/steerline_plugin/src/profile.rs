@@ -18,7 +18,7 @@ use codec::{EntityType, Handle};
 use ocs_plugin_api::dialog::{
     DialogActionResponse, DialogControl, DialogDef, DialogEvent, DialogResponse, DialogValue,
 };
-use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
+use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef};
 use serde::{Deserialize, Serialize};
 use steerline_engine::path::{sample, Click, Path};
 use steerline_engine::side_friction::Standard;
@@ -650,6 +650,10 @@ impl InteractiveCommand for ProfileCommand {
             Err(why) => self.note = Some(why),
         }
         CommandStep::NeedPoint
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 }
 

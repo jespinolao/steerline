@@ -12,7 +12,7 @@ A native Open CAD Studio (OCS) plugin for analyzing the **vehicle turning paths*
 
 ## Supported OCS version
 
-**OCS 2026.52** (plugin API 81). The plugin runs in a separate process, and OCS accepts it only if its transport schema matches OCS's own, so **it has to be rebuilt for another OCS version**: the pins of `ocs_plugin_api` and `opencaddocument` in `crates/steerline_plugin/Cargo.toml`, the revision of the drawing-file library that `opencaddocument` pins (and `Cargo.lock` records) and `api_version` in `plugin.toml` change together. The compiler is pinned to Rust 1.99.1 (`rust-toolchain.toml`).
+**OCS 2026.52** (plugin API 81). The plugin runs in a separate process, and OCS accepts it only if its transport schema matches OCS's own, so **it has to be rebuilt for another OCS version**: the pins of `ocs_plugin_api` and `opencaddocument` in `crates/steerline_plugin/Cargo.toml`, the revision of the drawing-file library that `opencaddocument` pins (and `Cargo.lock` records), and `api_version` and `wire_schema` in `plugin.toml` change together. The compiler is pinned to Rust 1.99.1 (`rust-toolchain.toml`).
 
 ## Installation
 

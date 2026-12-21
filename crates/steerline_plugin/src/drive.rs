@@ -11,7 +11,7 @@
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use codec::Handle;
-use ocs_plugin_api::host::{CommandStep, InteractiveCommand, PreviewWire};
+use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef, PreviewWire};
 use steerline_engine::free::{FreeSteer, Reverse, Steering};
 use steerline_engine::kinematics::UnitPose;
 use steerline_engine::path::{end_pose, length, Click, Path, Pose, Segment, Solved};
@@ -1381,6 +1381,13 @@ impl InteractiveCommand for Drive {
         }
         self.park();
         CommandStep::NeedPoint
+    }
+
+    /// El clic sobre un objeto civil (un eje, un perfil, una superficie) llega
+    /// por aquí, y de fábrica cancela el comando: se responde como a cualquier
+    /// otro objeto. Igual en cada comando que pide una trayectoria.
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 
     fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {

@@ -12,7 +12,7 @@ Complemento nativo de Open CAD Studio (OCS) para analizar la **trayectoria de gi
 
 ## Versión de OCS soportada
 
-**OCS 2026.52** (API de complementos 81). El complemento corre en un proceso aparte y OCS lo acepta solo si el esquema de transporte coincide con el suyo, así que **hay que recompilarlo para otra versión de OCS**: cambian juntos los pines de `ocs_plugin_api` y `opencaddocument` en `crates/steerline_plugin/Cargo.toml`, la revisión de la biblioteca de archivos de dibujo que fija `opencaddocument` (y anota `Cargo.lock`) y `api_version` en `plugin.toml`. El compilador está fijado en Rust 1.99.1 (`rust-toolchain.toml`).
+**OCS 2026.52** (API de complementos 81). El complemento corre en un proceso aparte y OCS lo acepta solo si el esquema de transporte coincide con el suyo, así que **hay que recompilarlo para otra versión de OCS**: cambian juntos los pines de `ocs_plugin_api` y `opencaddocument` en `crates/steerline_plugin/Cargo.toml`, la revisión de la biblioteca de archivos de dibujo que fija `opencaddocument` (y anota `Cargo.lock`), y `api_version` y `wire_schema` en `plugin.toml`. El compilador está fijado en Rust 1.99.1 (`rust-toolchain.toml`).
 
 ## Instalación
 

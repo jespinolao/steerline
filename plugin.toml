@@ -6,6 +6,7 @@ description = "Vehicle swept-path analysis for Open CAD Studio"
 
 [opencad]
 api_version = 81
+wire_schema = "5a27ddbe4ef52f3a"
 ribbon_order = 27
 command_prefixes = ["STLN", "STLN STEERING", "STLN TEMPLATE", "STLN STYLE"]
 xdata_apps = ["STEERLINE"]

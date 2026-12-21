@@ -18,7 +18,7 @@ use codec::Handle;
 use ocs_plugin_api::dialog::{
     DialogActionResponse, DialogDef, DialogEvent, DialogResponse, DialogValue,
 };
-use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
+use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef};
 use std::collections::HashMap;
 use steerline_engine::free::FreeSteer;
 use steerline_engine::side_friction::Standard;
@@ -342,6 +342,10 @@ impl InteractiveCommand for SimulateCommand {
                 CommandStep::NeedPoint
             }
         }
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 }
 

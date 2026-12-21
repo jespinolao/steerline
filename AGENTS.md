@@ -16,7 +16,7 @@ Steerline is a native swept-path plugin for Open CAD Studio (OCS). It draws the 
   - the interface text, in nine catalogs: `locales/es-ES/steerline.ftl`, the original, and its translations `locales/en-US/steerline.ftl`, `locales/fr-FR/steerline.ftl`, `locales/de-DE/steerline.ftl`, `locales/it-IT/steerline.ftl`, `locales/zh-CN/steerline.ftl` (simplified Chinese), `locales/ja-JP/steerline.ftl`, `locales/ko-KR/steerline.ftl` and `locales/pt-BR/steerline.ftl` (Brazilian Portuguese).
 - **Versions:**
   - the plugin is built for OCS 2026.52, plugin API 81;
-  - `plugin.toml` holds the plugin id, `cl.steerline`, and its `api_version`;
+  - `plugin.toml` holds the plugin id, `cl.steerline`, its `api_version` and its `wire_schema`, the transport schema of that OCS;
   - Rust is pinned in `rust-toolchain.toml`.
 - **The user guide** is in Spanish, `docs/guia.md`, the original, and in English, `docs/guide.md`:
   - any change to one also goes to the other;
