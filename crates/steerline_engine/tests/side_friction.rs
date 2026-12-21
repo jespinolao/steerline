@@ -467,7 +467,7 @@ fn dner_1999_friction_gives_the_radii_of_its_quadro_5_4_3_2() {
 /// Australia Occidental: el suplemento de Main Roads Western Australia a la
 /// Part 3 de la Guide to Road Design de Austroads (junio de 2026), Table 7.5,
 /// p. 30, columna «Des max», una sola para coches y camiones. Llana de 30 a
-/// 60 km/h y de 100 a 110 km/h. No coincide con ninguna de las otras trece
+/// 60 km/h y de 100 a 110 km/h. No coincide con ninguna de las otras catorce
 /// tablas: cada una da otra f en alguna de sus velocidades.
 #[test]
 fn mrwa_2026_is_its_table_7_5() {
@@ -580,13 +580,126 @@ fn mrwa_2026_friction_gives_the_superelevations_of_its_curve_tables() {
     }
 }
 
+/// Australia: la Part 3 de la Guide to Road Design de Austroads (edición 4.0,
+/// junio de 2026), Table 7.5, p. 199, columna «Des max» de los coches. Llana
+/// de 40 a 50 km/h, de 100 a 110 km/h y de 120 a 130 km/h. La columna
+/// deseable de Main Roads Western Australia es la misma de 60 a 110 km/h, y a
+/// 40 y 50 km/h da 0,24 donde esta da 0,30. No coincide con ninguna de las
+/// otras catorce tablas: a 40 km/h, su 0,30 es la f más alta de todas.
+#[test]
+fn austroads_2026_is_its_table_7_5() {
+    let rows = [
+        (40.0, 0.30),
+        (50.0, 0.30),
+        (60.0, 0.24),
+        (70.0, 0.19),
+        (80.0, 0.16),
+        (90.0, 0.13),
+        (100.0, 0.12),
+        (110.0, 0.12),
+        (120.0, 0.11),
+        (130.0, 0.11),
+    ];
+    assert_eq!(Standard::AuAustroads2026.table(), &rows);
+    // Entre dos filas, la recta que las une.
+    for (v, f) in [
+        (45.0, 0.30),
+        (55.0, 0.27),
+        (85.0, 0.145),
+        (105.0, 0.12),
+        (115.0, 0.115),
+        (125.0, 0.11),
+    ] {
+        let at = table_friction(Standard::AuAustroads2026, v).0;
+        assert!(close(at, f), "{v} km/h: {at}");
+    }
+    let both = |v| {
+        (
+            table_friction(Standard::AuAustroads2026, v).0,
+            table_friction(Standard::AuMrwa2026, v).0,
+        )
+    };
+    for v in [40.0, 50.0] {
+        let (austroads, mrwa) = both(v);
+        assert!(close(austroads, 0.30) && close(mrwa, 0.24), "{v} km/h");
+    }
+    for v in [60.0, 70.0, 80.0, 90.0, 100.0, 110.0] {
+        let (austroads, mrwa) = both(v);
+        assert!(close(austroads, mrwa), "{v} km/h: {austroads} / {mrwa}");
+    }
+    for other in Standard::ALL {
+        if other != Standard::AuAustroads2026 {
+            assert!(table_friction(other, 40.0).0 < 0.30, "{other:?}");
+        }
+    }
+}
+
+/// Australia: la Table 7.6 de la Part 3 de Austroads (p. 200) da, por
+/// velocidad de proyecto y peralte máximo, el radio mínimo de su ecuación 5
+/// (apartado 7.4.1, p. 189), R = V² / (127 · (e + f)), redondeado al metro:
+/// con la f deseable de los coches, los «Des min», y con la absoluta, los
+/// «Abs min». Con la f de Steerline salen sus 28 «Des min», con un peralte
+/// máximo de 5 % en las vías urbanas y de 6, 7 y 10 % en las rurales. Esos
+/// radios fijan cada f a la centésima: con una centésima más o menos, alguno
+/// de su velocidad ya no sale.
+#[test]
+fn austroads_2026_friction_gives_the_des_min_radii_of_its_table_7_6() {
+    // (velocidad de proyecto en km/h, peralte máximo, «Des min» en m).
+    let printed = [
+        (40.0, 0.05, 36.0),
+        (40.0, 0.06, 35.0),
+        (40.0, 0.07, 34.0),
+        (40.0, 0.10, 31.0),
+        (50.0, 0.05, 56.0),
+        (50.0, 0.06, 55.0),
+        (50.0, 0.07, 53.0),
+        (50.0, 0.10, 49.0),
+        (60.0, 0.05, 98.0),
+        (60.0, 0.06, 94.0),
+        (60.0, 0.07, 91.0),
+        (60.0, 0.10, 83.0),
+        (70.0, 0.05, 161.0),
+        (70.0, 0.06, 154.0),
+        (70.0, 0.07, 148.0),
+        (70.0, 0.10, 133.0),
+        (80.0, 0.05, 240.0),
+        (80.0, 0.06, 229.0),
+        (80.0, 0.07, 219.0),
+        (80.0, 0.10, 194.0),
+        (90.0, 0.05, 354.0),
+        (90.0, 0.06, 336.0),
+        (90.0, 0.07, 319.0),
+        (100.0, 0.06, 437.0),
+        (100.0, 0.07, 414.0),
+        (110.0, 0.06, 529.0),
+        (120.0, 0.06, 667.0),
+        (130.0, 0.06, 783.0),
+    ];
+    // Los «Des min» de la velocidad `v` salen con `f`, redondeados al metro.
+    let fits = |v: f64, f: f64| {
+        printed
+            .iter()
+            .filter(|cell| close(cell.0, v))
+            .all(|&(_, e, r)| close(min_radius(v, e, f).round(), r))
+    };
+    for v in [
+        40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0,
+    ] {
+        let f = table_friction(Standard::AuAustroads2026, v).0;
+        assert!(fits(v, f), "{v} km/h, f {f}");
+        for other in [f - 0.01, f + 0.01] {
+            assert!(!fits(v, other), "{v} km/h, f {other}");
+        }
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
 /// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018,
 /// 18,5 km/h con la 3.1-IC, 19,5 km/h con la DNER 1999, 21,4 km/h con la
-/// MRWA 2026, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y el MOP y
-/// 24,7 km/h con la SCT.
+/// MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos
+/// 24 km/h con AASHTO y el MOP y 24,7 km/h con la SCT.
 #[test]
 fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
@@ -596,6 +709,7 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((at(Standard::Es31Ic) - (127.0 * 15.0 * 0.180_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::BrDner1999) - (127.0 * 15.0 * 0.20_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::AuMrwa2026) - (127.0 * 15.0 * 0.24_f64).sqrt()).abs() < 1e-6);
+    assert!((at(Standard::AuAustroads2026) - (127.0 * 15.0 * 0.30_f64).sqrt()).abs() < 1e-6);
     assert!((16.85..16.95).contains(&at(Standard::JpKozorei)));
     assert!((17.4..17.5).contains(&at(Standard::KrGujo)));
     assert!((at(Standard::CnCjj37) - at(Standard::KrGujo)).abs() < 1e-6);
@@ -604,6 +718,7 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((19.45..19.55).contains(&at(Standard::BrDner1999)));
     assert!((21.35..21.45).contains(&at(Standard::AuMrwa2026)));
     assert!((23.0..23.2).contains(&at(Standard::MxNom004)));
+    assert!((23.85..23.95).contains(&at(Standard::AuAustroads2026)));
     assert!((24.6..24.8).contains(&at(Standard::MxSct2018)));
     for standard in Standard::ALL {
         if !matches!(
@@ -632,6 +747,10 @@ fn below_its_table_the_first_row_rules() {
     assert_eq!(table_friction(Standard::PeDg2018, 20.0), (0.17, false));
     assert_eq!(table_friction(Standard::BrDner1999, 20.0), (0.20, false));
     assert_eq!(table_friction(Standard::AuMrwa2026, 20.0), (0.24, false));
+    assert_eq!(
+        table_friction(Standard::AuAustroads2026, 30.0),
+        (0.30, false)
+    );
 }
 
 #[test]
@@ -650,13 +769,17 @@ fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::PeDg2018, 140.0), (0.08, true));
     assert_eq!(table_friction(Standard::BrDner1999, 130.0), (0.11, true));
     assert_eq!(table_friction(Standard::AuMrwa2026, 120.0), (0.12, true));
+    assert_eq!(
+        table_friction(Standard::AuAustroads2026, 140.0),
+        (0.11, true)
+    );
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
 /// bisección: hace falta que f no suba con la velocidad. Baja, salvo en los
 /// tramos llanos de las tablas de Japón, de Corea, de China, del Perú, de
-/// Brasil y de Australia Occidental, que la publican igual en varias
-/// velocidades; ninguna sube, y cada una baja en total.
+/// Brasil y de Australia, que la publican igual en varias velocidades;
+/// ninguna sube, y cada una baja en total.
 #[test]
 fn every_table_rises_in_speed_and_never_rises_in_friction() {
     for standard in Standard::ALL {
@@ -714,7 +837,7 @@ fn each_standard_is_saved_by_its_id() {
 /// antes: el mismo id, el mismo lugar en la lista y la misma de por defecto.
 /// Las nuevas van al final: primero las de Italia, luego las de Japón y de
 /// Corea, luego las de China y de México, luego la del Perú y la de Brasil, y
-/// luego la de Australia Occidental.
+/// luego las dos de Australia, la de Australia Occidental y la de Austroads.
 #[test]
 fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [
@@ -753,7 +876,10 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
         Standard::ALL[11..13],
         [Standard::PeDg2018, Standard::BrDner1999]
     );
-    assert_eq!(Standard::ALL[13..], [Standard::AuMrwa2026]);
+    assert_eq!(
+        Standard::ALL[13..],
+        [Standard::AuMrwa2026, Standard::AuAustroads2026]
+    );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
     assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
     assert_eq!(Standard::JpKozorei.id(), "kozorei-2021");
@@ -764,6 +890,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::PeDg2018.id(), "dg-2018");
     assert_eq!(Standard::BrDner1999.id(), "dner-1999");
     assert_eq!(Standard::AuMrwa2026.id(), "mrwa-2026");
+    assert_eq!(Standard::AuAustroads2026.id(), "austroads-2026");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

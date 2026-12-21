@@ -190,6 +190,7 @@ standard =
     .pe-dg-2018 = DG-2018 (페루)
     .br-dner-1999 = DNER 1999 (브라질)
     .au-mrwa-2026 = MRWA 2026 (서오스트레일리아주)
+    .au-austroads-2026 = Austroads 2026 (오스트레일리아)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -204,6 +205,7 @@ standard =
     .pe-dg-2018-short = DG-2018
     .br-dner-1999-short = DNER 1999
     .au-mrwa-2026-short = MRWA 2026
+    .au-austroads-2026-short = Austroads 2026
     .newer = 도면의 횡방향미끄럼마찰계수 표가 더 새로운 Steerline으로 저장되었습니다.
 
 ## STLN LIBRARY: 차량 라이브러리 대화상자

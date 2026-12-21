@@ -6,7 +6,7 @@
 //! dos filas se interpola en línea recta; bajo la primera fila rige la
 //! primera y sobre la última, la última. En ninguna tabla f sube con la
 //! velocidad: baja o, en los tramos llanos de las de Japón, de Corea, de
-//! China, del Perú, de Brasil y de Australia Occidental, se mantiene.
+//! China, del Perú, de Brasil y de Australia, se mantiene.
 
 use serde::{Deserialize, Serialize};
 
@@ -71,6 +71,10 @@ pub enum Standard {
     /// tabla de fricción lateral para coches y camiones.
     #[serde(rename = "mrwa-2026")]
     AuMrwa2026,
+    /// Basada en la Part 3 de la Guide to Road Design de Austroads (Australia,
+    /// 2026): su tabla de fricción lateral, columna deseable de los coches.
+    #[serde(rename = "austroads-2026")]
+    AuAustroads2026,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -331,9 +335,33 @@ const AU_MRWA2026: &[(f64, f64)] = &[
     (110.0, 0.12),
 ];
 
+/// La de Austroads (Australia), *Guide to Road Design Part 3: Geometric
+/// Design*, edición 4.0, AGRD03-26, publicada en junio de 2026: apartado 7.6,
+/// Table 7.5 «Recommended side friction factors for cars and trucks», p. 199,
+/// columna «Des max» de los coches por velocidad de proyecto. La guía usa la
+/// fórmula de Steerline (ecuación 5, apartado 7.4.1, p. 189), y los radios
+/// mínimos «Des min» de su Table 7.6 (p. 200) salen de esta columna. Vale
+/// solo en pavimento sellado (Commentary 16, p. 378). Llana de 40 a 50 km/h,
+/// de 100 a 110 km/h y de 120 a 130 km/h. No cubre sobre 130 km/h ni bajo
+/// 40 km/h, y bajo 40 km/h la guía no da fila ni regla: rige la primera, como
+/// en todas las tablas. La Part 3 manda a los proyectistas de Nueva Zelanda
+/// al manual de su NZ Transport Agency (apartado 7.7.2, p. 204).
+const AU_AUSTROADS2026: &[(f64, f64)] = &[
+    (40.0, 0.30),
+    (50.0, 0.30),
+    (60.0, 0.24),
+    (70.0, 0.19),
+    (80.0, 0.16),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (110.0, 0.12),
+    (120.0, 0.11),
+    (130.0, 0.11),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 14] = [
+    pub const ALL: [Standard; 15] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -348,6 +376,7 @@ impl Standard {
         Standard::PeDg2018,
         Standard::BrDner1999,
         Standard::AuMrwa2026,
+        Standard::AuAustroads2026,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -367,6 +396,7 @@ impl Standard {
             Standard::PeDg2018 => PE_DG2018,
             Standard::BrDner1999 => BR_DNER1999,
             Standard::AuMrwa2026 => AU_MRWA2026,
+            Standard::AuAustroads2026 => AU_AUSTROADS2026,
         }
     }
 
@@ -387,6 +417,7 @@ impl Standard {
             Standard::PeDg2018 => "dg-2018",
             Standard::BrDner1999 => "dner-1999",
             Standard::AuMrwa2026 => "mrwa-2026",
+            Standard::AuAustroads2026 => "austroads-2026",
         }
     }
 

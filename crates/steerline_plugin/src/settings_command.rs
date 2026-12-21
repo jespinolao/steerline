@@ -485,7 +485,8 @@ mod tests {
                 "SCT 2018, intersecciones (México)",
                 "DG-2018 (Perú)",
                 "DNER 1999 (Brasil)",
-                "MRWA 2026 (Australia Occidental)"
+                "MRWA 2026 (Australia Occidental)",
+                "Austroads 2026 (Australia)"
             ]
         );
         assert_eq!(index, 0);

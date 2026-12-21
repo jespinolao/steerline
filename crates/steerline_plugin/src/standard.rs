@@ -144,8 +144,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// «DM 2001 extraurbane (Italia)», «DM 2001 urbane (Italia)», «Kozorei
 /// (Japón)», «Gujo Gyuchik (Corea)», «CJJ 37-2012 (China)»,
 /// «NOM-004-SEDATU-2023 (México)», «SCT 2018, intersecciones (México)»,
-/// «DG-2018 (Perú)», «DNER 1999 (Brasil)» o «MRWA 2026 (Australia
-/// Occidental)».
+/// «DG-2018 (Perú)», «DNER 1999 (Brasil)», «MRWA 2026 (Australia
+/// Occidental)» o «Austroads 2026 (Australia)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -162,13 +162,15 @@ pub fn option_name(standard: Standard) -> String {
         Standard::PeDg2018 => tr!("standard", "pe-dg-2018"),
         Standard::BrDner1999 => tr!("standard", "br-dner-1999"),
         Standard::AuMrwa2026 => tr!("standard", "au-mrwa-2026"),
+        Standard::AuAustroads2026 => tr!("standard", "au-austroads-2026"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
-/// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999» o «MRWA 2026».
+/// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999», «MRWA 2026» o
+/// «Austroads 2026».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -185,6 +187,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::PeDg2018 => tr!("standard", "pe-dg-2018-short"),
         Standard::BrDner1999 => tr!("standard", "br-dner-1999-short"),
         Standard::AuMrwa2026 => tr!("standard", "au-mrwa-2026-short"),
+        Standard::AuAustroads2026 => tr!("standard", "au-austroads-2026-short"),
     }
 }
 
@@ -349,7 +352,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 14]| {
+        let named = |options: [&str; 15]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -365,8 +368,9 @@ mod tests {
                 "DG-2018",
                 "DNER 1999",
                 "MRWA 2026",
+                "Austroads 2026",
             ];
-            std::array::from_fn::<_, 14, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 15, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -385,6 +389,7 @@ mod tests {
                 "DG-2018 (Perú)",
                 "DNER 1999 (Brasil)",
                 "MRWA 2026 (Australia Occidental)",
+                "Austroads 2026 (Australia)",
             ])
         );
         assert_eq!(
@@ -404,6 +409,7 @@ mod tests {
                 "DG-2018 (Peru)",
                 "DNER 1999 (Brazil)",
                 "MRWA 2026 (Western Australia)",
+                "Austroads 2026 (Australia)",
             ])
         );
         assert_eq!(
@@ -423,6 +429,7 @@ mod tests {
                 "DG-2018 (Pérou)",
                 "DNER 1999 (Brésil)",
                 "MRWA 2026 (Australie-Occidentale)",
+                "Austroads 2026 (Australie)",
             ])
         );
         assert_eq!(
@@ -442,6 +449,7 @@ mod tests {
                 "DG-2018 (Peru)",
                 "DNER 1999 (Brasilien)",
                 "MRWA 2026 (Westaustralien)",
+                "Austroads 2026 (Australien)",
             ])
         );
         assert_eq!(
@@ -461,6 +469,7 @@ mod tests {
                 "DG-2018 (Perù)",
                 "DNER 1999 (Brasile)",
                 "MRWA 2026 (Australia Occidentale)",
+                "Austroads 2026 (Australia)",
             ])
         );
         assert_eq!(
@@ -480,6 +489,7 @@ mod tests {
                 "DG-2018 (秘鲁)",
                 "DNER 1999 (巴西)",
                 "MRWA 2026 (西澳大利亚州)",
+                "Austroads 2026 (澳大利亚)",
             ])
         );
         assert_eq!(
@@ -499,6 +509,7 @@ mod tests {
                 "DG-2018 (ペルー)",
                 "DNER 1999 (ブラジル)",
                 "MRWA 2026 (西オーストラリア州)",
+                "Austroads 2026 (オーストラリア)",
             ])
         );
         assert_eq!(
@@ -518,6 +529,7 @@ mod tests {
                 "DG-2018 (페루)",
                 "DNER 1999 (브라질)",
                 "MRWA 2026 (서오스트레일리아주)",
+                "Austroads 2026 (오스트레일리아)",
             ])
         );
         assert_eq!(
@@ -537,6 +549,7 @@ mod tests {
                 "DG-2018 (Peru)",
                 "DNER 1999 (Brasil)",
                 "MRWA 2026 (Austrália Ocidental)",
+                "Austroads 2026 (Austrália)",
             ])
         );
     }
