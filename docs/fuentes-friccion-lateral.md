@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia Occidental, el 2026-12-21.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -229,13 +229,32 @@ Radios mínimos del Quadro 5.4.3.2 (p. 71), en m, por peralte máximo:
 | 110 | 595 | 530 | 475 | 435 | 400 |
 | 120 | 755 | 665 | 595 | 540 | 490 |
 
+## MRWA 2026 (Australia Occidental)
+
+**Basada en** Main Roads Western Australia, *Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design*, D24#960516, junio de 2026 (revisión 4E, del 4-06-2026): el apartado 7.6, la Table 7.5 «Recommended Side Friction Factors for Cars and Trucks», p. 30, columna «Des max» (máximo deseable), por velocidad de proyecto, de 30 a 110 km/h. Recopilada el 2026-12-21. Las páginas citadas son las impresas.
+
+- **Su nombre.** «MRWA 2026»: MRWA es la sigla de Main Roads Western Australia en sus propios documentos, y 2026, el año del suplemento.
+- **Para coches y camiones a la vez.** Main Roads considera bajos los umbrales del informe AP-R211 de Austroads (2002) para decidir cuándo diseñar una curva para camiones, así que diseña toda vía para ellos, con una sola tabla para coches y camiones. Toma la f de los coches salvo donde manda el umbral de vuelco estático de los camiones, 0,35: de ahí un máximo absoluto de 0,35 / 1,15 = 0,30, por las fluctuaciones de la dirección en la curva, y un deseable 0,06 menor, el margen medio de los coches entre 40 y 60 km/h: 0,24 (§7.6, p. 30). Su nota 1 (p. 31) dice que la tabla ya considera la relación entre las velocidades de coches y camiones, así que no hace falta una velocidad de proyecto propia de los camiones. Encaja con Steerline, que usa una sola tabla para coches, buses y articulados.
+- **La columna deseable.** Steerline toma el máximo deseable, el que Main Roads pide aplicar primero: usar el absoluto (0,30 de 30 a 70 km/h; 0,26, 0,20, 0,16 y 0,12 de 80 a 110 km/h) es en Australia Occidental una «Departure from Standards», sujeta a la aprobación de su Manager Road & Traffic Engineering (§1.2, p. 9).
+- **La relación.** La misma de Steerline. El suplemento no la repite: se lee con la Part 3 de Austroads de 2021 (p. 8). Sus *Horizontal Curve Tables for General Road Design* (Main Roads, versión 5, D24#871795, junio de 2024), hechas con la columna deseable de esta tabla (suplemento, p. 30; tablas, §1, p. 4), calculan con ella el peralte (§3.4, p. 5): sobre 6 %, e = V² / (127 · R) − f, la «Horizontal Curve Equation»; hasta 6 %, lo reparten con e = V² · e<sub>max</sub> / (127 · R · (e<sub>max</sub> + f)), con e<sub>max</sub> = 6 %.
+- **Los peraltes de esas tablas.** No dicen cómo redondean el peralte; sus filas lo suben al 0,5 % siguiente. Donde no pasa del bombeo de 3 %, imprimen el bombeo, o −3 % donde admiten el peralte adverso. Con la f de Steerline, la fórmula da cada peralte impreso sobre el bombeo de sus 108 radios, de 45 a 3 000 m, y desde 40 km/h una centésima más o menos ya no da algunos (prueba `mrwa_2026_friction_gives_the_superelevations_of_its_curve_tables`, en `crates/steerline_engine/tests/side_friction.rs`, con 28 de ellos).
+- **No coincide con ninguna de las otras trece tablas:** cada una da otra f en alguna de sus velocidades (prueba `mrwa_2026_is_its_table_7_5`, en el mismo archivo).
+- **Llana en dos tramos:** 0,24 de 30 a 60 km/h y 0,12 de 100 a 110 km/h.
+- **Peralte.** El máximo general de Main Roads es 6 %, y 10 % en los ramales de giro y los lazos (§7.7.3, p. 31): cabe en el de Steerline, de −10 a 10 %.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,24, por su regla general: el suplemento no da fila ni regla bajo 30 km/h, y es el mismo valor que la tabla da de 30 a 60 km/h. En una curva de 15 m sin peralte, la tabla da 21,4 km/h (véase abajo).
+- **Sobre 110 km/h** Steerline aplica la última fila, 0,12, y la nota del cuadro nombra los 110 km/h. Las tablas de curvas de Main Roads siguen hasta 130 km/h con 0,11, un valor que la Table 7.5 no trae: con 0,12 no salen sus peraltes de 120 y 130 km/h (a 120 km/h y con R = 700 m imprimen 6,0 %; con 0,12, la fórmula da 5,40 %, que sube a 5,5 %).
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 |
+|---|---|---|---|---|---|---|---|---|---|
+| f | 0,24 | 0,24 | 0,24 | 0,24 | 0,19 | 0,16 | 0,13 | 0,12 | 0,12 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, 18,5 km/h con la Norma 3.1-IC, 19,5 km/h con la DNER 1999, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, 18,5 km/h con la Norma 3.1-IC, 19,5 km/h con la DNER 1999, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 
-- **Austroads** (Australia y Nueva Zelanda): no está, porque no se leyó su tabla de fricción lateral en los documentos oficiales.
+- **Austroads** (Australia y Nueva Zelanda): no está. La Table 7.5 de su *Guide to Road Design – Part 3: Geometric Design* (edición 4.0, AGRD03-26) sigue sin leerse: el sitio de Austroads rechazó la lectura. De Australia está la de Main Roads Western Australia (arriba), que en Australia Occidental reemplaza a la de Austroads (suplemento, p. 8).
 - **La JTG D20-2017** (China), la norma de trazado de carreteras: no trae tabla de fricción lateral. La que se deduce de los radios mínimos de su tabla 7.3.2 sube y baja con la velocidad, porque sus radios pequeños están redondeados, y Steerline pide una f que no suba con la velocidad: no está.
 - **Alemania:** sus directrices de trazado (RAL 2012, RAA 2008 y RASt 06, de la FGSV) son de pago y no se leyeron. No se sabe si traen la fricción, explícita o implícita.
 - **Reino Unido:** el CD 109 del DMRB no publica fricción lateral. La que se deduce de sus radios y peraltes depende del escalón de radio, no de la velocidad, así que no sirve como tabla por velocidad.

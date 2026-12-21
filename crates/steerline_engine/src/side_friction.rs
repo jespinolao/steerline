@@ -6,7 +6,7 @@
 //! dos filas se interpola en línea recta; bajo la primera fila rige la
 //! primera y sobre la última, la última. En ninguna tabla f sube con la
 //! velocidad: baja o, en los tramos llanos de las de Japón, de Corea, de
-//! China, del Perú y de Brasil, se mantiene.
+//! China, del Perú, de Brasil y de Australia Occidental, se mantiene.
 
 use serde::{Deserialize, Serialize};
 
@@ -66,6 +66,11 @@ pub enum Standard {
     /// (Brasil, 1999): su cuadro de la fricción transversal máxima admisible.
     #[serde(rename = "dner-1999")]
     BrDner1999,
+    /// Basada en el suplemento de Main Roads Western Australia a la Part 3 de
+    /// la Guide to Road Design de Austroads (Australia Occidental, 2026): su
+    /// tabla de fricción lateral para coches y camiones.
+    #[serde(rename = "mrwa-2026")]
+    AuMrwa2026,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -300,9 +305,35 @@ const BR_DNER1999: &[(f64, f64)] = &[
     (120.0, 0.11),
 ];
 
+/// La de Main Roads Western Australia (Australia Occidental), *Main Roads
+/// Supplement to the Austroads Guide to Road Design – Part 3: Geometric
+/// Design*, D24#960516, junio de 2026 (revisión 4E, del 4-06-2026): apartado
+/// 7.6, Table 7.5 «Recommended Side Friction Factors for Cars and Trucks»,
+/// p. 30, columna «Des max» por velocidad de proyecto. Una sola tabla para
+/// coches y camiones: Main Roads diseña toda vía para camiones y toma la f de
+/// los coches salvo donde manda el umbral de vuelco estático de los camiones
+/// (la misma página), y su nota 1 (p. 31) no pide una velocidad de proyecto
+/// aparte para los camiones. Sus *Horizontal Curve Tables* (versión 5,
+/// D24#871795, junio de 2024) calculan con esta columna y con la fórmula de
+/// Steerline (§3.4, p. 5). Llana de 30 a 60 km/h y de 100 a 110 km/h. No
+/// cubre sobre 110 km/h ni bajo 30 km/h, y bajo 30 km/h el suplemento no da
+/// fila ni regla: rige la primera, como en todas las tablas, el mismo 0,24
+/// que la tabla da hasta 60 km/h.
+const AU_MRWA2026: &[(f64, f64)] = &[
+    (30.0, 0.24),
+    (40.0, 0.24),
+    (50.0, 0.24),
+    (60.0, 0.24),
+    (70.0, 0.19),
+    (80.0, 0.16),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (110.0, 0.12),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 13] = [
+    pub const ALL: [Standard; 14] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -316,6 +347,7 @@ impl Standard {
         Standard::MxSct2018,
         Standard::PeDg2018,
         Standard::BrDner1999,
+        Standard::AuMrwa2026,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -334,6 +366,7 @@ impl Standard {
             Standard::MxSct2018 => MX_SCT2018,
             Standard::PeDg2018 => PE_DG2018,
             Standard::BrDner1999 => BR_DNER1999,
+            Standard::AuMrwa2026 => AU_MRWA2026,
         }
     }
 
@@ -353,6 +386,7 @@ impl Standard {
             Standard::MxSct2018 => "sct-2018",
             Standard::PeDg2018 => "dg-2018",
             Standard::BrDner1999 => "dner-1999",
+            Standard::AuMrwa2026 => "mrwa-2026",
         }
     }
 

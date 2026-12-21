@@ -186,6 +186,7 @@ standard =
     .mx-sct-2018 = SCT 2018, intersecciones (墨西哥)
     .pe-dg-2018 = DG-2018 (秘鲁)
     .br-dner-1999 = DNER 1999 (巴西)
+    .au-mrwa-2026 = MRWA 2026 (西澳大利亚州)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -199,6 +200,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .pe-dg-2018-short = DG-2018
     .br-dner-1999-short = DNER 1999
+    .au-mrwa-2026-short = MRWA 2026
     .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
 ## STLN LIBRARY：车辆库对话框

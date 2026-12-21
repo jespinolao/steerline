@@ -193,6 +193,7 @@ standard =
     .mx-sct-2018 = SCT 2018, intersecciones (Messico)
     .pe-dg-2018 = DG-2018 (Perù)
     .br-dner-1999 = DNER 1999 (Brasile)
+    .au-mrwa-2026 = MRWA 2026 (Australia Occidentale)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -206,6 +207,7 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .pe-dg-2018-short = DG-2018
     .br-dner-1999-short = DNER 1999
+    .au-mrwa-2026-short = MRWA 2026
     .newer = La tabella dell'aderenza trasversale del disegno è stata salvata da uno Steerline più recente.
 
 ## STLN LIBRARY: la finestra della libreria dei veicoli

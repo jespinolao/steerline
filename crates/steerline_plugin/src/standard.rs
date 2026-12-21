@@ -144,7 +144,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// «DM 2001 extraurbane (Italia)», «DM 2001 urbane (Italia)», «Kozorei
 /// (Japón)», «Gujo Gyuchik (Corea)», «CJJ 37-2012 (China)»,
 /// «NOM-004-SEDATU-2023 (México)», «SCT 2018, intersecciones (México)»,
-/// «DG-2018 (Perú)» o «DNER 1999 (Brasil)».
+/// «DG-2018 (Perú)», «DNER 1999 (Brasil)» o «MRWA 2026 (Australia
+/// Occidental)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -160,13 +161,14 @@ pub fn option_name(standard: Standard) -> String {
         Standard::MxSct2018 => tr!("standard", "mx-sct-2018"),
         Standard::PeDg2018 => tr!("standard", "pe-dg-2018"),
         Standard::BrDner1999 => tr!("standard", "br-dner-1999"),
+        Standard::AuMrwa2026 => tr!("standard", "au-mrwa-2026"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
-/// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018» o «DNER 1999».
+/// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999» o «MRWA 2026».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -182,6 +184,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::MxSct2018 => tr!("standard", "mx-sct-2018-short"),
         Standard::PeDg2018 => tr!("standard", "pe-dg-2018-short"),
         Standard::BrDner1999 => tr!("standard", "br-dner-1999-short"),
+        Standard::AuMrwa2026 => tr!("standard", "au-mrwa-2026-short"),
     }
 }
 
@@ -346,7 +349,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 13]| {
+        let named = |options: [&str; 14]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -361,8 +364,9 @@ mod tests {
                 "SCT 2018",
                 "DG-2018",
                 "DNER 1999",
+                "MRWA 2026",
             ];
-            std::array::from_fn::<_, 13, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 14, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -380,6 +384,7 @@ mod tests {
                 "SCT 2018, intersecciones (México)",
                 "DG-2018 (Perú)",
                 "DNER 1999 (Brasil)",
+                "MRWA 2026 (Australia Occidental)",
             ])
         );
         assert_eq!(
@@ -398,6 +403,7 @@ mod tests {
                 "SCT 2018, intersecciones (Mexico)",
                 "DG-2018 (Peru)",
                 "DNER 1999 (Brazil)",
+                "MRWA 2026 (Western Australia)",
             ])
         );
         assert_eq!(
@@ -416,6 +422,7 @@ mod tests {
                 "SCT 2018, intersecciones (Mexique)",
                 "DG-2018 (Pérou)",
                 "DNER 1999 (Brésil)",
+                "MRWA 2026 (Australie-Occidentale)",
             ])
         );
         assert_eq!(
@@ -434,6 +441,7 @@ mod tests {
                 "SCT 2018, intersecciones (Mexiko)",
                 "DG-2018 (Peru)",
                 "DNER 1999 (Brasilien)",
+                "MRWA 2026 (Westaustralien)",
             ])
         );
         assert_eq!(
@@ -452,6 +460,7 @@ mod tests {
                 "SCT 2018, intersecciones (Messico)",
                 "DG-2018 (Perù)",
                 "DNER 1999 (Brasile)",
+                "MRWA 2026 (Australia Occidentale)",
             ])
         );
         assert_eq!(
@@ -470,6 +479,7 @@ mod tests {
                 "SCT 2018, intersecciones (墨西哥)",
                 "DG-2018 (秘鲁)",
                 "DNER 1999 (巴西)",
+                "MRWA 2026 (西澳大利亚州)",
             ])
         );
         assert_eq!(
@@ -488,6 +498,7 @@ mod tests {
                 "SCT 2018, intersecciones (メキシコ)",
                 "DG-2018 (ペルー)",
                 "DNER 1999 (ブラジル)",
+                "MRWA 2026 (西オーストラリア州)",
             ])
         );
         assert_eq!(
@@ -506,6 +517,7 @@ mod tests {
                 "SCT 2018, intersecciones (멕시코)",
                 "DG-2018 (페루)",
                 "DNER 1999 (브라질)",
+                "MRWA 2026 (서오스트레일리아주)",
             ])
         );
         assert_eq!(
@@ -524,6 +536,7 @@ mod tests {
                 "SCT 2018, intersecciones (México)",
                 "DG-2018 (Peru)",
                 "DNER 1999 (Brasil)",
+                "MRWA 2026 (Austrália Ocidental)",
             ])
         );
     }
