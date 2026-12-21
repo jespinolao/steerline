@@ -32,10 +32,10 @@ unit = 1
 name = "casa rodante"
 color = "cargo"
 outline = 0
-z = [0.24, 1.0]
+z = [0.20, 1.0]
 shoulder = 0.55
-front = [[0.24, 0.08], [0.32, 0.02], [0.40, 0.0], [0.72, 0.0], [0.86, 0.10], [1.0, 0.30]]
-rear = [[0.24, 0.03], [0.32, 0.0], [0.88, 0.0], [1.0, 0.08]]
+front = [[0.20, 0.08], [0.30, 0.02], [0.40, 0.0], [0.72, 0.0], [0.86, 0.10], [1.0, 0.30]]
+rear = [[0.20, 0.03], [0.30, 0.0], [0.88, 0.0], [1.0, 0.08]]
 round = [0.12, 0.06, 0.08]
 floor = true
 arch = 1.12
@@ -44,13 +44,13 @@ arch = 1.12
 name = "faldón"
 color = "trim"
 view = "side"
-rect = [-0.1, 1.1, 0.24, 0.285]
+rect = [-0.1, 1.1, 0.20, 0.245]
 
 [[heavy.shells.regions]]
 name = "franja"
 color = "paint"
 view = "side"
-rect = [-0.1, 1.1, 0.42, 0.45]
+rect = [-0.1, 1.1, 0.40, 0.43]
 
 [[heavy.shells.regions]]
 name = "ventana delantera del costado"
@@ -81,7 +81,7 @@ frame = 0.015
 name = "puerta"
 view = "side"
 side = "izquierda"
-rect = [0.29, 0.34, 0.29, 0.83]
+rect = [0.29, 0.34, 0.25, 0.83]
 round = 0.05
 
 [[heavy.shells.regions]]
@@ -113,7 +113,7 @@ frame = 0.015
 name = "pilotos"
 color = "taillamp"
 view = "rear"
-rect = [0.70, 0.92, 0.33, 0.39]
+rect = [0.70, 0.92, 0.27, 0.33]
 round = 0.02
 
 # Largueros del remolque bajo la caja y su parachoques trasero.
@@ -121,7 +121,7 @@ round = 0.02
 unit = 1
 kind = "bastidor"
 x = [0.10, 0.99]
-z = [0.16, 0.24]
+z = [0.14, 0.20]
 half = 0.62
 web = 0.08
 
@@ -130,8 +130,8 @@ unit = 1
 kind = "defensa"
 x = [0.985, 0.998]
 u = 0.85
-z = [0.17, 0.215]
-top = 0.24
+z = [0.14, 0.18]
+top = 0.20
 
 # Lanza en A dentro de la planta del remolque: del enganche, en su frente,
 # al frente de la caja (`body`), donde su travesaño queda ante los

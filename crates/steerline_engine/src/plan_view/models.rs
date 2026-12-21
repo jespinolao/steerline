@@ -144,9 +144,14 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
         return (0.96, 0.96);
     }
     // Los remolques de los vehículos recreativos de AASHTO (la casa rodante
-    // del P/T y el bote del P/B y del MH/B) llevan neumáticos de automóvil:
-    // el largo gráfico de su clase.
-    if index > 0 && matches!(id, "aashto-p-t" | "aashto-p-b" | "aashto-mh-b") {
+    // del P/T y el bote del P/B y del MH/B) y la casa rodante de Austroads
+    // llevan neumáticos de automóvil: el largo gráfico de su clase.
+    if index > 0
+        && matches!(
+            id,
+            "aashto-p-t" | "aashto-p-b" | "aashto-mh-b" | "au-austroads-automovil-remolque"
+        )
+    {
         return (0.66, 0.66);
     }
     if index > 0 {
