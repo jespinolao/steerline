@@ -505,11 +505,12 @@ fn mrwa_2026_is_its_table_7_5() {
 /// (0,06 + f)); sobre 6 %, e = V² / (127 · R) − f. No dicen cómo lo
 /// redondean; sus filas lo suben al 0,5 % siguiente. Donde el peralte no pasa
 /// del bombeo de 3 %, imprimen el bombeo, o −3 % si admiten el peralte
-/// adverso: aquí van solo peraltes impresos sobre el bombeo. Con la f de
-/// Steerline cabe cada uno, y desde 40 km/h una centésima más o menos ya no
-/// cabe en alguno. Sobre la tabla, a 120 y 130 km/h, las tablas de curvas
-/// siguen con 0,11, que la Table 7.5 no trae: su última fila, la que Steerline
-/// aplica sobre 110 km/h, no cabe.
+/// adverso: aquí van solo peraltes impresos sobre el bombeo. De 30 a
+/// 110 km/h cabe cada uno con la f de Steerline. Sobre la tabla, a 120 y
+/// 130 km/h, las tablas de curvas siguen con 0,11, que la Table 7.5 no trae:
+/// ahí cabe cada uno con 0,11, y no con la última fila, el 0,12 que Steerline
+/// aplica sobre 110 km/h. Desde 40 km/h, una centésima más o menos ya no cabe
+/// en alguno.
 #[test]
 fn mrwa_2026_friction_gives_the_superelevations_of_its_curve_tables() {
     // (radio en m, velocidad en km/h, peralte impreso en %).

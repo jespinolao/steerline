@@ -44,11 +44,12 @@ const AU_SHEETS: [&str; 7] = [
     "ficha-tracto-hino-ss-2848",
 ];
 
-/// Los vehículos con ficha australiana que la prueba deja fuera. El Cat 777
-/// (05) es un camión minero fuera de ruta («Off-Highway Truck», según el
-/// título de su ficha), y no se revisó si la ADR 43/04 alcanza a un vehículo
-/// así; con el diámetro de su ficha leído en el centro de la huella, el borde
-/// exterior de su neumático delantero exterior pasa a 13,02 m.
+/// Los vehículos con ficha australiana que la prueba deja fuera, cada uno con
+/// su razón. Una máquina fuera de ruta, como un camión minero, no es un
+/// vehículo de carretera: queda fuera de la ADR 43/04. El Cat 777 (05) es un
+/// camión minero fuera de ruta («Off-Highway Truck», según el título de su
+/// ficha); con el diámetro de su ficha leído en el centro de la huella, el
+/// borde exterior de su neumático delantero exterior pasa a 13,02 m.
 const OFF_ROAD: [&str; 1] = ["ficha-minero-cat-777-05"];
 
 /// Los vehículos de la biblioteca con ficha australiana, los de alguna fuente
@@ -70,7 +71,11 @@ fn with_an_australian_sheet() -> Vec<String> {
 /// El radio al que pasa, a giro máximo, el borde exterior del neumático
 /// delantero exterior de `v`, medido desde el centro de giro en un giro a la
 /// izquierda ya asentado: la traza de esa rueda (`Sweep::wheels`), como en
-/// `published_radius.rs`.
+/// `published_radius.rs`. Sigue la convención de la biblioteca: la traza pone
+/// el borde a medio neumático del centro de la rueda, en la dirección
+/// transversal del vehículo, sin girar la rueda (`wheel_edges`, en
+/// `src/sweep.rs`). Con la rueda girada, el borde pasaría algo más afuera, del
+/// lado ancho: en el Hino 700 SS 2848, a unos 7,65 m en vez de 7,625 m.
 fn outer_front_tyre(v: &Vehicle) -> f64 {
     let radius = v.min_front_axle_radius();
     let path = Path {
@@ -121,7 +126,11 @@ fn every_vehicle_with_an_australian_sheet_is_listed() {
         .map(|id| id.to_string())
         .collect();
     listed.sort();
-    assert_eq!(with_an_australian_sheet(), listed);
+    assert_eq!(
+        with_an_australian_sheet(),
+        listed,
+        "add each vehicle with an Australian sheet to AU_SHEETS, or to OFF_ROAD with its reason, and to only one of them"
+    );
 }
 
 /// Cada vehículo de carretera con ficha australiana gira dentro del círculo de
