@@ -37,6 +37,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // dibuja como la F-150 de cabina simple, a sus medidas.
         ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
         ("aashto-p-b" | "aashto-mh-b", 1) => return commercial::boat_trailer(sketch),
+        // El remolque del automóvil con remolque de Austroads es una casa
+        // rodante con su lanza, dentro de la planta de cálculo de la guía.
+        ("au-austroads-automovil-remolque", 1) => return commercial::caravan(sketch),
         // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
         // frente de furgón, como en su modelo 3D.
         ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),

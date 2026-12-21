@@ -250,6 +250,10 @@ pub struct Region {
     /// Barras horizontales: costuras que parten la región en tantas franjas.
     #[serde(default)]
     pub bars: usize,
+    /// Lado en que va (`ambos`, `izquierda` o `derecha`): la puerta de una
+    /// casa rodante, a un solo lado.
+    #[serde(default)]
+    pub side: Side,
 }
 
 /// Lado de una pieza que no va en ambos.
@@ -464,7 +468,11 @@ pub enum Part {
     /// `rise`, la lanza va acodada: recta hasta `knee` (m detrás del
     /// enganche) y, desde ahí, subiendo `rise` (fracción de la altura) hasta
     /// `x`, donde su travesaño queda más alto. Un `knee` en `x` o detrás de
-    /// él la deja recta, y sin `rise` no se admite.
+    /// él la deja recta, y sin `rise` no se admite. Con `body`, el frente
+    /// (x) de la caja de un remolque cuyo enganche queda en su frente
+    /// (voladizo delantero 0: la planta de cálculo empieza en el enganche):
+    /// la lanza va dentro de la unidad, del enganche a ese frente, donde la
+    /// V llega a su semiancho, y su gato, si cabe delante de él.
     Lanza {
         #[serde(default)]
         unit: usize,
@@ -480,6 +488,8 @@ pub enum Part {
         rise: f64,
         #[serde(default = "yes")]
         jack: bool,
+        #[serde(default)]
+        body: Option<f64>,
     },
     /// Parabrisas envolvente de un bote: un vidrio curvo en planta, del
     /// centro, en `x[0]`, a sus extremos, en `x[1]` y a ±`u`, adonde llega de
@@ -729,9 +739,13 @@ impl Heavy {
                 web,
                 knee,
                 rise,
+                body,
                 ..
             } = p
             {
+                if let Some(front) = body {
+                    in_range("heavy.parts lanza.body", &[*front], 0.0, 1.0)?;
+                }
                 in_range("heavy.parts lanza.x", &[*x], 0.0, 1.0)?;
                 in_range("heavy.parts lanza.z", z, 0.0, 1.0)?;
                 ordered("heavy.parts lanza.z", *z)?;
@@ -843,6 +857,7 @@ mod tests {
             "knee = 1.15\nrise = 0.09",
             "rise = 0.75",
             "jack = false",
+            "body = 0.03",
         ] {
             assert!(check(fields).is_ok(), "{fields}");
         }
@@ -858,8 +873,44 @@ mod tests {
             "rise = -0.01",
             "rise = nan",
             "rise = 0.76",
+            "body = 1.5",
+            "body = -0.1",
+            "body = nan",
         ] {
             assert!(check(fields).is_err(), "{fields}");
         }
+    }
+
+    /// Una región va a los dos lados del casco, o a uno solo con `side` (la
+    /// puerta de una casa rodante); otro lado no se admite.
+    #[test]
+    fn a_region_goes_to_both_sides_or_to_one() {
+        let text = r#"
+            [colors]
+            cargo = [1, 2, 3]
+            cargo_note = "gris"
+            chassis = [4, 5, 6]
+            metal = [7, 8, 9]
+            [[shells]]
+            name = "casa rodante"
+            outline = 0
+            z = [0.24, 1.0]
+            [[shells.regions]]
+            name = "ventana"
+            color = "glass"
+            view = "side"
+            rect = [0.4, 0.5, 0.5, 0.7]
+            [[shells.regions]]
+            name = "puerta"
+            view = "side"
+            side = "izquierda"
+            rect = [0.3, 0.35, 0.26, 0.82]
+        "#;
+        let heavy: Heavy = toml::from_str(text).unwrap();
+        assert!(heavy.check().is_ok());
+        let sides: Vec<Side> = heavy.shells[0].regions.iter().map(|r| r.side).collect();
+        assert_eq!(sides, [Side::Ambos, Side::Izquierda]);
+        let wrong = text.replace("\"izquierda\"", "\"arriba\"");
+        assert!(toml::from_str::<Heavy>(&wrong).is_err());
     }
 }

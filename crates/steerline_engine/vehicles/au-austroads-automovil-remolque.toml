@@ -7,7 +7,9 @@
 # gira en 6,3 m. Articulación máxima, los 70° de los parámetros de los
 # programas de la guía. El alto del automóvil es el del auto B99 del plan de
 # distrito de Christchurch, de las mismas medidas, y el del remolque, el de
-# una casa rodante australiana, la Snowy River SRT-22.
+# una casa rodante australiana, la Snowy River SRT-22. La planta y el modelo
+# 3D dibujan el remolque como una casa rodante con su lanza en A, dentro del
+# rectángulo de la guía, que sigue siendo su planta de cálculo.
 id = "au-austroads-automovil-remolque"
 name = "Automóvil con remolque 17,60 m (Austroads)"
 class = "Passenger vehicle towing trailer (17.6 m)"
@@ -39,7 +41,7 @@ tyre_width = 0.18
 [[units]]
 length = 12.200
 width = 2.500
-height = { metres = 3.18, basis = "reference", document = "Snowy River Caravans · ficha en línea del SRT-22 (consultada el 21-12-2026)", locator = "«22ft Couples Caravan | Discover the SRT-22»: «Travel Height (mm) 3180», con «Body Length (mm) 6739», «Travel Length (mm) 9232» y «Travel Width (mm) 2390»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño, y dice que este remolque tiene las medidas máximas que permiten las Australian Design Rules (Summary, p. i). Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Se toma como casa rodante de tándem, el remolque más alto que arrastra un automóvil, y de las fichas de casas rodantes australianas que se pudieron leer, la más alta es la de la Snowy River SRT-22: 3180 mm de alto de viaje, 3,180 m, bajo el máximo legal de un remolque en Australia, 4,3 m (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otro vehículo, de referencia." }
+height = { metres = 3.18, basis = "reference", document = "Snowy River Caravans · ficha en línea del SRT-22 (consultada el 21-12-2026)", locator = "«22ft Couples Caravan | Discover the SRT-22»: «Travel Height (mm) 3180», con «Body Length (mm) 6739», «Travel Length (mm) 9232» y «Travel Width (mm) 2390»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño, y dice que este remolque tiene las medidas máximas que permiten las Australian Design Rules (Summary, p. i). Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Se toma como casa rodante de tándem, el remolque más alto que arrastra un automóvil, y de las fichas de casas rodantes australianas que se pudieron leer, la más alta es la de la Snowy River SRT-22: 3180 mm de alto de viaje, 3,180 m, bajo el máximo legal de un remolque en Australia, 4,3 m (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otro vehículo, de referencia. El modelo 3D dibuja el remolque como una casa rodante." }
 front_overhang = 0.000
 rear_overhang = 3.700
 corner_chamfer = 0.0
@@ -83,4 +85,4 @@ document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G3
 locator = "Figure 2.2 «Passenger vehicle towing trailer (17.6 m)», p. 3: el automóvil y el remolque, cada uno con su largo y su ancho; Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: el frente y la cola del automóvil, curvos"
 variant = "Standard"
 fields = ["corner_chamfer"]
-derived = "El rectángulo de cada unidad cubre su planta: el frente curvo del automóvil, 0,15 m más corto en las esquinas que en el eje, y su cola, 0,05 m; el remolque es un rectángulo. Esquinas vivas (chaflán 0), la forma más ancha."
+derived = "El rectángulo de cada unidad cubre su planta: el frente curvo del automóvil, 0,15 m más corto en las esquinas que en el eje, y su cola, 0,05 m; el remolque es un rectángulo. Esquinas vivas (chaflán 0), la forma más ancha. Dentro del rectángulo del remolque, la planta y el modelo 3D dibujan una casa rodante, cuya caja empieza 1,22 m detrás del enganche, y su lanza en A, solo de forma: la figura no la dibuja, y la planta de cálculo no cambia."
