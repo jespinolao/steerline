@@ -2023,7 +2023,11 @@ fn cut_sides(fields: &[Field], cell: &Cell, paint: [u8; 3]) -> Vec<(Piece, bool)
         cut(&own, cell, paint, &mut pieces);
         for p in &pieces {
             let [left, right] = sides(p);
-            out.push(if on_left { (left, true) } else { (right, false) });
+            out.push(if on_left {
+                (left, true)
+            } else {
+                (right, false)
+            });
         }
     }
     out
@@ -3249,7 +3253,7 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// 255 veces en los 53 vehículos con cascos de regiones (216 en los 41
+    /// 257 veces en los 53 vehículos con cascos de regiones (216 en los 41
     /// de antes de los nueve de Austroads y los tres de la RTS 18). El tope
     /// deja lugar para fichas nuevas, no para que corra en cada celda (hay
     /// miles).

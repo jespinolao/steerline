@@ -12,11 +12,11 @@ Complemento nativo de Open CAD Studio (OCS) para analizar la **trayectoria de gi
 
 ## Versión de OCS soportada
 
-**OCS 2026.49** (API de complementos 46). El complemento corre en un proceso aparte y OCS lo acepta solo si el esquema de transporte coincide con el suyo, así que **hay que recompilarlo para otra versión de OCS**: cambian juntos los pines de `ocs_plugin_api` y `opencaddocument` en `crates/steerline_plugin/Cargo.toml`, la revisión de la biblioteca de archivos de dibujo que fija `opencaddocument` (y anota `Cargo.lock`) y `api_version` en `plugin.toml`. El compilador está fijado en Rust 1.99.1 (`rust-toolchain.toml`).
+**OCS 2026.52** (API de complementos 81). El complemento corre en un proceso aparte y OCS lo acepta solo si el esquema de transporte coincide con el suyo, así que **hay que recompilarlo para otra versión de OCS**: cambian juntos los pines de `ocs_plugin_api` y `opencaddocument` en `crates/steerline_plugin/Cargo.toml`, la revisión de la biblioteca de archivos de dibujo que fija `opencaddocument` (y anota `Cargo.lock`) y `api_version` en `plugin.toml`. El compilador está fijado en Rust 1.99.1 (`rust-toolchain.toml`).
 
 ## Instalación
 
-Steerline necesita **OCS 2026.49** (API de complementos 46) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se prueba en Windows, Linux y macOS. Cada versión compila una biblioteca para cada sistema y arquitectura, y prueba cada una antes de publicarla. En OCS mismo se ha usado en Windows x86_64 y en Linux; macOS aún no se ha probado.
+Steerline necesita **OCS 2026.52** (API de complementos 81) en Windows, Linux o macOS, en x86_64 o ARM. Cada cambio se prueba en Windows, Linux y macOS. Cada versión compila una biblioteca para cada sistema y arquitectura, y prueba cada una antes de publicarla. En OCS mismo se ha usado en Windows x86_64 y en Linux; macOS aún no se ha probado.
 
 1. En OCS, abra el administrador de complementos: **Complementos** en la página de inicio, o el comando `PLUGINS`.
 2. En **Añadir desde GitHub**, pegue `https://github.com/jespinolao/steerline` y elija **Añadir repositorio**.

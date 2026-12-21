@@ -1363,14 +1363,14 @@ mod tests {
 
     #[test]
     fn wire_schema_matches_the_supported_host() {
-        // OCS 2026.49 escribe este esquema de transporte y rechaza el
+        // OCS 2026.52 escribe este esquema de transporte y rechaza el
         // complemento si no coincide. Cambia junto con los pines de
         // ocs_plugin_api y opencaddocument en Cargo.toml y con la revisión
         // de la biblioteca de dibujo que fija opencaddocument y anota
         // Cargo.lock.
         assert_eq!(
             ocs_plugin_api::version_info::wire_schema(),
-            "a7aaeb1c3d6954d0"
+            "5a27ddbe4ef52f3a"
         );
     }
 

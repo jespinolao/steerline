@@ -56,7 +56,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 
 ## インストール
 
-Steerline には、Windows、Linux、macOS (x86_64 または ARM) 上の **OCS 2026.49** (プラグイン API 46) が必要です。すべての変更は Windows、Linux、macOS でテストしています。各リリースではシステムとアーキテクチャごとにライブラリをビルドし、公開前にそれぞれをテストします。OCS 上では Windows x86_64 と Linux で使われており、macOS ではまだ試されていません。
+Steerline には、Windows、Linux、macOS (x86_64 または ARM) 上の **OCS 2026.52** (プラグイン API 81) が必要です。すべての変更は Windows、Linux、macOS でテストしています。各リリースではシステムとアーキテクチャごとにライブラリをビルドし、公開前にそれぞれをテストします。OCS 上では Windows x86_64 と Linux で使われており、macOS ではまだ試されていません。
 
 1. OCS でプラグインマネージャーを開きます。スタートページの **プラグイン**、または `PLUGINS` コマンドです。
 2. **GitHub から追加** に `https://github.com/jespinolao/steerline` を貼り付け、**リポジトリを追加** を選びます。

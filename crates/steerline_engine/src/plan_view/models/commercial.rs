@@ -1926,7 +1926,12 @@ pub(super) fn caravan(sketch: &mut Sketch<'_>) {
         true,
         Role::Body,
     );
-    sketch.rect(0.0, coupler / l, -DRAWBAR_COUPLER / half, DRAWBAR_COUPLER / half);
+    sketch.rect(
+        0.0,
+        coupler / l,
+        -DRAWBAR_COUPLER / half,
+        DRAWBAR_COUPLER / half,
+    );
     let inner = |x: f64| (outer(x) - CARAVAN_DRAWBAR_WEB) / half;
     sketch.pair(&[(coupler / l, inner(coupler)), (from, inner(reach))]);
     sketch.rect(from + 0.026, 0.976, -0.87, 0.87);
@@ -2286,9 +2291,15 @@ mod tests {
             .collect();
         assert_eq!(body.len(), 2);
         let length = 12.2;
-        assert!((body[0][0] - CARAVAN_BODY * length).abs() < 1e-9, "{body:?}");
+        assert!(
+            (body[0][0] - CARAVAN_BODY * length).abs() < 1e-9,
+            "{body:?}"
+        );
         assert!((body[0][1] - length).abs() < 1e-9, "{body:?}");
         assert!(body[1][0].abs() < 1e-9, "{body:?}");
-        assert!((body[1][1] - CARAVAN_BODY * length).abs() < 1e-9, "{body:?}");
+        assert!(
+            (body[1][1] - CARAVAN_BODY * length).abs() < 1e-9,
+            "{body:?}"
+        );
     }
 }

@@ -56,7 +56,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 
 ## 安装
 
-Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.49**（插件 API 46）。每项更改都在 Windows、Linux 和 macOS 上测试。每个版本都为每种系统和架构编译一个库，并在发布前逐一测试。在 OCS 中，它已在 Windows x86_64 和 Linux 上使用过；尚未在 macOS 上试用。
+Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.52**（插件 API 81）。每项更改都在 Windows、Linux 和 macOS 上测试。每个版本都为每种系统和架构编译一个库，并在发布前逐一测试。在 OCS 中，它已在 Windows x86_64 和 Linux 上使用过；尚未在 macOS 上试用。
 
 1. 在 OCS 中打开插件管理器：起始页上的 **插件**，或 `PLUGINS` 命令。
 2. 在 **从 GitHub 添加** 下，粘贴 `https://github.com/jespinolao/steerline`，然后选择 **添加仓库**。

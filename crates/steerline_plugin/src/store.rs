@@ -2133,17 +2133,22 @@ mod tests {
         assert_eq!(t.frame_every, crate::drive::DEFAULT_FRAME_EVERY);
     }
 
-    /// Hallazgo: el escritor de DWG descarta el XDATA de una aplicación que no
-    /// está en la tabla APPID. `HostApi::add_entity` no la registra; sí lo hace
-    /// `HostApi::write_record`. Quien dibuje debe registrar `STEERLINE` (T10).
+    /// Hallazgo: desde OCS 2026.52, el escritor de DWG registra en la tabla
+    /// APPID la aplicación que falta y conserva su XDATA; antes la descartaba.
+    /// `HostApi::add_entity` sigue sin registrarla y `HostApi::write_record` sí,
+    /// así que Steerline registra `STEERLINE` al dibujar (T10) y no depende de
+    /// lo que haga el escritor.
     #[test]
-    fn a_dwg_round_trip_drops_the_xdata_of_an_unregistered_application() {
+    fn a_dwg_round_trip_registers_a_missing_application_and_keeps_its_xdata() {
         let mut doc = Document::new();
         doc.add_entity(tagged_polyline("STEERLINE", "T-10"))
             .unwrap();
+        assert!(!doc.app_ids.contains("STEERLINE"));
 
         let reread = round_trip_dwg(doc);
-        assert_eq!(reread.entities().filter_map(id_of).count(), 0);
+        let ids: Vec<_> = reread.entities().filter_map(id_of).collect();
+        assert_eq!(ids, vec!["T-10".to_string()]);
+        assert!(reread.app_ids.contains("STEERLINE"));
     }
 
     #[test]

@@ -12,11 +12,11 @@ A native Open CAD Studio (OCS) plugin for analyzing the **vehicle turning paths*
 
 ## Supported OCS version
 
-**OCS 2026.49** (plugin API 46). The plugin runs in a separate process, and OCS accepts it only if its transport schema matches OCS's own, so **it has to be rebuilt for another OCS version**: the pins of `ocs_plugin_api` and `opencaddocument` in `crates/steerline_plugin/Cargo.toml`, the revision of the drawing-file library that `opencaddocument` pins (and `Cargo.lock` records) and `api_version` in `plugin.toml` change together. The compiler is pinned to Rust 1.99.1 (`rust-toolchain.toml`).
+**OCS 2026.52** (plugin API 81). The plugin runs in a separate process, and OCS accepts it only if its transport schema matches OCS's own, so **it has to be rebuilt for another OCS version**: the pins of `ocs_plugin_api` and `opencaddocument` in `crates/steerline_plugin/Cargo.toml`, the revision of the drawing-file library that `opencaddocument` pins (and `Cargo.lock` records) and `api_version` in `plugin.toml` change together. The compiler is pinned to Rust 1.99.1 (`rust-toolchain.toml`).
 
 ## Installation
 
-Steerline needs **OCS 2026.49** (plugin API 46) on Windows, Linux or macOS, on x86_64 or ARM. Every change is tested on Windows, Linux and macOS. Every release builds a library for each system and architecture, and tests each one before publishing it. In OCS itself it has been used on Windows x86_64 and on Linux; macOS has not been tried yet.
+Steerline needs **OCS 2026.52** (plugin API 81) on Windows, Linux or macOS, on x86_64 or ARM. Every change is tested on Windows, Linux and macOS. Every release builds a library for each system and architecture, and tests each one before publishing it. In OCS itself it has been used on Windows x86_64 and on Linux; macOS has not been tried yet.
 
 1. In OCS, open the plugin manager: **Plugins** on the start page, or the `PLUGINS` command.
 2. Under **Add from GitHub**, paste `https://github.com/jespinolao/steerline` and choose **Add repository**.
@@ -501,7 +501,7 @@ And the four design vehicles of New Zealand, from Land Transport New Zealand's R
 |---|---|---|
 | `nz-rts18-camion-mediano` | Medium rigid truck, 8.00 m | Medium rigid truck |
 | `nz-rts18-camion-grande` | Large rigid truck, 11.50 m | Large rigid truck |
-| `nz-rts18-semirremolque` | Semi-trailer, 17.90 m | Semi-trailer |
+| `nz-rts18-semirremolque` | Tractor-semitrailer, 17.90 m | Semi-trailer |
 | `nz-rts18-bus-turismo` | Tour coach, 12.60 m | Tour coach |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
