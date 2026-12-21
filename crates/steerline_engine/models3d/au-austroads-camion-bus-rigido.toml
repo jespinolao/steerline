@@ -1,0 +1,17 @@
+# Camión o bus rígido 12,50 m (Austroads): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del camión de 3 ejes de Corea, de cabina
+# avanzada con furgón y eje delantero retrasado, a las medidas de su archivo.
+# Su eje delantero va a 2,20 m del frente: la cabina llega hasta 0,82 m
+# detrás de él, 3,02 m del frente, como la de Corea y la de REDEVU, y la
+# rueda delantera queda detrás de la puerta. Cambian los colores.
+base = "kr-gujo-camion"
+vehicles = ["au-austroads-camion-bus-rigido"]
+style = "furgon"
+
+[colors]
+paint = [214, 198, 176]
+paint_note = "color de catálogo: arena claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 224, 226]
+cargo_note = "furgón gris perla claro (vehículo de diseño, sin catálogo)"

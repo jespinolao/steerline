@@ -149,11 +149,17 @@ impl Style {
             // El automóvil del P/T y del P/B de AASHTO es una F-150 de
             // cabina simple (su ficha de forma).
             "ficha-pickup-ford-f150-xl-2024" | "aashto-p-t" | "aashto-p-b" => Self::SingleCab,
-            // Los automóviles de diseño de 5,79 m (REDEVU) y de 5,80 m (DNIT)
-            // se modelan como una Chevrolet Suburban, y los turismos de
-            // diseño de Japón, de Corea y de China, de 2,0 m de alto, como el
-            // Land Cruiser (sus fichas de forma).
-            "redevu-auto-579" | "br-dnit-vp" | "jp-kozorei-turismo" | "kr-gujo-turismo"
+            // Los automóviles de diseño de 5,79 m (REDEVU), de 5,80 m (DNIT)
+            // y de 5,20 m (Austroads), este solo o con su remolque, se
+            // modelan como una Chevrolet Suburban, y los turismos de diseño
+            // de Japón, de Corea y de China, de 2,0 m de alto, como el Land
+            // Cruiser (sus fichas de forma).
+            "redevu-auto-579"
+            | "br-dnit-vp"
+            | "au-austroads-automovil"
+            | "au-austroads-automovil-remolque"
+            | "jp-kozorei-turismo"
+            | "kr-gujo-turismo"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

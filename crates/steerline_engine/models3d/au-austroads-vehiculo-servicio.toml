@@ -1,0 +1,19 @@
+# Vehículo de servicio 8,80 m (Austroads): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del camión de 2 ejes de REDEVU, de cabina
+# avanzada con furgón, a las medidas de su archivo. Cambian los colores, y
+# las ruedas traseras son simples, como las dibuja su figura: sin el
+# neumático gemelo interior.
+base = "redevu-camion-2-ejes"
+vehicles = ["au-austroads-vehiculo-servicio"]
+style = "furgon"
+
+[colors]
+paint = [196, 214, 186]
+paint_note = "color de catálogo: verde salvia claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.wheels]
+inner_duals = false
+
+[heavy.colors]
+cargo = [226, 224, 216]
+cargo_note = "furgón marfil claro (vehículo de diseño, sin catálogo)"

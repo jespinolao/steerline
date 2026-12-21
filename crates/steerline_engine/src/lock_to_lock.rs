@@ -13,7 +13,8 @@
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
 //!   camiones, buses y carros de bomberos. Los vehículos de diseño de las
 //!   normas (AASHTO, REDEVU, DG-2018, 3.1-IC, 道路構造令, 도로구조규칙, JTG D20,
-//!   el manual de la SCT y el IPR 740 del DNIT) toman el de la norma.
+//!   el manual de la SCT, el IPR 740 del DNIT y la AP-G34-23 de Austroads)
+//!   toman el de la norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
@@ -134,7 +135,7 @@ const CAT_745: LockToLock = LockToLock {
 /// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
 /// el de la norma (su clase, como «automóvil» o «semirremolque», podría
 /// darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 60] = [
+const BY_ID: [(&str, LockToLock); 72] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
     ("aashto-mh", STANDARD),
@@ -195,6 +196,18 @@ const BY_ID: [(&str, LockToLock); 60] = [
     ("br-dnit-cg", STANDARD),
     ("br-dnit-bt9", STANDARD),
     ("br-dnit-btl", STANDARD),
+    ("au-austroads-automovil", STANDARD),
+    ("au-austroads-automovil-remolque", STANDARD),
+    ("au-austroads-vehiculo-servicio", STANDARD),
+    ("au-austroads-camion-bus-rigido", STANDARD),
+    ("au-austroads-bus-rigido-largo", STANDARD),
+    ("au-austroads-bus-articulado", STANDARD),
+    ("au-austroads-semirremolque", STANDARD),
+    ("au-austroads-semirremolque-largo", STANDARD),
+    ("au-austroads-bitren-25", STANDARD),
+    ("au-austroads-bitren-26", STANDARD),
+    ("au-austroads-tren-tipo-1", STANDARD),
+    ("au-austroads-tritren", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

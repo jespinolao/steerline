@@ -1,0 +1,47 @@
+# Automóvil con remolque 17,60 m (Austroads): ficha de forma del modelo 3D.
+# Vehículo de diseño: el automóvil es el de Austroads solo (su ficha, la
+# forma de la Chevrolet Suburban del automóvil 5,79 m de REDEVU), a las
+# medidas de su archivo; el remolque, que la guía dibuja como un rectángulo
+# hasta el enganche sobre un tándem de ruedas simples, es una caja cerrada
+# de esquinas apenas redondeadas, con sus pasos de rueda, sus pilotos y su
+# bastidor, sin lanza aparte. x en fracciones del largo de cada unidad desde
+# su frente, z de la altura y u del semiancho; radios y retiros en metros.
+# Forma ilustrativa dentro de la envolvente de cálculo.
+base = "au-austroads-automovil"
+vehicles = ["au-austroads-automovil-remolque"]
+style = "suv"
+doors = 4
+
+[heavy.colors]
+cargo = [232, 228, 218]
+cargo_note = "remolque blanco hueso (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# El remolque: su caja sigue la planta de la unidad, desde el enganche, con
+# pasos de rueda sobre el tándem.
+[[heavy.shells]]
+unit = 1
+name = "caja"
+color = "cargo"
+outline = 0
+z = [0.20, 1.0]
+round = [0.04, 0.03, 0.03]
+floor = true
+arch = 1.12
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.70, 0.92, 0.22, 0.25]
+round = 0.02
+
+# Largueros del remolque bajo la caja.
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.0, 0.99]
+z = [0.14, 0.20]
+half = 0.62
+web = 0.08

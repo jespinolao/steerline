@@ -54,7 +54,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 146] = [
+const PUBLISHED: [(&str, f64, &str); 158] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -611,6 +611,26 @@ const PUBLISHED: [(&str, f64, &str); 146] = [
     ("br-dnit-cg", 13.74, "«Raio mín. externo = 13,74 m»"),
     ("br-dnit-bt9", 14.81, "«Raio mín. externo = 14,81 m»"),
     ("br-dnit-btl", 16.61, "«Raio mín. externo = 16,61 m»"),
+    // Austroads' AP-G34-23 (2023), Appendix A: the smallest radius of each
+    // vehicle's own templates, measured to the outside front steer wheel (§1
+    // and §4) without saying where on the tyre. By the maintainer's decision
+    // (2026-12-21) it is read at the outer edge of the tyre, as ADR 43/04
+    // measures its turning circle, and it is not full lock (§3.1). The car
+    // towing a trailer turns with its 12.5 m template, not with the car's
+    // 6.3 m; the A-double and the B-triple, with their 15 m templates, the
+    // only ones they have under 20 m.
+    ("au-austroads-automovil", 6.3, "«6.3 m radius»"),
+    ("au-austroads-automovil-remolque", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-vehiculo-servicio", 9.0, "«9 m radius, 5 km/h»"),
+    ("au-austroads-camion-bus-rigido", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-bus-rigido-largo", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-bus-articulado", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-semirremolque", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-semirremolque-largo", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-bitren-25", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-bitren-26", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-tren-tipo-1", 15.0, "«15 m radius, 5 to 15 km/h»"),
+    ("au-austroads-tritren", 15.0, "«15 m radius, 5 to 15 km/h»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (

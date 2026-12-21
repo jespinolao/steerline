@@ -1,0 +1,12 @@
+# Automóvil 5,20 m (Austroads): ficha de forma del modelo 3D. Vehículo de
+# diseño con la forma del automóvil 5,79 m de REDEVU, una Chevrolet
+# Suburban, como el VP del DNIT, a las medidas de su archivo: 2,20 m de
+# alto, el del auto B99, de las mismas cinco medidas. Solo cambia el color.
+base = "redevu-auto-579"
+vehicles = ["au-austroads-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [204, 192, 222]
+paint_note = "color de catálogo: lila claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

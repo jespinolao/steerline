@@ -10,6 +10,9 @@
 //! - `dg2018-t3s2s1s2` y `dg2018-c2r1`: el antetren convertidor de un eje del
 //!   semirremolque remolque y del remolque simple del DG-2018, el del WB-20D
 //!   con su cola más atrás; lo demás, también con su ficha de forma pesada.
+//! - `au-austroads-tren-tipo-1`: el dolly de dos ejes del tren de carretera
+//!   tipo I de Austroads, el mismo con su tándem y su lanza de 5,00 m; lo
+//!   demás, también con su ficha de forma pesada.
 //! - `ficha-portuario-kalmar-drg450`: el reach stacker Kalmar DRG450-60S5 en la
 //!   postura de transporte, con un contenedor ISO de 40 pies atravesado
 //!   adelante: ruedas gemelas delanteras bajo guardabarros curvos, cabina EGO
@@ -83,8 +86,9 @@ pub(super) fn build(
     spec: Option<&Spec>,
     index: usize,
 ) -> (Hub, WheelPaints) {
-    // Del WB-20D, del DE-2545, del DE-2970 y del T3S2S1S2 y del C2R1 del
-    // DG-2018 solo llega aquí su antetren convertidor (`is_converter_dolly`).
+    // Del WB-20D, del DE-2545, del DE-2970, del T3S2S1S2 y del C2R1 del
+    // DG-2018 y del tren de carretera tipo I de Austroads solo llega aquí su
+    // antetren convertidor (`is_converter_dolly`).
     if crate::side_view::is_converter_dolly(c.id, index) {
         return build_converter_dolly(b, c, spec, index);
     }

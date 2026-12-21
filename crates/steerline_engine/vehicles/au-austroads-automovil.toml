@@ -1,0 +1,59 @@
+# Automóvil 5,20 m (Austroads): el «Passenger vehicle (5.2 m)» de la Design
+# Vehicles and Turning Path Templates Guide de Austroads (AP-G34-23, 2023),
+# Figure 2.1. La guía da su planta acotada y una sola plantilla de giro, de
+# 6,3 m de radio en la rueda delantera exterior; no da vías, neumáticos,
+# altura ni tope de dirección. Las vías y el neumático se leen en la figura;
+# el alto es el del auto B99 del plan de distrito de Christchurch, de las
+# mismas medidas.
+id = "au-austroads-automovil"
+name = "Automóvil 5,20 m (Austroads)"
+class = "Passenger vehicle (5.2 m)"
+# atan(3.05 / (sqrt(6.3² - 3.05²) - 0.92)) = 33.589°
+max_steer = 0.586243242762
+silueta = "auto"
+
+[[units]]
+length = 5.200
+width = 1.940
+height = { metres = 2.2, basis = "design", document = "Christchurch City Council · Christchurch District Plan, capítulo 7 «Transport», «Appendix 5: B99 Car» (plano 1028-22, septiembre de 2013)", locator = "lámina «Appendix 5: B99 Car», plano 1028-22: alto 2,200 m, largo 5,200 m, ancho 1,940 m y «Track Width» 1,840 m; Austroads, Guide to Road Design Part 3: Geometric Design (AGRD03-26, ed. 4.0, junio de 2026), Commentary 9, p. 372: el vehículo del percentil 99 es el «Austroads Design Car», y su Table C9.1 «Design vehicle dimensions (m)» le da largo 5,20, ancho 1,94, distancia entre ejes 3,05 y voladizos 0,95 y 1,20 (adaptada de la AS/NZS 2890.1:2004)", derived = "La AP-G34-23 no da el alto de sus vehículos: sus figuras son plantas, sin vista lateral. La AGRD Part 3 llama auto de diseño de Austroads al del percentil 99 de su tabla de autos de diseño (p. 372), con las mismas cinco medidas que este automóvil: es el B99 de la norma de estacionamientos que cita la tabla, y el plan de distrito de Christchurch lo dibuja con su alto, 2,200 m. Es una decisión del mantenedor (2026-12-21): el máximo legal de Australia, 4,3 m, que toman los vehículos pesados de la guía, no describe un automóvil." }
+front_overhang = 0.950
+rear_overhang = 1.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.950
+track = 1.660
+tyre_width = 0.18
+
+[units.rear_axle]
+position = 4.000
+track = 1.760
+tyre_width = 0.18
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: planta acotada con «950» del frente al eje delantero en el eje del vehículo (y «800» en las esquinas), «3050» entre ejes, «1200» del eje trasero a la cola en el eje (y «1150» en las esquinas), «5200» de largo y «1940» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+derived = "Las cotas de la figura cierran el largo: 0,95 + 3,05 + 1,20 = 5,20 m. Los voladizos son los del eje del vehículo, los mayores: el frente y la cola son curvos, y en las esquinas miden 0,80 y 1,15 m."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: «1840» entre las caras exteriores de los neumáticos delanteros y «1940» de ancho de la carrocería; la figura dibuja los neumáticos sin acotarlos, con la misma vía en los dos ejes"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 1,94 m del ancho como escala. Cada neumático mide 0,171 m, y las líneas de la cota de 1,84 m parten de sus caras exteriores: es el ancho sobre los neumáticos, no la vía, y las caras quedan 0,05 m por dentro del costado; la vía de la figura, de centro a centro, es 1,669 m en los dos ejes. El neumático se redondea hacia arriba al centímetro, 0,18 m, y la cara exterior de las ruedas delanteras se deja donde la dibuja la figura: vía delantera = 1,84 − 0,18 = 1,660 m, con el borde exterior de la rueda a 0,92 m del centro del eje. Es la lectura del lado seguro: con ese borde más afuera, en el costado de la carrocería, el radio de la rueda delantera exterior daría un ángulo mayor (ver la fuente de max_steer). Las ruedas traseras van en el costado de la carrocería (vía + ancho de neumático = ancho), 0,05 m por fuera de donde las dibuja la figura: vía trasera = 1,94 − 0,18 = 1,760 m. Así la traza de la rueda trasera interior queda igual o por dentro de la que da la figura."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Appendix A «List of Turning Templates Available», p. 19, «Passenger vehicle (5.2 m)»: «6.3 m radius», su única plantilla; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11, y su nota 1: en el radio mínimo absoluto el conductor no lleva la dirección a tope en el sitio, y ese radio admite giros con distintos ángulos de dirección; 3.4.1, p. 12"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas y como mide la ADR 43/04 el círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11), y el ángulo sale del radio menor de las plantillas del vehículo, aquí la única: R = 6,3 m, con L = 3,05 m. Con el borde exterior de la rueda delantera exterior a d = 0,92 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(3,05 / (5,5125 − 0,92)) = 33,589°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 5,513 m. El radio de una plantilla no es el giro a tope: la guía dice que en su radio mínimo el conductor no lleva la dirección a tope (p. 11), así que el ángulo real del automóvil puede ser mayor. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 33,08°."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: «5200» de largo y «1940» de ancho; el frente y la cola, curvos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "La figura dibuja el frente curvo, 0,15 m más corto en las esquinas que en el eje, y la cola, 0,05 m. El rectángulo de 5,20 por 1,94 m los cubre: esquinas vivas (chaflán 0), la forma más ancha de la carrocería."

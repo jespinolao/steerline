@@ -1,0 +1,86 @@
+# Automóvil con remolque 17,60 m (Austroads): el «Passenger vehicle towing
+# trailer (17.6 m)» de la Design Vehicles and Turning Path Templates Guide de
+# Austroads (AP-G34-23, 2023), Figure 2.2: el automóvil de la Figure 2.1 con
+# un remolque de tándem de las medidas máximas que permiten las Australian
+# Design Rules, nuevo en esta edición. Gira con su plantilla menor, de
+# 12,5 m de radio en la rueda delantera exterior; el mismo automóvil, solo,
+# gira en 6,3 m. Articulación máxima, los 70° de los parámetros de los
+# programas de la guía. El alto del automóvil es el del auto B99 del plan de
+# distrito de Christchurch, de las mismas medidas, y el del remolque, el
+# máximo de la ADR 43/04.
+id = "au-austroads-automovil-remolque"
+name = "Automóvil con remolque 17,60 m (Austroads)"
+class = "Passenger vehicle towing trailer (17.6 m)"
+# atan(3.05 / (sqrt(12.5² - 3.05²) - 0.92)) = 15.231°
+max_steer = 0.265824690722
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "auto"
+
+[[units]]
+length = 5.200
+width = 1.940
+height = { metres = 2.2, basis = "design", document = "Christchurch City Council · Christchurch District Plan, capítulo 7 «Transport», «Appendix 5: B99 Car» (plano 1028-22, septiembre de 2013)", locator = "lámina «Appendix 5: B99 Car», plano 1028-22: alto 2,200 m, largo 5,200 m, ancho 1,940 m y «Track Width» 1,840 m; Austroads, Guide to Road Design Part 3: Geometric Design (AGRD03-26, ed. 4.0, junio de 2026), Commentary 9, p. 372: el vehículo del percentil 99 es el «Austroads Design Car», y su Table C9.1 «Design vehicle dimensions (m)» le da largo 5,20, ancho 1,94, distancia entre ejes 3,05 y voladizos 0,95 y 1,20 (adaptada de la AS/NZS 2890.1:2004)", derived = "La AP-G34-23 no da el alto de sus vehículos: sus figuras son plantas, sin vista lateral. Su automóvil con remolque usa el automóvil de diseño de Austroads (Summary, p. i), al que la AGRD Part 3 llama así en su tabla de autos de diseño (p. 372), con sus mismas cinco medidas: es el B99 de la norma de estacionamientos que cita la tabla, y el plan de distrito de Christchurch lo dibuja con su alto, 2,200 m. Es una decisión del mantenedor (2026-12-21), la misma del automóvil solo." }
+front_overhang = 0.950
+rear_overhang = 1.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.400
+
+[units.steer_axle]
+position = 0.950
+track = 1.660
+tyre_width = 0.18
+
+[units.rear_axle]
+position = 4.000
+track = 1.760
+tyre_width = 0.18
+
+[[units]]
+length = 12.200
+width = 2.500
+height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.2.4.1: el alto máximo de un remolque, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas) y su Summary, p. i, dice que el remolque de este vehículo tiene las medidas máximas que permiten las Australian Design Rules", derived = "La guía no da el alto de sus vehículos de diseño, y dice que este remolque tiene las medidas máximas que permiten las Australian Design Rules. Se toma el alto máximo de un remolque de la ADR 43/04, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman los máximos legales de sus países: es una decisión del mantenedor (2026-12-21), del lado seguro." }
+front_overhang = 0.000
+rear_overhang = 3.700
+corner_chamfer = 0.0
+towed_from_hitch = 8.500
+
+[units.rear_axle]
+position = 8.500
+track = 2.240
+tyre_width = 0.26
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.2 «Passenger vehicle towing trailer (17.6 m)», p. 3: planta acotada, de adelante hacia atrás, con «950» del frente del automóvil a su eje delantero, «3050» entre sus ejes, «1400» de su eje trasero al enganche, «5200» de largo del automóvil, «200» de su cola al enganche, «8500» del enganche al centro del tándem del remolque, «1000» entre los ejes del tándem, «3700» de ese centro a la cola, «12200» del enganche a la cola, «17600» de largo total, «1940» de ancho del automóvil y «2500» del remolque; Summary, p. i: el vehículo nuevo usa el automóvil de diseño de Austroads con un remolque de las medidas máximas de las Australian Design Rules; Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: «1200» del eje trasero a la cola del automóvil"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La figura del conjunto es un mapa de bits; sus cotas impresas fijan la planta. (1) Automóvil: el de la figura del automóvil solo, con sus mismas cotas: voladizo delantero 0,95 m, 3,05 m entre ejes y cola de 1,20 m detrás del eje trasero; largo 5,20 m. El enganche va 1,40 m detrás de su eje trasero, 0,20 m detrás de su cola. (2) Remolque: la figura dibuja su caja hasta el enganche, sin lanza aparte, así que su voladizo delantero, medido desde el enganche, vale 0; 8,50 m del enganche al centro del tándem, que se trata como un eje equivalente, y cola de 3,70 m desde ese centro; largo 8,50 + 3,70 = 12,20 m, la cota de la figura. Cierre: 0,95 + 3,05 + 1,40 + 12,20 = 17,60 m."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: «1840» entre las caras exteriores de los neumáticos delanteros y «1940» de ancho; Figure 2.2 «Passenger vehicle towing trailer (17.6 m)», p. 3: «1840» y «1940» en el automóvil y «2500» de ancho del remolque, con su tándem de neumáticos simples dibujado a ras de sus costados"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La guía no da vías ni neumáticos: se leen en las figuras. (1) Automóvil: en la figura del automóvil solo, vectorial, con la cota de 1,94 m como escala, cada neumático mide 0,171 m y la cota de 1,84 m va entre sus caras exteriores. El neumático se redondea hacia arriba al centímetro, 0,18 m; la cara exterior de las ruedas delanteras queda donde la dibuja la figura: vía delantera = 1,84 − 0,18 = 1,660 m, con el borde exterior de la rueda a 0,92 m del centro del eje, la lectura que da el ángulo menor (ver la fuente de max_steer); las ruedas traseras van en el costado (vía + ancho de neumático = ancho), 0,05 m por fuera de donde las dibuja la figura: vía trasera = 1,94 − 0,18 = 1,760 m. (2) Remolque: en la figura del conjunto, un mapa de bits de unos 24 mm por píxel a la escala de la cota de 2,50 m, cada neumático mide 11 píxeles entre las líneas de sus caras, 0,259 m, con la cara exterior en el costado. Se redondea hacia arriba al centímetro, 0,26 m, con la cara exterior en el costado: vía = 2,50 − 0,26 = 2,240 m. Así las trazas de las ruedas traseras quedan iguales o por dentro de las que dan las figuras."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Appendix A «List of Turning Templates Available», p. 19, «Passenger vehicle towing trailer (17.6 m)»: «12.5 m radius, 5 km/h», 15 m, 20 m y 30 m; «Passenger vehicle (5.2 m)»: «6.3 m radius»; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11, y su nota 1: en el radio mínimo absoluto el conductor no lleva la dirección a tope en el sitio"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas y como mide la ADR 43/04 el círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11), y el ángulo sale de la plantilla menor del conjunto, la de R = 12,5 m, con L = 3,05 m. Con el borde exterior de la rueda delantera exterior a d = 0,92 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(3,05 / (12,1222 − 0,92)) = 15,231°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,610 m. El mismo automóvil, solo, gira en 6,3 m, su única plantilla, con 33,589°: la guía no da al conjunto una plantilla menor que la de 12,5 m, y con ella se toma el ángulo menor, del lado seguro, como en el automóvil con remolque casa rodante de AASHTO, que gira con el radio de su propia fila (decisión del mantenedor, 2026-12-21). Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 15,12°."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "3.5 «Software Parameters», p. 14: donde haya articulación, el ángulo máximo de articulación de los programas de trayectorias se fija en 70°, el ángulo en el pivote entre el vehículo y la espina del remolque"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "Tope de la articulación que la guía fija para los programas de trayectorias, 70°: 1,221730 rad, redondeado hacia abajo."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.2 «Passenger vehicle towing trailer (17.6 m)», p. 3: el automóvil y el remolque, cada uno con su largo y su ancho; Figure 2.1 «Passenger vehicle (5.2 m)», p. 3: el frente y la cola del automóvil, curvos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "El rectángulo de cada unidad cubre su planta: el frente curvo del automóvil, 0,15 m más corto en las esquinas que en el eje, y su cola, 0,05 m; el remolque es un rectángulo. Esquinas vivas (chaflán 0), la forma más ancha."

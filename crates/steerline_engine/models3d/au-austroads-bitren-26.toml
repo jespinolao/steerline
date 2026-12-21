@@ -1,0 +1,19 @@
+# Bitrén 26,00 m (Austroads): ficha de forma del modelo 3D. Vehículo de
+# diseño: la forma del bitrén de 25 m de Austroads, a las medidas de cada
+# unidad de su archivo: tracto de cabina avanzada con tándem y dos
+# semirremolques furgón con eje triple. El furgón del primer semirremolque
+# llega a 0,709 de su largo, 8,02 m (su figura dibuja 8,05 m), y termina
+# 1,43 m delante del segundo pivote, más allá de las esquinas del segundo
+# semirremolque (1,33 m); las patas de apoyo quedan 3,12 m detrás del primer
+# pivote y 4,05 m detrás del segundo. Cambian los colores.
+base = "au-austroads-bitren-25"
+vehicles = ["au-austroads-bitren-26"]
+style = "tracto"
+
+[colors]
+paint = [182, 210, 198]
+paint_note = "color de catálogo: verde menta claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [224, 222, 214]
+cargo_note = "semirremolques gris cálido claro (vehículo de diseño, sin catálogo)"

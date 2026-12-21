@@ -40,10 +40,13 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
         // frente de furgón, como en su modelo 3D.
         ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
-        // Los antetrenes de la SCT, de dos ejes, y los del DG-2018, de uno
-        // (el del T3S2S1S2 y el del remolque del C2R1), cuya cola pasa más
+        // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
+        // (el del T3S2S1S2 y el del remolque del C2R1), y el dolly de dos
+        // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
         // atrás del eje que la del WB-20D.
-        ("mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2", 2) | ("dg2018-c2r1", 1) => {
+        ("mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2", 2)
+        | ("dg2018-c2r1", 1)
+        | ("au-austroads-tren-tipo-1", 2) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
         }
@@ -65,6 +68,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             // detrás de él, como la del camión de 2 ejes de REDEVU (2,04 m
             // de cabina y 1,22 m de voladizo), y no se queda delante del eje.
             "kr-gujo-camion" => return commercial::truck_with_cab(sketch, 3.32),
+            // El del camión o bus rígido de Austroads va a 2,20 m: su cabina
+            // llega también 0,82 m detrás de él.
+            "au-austroads-camion-bus-rigido" => return commercial::truck_with_cab(sketch, 3.02),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha

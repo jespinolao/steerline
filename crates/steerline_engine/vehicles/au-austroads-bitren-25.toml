@@ -1,0 +1,102 @@
+# Bitrén 25,00 m (Austroads): el «B-double (25 m)» de la Design Vehicles and
+# Turning Path Templates Guide de Austroads (AP-G34-23, 2023), Figure 2.9:
+# tracto con tándem motriz y dos semirremolques con eje triple, unidos por
+# dos quintas ruedas, todos de ruedas gemelas; la segunda quinta rueda va en
+# el centro del eje triple del primer semirremolque. Gira con su plantilla
+# menor, de 12,5 m de radio en la rueda delantera exterior; articulación
+# máxima, los 70° de los parámetros de los programas de la guía. El fin del
+# tracto y del primer semirremolque, las vías y los neumáticos se leen en la
+# figura; el alto es el máximo de la ADR 43/04.
+id = "au-austroads-bitren-25"
+name = "Bitrén 25,00 m (Austroads)"
+class = "B-double (25 m)"
+# atan(4.00 / (sqrt(12.5² - 4.00²) - 1.25)) = 20.687°
+max_steer = 0.361063803839
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "semirremolque"
+
+[[units]]
+length = 6.210
+width = 2.500
+height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.1.3.1: el alto máximo de un vehículo de motor, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño: sus figuras son plantas, sin vista lateral. Se toma el máximo legal de un vehículo de motor en Australia, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman los de sus países: es una decisión del mantenedor (2026-12-21), del lado seguro, también en el tracto, cuya cabina llega a él con su deflector de techo. La guía nombra la ADR 43/04 en su apartado del radio de giro (p. 11)." }
+front_overhang = 1.000
+rear_overhang = 1.210
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.400
+
+[units.steer_axle]
+position = 1.000
+track = 2.220
+tyre_width = 0.28
+
+[units.rear_axle]
+position = 5.000
+track = 1.880
+# Ruedas gemelas: el par que dibuja la figura, a ras del costado (ver su
+# fuente).
+tyre_width = 0.62
+
+[[units]]
+length = 10.860
+width = 2.500
+height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.2.4.1: el alto máximo de un remolque, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "El máximo legal de un remolque en Australia, 4,3 m, aplicado a la caja del primer semirremolque: es una decisión del mantenedor (2026-12-21), del lado seguro." }
+front_overhang = 0.900
+rear_overhang = 1.860
+corner_chamfer = 0.0
+towed_from_hitch = 8.100
+hitch_from_rear_axle = 0.0
+
+[units.rear_axle]
+position = 9.000
+track = 1.880
+tyre_width = 0.62
+
+[[units]]
+length = 12.500
+width = 2.500
+height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.2.4.1: el alto máximo de un remolque, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "El máximo legal de un remolque en Australia, 4,3 m, aplicado a la caja del segundo semirremolque: es una decisión del mantenedor (2026-12-21), del lado seguro." }
+front_overhang = 0.200
+rear_overhang = 2.900
+corner_chamfer = 0.0
+towed_from_hitch = 9.400
+
+[units.rear_axle]
+position = 9.600
+track = 1.880
+tyre_width = 0.62
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.9 «B-double (25 m)», p. 5: planta acotada, de adelante hacia atrás, con «1000» del frente al eje delantero, «4000» del eje delantero al centro del tándem del tracto, «400» de la primera quinta rueda, por delante de ese centro, «900» del primer pivote al frente del primer semirremolque, «8100» del primer pivote al centro de su eje triple, «200» del segundo pivote al frente del segundo semirremolque, «9400» del segundo pivote al centro de su eje triple, «1300» entre los ejes de cada grupo, «2900» de ese centro a la cola, «25000» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3; Austroads, Guide to Road Design Part 3: Geometric Design (AGRD03-26, ed. 4.0, junio de 2026), Table C19.1 «Austroads design vehicle wheelbases and front overhangs», p. 383, columna «B-double (25 m)»: 1, 4, −0,4, 8,1 y 9,4"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, al que la figura acota las distancias; la tabla de batallas de la AGRD Part 3 (p. 383) da las mismas. La figura no acota el fin del tracto, el del primer semirremolque ni dónde va la segunda quinta rueda: se midieron en ella, que es vectorial, con la cota de 25,00 m como escala. (1) Tracto: voladizo delantero 1,00 m y 4,00 m al centro del tándem; la primera quinta rueda, 0,40 m por delante de ese centro (desplazamiento −0,40 m). Su cabina, de todo el ancho, llega a 3,00 m del frente, y detrás sigue un bastidor de 0,94 m de ancho que termina, con la cola de sus neumáticos traseros, 1,209 m detrás del centro del tándem: voladizo trasero 1,21 m, redondeado hacia arriba, y largo 1,00 + 4,00 + 1,21 = 6,21 m, todo del ancho de la cabina (lado seguro). (2) Primer semirremolque: frente 0,90 m por delante del primer pivote y 8,10 m de él al centro de su eje triple; la segunda quinta rueda va en ese centro, donde se encuentran las cotas de 8,10 y 9,40 m. Su caja de todo el ancho mide 7,70 m, del frente al primer eje del grupo, y detrás sigue un bastidor de 0,94 m de ancho que termina, con la cola de sus neumáticos traseros, 1,859 m detrás del centro del eje triple: voladizo trasero 1,86 m, redondeado hacia arriba, y largo 0,90 + 8,10 + 1,86 = 10,86 m, todo del ancho de la caja (lado seguro); esa cola queda bajo el frente del segundo semirremolque, 1,10 m detrás de la caja. (3) Segundo semirremolque: frente 0,20 m por delante del segundo pivote, 9,40 m de él al centro de su eje triple y cola de 2,90 m desde ese centro; largo 0,20 + 9,40 + 2,90 = 12,50 m. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 1,00 + 4,00 − 0,40 + 8,10 + 9,40 + 2,90 = 25,00 m."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.9 «B-double (25 m)», p. 5: «2500» de ancho; la figura dibuja los neumáticos, simples delante y gemelos en los demás ejes, a ras del costado, sin acotarlos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 2,50 m del ancho como escala. (1) Eje delantero: neumáticos de 0,279 m con la cara exterior en el costado; vía de centro a centro, 2,221 m. El neumático se redondea hacia arriba al centímetro, 0,28 m, con la cara exterior en el costado (vía + ancho de neumático = ancho): vía = 2,50 − 0,28 = 2,220 m, con el borde exterior de la rueda a 1,25 m del centro del eje, donde lo dibuja la figura. (2) Tándem y ejes triples: dos neumáticos de 0,279 m por lado con un hueco de unos 0,056 m; el par mide 0,615 m, con la cara exterior en el costado y los centros de los pares a 1,885 m. Steerline representa cada par por una sola huella: 0,615 m, redondeado hacia arriba al centímetro, 0,62 m, con la cara exterior en el costado: vía = 2,50 − 0,62 = 1,880 m. Así las trazas de las ruedas traseras quedan iguales o por dentro de las que da la figura."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Appendix A «List of Turning Templates Available», p. 20, «B-double (25 m)»: «12.5 m radius, 5 km/h», 15 m, 20 m y 30 m; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11, y su nota 1: en el radio mínimo absoluto el conductor no lleva la dirección a tope en el sitio"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas y como mide la ADR 43/04 el círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11), y el ángulo sale del radio menor de las plantillas del vehículo: R = 12,5 m, con L = 4,00 m, la distancia entre ejes del tracto, al centro de su tándem. Con el borde exterior de la rueda delantera exterior a d = 1,25 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(4,00 / (11,8427 − 1,25)) = 20,687°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,323 m. El radio de una plantilla no es el giro a tope: la guía dice que en su radio mínimo el conductor no lleva la dirección a tope (p. 11), así que el ángulo real del tracto puede ser mayor. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 20,44°."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "3.5 «Software Parameters», p. 14: donde haya articulación, el ángulo máximo de articulación de los programas de trayectorias se fija en 70°, el ángulo en el pivote entre el vehículo y la espina del remolque"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "Tope de la articulación que la guía fija para los programas de trayectorias, 70°: 1,221730 rad, redondeado hacia abajo, en las dos articulaciones."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.9 «B-double (25 m)», p. 5: la cabina del tracto y las cajas de los semirremolques, rectángulos de todo el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "La figura dibuja la cabina y las cajas como rectángulos: esquinas vivas (chaflán 0), la forma más ancha."

@@ -208,6 +208,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         .strip_suffix(crate::vehicle::UNCOUPLED_ID_SUFFIX)
         .unwrap_or(id);
     const TANDEM: &[f64] = &[-0.61, 0.61];
+    // Los grupos de los vehículos de diseño de Austroads de ejes a 1,30 m.
+    const AU_TANDEM: &[f64] = &[-0.65, 0.65];
+    const AU_TRIDEM: &[f64] = &[-1.30, 0.0, 1.30];
     match (id, index) {
         ("dg2018-t3s3", 1) => &[-1.22, 0.0, 1.22],
         ("dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12", 0) => TANDEM,
@@ -256,6 +259,22 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
             &[-0.625, 0.625]
         }
         ("br-dnit-ca", 1) | ("br-dnit-bt9" | "br-dnit-btl", 1 | 2) => &[-1.24, 0.0, 1.24],
+        // Vehículos de diseño de Austroads (AP-G34-23, Figures 2.2 a 2.12),
+        // con los ejes a las distancias que acotan sus figuras: el tándem del
+        // remolque del automóvil, a 1,00 m; el del bus articulado y el del
+        // tracto del tritrén, a 1,40 m; los demás tándems, el del dolly
+        // incluido, y los ejes triples, a 1,30 m, salvo los del tritrén, a
+        // 1,25 m.
+        ("au-austroads-automovil-remolque", 1) => &[-0.50, 0.50],
+        ("au-austroads-bus-articulado" | "au-austroads-tritren", 0) => &[-0.70, 0.70],
+        ("au-austroads-camion-bus-rigido" | "au-austroads-bus-rigido-largo", 0) => AU_TANDEM,
+        ("au-austroads-semirremolque" | "au-austroads-semirremolque-largo", 0) => AU_TANDEM,
+        ("au-austroads-bitren-25" | "au-austroads-bitren-26", 0) => AU_TANDEM,
+        ("au-austroads-tren-tipo-1", 0 | 2) => AU_TANDEM,
+        ("au-austroads-semirremolque" | "au-austroads-semirremolque-largo", 1) => AU_TRIDEM,
+        ("au-austroads-bitren-25" | "au-austroads-bitren-26", 1 | 2) => AU_TRIDEM,
+        ("au-austroads-tren-tipo-1", 1 | 3) => AU_TRIDEM,
+        ("au-austroads-tritren", 1..=3) => &[-1.25, 0.0, 1.25],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -282,15 +301,17 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// convertidor («converter dolly»): la unidad 2 del doble semirremolque
 /// WB-20D de AASHTO, de un eje, y la de los tractos con semirremolque y
 /// remolque DE-2545 y DE-2970 de la SCT, de dos; del DG-2018, la unidad 2
-/// del T3S2S1S2 y el antetren del remolque del C2R1, su unidad 1, de un eje.
+/// del T3S2S1S2 y el antetren del remolque del C2R1, su unidad 1, de un eje;
+/// de Austroads, el dolly de dos ejes del tren de carretera tipo I, su
+/// unidad 2.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
-    matches!(
-        (id, index),
-        (
-            "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2",
-            2
-        ) | ("dg2018-c2r1", 1)
-    )
+    let dolly = match id {
+        "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2" => 2,
+        "au-austroads-tren-tipo-1" => 2,
+        "dg2018-c2r1" => 1,
+        _ => return false,
+    };
+    index == dolly
 }
 
 /// Largo de `vehicle` recto, de punta a punta: del frente de la primera
@@ -1411,7 +1432,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 146);
+        assert_eq!(vehicles.len(), 158);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

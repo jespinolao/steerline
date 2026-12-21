@@ -256,6 +256,7 @@ category =
     .cn-jtg-d20 = China — JTG D20
     .mx-sct = México — SCT
     .br-dnit = Brasil — DNIT
+    .au-austroads = Australia — Austroads
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

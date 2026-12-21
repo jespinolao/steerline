@@ -1,0 +1,62 @@
+# Bus rígido largo 14,50 m (Austroads): el «Long rigid bus (14.5 m)» de la
+# Design Vehicles and Turning Path Templates Guide de Austroads (AP-G34-23,
+# 2023), Figure 2.5: un bus de eje delantero y tándem trasero de ruedas
+# gemelas. Gira con su plantilla menor, de 12,5 m de radio en la rueda
+# delantera exterior; la guía no da vías, neumáticos, altura ni tope de
+# dirección, ni dice si el eje trasero del tándem es dirigido: se toma fijo.
+# Las vías y los neumáticos se leen en la figura; el alto es el máximo de la
+# ADR 43/04.
+id = "au-austroads-bus-rigido-largo"
+name = "Bus rígido largo 14,50 m (Austroads)"
+class = "Long rigid bus (14.5 m)"
+# atan(8.40 / (sqrt(12.5² - 8.40²) - 1.25)) = 46.373°
+max_steer = 0.809353677771
+silueta = "bus"
+
+[[units]]
+length = 14.500
+width = 2.500
+height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.1.3.1: el alto máximo de un vehículo de motor, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño: sus figuras son plantas, sin vista lateral. Se toma el máximo legal de un vehículo de motor en Australia, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman los de sus países: es una decisión del mantenedor (2026-12-21), del lado seguro. La guía nombra la ADR 43/04 en su apartado del radio de giro (p. 11)." }
+front_overhang = 2.600
+rear_overhang = 3.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.600
+track = 2.240
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 11.000
+track = 1.940
+# Ruedas gemelas: el par que dibuja la figura, a ras del costado (ver su
+# fuente).
+tyre_width = 0.56
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.5 «Long rigid bus (14.5 m)», p. 4: planta acotada con «2600» del frente al eje delantero, «8400» del eje delantero al centro del tándem, «3500» de ese centro a la cola, «1300» entre los ejes del tándem, «14500» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+derived = "El tándem trasero, de 1,30 m entre ejes, se trata con un eje equivalente en su centro, al que la figura acota la distancia entre ejes y el voladizo trasero. La guía no dice si su eje trasero es dirigido: se toma fijo, el eje equivalente en el centro del tándem, como en los vehículos de la biblioteca. Cierre: 2,60 + 8,40 + 3,50 = 14,50 m; desde el último eje, la cola queda a 3,50 − 0,65 = 2,85 m."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.5 «Long rigid bus (14.5 m)», p. 4: «2500» de ancho; la figura dibuja los neumáticos, simples delante y gemelos en el tándem, a ras del costado, sin acotarlos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 2,50 m del ancho como escala. (1) Eje delantero: neumáticos de 0,254 m con la cara exterior en el costado; vía de centro a centro, 2,246 m. El neumático se redondea hacia arriba al centímetro, 0,26 m, con la cara exterior en el costado (vía + ancho de neumático = ancho): vía = 2,50 − 0,26 = 2,240 m, con el borde exterior de la rueda a 1,25 m del centro del eje, donde lo dibuja la figura. (2) Tándem: dos neumáticos de 0,254 m por lado con un hueco de unos 0,05 m; el par mide 0,559 m, con la cara exterior en el costado y los centros de los pares a 1,941 m. Steerline representa cada par por una sola huella: 0,559 m, redondeado hacia arriba al centímetro, 0,56 m, con la cara exterior en el costado: vía = 2,50 − 0,56 = 1,940 m. Así la traza de la rueda trasera interior queda igual o por dentro de la que da la figura."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Appendix A «List of Turning Templates Available», p. 19, «Long rigid bus (14.5 m)»: «12.5 m radius, 5 km/h», 15 m, 20 m y 30 m; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11, y su nota 1: en el radio mínimo absoluto el conductor no lleva la dirección a tope en el sitio"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas y como mide la ADR 43/04 el círculo de giro, que la guía iguala a su radio mínimo de 12,5 m (p. 11), y el ángulo sale del radio menor de las plantillas del vehículo: R = 12,5 m, con L = 8,40 m, al centro del tándem. Con el borde exterior de la rueda delantera exterior a d = 1,25 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(8,40 / (9,2569 − 1,25)) = 46,373°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,605 m. El radio de una plantilla no es el giro a tope: la guía dice que en su radio mínimo el conductor no lleva la dirección a tope (p. 11), así que el ángulo real del bus puede ser mayor. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 45,91°."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, Ed. 4.0, mayo de 2023)"
+locator = "Figure 2.5 «Long rigid bus (14.5 m)», p. 4: la carrocería, un rectángulo de «14500» por «2500»"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "La figura dibuja la carrocería como un rectángulo, con esquinas vivas (chaflán 0): es la planta de un vehículo de diseño, no la de un bus real de frente redondeado, y su radio se mide en la rueda, no en el frente."

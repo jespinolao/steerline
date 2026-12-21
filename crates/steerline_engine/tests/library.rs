@@ -224,10 +224,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 146);
+    assert_eq!(ids.len(), 158);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 146);
+    assert_eq!(ids.len(), 158);
 }
 
 #[test]
@@ -345,9 +345,18 @@ fn every_builtin_names_its_silhouette() {
     use Silhouette::*;
     for v in builtin() {
         let want = match v.id.as_str() {
-            "redevu-auto-468" | "redevu-auto-579" | "ficha-bicicleta" | "es31ic-turismo"
-            | "jp-kozorei-turismo" | "kr-gujo-turismo" | "cn-jtg-d20-turismo" | "aashto-p-t"
-            | "aashto-p-b" | "br-dnit-vp" => Auto,
+            "redevu-auto-468"
+            | "redevu-auto-579"
+            | "ficha-bicicleta"
+            | "es31ic-turismo"
+            | "jp-kozorei-turismo"
+            | "kr-gujo-turismo"
+            | "cn-jtg-d20-turismo"
+            | "aashto-p-t"
+            | "aashto-p-b"
+            | "br-dnit-vp"
+            | "au-austroads-automovil"
+            | "au-austroads-automovil-remolque" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -362,7 +371,8 @@ fn every_builtin_names_its_silhouette() {
             | "dg2018-b4-1"
             | "es31ic-autobus-rigido"
             | "br-dnit-o"
-            | "br-dnit-or" => Bus,
+            | "br-dnit-or"
+            | "au-austroads-bus-rigido-largo" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
             | "es31ic-furgon"
@@ -375,7 +385,9 @@ fn every_builtin_names_its_silhouette() {
             | "cn-jtg-d20-camion"
             | "dg2018-c2r1"
             | "mx-sct-c"
-            | "br-dnit-co" => Camion,
+            | "br-dnit-co"
+            | "au-austroads-vehiculo-servicio"
+            | "au-austroads-camion-bus-rigido" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -396,11 +408,18 @@ fn every_builtin_names_its_silhouette() {
             | "br-dnit-bt7"
             | "br-dnit-cg"
             | "br-dnit-bt9"
-            | "br-dnit-btl" => Semirremolque,
+            | "br-dnit-btl"
+            | "au-austroads-semirremolque"
+            | "au-austroads-semirremolque-largo"
+            | "au-austroads-bitren-25"
+            | "au-austroads-bitren-26"
+            | "au-austroads-tren-tipo-1"
+            | "au-austroads-tritren" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
             | "es31ic-autobus-articulado"
-            | "cn-jtg-d20-bus-articulado" => BusArticulado,
+            | "cn-jtg-d20-bus-articulado"
+            | "au-austroads-bus-articulado" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
             other => panic!("{other}: sin silueta esperada en la prueba"),
