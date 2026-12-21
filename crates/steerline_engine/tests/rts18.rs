@@ -112,10 +112,12 @@ const TIGHTEST: [(&str, f64); 4] = [
 
 /// Each vehicle steers the angle that puts the outer front corner of its
 /// plan, square as its sheets draw it, on the radius of its tightest sheet,
-/// atan(L / (√(R² − (L + a)²) − w / 2)), rounded down, to five decimals at
-/// most, so that the simulated turn puts the corner on the radius or just
-/// outside it (tests/published_radius.rs): the turn of that sheet, which
-/// the guide gives, and not a steering lock, which it does not.
+/// atan(L / (√(R² − (L + a)²) − w / 2)), rounded down to the safe side by
+/// less than 1e-5 rad: with the exact angle, the simulated turn can leave
+/// the corner some hundredths of a millimetre inside the radius; rounded
+/// down, it passes on it or just outside (tests/published_radius.rs). It is
+/// the turn of that sheet, which the guide gives, and not a steering lock,
+/// which it does not.
 #[test]
 fn each_vehicle_steers_the_angle_of_its_tightest_sheet() {
     for (id, radius) in TIGHTEST {

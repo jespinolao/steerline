@@ -501,7 +501,7 @@ And the four design vehicles of New Zealand, from Land Transport New Zealand's R
 |---|---|---|
 | `nz-rts18-camion-mediano` | Medium rigid truck, 8.00 m | Medium rigid truck |
 | `nz-rts18-camion-grande` | Large rigid truck, 11.50 m | Large rigid truck |
-| `nz-rts18-semirremolque` | Tractor-semitrailer, 17.90 m | Semi-trailer |
+| `nz-rts18-semirremolque` | Semi-trailer, 17.90 m | Semi-trailer |
 | `nz-rts18-bus-turismo` | Tour coach, 12.60 m | Tour coach |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
