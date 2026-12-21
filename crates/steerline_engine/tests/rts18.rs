@@ -28,7 +28,7 @@ const DESIGNS: [Design; 4] = [
         row: "Medium rigid truck",
         length: 8.00,
         widths: &[2.50],
-        heights: &[3.48],
+        heights: &[3.76],
         axles: &[1.25, 6.25],
         hitches: &[],
     },
