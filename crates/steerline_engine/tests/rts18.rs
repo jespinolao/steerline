@@ -14,17 +14,21 @@ use common::vehicle;
 /// Each vehicle as the guide gives it: `row`, its name in the guide; the
 /// overall length (the figure's 17,90 m on the semi-trailer, whose text says
 /// 18 m); the width of each unit, 2,50 m («Vehicle width is 2500 mm»); the
-/// heights, which the guide does not give (New Zealand's legal 4,3 m, and
-/// on the semi-trailer the 4,371 m Auckland Transport prints for its own of
-/// the same lengths); the drawn axles from the front, at the figures'
-/// spacings, and the king pin from the front.
+/// heights, which the guide does not give, by the maintainer's rule of
+/// 2026-12-21: without a readable maker's sheet, those Auckland Transport
+/// prints for its design vehicles of each class (its 8,3 m and 11,5 m trucks
+/// and its 14,5 m coach), rounded up to the centimetre, and on the
+/// semi-trailer New Zealand's legal 4,3 m, which the 4,371 m Auckland
+/// Transport prints for its own of the same lengths exceeds; the drawn axles
+/// from the front, at the figures' spacings, and the king pin from the
+/// front.
 const DESIGNS: [Design; 4] = [
     Design {
         id: "nz-rts18-camion-mediano",
         row: "Medium rigid truck",
         length: 8.00,
         widths: &[2.50],
-        heights: &[4.30],
+        heights: &[3.48],
         axles: &[1.25, 6.25],
         hitches: &[],
     },
@@ -33,7 +37,7 @@ const DESIGNS: [Design; 4] = [
         row: "Large rigid truck",
         length: 11.50,
         widths: &[2.50],
-        heights: &[4.30],
+        heights: &[4.25],
         axles: &[1.30, 7.70, 9.10],
         hitches: &[],
     },
@@ -42,7 +46,7 @@ const DESIGNS: [Design; 4] = [
         row: "Semi-trailer",
         length: 17.90,
         widths: &[2.50, 2.50],
-        heights: &[4.371, 4.371],
+        heights: &[4.30, 4.30],
         axles: &[1.40, 5.10, 6.50, 13.25, 14.55, 15.85, 17.15],
         hitches: &[5.40],
     },
@@ -51,7 +55,7 @@ const DESIGNS: [Design; 4] = [
         row: "Tour coach",
         length: 12.60,
         widths: &[2.50],
-        heights: &[4.30],
+        heights: &[3.89],
         axles: &[2.35, 8.60, 9.95],
         hitches: &[],
     },

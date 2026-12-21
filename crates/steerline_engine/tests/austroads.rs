@@ -14,11 +14,17 @@ use steerline_engine::Variant;
 
 /// Each vehicle as the guide gives it: `row`, its name in §2.1 (p. 3) and
 /// Appendix A (pp. 19 and 20); the overall length; the width of each unit
-/// (2,50 m, the car's 1,94 m and the long semi-trailer's 3,00 m); the heights
-/// (the legal 4,3 m of ADR 43/04, the 2,20 m of the B99 car, of the same
-/// plan as the guide's car, and the 1,25 m fifth wheel of the A-double's
-/// dolly, as on the library's other dollies); the drawn axles from the
-/// front, and the king pins and couplings from the front. The figures give
+/// (2,50 m, the car's 1,94 m and the long semi-trailer's 3,00 m); the heights,
+/// which the guide does not give, by the maintainer's rule of 2026-12-21:
+/// those of real vehicles of each class on their makers' sheets (Freighter's
+/// semi-trailers, 4,3 m, also on the prime movers, and Snowy River's SRT-22
+/// caravan, 3,18 m, on the car's trailer), else those of design documents of
+/// the region, rounded up to the centimetre (the 2,20 m of the B99 car, of
+/// the same plan as the guide's car, and Auckland Transport's for its 8,3 m
+/// and 12,6 m trucks, 14,5 m coach and 19,0 m articulated bus), and the
+/// 1,25 m fifth wheel of the A-double's dolly, as on the library's other
+/// dollies; the drawn axles from the front, and the king pins and couplings
+/// from the front. The figures give
 /// every axle spacing: 1,00 m on the car's trailer, 1,40 m on the
 /// articulated bus and on the B-triple's prime mover, 1,25 m on the
 /// B-triple's triples and 1,30 m on every other group.
@@ -37,7 +43,7 @@ const DESIGNS: [Design; 12] = [
         row: "Passenger vehicle towing trailer (17.6 m)",
         length: 17.60,
         widths: &[1.94, 2.5],
-        heights: &[2.2, 4.3],
+        heights: &[2.2, 3.18],
         axles: &[0.95, 4.0, 13.4, 14.4],
         hitches: &[5.4],
     },
@@ -46,7 +52,7 @@ const DESIGNS: [Design; 12] = [
         row: "Service vehicle (8.8 m)",
         length: 8.80,
         widths: &[2.5],
-        heights: &[4.3],
+        heights: &[3.48],
         axles: &[1.5, 6.5],
         hitches: &[],
     },
@@ -55,7 +61,7 @@ const DESIGNS: [Design; 12] = [
         row: "Single unit truck/bus (12.5 m)",
         length: 12.50,
         widths: &[2.5],
-        heights: &[4.3],
+        heights: &[4.25],
         axles: &[2.2, 8.4, 9.7],
         hitches: &[],
     },
@@ -64,7 +70,7 @@ const DESIGNS: [Design; 12] = [
         row: "Long rigid bus (14.5 m)",
         length: 14.50,
         widths: &[2.5],
-        heights: &[4.3],
+        heights: &[3.89],
         axles: &[2.6, 10.35, 11.65],
         hitches: &[],
     },
@@ -73,7 +79,7 @@ const DESIGNS: [Design; 12] = [
         row: "Articulated bus (19 m)",
         length: 19.00,
         widths: &[2.5, 2.5],
-        heights: &[4.3, 4.3],
+        heights: &[3.31, 3.31],
         axles: &[2.6, 8.1, 9.5, 16.5],
         hitches: &[11.5],
     },

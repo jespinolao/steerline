@@ -8,7 +8,8 @@
 # queda fuera de esa prueba. Articulación máxima, los 70° de los parámetros
 # de los programas de la guía. El fin del tracto y de los dos primeros
 # semirremolques, el frente del segundo, las vías y los neumáticos se leen
-# en la figura; el alto es el máximo de la ADR 43/04.
+# en la figura; el alto es el de los semirremolques de carga general de
+# Freighter, también en el tracto.
 id = "au-austroads-tritren"
 name = "Tritrén 35,40 m (Austroads)"
 class = "B-triple (35.4 m)"
@@ -21,7 +22,7 @@ silueta = "semirremolque"
 [[units]]
 length = 7.760
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.1.3.1: el alto máximo de un vehículo de motor, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño: sus figuras son plantas, sin vista lateral. Se toma el máximo legal de un vehículo de motor en Australia, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman los de sus países: es una decisión del mantenedor (2026-12-21), del lado seguro, también en el tracto, cuya cabina llega a él con su deflector de techo. La guía nombra la ADR 43/04 en su apartado del radio de giro (p. 11)." }
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La AP-G34-23 no da el alto de sus vehículos: sus figuras son plantas, sin vista lateral. Se toma el alto del conjunto, el de sus semirremolques, que siguen la regla del mantenedor (2026-12-21) con los semirremolques de carga general de Freighter: 4300 mm, 4,300 m, también el máximo legal de un vehículo de motor en Australia (ADR 43/04, cl. 6.1.3.1). Se aplica también al tracto, como en los demás tractos de la biblioteca: la cabina de un tracto, con su deflector de techo, llega a 3,5 a 4,1 m, y una cota menor podría quedar bajo la real; el modelo 3D dibuja la cabina dentro de ese alto. Es un alto tomado de otros vehículos, de referencia." }
 front_overhang = 1.500
 rear_overhang = 1.260
 corner_chamfer = 0.0
@@ -42,7 +43,7 @@ tyre_width = 0.62
 [[units]]
 length = 11.440
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.2.4.1: el alto máximo de un remolque, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "El máximo legal de un remolque en Australia, 4,3 m, aplicado a la caja del primer semirremolque: es una decisión del mantenedor (2026-12-21), del lado seguro." }
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Los semirremolques de carga general de Freighter, de cortinas, frigorífico y furgón, para semirremolques solos, B-doubles y trenes de carretera, dan 4300 mm de alto total, 4,300 m, el máximo legal de un remolque en Australia (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otros vehículos, de referencia, aplicado a la caja del primer semirremolque." }
 front_overhang = 1.430
 rear_overhang = 1.810
 corner_chamfer = 0.0
@@ -57,7 +58,7 @@ tyre_width = 0.62
 [[units]]
 length = 11.440
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.2.4.1: el alto máximo de un remolque, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "El máximo legal de un remolque en Australia, 4,3 m, aplicado a la caja del segundo semirremolque: es una decisión del mantenedor (2026-12-21), del lado seguro." }
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Los semirremolques de carga general de Freighter, de cortinas, frigorífico y furgón, para semirremolques solos, B-doubles y trenes de carretera, dan 4300 mm de alto total, 4,300 m, el máximo legal de un remolque en Australia (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otros vehículos, de referencia, aplicado a la caja del segundo semirremolque." }
 front_overhang = 1.430
 rear_overhang = 1.810
 corner_chamfer = 0.0
@@ -72,7 +73,7 @@ tyre_width = 0.62
 [[units]]
 length = 13.730
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.2.4.1: el alto máximo de un remolque, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "El máximo legal de un remolque en Australia, 4,3 m, aplicado a la caja del tercer semirremolque: es una decisión del mantenedor (2026-12-21), del lado seguro." }
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Los semirremolques de carga general de Freighter, de cortinas, frigorífico y furgón, para semirremolques solos, B-doubles y trenes de carretera, dan 4300 mm de alto total, 4,300 m, el máximo legal de un remolque en Australia (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otros vehículos, de referencia, aplicado a la caja del tercer semirremolque." }
 front_overhang = 1.430
 rear_overhang = 3.000
 corner_chamfer = 0.0

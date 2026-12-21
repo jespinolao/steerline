@@ -6,7 +6,8 @@
 # equivalente va donde lo ponen sus láminas, a unos 7,2 m del delantero, y no
 # a los 6,7 m impresos, que barren menos hacia adentro. Su radio menor,
 # 12,5 m (lámina 14), lo recorre la esquina delantera exterior de la
-# carrocería. El alto es el máximo legal de Nueva Zelanda.
+# carrocería. El alto es el del autocar interurbano de 14,5 m de Auckland
+# Transport.
 id = "nz-rts18-bus-turismo"
 name = "Bus de turismo 12,60 m (RTS 18)"
 class = "Tour coach"
@@ -17,7 +18,7 @@ silueta = "bus"
 [[units]]
 length = 12.600
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Land Transport Rule: Vehicle Dimensions and Mass 2016 (Rule 41001/2016), Nueva Zelanda, compilación al 3 de noviembre de 2025", locator = "Schedule 2 «Dimension requirements», p. 86 (p. 96 del PDF): «Height» «All vehicles» 4.3; nota 4, p. 88 (p. 98 del PDF): «Height limit is inclusive of load restraining devices»; la RTS 18 no da el alto de sus vehículos de diseño", derived = "La RTS 18 no da el alto de sus vehículos de diseño: su figura (p. 10) y sus láminas solo los dibujan, para identificarlos. Se toma el máximo legal de Nueva Zelanda, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman el de su país; el alto dibujado queda por debajo." }
+height = { metres = 3.89, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0303, aprobada el 14-08-2024)", locator = "lámina VT0303 «AT - 14.5m Intercity Coach - Rear Steer», p. 18 del PDF: «Overall Body Height» 3.886m, con «Overall Length» 14.500m y «Overall Width» 2.550m; la RTS 18 no da el alto de sus vehículos de diseño", derived = "La RTS 18 no da el alto de sus vehículos de diseño: su figura (p. 10) y sus láminas solo los dibujan, para identificarlos. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. No se pudo leer ninguna ficha de fabricante con el alto de un autocar de turismo vendido en Nueva Zelanda; se toma el del autocar interurbano de 14,5 m de Auckland Transport, un documento oficial de diseño del país: 3,886 m, redondeado hacia arriba, 3,890 m, bajo el máximo legal de Nueva Zelanda, 4,3 m (Land Transport Rule: Vehicle Dimensions and Mass 2016, Schedule 2). Es un alto tomado de otro documento, de referencia; el que dibujan las láminas de la RTS 18, unos 3,7 m con el equipo del techo, queda por debajo. La RTS 18 usa la curva de este autocar también para los camiones rígidos de más de 11,5 m (cuadro de la p. 12; p. 7), que pueden ser más altos, pero su vehículo de diseño es un autocar de turismo: quien necesite el alto de otro vehículo crea un vehículo propio." }
 front_overhang = 2.350
 rear_overhang = 3.050
 corner_chamfer = 0.0

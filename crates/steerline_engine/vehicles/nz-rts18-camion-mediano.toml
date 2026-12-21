@@ -3,8 +3,8 @@
 # heavy motor vehicles (RTS 18, agosto de 2007), figura de la p. 6 y láminas 1
 # a 5 de sus curvas de 2007: dos ejes y 2,5 m de ancho. Sus láminas confirman
 # los 5,0 m entre ejes. Su radio menor, 10 m (lámina 1), lo recorre la esquina
-# delantera exterior de la carrocería. El alto es el máximo legal de Nueva
-# Zelanda.
+# delantera exterior de la carrocería. El alto es el del camión rígido de
+# diseño de 8,3 m de Auckland Transport.
 id = "nz-rts18-camion-mediano"
 name = "Camión rígido mediano 8,00 m (RTS 18)"
 class = "Medium rigid truck"
@@ -15,7 +15,7 @@ silueta = "camion"
 [[units]]
 length = 8.000
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Land Transport Rule: Vehicle Dimensions and Mass 2016 (Rule 41001/2016), Nueva Zelanda, compilación al 3 de noviembre de 2025", locator = "Schedule 2 «Dimension requirements», p. 86 (p. 96 del PDF): «Height» «All vehicles» 4.3; nota 4, p. 88 (p. 98 del PDF): «Height limit is inclusive of load restraining devices»; la RTS 18 no da el alto de sus vehículos de diseño", derived = "La RTS 18 no da el alto de sus vehículos de diseño: su figura (p. 6) y sus láminas solo los dibujan, para identificarlos. Se toma el máximo legal de Nueva Zelanda, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman el de su país; el alto dibujado queda por debajo." }
+height = { metres = 3.48, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0102, aprobada el 14-08-2024)", locator = "lámina VT0102 «AT Design Vehicle - 8.3m - Truck», p. 4 del PDF: «Overall Body Height» 3.471m, con «Overall Length» 8.300m y «Overall Width» 2.550m; la RTS 18 no da el alto de sus vehículos de diseño", derived = "La RTS 18 no da el alto de sus vehículos de diseño: su figura (p. 6) y sus láminas solo los dibujan, para identificarlos. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. No se pudo leer ninguna ficha de fabricante o carrocero de Nueva Zelanda con el alto de un camión rígido mediano con caja; se toma el del camión rígido de diseño de 8,3 m de Auckland Transport, un documento oficial de diseño del país: 3,471 m, redondeado hacia arriba, 3,480 m, bajo el máximo legal de Nueva Zelanda, 4,3 m (Land Transport Rule: Vehicle Dimensions and Mass 2016, Schedule 2). Es un alto tomado de otro documento, de referencia. La figura de la p. 6 dibuja el camión algo más alto, unos 3,75 m hasta el techo de su caja (lectura del dibujo), pero no lo acota." }
 front_overhang = 1.250
 rear_overhang = 1.750
 corner_chamfer = 0.0

@@ -4,7 +4,8 @@
 # tándem trasero de ruedas gemelas. Gira con su plantilla menor, de 12,5 m de
 # radio en la rueda delantera exterior, el radio mínimo absoluto que la guía
 # le fija; no da vías, neumáticos, altura ni tope de dirección. Las vías y
-# los neumáticos se leen en la figura; el alto es el máximo de la ADR 43/04.
+# los neumáticos se leen en la figura; el alto es el del camión rígido de
+# diseño de 12,6 m de Auckland Transport.
 id = "au-austroads-camion-bus-rigido"
 name = "Camión o bus rígido 12,50 m (Austroads)"
 class = "Single unit truck/bus (12.5 m)"
@@ -15,7 +16,7 @@ silueta = "camion"
 [[units]]
 length = 12.500
 width = 2.500
-height = { metres = 4.3, basis = "design", document = "Commonwealth of Australia · Vehicle Standard (Australian Design Rule 43/04 – Vehicle Configuration and Dimensions) 2006, compilación n.º 7 (F2025C00109, 30-01-2025)", locator = "cl. 6.1.3.1: el alto máximo de un vehículo de motor, 4,3 m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño: sus figuras son plantas, sin vista lateral. Se toma el máximo legal de un vehículo de motor en Australia, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman los de sus países: es una decisión del mantenedor (2026-12-21), del lado seguro. La guía nombra la ADR 43/04 en su apartado del radio de giro (p. 11)." }
+height = { metres = 4.25, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0104, aprobada el 14-08-2024)", locator = "lámina VT0104 «AT Design Vehicle - 12.6m - Truck - No hitch», p. 6 del PDF: «Overall Body Height» 4.249m, con «Overall Length» 12.600m y «Overall Width» 2.550m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La AP-G34-23 no da el alto de sus vehículos: sus figuras son plantas, sin vista lateral. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. La clase reúne el camión y el bus rígidos de 12,5 m, y el más alto es el camión con caja, del que no se pudo leer ninguna ficha de fabricante o carrocero con su alto; se toma el del camión rígido de diseño de 12,6 m, sin enganche, de Auckland Transport, un documento oficial de diseño de la región de Austroads (Australia y Nueva Zelanda): 4,249 m, redondeado hacia arriba, 4,250 m, bajo el máximo legal de un vehículo de motor en Australia, 4,3 m (ADR 43/04, cl. 6.1.3.1). Es un alto tomado de otro documento, de referencia." }
 front_overhang = 2.200
 rear_overhang = 3.450
 corner_chamfer = 0.0
