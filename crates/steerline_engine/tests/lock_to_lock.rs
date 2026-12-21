@@ -207,8 +207,8 @@ fn of_length(base: &str, length: f64) -> Vehicle {
 
 /// El valor de una clase rige solo dentro de los largos de sus propias
 /// láminas: hasta el auto del percentil 95 y el furgón de reparto, y entre
-/// la primera y la última lámina de los camiones rígidos (VT0050 a VT0052),
-/// de los buses rígidos (VT0102 a VT0109) y de los carros de bomberos, sin
+/// la primera y la última lámina de los camiones rígidos (VT0102 a VT0104),
+/// de los buses rígidos (VT0306 a VT0303) y de los carros de bomberos, sin
 /// los largos de los conjuntos ni del bus articulado.
 #[test]
 fn a_class_value_needs_the_length_of_its_sheets() {
@@ -254,10 +254,10 @@ fn towing_of_length(base: &str, class: Option<&str>, length: f64) -> Vehicle {
 }
 
 /// Un conjunto se juzga con los largos de las láminas de su propio tipo, no
-/// con los de otro: un tracto con semirremolque, de 17,9 m (VT0053) a
-/// 19,38 m (VT0060); un camión rígido con remolque, de 22,236 m (VT0061) a
-/// 23,15 m (VT0063); un bus articulado, el de una sola lámina, hasta 19 m
-/// (VT0110). Acortados o alargados a mano.
+/// con los de otro: un tracto con semirremolque, de 17,9 m (VT0204) a
+/// 19,38 m (VT0105); un camión rígido con remolque, de 22,236 m (VT0412) a
+/// 23,15 m (VT0411); un bus articulado, el de una sola lámina, hasta 19 m
+/// (VT0302). Acortados o alargados a mano.
 #[test]
 fn a_combination_needs_the_length_of_its_own_sheets() {
     let lowboy = "ficha-camabaja-tracto-fontaine-55t";
