@@ -257,6 +257,7 @@ category =
     .mx-sct = México — SCT
     .br-dnit = Brasil — DNIT
     .au-austroads = Australia — Austroads
+    .nz-rts18 = Nueva Zelanda — RTS 18
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

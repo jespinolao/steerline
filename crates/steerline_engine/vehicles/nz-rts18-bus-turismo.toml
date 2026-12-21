@@ -1,0 +1,67 @@
+# Bus de turismo 12,60 m (RTS 18): el «Tour coach», vehículo de diseño de
+# Land Transport New Zealand, New Zealand on-road tracking curves for heavy
+# motor vehicles (RTS 18, agosto de 2007), figura de la p. 10 y láminas 14 a 17
+# de sus curvas de 2007: un eje delantero y dos traseros, el motriz de ruedas
+# gemelas y el de arrastre de ruedas simples, y 2,5 m de ancho. Su eje trasero
+# equivalente va donde lo ponen sus láminas, a unos 7,2 m del delantero, y no
+# a los 6,7 m impresos, que barren menos hacia adentro. Su radio menor,
+# 12,5 m (lámina 14), lo recorre la esquina delantera exterior de la
+# carrocería. El alto es el máximo legal de Nueva Zelanda.
+id = "nz-rts18-bus-turismo"
+name = "Bus de turismo 12,60 m (RTS 18)"
+class = "Tour coach"
+# atan(7.2 / (sqrt(12.5² - 9.55²) - 1.25)) = 46.573°
+max_steer = 0.812846950187
+silueta = "bus"
+
+[[units]]
+length = 12.600
+width = 2.500
+height = { metres = 4.3, basis = "design", document = "Land Transport Rule: Vehicle Dimensions and Mass 2016 (Rule 41001/2016), Nueva Zelanda, compilación al 3 de noviembre de 2025", locator = "Schedule 2 «Dimension requirements», p. 86 (p. 96 del PDF): «Height» «All vehicles» 4.3; nota 4, p. 88 (p. 98 del PDF): «Height limit is inclusive of load restraining devices»; la RTS 18 no da el alto de sus vehículos de diseño", derived = "La RTS 18 no da el alto de sus vehículos de diseño: su figura (p. 10) y sus láminas solo los dibujan, para identificarlos. Se toma el máximo legal de Nueva Zelanda, 4,3 m, como los vehículos de proyecto del DNIT y de la SCT toman el de su país; el alto dibujado queda por debajo." }
+front_overhang = 2.350
+rear_overhang = 3.050
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.350
+track = 2.210
+tyre_width = 0.29
+
+[units.rear_axle]
+position = 9.550
+track = 1.950
+tyre_width = 0.55
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "«Tour coach», p. 10: figura acotada con «12600» de largo, «2350» (del frente al eje delantero), «6250» (del eje delantero al primer eje trasero), «1350» (entre los dos ejes traseros), «2650» (del último eje a la cola) y «6700» (del eje delantero a un eje trasero equivalente), y «All dimensions are in millimetres. Vehicle width is 2500 mm.»; las mismas cotas en el recuadro «DESIGN VEHICLE DIMENSIONS (mm)» de las láminas 14 a 17 de sus curvas, «2007 on-road tracking curves», con «VEHICLE WIDTH 2500»; Table 1, p. 15: «Tour coach»"
+variant = "Standard"
+fields = ["length", "width", "front_overhang"]
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "«Tour coach», p. 10: «2350», «6250», «1350», «2650», «6700» y «12600»; láminas 14 a 17 de «2007 on-road tracking curves» (TOUR COACH, de 12,5, 15, 20 y 25 m de radio): las envolventes interiores de sus giros de 30° a 180°"
+variant = "Standard"
+fields = ["wheelbase", "rear_overhang"]
+derived = "El bus tiene tres ejes: el delantero, el motriz, 6,25 m detrás, y el de arrastre, 1,35 m detrás del motriz; las plantas de las láminas dibujan el motriz con ruedas gemelas y el de arrastre con ruedas simples. La figura acota 6,7 m del eje delantero a un eje trasero equivalente, 0,45 m detrás del motriz y no en el centro de los dos (6,25 + 0,675 = 6,925 m). Sus láminas no siguen esa cota: se trazaron como si el eje equivalente estuviera a unos 7,2 m del delantero, entre ese centro y el eje de arrastre (lectura del dibujo y cálculo propio: ajustando un modelo cinemático, con la esquina delantera exterior sobre la envolvente exterior dibujada, a la envolvente interior de las láminas 14 a 17, con el arco exterior en el radio rotulado como escala, el menor error da 7,20, 7,25, 7,25 y 7,30 m; en régimen, en las láminas 16 y 17, de 20 y 25 m, la envolvente interior da de 7,13 a 7,19 m); la RTS 18 no lo explica. Por decisión del mantenedor (2026-12-21), en cada vehículo de la RTS 18 se toma, de la cota impresa y del ajuste a sus láminas, la que barre más hacia adentro: aquí, el ajuste, L = 7,2 m, el valor que dan sus láminas, no menor que ninguna de sus lecturas en régimen. A giro máximo, con el radio de 12,5 m, el costado interior pasa a 5,565 m del centro del giro; con los 6,7 m impresos pasaría a 6,122 m, 0,557 m menos hacia adentro que sus láminas, y con el centro de los dos ejes traseros, la regla de la biblioteca, a 5,880 m, 0,315 m menos. Voladizo trasero desde ese eje: 12,60 − 2,35 − 7,20 = 3,050 m. El motriz queda 0,95 m delante del eje equivalente y el de arrastre, 0,40 m detrás: así los dibujan la vista lateral, la planta y el modelo 3D"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "láminas 14 a 17 de «2007 on-road tracking curves» (TOUR COACH, a 1:250): la planta del bus, recto en su partida, con sus ruedas dibujadas como rectángulos grises que llegan al costado de la carrocería; la RTS 18 no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo: la RTS 18 no da vías ni neumáticos. Medidos en la planta de partida de las láminas 14 a 17, con el bus recto, del centro de la línea del costado a la cara interior de cada rueda, con el ancho impreso de 2500 mm entre las líneas de los dos costados como escala: el neumático delantero, de 0,261 a 0,286 m; el par de gemelas del eje motriz, de 0,503 a 0,546 m, y el neumático simple del eje de arrastre, de 0,259 a 0,294 m (±0,02 m). Se toma el mayor de cada eje, redondeado hacia arriba al centímetro, del lado seguro, con su cara exterior en el costado, como lo dibujan las láminas: neumático delantero de 0,29 m, vía 2,50 − 0,29 = 2,210 m. El eje trasero equivalente lleva el par del motriz, el más ancho, de 0,55 m, un solo neumático ancho por lado, como en la biblioteca: vía 2,50 − 0,55 = 1,950 m; el eje de arrastre se dibuja con él. No mueven el ángulo, que sale de la carrocería (ver la fuente de max_steer)"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "lámina 14 de 17 de «2007 on-road tracking curves», «VEHICLE: TOUR COACH», «TURN: 12.5m RADIUS»: la flecha «12.5m radius» va del centro «+» del giro a la envolvente exterior, y el recuadro dice «THIS SWEPT PATH ENVELOPE SHOWS THE EXTREMITY OF THE VEHICLE'S BODY AND DOES NOT SHOW THE PATH FOLLOWED BY ANY WHEELS»; Table 1, p. 15: láminas 14 a 17, de 12,5 a 25 m, y «all vehicles have a legal requirement to be able to execute a 12.5 metre radius turn»; p. 13: «The forward-most part of the vehicle's body controls the direction of the vehicle throughout the turn»; p. 14: «The tracking curves show the paths followed by the outermost parts of the vehicle's body»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La RTS 18 no da ángulo ni tope de dirección: sus curvas son de baja velocidad, y la parte más adelantada de la carrocería guía el giro, con las ruedas girando lo necesario (p. 13). El radio de cada lámina lo recorre la esquina delantera exterior de la carrocería: la envolvente es la de la carrocería, no la de ninguna rueda, y su arco exterior, en régimen, mide el radio rotulado, de −1,1 % a +1,1 % según la escala que se use (lectura del dibujo); si lo recorriera el centro del frente o la rueda delantera exterior, mediría de un 5 % a un 12 % más. Por decisión del mantenedor (2026-12-21), se toma el menor radio de sus láminas, R = 12,5 m (lámina 14), el giro que la ley exige a todo vehículo (p. 15), con la esquina delantera exterior de la planta sobre él: las láminas dibujan la planta del bus con esquinas vivas, así que ρ = 0 es la del propio vehículo de diseño. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 7,20 m (del eje delantero al eje trasero equivalente; ver la fuente de la distancia entre ejes), a = 2,35 m y w = 2,50 m: atan(7,20 / (√(12,5² − 9,55²) − 1,25)) = atan(7,20 / (8,0652 − 1,25)) = 46,573°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el giro de esa lámina, no un tope: un bus real puede girar más cerrado, y el ángulo menor es el del lado seguro. A giro máximo, el eje trasero equivalente gira con radio 6,815 m, el costado interior pasa a 5,565 m del centro del giro y el centro del eje delantero, a 9,914 m"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "láminas 14 a 17 de «2007 on-road tracking curves»: la planta del bus, un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantas de sus láminas"

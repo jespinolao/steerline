@@ -25,6 +25,7 @@ pub enum Category {
     MxSct,
     BrDnit,
     AuAustroads,
+    NzRts18,
     Car,
     Suv,
     Pickup,
@@ -45,7 +46,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 30] = [
+const CATEGORIES: [Category; 31] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -58,6 +59,7 @@ const CATEGORIES: [Category; 30] = [
     Category::MxSct,
     Category::BrDnit,
     Category::AuAustroads,
+    Category::NzRts18,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -94,6 +96,7 @@ impl Category {
             Category::MxSct => tr!("category", "mx-sct"),
             Category::BrDnit => tr!("category", "br-dnit"),
             Category::AuAustroads => tr!("category", "au-austroads"),
+            Category::NzRts18 => tr!("category", "nz-rts18"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -156,6 +159,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::BrDnit
     } else if v.id.starts_with("au-austroads-") {
         Category::AuAustroads
+    } else if v.id.starts_with("nz-rts18-") {
+        Category::NzRts18
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -255,6 +260,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::MxSct => " (SCT)",
         Category::BrDnit => " (DNIT)",
         Category::AuAustroads => " (Austroads)",
+        Category::NzRts18 => " (RTS 18)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -987,6 +993,7 @@ mod tests {
             assert!(categories.contains(&"China — JTG D20".to_string()));
             assert!(categories.contains(&"Brazil — DNIT".to_string()));
             assert!(categories.contains(&"Australia — Austroads".to_string()));
+            assert!(categories.contains(&"New Zealand — RTS 18".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1003,6 +1010,7 @@ mod tests {
                 label("au-austroads-semirremolque"),
                 "Prime mover and semi-trailer 19.00 m"
             );
+            assert_eq!(label("nz-rts18-bus-turismo"), "Tour coach 12.60 m");
             assert!(
                 label("ficha-furgon-iveco-daily-42s-3520-2026").ends_with(" · wheelbase 3.52 m")
             );
@@ -1191,6 +1199,7 @@ mod tests {
             "mx-sct-mio",
             "br-dnit-mio",
             "au-austroads-mio",
+            "nz-rts18-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

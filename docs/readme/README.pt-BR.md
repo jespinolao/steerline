@@ -29,7 +29,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 
 ## Destaques
 
-- **Cerca de 160 veículos**: veículos de projeto de normas publicadas (AASHTO, REDEVU, DG-2018, a Norma 3.1-IC da Espanha, o 道路構造令 do Japão (Kozorei), o 도로구조규칙 da Coreia (Gujo Gyuchik), a JTG D20 da China, o manual de projeto geométrico da SCT do México, o Manual de projeto geométrico de travessias urbanas do DNIT e o guia de veículos de projeto da Austroads, da Austrália) e veículos comerciais, ônibus, caminhões e máquinas com os dados do fabricante, além dos seus **veículos personalizados**.
+- **Cerca de 160 veículos**: veículos de projeto de normas publicadas (AASHTO, REDEVU, DG-2018, a Norma 3.1-IC da Espanha, o 道路構造令 do Japão (Kozorei), o 도로구조규칙 da Coreia (Gujo Gyuchik), a JTG D20 da China, o manual de projeto geométrico da SCT do México, o Manual de projeto geométrico de travessias urbanas do DNIT, o guia de veículos de projeto da Austroads, da Austrália, e as trajetórias de giro da RTS 18 da Nova Zelândia) e veículos comerciais, ônibus, caminhões e máquinas com os dados do fabricante, além dos seus **veículos personalizados**.
 - **Cada medida tem a sua fonte**: cada valor diz de que documento vem.
 - **Reboques e veículos articulados**: caminhões-tratores com semirreboque, combinações de dois semirreboques e ônibus articulados, com as posições que passam do limite de articulação em vermelho.
 - **Direção traseira e articulação do chassi**: direção traseira em contrafase, direção somente traseira (empilhadeiras, reach stackers), carregadeiras e caminhões articulados no centro, motoniveladoras que esterçam as rodas dianteiras e articulam o chassi, e giro por deslizamento.
