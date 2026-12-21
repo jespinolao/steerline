@@ -283,14 +283,28 @@ fn a_combination_needs_the_length_of_its_own_sheets() {
     }
 }
 
-/// Las láminas no traen un doble semirremolque: no tiene el valor de otro
-/// tipo.
+/// El doble semirremolque tiene una sola lámina, VT0414, de 22,35 m: como el
+/// furgón de reparto y el bus articulado, su valor rige hasta el largo de
+/// ella, y no el de otro tipo. El WB-20D de AASHTO, de esa clase, sigue en la
+/// norma; uno del usuario de esa clase, de hasta 22,35 m, toma los 6 s.
 #[test]
-fn a_double_semi_trailer_has_no_sheets() {
-    let mut v = vehicle("aashto-wb-20d");
-    v.id = "mio".into();
-    assert_eq!(v.class, "doble semirremolque");
-    assert_eq!(for_vehicle(&v), None);
+fn a_double_semi_trailer_takes_its_sheet_up_to_its_length() {
+    let wb20d = vehicle("aashto-wb-20d");
+    assert_eq!(wb20d.class, "doble semirremolque");
+    assert_eq!(for_vehicle(&wb20d), Some(STANDARD));
+    for (length, seconds) in [(22.04, Some(6.0)), (22.350, Some(6.0)), (22.360, None)] {
+        let v = towing_of_length("aashto-wb-20d", None, length);
+        let found = for_vehicle(&v);
+        assert_eq!(found.map(|t| t.seconds), seconds, "{length} m");
+        if let Some(t) = found {
+            assert_eq!(t.basis, Basis::Class);
+            assert!(t.locator.contains("VT0414"), "{}", t.locator);
+        }
+    }
+    let alone = towing_of_length("aashto-wb-20d", None, 22.04)
+        .without_trailers()
+        .unwrap();
+    assert_eq!(for_vehicle(&alone), None);
 }
 
 /// Un tracto solo no es un conjunto con semirremolque: sin remolques, la
@@ -308,7 +322,8 @@ fn a_tractor_alone_is_not_a_semi_trailer() {
 /// Cada tipo va solo o con remolques, como sus láminas. Con remolques y
 /// 22,5 m, solo un camión con remolque tiene el valor de su clase: las
 /// láminas no traen autos, furgones ni carros de bomberos con remolques, y
-/// un tracto con semirremolque o un bus articulado no llegan a ese largo.
+/// un tracto con semirremolque, un doble semirremolque o un bus articulado
+/// no llegan a ese largo.
 #[test]
 fn a_class_value_needs_the_units_of_its_sheets() {
     for (class, seconds) in [
@@ -317,6 +332,7 @@ fn a_class_value_needs_the_units_of_its_sheets() {
         ("Carro escala telescópica", None),
         ("Camión", Some(6.0)),
         ("Tractocamión", None),
+        ("doble semirremolque", None),
         ("Bus", None),
     ] {
         let v = towing_of_length("ficha-camabaja-tracto-fontaine-55t", Some(class), 22.5);
