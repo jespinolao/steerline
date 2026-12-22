@@ -796,6 +796,7 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     match spec.wheels.rim {
         RimStyle::Rayos => Hub::Spokes(spec.wheels.spokes.clamp(3, 12)),
         RimStyle::Acero => Hub::Steel,
+        RimStyle::Tractor => Hub::Farm,
     }
 }
 

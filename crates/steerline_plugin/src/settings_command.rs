@@ -486,7 +486,10 @@ mod tests {
                 "DG-2018 (Perú)",
                 "DNER 1999 (Brasil)",
                 "MRWA 2026 (Australia Occidental)",
-                "Austroads 2026 (Australia)"
+                "Austroads 2026 (Australia)",
+                "VGU 2024 (Suecia)",
+                "LO 30/2013 (Finlandia)",
+                "WR-D-24-2 (Polonia)"
             ]
         );
         assert_eq!(index, 0);

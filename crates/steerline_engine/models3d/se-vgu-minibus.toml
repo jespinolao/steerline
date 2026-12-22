@@ -1,0 +1,12 @@
+# Minibús 7,00 m (VGU): ficha de forma del modelo 3D. Vehículo de diseño de
+# la norma sueca: la forma del minibús Mitsubishi Fuso Rosa de la
+# biblioteca, a las medidas de su archivo. Cambian los colores.
+base = "ficha-bus-fuso-rosa-lwb-standard"
+vehicles = ["se-vgu-minibus"]
+style = "minibús"
+doors = 1
+
+[colors]
+paint = [236, 237, 234]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en verde suave, sin logos"
+livery = [150, 184, 156]

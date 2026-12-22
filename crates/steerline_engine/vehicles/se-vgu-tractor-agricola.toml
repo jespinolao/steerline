@@ -1,0 +1,87 @@
+# Tractor agrícola con remolque 13,30 m (VGU): el «Traktor med släp Ts»,
+# vehículo tipo de la norma sueca de trazado, Trafikverket, VGU, Krav,
+# Grundvärden (2024:148, versión 2.0, 2026), Figur 3.17: un tractor con
+# enganche frontal y un remolque de dos ejes juntos. Gira con los 33° con que
+# la norma calcula los vehículos articulados; su radio impreso, 15,0 m, es el
+# de un giro con 10 m de radio interior.
+id = "se-vgu-tractor-agricola"
+name = "Tractor agrícola con remolque 13,30 m (VGU)"
+class = "Traktor med släp Ts"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "camion"
+
+[[units]]
+length = 5.830
+width = 2.850
+height = { metres = 3.25, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.12 «Traktor med släp Ts», p. 24 del PDF, Figur 3.17: «Höjd» 3,25 m" }
+front_overhang = 1.700
+rear_overhang = 1.130
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.600
+
+[units.steer_axle]
+position = 1.700
+track = 2.310
+tyre_width = 0.54
+
+[units.rear_axle]
+position = 4.700
+track = 2.200
+tyre_width = 0.65
+
+[[units]]
+length = 6.520
+width = 2.850
+height = { metres = 2.95, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.12 «Traktor med släp Ts», p. 24 del PDF, Figur 3.17: vista lateral del conjunto, con su largo acotado, «13,3», como escala; la tabla da «Höjd» 3,25 m, el del tractor, el punto más alto del dibujo", derived = "La tabla da el alto del conjunto, que en la figura es el del tractor. El del remolque se lee en ella: a la escala del largo, 2,94 m del suelo al borde de la caja, y a la del alto impreso del tractor, 2,56 m, porque la figura no guarda la misma escala en los dos sentidos. Se toma la mayor, redondeada hacia arriba (lado seguro)" }
+front_overhang = -1.480
+rear_overhang = 2.550
+corner_chamfer = 0.0
+towed_from_hitch = 5.450
+
+[units.rear_axle]
+position = 3.970
+track = 2.350
+tyre_width = 0.50
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.12 «Traktor med släp Ts», p. 24 del PDF, Figur 3.17: «Längd» 13,3 m y «Bredd» 2,85 m; la figura acota, de adelante hacia atrás, 1,7 (hasta el eje delantero del tractor), 3,0 (hasta el trasero), 0,6 (hasta el enganche), 4,7 (hasta el primer eje del remolque), 1,5 (hasta el segundo) y 1,8 m (hasta la cola), con 13,3 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Tractor: 1,70 m de voladizo delantero, con el elevador frontal, y 3,00 m entre ejes; el enganche va 0,60 m detrás del eje trasero. La figura no acota dónde termina el tractor ni dónde empieza la caja del remolque: leídos en ella con su largo total como escala, el guardabarros trasero llega a 5,83 m del frente, 1,13 m detrás de su eje, y la caja empieza a 6,78 m, 1,48 m detrás del enganche (voladizo delantero −1,48). Los dos ejes del remolque, a 1,50 m, se tratan con un eje equivalente en su centro, a 4,70 + 0,75 = 5,45 m del enganche, con 0,75 + 1,80 = 2,550 m de voladizo trasero. Cierre: 6,78 + 6,52 = 13,30 m. El ancho de la tabla, 2,85 m, se aplica a las dos unidades"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.12 «Traktor med släp Ts», p. 24 del PDF, Figur 3.17: la tabla da el ancho, y no las vías; la figura solo dibuja las ruedas de lado"
+variant = "Standard"
+fields = ["track"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho): 2,85 − 0,54 = 2,310 m en el eje delantero del tractor, 2,85 − 0,65 = 2,200 m en el trasero y 2,85 − 0,50 = 2,350 m en los del remolque. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "John Deere · Serie 6M, folleto en polaco (YY2614149POL_PL, septiembre de 2026)"
+locator = "p. 4 del PDF, nota de los modelos de bastidor medio: «Z oponami przednimi 540/65R28 i oponami tylnymi 650/65R38»"
+variant = "Standard"
+fields = ["tyre_width"]
+derived = "La VGU no da neumáticos. Se toman los que un tractor de ese tamaño lleva de fábrica: 540/65R28 delante, de 0,54 m de sección, y 650/65R38 detrás, de 0,65 m, cuyos diámetros nominales, 28 × 0,0254 + 2 × 0,65 × 0,54 = 1,41 m y 38 × 0,0254 + 2 × 0,65 × 0,65 = 1,81 m, no pasan de los que dibuja la figura, 1,55 y 1,84 m"
+
+[[sources]]
+document = "Pronar · Katalog przyczep, catálogo de remolques en polaco"
+locator = "p. 67, remolque agrícola de dos ejes juntos T669: «Koła z ogumieniem: 385/65R22,5; 425/65R22,5; 445/65R22,5; 500/60-22,5; 500/60R22,5; 550/60-22,5; 560/60R22,5»"
+variant = "Standard"
+fields = ["tyre_width"]
+derived = "La VGU no da neumáticos. Para el remolque se toma, de los que ofrece este, el 500/60R22,5, de 0,50 m de sección, cuyo diámetro nominal, 22,5 × 0,0254 + 2 × 0,60 × 0,50 = 1,17 m, es el más cercano al de la figura, 1,15 m"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.12 «Traktor med släp Ts», p. 24 del PDF, Figur 3.17: «Vändradie 15,0 m med körvidd 5,0 m.»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. El radio impreso, 15,0 m, no es el de ese ángulo: con la anchura de paso, 5,0 m, deja el borde interior en 10,0 m, el radio interior mínimo que la norma fija en su p. 16. En un giro en régimen con el borde interior del conjunto en 10,0 m, la esquina delantera exterior del modelo pasa a 14,83 m, y la anchura de paso es de 4,83 m (prueba crates/steerline_engine/tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.12 «Traktor med släp Ts», p. 24 del PDF, Figur 3.17: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

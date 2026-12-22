@@ -1,0 +1,57 @@
+# Camión 12,00 m (WR-D-31-1): el «Pojazd ciężarowy bez przyczepy (PP0)»,
+# camión rígido de tres ejes, vehículo de diseño de las intersecciones de
+# Polonia, Ministerstwo Infrastruktury, WR-D-31-1 (versión 01, 2022), Tab.
+# 5.4.1 y lámina Z.4. Su radio exterior mínimo, 11,00 m, lo recorren las
+# ruedas.
+id = "pl-wrd31-camion"
+name = "Camión 12,00 m (WR-D-31-1)"
+class = "Pojazd ciężarowy bez przyczepy"
+# atan(6.80 / (sqrt(11.00² - 6.80²) - 1.275)) = 42.691°
+max_steer = 0.745100257594
+silueta = "camion"
+
+[[units]]
+length = 12.000
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Schwarzmüller · caja de cortinas para camión de tres ejes, ficha en polaco (consultada el 21-12-2026)", locator = "«Nadwozie kurtynowe 3-osiowego samochodu ciężarowego», p. 2, «Wymiary»: «Wysokość całkowita bez ładunku, dostosowana do ok. 4000 mm», con «Szerokość całkowita» 2 550 mm", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma la caja de cortinas de Schwarzmüller para un camión de tres ejes, que el carrocero ajusta al chasis hasta unos 4000 mm de alto total, 4,000 m, también el máximo legal; Schmitz Cargobull ofrece su furgón para camión hasta el mismo alto" }
+front_overhang = 1.510
+rear_overhang = 3.690
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.510
+track = 2.280
+tyre_width = 0.27
+
+[units.rear_axle]
+position = 8.310
+track = 1.990
+tyre_width = 0.56
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd ciężarowy bez przyczepy» (PP0): «Długość pojazdu» 12,00 m y «Szerokość pojazdu» 2,55 m; lámina «Z.4. Pojazd ciężarowy bez przyczepy (PP0)», p. 66 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes se leen en su planta, con el largo total como escala, a ±0,02 m. Eje delantero, a 1,51 m del frente; los del tándem, a 7,68 y 8,94 m, se tratan con un eje equivalente en su centro, a 8,31 m: 6,80 m entre ejes y 12,00 − 8,31 = 3,69 m de voladizo trasero"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.4. Pojazd ciężarowy bez przyczepy (PP0)», p. 66 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos delanteros de 0,26 m y pares de gemelas del tándem de 0,56 m. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina, y cada par de gemelas como un solo neumático ancho, como en la biblioteca: delante, 0,27 m, vía 2,55 − 0,27 = 2,280 m; detrás, 0,56 m, vía 2,55 − 0,56 = 1,990 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd ciężarowy bez przyczepy» (PP0): «Minimalny zewnętrzny promień skrętu» 11,00 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 11,80 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 6,00 m; leyenda de la lámina «Z.4. Pojazd ciężarowy bez przyczepy (PP0)», p. 66 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,80 m, w = 2,55 m y R = 11,00 m: atan(6,80 / (√(11,00² − 6,80²) − 1,275)) = 42,691°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 11,80 m del corredor serían 43,753°. Con él, esa esquina, viva, pasa a 11,99 m, y en el giro de 180° de la lámina el borde interior pasa a 6,21 m, frente a los 6,00 m impresos (prueba crates/steerline_engine/tests/wrd31.rs). La anchura de paso en ese giro sale casi igual a la de la tabla, 5,77 m frente a 5,80 m, corrida hacia fuera"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.4. Pojazd ciężarowy bez przyczepy (PP0)», p. 66 del PDF: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

@@ -1,0 +1,72 @@
+# Automóvil con remolque casa rodante 13,30 m (VGU): el «Personbil med husvagn
+# Ph», un automóvil grande con una casa rodante grande, vehículo tipo de la
+# norma sueca de trazado, Trafikverket, VGU, Krav, Grundvärden (2024:148,
+# versión 2.0, 2026), Figur 3.7. Gira con los 33° con que la norma calcula los
+# vehículos articulados.
+id = "se-vgu-automovil-casa-rodante"
+name = "Automóvil con remolque casa rodante 13,30 m (VGU)"
+class = "Personbil med husvagn Ph"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.900
+height = { metres = 1.7, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.1 «Personbil P», p. 17 del PDF, Figur 3.6: «Höjd» 1,7 m; apartado 3.2.1.2, p. 18 del PDF: «Typfordon Ph är en stor personbil liknande typfordon P, med stor husvagn enligt Figur 3.7»", derived = "La tabla del Ph da el alto del conjunto, 2,7 m, que es el de la casa rodante: el automóvil, que la norma compara con el vehículo tipo P, toma el de este, 1,7 m" }
+front_overhang = 0.800
+rear_overhang = 1.100
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.200
+
+[units.steer_axle]
+position = 0.800
+track = 1.600
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.700
+track = 1.600
+tyre_width = 0.30
+
+[[units]]
+length = 7.300
+width = 2.500
+height = { metres = 2.7, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.2 «Personbil med husvagn Ph», p. 18 del PDF, Figur 3.7: «Mått (Avser dragfordon+husvagn)», «Höjd» 2,7 m" }
+front_overhang = -1.100
+rear_overhang = 3.550
+corner_chamfer = 0.0
+towed_from_hitch = 4.850
+
+[units.rear_axle]
+position = 3.750
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.2 «Personbil med husvagn Ph», p. 18 del PDF, Figur 3.7: «Mått (Avser dragfordon+husvagn)», «Längd» 13,3 m y «Bredd» 2,5 m; la figura acota, de adelante hacia atrás, 0,8, 2,9 y 1,1 m en el automóvil, 1,2 m de su cola al frente de la casa rodante, con 0,1 m de la cola al enganche, y 3,4, 0,7 y 3,2 m en la casa rodante, con 13,3 m de largo total; «Typfordon Ph är en stor personbil liknande typfordon P»; Figur 3.6, p. 17 del PDF: «Bredd» 1,9 m en el vehículo tipo P"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Automóvil: 0,80 + 2,90 + 1,10 = 4,80 m de largo, con el ancho del vehículo tipo P, 1,90 m; el enganche va 0,10 m detrás de su cola, a 1,10 + 0,10 = 1,20 m de su eje trasero. Casa rodante: su frente queda 1,20 − 0,10 = 1,10 m detrás del enganche (voladizo delantero −1,10), y mide 3,40 + 0,70 + 3,20 = 7,30 m; sus dos ejes, a 0,70 m, se tratan con un eje equivalente en su centro, a 1,10 + 3,40 + 0,35 = 4,85 m del enganche, con 0,35 + 3,20 = 3,55 m de voladizo trasero. Cierre: 4,80 + 1,20 + 7,30 = 13,30 m"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.2 «Personbil med husvagn Ph», p. 18 del PDF, Figur 3.7: la tabla da el ancho, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 1,90 − 0,30 = 1,600 m en el automóvil y 2,50 − 0,30 = 2,200 m en la casa rodante. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.2 «Personbil med husvagn Ph», p. 18 del PDF, Figur 3.7: «Vändradie 13,5 m med körvidd 3,5 m.»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. El radio impreso, 13,5 m, no es el de ese ángulo: con la anchura de paso, 3,5 m, deja el borde interior en 10,0 m, el radio interior mínimo que la norma fija en su p. 16. En un giro en régimen con el borde interior del conjunto en 10,0 m, la esquina delantera exterior del modelo pasa a 13,65 m, y la anchura de paso es de 3,65 m (prueba crates/steerline_engine/tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.2 «Personbil med husvagn Ph», p. 18 del PDF, Figur 3.7: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

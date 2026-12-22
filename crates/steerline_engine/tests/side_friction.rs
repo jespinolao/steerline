@@ -467,8 +467,8 @@ fn dner_1999_friction_gives_the_radii_of_its_quadro_5_4_3_2() {
 /// Australia Occidental: el suplemento de Main Roads Western Australia a la
 /// Part 3 de la Guide to Road Design de Austroads (junio de 2026), Table 7.5,
 /// p. 30, columna «Des max», una sola para coches y camiones. Llana de 30 a
-/// 60 km/h y de 100 a 110 km/h. No coincide con ninguna de las otras catorce
-/// tablas: cada una da otra f en alguna de sus velocidades.
+/// 60 km/h y de 100 a 110 km/h. No coincide con ninguna de las otras tablas:
+/// cada una da otra f en alguna de sus velocidades.
 #[test]
 fn mrwa_2026_is_its_table_7_5() {
     let rows = [
@@ -586,7 +586,7 @@ fn mrwa_2026_friction_gives_the_superelevations_of_its_curve_tables() {
 /// de 40 a 50 km/h, de 100 a 110 km/h y de 120 a 130 km/h. La columna
 /// deseable de Main Roads Western Australia es la misma de 60 a 110 km/h, y a
 /// 40 y 50 km/h da 0,24 donde esta da 0,30. No coincide con ninguna de las
-/// otras catorce tablas: a 40 km/h, su 0,30 es la f más alta de todas.
+/// otras tablas: a 40 km/h, su 0,30 es la f más alta de todas.
 #[test]
 fn austroads_2026_is_its_table_7_5() {
     let rows = [
@@ -694,11 +694,171 @@ fn austroads_2026_friction_gives_the_des_min_radii_of_its_table_7_6() {
     }
 }
 
+/// Suecia: la VGU de Trafikverket (publicación 2024:148, versión 2.0),
+/// apartados 3.1.3 y 3.3.1, da la fricción lateral con una fórmula, fs = 0,28 ·
+/// e^(−0,0096 · V), que su Figur 3.1 dibuja de 10 a 130 km/h. Cada fila es la
+/// fórmula redondeada hacia abajo a la milésima, y la recta entre dos filas
+/// no la pasa en más de una diezmilésima.
+#[test]
+fn vgu_2024_is_its_formula_rounded_down() {
+    let formula = |v: f64| 0.28 * (-0.0096 * v).exp();
+    let table = Standard::SeVgu2024.table();
+    let speeds: Vec<f64> = table.iter().map(|row| row.0).collect();
+    let tens: Vec<f64> = (1..=13).map(|k| f64::from(k) * 10.0).collect();
+    assert_eq!(speeds, tens);
+    for &(v, f) in table {
+        let down = (formula(v) * 1000.0).floor() / 1000.0;
+        assert!(close(f, down), "{v} km/h: {f} / {down}");
+    }
+    for v in 10..=130 {
+        let v = f64::from(v);
+        let over = table_friction(Standard::SeVgu2024, v).0 - formula(v);
+        assert!((-0.001..=0.0001).contains(&over), "{v} km/h: {over}");
+    }
+}
+
+/// Suecia: el ejemplo de la VGU, p. 42 del PDF: en una curva de 50 m de radio
+/// con un 5,5 % de peralte, algo más de 39 km/h («drygt 39») con la
+/// conducción suave, la de la fricción de diseño, y algo más de 45 km/h con
+/// la dura, que usa un 50 % más de fricción.
+#[test]
+fn vgu_2024_friction_gives_the_speeds_of_its_example() {
+    let soft = curve_speed(50.0, 0.055, None, Standard::SeVgu2024);
+    assert!((39.0..40.0).contains(&soft), "{soft}");
+    let mut hard = soft;
+    for _ in 0..50 {
+        let f = 1.5 * table_friction(Standard::SeVgu2024, hard).0;
+        hard = (127.0 * 50.0 * (0.055 + f)).sqrt();
+    }
+    assert!((45.0..46.0).contains(&hard), "{hard}");
+}
+
+/// Finlandia: la guía 30/2013 del Liikennevirasto, Taulukko 2.5, p. 12,
+/// columna «Hyvä/tyydyttävä». La otra, «Välttävä», da más fricción en todas
+/// sus velocidades.
+#[test]
+fn lo_30_2013_is_its_table_2_5() {
+    let rows = [
+        (30.0, 0.17, 0.22),
+        (40.0, 0.15, 0.20),
+        (50.0, 0.13, 0.18),
+        (60.0, 0.11, 0.16),
+        (70.0, 0.10, 0.145),
+        (80.0, 0.09, 0.13),
+        (100.0, 0.07, 0.10),
+        (120.0, 0.06, 0.08),
+    ];
+    let table = Standard::FiLo30.table();
+    assert_eq!(table.len(), rows.len());
+    for (&(v, f), (speed, good, passable)) in table.iter().zip(rows) {
+        assert!(close(v, speed) && close(f, good), "{v} km/h: {f}");
+        assert!(f < passable, "{v} km/h");
+    }
+}
+
+/// Finlandia: la Taulukko 5.1 de la misma guía (p. 34) da, por velocidad y
+/// peralte, el radio mínimo («Vähimmäisarvo») de su fórmula, R = V² / (127 ·
+/// (q + fs)), redondeado a los 5, 10, 50 o 100 m. De 40 a 120 km/h, la f de
+/// Steerline es la que mejor los da: con una centésima más o menos se alejan
+/// más. A 30 km/h, donde el redondeo pesa más, cada uno queda a 3,1 m o
+/// menos.
+#[test]
+fn lo_30_2013_friction_gives_the_minimum_radii_of_its_table_5_1() {
+    // (velocidad en km/h, radios en m con 2, 3, 4, 5 y 6 % de peralte).
+    let printed: [(f64, &[f64]); 8] = [
+        (30.0, &[40.0, 35.0, 35.0, 35.0]),
+        (40.0, &[75.0, 70.0, 65.0, 65.0]),
+        (50.0, &[135.0, 125.0, 115.0, 110.0]),
+        (60.0, &[220.0, 200.0, 190.0, 180.0, 170.0]),
+        (70.0, &[330.0, 300.0, 280.0, 260.0, 240.0]),
+        (80.0, &[460.0, 420.0, 390.0, 360.0, 340.0]),
+        (100.0, &[900.0, 800.0, 720.0, 650.0, 600.0]),
+        (120.0, &[1500.0, 1300.0, 1100.0, 1000.0]),
+    ];
+    for (v, radii) in printed {
+        let f = table_friction(Standard::FiLo30, v).0;
+        let model = |k: usize, f: f64| min_radius(v, 0.02 + 0.01 * k as f64, f);
+        let error = |f: f64| -> f64 {
+            let gaps = radii.iter().enumerate();
+            gaps.map(|(k, r)| (r / model(k, f) - 1.0).powi(2)).sum()
+        };
+        if v > 30.0 {
+            for other in [f - 0.01, f + 0.01] {
+                assert!(error(f) < error(other), "{v} km/h, f {other}");
+            }
+        } else {
+            for (k, r) in radii.iter().enumerate() {
+                assert!((r - model(k, f)).abs() < 3.1, "{v} km/h, {r} m");
+            }
+        }
+    }
+}
+
+/// Polonia: la fricción lateral de las calles, 0,925 · n · f, de la fórmula
+/// (6.2.1) de la WR-D-24-2 (2026), con la f de la fórmula (7.1.3) de la
+/// WR-D-22-2 (2023) y la n de cada velocidad: la de la clase GP de 60 a
+/// 80 km/h, menor que la de la clase G. Cada fila va redondeada hacia abajo a
+/// la milésima.
+#[test]
+fn wr_d_24_2_is_its_formula_rounded_down() {
+    let lateral = |v: f64, n: f64| 0.925 * n * (0.8912 - 0.124 * v.ln());
+    let rows = [
+        (30.0, 0.40),
+        (40.0, 0.40),
+        (50.0, 0.35),
+        (60.0, 0.25),
+        (70.0, 0.25),
+        (80.0, 0.25),
+    ];
+    let table = Standard::PlWrd24.table();
+    assert_eq!(table.len(), rows.len());
+    for (&(v, f), (speed, n)) in table.iter().zip(rows) {
+        let down = (lateral(v, n) * 1000.0).floor() / 1000.0;
+        assert!(close(v, speed) && close(f, down), "{v} km/h: {f} / {down}");
+    }
+    for v in [60.0, 70.0] {
+        assert!(table_friction(Standard::PlWrd24, v).0 < lateral(v, 0.30));
+    }
+}
+
+/// Polonia: la Tab. 6.2.2 de la WR-D-24-2 (p. 21) da el radio de cada
+/// peralte, de −2,5 a 6 %, y admite redondearlo hasta un 5 %. Con la f de
+/// Steerline salen los de la clase GP a 60, 70 y 80 km/h, el del 6 % de
+/// peralte incluido, y los de 50 km/h, a menos de un 2 %; y los de 40 y
+/// 30 km/h, redondeados a los 5 m, a menos de 3,4 m.
+#[test]
+fn wr_d_24_2_friction_gives_the_radii_of_its_table_6_2_2() {
+    let slopes = [-0.025, -0.02, 0.02, 0.025, 0.03, 0.04, 0.05, 0.06];
+    let printed: [(f64, &[f64]); 6] = [
+        (
+            80.0,
+            &[910.0, 830.0, 500.0, 475.0, 450.0, 420.0, 385.0, 360.0],
+        ),
+        (70.0, &[650.0, 600.0, 370.0, 350.0, 340.0, 310.0, 285.0]),
+        (60.0, &[450.0, 410.0, 260.0, 250.0, 240.0, 220.0, 205.0]),
+        (50.0, &[185.0, 175.0, 130.0, 125.0, 120.0, 115.0, 110.0]),
+        (40.0, &[90.0, 90.0, 70.0, 65.0, 65.0, 60.0, 60.0]),
+        (30.0, &[45.0, 45.0, 35.0, 35.0, 35.0, 35.0, 30.0]),
+    ];
+    for (v, radii) in printed {
+        let f = table_friction(Standard::PlWrd24, v).0;
+        for (&r, q) in radii.iter().zip(slopes) {
+            let model = min_radius(v, q, f);
+            let gap = (r - model).abs();
+            assert!(
+                if v >= 50.0 { gap < 0.02 * r } else { gap < 3.4 },
+                "{v} km/h, {q}: {r} / {model}"
+            );
+        }
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
-/// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018,
-/// 18,5 km/h con la 3.1-IC, 19,5 km/h con la DNER 1999, 21,4 km/h con la
+/// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018 y
+/// la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la 3.1-IC,
+/// 19,5 km/h con la DNER 1999, 20,9 km/h con la VGU 2024, 21,4 km/h con la
 /// MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos
 /// 24 km/h con AASHTO y el MOP y 24,7 km/h con la SCT.
 #[test]
@@ -715,8 +875,11 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((17.4..17.5).contains(&at(Standard::KrGujo)));
     assert!((at(Standard::CnCjj37) - at(Standard::KrGujo)).abs() < 1e-6);
     assert!((17.95..18.05).contains(&at(Standard::PeDg2018)));
+    assert!((at(Standard::FiLo30) - at(Standard::PeDg2018)).abs() < 1e-6);
+    assert!((18.1..18.2).contains(&at(Standard::PlWrd24)));
     assert!((18.45..18.55).contains(&at(Standard::Es31Ic)));
     assert!((19.45..19.55).contains(&at(Standard::BrDner1999)));
+    assert!((20.85..20.95).contains(&at(Standard::SeVgu2024)));
     assert!((21.35..21.45).contains(&at(Standard::AuMrwa2026)));
     assert!((23.0..23.2).contains(&at(Standard::MxNom004)));
     assert!((23.85..23.95).contains(&at(Standard::AuAustroads2026)));
@@ -752,6 +915,9 @@ fn below_its_table_the_first_row_rules() {
         table_friction(Standard::AuAustroads2026, 30.0),
         (0.30, false)
     );
+    assert_eq!(table_friction(Standard::SeVgu2024, 5.0), (0.254, false));
+    assert_eq!(table_friction(Standard::FiLo30, 20.0), (0.17, false));
+    assert_eq!(table_friction(Standard::PlWrd24, 20.0), (0.173, false));
 }
 
 #[test]
@@ -774,6 +940,9 @@ fn above_its_table_the_last_row_rules_and_says_so() {
         table_friction(Standard::AuAustroads2026, 140.0),
         (0.11, true)
     );
+    assert_eq!(table_friction(Standard::SeVgu2024, 140.0), (0.080, true));
+    assert_eq!(table_friction(Standard::FiLo30, 130.0), (0.06, true));
+    assert_eq!(table_friction(Standard::PlWrd24, 90.0), (0.080, true));
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
@@ -837,8 +1006,9 @@ fn each_standard_is_saved_by_its_id() {
 /// Las normas de antes de Italia, Japón y Corea se guardan y se leen como
 /// antes: el mismo id, el mismo lugar en la lista y la misma de por defecto.
 /// Las nuevas van al final: primero las de Italia, luego las de Japón y de
-/// Corea, luego las de China y de México, luego la del Perú y la de Brasil, y
-/// luego las dos de Australia, la de Australia Occidental y la de Austroads.
+/// Corea, luego las de China y de México, luego la del Perú y la de Brasil,
+/// luego las dos de Australia, la de Australia Occidental y la de Austroads,
+/// y luego las de Suecia, Finlandia y Polonia.
 #[test]
 fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [
@@ -878,8 +1048,12 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
         [Standard::PeDg2018, Standard::BrDner1999]
     );
     assert_eq!(
-        Standard::ALL[13..],
+        Standard::ALL[13..15],
         [Standard::AuMrwa2026, Standard::AuAustroads2026]
+    );
+    assert_eq!(
+        Standard::ALL[15..],
+        [Standard::SeVgu2024, Standard::FiLo30, Standard::PlWrd24]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
     assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
@@ -892,6 +1066,9 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::BrDner1999.id(), "dner-1999");
     assert_eq!(Standard::AuMrwa2026.id(), "mrwa-2026");
     assert_eq!(Standard::AuAustroads2026.id(), "austroads-2026");
+    assert_eq!(Standard::SeVgu2024.id(), "vgu-2024");
+    assert_eq!(Standard::FiLo30.id(), "lo-30-2013");
+    assert_eq!(Standard::PlWrd24.id(), "wr-d-24-2");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

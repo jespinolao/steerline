@@ -1,0 +1,12 @@
+# Automóvil 5,00 m (Väylävirasto): ficha de forma del modelo 3D. Vehículo de
+# diseño de la guía finlandesa, de 1,50 m de alto: la forma del sedán de
+# cuatro puertas de 4,68 m de REDEVU, a las medidas de su archivo. Solo
+# cambia el color.
+base = "redevu-auto-468"
+vehicles = ["fi-vayla-automovil"]
+style = "sedan"
+doors = 4
+
+[colors]
+paint = [206, 200, 186]
+paint_note = "color de catálogo: arena claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

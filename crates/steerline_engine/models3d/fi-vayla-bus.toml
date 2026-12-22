@@ -1,0 +1,13 @@
+# Bus 13,50 m (Väylävirasto): ficha de forma del modelo 3D. Vehículo de
+# diseño de la guía finlandesa, de dos ejes y 4,40 m de alto, el que la guía
+# da a todos sus vehículos pesados: la forma del autocar de piso alto del
+# BUS-12 de AASHTO, a las medidas de su archivo. Cambian los colores.
+base = "aashto-bus-12"
+vehicles = ["fi-vayla-bus"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [232, 235, 238]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en turquesa suave, sin logos"
+livery = [134, 184, 190]

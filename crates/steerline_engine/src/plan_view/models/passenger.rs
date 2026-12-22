@@ -257,10 +257,16 @@ fn profile(id: &str) -> &'static Profile {
         "ficha-automovil-toyota-yaris-2022" => &YARIS,
         "ficha-sedan-toyota-camry-2002" => &CAMRY,
         "ficha-suv-toyota-chr-2024" => &CHR,
-        "ficha-suv-toyota-highlander-2021" => &HIGHLANDER,
+        // El automóvil de la VGU, de 4,90 × 1,90 × 1,70 m, casi las medidas
+        // del Highlander, toma su forma, solo o con la casa rodante.
+        "ficha-suv-toyota-highlander-2021"
+        | "se-vgu-automovil"
+        | "se-vgu-automovil-casa-rodante" => &HIGHLANDER,
         // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
-        // alto, se modelan con la forma del Land Cruiser (su ficha de forma).
+        // alto, y el de las WR-D polacas, de 1,94 m, se modelan con la forma
+        // del Land Cruiser (su ficha de forma).
         "ficha-suv-toyota-land-cruiser-48v-2026"
+        | "pl-wrd31-automovil"
         | "jp-kozorei-turismo"
         | "kr-gujo-turismo"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,

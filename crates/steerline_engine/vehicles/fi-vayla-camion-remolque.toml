@@ -1,0 +1,89 @@
+# Camión con remolque 30,60 m (Väylävirasto): el «Perävaunullinen kuorma-auto
+# (Kap)», un camión de tres ejes con un remolque de cinco, combinación de alta
+# capacidad y vehículo de diseño de las intersecciones a nivel de Finlandia,
+# Väylävirasto, Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026),
+# Kuva 2. Su radio de giro, 11 m, se mide en el centro del eje delantero. El
+# remolque se modela con dos unidades, como gira: el bogie delantero con su
+# lanza y la caja sobre él.
+id = "fi-vayla-camion-remolque"
+name = "Camión con remolque 30,60 m (Väylävirasto)"
+class = "Perävaunullinen kuorma-auto (Kap)"
+# asin(7.09 / 11) = 40.132°
+max_steer = 0.700428619785
+silueta = "camion"
+
+[[units]]
+length = 12.940
+width = 2.600
+height = { metres = 4.4, basis = "design", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kap)»: «Korkeus» 4,4 m", derived = "La guía da un solo alto para todo el conjunto, y se aplica también al camión, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.460
+rear_overhang = 4.390
+corner_chamfer = 0.0
+hitch_from_rear_axle = 4.050
+
+[units.steer_axle]
+position = 1.460
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.550
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 4.790
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la guía da un solo alto, el del conjunto, y no el del bogie delantero del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 1.190
+corner_chamfer = 0.0
+towed_from_hitch = 3.600
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.600
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.310
+width = 2.600
+height = { metres = 4.4, basis = "design", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kap)»: «Korkeus» 4,4 m" }
+front_overhang = 1.910
+rear_overhang = 4.900
+corner_chamfer = 0.0
+towed_from_hitch = 9.500
+
+[units.rear_axle]
+position = 11.410
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kap)»: «Pituus» 30,6 m y «Leveys» 2,6 m; la figura acota, de adelante hacia atrás, 1,46 (hasta el eje delantero), 7,09 (hasta el centro del tándem), 4,05 (hasta el enganche), 3,6 (hasta el centro del bogie delantero del remolque), 9,5 (hasta el segundo de sus tres ejes traseros) y 4,9 m (hasta la cola), con 30,6 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Los ejes de cada grupo se tratan con uno equivalente en su centro, donde los acota la figura. La figura no acota dónde termina la caja del camión, dónde termina el bogie ni dónde empieza la caja del remolque. Leídos en ella con su largo total como escala, la caja del camión llega a 12,94 m del frente, 0,34 m detrás del enganche, y la del remolque empieza a 14,29 m, 1,91 m delante del centro del bogie. Camión: 12,94 − 1,46 − 7,09 = 4,390 m de voladizo trasero. Bogie: 3,60 m del enganche a su centro, y hasta el borde de los neumáticos de su segundo eje, 0,685 + 0,50 = 1,19 m detrás, con ejes a 1,37 m, los de la figura del «Moduulirekka (Kam)», y neumáticos de 1,00 m. Caja: 1,91 + 9,50 + 4,90 = 16,31 m. Cierre: 1,46 + 7,09 + 4,05 + 3,60 + 9,50 + 4,90 = 30,60 m"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kap)»: «Leveys» 2,6 m; la guía no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la guía no da vías ni neumáticos y su figura solo dibuja la vista lateral, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "p. 17: «Mitoitusajoneuvojen kääntösäteet etuakselin keskelle eri ajotavoilla on esitetty taulukossa 2» y «Ajotavoilla B–D kääntösäde on lähellä minimisädettä, jolla mitoitusajoneuvo pystyy jatkuvasti edeten kääntymään»; Taulukko 2 «Mitoitusajoneuvojen kääntösäteet», p. 17, «Ajouran kääntösäde Rk (m)», fila «Kap/Kapp+p»: 13 m con el modo de conducción A y 11 m con los modos B a D"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el radio en el centro del eje delantero y da dos: el del modo A, con holgura, y el de los modos B a D, cercano al mínimo con que el vehículo gira sin detenerse. Se toma el segundo, el menor radio que da la guía, 11 m: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R) = asen(7,09 / 11) = 40,132°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, el centro del eje trasero gira con radio 8,410 m, el borde exterior de la rueda delantera exterior pasa a 12,02 m y la esquina delantera exterior de la carrocería, a 12,94 m. No es el tope de las ruedas, que la guía no da. En régimen, el conjunto no puede sostener ese círculo: es el de un giro corto, como el de una intersección. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kap)»: vista lateral, «Pituus» 30,6 m y «Leveys» 2,6 m"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

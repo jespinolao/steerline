@@ -285,6 +285,53 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("nz-rts18-camion-grande" | "nz-rts18-semirremolque", 0) => &[-0.70, 0.70],
         ("nz-rts18-semirremolque", 1) => &[-1.55, -0.25, 1.05, 2.35],
         ("nz-rts18-bus-turismo", 0) => &[-0.95, 0.40],
+        // Vehículos tipo de la VGU sueca (Figur 3.7 a 3.23), con los ejes
+        // donde los acotan sus figuras. La norma pone el eje equivalente de
+        // cada tándem motriz en su punto de apoyo teórico, y no en el medio:
+        // a un tercio de la distancia entre sus ejes en el bus Bb. El último
+        // eje del Bbsa es direccional: el equivalente va sobre el motriz. Los
+        // bogies que las figuras no acotan van a 1,30 m, y los cuatro ejes de
+        // la cama baja, centrados en su equivalente, 2,00 m detrás del
+        // primero. El tercer eje del «link» del tren modular de 34,50 m,
+        // direccional, va 1,78 m detrás del segundo, leído a escala, y se
+        // dibuja 4 cm antes, donde su rueda no pasa de la cola del bastidor;
+        // el equivalente va en el centro de los tres, a 7,37 m del pivote.
+        ("se-vgu-automovil-casa-rodante", 1) => &[-0.35, 0.35],
+        ("se-vgu-camion-cisterna" | "se-vgu-bus-3-ejes" | "se-vgu-camion-forestal", 0) => {
+            &[-0.40, 0.90]
+        }
+        ("se-vgu-bus-3-ejes-direccional", 0) => &[0.0, 1.30],
+        ("se-vgu-semirremolque" | "se-vgu-cama-baja", 0) => &[-0.60, 0.70],
+        ("se-vgu-tren-modular-25", 0) => &[-0.45, 0.85],
+        ("se-vgu-tren-modular-34", 0) => &[-0.50, 0.90],
+        ("se-vgu-semirremolque", 1)
+        | ("se-vgu-camion-forestal" | "se-vgu-tren-modular-25", 1 | 2)
+        | ("se-vgu-tren-modular-34", 1) => &[-0.65, 0.65],
+        ("se-vgu-tren-modular-34", 2) => &[-1.47, -0.17, 1.57],
+        ("se-vgu-tren-modular-34", 3) => &[-1.30, 0.0, 1.30],
+        ("se-vgu-tractor-agricola", 1) => &[-0.75, 0.75],
+        ("se-vgu-cama-baja", 1) => &[-2.0, -2.0 / 3.0, 2.0 / 3.0, 2.0],
+        ("se-vgu-quitanieves", 0) => &[-0.70, 0.70],
+        // Vehículos de diseño de Väylävirasto (Finlandia, VO 6/2026, Kuva 2):
+        // los ejes a 1,37 m, leídos a escala en la figura del Kam, la única a
+        // una sola escala; los del Kapp+p, alrededor del punto medio de los
+        // dos primeros de cada grupo, donde lo acota la figura, y el último de
+        // su semirremolque, 1,76 m detrás del tercero.
+        ("fi-vayla-tren-modular", 0 | 1)
+        | ("fi-vayla-camion-remolque", 0 | 1)
+        | ("fi-vayla-semirremolque-remolque", 0 | 2) => &[-0.685, 0.685],
+        ("fi-vayla-tren-modular", 2) => &[-0.90, 0.90],
+        ("fi-vayla-camion-remolque", 2) => &[-1.37, 0.0, 1.37],
+        ("fi-vayla-semirremolque-remolque", 1) => &[-0.685, 0.685, 2.055, 3.815],
+        ("fi-vayla-semirremolque-remolque", 3) => &[-0.685, 0.685, 2.055],
+        // Vehículos de diseño de las WR-D-31-1 polacas (láminas Z.2 a Z.8),
+        // con los ejes donde los dibujan sus plantas: los tándems, a 1,26 m,
+        // salvo el del bus, a 1,30 m, y el eje triple, a 1,27 m.
+        ("pl-wrd31-camion-municipal" | "pl-wrd31-camion" | "pl-wrd31-camion-remolque", 0) => {
+            &[-0.63, 0.63]
+        }
+        ("pl-wrd31-semirremolque", 1) => &[-1.27, 0.0, 1.27],
+        ("pl-wrd31-bus-3-ejes", 0) => &[-0.65, 0.65],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -313,15 +360,28 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolque DE-2545 y DE-2970 de la SCT, de dos; del DG-2018, la unidad 2
 /// del T3S2S1S2 y el antetren del remolque del C2R1, su unidad 1, de un eje;
 /// de Austroads, el dolly de dos ejes del tren de carretera tipo I, su
-/// unidad 2.
+/// unidad 2; de la VGU sueca, los dollies de los trenes modulares y el bogie
+/// delantero del remolque forestal, y de Väylävirasto, los de sus tres
+/// remolques, todos de dos ejes; y de las WR-D polacas, los ejes delanteros
+/// direccionales, con su lanza, del remolque del camión y de los dos del
+/// tractor agrícola.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
-    let dolly = match id {
-        "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2" => 2,
-        "au-austroads-tren-tipo-1" => 2,
-        "dg2018-c2r1" => 1,
-        _ => return false,
-    };
-    index == dolly
+    matches!(
+        (id, index),
+        (
+            "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2",
+            2
+        ) | ("au-austroads-tren-tipo-1", 2)
+            | ("dg2018-c2r1", 1)
+            | (
+                "se-vgu-camion-forestal" | "se-vgu-tren-modular-25" | "se-vgu-tren-modular-34",
+                1
+            )
+            | ("fi-vayla-tren-modular" | "fi-vayla-camion-remolque", 1)
+            | ("fi-vayla-semirremolque-remolque", 2)
+            | ("pl-wrd31-camion-remolque", 1)
+            | ("pl-wrd31-tractor-agricola", 1 | 3)
+    )
 }
 
 /// Largo de `vehicle` recto, de punta a punta: del frente de la primera
@@ -1442,7 +1502,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 162);
+        assert_eq!(vehicles.len(), 195);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
@@ -2147,9 +2207,9 @@ mod tests {
     }
 
     /// Cada vista de un modelo 3D es liviana: a lo más 450 trazos (el tren
-    /// de carretera tipo I de Austroads, de cuatro unidades, lleva unos 405,
-    /// y el carro de bomberos con escala, unos 340), y ninguna polilínea de
-    /// menos de un centímetro.
+    /// modular de 34,50 m de la VGU, de cuatro unidades, lleva unos 410, y el
+    /// carro de bomberos con escala, unos 340), y ninguna polilínea de menos
+    /// de un centímetro.
     #[test]
     fn projected_views_stay_light() {
         let mut most = (0, String::new());

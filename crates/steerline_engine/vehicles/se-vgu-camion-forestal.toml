@@ -1,0 +1,88 @@
+# Camión forestal con remolque 24,00 m (VGU): el «Skogsbil Ls», un camión de
+# tres ejes con remolque de cuatro cargados con madera, vehículo tipo de la
+# norma sueca de trazado, Trafikverket, VGU, Krav, Grundvärden (2024:148,
+# versión 2.0, 2026), Figur 3.16. El remolque se modela con dos unidades, como
+# gira: el bogie delantero con su lanza y la caja sobre él. Gira con los 33°
+# con que la norma calcula los vehículos articulados.
+id = "se-vgu-camion-forestal"
+name = "Camión forestal con remolque 24,00 m (VGU)"
+class = "Skogsbil Ls"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "camion"
+
+[[units]]
+length = 9.600
+width = 2.550
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.11 «Skogsbil Ls», p. 23 del PDF, Figur 3.16: «Höjd» 4,5 m", derived = "La norma da un solo alto para todo el conjunto, y se aplica también al camión, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto y la carga de madera hasta él" }
+front_overhang = 1.400
+rear_overhang = 2.900
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.900
+
+[units.steer_axle]
+position = 1.400
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.700
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 4.150
+width = 2.550
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la VGU da un solo alto, el del conjunto, y no el del bogie delantero del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 1.150
+corner_chamfer = 0.0
+towed_from_hitch = 3.000
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.000
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 13.230
+width = 2.550
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.11 «Skogsbil Ls», p. 23 del PDF, Figur 3.16: «Höjd» 4,5 m" }
+front_overhang = 1.830
+rear_overhang = 2.100
+corner_chamfer = 0.0
+towed_from_hitch = 9.300
+
+[units.rear_axle]
+position = 11.130
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.11 «Skogsbil Ls», p. 23 del PDF, Figur 3.16: «Den största typen är en 3-axlig lastbil med 4-axlig släpvagn med en total ekipagelängd på 24 meter»; «Längd» 24,0 m, «Bredd» 2,55 m y «Axelavstånd framaxel-boggiens teoretiska tyngdpunkt» 5,3 m; la figura acota, de adelante hacia atrás, 1,4, 4,9 (hasta el primer eje del tándem), 3,3 (hasta la cola del camión), 3,0 (hasta el centro del bogie delantero del remolque), 9,3 (hasta el centro del trasero) y 2,1 m, con 24,0 m de largo total, y dibuja la lanza desde la cola del camión"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Camión: 1,40 + 4,90 + 3,30 = 9,60 m de largo; su tándem se trata con un eje equivalente donde lo pone la norma, a 5,30 m del delantero (0,40 m detrás del primero de sus dos ejes), con 9,60 − 1,40 − 5,30 = 2,900 m hasta la cola, donde la figura dibuja el enganche. Remolque, en dos unidades: el bogie delantero, que el camión arrastra con una lanza de 3,00 m hasta su centro, y la caja, apoyada sobre él, con sus ejes traseros 9,30 m detrás y 2,10 m de voladizo trasero. La figura no acota dónde termina el bogie ni dónde empieza la caja. El bogie se toma hasta el borde de los neumáticos de su segundo eje, 0,65 + 0,50 = 1,15 m detrás de su centro, con ejes a 1,30 m, los del tándem del camión en la figura (de 1,30 a 1,32 m leídos), y neumáticos de 1,00 m. La caja, leída en la figura con su largo total como escala, empieza a 10,77 m del frente, 1,83 m delante del centro del bogie. Cierre: 10,77 + 13,23 = 24,00 m"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.11 «Skogsbil Ls», p. 23 del PDF, Figur 3.16: la tabla da el ancho, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.11 «Skogsbil Ls», p. 23 del PDF, Figur 3.16: «Vändradie 17,0 m med körvidd 7,0 m.»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. El radio impreso, 17,0 m, no es el de ese ángulo: con la anchura de paso, 7,0 m, deja el borde interior en 10,0 m, el radio interior mínimo que la norma fija en su p. 16. En un giro en régimen con el borde interior del conjunto en 10,0 m, la esquina delantera exterior del modelo pasa a 17,26 m, y la anchura de paso es de 7,26 m (prueba crates/steerline_engine/tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.11 «Skogsbil Ls», p. 23 del PDF, Figur 3.16: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

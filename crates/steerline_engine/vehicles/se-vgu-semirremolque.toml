@@ -1,0 +1,73 @@
+# Tracto con semirremolque 16,00 m (VGU): el «Lastbil med påhängsvagn eller
+# släpvagn Lps», vehículo tipo de la norma sueca de trazado, Trafikverket,
+# VGU, Krav, Grundvärden (2024:148, versión 2.0, 2026), Figur 3.15: tracto de
+# tres ejes y semirremolque de dos. Gira con los 33° con que la norma calcula
+# los vehículos articulados; su radio impreso, 17,0 m, es el de un giro con 10
+# m de radio interior.
+id = "se-vgu-semirremolque"
+name = "Tracto con semirremolque 16,00 m (VGU)"
+class = "Lastbil med påhängsvagn eller släpvagn Lps"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "semirremolque"
+
+[[units]]
+length = 6.900
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.10 «Lastbil med påhängsvagn eller släpvagn Lps», p. 22 del PDF, Figur 3.15: «Höjd» 4,5 m", derived = "La norma da un solo alto para todo el conjunto, y se aplica también al tracto, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.400
+rear_overhang = 2.100
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.160
+
+[units.steer_axle]
+position = 1.400
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.800
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 12.960
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.10 «Lastbil med påhängsvagn eller släpvagn Lps», p. 22 del PDF, Figur 3.15: «Höjd» 4,5 m" }
+front_overhang = 1.600
+rear_overhang = 1.610
+corner_chamfer = 0.0
+towed_from_hitch = 9.750
+
+[units.rear_axle]
+position = 11.350
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.10 «Lastbil med påhängsvagn eller släpvagn Lps», p. 22 del PDF, Figur 3.15: «Längd» 16,0 m, «Bredd» 2,6 m y «Axelavstånd framaxel-boggiens teoretiska tyngdpunkt» 3,4 m; la figura acota 1,4, 2,8, 1,3 y 1,4 m en el tracto, 1,6, 9,1, 1,3 y 1,0 m en el semirremolque, 0,21 m del pivote al centro del tándem del tracto y 16,0 m de largo total; apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, con el mismo tracto y los mismos 0,21 m: «Axelavstånd framaxel till kopplingstappen» 3,24 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Tracto: 1,40 + 2,80 + 1,30 + 1,40 = 6,90 m de largo; su tándem se trata con un eje equivalente donde lo pone la norma, a 3,40 m del delantero (0,60 m detrás del primero de sus dos ejes), con 6,90 − 1,40 − 3,40 = 2,100 m de voladizo trasero. El pivote va 0,21 m delante del centro del tándem (2,80 + 0,65 − 0,21 = 3,24 m del eje delantero, los que la norma imprime en el Lspec): 3,24 − 3,40 = −0,16 m, delante del eje equivalente. Semirremolque: su frente queda 1,60 m delante del pivote, y sus dos ejes, a 1,30 m, se tratan con un eje equivalente en su centro, a 9,10 + 0,65 = 9,75 m. Sus cotas, redondeadas al decímetro, suman 4 cm más que el largo total: 1,40 + 3,24 + 9,10 + 1,30 + 1,00 = 16,04 m. Manda el largo total de la tabla, 16,0 m, y la cola, que no cambia lo que barre, cierra la suma: 16,00 − 1,40 − 3,24 − 9,75 = 1,610 m desde el eje equivalente (0,96 m desde el último eje)"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.10 «Lastbil med påhängsvagn eller släpvagn Lps», p. 22 del PDF, Figur 3.15: la tabla da el ancho, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.10 «Lastbil med påhängsvagn eller släpvagn Lps», p. 22 del PDF, Figur 3.15: «Vändradie 17,0 m med körvidd 7,0 m.»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. El radio impreso, 17,0 m, no es el de ese ángulo: con la anchura de paso, 7,0 m, deja el borde interior en 10,0 m, el radio interior mínimo que la norma fija en su p. 16. En un giro en régimen con el borde interior del conjunto en 10,0 m, la esquina delantera exterior del modelo pasa a 16,96 m, y la anchura de paso es de 6,96 m (prueba crates/steerline_engine/tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.10 «Lastbil med påhängsvagn eller släpvagn Lps», p. 22 del PDF, Figur 3.15: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

@@ -1299,6 +1299,9 @@ mod tests {
                 Standard::AuAustroads2026,
                 "Fricción: según la tabla Austroads 2026",
             ),
+            (Standard::SeVgu2024, "Fricción: según la tabla VGU 2024"),
+            (Standard::FiLo30, "Fricción: según la tabla LO 30/2013"),
+            (Standard::PlWrd24, "Fricción: según la tabla WR-D-24-2"),
         ] {
             let settings = SpeedSettings {
                 standard,

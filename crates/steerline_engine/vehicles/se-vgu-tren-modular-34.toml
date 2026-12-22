@@ -1,0 +1,104 @@
+# Tren modular AB doble 34,50 m (VGU): el «Lastbil med släpvagn av modultyp
+# Lmodf, förlängd», la combinación más larga que admite Suecia (TSFS 2023:42):
+# un camión de tres ejes, un antetren de dos, un semirremolque «link» de tres
+# con caja de 7,8 m y un semirremolque de 13,6 m, once ejes en total, vehículo
+# tipo de la norma sueca de trazado, Trafikverket, VGU, Krav, Grundvärden
+# (2024:148, versión 2.0, 2026), Figur 3.20. Gira con los 33° con que la norma
+# calcula los vehículos articulados.
+id = "se-vgu-tren-modular-34"
+name = "Tren modular AB doble 34,50 m (VGU)"
+class = "Lastbil med släpvagn av modultyp Lmodf, förlängd"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "camion"
+
+[[units]]
+length = 10.700
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Höjd» 4,5 m", derived = "La norma da un solo alto para todo el conjunto, y se aplica también al camión, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.400
+rear_overhang = 3.600
+corner_chamfer = 0.0
+hitch_from_rear_axle = 3.200
+
+[units.steer_axle]
+position = 1.400
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.100
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 4.650
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la VGU da un solo alto, el del conjunto, y no el del antetren («dolly»). Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 1.150
+corner_chamfer = 0.0
+towed_from_hitch = 3.500
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.500
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 11.100
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Höjd» 4,5 m" }
+front_overhang = 1.660
+rear_overhang = 2.070
+corner_chamfer = 0.0
+towed_from_hitch = 7.370
+hitch_from_rear_axle = 1.230
+
+[units.rear_axle]
+position = 9.030
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 13.600
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Höjd» 4,5 m" }
+front_overhang = 1.500
+rear_overhang = 4.400
+corner_chamfer = 0.0
+towed_from_hitch = 7.700
+
+[units.rear_axle]
+position = 9.200
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Lastbilen drar en dolly med dragstång, som i sin tur har en link tillkopplad. På linken finns det plats för en 7,82 meter lång lastenhet. Dess bakersta hjulaxel är styrbar (åttonde räknat framifrån). Dess bakre yta har plats för en kopplingsanordning där en påhängsvagn är tillkopplad.»; «Längd» 34,5 m, «Bredd» 2,60 m y «Axelavstånd framaxel-boggiens teoretiska tyngdpunkt» 5,7 m; la figura acota, de adelante hacia atrás, 1,4, 5,2 y 1,4 m en el camión, de 10,7 m, con el enganche 0,4 m dentro de su cola; 3,5 m del enganche al centro del antetren; 5,9, 1,3 y 1,4 m de ahí a los dos ejes fijos del «link» y a su quinta rueda; 6,4, 1,3, 1,3 y 3,0 m de ella a los tres ejes del último semirremolque y a su cola; la caja del «link», de 7,8 m, y 3,3 m de su cola a la del bastidor; el último semirremolque, de 13,6 m, y 34,5 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Camión: 10,70 m de largo; su tándem se trata con un eje equivalente donde lo pone la norma, a 5,70 m del delantero (0,50 m detrás del primero de sus dos ejes), con 10,70 − 1,40 − 5,70 = 3,600 m de voladizo trasero; el enganche, 0,40 m dentro de la cola, va a 3,20 m de ese eje. Antetren: 3,50 m del enganche a su centro, donde va el pivote del «link», y hasta el borde de los neumáticos de su segundo eje, 0,65 + 0,50 = 1,15 m detrás, con ejes a 1,30 m (1,34 m leídos en la figura) y neumáticos de 1,00 m. «Link»: sus dos primeros ejes son fijos, y el último, direccional, va 1,78 m detrás, leídos en la figura con las cotas vecinas como escala. La norma no dice cómo dirige, y se cuenta como fijo, del lado seguro: su eje equivalente va en el centro de los tres, a (5,90 + 7,20 + 8,98) / 3 = 7,36 m del pivote, redondeados hacia arriba a 7,37 m; su quinta rueda, a 5,90 + 1,30 + 1,40 = 8,60 m del pivote, queda 1,23 m detrás. Entre los dos ejes fijos, la anchura de paso del conjunto saldría 0,64 m menor que la impresa, más de lo que explica un redondeo al medio metro; así, 0,22 m. Su frente no está acotado: leído en la figura con las cotas vecinas como escala, queda 1,66 m delante del pivote. De ahí, la caja de 7,80 m y el bastidor, 3,30 m más: 11,10 m, con 11,10 − 1,66 − 7,37 = 2,070 m de voladizo trasero. Último semirremolque: 13,60 m de largo, con sus tres ejes tratados en el del centro, a 6,40 + 1,30 = 7,70 m de esa quinta rueda. Las cotas de la cadena, redondeadas al decímetro, suman 10 cm menos que el largo total (10,30 + 3,50 + 5,90 + 1,30 + 1,40 + 6,40 + 1,30 + 1,30 + 3,00 = 34,40 m): manda el largo total de la tabla, 34,5 m, y la cola cierra la suma, 34,50 − 22,40 − 7,70 = 4,400 m desde ese eje (3,10 m desde el último, y no 3,0). Con sus 13,60 m, su frente queda 13,60 − 7,70 − 4,40 = 1,500 m delante de ella"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: la tabla da el ancho, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Vändradie 18,5 m med körvidd 8,5 m.»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. El radio impreso, 18,5 m, no es el de ese ángulo: con la anchura de paso, 8,5 m, deja el borde interior en 10,0 m, el radio interior mínimo que la norma fija en su p. 16. En un giro en régimen con el borde interior del conjunto en 10,0 m, la esquina delantera exterior del modelo pasa a 18,28 m, y la anchura de paso es de 8,28 m (prueba crates/steerline_engine/tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

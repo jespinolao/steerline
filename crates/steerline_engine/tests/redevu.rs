@@ -12,10 +12,11 @@ mod common;
 
 use std::f64::consts::PI;
 
+use common::{steady_radii, vehicle};
 use steerline_engine::kinematics::simulate;
 use steerline_engine::library::builtin;
 use steerline_engine::path::{Path, Pose, Segment};
-use steerline_engine::sweep::{sweep, unit_outline};
+use steerline_engine::sweep::sweep;
 
 /// (vehicle id, outer front bumper radius, innermost radius), in metres,
 /// as printed on the sheet.
@@ -28,49 +29,6 @@ const SHEET: [(&str, f64, f64); 7] = [
     ("redevu-bus-clase-b", 14.6, 7.75),
     ("redevu-bus-articulado-clase-c", 13.52, 6.46),
 ];
-
-/// Outer and inner radius of the swept footprint at full lock, once steady.
-fn steady_radii(id: &str) -> (f64, f64) {
-    let v = builtin().into_iter().find(|v| v.id == id).unwrap();
-    let radius = v.min_front_axle_radius();
-    let path = Path {
-        start: Pose {
-            x: 0.0,
-            y: 0.0,
-            heading: 0.0,
-        },
-        segments: vec![Segment::Arc {
-            radius,
-            sweep: 8.0 * PI,
-        }],
-    };
-    let frames = simulate(&v, &path, 0.01);
-    let sw = sweep(&v, &frames, 5.0);
-    let from_centre = |p: &(f64, f64)| p.0.hypot(p.1 - radius);
-    let from = frames
-        .iter()
-        .position(|f| f.s > 6.0 * PI * radius)
-        .expect("path long enough");
-    let mut outer: f64 = 0.0;
-    let mut inner = f64::INFINITY;
-    for f in &frames[from..] {
-        for (u, pose) in v.units.iter().zip(&f.units) {
-            for p in unit_outline(u, pose) {
-                let r = from_centre(&p);
-                outer = outer.max(r);
-                inner = inner.min(r);
-            }
-        }
-    }
-    // The innermost point is a wheel's inner edge, which these files put at
-    // the body side; the traces follow each tyre's outer edge, so both sides.
-    for trace in &sw.wheels {
-        for p in &trace[from..] {
-            inner = inner.min(from_centre(p));
-        }
-    }
-    (outer, inner)
-}
 
 /// On the slack side only: how far the model's outer path may fall inside
 /// the sheet's, or its inner path outside it, in metres.
@@ -88,7 +46,8 @@ const INTERURBANO_INNER_ALLOWANCE: f64 = 0.11;
 fn at_full_lock_the_footprint_is_at_least_as_wide_as_the_sheet() {
     let mut failures = Vec::new();
     for (id, sheet_outer, sheet_inner) in SHEET {
-        let (outer, inner) = steady_radii(id);
+        let v = vehicle(id);
+        let (outer, inner) = steady_radii(&v, v.min_front_axle_radius());
         let inner_slack = if id == "redevu-bus-interurbano" {
             INTERURBANO_INNER_ALLOWANCE
         } else {

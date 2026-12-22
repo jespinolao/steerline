@@ -2,27 +2,33 @@
 //! dirección de un tope al otro, con su fuente.
 //!
 //! La norma va primero. Austroads AP-G34-23 (2023), §3.5, es la única norma
-//! que fija ese tiempo: 6 s para todos los vehículos, con los giros trazados
-//! a 5 km/h (§3.1). Es `STANDARD`, la opción por defecto de «Simular».
+//! que fija un mismo tiempo para todos los vehículos: 6 s, con los giros
+//! trazados a 5 km/h (§3.1). Es `STANDARD`, la opción por defecto de
+//! «Simular».
 //!
 //! El tiempo de cada vehículo (`for_vehicle`) es la segunda opción, y solo
 //! existe con fuente:
 //! - el que publica su fabricante;
-//! - si no lo publica, el de su clase en las láminas de Auckland Transport
+//! - en un camión o un bus de diseño de la VGU sueca (2024:148), el que da
+//!   ella para su clase: 7 s en los articulados y 7,4 s en los rígidos,
+//!   también en el camión de un articulado sin sus remolques;
+//! - si no hay ninguno de esos, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
 //!   camiones, dobles semirremolques, buses y carros de bomberos. Los
-//!   vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
-//!   道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740 del DNIT,
-//!   la AP-G34-23 de Austroads y la RTS 18 neozelandesa) toman el de la
-//!   norma.
+//!   demás vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018,
+//!   3.1-IC, 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740
+//!   del DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, los autos y
+//!   el tractor agrícola de la VGU, la guía finlandesa de intersecciones y la
+//!   WR-D-31-1 polaca) toman el de la norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
-//! hereda el valor del fabricante o de la norma; el de una clase se juzga
-//! por el tipo y el largo de la copia. Los valores van en estas tablas, por
-//! id y por clase, y no en los archivos de los vehículos, así que el formato
-//! de los vehículos y de las trayectorias no cambia.
+//! hereda el valor del fabricante, el de la VGU o el de la norma; el de una
+//! clase de las láminas se juzga por el tipo y el largo de la copia. Los
+//! valores van en estas tablas, por id y por clase, y no en los archivos de
+//! los vehículos, así que el formato de los vehículos y de las trayectorias
+//! no cambia.
 
 use crate::library;
 use crate::side_view::straight_length;
@@ -140,11 +146,30 @@ const CAT_745: LockToLock = LockToLock {
     locator: "p. 5, Steering: Lock to Lock 4.8 seconds @ 60 rpm (del volante), de 45° de articulación a un lado a 45° al otro",
 };
 
-/// Los vehículos de la biblioteca cuyo tiempo no es el de su clase, por id:
-/// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
-/// el de la norma (su clase, como «automóvil» o «semirremolque», podría
-/// darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 76] = [
+const VGU: &str = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)";
+
+/// Los camiones y buses rígidos de la VGU.
+const VGU_RIGID: LockToLock = LockToLock {
+    seconds: 7.4,
+    basis: Basis::Class,
+    document: VGU,
+    locator: "p. 16 del PDF, Tabell 3.4, valores generales de los camiones y buses para los programas de trayectorias: «Max ”Lock-to-lock time”», columna del giro teórico de los vehículos rígidos («stela fordon»), 7,4 s: 42,5° a cada lado, a 11,5° por segundo",
+};
+
+/// Los camiones y buses articulados de la VGU.
+const VGU_ARTICULATED: LockToLock = LockToLock {
+    seconds: 7.0,
+    basis: Basis::Class,
+    document: VGU,
+    locator: "p. 16 del PDF, Tabell 3.4, valores generales de los camiones y buses para los programas de trayectorias: «Max ”Lock-to-lock time”», columna del giro teórico de los vehículos articulados («ledade fordon»), 7 s: 40° a cada lado, a 11,5° por segundo",
+};
+
+/// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
+/// láminas, por id: la Cat 745, con el de su fabricante; los camiones y buses
+/// de la VGU, con el de ella; y los demás de diseño de las normas, con el de
+/// la norma (su clase, como «automóvil» o «semirremolque», podría darles el
+/// de Auckland Transport).
+const BY_ID: [(&str, LockToLock); 109] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
     ("aashto-mh", STANDARD),
@@ -221,6 +246,39 @@ const BY_ID: [(&str, LockToLock); 76] = [
     ("nz-rts18-camion-grande", STANDARD),
     ("nz-rts18-semirremolque", STANDARD),
     ("nz-rts18-bus-turismo", STANDARD),
+    ("se-vgu-automovil", STANDARD),
+    ("se-vgu-automovil-casa-rodante", STANDARD),
+    ("se-vgu-minibus", VGU_RIGID),
+    ("se-vgu-camion-cisterna", VGU_RIGID),
+    ("se-vgu-camion-pesado", VGU_RIGID),
+    ("se-vgu-bus-urbano", VGU_RIGID),
+    ("se-vgu-bus-largo", VGU_RIGID),
+    ("se-vgu-bus-3-ejes", VGU_RIGID),
+    ("se-vgu-bus-3-ejes-direccional", VGU_RIGID),
+    ("se-vgu-bus-articulado", VGU_ARTICULATED),
+    ("se-vgu-semirremolque", VGU_ARTICULATED),
+    ("se-vgu-camion-forestal", VGU_ARTICULATED),
+    ("se-vgu-tractor-agricola", STANDARD),
+    ("se-vgu-tren-modular-25", VGU_ARTICULATED),
+    ("se-vgu-tren-modular-34", VGU_ARTICULATED),
+    ("se-vgu-cama-baja", VGU_ARTICULATED),
+    ("se-vgu-bomberos-escala", VGU_RIGID),
+    ("se-vgu-quitanieves", VGU_RIGID),
+    ("fi-vayla-automovil", STANDARD),
+    ("fi-vayla-camion", STANDARD),
+    ("fi-vayla-bus", STANDARD),
+    ("fi-vayla-tren-modular", STANDARD),
+    ("fi-vayla-camion-remolque", STANDARD),
+    ("fi-vayla-semirremolque-remolque", STANDARD),
+    ("pl-wrd31-automovil", STANDARD),
+    ("pl-wrd31-camion-municipal", STANDARD),
+    ("pl-wrd31-semirremolque", STANDARD),
+    ("pl-wrd31-camion", STANDARD),
+    ("pl-wrd31-camion-remolque", STANDARD),
+    ("pl-wrd31-tractor-agricola", STANDARD),
+    ("pl-wrd31-bus-2-ejes", STANDARD),
+    ("pl-wrd31-bus-3-ejes", STANDARD),
+    ("pl-wrd31-bus-articulado", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de
@@ -340,12 +398,21 @@ const TYPES: [Sheets; 9] = [
 const HALF_A_MILLIMETRE: f64 = 0.0005;
 
 /// El tiempo de tope a tope de `vehicle` y su fuente: el del vehículo de la
-/// biblioteca del que sale (el del fabricante o, en uno de diseño, el de la
-/// norma), aunque sea copia de una copia, o el de su clase si cabe en ella
-/// por su propio tipo y largo. `None` si no tiene un valor publicado.
+/// biblioteca del que sale (el del fabricante o, en uno de diseño, el de su
+/// norma si lo da y si no el de la norma), aunque sea copia de una copia, o
+/// el de su clase si cabe en ella por su propio tipo y largo. `None` si no
+/// tiene un valor publicado.
 pub fn for_vehicle(vehicle: &Vehicle) -> Option<LockToLock> {
     library::origin(vehicle)
         .and_then(by_id)
+        .map(|time| {
+            // Sin sus remolques, un articulado de la VGU es un camión rígido.
+            if time == VGU_ARTICULATED && vehicle.units.len() == 1 {
+                VGU_RIGID
+            } else {
+                time
+            }
+        })
         .or_else(|| by_class(vehicle))
 }
 

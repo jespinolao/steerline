@@ -1,0 +1,56 @@
+# Bus de tres ejes 15,00 m (VGU): el «Boggibuss Bb», bus con tándem trasero,
+# vehículo tipo de la norma sueca de trazado, Trafikverket, VGU, Krav,
+# Grundvärden (2024:148, versión 2.0, 2026), Figur 3.12. La batalla es la
+# teórica de la norma, 7,3 m.
+id = "se-vgu-bus-3-ejes"
+name = "Bus de tres ejes 15,00 m (VGU)"
+class = "Boggibuss Bb"
+# atan(7.30 / (sqrt(14.0² - 9.90²) - 1.275)) = 40.247°
+max_steer = 0.70244
+silueta = "bus"
+
+[[units]]
+length = 15.000
+width = 2.550
+height = { metres = 3.9, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.7 «Boggibuss Bb», p. 21 del PDF, Figur 3.12: «Höjd» 3,9 m" }
+front_overhang = 2.600
+rear_overhang = 5.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.600
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.900
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.7 «Boggibuss Bb», p. 21 del PDF, Figur 3.12: «Längd» 15,0 m, «Bredd» 2,55 m, «Axelavstånd framaxel-boggiens teoretiska tyngdpunkt» 7,3 m, con la nota «När endast främre axeln på boggin är drivande ligger teoretiska tyngdpunkten på 1/3 av avståndet mellan boggins axlar», y «Överhäng fram» 2,6 m; la figura acota 2,6, 6,9, 1,3, 4,2 y 15,0 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El tándem se trata con un eje equivalente donde lo pone la norma, a 7,30 m del eje delantero: a un tercio de la distancia entre sus dos ejes, 0,40 m detrás del primero, el motriz, que va a 6,9 m, y 0,90 m delante del segundo, a 8,2 m. Voladizo trasero desde ese eje: 15,00 − 2,60 − 7,30 = 5,100 m. La vista lateral, la planta y el modelo 3D dibujan los dos ejes donde los acota la figura"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.7 «Boggibuss Bb», p. 21 del PDF, Figur 3.12: la tabla da el ancho, 2,55 m, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.7 «Boggibuss Bb», p. 21 del PDF, Figur 3.12: «Vändradie 14,0 m med körvidd 7 m.»; p. 16 del PDF, Tabell 3.4 «Maximalt hjulutslag samt värden för hjulutslag per rattvarv och ”Lock-to-lock time”», columna «Styrlinje, teoretiskt hjulutslag för stela fordon»: 42,5˚; y su texto: «Vänddiameter kan liknas vid vändning mellan två trottoarer. Vid beräkning av vändradie och körvidd för oledade fordon har maximalt rattutslag på 42,5˚ använts.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la esquina delantera exterior de la carrocería, y no la rueda delantera exterior: con la esquina sobre 14,0 m, las cotas de la figura dan una anchura de paso («körvidd») de 6,65 m, frente a los 7,0 m impresos, y con la rueda exterior sobre ese radio darían 4,60 m, con un giro de 34,4°. La VGU calcula el radio y la anchura de paso de los vehículos rígidos con 42,5° de giro de las ruedas, así que se toma el menor de dos ángulos: esos 42,5° y el que pone esa esquina, viva, sobre el radio impreso, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 7,30 m, a = 2,60 m, w = 2,55 m y R = 14,00 m: atan(7,30 / (√(14,00² − 9,90²) − 1,275)) = 40,247°. Manda el segundo, redondeado hacia abajo, del lado seguro: con el ángulo exacto, el giro simulado deja la esquina hasta unos 0,05 mm por dentro del radio, y con este pasa sobre él o apenas por fuera (prueba crates/steerline_engine/tests/published_radius.rs)"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.7 «Boggibuss Bb», p. 21 del PDF, Figur 3.12: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

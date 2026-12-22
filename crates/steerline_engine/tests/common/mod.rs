@@ -2,10 +2,11 @@
 //! turn at full lock with the centre of the front axle on its smallest
 //! circle, and a straight exit; centre (0, radius). Shared by the tests that
 //! hold a built-in vehicle to a published 180° turn (aashto.rs, redevu.rs,
-//! dg2018.rs, sct.rs and dnit.rs). Each of them reads only some of the
-//! fields. `table_turn` drives instead the turn of the DG-2018 tables, with
-//! the outer front wheel on the published radius from the start of the
-//! turn.
+//! dg2018.rs, sct.rs, dnit.rs, vayla.rs and wrd31.rs). Each of them reads only
+//! some of the fields. `table_turn` drives instead the turn of the DG-2018 tables,
+//! with the outer front wheel on the published radius from the start of the
+//! turn. `steady_radii` measures a turn long enough to be steady (redevu.rs
+//! and vgu.rs), and `steady_rear_axles` gives its closed form.
 #![allow(dead_code)]
 
 pub mod design;
@@ -228,6 +229,70 @@ fn measured(v: &steerline_engine::Vehicle, path: &Path, approach: f64, radius: f
         last_articulation,
         articulations,
     }
+}
+
+/// Outer and inner radius of the swept footprint of `v` in a steady left
+/// turn with the centre of its front axle on `radius`: its farthest corner,
+/// and the nearest point of its body sides or its wheel traces.
+pub fn steady_radii(v: &steerline_engine::Vehicle, radius: f64) -> (f64, f64) {
+    let path = Path {
+        start: Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![Segment::Arc {
+            radius,
+            sweep: 8.0 * PI,
+        }],
+    };
+    let frames = simulate(v, &path, 0.01);
+    let sw = preview(v, &frames, 5.0);
+    let from_centre = |p: &(f64, f64)| p.0.hypot(p.1 - radius);
+    let from = frames
+        .iter()
+        .position(|f| f.s > 6.0 * PI * radius)
+        .expect("path long enough");
+    let mut outer: f64 = 0.0;
+    let mut inner = f64::INFINITY;
+    for f in &frames[from..] {
+        for (u, pose) in v.units.iter().zip(&f.units) {
+            let corners = unit_outline(u, pose);
+            for (i, &(ax, ay)) in corners.iter().enumerate() {
+                outer = outer.max(from_centre(&(ax, ay)));
+                // The nearest point of the side to the next corner.
+                let (bx, by) = corners[(i + 1) % corners.len()];
+                let (dx, dy) = (bx - ax, by - ay);
+                let along = (-ax * dx + (radius - ay) * dy) / (dx * dx + dy * dy);
+                let t = along.clamp(0.0, 1.0);
+                inner = inner.min(from_centre(&(ax + t * dx, ay + t * dy)));
+            }
+        }
+    }
+    // The innermost point may be a wheel's outer face, where it reaches the
+    // body side or passes it; the traces follow that face on both sides.
+    for trace in &sw.wheels {
+        for p in &trace[from..] {
+            inner = inner.min(from_centre(p));
+        }
+    }
+    (outer, inner)
+}
+
+/// The radius of the centre of each unit's rear axle in a steady turn with
+/// the first one's on `rear`, or `None` if a towed unit cannot hold that
+/// circle: its hitch turns within the distance from it to its own axle.
+pub fn steady_rear_axles(v: &steerline_engine::Vehicle, rear: f64) -> Option<Vec<f64>> {
+    let mut radii = vec![rear];
+    for pair in v.units.windows(2) {
+        let hitch = radii[radii.len() - 1].hypot(pair[0].hitch_from_rear_axle.unwrap());
+        let towed = pair[1].towed_from_hitch.unwrap();
+        if hitch <= towed {
+            return None;
+        }
+        radii.push((hitch * hitch - towed * towed).sqrt());
+    }
+    Some(radii)
 }
 
 /// Whether the last unit's rear wheels were moved out past the body side

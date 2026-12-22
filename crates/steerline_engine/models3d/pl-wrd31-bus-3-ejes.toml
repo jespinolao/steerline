@@ -1,0 +1,14 @@
+# Bus de tres ejes 15,00 m (WR-D-31-1): ficha de forma del modelo 3D.
+# Vehículo de diseño de las directrices polacas, de 4,00 m de alto: la forma
+# del autobús rígido de 3 ejes de la 3.1-IC (el autocar de piso alto del
+# BUS-12 de AASHTO, con su tándem trasero), a las medidas de su archivo.
+# Cambian los colores.
+base = "es31ic-autobus-rigido"
+vehicles = ["pl-wrd31-bus-3-ejes"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [235, 236, 232]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en lila suave, sin logos"
+livery = [172, 160, 200]

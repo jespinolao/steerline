@@ -1,0 +1,168 @@
+# Automóvil 5,10 m (WR-D-31-1): ficha de forma del modelo 3D. Vehículo de
+# diseño de las directrices polacas, de 1,94 m de alto: la forma del SUV de
+# techo alto Toyota Land Cruiser de la biblioteca, a las medidas de su
+# archivo. Sus neumáticos, los de 0,66 m de su clase (la lámina Z.1 los dibuja
+# de unos 0,70 m), son más chicos que los de ese SUV, de 0,83 m: los bajos
+# quedan a 0,32 m del suelo, no a 0,46, y el plástico de los pasos de rueda y
+# de los parachoques baja con ellos.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["pl-wrd31-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [210, 190, 180]
+paint_note = "color de catálogo: terracota claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[profile]
+lower = [
+    [0.0, 0.18], [0.0122, 0.176], [0.0406, 0.172], [0.0914, 0.168], [0.2437, 0.165],
+    [0.4873, 0.163], [0.6904, 0.163], [0.8731, 0.163], [0.9543, 0.168], [1.0, 0.174],
+]
+
+# Vidrios: con su burlete oscuro de 2 cm, hundidos bajo la superficie. El
+# pilar A queda a distancia constante del borde del techo (ancho parejo);
+# el borde superior es recto, bajo la franja del techo, y la esquina
+# trasera del vidrio de custodia es una curva amplia.
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+band = "side"
+rail_clear = 0.07
+round = 0.04
+frame = 0.02
+side = [[0.2944, 0.5685], [0.2944, 0.9225], [0.467, 0.9225], [0.6294, 0.9225], [0.7919, 0.9225], [0.8386, 0.9173], [0.8579, 0.9018], [0.8701, 0.8682], [0.8768, 0.8217], [0.88, 0.7649], [0.881, 0.7028], [0.8812, 0.6202], [0.731, 0.5426]]
+
+# Pilares negros de ancho constante; arriba llegan al marco del vidrio.
+[[regions]]
+name = "pilar B"
+color = "trim"
+band = "side"
+sharp = true
+rail_clear = 0.096
+side = [[0.536, 0.5685], [0.5574, 0.5685], [0.5594, 1.0336], [0.5381, 1.0336]]
+
+# Pilar negro entre la puerta trasera y el vidrio de custodia.
+[[regions]]
+name = "pilar C"
+color = "trim"
+band = "side"
+sharp = true
+rail_clear = 0.096
+side = [[0.6792, 0.5685], [0.7228, 0.5685], [0.7249, 1.0336], [0.6812, 1.0336]]
+
+# Base negra del espejo en la esquina delantera de la puerta, bajo la
+# cintura: une la carcasa con la puerta.
+[[regions]]
+name = "base del espejo"
+color = "trim"
+sharp = true
+side = [[0.3523, 0.615], [0.3858, 0.615], [0.3787, 0.6822], [0.3604, 0.6822]]
+
+# Rejilla negra entre el capó y el parabrisas.
+[[regions]]
+name = "torpedo"
+color = "trim"
+band = "top"
+sharp = true
+side = [[0.2802, 0.6615], [0.3046, 0.8786], [0.3178, 0.8786], [0.3178, 0.6398]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+x = [0.2995, 0.4102]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+band = "top"
+rail_clear = 0.18
+round = 0.04
+frame = 0.02
+x = [0.9405, 0.9807]
+
+# Frente: banda de faros y parrilla, retrasada sobre el parachoques.
+[[regions]]
+name = "banda de faros"
+color = "trim"
+sharp = true
+x = [0.0, 0.0325]
+front = [[-0.101, 0.523], [1.1111, 0.523], [1.1111, 0.616], [-0.101, 0.616]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+sharp = true
+x = [0.0, 0.0305]
+front = [[0.6364, 0.5349], [1.1111, 0.5349], [1.1111, 0.6036], [0.6364, 0.6036]]
+
+# Plástico negro de los bajos: parachoques delantero bajo las esquinas
+# del color de la carrocería, pasos de rueda trapezoidales, zócalo y
+# parachoques trasero, en una sola pieza.
+[[regions]]
+name = "revestimiento inferior"
+color = "trim"
+sharp = true
+side = [[-0.0203, 0.36], [0.0, 0.36], [0.055, 0.385], [0.081, 0.459], [0.1, 0.475], [0.253, 0.475], [0.272, 0.459], [0.293, 0.235], [0.648, 0.235], [0.669, 0.447], [0.688, 0.463], [0.841, 0.463], [0.86, 0.447], [0.884, 0.375], [0.9421, 0.375], [0.9543, 0.345], [1.0355, 0.345], [1.0355, 0.05], [-0.0203, 0.05]]
+
+[[regions]]
+name = "centro del parachoques"
+color = "trim"
+sharp = true
+x = [0.0, 0.0122]
+front = [[-0.101, 0.08], [0.6061, 0.08], [0.6061, 0.5271], [-0.101, 0.5271]]
+
+[[regions]]
+name = "protector delantero"
+color = "chrome"
+sharp = true
+x = [0.0, 0.0122]
+front = [[-0.101, 0.165], [0.5657, 0.165], [0.6061, 0.23], [-0.101, 0.23]]
+
+[[regions]]
+name = "protector trasero"
+color = "chrome"
+sharp = true
+x = [0.9746, 1.0]
+rear = [[-0.101, 0.182], [0.5051, 0.182], [0.5051, 0.218], [-0.101, 0.218]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+rear = [[0.7879, 0.4625], [1.1111, 0.4625], [1.1111, 0.6253], [0.7879, 0.6253]]
+side = [[0.9523, 0.4625], [1.0152, 0.4625], [1.0152, 0.6253], [0.9523, 0.6253]]
+
+# Manillas negras en cápsula.
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.4822, 0.5953], [0.4796, 0.5926], [0.4785, 0.5858], [0.4796, 0.579], [0.4822, 0.5762], [0.5005, 0.5762], [0.5188, 0.5762], [0.5214, 0.579], [0.5225, 0.5858], [0.5214, 0.5926], [0.5188, 0.5953], [0.5005, 0.5953]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+side = [[0.6731, 0.5917], [0.6704, 0.5889], [0.6693, 0.5822], [0.6704, 0.5754], [0.6731, 0.5726], [0.6914, 0.5726], [0.7096, 0.5726], [0.7123, 0.5754], [0.7134, 0.5822], [0.7123, 0.5889], [0.7096, 0.5917], [0.6914, 0.5917]]
+
+# Costuras: piezas sin color, solo su línea (puertas y capó). Los
+# cierres de las puertas bajan hasta el zócalo.
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+side = [[0.3157, 0.0], [0.536, 0.0], [0.5371, 0.8786], [0.3178, 0.8786]]
+
+[[regions]]
+name = "costado trasero"
+band = "lower"
+sharp = true
+side = [[0.7371, 0.0], [1.0355, 0.0], [1.0355, 0.8786], [0.735, 0.8786]]
+
+[[regions]]
+name = "capó"
+sharp = true
+side = [[-0.0203, 0.616], [0.0325, 0.616], [0.067, 0.6382], [0.2171, 0.6574], [0.2802, 0.6615], [0.3046, 0.8786], [-0.0203, 0.8786]]

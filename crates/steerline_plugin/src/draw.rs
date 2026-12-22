@@ -482,8 +482,8 @@ pub fn ensure_model_layer<D: Doc + ?Sized>(doc: &mut D) {
     }
 }
 
-/// Cuántas mallas 3D lleva como máximo una trayectoria: con 6 a 11 mallas
-/// por postura en la biblioteca, de 18 a 33 posturas.
+/// Cuántas mallas 3D lleva como máximo una trayectoria: con 6 a 27 mallas
+/// por postura en la biblioteca, de 7 a 33 posturas.
 pub const MAX_MODEL_MESHES: usize = 200;
 
 /// Las plantas de `plans` que llevan modelo 3D, y cuántas podrían llevarlo:

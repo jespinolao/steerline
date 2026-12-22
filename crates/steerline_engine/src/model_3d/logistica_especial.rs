@@ -1,18 +1,11 @@
 //! Generador 3D dedicado para combinaciones logísticas especiales, portuarias y de
 //! transporte pesado:
-//! - `aashto-wb-20d`: el antetren convertidor («converter dolly») de un eje del
-//!   doble semirremolque AASHTO WB-20D [WB-67D], con la forma de los de Wabash y
-//!   Silver Eagle. Su tracto y sus semirremolques siguen la ficha de forma
-//!   pesada (`camion`), como los demás tractos con semirremolque.
-//! - `mx-sct-de-2545` y `mx-sct-de-2970`: el antetren convertidor de dos ejes
-//!   de los tractos con semirremolque y remolque de la SCT, el mismo con el
-//!   tándem; lo demás, también con su ficha de forma pesada.
-//! - `dg2018-t3s2s1s2` y `dg2018-c2r1`: el antetren convertidor de un eje del
-//!   semirremolque remolque y del remolque simple del DG-2018, el del WB-20D
-//!   con su cola más atrás; lo demás, también con su ficha de forma pesada.
-//! - `au-austroads-tren-tipo-1`: el dolly de dos ejes del tren de carretera
-//!   tipo I de Austroads, el mismo con su tándem y su lanza de 5,00 m; lo
-//!   demás, también con su ficha de forma pesada.
+//! - el antetren convertidor («converter dolly») de los vehículos de diseño
+//!   que llevan uno, o el bogie delantero de su remolque, con su lanza
+//!   (`side_view::is_converter_dolly` los nombra): el de un eje del doble
+//!   semirremolque AASHTO WB-20D [WB-67D], con la forma de los de Wabash y
+//!   Silver Eagle, y el mismo con su tándem en los de dos ejes. Sus demás
+//!   unidades siguen la ficha de forma pesada (`camion`).
 //! - `ficha-portuario-kalmar-drg450`: el reach stacker Kalmar DRG450-60S5 en la
 //!   postura de transporte, con un contenedor ISO de 40 pies atravesado
 //!   adelante: ruedas gemelas delanteras bajo guardabarros curvos, cabina EGO
@@ -30,7 +23,7 @@ use super::{
     casco::{lathe, rounded_box, tube, PART},
     geom::loft_rings,
     pesado::Paint,
-    spec::Spec,
+    spec::{RimStyle, Spec},
     Builder, Ctx, Face, Hub, Point3, WheelPaints,
 };
 use crate::plan_view::{reach_stacker_container, reach_stacker_flank};
@@ -86,9 +79,7 @@ pub(super) fn build(
     spec: Option<&Spec>,
     index: usize,
 ) -> (Hub, WheelPaints) {
-    // Del WB-20D, del DE-2545, del DE-2970, del T3S2S1S2 y del C2R1 del
-    // DG-2018 y del tren de carretera tipo I de Austroads solo llega aquí su
-    // antetren convertidor (`is_converter_dolly`).
+    // De los vehículos con antetren convertidor solo llega aquí esa unidad.
     if crate::side_view::is_converter_dolly(c.id, index) {
         return build_converter_dolly(b, c, spec, index);
     }
@@ -217,17 +208,16 @@ fn port_wheel_smooth(
 }
 
 // ============================================================================
-// AASHTO WB-20D, SCT DE-2545 y DE-2970 y DG-2018 · antetren convertidor
+// Antetren convertidor de los vehículos de diseño
 // ============================================================================
 
 /// Altura del ojo de la lanza (m): las 34 pulgadas de los antetrenes
 /// convertidores de Wabash y Silver Eagle.
 const DOLLY_EYE_HEIGHT: f64 = 0.864;
 
-/// Unidad 2 del WB-20D, de un eje, y del DE-2545 y del DE-2970, de dos, y
-/// del DG-2018 la unidad 2 del T3S2S1S2 y la 1 del C2R1, de un eje:
-/// antetren convertidor («converter dolly») con la forma de los de Wabash y
-/// Silver Eagle (acero galvanizado): ojo de enganche con su caja amortiguada,
+/// Las unidades de `is_converter_dolly`, de un eje o de dos: antetren
+/// convertidor («converter dolly») con la forma de los de Wabash y Silver
+/// Eagle (acero galvanizado): ojo de enganche con su caja amortiguada,
 /// lanza en A de dos perfiles hasta el primer eje, pata de apoyo, bastidor
 /// bajo la quinta rueda (sobre el eje equivalente: el eje o el centro del
 /// tándem), ballestas en cada eje, guardabarros planos sobre las ruedas
@@ -425,9 +415,11 @@ fn build_converter_dolly(
     }
 
     // Guardabarros planos sobre las ruedas gemelas (sus esquinas exteriores
-    // son las de la planta), con su labio, sus soportes y los faldones.
+    // son las de la planta), con su labio, sus soportes y los faldones, que
+    // en un antetren que termina en su rueda no pasan de su cola.
     let top = 2.0 * r + 0.07;
     let inner = fender_front.1 - 0.675;
+    let flap = fender_rear.0.min(l - 0.012);
     for sign in [1.0, -1.0] {
         b.cuboid(
             steel,
@@ -451,14 +443,18 @@ fn build_converter_dolly(
         }
         b.cuboid(
             trim,
-            [fender_rear.0, fender_rear.0 + 0.012],
+            [flap, flap + 0.012],
             span(sign, inner + 0.04, fender_front.1 - 0.01),
             [0.20, top],
         );
     }
 
     inner_duals(b, c, paints);
-    (Hub::Steel, paints)
+    let hub = match heavy.map(|(_, h)| h.wheels.rim) {
+        Some(RimStyle::Tractor) => Hub::Farm,
+        _ => Hub::Steel,
+    };
+    (hub, paints)
 }
 
 // ============================================================================

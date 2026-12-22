@@ -1,0 +1,73 @@
+# Bus articulado 18,00 m (VGU): el «Ledbuss Bl», vehículo tipo de la norma
+# sueca de trazado, Trafikverket, VGU, Krav, Grundvärden (2024:148, versión
+# 2.0, 2026), Figur 3.14. Gira con los 33° con que la norma calcula los
+# vehículos articulados, y con ellos traza los 12,0 m de radio y los 7 m de
+# anchura de paso que imprime. La norma dice que algunos modelos llevan el
+# último eje de dirección forzada; este va fijo, el que más espacio pide.
+id = "se-vgu-bus-articulado"
+name = "Bus articulado 18,00 m (VGU)"
+class = "Ledbuss Bl"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.600
+width = 2.550
+height = { metres = 3.2, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.9 «Ledbuss Bl», p. 22 del PDF, Figur 3.14: «Höjd» 3,2 m" }
+front_overhang = 2.800
+rear_overhang = 1.700
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.200
+
+[units.steer_axle]
+position = 2.800
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.900
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 7.400
+width = 2.550
+height = { metres = 3.2, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.9 «Ledbuss Bl», p. 22 del PDF, Figur 3.14: «Höjd» 3,2 m" }
+front_overhang = -0.500
+rear_overhang = 2.900
+corner_chamfer = 0.0
+towed_from_hitch = 5.000
+
+[units.rear_axle]
+position = 4.500
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.9 «Ledbuss Bl», p. 22 del PDF, Figur 3.14: «Längd» 18,0 m y «Bredd» 2,55 m; la figura acota, de adelante hacia atrás, 2,8, 5,1 («7,9» hasta el segundo eje), 2,2, 5,0 y 2,9 m, con 18,0 m de largo total, y dibuja el fuelle alrededor de la unión sin acotarlo; «Vissa modeller har tvångsstyrd bakaxel»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La unión va a 2,80 + 5,10 + 2,20 = 10,10 m del frente, 2,20 m detrás del segundo eje, y el tercero, 5,00 m detrás de ella. El fuelle no está acotado, y la figura no guarda una sola escala: leído con la de cada lado de la unión mide de 1,02 a 1,60 m. Se toma 1,00 m, la mitad a cada lado, para que las carrocerías rígidas salgan más largas (lado seguro): delantera, 10,10 − 0,50 = 9,60 m, con voladizo trasero 9,60 − 7,90 = 1,70 m; trasera, 18,00 − 10,60 = 7,40 m, con su frente 0,50 m detrás de la unión (voladizo delantero −0,50) y 2,90 m de voladizo trasero. Cierre: 9,60 + 1,00 + 7,40 = 18,00 m"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.9 «Ledbuss Bl», p. 22 del PDF, Figur 3.14: la tabla da el ancho, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m en los tres ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.9 «Ledbuss Bl», p. 22 del PDF, Figur 3.14: «Vändradie 12,0 m med körvidd 7 m.»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. Con ellos, en régimen, la esquina delantera exterior de la carrocería pasa a 12,07 m y el costado interior a 5,17 m, una anchura de paso de 6,90 m: los 12,0 y 7 m impresos (pruebas crates/steerline_engine/tests/published_radius.rs y tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.9 «Ledbuss Bl», p. 22 del PDF, Figur 3.14: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

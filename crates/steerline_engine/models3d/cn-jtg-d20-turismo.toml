@@ -1,7 +1,9 @@
 # Turismo 6,00 m (JTG D20): ficha de forma del modelo 3D. Vehículo de
 # diseño de 2,0 m de alto: la forma del SUV de techo alto Toyota Land Cruiser
-# de la biblioteca, a las medidas de su archivo. Solo cambia el color.
-base = "ficha-suv-toyota-land-cruiser-48v-2026"
+# de la biblioteca, a las medidas de su archivo y con los bajos a la altura de
+# los neumáticos de su clase, como en el automóvil de la WR-D-31-1. Solo
+# cambia el color.
+base = "pl-wrd31-automovil"
 vehicles = ["cn-jtg-d20-turismo"]
 style = "suv"
 doors = 4

@@ -105,6 +105,7 @@ impl PlanView {
                 // remolques, sin el tope gráfico de una unidad corta: el de
                 // dos ejes de la SCT, de 4,05 m, los dibujaría más chicos.
                 let true_size = models::true_size_tyres(vehicle)
+                    || models::is_farm_tractor(vehicle, index)
                     || crate::side_view::is_converter_dolly(vehicle.catalogue_id(), index);
                 if let Some(axle) = &u.steer_axle {
                     sketch.tyres(

@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads y RTS 18)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto y WR-D-31-1)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -684,7 +684,7 @@ Recopilado el 2026-12-21. Fuente: Austroads, *Design Vehicles and Turning Path T
 - 3.1 «Turning Radius», p. 11, y su nota 1: el radio mínimo absoluto del camión o bus rígido y del tracto con semirremolque de 19 m, 12,5 m, es el círculo de giro entre bordillos que les exige la ADR 43/04; para girar en él el vehículo casi se detiene, pero el conductor no necesita detenerse ni llegar al tope de la dirección antes del giro;
 - 3.5 «Software Parameters», p. 14: 6 s de tope a tope y 70° de articulación máxima, para los programas de trayectorias.
 
-La guía no da alturas, vías, neumáticos, topes de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas. Se agregan doce de sus trece vehículos. El A-triple, de seis unidades, entra después, en una rama propia (decisión del mantenedor, 2026-12-21): ningún vehículo de la biblioteca pasa hoy de cuatro.
+La guía no da alturas, vías, neumáticos, topes de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas. Se agregan doce de sus trece vehículos. El A-triple, de seis unidades, entra después, en una rama propia (decisión del mantenedor, 2026-12-21): ningún vehículo de la biblioteca pasa hoy de cinco, las del tractor agrícola con dos remolques de la WR-D-31-1 polaca.
 
 | Id | Vehículo (nombre de la guía) | Figura | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | Plantilla menor | Ángulo |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -705,7 +705,7 @@ Medidas en metros, de las figuras. «Entre ejes» va del eje delantero al eje tr
 
 ### Lo que la biblioteca deriva o supone
 
-- **El radio, en el borde exterior del neumático.** La guía mide el radio de sus plantillas en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21) se lee en el borde exterior, como en los vehículos de diseño de las otras normas, salvo los de Japón y Corea, que se leen en el centro de la huella (`AT_TYRE_CENTRE`), los de la Norma 3.1-IC y la JTG D20, en el centro del eje director (`AT_STEER_AXLE_CENTRE`), y los de la RTS 18, en la carrocería (`BODY_ONLY`), y como mide la ADR 43/04 su círculo de giro, que la guía iguala al radio mínimo absoluto de 12,5 m que fija al camión o bus rígido y al tracto con semirremolque de 19 m (p. 11). Las ruedas delanteras de los pesados llegan al costado, así que ese borde queda a 1,25 m del centro del eje; las del automóvil, a 0,92 m, la mitad de su cota de 1,84 m. Leído en el centro de la huella, cada ángulo sería de 0,1° a 0,6° menor.
+- **El radio, en el borde exterior del neumático.** La guía mide el radio de sus plantillas en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21) se lee en el borde exterior, como en los vehículos de diseño de las otras normas, salvo los de Japón y Corea, que se leen en el centro de la huella (`AT_TYRE_CENTRE`), los de la Norma 3.1-IC, la JTG D20 y la guía finlandesa de Väylävirasto, en el centro del eje director (`AT_STEER_AXLE_CENTRE`), y los de la RTS 18 y la VGU sueca, en la carrocería (`BODY_ONLY`), y como mide la ADR 43/04 su círculo de giro, que la guía iguala al radio mínimo absoluto de 12,5 m que fija al camión o bus rígido y al tracto con semirremolque de 19 m (p. 11). Las ruedas delanteras de los pesados llegan al costado, así que ese borde queda a 1,25 m del centro del eje; las del automóvil, a 0,92 m, la mitad de su cota de 1,84 m. Leído en el centro de la huella, cada ángulo sería de 0,1° a 0,6° menor.
 - **El ángulo, del radio menor de sus plantillas.** δ = atan(L / (√(R² − L²) − d)), redondeado hacia abajo, con R el radio menor de las plantillas del vehículo, L la distancia entre ejes (al centro del grupo trasero) y d la distancia de ese borde al centro del eje (decisión del mantenedor, 2026-12-21). El radio de una plantilla no es el giro a tope: la guía dice que en el radio mínimo absoluto, que solo fija, en 12,5 m, para el camión o bus rígido y el tracto con semirremolque de 19 m, el vehículo casi se detiene, pero el conductor no necesita detenerse y llegar al tope de la dirección en el sitio antes de girar (p. 11), y que ese radio admite giros con distintos ángulos de dirección (nota 1). El ángulo que sale de él es el menor que da la guía, del lado seguro, y el real de cada vehículo puede ser mayor; el archivo de cada uno lo dice.
 - **El automóvil con remolque gira con su plantilla de 12,5 m** (15,231°), la menor del conjunto; el mismo automóvil, solo, gira en 6,3 m (33,589°). Es el ángulo menor, como en el P/T de AASHTO, que gira con el radio de su propia fila (decisión del mantenedor, 2026-12-21).
 - **El tren de carretera tipo I y el tritrén giran con sus plantillas de 15 m,** las únicas que tienen bajo 20 m (decisión del mantenedor, 2026-12-21). Así sus tractos giran en unos 30 m de diámetro, medidos en el borde exterior del neumático, más que los 25 m que la ADR 43/04 exige a todo vehículo. Como vehículos de diseño, quedan fuera de esa prueba (`tests/adr_43.rs`), que es para los vehículos de carretera con ficha australiana. Con 12,5 m, el radio que la guía fija al camión rígido y al tracto con semirremolque de 19 m, saldrían 28,87° y 26,10°.
@@ -813,9 +813,190 @@ L va del eje delantero al eje trasero equivalente (en el semirremolque, el del t
 - **El coche de turismo de 13,5 m con eje trasero direccional,** que una exención admitió (p. 10, nota 3): sin figura ni lámina.
 - **Los vehículos de la guía de octubre de 1995,** que la RTS 18 reemplaza (p. 4): no se leyó.
 
+## Vehículos tipo de Suecia (VGU)
+
+Recopilado el 2026-12-21. Fuente: Trafikverket, *Vägars och gators utformning (VGU): Krav, Grundvärden*, publicación 2024:148, versión 2.0, de 16 de diciembre de 2026 (ISBN 978-91-8045-364-6). Las páginas son las del PDF:
+- 3.2 «Motorfordon», p. 13, Tabell 3.3: sus 19 vehículos tipo («typfordon»), los valores básicos con que la VGU dimensiona secciones de vía, intersecciones y áreas de servicio;
+- 3.2.1 «Geometri», p. 16, Tabell 3.4 y su texto: los ángulos de giro de las ruedas y el tiempo de tope a tope que se ponen en los programas de trayectorias, y cómo se calcularon los giros: los de los vehículos rígidos, con 42,5°; los de los articulados, en conducción normal, con 33°, que dan un radio interior mínimo («Rmin») de 10,0 m, sin que el remolque retroceda;
+- 3.2.1.1 a 3.2.1.18 y sus Figurer 3.6 a 3.23, pp. 17 a 30: el largo, el ancho, el alto, los ejes, el radio de giro («vändradie») y la anchura de paso («körvidd») de cada uno, con su vista lateral acotada.
+
+Se agregan 17 de los 19, con «(VGU)» en su nombre. El Lbn, «Tunga lastbilar och normalbussar», entra como dos: un camión de 4,5 m de alto y un bus urbano de 3,2 m, los dos altos que da su tabla. Son 18 vehículos:
+
+| Id | Vehículo (nombre de la VGU) | Figura | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|
+| `se-vgu-automovil` | Personbil P | 3.6 (p. 17) | 1,90 | 4,90 | 1,00 | 2,80 | — | 1,10 | 41,513° |
+| `se-vgu-automovil-casa-rodante` | Personbil med husvagn Ph | 3.7 (p. 18) | 1,90 / 2,50 | 13,30 | 0,80 | 2,90 + 4,85 | +1,20 | 3,55 | 33,000° |
+| `se-vgu-minibus` | Minibuss Lbm | 3.8 (p. 19) | 2,20 | 7,00 | 1,40 | 3,80 | — | 1,80 | 41,437° |
+| `se-vgu-camion-cisterna` | Oljebil, sopbil Los | 3.9 (p. 19) | 2,55 | 9,40 | 1,40 | 5,10 | — | 2,90 | 38,883° |
+| `se-vgu-camion-pesado` | Tunga lastbilar och normalbussar Lbn | 3.10 (p. 20) | 2,55 | 12,00 | 2,60 | 6,00 | — | 3,40 | 40,224° |
+| `se-vgu-bus-urbano` | Tunga lastbilar och normalbussar Lbn | 3.10 (p. 20) | 2,55 | 12,00 | 2,60 | 6,00 | — | 3,40 | 40,224° |
+| `se-vgu-bus-largo` | Förlängd normalbuss Bf | 3.11 (p. 20) | 2,55 | 13,00 | 2,80 | 6,50 | — | 3,70 | 42,500° |
+| `se-vgu-bus-3-ejes` | Boggibuss Bb | 3.12 (p. 21) | 2,55 | 15,00 | 2,60 | 7,30 | — | 5,10 | 40,247° |
+| `se-vgu-bus-3-ejes-direccional` | Boggibuss Bbsa | 3.13 (p. 21) | 2,55 | 15,00 | 2,60 | 6,90 | — | 5,50 | 42,239° |
+| `se-vgu-bus-articulado` | Ledbuss Bl | 3.14 (p. 22) | 2,55 | 18,00 | 2,80 | 5,10 + 5,00 | +2,20 | 2,90 | 33,000° |
+| `se-vgu-semirremolque` | Lastbil med påhängsvagn eller släpvagn Lps | 3.15 (p. 22) | 2,60 | 16,00 | 1,40 | 3,40 + 9,75 | −0,16 | 1,61 | 33,000° |
+| `se-vgu-camion-forestal` | Skogsbil Ls | 3.16 (p. 23) | 2,55 | 24,00 | 1,40 | 5,30 + 3,00 + 9,30 | +2,90 y 0 | 2,10 | 33,000° |
+| `se-vgu-tractor-agricola` | Traktor med släp Ts | 3.17 (p. 24) | 2,85 | 13,30 | 1,70 | 3,00 + 5,45 | +0,60 | 2,55 | 33,000° |
+| `se-vgu-tren-modular-25` | Lastbil med släpvagn av modultyp Lmod | 3.19 (p. 26) | 2,60 | 25,25 | 1,40 | 5,60 + 3,36 + 7,80 | +2,89 y 0 | 4,20 | 33,000° |
+| `se-vgu-tren-modular-34` | Lastbil med släpvagn av modultyp Lmodf, förlängd | 3.20 (p. 27) | 2,60 | 34,50 | 1,40 | 5,70 + 3,50 + 7,37 + 7,70 | +3,20, 0 y +1,23 | 4,40 | 33,000° |
+| `se-vgu-cama-baja` | Specialfordon Lspec | 3.21 (p. 28) | 2,60 | 19,00 | 1,40 | 3,40 + 11,86 | −0,16 | 2,50 | 33,000° |
+| `se-vgu-bomberos-escala` | Utryckningsfordon Lu | 3.22 (p. 29) | 1,85 la escala / 2,55 | 14,30 | 3,60 | 6,90 | — | 3,80 | 39,452° |
+| `se-vgu-quitanieves` | Driftfordon Ldrift | 3.23 (p. 30) | 3,70 | 10,95 | 2,85 | 5,90 | — | 2,20 | 42,500° |
+
+Medidas en metros, de las figuras y sus tablas. «Entre ejes» va del eje delantero al eje trasero, o donde la VGU pone el centro de su tándem («boggiens teoretiska tyngdpunkt»), y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad, desde su eje equivalente. El ángulo es el del modelo.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la carrocería.** La VGU no dice qué punto recorre su radio de giro. Lo dicen sus propias cotas: con la esquina delantera exterior de la carrocería sobre él, la anchura de paso de un vehículo rígido queda a lo más medio metro bajo la impresa, que la VGU redondea al medio metro de arriba (salvo en el cisterna, 0,55 m, véase abajo), y sale exacta en las dos que da al decímetro (3,39 m en el automóvil y 5,89 m en el carro de bomberos, frente a 3,4 y 5,9 m); con la rueda delantera exterior sobre él quedaría de 0,75 a 2,80 m por debajo, con giros de 33° a 36°, lejos de los 42,5° de la norma. La p. 16 compara el diámetro de giro con dar la vuelta entre dos aceras («mellan två trottoarer»), lo que haría pensar en la rueda; pero con los 42,5° la rueda del Lbn pasaría a 9,86 m y su esquina a 11,63 m, y el radio impreso es 12,0 m. Así que su única cifra es de la carrocería (`BODY_ONLY`).
+- **Los rígidos: el menor de dos ángulos,** los 42,5° con que la VGU calcula sus giros y el que pone esa esquina, viva, sobre el radio impreso: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L la distancia entre ejes, a el voladizo delantero, w el ancho y R el radio. Manda el segundo en todos menos en dos, el bus largo (Bf) y el quitanieves (Ldrift), cuya esquina, con 42,5°, pasa a 12,51 y 12,05 m, por fuera de los 12,5 y 12,0 m impresos.
+- **Los articulados: 33°,** el ángulo de la conducción normal. La VGU deja 40° para analizar toda la capacidad de giro, y da 41,25° como media del tope real (Tabell 3.4). Se toma el menor, del lado seguro. Su radio impreso no es el de ese ángulo: es la anchura de paso más los 10,0 m del radio interior mínimo. En un giro en régimen con el costado interior del conjunto en 10,0 m, la esquina más lejana del modelo pasa a 0,04 a 0,32 m del radio impreso (tabla de abajo). El bus articulado (Bl) es distinto: imprime 12,0 m con 7 m de paso, y es lo que da el modelo a 33°, 12,07 y 6,90 m. Los 33° son los de un giro corto, como el de una intersección: solo ese bus y el tren modular de 25,25 m los sostienen en un círculo; en uno más largo, las últimas unidades de los otros seis se cerrarían hacia el centro, y la VGU supone que el remolque no retrocede («släpet inte tillåts backa vid svängningsrörelsen»).
+- **Una anchura de paso que el modelo no alcanza,** por algo más que el redondeo: la del cisterna (Los), 5,5 m. Es la de los 42,5° (5,15 m) redondeada al medio metro de arriba, pero con ese ángulo su esquina pasaría a 9,44 m, por dentro de los 10,0 m del radio, que manda: 4,95 m, 0,55 m menos.
+- **Ejes equivalentes, donde los pone la VGU.** Los tándems traseros de sus camiones, tractos y buses llevan su centro («boggiens teoretiska tyngdpunkt») a 5,10 m del eje delantero en el cisterna, 7,30 m en el Bb, 3,40 m en los dos tractos, 5,30 m en el forestal, 5,60 y 5,70 m en los modulares y 5,90 m en el quitanieves: solo en este último es el punto medio de los dos ejes; en los demás queda 0,05 a 0,25 m delante de él. La VGU explica el del Bb: cuando solo es motriz el primer eje del tándem, queda a un tercio de la distancia entre los dos (p. 21). En el Bbsa, cuyo último eje es de dirección forzada, va sobre el motriz, a 6,90 m. Los remolques llevan el suyo en el centro de sus ejes, donde lo acotan las figuras. La vista lateral, la planta y el modelo 3D dibujan cada eje donde lo acota la figura.
+- **El «link» del tren de 34,50 m (Lmodf), con sus tres ejes fijos.** Es el semirremolque del medio, con la quinta rueda del último detrás de su caja. Sus dos primeros ejes son fijos y el tercero, direccional, pero la VGU no dice cómo dirige: se cuenta como fijo, y su eje equivalente va en el centro de los tres, a 7,37 m del pivote, del lado seguro. Entre los dos fijos, la anchura de paso saldría 0,64 m menor que la impresa, más de lo que explica un redondeo; así, 0,22 m.
+- **Cotas que no cierran su largo.** Las del tracto con semirremolque (Lps) suman 16,04 m y las del tren de 34,50 m, 34,40 m, por el redondeo al decímetro. Manda el largo total de la tabla, 16,0 y 34,5 m, y la cola, que no cambia el corredor de las ruedas, cierra la suma.
+- **Lo que las figuras dibujan sin acotar,** leído en ellas con sus cotas como escala: el frente de la caja del remolque forestal, 1,83 m delante del centro de su bogie; el enganche del camión modular (Lmod), 0,26 m dentro de su cola, y el frente de su semirremolque, 1,96 m delante del pivote; el frente del «link», 1,66 m delante del suyo; el de la cama baja, 1,07 m delante del suyo; la cola del tractor agrícola, a 5,83 m del frente, y la caja de su remolque, que empieza a 6,78 m. Los antetrenes y el bogie forestal llegan hasta el borde de los neumáticos de su segundo eje, 1,15 m detrás de su centro, con ejes a 1,30 m y neumáticos de 1,00 m. El fuelle del bus articulado, que la figura dibuja con dos escalas distintas (de 1,02 a 1,60 m), se toma de 1,00 m, la mitad a cada lado de la unión, para que las carrocerías salgan más largas.
+- **Una planta por partes.** El carro de bomberos lleva delante la escala, de 1,85 m de ancho, que sale 1,80 m de la carrocería, de 2,55 m. El radio lo recorre la esquina de la carrocería; la de la escala pasa a 14,03 m, 1,03 m por fuera: es el ancho libre de 1,1 m que la VGU pide además para el equipamiento alto.
+- **El quitanieves, de 3,70 m en todo el largo.** Es el ancho de su hoja plegada, y así lo cuenta la VGU en la anchura de paso que imprime, 7,5 m: el modelo barre 7,46 m, y con los 2,60 m del camión que va detrás de la hoja barrería 6,91 m. Cada costado del camión se calcula así 0,55 m más afuera que el real, y al entrar a tope en un giro la cola se sale hasta 0,29 m de la línea de la hoja, lo que el camión real no hace, del lado seguro. Los dibujos llevan la hoja, su soporte (1,08 m de ancho, leídos en la planta de la figura) y el camión con sus anchos.
+- **El automóvil de la casa rodante (Ph)** toma el ancho y el alto del automóvil tipo P, con el que la VGU lo compara: la tabla del Ph solo da los del conjunto, que son los de la casa rodante. La lanza va delante de su caja, que empieza 1,10 m detrás del enganche.
+- **Vías y neumáticos.** La VGU no los da, ni dibuja las ruedas en planta. Se pone el borde exterior de cada rueda en el costado, con un neumático de 0,30 m, como en los vehículos de REDEVU. En el tractor agrícola se toman los de un tractor y un remolque de ese tamaño, de sus fabricantes: 540/65R28 y 650/65R38 (John Deere, Serie 6M) y 500/60R22,5 (Pronar T669), de 0,54, 0,65 y 0,50 m.
+- **Alturas.** Las que imprime la VGU, de 1,7 a 4,5 m (ver [alturas-vehiculos.md](alturas-vehiculos.md)), también en los buses: la figura los dibuja más altos, pero es la misma para el de 12 y el de 13 m, sin escala. Solo tres se miden en su figura, a la escala de su largo: el minibús, 2,86 m, porque los 2,0 m de su tabla no alcanzan para un minibús de 7 m, y el remolque del tractor agrícola, 2,95 m, y la cama baja vacía, 2,86 m, porque la tabla da un solo alto, el del conjunto. Los antetrenes y el bogie forestal toman los 1,25 m de los demás de la biblioteca.
+- **Tiempo de tope a tope.** Los camiones y los buses ofrecen el de la VGU: 7,4 s los rígidos y 7 s los articulados (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
+- **Articulación:** la VGU no da un tope, así que no se fija.
+- **Esquinas:** vivas (chaflán 0). Las figuras son vistas laterales, y la planta del quitanieves las dibuja vivas.
+- **Dibujos:** el automóvil, solo y con la casa rodante, toma la forma del Toyota Highlander de la biblioteca, y la casa rodante es de tándem, con la puerta a la derecha; el minibús, la del Fuso Rosa; el bus urbano y el largo, la del Yutong E12; el articulado, la del de REDEVU, y los dos de tres ejes, la del autobús rígido de 3 ejes de la Norma 3.1-IC. Los camiones y los tractos llevan la forma común de los camiones de diseño de la biblioteca. Tienen dibujo propio el cisterna, con su estanque; el forestal, con las trozas entre sus estacas; la cama baja, vacía, como en su figura; el tractor agrícola, con su elevador frontal y su remolque de volteo; el carro de bomberos, con la escala plegada, y el quitanieves, con la hoja plegada.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone la esquina delantera exterior de la carrocería de cada vehículo rígido, a giro máximo, en su radio impreso, con hasta 1 mm por fuera, o por fuera de él donde mandan los 42,5°, y comprueba que ninguno gire más que el ángulo de la VGU: 42,5° los rígidos y 33° los articulados (`DESIGN_ANGLE`).
+- `crates/steerline_engine/tests/vgu.rs` comprueba el nombre, que termina en «(VGU)», la clase, que es su nombre en la norma, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y el radio y la anchura de paso de esta tabla:
+
+| Id | Giro del modelo | Radio impreso | Radio del modelo | Anchura de paso impresa | Anchura del modelo |
+|---|---|---|---|---|---|
+| `se-vgu-automovil` | a tope | 5,6 | 5,60 | 3,4 | 3,39 |
+| `se-vgu-automovil-casa-rodante` | interior en 10,0 m | 13,5 | 13,65 | 3,5 | 3,65 |
+| `se-vgu-minibus` | a tope | 7,5 | 7,50 | 4,5 | 4,30 |
+| `se-vgu-camion-cisterna` | a tope | 10,0 | 10,00 | 5,5 | 4,95 |
+| `se-vgu-camion-pesado` | a tope | 12,0 | 12,00 | 6,5 | 6,18 |
+| `se-vgu-bus-urbano` | a tope | 12,0 | 12,00 | 6,5 | 6,18 |
+| `se-vgu-bus-largo` | a tope | 12,5 | 12,51 | 7,0 | 6,69 |
+| `se-vgu-bus-3-ejes` | a tope | 14,0 | 14,00 | 7,0 | 6,65 |
+| `se-vgu-bus-3-ejes-direccional` | a tope | 13,0 | 13,00 | 7,0 | 6,68 |
+| `se-vgu-bus-articulado` | a tope | 12,0 | 12,07 | 7,0 | 6,90 |
+| `se-vgu-semirremolque` | interior en 10,0 m | 17,0 | 16,96 | 7,0 | 6,96 |
+| `se-vgu-camion-forestal` | interior en 10,0 m | 17,0 | 17,26 | 7,0 | 7,26 |
+| `se-vgu-tractor-agricola` | interior en 10,0 m | 15,0 | 14,83 | 5,0 | 4,83 |
+| `se-vgu-tren-modular-25` | interior en 10,0 m | 17,0 | 16,68 | 7,0 | 6,68 |
+| `se-vgu-tren-modular-34` | interior en 10,0 m | 18,5 | 18,28 | 8,5 | 8,28 |
+| `se-vgu-cama-baja` | interior en 10,0 m | 18,5 | 18,32 | 8,5 | 8,32 |
+| `se-vgu-bomberos-escala` | a tope | 13,0 | 13,00 | 5,9 | 5,89 |
+| `se-vgu-quitanieves` | a tope | 12,0 | 12,05 | 7,5 | 7,46 |
+
+En metros, en un giro en régimen; en el carro de bomberos, los de su carrocería, sin la escala.
+
+### Lo que no se agregó
+
+- **La cosechadora con su cabezal en un remolque (S),** 3.2.1.13, p. 25: gira con las ruedas traseras, y Steerline admite la dirección solo trasera en un vehículo de una sola unidad rígida.
+- **La moto y el ciclomotor (Mc, Mop),** 3.2.1.19, p. 31: la VGU solo les da el largo y el ancho, sin ejes ni giro.
+- **El quitanieves con la hoja desplegada,** de 4,5 m: la VGU solo da el giro con la hoja plegada (p. 30).
+- **Los buses de la Figur 3.5 (p. 14) que no están entre los 19:** la figura los da como ejemplos.
+
+## Vehículos de diseño de Finlandia (Väylävirasto)
+
+Recopilado el 2026-12-21. Fuente: Väylävirasto, *Tasoliittymien suunnittelu*, Väyläviraston ohjeita 6/2026, de 28 de enero de 2026, vigente desde el 1 de febrero de 2026. Reemplaza a la guía de intersecciones anterior (TIEH 2100001-01) y a parte de la de combinaciones largas (Väyläviraston ohjeita 22/2020). Las páginas son las que imprime la guía, que coinciden con las del PDF:
+- 3.1.1 «Mitoitusajoneuvot», pp. 14 a 16: la Taulukko 1, qué vehículos reales cubre cada uno, y la Kuva 2, su vista lateral acotada, con su largo, su ancho y su alto;
+- 3.1.2 «Ajotavat ja ajouramallit», p. 17: el radio de giro de cada uno se mide en el centro de su eje delantero («kääntösäteet etuakselin keskelle»), y la Taulukko 2 da dos: el del modo de conducción A, con holgura, y el de los modos B a D, cercano al mínimo con que el vehículo gira sin detenerse;
+- Liite 18, pp. 198 a 209 del PDF: las plantillas de giro del automóvil, el camión, el bus y el camión modular, a 1:500 y a 1:200.
+
+Se agregan los seis, con «(Väylävirasto)» en su nombre:
+
+| Id | Vehículo (nombre de la guía) | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio A | Radio B–D | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `fi-vayla-automovil` | Henkilöauto (Ha) | 1,80 | 5,00 | 0,80 | 2,90 | — | 1,30 | 8 | 6 | 28,903° |
+| `fi-vayla-camion` | Kuorma-auto (Ka) | 2,60 | 8,00 | 1,50 | 4,70 | — | 1,80 | 10 | 8 | 35,980° |
+| `fi-vayla-bus` | Linja-auto (La) | 2,55 | 13,50 | 2,70 | 7,00 | — | 3,80 | 12 | 10 | 44,427° |
+| `fi-vayla-tren-modular` | Moduulirekka (Kam) | 2,60 | 25,25 | 1,40 | 6,25 + 3,45 + 8,15 | +3,25 y 0 | 2,75 | 12 | 10 | 38,682° |
+| `fi-vayla-camion-remolque` | Perävaunullinen kuorma-auto (Kap) | 2,60 | 30,60 | 1,46 | 7,09 + 3,60 + 9,50 | +4,05 y 0 | 4,90 | 13 | 11 | 40,132° |
+| `fi-vayla-semirremolque-remolque` | Perävaunullinen kuorma-auto (Kapp+p) | 2,60 | 34,50 | 1,40 | 4,10 + 8,38 + 3,70 + 7,47 | −0,53, +5,45 y 0 | 4,53 | 13 | 11 | 21,884° |
+
+Medidas en metros, de la Kuva 2. «Entre ejes» va del eje delantero al centro del grupo de ejes traseros, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad, desde su eje equivalente.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en el centro del eje delantero, y el de los modos B a D.** Es donde lo mide la guía, así que δ = asen(L / R), con L la distancia entre ejes y R el radio (`AT_STEER_AXLE_CENTRE`). Se toma el menor que da: el del modo A deja holgura para girar con soltura. No es el tope de las ruedas, que la guía no da.
+- **Los tres conjuntos no sostienen ese círculo.** Su radio es el de un giro corto, como el de una intersección: en uno más largo, las últimas unidades se cerrarían hacia el centro.
+- **Ejes equivalentes, donde los acota la guía.** En el centro de cada tándem y de cada bogie; en el segundo de los tres ejes traseros del remolque del Kap, y en el punto medio de los dos primeros ejes del semirremolque de cuatro del Kapp+p y de los tres traseros de su remolque, con los demás detrás.
+- **Lo que la figura dibuja sin acotar,** leído en ella con sus cotas como escala: dónde terminan la caja del camión, el bastidor del tracto y el semirremolque, y dónde empieza la caja de cada remolque. El bogie delantero de cada remolque llega hasta el borde de los neumáticos de su segundo eje, 1,19 m detrás de su centro, con ejes a 1,37 m, los de la figura del Kam, y neumáticos de 1,00 m.
+- **Vías y neumáticos.** La guía no los da y su figura solo dibuja la vista lateral: se pone el borde exterior de cada rueda en el costado, con un neumático de 0,30 m, como en los vehículos de REDEVU.
+- **Alturas.** Los 4,4 m que imprime la guía en todos sus vehículos pesados, también en el bus. El automóvil toma 1,50 m, los de su propio dibujo a la escala de su largo, y no los 1,35 m que imprime (ver [alturas-vehiculos.md](alturas-vehiculos.md)). Los bogies delanteros toman los 1,25 m de los demás de la biblioteca.
+- **Articulación:** la guía no da un tope, así que no se fija.
+- **Tiempo de tope a tope:** la guía no da ninguno; toman los 6 s de la norma.
+- **Esquinas:** vivas (chaflán 0).
+- **Dibujos:** el automóvil toma la forma del sedán de 4,68 m de REDEVU; el bus, la del autocar BUS-12 de AASHTO; el camión y los tres conjuntos, la forma común de los camiones de diseño de la biblioteca, con el bogie delantero de cada remolque como los demás antetrenes de dos ejes.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje delantero de cada uno en el radio de los modos B a D.
+- `crates/steerline_engine/tests/vayla.rs` comprueba el nombre, que termina en «(Väylävirasto)», la clase, que es su nombre en la guía, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y la anchura de paso en el giro de 200 gon (180°) de las plantillas de la guía a 1:200 (Kuvat 6, 8, 10 y 12 del Liite 18), leída con la barra de 10 m que dibuja cada una:
+
+| Id | Plantilla | Radio | Anchura leída | Anchura del modelo |
+|---|---|---|---|---|
+| `fi-vayla-automovil` | Kuva 12 | 6 | 2,7 | 2,82 |
+| `fi-vayla-camion` | Kuva 10 | 8 | 4,8 | 4,74 |
+| `fi-vayla-bus` | Kuva 8 | 10 | 6,9 | 6,80 |
+| `fi-vayla-tren-modular` | Kuva 6 | 10 | 9,7 | 9,66 |
+
+En metros. La prueba admite 0,10 m menos: la mitad del decímetro a que se lee, y los 0,05 m que mide a esa escala el trazo de la plantilla. Admite 0,15 m más, por el automóvil, cuya planta lleva las esquinas vivas. Además, puesto el modelo sobre cada plantilla (lectura del dibujo), el borde interior del bus coincide con el dibujado, a menos de 5 cm en todo el giro, y el del camión modular queda hasta 0,2 m más adentro, del lado seguro. La guía no trae plantillas de los dos conjuntos más largos, el Kap y el Kapp+p («ei HCT»): su giro no se pudo comparar.
+
+## Vehículos de diseño de Polonia (WR-D-31-1)
+
+Recopilado el 2026-12-21. Fuente: Ministerstwo Infrastruktury, *Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe*, WR-D-31-1, versión 01, recomendada por el ministro el 30 de noviembre de 2022 y vigente desde ese día. Es de uso voluntario, como las demás directrices WR-D (p. 2), pero los tipos de vehículo de su tabla son los que admiten las normas técnicas polacas («dopuszczone w przepisach techniczno-budowlanych»). Las páginas son las del PDF:
+- 5.4 «Pojazdy miarodajne», p. 25, Tab. 5.4.1: el largo, el ancho y los radios de cada uno de sus nueve vehículos: el exterior mínimo de giro («minimalny zewnętrzny promień skrętu»), el exterior y el interior de su corredor («korytarz wyjściowy ruchu») y el de proyecto;
+- el anexo «Szablony do wyznaczania korytarzy ruchu pojazdów», láminas Z.1 a Z.9, pp. 63 a 71: la planta de cada uno, con sus ruedas dibujadas y su largo y su ancho acotados, y su giro de 180°. La leyenda dice qué recorre cada radio: las ruedas («śladu kół») el mínimo de giro y la carrocería («obrys pojazdu») el del corredor.
+
+Se agregan los nueve, con «(WR-D-31-1)» en su nombre:
+
+| Id | Vehículo (símbolo) | Lámina | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio mínimo | Corredor | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `pl-wrd31-automovil` | Pojazd osobowy (PO) | Z.1 (p. 63) | 1,90 | 5,10 | 0,90 | 3,00 | — | 1,20 | 7,35 | 7,75 / 4,85 | 27,512° |
+| `pl-wrd31-camion-municipal` | Pojazd komunalny (np. śmieciarka) (PK) | Z.2 (p. 64) | 2,55 | 9,90 | 1,52 | 4,78 | — | 3,60 | 9,15 | 10,00 / 5,75 | 36,216° |
+| `pl-wrd31-semirremolque` | Pojazd ciężarowy z naczepą (PN) | Z.3 (p. 65) | 2,55 | 16,50 | 1,43 | 3,81 + 7,75 | −0,74 | 4,25 | 12,00 | 12,50 / 6,00 | 20,660° |
+| `pl-wrd31-camion` | Pojazd ciężarowy bez przyczepy (PP0) | Z.4 (p. 66) | 2,55 | 12,00 | 1,51 | 6,80 | — | 3,69 | 11,00 | 11,80 / 6,00 | 42,691° |
+| `pl-wrd31-camion-remolque` | Pojazd ciężarowy z przyczepą (PP1) | Z.5 (p. 67) | 2,55 | 18,75 | 1,29 | 5,55 + 2,29 + 5,51 | +2,91 y 0 | 1,20 | 12,25 | 12,75 / 6,75 | 29,916° |
+| `pl-wrd31-tractor-agricola` | Ciągnik rolniczy z dwiema przyczepami (CR2) | Z.6 (p. 68) | 2,55 | 22,00 | 1,02 | 2,48 + 2,90 + 5,01 + 2,90 + 5,00 | +0,90, 0, +0,59 y 0 | 1,20 | 7,25 | 7,50 / — | 24,125° |
+| `pl-wrd31-bus-2-ejes` | Autobus dwuosiowy (A2) | Z.7 (p. 69) | 2,55 | 13,50 | 2,70 | 7,00 | — | 3,80 | 10,50 | 12,00 / 5,00 | 46,897° |
+| `pl-wrd31-bus-3-ejes` | Autobus trzyosiowy (A3) | Z.8 (p. 70) | 2,55 | 15,00 | 2,60 | 7,95 | — | 4,45 | 10,50 | 12,00 / 4,50 | 54,916° |
+| `pl-wrd31-bus-articulado` | Autobus przegubowy (AP) | Z.9 (p. 71) | 2,55 | 18,75 | 2,35 | 6,20 + 5,00 | +2,70 | 2,50 | 12,00 | 13,35 / 7,00 | 34,565° |
+
+Medidas en metros. El largo, el ancho y los radios son los de la tabla (el corredor, exterior e interior), y lo demás se lee en las láminas. «Entre ejes» va del eje delantero al eje trasero, o al centro del grupo de ejes traseros, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **Los ejes y los enganches, leídos en las láminas.** La tabla solo da el largo y el ancho. Las láminas son imágenes, de 2 a 3 cm por píxel, y dibujan las ruedas, el pivote, las lanzas y las cajas: se leen con el largo impreso como escala, a ±0,02 m.
+- **El radio mínimo, en el borde exterior del neumático.** Lo recorren las ruedas, según la leyenda, y las láminas las dibujan con su cara exterior en el costado: δ = atan(L / (√(R² − L²) − w / 2)). La tabla da también el radio exterior del corredor, que recorre la carrocería y daría un ángulo mayor en los nueve: se toma el menor de los dos. La esquina delantera exterior pasa así, en un giro en régimen, de 0,01 a 0,58 m por fuera del corredor.
+- **El corredor.** En el giro de 180° de las láminas, el modelo barre el ancho del corredor de la tabla o más, con 5 cm de tolerancia, porque la tabla da sus dos radios redondeados a 0,05 m. En el automóvil, el recolector, el semirremolque y el bus articulado, el borde interior queda más adentro que el de la tabla, hasta 0,47 m; en los dos camiones de carga y los buses de dos y de tres ejes, de 0,09 a 0,48 m más afuera, con todo el corredor corrido hacia fuera, por el ángulo menor.
+- **El ancho del automóvil: 1,90 m,** el que acota su lámina y mide su dibujo, y no los 1,85 m de la tabla (lado seguro).
+- **Tándems y ejes triples: un eje equivalente en su centro.** También en el bus de tres ejes: la lámina dibuja iguales los dos ejes de su tándem, con ruedas gemelas, y no dice que el último sea direccional; con el giro sobre el primero, el borde interior pasaría a 5,26 m, más lejos de los 4,50 m de la tabla que los 4,79 m del modelo.
+- **Vías y neumáticos,** también leídos en las láminas: el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, y cada par de gemelas como un solo neumático ancho.
+- **Colas y bogies.** El bastidor del tracto, que su lámina dibuja solo hasta el eje trasero, llega hasta el borde de sus neumáticos, 0,57 m detrás. El eje delantero direccional de cada remolque, con su lanza, es una unidad, que termina en el borde de sus neumáticos, 0,51 m detrás.
+- **El tractor agrícola con dos remolques** no sostiene el círculo de su radio: los remolques se cerrarían hacia el centro, y por eso la tabla no le da radio interior.
+- **Alturas.** Las directrices no las dan (ver [alturas-vehiculos.md](alturas-vehiculos.md)). Por la regla del mantenedor (2026-12-21), cada uno toma la del vehículo común más alto de su clase que se vende en Polonia, de la ficha de su fabricante: 1,94 m el automóvil (Toyota Land Cruiser), 3,50 m el recolector (FAUN Variopress), 2,98 m el tractor (John Deere 6M), 3,25 m sus remolques (Pronar T680P) y 3,40 m el bus articulado (Solaris Urbino 18). Los buses de dos y de tres ejes llegan a 4,00 m, el máximo legal, como el Scania Irizar i8, un autocar de un piso que se ofrece con dos y con tres ejes; y los camiones y el semirremolque también, porque sus carroceros los ofrecen hasta ese alto (Schwarzmüller, Schmitz Cargobull y Krone). Los ejes delanteros de los remolques toman 1,25 m.
+- **Articulación:** las directrices no dan un tope, así que no se fija.
+- **Tiempo de tope a tope:** no dan ninguno; toman los 6 s de la norma.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las láminas.
+- **Dibujos:** el automóvil toma la forma del Toyota Land Cruiser de la biblioteca; el bus de dos ejes, la del autocar BUS-12 de AASHTO; el de tres, la del autobús rígido de 3 ejes de la Norma 3.1-IC; el articulado, la del de REDEVU; los camiones y el tracto, la forma común de los camiones de diseño de la biblioteca. Tienen dibujo propio el recolector, con su compactador, y el tractor agrícola, con dos plataformas de pacas.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior del neumático delantero exterior de cada uno en su radio exterior mínimo, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/wrd31.rs` comprueba el nombre, que termina en «(WR-D-31-1)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, que la esquina delantera exterior no pase por dentro del corredor de la tabla y que el ancho barrido no sea menor que el suyo, salvo en el tractor agrícola, cuya fila no da radio interior.
+
+### Lo que no se agregó
+
+- **El vehículo de las vías de interés para la defensa,** de 25,03 m por 3,672 m (p. 26): solo tiene su largo, su ancho y sus radios, sin lámina de la que leer sus ejes.
+
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, y la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia, la VGU 2024:148, de Suecia, la guía LO 30/2013, de Finlandia, y la WR-D-24-2, de Polonia), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 
@@ -828,3 +1009,4 @@ Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra
 - **Los demás vehículos de proyecto del manual de la SCT** (el TS, el CR y el C3R4-48): sin todas sus cotas o sin su giro (ver arriba).
 - **El SR y el RE de los manuales anteriores del DNIT** (IPR 706, 1999, e IPR 718, 2005): sin el RED, y el SR sin su pivote (ver arriba).
 - **El A-triple de Austroads** (AP-G34-23, Figure 2.13): sus seis unidades, en una rama propia (ver arriba).
+- **La cosechadora con remolque de la VGU** (S): su dirección trasera, con un remolque (ver arriba).

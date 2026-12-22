@@ -145,7 +145,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// (Japón)», «Gujo Gyuchik (Corea)», «CJJ 37-2012 (China)»,
 /// «NOM-004-SEDATU-2023 (México)», «SCT 2018, intersecciones (México)»,
 /// «DG-2018 (Perú)», «DNER 1999 (Brasil)», «MRWA 2026 (Australia
-/// Occidental)» o «Austroads 2026 (Australia)».
+/// Occidental)», «Austroads 2026 (Australia)», «VGU 2024 (Suecia)»,
+/// «LO 30/2013 (Finlandia)» o «WR-D-24-2 (Polonia)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -163,14 +164,17 @@ pub fn option_name(standard: Standard) -> String {
         Standard::BrDner1999 => tr!("standard", "br-dner-1999"),
         Standard::AuMrwa2026 => tr!("standard", "au-mrwa-2026"),
         Standard::AuAustroads2026 => tr!("standard", "au-austroads-2026"),
+        Standard::SeVgu2024 => tr!("standard", "se-vgu-2024"),
+        Standard::FiLo30 => tr!("standard", "fi-lo-30"),
+        Standard::PlWrd24 => tr!("standard", "pl-wr-d-24"),
     }
 }
 
 /// Cómo se nombra en la nota del cuadro, en la ficha y en el perfil:
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
-/// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999», «MRWA 2026» o
-/// «Austroads 2026».
+/// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999», «MRWA 2026»,
+/// «Austroads 2026», «VGU 2024», «LO 30/2013» o «WR-D-24-2».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -188,6 +192,9 @@ pub fn short_name(standard: Standard) -> String {
         Standard::BrDner1999 => tr!("standard", "br-dner-1999-short"),
         Standard::AuMrwa2026 => tr!("standard", "au-mrwa-2026-short"),
         Standard::AuAustroads2026 => tr!("standard", "au-austroads-2026-short"),
+        Standard::SeVgu2024 => tr!("standard", "se-vgu-2024-short"),
+        Standard::FiLo30 => tr!("standard", "fi-lo-30-short"),
+        Standard::PlWrd24 => tr!("standard", "pl-wr-d-24-short"),
     }
 }
 
@@ -352,7 +359,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 15]| {
+        let named = |options: [&str; 18]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -369,8 +376,11 @@ mod tests {
                 "DNER 1999",
                 "MRWA 2026",
                 "Austroads 2026",
+                "VGU 2024",
+                "LO 30/2013",
+                "WR-D-24-2",
             ];
-            std::array::from_fn::<_, 15, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 18, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -390,6 +400,9 @@ mod tests {
                 "DNER 1999 (Brasil)",
                 "MRWA 2026 (Australia Occidental)",
                 "Austroads 2026 (Australia)",
+                "VGU 2024 (Suecia)",
+                "LO 30/2013 (Finlandia)",
+                "WR-D-24-2 (Polonia)",
             ])
         );
         assert_eq!(
@@ -410,6 +423,9 @@ mod tests {
                 "DNER 1999 (Brazil)",
                 "MRWA 2026 (Western Australia)",
                 "Austroads 2026 (Australia)",
+                "VGU 2024 (Sweden)",
+                "LO 30/2013 (Finland)",
+                "WR-D-24-2 (Poland)",
             ])
         );
         assert_eq!(
@@ -430,6 +446,9 @@ mod tests {
                 "DNER 1999 (Brésil)",
                 "MRWA 2026 (Australie-Occidentale)",
                 "Austroads 2026 (Australie)",
+                "VGU 2024 (Suède)",
+                "LO 30/2013 (Finlande)",
+                "WR-D-24-2 (Pologne)",
             ])
         );
         assert_eq!(
@@ -450,6 +469,9 @@ mod tests {
                 "DNER 1999 (Brasilien)",
                 "MRWA 2026 (Westaustralien)",
                 "Austroads 2026 (Australien)",
+                "VGU 2024 (Schweden)",
+                "LO 30/2013 (Finnland)",
+                "WR-D-24-2 (Polen)",
             ])
         );
         assert_eq!(
@@ -470,6 +492,9 @@ mod tests {
                 "DNER 1999 (Brasile)",
                 "MRWA 2026 (Australia Occidentale)",
                 "Austroads 2026 (Australia)",
+                "VGU 2024 (Svezia)",
+                "LO 30/2013 (Finlandia)",
+                "WR-D-24-2 (Polonia)",
             ])
         );
         assert_eq!(
@@ -490,6 +515,9 @@ mod tests {
                 "DNER 1999 (巴西)",
                 "MRWA 2026 (西澳大利亚州)",
                 "Austroads 2026 (澳大利亚)",
+                "VGU 2024 (瑞典)",
+                "LO 30/2013 (芬兰)",
+                "WR-D-24-2 (波兰)",
             ])
         );
         assert_eq!(
@@ -510,6 +538,9 @@ mod tests {
                 "DNER 1999 (ブラジル)",
                 "MRWA 2026 (西オーストラリア州)",
                 "Austroads 2026 (オーストラリア)",
+                "VGU 2024 (スウェーデン)",
+                "LO 30/2013 (フィンランド)",
+                "WR-D-24-2 (ポーランド)",
             ])
         );
         assert_eq!(
@@ -530,6 +561,9 @@ mod tests {
                 "DNER 1999 (브라질)",
                 "MRWA 2026 (서오스트레일리아주)",
                 "Austroads 2026 (오스트레일리아)",
+                "VGU 2024 (스웨덴)",
+                "LO 30/2013 (핀란드)",
+                "WR-D-24-2 (폴란드)",
             ])
         );
         assert_eq!(
@@ -550,6 +584,9 @@ mod tests {
                 "DNER 1999 (Brasil)",
                 "MRWA 2026 (Austrália Ocidental)",
                 "Austroads 2026 (Austrália)",
+                "VGU 2024 (Suécia)",
+                "LO 30/2013 (Finlândia)",
+                "WR-D-24-2 (Polônia)",
             ])
         );
     }

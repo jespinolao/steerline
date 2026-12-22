@@ -2,11 +2,12 @@
 //!
 //! La fricción lateral (transversal) f fija, con el peralte e, el radio mínimo
 //! por velocidad, R = v² / (127 · (e + f)) con v en km/h. Cada norma la da en
-//! una tabla por velocidad; aquí, pares (km/h, f) con f como fracción. Entre
-//! dos filas se interpola en línea recta; bajo la primera fila rige la
-//! primera y sobre la última, la última. En ninguna tabla f sube con la
-//! velocidad: baja o, en los tramos llanos de las de Japón, de Corea, de
-//! China, del Perú, de Brasil y de Australia, se mantiene.
+//! una tabla por velocidad o, la sueca y la polaca, con una fórmula; aquí,
+//! pares (km/h, f) con f como fracción. Entre dos filas se interpola en
+//! línea recta; bajo la primera fila rige la primera y sobre la última, la
+//! última. En ninguna tabla f sube con la velocidad: baja o, en los tramos
+//! llanos de las de Japón, de Corea, de China, del Perú, de Brasil y de
+//! Australia, se mantiene.
 
 use serde::{Deserialize, Serialize};
 
@@ -75,6 +76,18 @@ pub enum Standard {
     /// 2026): su tabla de fricción lateral, columna deseable de los coches.
     #[serde(rename = "austroads-2026")]
     AuAustroads2026,
+    /// La fórmula de la fricción lateral de la VGU de Trafikverket (Suecia,
+    /// 2024:148), por velocidad.
+    #[serde(rename = "vgu-2024")]
+    SeVgu2024,
+    /// Basada en la guía 30/2013 del Liikennevirasto (Finlandia): su tabla de
+    /// fricción lateral, columna de nivel bueno y satisfactorio.
+    #[serde(rename = "lo-30-2013")]
+    FiLo30,
+    /// La fórmula de los radios de las calles de la WR-D-24-2 (Polonia,
+    /// 2026), por velocidad.
+    #[serde(rename = "wr-d-24-2")]
+    PlWrd24,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -359,9 +372,78 @@ const AU_AUSTROADS2026: &[(f64, f64)] = &[
     (130.0, 0.11),
 ];
 
+/// La de Trafikverket (Suecia), *Vägars och gators utformning (VGU): Krav,
+/// Grundvärden*, publicación 2024:148, versión 2.0, de 16-12-2026: la
+/// «dimensionerande sidofriktion» de sus apartados 3.1.3 (p. 8 del PDF) y
+/// 3.3.1 (p. 38), fs = 0,28 · e^(−0,0096 · V), con V en km/h, que su Figur 3.1
+/// (p. 7) dibuja de 10 a 130 km/h. No es una tabla: cada fila es la fórmula,
+/// redondeada hacia abajo a la milésima, del lado seguro. Es la de la
+/// conducción suave; la dura usa un 50 % más (p. 42). No cubre sobre 130 km/h
+/// ni bajo 10 km/h.
+const SE_VGU2024: &[(f64, f64)] = &[
+    (10.0, 0.254),
+    (20.0, 0.231),
+    (30.0, 0.209),
+    (40.0, 0.190),
+    (50.0, 0.173),
+    (60.0, 0.157),
+    (70.0, 0.142),
+    (80.0, 0.129),
+    (90.0, 0.118),
+    (100.0, 0.107),
+    (110.0, 0.097),
+    (120.0, 0.088),
+    (130.0, 0.080),
+];
+
+/// La del Liikennevirasto (Finlandia; hoy, Väylävirasto), *Tien suuntauksen
+/// suunnittelu*, Liikenneviraston ohjeita 30/2013, en la lista de guías
+/// vigentes del 1-09-2026: Taulukko 2.5 «Mitoittavat sivukitkakertoimet»,
+/// p. 12, columna «Hyvä/tyydyttävä» por velocidad de cálculo
+/// («mitoitusnopeus»). La otra columna, «Välttävä», da más fricción, de 0,22
+/// a 30 km/h a 0,08 a 120 km/h, y la guía la usa solo en zonas urbanas
+/// («taajama»): se toma la menor, del lado seguro. La guía usa la fórmula de
+/// Steerline (apartado 5.2.2, p. 33), y de esta columna salen los radios
+/// mínimos, «Vähimmäisarvo», de su Taulukko 5.1 (p. 34). No cubre sobre
+/// 120 km/h ni bajo 30 km/h.
+const FI_LO30: &[(f64, f64)] = &[
+    (30.0, 0.17),
+    (40.0, 0.15),
+    (50.0, 0.13),
+    (60.0, 0.11),
+    (70.0, 0.10),
+    (80.0, 0.09),
+    (100.0, 0.07),
+    (120.0, 0.06),
+];
+
+/// La de las calles de Polonia: Ministerstwo Infrastruktury, WR-D-24-2,
+/// *Wytyczne projektowania ulic. Część 2: Kształtowanie geometryczne i
+/// wyposażenie techniczne* (versión 01, de 27-07-2026), fórmula (6.2.1),
+/// p. 21, la de Steerline con una fricción lateral de 0,925 · n · f. La f es
+/// la de la WR-D-22-2 (versión 01, de 23-01-2023), fórmula (7.1.3), p. 40:
+/// f = −0,124 · ln V + 0,8912, con V en km/h; y la parte n que se usa de
+/// lado, 0,40 a 30 y 40 km/h, 0,35 a 50 km/h y 0,25, la de la clase GP, de 60
+/// a 80 km/h. No es una tabla: cada fila es la fórmula, redondeada hacia
+/// abajo a la milésima. En la clase G, a 60 y 70 km/h, n es 0,30, con más
+/// fricción (0,106 y 0,101): se toma la menor, del lado seguro. Con más de un
+/// 5 % de peralte a 80 km/h, el texto baja n a 0,20, pero los radios de su
+/// Tab. 6.2.2 salen con 0,25 también al 6 %: se sigue la tabla. En las
+/// carreteras fuera de las ciudades, la WR-D-22-2 hace depender n del
+/// peralte, y esa fricción no cabe en una tabla por velocidad. No cubre sobre
+/// 80 km/h ni bajo 30 km/h.
+const PL_WRD24: &[(f64, f64)] = &[
+    (30.0, 0.173),
+    (40.0, 0.160),
+    (50.0, 0.131),
+    (60.0, 0.088),
+    (70.0, 0.084),
+    (80.0, 0.080),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 15] = [
+    pub const ALL: [Standard; 18] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -377,6 +459,9 @@ impl Standard {
         Standard::BrDner1999,
         Standard::AuMrwa2026,
         Standard::AuAustroads2026,
+        Standard::SeVgu2024,
+        Standard::FiLo30,
+        Standard::PlWrd24,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -397,6 +482,9 @@ impl Standard {
             Standard::BrDner1999 => BR_DNER1999,
             Standard::AuMrwa2026 => AU_MRWA2026,
             Standard::AuAustroads2026 => AU_AUSTROADS2026,
+            Standard::SeVgu2024 => SE_VGU2024,
+            Standard::FiLo30 => FI_LO30,
+            Standard::PlWrd24 => PL_WRD24,
         }
     }
 
@@ -418,6 +506,9 @@ impl Standard {
             Standard::BrDner1999 => "dner-1999",
             Standard::AuMrwa2026 => "mrwa-2026",
             Standard::AuAustroads2026 => "austroads-2026",
+            Standard::SeVgu2024 => "vgu-2024",
+            Standard::FiLo30 => "lo-30-2013",
+            Standard::PlWrd24 => "wr-d-24-2",
         }
     }
 

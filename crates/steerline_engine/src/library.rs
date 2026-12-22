@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 78] = [
+const BUILTIN_FILES: [(&str, &str); 111] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -473,6 +473,138 @@ const BUILTIN_FILES: [(&str, &str); 78] = [
     (
         "nz-rts18-bus-turismo.toml",
         include_str!("../vehicles/nz-rts18-bus-turismo.toml"),
+    ),
+    (
+        "se-vgu-automovil.toml",
+        include_str!("../vehicles/se-vgu-automovil.toml"),
+    ),
+    (
+        "se-vgu-automovil-casa-rodante.toml",
+        include_str!("../vehicles/se-vgu-automovil-casa-rodante.toml"),
+    ),
+    (
+        "se-vgu-minibus.toml",
+        include_str!("../vehicles/se-vgu-minibus.toml"),
+    ),
+    (
+        "se-vgu-camion-cisterna.toml",
+        include_str!("../vehicles/se-vgu-camion-cisterna.toml"),
+    ),
+    (
+        "se-vgu-camion-pesado.toml",
+        include_str!("../vehicles/se-vgu-camion-pesado.toml"),
+    ),
+    (
+        "se-vgu-bus-urbano.toml",
+        include_str!("../vehicles/se-vgu-bus-urbano.toml"),
+    ),
+    (
+        "se-vgu-bus-largo.toml",
+        include_str!("../vehicles/se-vgu-bus-largo.toml"),
+    ),
+    (
+        "se-vgu-bus-3-ejes.toml",
+        include_str!("../vehicles/se-vgu-bus-3-ejes.toml"),
+    ),
+    (
+        "se-vgu-bus-3-ejes-direccional.toml",
+        include_str!("../vehicles/se-vgu-bus-3-ejes-direccional.toml"),
+    ),
+    (
+        "se-vgu-bus-articulado.toml",
+        include_str!("../vehicles/se-vgu-bus-articulado.toml"),
+    ),
+    (
+        "se-vgu-semirremolque.toml",
+        include_str!("../vehicles/se-vgu-semirremolque.toml"),
+    ),
+    (
+        "se-vgu-camion-forestal.toml",
+        include_str!("../vehicles/se-vgu-camion-forestal.toml"),
+    ),
+    (
+        "se-vgu-tractor-agricola.toml",
+        include_str!("../vehicles/se-vgu-tractor-agricola.toml"),
+    ),
+    (
+        "se-vgu-tren-modular-25.toml",
+        include_str!("../vehicles/se-vgu-tren-modular-25.toml"),
+    ),
+    (
+        "se-vgu-tren-modular-34.toml",
+        include_str!("../vehicles/se-vgu-tren-modular-34.toml"),
+    ),
+    (
+        "se-vgu-cama-baja.toml",
+        include_str!("../vehicles/se-vgu-cama-baja.toml"),
+    ),
+    (
+        "se-vgu-bomberos-escala.toml",
+        include_str!("../vehicles/se-vgu-bomberos-escala.toml"),
+    ),
+    (
+        "se-vgu-quitanieves.toml",
+        include_str!("../vehicles/se-vgu-quitanieves.toml"),
+    ),
+    (
+        "fi-vayla-automovil.toml",
+        include_str!("../vehicles/fi-vayla-automovil.toml"),
+    ),
+    (
+        "fi-vayla-camion.toml",
+        include_str!("../vehicles/fi-vayla-camion.toml"),
+    ),
+    (
+        "fi-vayla-bus.toml",
+        include_str!("../vehicles/fi-vayla-bus.toml"),
+    ),
+    (
+        "fi-vayla-tren-modular.toml",
+        include_str!("../vehicles/fi-vayla-tren-modular.toml"),
+    ),
+    (
+        "fi-vayla-camion-remolque.toml",
+        include_str!("../vehicles/fi-vayla-camion-remolque.toml"),
+    ),
+    (
+        "fi-vayla-semirremolque-remolque.toml",
+        include_str!("../vehicles/fi-vayla-semirremolque-remolque.toml"),
+    ),
+    (
+        "pl-wrd31-automovil.toml",
+        include_str!("../vehicles/pl-wrd31-automovil.toml"),
+    ),
+    (
+        "pl-wrd31-camion-municipal.toml",
+        include_str!("../vehicles/pl-wrd31-camion-municipal.toml"),
+    ),
+    (
+        "pl-wrd31-semirremolque.toml",
+        include_str!("../vehicles/pl-wrd31-semirremolque.toml"),
+    ),
+    (
+        "pl-wrd31-camion.toml",
+        include_str!("../vehicles/pl-wrd31-camion.toml"),
+    ),
+    (
+        "pl-wrd31-camion-remolque.toml",
+        include_str!("../vehicles/pl-wrd31-camion-remolque.toml"),
+    ),
+    (
+        "pl-wrd31-tractor-agricola.toml",
+        include_str!("../vehicles/pl-wrd31-tractor-agricola.toml"),
+    ),
+    (
+        "pl-wrd31-bus-2-ejes.toml",
+        include_str!("../vehicles/pl-wrd31-bus-2-ejes.toml"),
+    ),
+    (
+        "pl-wrd31-bus-3-ejes.toml",
+        include_str!("../vehicles/pl-wrd31-bus-3-ejes.toml"),
+    ),
+    (
+        "pl-wrd31-bus-articulado.toml",
+        include_str!("../vehicles/pl-wrd31-bus-articulado.toml"),
     ),
 ];
 

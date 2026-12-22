@@ -1,0 +1,58 @@
+# Automóvil 5,00 m (Väylävirasto): el «Henkilöauto (Ha)», vehículo de diseño
+# de las intersecciones a nivel de Finlandia, Väylävirasto, Tasoliittymien
+# suunnittelu (Väyläviraston ohjeita 6/2026), Kuva 2. Su radio de giro, 6 m,
+# se mide en el centro del eje delantero. El alto es el de su dibujo, leído a
+# escala: los 1,35 m que imprime la guía quedan por debajo de los automóviles
+# de 5 m.
+id = "fi-vayla-automovil"
+name = "Automóvil 5,00 m (Väylävirasto)"
+class = "Henkilöauto (Ha)"
+# asin(2.90 / 6) = 28.903°
+max_steer = 0.504458352525
+silueta = "auto"
+
+[[units]]
+length = 5.000
+width = 1.800
+height = { metres = 1.5, basis = "design", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Henkilöauto (Ha)»: vista lateral con su largo acotado, «5.0 m», como escala; la fila da «Korkeus» 1,35 m", derived = "La guía imprime 1,35 m, pero su propio dibujo, leído a la escala de su largo de 5,0 m, llega a 1,50 m del suelo al techo, y los automóviles de ese largo miden 1,45 m o más. Se toma la lectura del dibujo, la mayor, redondeada hacia arriba al centímetro, para no quedar bajo el alto real" }
+front_overhang = 0.800
+rear_overhang = 1.300
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.800
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.700
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Henkilöauto (Ha)»: «Pituus» 5,0 m y «Leveys» 1,8 m; la figura acota 0,8 y 2,9 m, y 5,0 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Voladizo trasero: 5,00 − 0,80 − 2,90 = 1,30 m"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Henkilöauto (Ha)»: «Leveys» 1,8 m; la guía no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la guía no da vías ni neumáticos y su figura solo dibuja la vista lateral, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "p. 17: «Mitoitusajoneuvojen kääntösäteet etuakselin keskelle eri ajotavoilla on esitetty taulukossa 2» y «Ajotavoilla B–D kääntösäde on lähellä minimisädettä, jolla mitoitusajoneuvo pystyy jatkuvasti edeten kääntymään»; Taulukko 2 «Mitoitusajoneuvojen kääntösäteet», p. 17, «Ajouran kääntösäde Rk (m)», fila «Ha»: 8 m con el modo de conducción A y 6 m con los modos B a D"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el radio en el centro del eje delantero y da dos: el del modo A, con holgura, y el de los modos B a D, cercano al mínimo con que el vehículo gira sin detenerse. Se toma el segundo, el menor radio que da la guía, 6 m: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R) = asen(2,90 / 6) = 28,903°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, el centro del eje trasero gira con radio 5,253 m, el borde exterior de la rueda delantera exterior pasa a 6,80 m y la esquina delantera exterior de la carrocería, a 7,18 m. No es el tope de las ruedas, que la guía no da"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Henkilöauto (Ha)»: vista lateral, «Pituus» 5,0 m y «Leveys» 1,8 m"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

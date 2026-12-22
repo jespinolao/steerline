@@ -8,7 +8,7 @@
 
 mod common;
 
-use common::design::{assert_keeps_its_table, assert_side_view_axles, Design, MM};
+use common::design::{assert_couplings, assert_keeps_its_table, assert_side_view_axles, Design};
 use common::vehicle;
 use steerline_engine::Variant;
 
@@ -164,21 +164,7 @@ fn the_side_views_draw_the_axles_of_the_figures() {
 /// 2,70 m behind the centre of the articulated bus's tandem.
 #[test]
 fn the_couplings_are_where_the_figures_put_them() {
-    for d in &DESIGNS {
-        let v = vehicle(d.id);
-        let mut hitches = Vec::new();
-        let mut front = 0.0;
-        for pair in v.units.windows(2) {
-            let (lead, trailer) = (&pair[0], &pair[1]);
-            let hitch = front + lead.rear_axle.position + lead.hitch_from_rear_axle.unwrap();
-            hitches.push(hitch);
-            front = hitch - trailer.front_overhang;
-        }
-        assert_eq!(hitches.len(), d.hitches.len(), "{}", d.id);
-        for (x, expected) in hitches.iter().zip(d.hitches) {
-            assert!((x - expected).abs() < MM, "{}: {hitches:?}", d.id);
-        }
-    }
+    assert_couplings(&DESIGNS);
 }
 
 /// Every articulated vehicle stops each articulation at the guide's 70°

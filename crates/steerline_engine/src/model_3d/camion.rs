@@ -8,7 +8,7 @@ use super::{
     pesado::{Axis, Axles, Heavy, Part, Side},
     remolque,
     spec::{RimStyle, Spec},
-    Builder, Ctx, Hub, Wheel, WheelPaints,
+    Builder, Ctx, Hub, Point3, Wheel, WheelPaints,
 };
 
 /// La unidad `index` de la ficha; devuelve la llanta y los colores de sus
@@ -34,6 +34,7 @@ pub(super) fn build(
     };
     let hub = match heavy.wheels.rim {
         RimStyle::Acero => Hub::Steel,
+        RimStyle::Tractor => Hub::Farm,
         RimStyle::Rayos => Hub::Spokes(heavy.wheels.spokes.clamp(3, 12)),
     };
     if heavy.wheels.inner_duals {
@@ -548,11 +549,84 @@ fn build_part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             guard.map(|g| g * h),
             *posts,
         ),
+        Part::Hoja {
+            color, outline, z, ..
+        } => {
+            if let Some(plan) = c.bodies.get(*outline) {
+                plough_blade(
+                    b,
+                    palette.of(*color),
+                    palette.of(super::pesado::Paint::Chassis),
+                    &plan.points,
+                    [z[0] * h, z[1] * h],
+                );
+            }
+        }
         Part::Patas { .. }
         | Part::Lanza { .. }
         | Part::Parabrisas { .. }
         | Part::Defensa { .. }
         | Part::Baranda { .. } => remolque::part(b, c, part, palette),
+    }
+}
+
+/// Hoja quitanieves: una plancha de 5 cm, cóncava hacia delante, con su
+/// cuchilla (`edge`) abajo. `plan`, su contorno en planta, da en cada costado
+/// el frente y la espalda de la hoja: con uno más atrás, va oblicua.
+fn plough_blade(
+    b: &mut Builder,
+    rgb: [u8; 3],
+    edge: [u8; 3],
+    plan: &[(f64, f64)],
+    [z0, z1]: [f64; 2],
+) {
+    const STEPS: usize = 10;
+    let thick = 0.05;
+    // El frente, la espalda y la y del costado izquierdo (`sign` > 0) o del
+    // derecho.
+    let end = |sign: f64| -> ([f64; 2], f64) {
+        plan.iter().filter(|p| p.1 * sign > 0.0).fold(
+            ([f64::INFINITY, f64::NEG_INFINITY], 0.0),
+            |([front, back], _), &(x, y)| ([front.min(x), back.max(x)], y),
+        )
+    };
+    let (left, right) = (end(1.0), end(-1.0));
+    if !(left.0[0].is_finite() && right.0[0].is_finite()) {
+        return;
+    }
+    // La cara de delante y la de detrás en la altura `k`: los labios llegan
+    // al frente y el medio, a la espalda.
+    let section = |k: usize, [front, back]: [f64; 2]| -> (f64, f64, f64) {
+        let t = k as f64 / STEPS as f64;
+        let deep = (back - front - thick) * (1.0 - (2.0 * t - 1.0).powi(2));
+        (front + deep, front + deep + thick, z0 + (z1 - z0) * t)
+    };
+    let side = |k: usize, sign: f64| -> [Point3; 2] {
+        let (ends, y) = if sign > 0.0 { left } else { right };
+        let (f, r, z) = section(k, ends);
+        [[f, y, z], [r, y, z]]
+    };
+    for k in 0..STEPS {
+        let rgb = if k == 0 { edge } else { rgb };
+        let ([lf0, lr0], [lf1, lr1]) = (side(k, 1.0), side(k + 1, 1.0));
+        let ([rf0, rr0], [rf1, rr1]) = (side(k, -1.0), side(k + 1, -1.0));
+        let inside: Point3 = std::array::from_fn(|i| {
+            [lf0, lr0, lf1, lr1, rf0, rr0, rf1, rr1]
+                .iter()
+                .map(|p| p[i])
+                .sum::<f64>()
+                / 8.0
+        });
+        b.convex_face(rgb, [lf0, rf0, rf1, lf1], inside);
+        b.convex_face(rgb, [lr0, rr0, rr1, lr1], inside);
+        b.convex_face(rgb, [lf0, lr0, lr1, lf1], inside);
+        b.convex_face(rgb, [rf0, rr0, rr1, rf1], inside);
+        if k == 0 {
+            b.convex_face(rgb, [lf0, lr0, rr0, rf0], inside);
+        }
+        if k + 1 == STEPS {
+            b.convex_face(rgb, [lf1, lr1, rr1, rf1], inside);
+        }
     }
 }
 

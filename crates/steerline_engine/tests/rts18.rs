@@ -8,7 +8,7 @@
 
 mod common;
 
-use common::design::{assert_keeps_its_table, assert_side_view_axles, Design, MM};
+use common::design::{assert_couplings, assert_keeps_its_table, assert_side_view_axles, Design};
 use common::vehicle;
 
 /// Each vehicle as the guide gives it: `row`, its name in the guide; the
@@ -83,20 +83,10 @@ fn the_side_views_draw_the_axles_of_the_figures() {
 /// its curves (p. 9), and not at the centre of its four axles, 9,80 m behind.
 #[test]
 fn the_king_pin_and_the_semi_trailers_axis_are_the_guides() {
+    assert_couplings(&DESIGNS);
     for d in &DESIGNS {
-        let v = vehicle(d.id);
-        let mut hitches = Vec::new();
-        let mut front = 0.0;
-        for pair in v.units.windows(2) {
-            let (lead, trailer) = (&pair[0], &pair[1]);
-            let hitch = front + lead.rear_axle.position + lead.hitch_from_rear_axle.unwrap();
-            hitches.push(hitch);
+        for trailer in &vehicle(d.id).units[1..] {
             assert_eq!(trailer.towed_from_hitch, Some(9.4), "{}", d.id);
-            front = hitch - trailer.front_overhang;
-        }
-        assert_eq!(hitches.len(), d.hitches.len(), "{}", d.id);
-        for (x, expected) in hitches.iter().zip(d.hitches) {
-            assert!((x - expected).abs() < MM, "{}: {hitches:?}", d.id);
         }
     }
 }

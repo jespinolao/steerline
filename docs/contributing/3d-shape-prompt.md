@@ -6,7 +6,7 @@ This prompt helps any AI assistant write a shape sheet: the text file from which
 
 Steerline builds each 3D model from a shape sheet in `crates/steerline_engine/models3d/`, with the dimensions of the vehicle file. A sheet describes the body in fractions of the vehicle's length, width and height, and gives the body's colours. The code of the vehicle's kind turns the sheet into the model.
 
-Use this prompt for a vehicle whose kind already has sheets in that folder: cars and SUVs, pickups, vans, buses (urban, intercity, double-decker, articulated and minibuses), trucks and tractors, and the machines and motorcycles there. A kind with no sheet yet needs new code: open a **3D model** issue that names the vehicle, and the maintainers will build its model.
+Use this prompt for a vehicle whose kind already has sheets in that folder: cars and SUVs, pickups, vans, buses (urban, intercity, double-decker, articulated and minibuses), trucks and tractors, farm tractors with their trailers, and the machines and motorcycles there. A kind with no sheet yet needs new code: open a **3D model** issue that names the vehicle, and the maintainers will build its model.
 
 The vehicle must be in Steerline's library, or join it in the same pull request (see the [vehicle prompt](vehicle-prompt.md) and `AGENTS.md`), because the review tools build the models of the library's vehicles.
 

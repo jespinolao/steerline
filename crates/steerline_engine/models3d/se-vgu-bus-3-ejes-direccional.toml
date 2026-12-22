@@ -1,0 +1,14 @@
+# Bus de tres ejes con eje trasero direccional 15,00 m (VGU): ficha de forma
+# del modelo 3D. Vehículo de diseño de la norma sueca, de 3,90 m de alto: la
+# forma del autobús rígido de 3 ejes de la 3.1-IC (el autocar de piso alto
+# del BUS-12 de AASHTO, con su tándem trasero), a las medidas de su archivo.
+# Cambian los colores.
+base = "es31ic-autobus-rigido"
+vehicles = ["se-vgu-bus-3-ejes-direccional"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [236, 235, 230]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en rojo suave, sin logos"
+livery = [206, 146, 136]

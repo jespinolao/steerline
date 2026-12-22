@@ -783,7 +783,10 @@ impl Builder {
     fn wheel(&mut self, wheel: Wheel, hub: Hub, paints: WheelPaints) {
         let width = wheel.right - wheel.left;
         let outer_right = wheel.left + wheel.right > 0.0;
-        if width >= 0.40 {
+        // Un neumático agrícola solo llega a 0,65 m; uno de carretera, a menos
+        // de 0,40 m.
+        let single = if hub == Hub::Farm { 0.70 } else { 0.40 };
+        if width >= single {
             let gap = (width * 0.08).min(0.05);
             let each = (width - gap) * 0.5;
             // El neumático de dentro queda tras el de fuera: su llanta, lisa.
@@ -859,12 +862,18 @@ impl Builder {
                 builder.face(paint(i), q);
             }
         };
-        let dish = (width * 0.10).min(0.03);
+        let farm = hub == Hub::Farm;
+        let dish = if farm {
+            width * 0.25
+        } else {
+            (width * 0.10).min(0.03)
+        };
         // La cara de la llanta baja desde la pestaña hacia el cubo (un
         // disco cóncavo), sin pared interior.
-        let barrel = ring(y, r * 0.68);
-        annulus(self, &outer, &ring(y, r * 0.73), &|_| tyre);
-        annulus(self, &ring(y, r * 0.73), &barrel, &|_| rim);
+        let (flange, bead) = if farm { (0.56, 0.52) } else { (0.73, 0.68) };
+        let barrel = ring(y, r * bead);
+        annulus(self, &outer, &ring(y, r * flange), &|_| tyre);
+        annulus(self, &ring(y, r * flange), &barrel, &|_| rim);
         let face = |radius: f64, depth: f64| ring(y + inward * dish * depth, r * radius);
         match hub {
             Hub::Spokes(count) => {
@@ -968,6 +977,24 @@ impl Builder {
                 disc(self, wheel.x, r, r * 0.11, 12, 0.012);
             }
             Hub::Plain(_) => self.cap(rim, &barrel, outer_right),
+            Hub::Farm => {
+                // Tambor hondo, el hueco oscuro entre la llanta y su disco, el
+                // disco, que sale hacia el cubo, su cara y el cubo.
+                let rings = [
+                    (0.50, 1.0, rim),
+                    (0.42, 1.0, tyre),
+                    (0.30, 0.35, rim),
+                    (0.15, 0.35, rim),
+                    (0.13, 0.05, rim),
+                ];
+                let mut from = barrel;
+                for (radius, depth, rgb) in rings {
+                    let to = face(radius, depth);
+                    annulus(self, &from, &to, &|_| rgb);
+                    from = to;
+                }
+                self.cap(rim, &from, outer_right);
+            }
             Hub::Cover => {
                 // Disco abombado hacia fuera hasta una tapa central con su
                 // aro oscuro.
@@ -998,6 +1025,9 @@ enum Hub {
     /// Llanta lisa, con estos lados: la del neumático de dentro de un par,
     /// tapada por el de fuera.
     Plain(usize),
+    /// Llanta honda y chica de un tractor agrícola o de su remolque, bajo un
+    /// solo neumático ancho.
+    Farm,
 }
 
 impl Hub {
@@ -1008,7 +1038,7 @@ impl Hub {
             Self::Spokes(count) if count >= 8 => 3 * count as usize,
             Self::Spokes(count) => 6 * count as usize,
             Self::Steel => 4 * STEEL_SLOTS,
-            Self::Cover => 32,
+            Self::Cover | Self::Farm => 32,
             Self::Plain(sides) => sides,
         }
     }
@@ -1187,10 +1217,8 @@ enum Body {
 impl Body {
     fn of(vehicle: &Vehicle, index: usize) -> Self {
         let id = vehicle.catalogue_id();
-        // Del WB-20D, del DE-2545, del DE-2970, del T3S2S1S2 y del C2R1 del
-        // DG-2018 y del tren de carretera tipo I de Austroads, solo el
-        // antetren convertidor tiene generador propio: sus otras unidades
-        // siguen su ficha de forma pesada.
+        // De los vehículos con antetren convertidor, solo él tiene generador
+        // propio: sus otras unidades siguen su ficha de forma pesada.
         if id == "ficha-portuario-kalmar-drg450" || crate::side_view::is_converter_dolly(id, index)
         {
             return Self::LogisticaEspecial;
@@ -2144,7 +2172,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 162);
+        assert_eq!(vehicles.len(), 195);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3068,9 +3096,9 @@ mod tests {
         }
     }
 
-    /// Una postura no pasa de su presupuesto de vértices ni de 14 mallas (de 14 a 33
-    /// posturas en las 200 mallas de una trayectoria), y ninguna cara repite
-    /// un vértice.
+    /// Una postura no pasa de su presupuesto de vértices ni de 14 mallas, o de
+    /// 7 por unidad si son más (en la biblioteca, de 6 a 27: de 7 a 33 posturas
+    /// en las 200 mallas de una trayectoria), y ninguna cara repite un vértice.
     #[test]
     fn every_pose_keeps_a_bounded_mesh() {
         for v in catalogue_and_custom() {
@@ -3318,7 +3346,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 21);
+        assert_eq!(checked, 25);
     }
 
     /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los

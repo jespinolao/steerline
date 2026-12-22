@@ -1643,9 +1643,10 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
 }
 
 pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
+    // El Rosa y el minibús de la VGU, que toma su forma.
     let is_rosa = matches!(
         id,
-        "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard"
+        "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" | "se-vgu-minibus"
     );
     let interurban = matches!(
         id,
@@ -1657,6 +1658,11 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "br-dnit-o"
             | "br-dnit-or"
             | "nz-rts18-bus-turismo"
+            | "se-vgu-bus-3-ejes"
+            | "se-vgu-bus-3-ejes-direccional"
+            | "fi-vayla-bus"
+            | "pl-wrd31-bus-2-ejes"
+            | "pl-wrd31-bus-3-ejes"
     );
     let nose = if is_rosa {
         0.74
@@ -1756,33 +1762,52 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
 }
 
 fn truck_cab(sketch: &mut Sketch<'_>, back: f64, half: f64, sleeper: bool) {
+    cab_from(sketch, 0.0, back, half, sleeper);
+}
+
+/// Cabina avanzada de `front` a `back` (fracciones del largo): desde el
+/// frente de la unidad, o detrás de lo que lleve delante.
+pub(super) fn cab_from(sketch: &mut Sketch<'_>, front: f64, back: f64, half: f64, sleeper: bool) {
+    let depth = back - front;
+    let at = |t: f64| front + depth * t;
     sketch.shell(
         &[
-            (0.0, half * 0.78),
-            (back * 0.19, half),
-            (back * 0.86, half),
+            (front, half * 0.78),
+            (at(0.19), half),
+            (at(0.86), half),
             (back, half * 0.90),
         ],
         Role::Body,
     );
-    passenger::windscreen(sketch, back * 0.25, half * 0.84, back * 0.44, half * 0.79);
+    passenger::windscreen(sketch, at(0.25), half * 0.84, at(0.44), half * 0.79);
     sketch.shell(
         &[
-            (back * 0.44, half * 0.67),
-            (back * 0.54, half * 0.80),
-            (back * 0.86, half * 0.80),
-            (back * 0.939, half * 0.66),
+            (at(0.44), half * 0.67),
+            (at(0.54), half * 0.80),
+            (at(0.86), half * 0.80),
+            (at(0.939), half * 0.66),
         ],
         Role::Detail,
     );
     if sleeper {
-        sketch.line(&[(back * 0.72, -half * 0.76), (back * 0.72, half * 0.76)]);
+        sketch.line(&[(at(0.72), -half * 0.76), (at(0.72), half * 0.76)]);
     }
     sketch.pair(&[
-        (back * 0.035, half * 0.60),
-        (back * 0.087, half * 0.81),
-        (back * 0.16, half * 0.89),
+        (at(0.035), half * 0.60),
+        (at(0.087), half * 0.81),
+        (at(0.16), half * 0.89),
     ]);
+}
+
+/// Tapa redonda de radio `r` metros con su centro en `c`, en metros desde el
+/// frente y el eje de la unidad.
+pub(super) fn manhole(sketch: &mut Sketch<'_>, c: Point, r: f64) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    sketch.shape(
+        ring(c, r, 16).into_iter().map(|(x, y)| (x / l, y / half)),
+        true,
+        Role::Detail,
+    );
 }
 
 pub(super) fn truck(sketch: &mut Sketch<'_>) {
@@ -1902,10 +1927,7 @@ const CARAVAN_DRAWBAR_WEB: f64 = 0.08;
 /// la cola.
 pub(super) fn caravan(sketch: &mut Sketch<'_>) {
     let from = CARAVAN_BODY;
-    sketch.shell(
-        &[(from, 0.86), (from + 0.03, 1.0), (0.985, 1.0), (1.0, 0.96)],
-        Role::Body,
-    );
+    caravan_box(sketch, from);
     let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
     let reach = from * l;
     let spread = DRAWBAR_SPREAD * sketch.unit.width;
@@ -1934,6 +1956,15 @@ pub(super) fn caravan(sketch: &mut Sketch<'_>) {
     );
     let inner = |x: f64| (outer(x) - CARAVAN_DRAWBAR_WEB) / half;
     sketch.pair(&[(coupler / l, inner(coupler)), (from, inner(reach))]);
+}
+
+/// Caja de una casa rodante desde `from` (fracción del largo) hasta la cola,
+/// de esquinas delanteras redondeadas, con el borde de su techo.
+pub(super) fn caravan_box(sketch: &mut Sketch<'_>, from: f64) {
+    sketch.shell(
+        &[(from, 0.86), (from + 0.03, 1.0), (0.985, 1.0), (1.0, 0.96)],
+        Role::Body,
+    );
     sketch.rect(from + 0.026, 0.976, -0.87, 0.87);
 }
 
