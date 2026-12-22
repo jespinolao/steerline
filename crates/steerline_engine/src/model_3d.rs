@@ -1187,9 +1187,10 @@ enum Body {
 impl Body {
     fn of(vehicle: &Vehicle, index: usize) -> Self {
         let id = vehicle.catalogue_id();
-        // Del WB-20D, del DE-2545, del DE-2970 y del T3S2S1S2 y del C2R1 del
-        // DG-2018, solo el antetren convertidor tiene generador propio: sus
-        // otras unidades siguen su ficha de forma pesada.
+        // Del WB-20D, del DE-2545, del DE-2970, del T3S2S1S2 y del C2R1 del
+        // DG-2018 y del tren de carretera tipo I de Austroads, solo el
+        // antetren convertidor tiene generador propio: sus otras unidades
+        // siguen su ficha de forma pesada.
         if id == "ficha-portuario-kalmar-drg450" || crate::side_view::is_converter_dolly(id, index)
         {
             return Self::LogisticaEspecial;
@@ -1654,11 +1655,11 @@ fn drawbar_room(vehicle: &Vehicle, index: usize) -> Option<(f64, f64)> {
 }
 
 /// Vértices y aristas visibles por unidad: 8 000 y 9 000; una unidad de un
-/// bus (más larga, con ventanas, puertas y equipos del techo), 12 000 y
+/// bus (más larga, con ventanas, puertas y equipos del techo), 13 000 y
 /// 9 000; una unidad de un vehículo pesado con ficha de forma (cabina con sus
 /// vidrios hundidos, chasis, estanques y ruedas gemelas), 16 000 y 18 000.
 const UNIT_BUDGET: (usize, usize) = (8000, 9000);
-const BUS_UNIT_BUDGET: (usize, usize) = (12_000, 9000);
+const BUS_UNIT_BUDGET: (usize, usize) = (13_000, 9000);
 const HEAVY_UNIT_BUDGET: (usize, usize) = (16_000, 18_000);
 
 /// Presupuesto (vértices, aristas visibles) del modelo del vehículo.
@@ -2143,7 +2144,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 146);
+        assert_eq!(vehicles.len(), 162);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3076,10 +3077,10 @@ mod tests {
             let model = VehicleModel::new(&v).unwrap();
             let meshes = VehicleModel::aligned(&v).unwrap();
             let vertices: usize = meshes.iter().map(|m| m.vertices.len()).sum();
-            // Hasta 8 000 por unidad (12 000 en un bus): un automóvil con
-            // ficha de forma lleva sus vidrios hundidos, costuras y pliegues
-            // (vértices separados). Una unidad pesada con ficha, hasta 16 000
-            // (`budget`).
+            // Hasta 8 000 por unidad (13 000 en un bus; el rígido largo de
+            // Austroads, de 14,5 m, unos 12 500): un automóvil con ficha de
+            // forma lleva sus vidrios hundidos, costuras y pliegues (vértices
+            // separados). Una unidad pesada con ficha, hasta 16 000 (`budget`).
             let (budget, _) = budget(&v);
             assert!(vertices <= budget, "{} {vertices}", v.id);
             let max_meshes = 14.max(7 * v.units.len());
@@ -3317,7 +3318,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 19);
+        assert_eq!(checked, 21);
     }
 
     /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los

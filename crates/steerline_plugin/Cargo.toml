@@ -12,14 +12,14 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 steerline_engine = { path = "../steerline_engine" }
-# Fijados a la versión de OCS soportada (2026.49, API 46). Cambian juntos los tres pines:
+# Fijados a la versión de OCS soportada (2026.52, API 81). Cambian juntos los tres pines:
 # ocs_plugin_api, opencaddocument y la revisión de acadrust que este fija y Cargo.lock anota.
 # opencaddocument lleva la revisión escrita igual que en el Cargo.toml de ocs_plugin_api:
 # escrita de otra forma cuenta como otra fuente y quedan dos opencaddocument.
-ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "b261dd3cec12fae011c9560deeac9fa09ecbc1a7", features = ["host"] }
+ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "a9f1cba740f1cf0665d356f4d4ab710a8258600b", features = ["host"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
-codec = { package = "opencaddocument", git = "https://github.com/HakanSeven12/opencaddocument.git", rev = "2b9c8db176d2c5145f3eebc1358a75ab90df0cd1", features = ["serde"] }
+codec = { package = "opencaddocument", git = "https://github.com/HakanSeven12/opencaddocument.git", rev = "d3f38625c2c33f0af751a4c9bf0a58aee2540676", features = ["serde"] }
 # Los textos, como los de OCS: catálogos Fluent (`locales/<idioma>/steerline.ftl`)
 # incluidos en el binario; `fl!` comprueba los ids de los mensajes al compilar.
 i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }

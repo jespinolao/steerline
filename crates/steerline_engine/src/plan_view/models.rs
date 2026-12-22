@@ -37,13 +37,19 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // dibuja como la F-150 de cabina simple, a sus medidas.
         ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
         ("aashto-p-b" | "aashto-mh-b", 1) => return commercial::boat_trailer(sketch),
+        // El remolque del automóvil con remolque de Austroads es una casa
+        // rodante con su lanza, dentro de la planta de cálculo de la guía.
+        ("au-austroads-automovil-remolque", 1) => return commercial::caravan(sketch),
         // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
         // frente de furgón, como en su modelo 3D.
         ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
-        // Los antetrenes de la SCT, de dos ejes, y los del DG-2018, de uno
-        // (el del T3S2S1S2 y el del remolque del C2R1), cuya cola pasa más
+        // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
+        // (el del T3S2S1S2 y el del remolque del C2R1), y el dolly de dos
+        // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
         // atrás del eje que la del WB-20D.
-        ("mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2", 2) | ("dg2018-c2r1", 1) => {
+        ("mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2", 2)
+        | ("dg2018-c2r1", 1)
+        | ("au-austroads-tren-tipo-1", 2) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
         }
@@ -65,6 +71,11 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             // detrás de él, como la del camión de 2 ejes de REDEVU (2,04 m
             // de cabina y 1,22 m de voladizo), y no se queda delante del eje.
             "kr-gujo-camion" => return commercial::truck_with_cab(sketch, 3.32),
+            // El del vehículo de servicio de Austroads va a 1,50 m y el de su
+            // camión o bus rígido, a 2,20 m: su cabina llega también 0,82 m
+            // detrás de él.
+            "au-austroads-vehiculo-servicio" => return commercial::truck_with_cab(sketch, 2.32),
+            "au-austroads-camion-bus-rigido" => return commercial::truck_with_cab(sketch, 3.02),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha
@@ -135,9 +146,14 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
         return (0.96, 0.96);
     }
     // Los remolques de los vehículos recreativos de AASHTO (la casa rodante
-    // del P/T y el bote del P/B y del MH/B) llevan neumáticos de automóvil:
-    // el largo gráfico de su clase.
-    if index > 0 && matches!(id, "aashto-p-t" | "aashto-p-b" | "aashto-mh-b") {
+    // del P/T y el bote del P/B y del MH/B) y la casa rodante de Austroads
+    // llevan neumáticos de automóvil: el largo gráfico de su clase.
+    if index > 0
+        && matches!(
+            id,
+            "aashto-p-t" | "aashto-p-b" | "aashto-mh-b" | "au-austroads-automovil-remolque"
+        )
+    {
         return (0.66, 0.66);
     }
     if index > 0 {

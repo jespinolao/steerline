@@ -58,6 +58,9 @@ pub(super) struct Field {
     pub poly: Vec<P2>,
     /// Hundimiento (m) de lo que queda dentro (negativo: sobresale).
     pub sink: f64,
+    /// Lado en que va: 0, los dos; 1, solo el izquierdo (y > 0); −1, solo
+    /// el derecho (la puerta de una casa rodante).
+    pub hand: f64,
     bbox: [f64; 4],
 }
 
@@ -84,12 +87,26 @@ impl Field {
             view,
             poly,
             sink,
+            hand: 0.0,
             bbox,
         }
     }
 
     pub fn bbox(&self) -> [f64; 4] {
         self.bbox
+    }
+
+    /// La región llega a la celda: se ve en su vista y su caja, con un metro
+    /// de holgura, alcanza alguna esquina de la celda.
+    fn reaches(&self, cell: &Cell) -> bool {
+        if !cell.applies(self.view) {
+            return false;
+        }
+        let b = self.bbox;
+        cell.c.iter().any(|&p| {
+            let q = view_of(self.view, p);
+            q[0] >= b[0] - 1.0 && q[0] <= b[1] + 1.0 && q[1] >= b[2] - 1.0 && q[1] <= b[3] + 1.0
+        })
     }
 
     /// El punto (en la vista) queda dentro del contorno.
@@ -1136,15 +1153,14 @@ impl Hull {
         #[cfg(test)]
         tests::record(self);
         let (levels, cells, inner_caps) = self.cells();
-        // Recorte por las regiones.
-        let mut pieces: Vec<Piece> = Vec::new();
+        // Recorte por las regiones, en ambos lados.
+        let mut all: Vec<Piece> = Vec::new();
         for cell in &cells {
-            cut(&self.fields, cell, self.paint, &mut pieces);
-        }
-        // Ambos lados.
-        let mut all: Vec<Piece> = Vec::with_capacity(pieces.len() * 2);
-        for p in &pieces {
-            all.extend(sides(p));
+            all.extend(
+                cut_sides(&self.fields, cell, self.paint)
+                    .into_iter()
+                    .map(|(p, _)| p),
+            );
         }
         let before = sink_pieces(&mut all);
         let shift = |p: Point3| [p[0], p[1] + self.offset, p[2]];
@@ -1950,15 +1966,7 @@ fn cut(fields: &[Field], cell: &Cell, paint: [u8; 3], out: &mut Vec<Piece>) {
         sink: 0.0,
         group: cell.group,
     }];
-    for field in fields.iter().filter(|f| cell.applies(f.view)) {
-        let b = field.bbox;
-        let near = cell.c.iter().any(|&p| {
-            let q = view_of(field.view, p);
-            q[0] >= b[0] - 1.0 && q[0] <= b[1] + 1.0 && q[1] >= b[2] - 1.0 && q[1] <= b[3] + 1.0
-        });
-        if !near {
-            continue;
-        }
+    for field in fields.iter().filter(|f| f.reaches(cell)) {
         let chord = if field.effect == Effect::Seam {
             GROOVE
         } else {
@@ -1987,6 +1995,42 @@ fn cut(fields: &[Field], cell: &Cell, paint: [u8; 3], out: &mut Vec<Piece>) {
         pieces = next;
     }
     out.extend(pieces);
+}
+
+/// Los trozos de la celda recortada por las regiones, en los dos lados del
+/// casco, con si van en el izquierdo (y > 0): cada trozo y su reflejo. Donde
+/// llega una región de un solo lado (`Field::hand`: la puerta de una casa
+/// rodante), cada lado se recorta con las suyas.
+fn cut_sides(fields: &[Field], cell: &Cell, paint: [u8; 3]) -> Vec<(Piece, bool)> {
+    let mut out = Vec::new();
+    if !fields.iter().any(|f| f.hand != 0.0 && f.reaches(cell)) {
+        let mut pieces = Vec::new();
+        cut(fields, cell, paint, &mut pieces);
+        for p in &pieces {
+            let [left, right] = sides(p);
+            out.push((left, true));
+            out.push((right, false));
+        }
+        return out;
+    }
+    for (hand, on_left) in [(1.0, true), (-1.0, false)] {
+        let own: Vec<Field> = fields
+            .iter()
+            .filter(|f| f.hand == 0.0 || f.hand * hand > 0.0)
+            .cloned()
+            .collect();
+        let mut pieces = Vec::new();
+        cut(&own, cell, paint, &mut pieces);
+        for p in &pieces {
+            let [left, right] = sides(p);
+            out.push(if on_left {
+                (left, true)
+            } else {
+                (right, false)
+            });
+        }
+    }
+    out
 }
 
 /// Hondura de las costuras: la línea queda en un pliegue de más de un grado
@@ -2751,13 +2795,9 @@ mod tests {
         let mut all: Vec<Piece> = Vec::new();
         let mut owner: Vec<(usize, bool)> = Vec::new();
         for (i, cell) in cells.iter().enumerate() {
-            let mut pieces = Vec::new();
-            cut(&hull.fields, cell, hull.paint, &mut pieces);
-            for p in &pieces {
-                for (side, left) in sides(p).into_iter().zip([true, false]) {
-                    all.push(side);
-                    owner.push((i, left));
-                }
+            for (piece, left) in cut_sides(&hull.fields, cell, hull.paint) {
+                all.push(piece);
+                owner.push((i, left));
             }
         }
         (cells, all, owner)
@@ -3213,28 +3253,30 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// 216 veces en los 41 vehículos con cascos de regiones. El tope deja
-    /// lugar para fichas nuevas, no para que corra en cada celda (hay miles).
+    /// 257 veces en los 53 vehículos con cascos de regiones (216 en los 41
+    /// de antes de los nueve de Austroads y los tres de la RTS 18). El tope
+    /// deja lugar para fichas nuevas, no para que corra en cada celda (hay
+    /// miles).
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 41);
+        assert_eq!(vehicles.len(), 53);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();
         }
         let cuts = EXACT.with(|e| *e.borrow());
-        eprintln!("cortes exactos en los 41 vehículos pesados: {cuts}");
-        assert!((1..=250).contains(&cuts), "{cuts} cortes exactos");
+        eprintln!("cortes exactos en los 53 vehículos pesados: {cuts}");
+        assert!((1..=300).contains(&cuts), "{cuts} cortes exactos");
     }
 
     /// Los modelos de los vehículos con cascos de regiones se arman, en
     /// promedio, en menos de 35 ms cada uno, y ninguno en más de 150 ms: el
     /// primer tope crece con la biblioteca, y el segundo ve a uno solo que se
     /// vuelva lento. Medidos uno por uno con la máquina en reposo, los 41 de
-    /// hoy suman 1,01 s: los 32 de antes del DG-2018 y del DNIT, 0,77 s, y
-    /// ninguno de los nueve nuevos pasa de 31 ms; el más lento, el MH/B de
-    /// AASHTO, tarda 83 ms.
+    /// antes de los de Austroads y de la RTS 18 sumaban 1,01 s: los 32 de
+    /// antes del DG-2018 y del DNIT, 0,77 s, y ninguno de aquellos nueve
+    /// pasaba de 31 ms; el más lento, el MH/B de AASHTO, tarda 83 ms.
     #[test]
     #[ignore = "tiempo: correr en release con --ignored"]
     fn heavy_models_build_fast() {

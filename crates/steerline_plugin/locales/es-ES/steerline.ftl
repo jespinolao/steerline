@@ -181,6 +181,8 @@ standard =
     .mx-sct-2018 = SCT 2018, intersecciones (México)
     .pe-dg-2018 = DG-2018 (Perú)
     .br-dner-1999 = DNER 1999 (Brasil)
+    .au-mrwa-2026 = MRWA 2026 (Australia Occidental)
+    .au-austroads-2026 = Austroads 2026 (Australia)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -194,6 +196,8 @@ standard =
     .mx-sct-2018-short = SCT 2018
     .pe-dg-2018-short = DG-2018
     .br-dner-1999-short = DNER 1999
+    .au-mrwa-2026-short = MRWA 2026
+    .au-austroads-2026-short = Austroads 2026
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -252,6 +256,8 @@ category =
     .cn-jtg-d20 = China — JTG D20
     .mx-sct = México — SCT
     .br-dnit = Brasil — DNIT
+    .au-austroads = Australia — Austroads
+    .nz-rts18 = Nueva Zelanda — RTS 18
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

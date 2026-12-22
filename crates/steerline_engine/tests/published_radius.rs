@@ -54,7 +54,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 146] = [
+const PUBLISHED: [(&str, f64, &str); 162] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -611,6 +611,65 @@ const PUBLISHED: [(&str, f64, &str); 146] = [
     ("br-dnit-cg", 13.74, "«Raio mín. externo = 13,74 m»"),
     ("br-dnit-bt9", 14.81, "«Raio mín. externo = 14,81 m»"),
     ("br-dnit-btl", 16.61, "«Raio mín. externo = 16,61 m»"),
+    // Austroads' AP-G34-23 (2023), Appendix A: the smallest radius of each
+    // vehicle's own templates, measured to the outside front steer wheel (§1
+    // and §4) without saying where on the tyre. By the maintainer's decision
+    // (2026-12-21) it is read at the outer edge of the tyre, as ADR 43/04
+    // measures its turning circle, and it is not full lock (§3.1). The car
+    // towing a trailer turns with its 12.5 m template, not with the car's
+    // 6.3 m; the A-double and the B-triple, with their 15 m templates, the
+    // only ones they have under 20 m.
+    ("au-austroads-automovil", 6.3, "«6.3 m radius»"),
+    (
+        "au-austroads-automovil-remolque",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-vehiculo-servicio",
+        9.0,
+        "«9 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-camion-bus-rigido",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-bus-rigido-largo",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-bus-articulado",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-semirremolque",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    (
+        "au-austroads-semirremolque-largo",
+        12.5,
+        "«12.5 m radius, 5 km/h»",
+    ),
+    ("au-austroads-bitren-25", 12.5, "«12.5 m radius, 5 km/h»"),
+    ("au-austroads-bitren-26", 12.5, "«12.5 m radius, 5 km/h»"),
+    (
+        "au-austroads-tren-tipo-1",
+        15.0,
+        "«15 m radius, 5 to 15 km/h»",
+    ),
+    ("au-austroads-tritren", 15.0, "«15 m radius, 5 to 15 km/h»"),
+    // New Zealand's RTS 18 (2007), sheets 1, 6, 10 and 14 of its tracking
+    // curves: the smallest radius of each vehicle's sheets, traced by the
+    // outer front corner of its body (`BODY_ONLY`).
+    ("nz-rts18-camion-mediano", 10.0, "«10m radius»"),
+    ("nz-rts18-camion-grande", 12.5, "«12.5m radius»"),
+    ("nz-rts18-semirremolque", 12.5, "«12.5m radius»"),
+    ("nz-rts18-bus-turismo", 12.5, "«12.5m radius»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -902,7 +961,7 @@ const CLEARANCE: [(&str, f64, &str); 29] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 9] = [
+const BODY_ONLY: [&str; 13] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -916,6 +975,15 @@ const BODY_ONLY: [&str; 9] = [
     // body by a declared exception for the two Wrightbus buses.
     "ficha-bus-wrightbus-streetdeck-106",
     "ficha-bus-wrightbus-new-routemaster",
+    // The design vehicles of New Zealand's RTS 18 (2007): each sheet says its
+    // envelope is the extremity of the body, not the path of any wheel, and
+    // its outer arc is drawn by the outer front corner of a plan with square
+    // corners, the design vehicle's own (ρ = 0, no rounded front to allow
+    // for).
+    "nz-rts18-camion-mediano",
+    "nz-rts18-camion-grande",
+    "nz-rts18-semirremolque",
+    "nz-rts18-bus-turismo",
 ];
 
 /// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,

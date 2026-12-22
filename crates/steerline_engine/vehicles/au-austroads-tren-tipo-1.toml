@@ -1,0 +1,122 @@
+# Tren de carretera tipo I 36,20 m (Austroads): el «A-double (Type I road
+# train) (36.2 m)» de la Design Vehicles and Turning Path Templates Guide de
+# Austroads (AP-G34-23, 2023), Figure 2.11: tracto con tándem motriz, un
+# semirremolque con eje triple, un dolly de tándem con su lanza y un segundo
+# semirremolque con eje triple, todos de ruedas gemelas; 36,2 m es un largo
+# típico, y el máximo permitido es 36,5 m (Appendix A, nota 1). Gira con su
+# única plantilla menor, de 15 m de radio en la rueda delantera exterior: su
+# tracto gira así en unos 30 m de diámetro en el borde exterior del
+# neumático, más que los 25 m de la ADR 43/04, y como vehículo de diseño
+# queda fuera de esa prueba. Articulación máxima, los 70° de los parámetros
+# de los programas de la guía. El fin del tracto y del dolly, las vías y los
+# neumáticos se leen en la figura; el alto es el de los semirremolques de
+# carga general de Freighter, también en el tracto, y el del dolly, el de su
+# quinta rueda.
+id = "au-austroads-tren-tipo-1"
+name = "Tren de carretera tipo I 36,20 m (Austroads)"
+class = "A-double (Type I road train) (36.2 m)"
+# atan(5.50 / (sqrt(15² - 5.50²) - 1.25)) = 23.407°
+max_steer = 0.408535109680
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "semirremolque"
+
+[[units]]
+length = 8.310
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La AP-G34-23 no da el alto de sus vehículos: sus figuras son plantas, sin vista lateral. Se toma el alto del conjunto, el de sus semirremolques, que siguen la regla del mantenedor (2026-12-21) con los semirremolques de carga general de Freighter: 4300 mm, 4,300 m, también el máximo legal de un vehículo de motor en Australia (ADR 43/04, cl. 6.1.3.1). Se aplica también al tracto, como en los demás tractos de la biblioteca: la cabina de un tracto, con su deflector de techo, llega a 3,5 a 4,1 m, y una cota menor podría quedar bajo la real; el modelo 3D dibuja la cabina dentro de ese alto. Es un alto tomado de otros vehículos, de referencia." }
+front_overhang = 1.600
+rear_overhang = 1.210
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.300
+
+[units.steer_axle]
+position = 1.600
+track = 2.220
+tyre_width = 0.28
+
+[units.rear_axle]
+position = 7.100
+track = 1.880
+# Ruedas gemelas: el par que dibuja la figura, a ras del costado (ver su
+# fuente).
+tyre_width = 0.62
+
+[[units]]
+length = 13.600
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Los semirremolques de carga general de Freighter, de cortinas, frigorífico y furgón, para semirremolques solos, B-doubles y trenes de carretera, dan 4300 mm de alto total, 4,300 m, el máximo legal de un remolque en Australia (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otros vehículos, de referencia, aplicado a la caja del primer semirremolque." }
+front_overhang = 1.400
+rear_overhang = 2.700
+corner_chamfer = 0.0
+towed_from_hitch = 9.500
+hitch_from_rear_axle = 2.600
+
+[units.rear_axle]
+position = 10.900
+track = 1.880
+tyre_width = 0.62
+
+[[units]]
+length = 6.210
+width = 2.500
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la guía no da la altura del dolly, que su figura dibuja en planta, y el alto de 4,3 m que toman las cajas, el de los semirremolques de carga general de Freighter, no es la altura de un dolly, que lleva solo su quinta rueda. Se toma la del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de la quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; el piso del segundo semirremolque se apoya sobre ella, y su caja llega a los 4,3 m." }
+front_overhang = 0.000
+rear_overhang = 1.210
+corner_chamfer = 0.0
+towed_from_hitch = 5.000
+hitch_from_rear_axle = 0.0
+
+[units.rear_axle]
+position = 5.000
+track = 1.880
+tyre_width = 0.62
+
+[[units]]
+length = 13.700
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Freighter · fichas en línea del Freighter T-Liner, del Maxi-CUBE Reefer y del Maxi-CUBE Dry Freight Van (consultadas el 21-12-2026)", locator = "«Key Specifications (Nominal)»: «Overall height» 4300 mm en las tres; el T-Liner, de cortinas, con «Length: 7,450mm (lead) / 13,640mm (tag)», y los dos Maxi-CUBE, frigorífico y furgón, «Available in Lead, Tag, B-Double and Road Train combinations»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La guía no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. Los semirremolques de carga general de Freighter, de cortinas, frigorífico y furgón, para semirremolques solos, B-doubles y trenes de carretera, dan 4300 mm de alto total, 4,300 m, el máximo legal de un remolque en Australia (ADR 43/04, cl. 6.2.4.1). Es un alto tomado de otros vehículos, de referencia, aplicado a la caja del segundo semirremolque." }
+front_overhang = 1.400
+rear_overhang = 2.800
+corner_chamfer = 0.0
+towed_from_hitch = 9.500
+
+[units.rear_axle]
+position = 10.900
+track = 1.880
+tyre_width = 0.62
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Figure 2.11 «A-double (Type I) (36.2 m)», p. 6: planta acotada, de adelante hacia atrás, con «1600» del frente al eje delantero, «5500» del eje delantero al centro del tándem del tracto, «300» de la quinta rueda, por delante de ese centro, «1400» del primer pivote al frente del primer semirremolque, «9500» del primer pivote al centro de su eje triple, «2700» de ese centro a su cola, «2600» de ese centro al enganche del dolly, «5000» del enganche al centro del tándem del dolly, «1400» del segundo pivote al frente del segundo semirremolque, «9500» del segundo pivote al centro de su eje triple, «2800» de ese centro a la cola, «1300» entre los ejes de cada grupo, «36200» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3; Appendix A, p. 21, nota 1: el máximo permitido de un A-double es 36,5 m, y 36,2 m refleja medidas típicas; Austroads, Guide to Road Design Part 3: Geometric Design (AGRD03-26, ed. 4.0, junio de 2026), Table C19.1 «Austroads design vehicle wheelbases and front overhangs», p. 383, columna «A-double (Type I) (36.2 m)»: 1,6, 5,5, −0,3, 9,5, −2,6, 5 y 9,5"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cada grupo de ejes se trata con un eje equivalente en su centro, al que la figura acota las distancias; la tabla de batallas de la AGRD Part 3 (p. 383) da las mismas. La figura no acota el fin del tracto ni el del dolly, ni dónde va la quinta rueda del dolly: se midieron en ella, que es vectorial, con la cota de 36,20 m como escala. (1) Tracto: voladizo delantero 1,60 m y 5,50 m al centro del tándem; la quinta rueda, 0,30 m por delante de ese centro (desplazamiento −0,30 m). Su cabina, de todo el ancho, llega a 4,20 m del frente, y detrás sigue un bastidor de 0,94 m de ancho que termina, con la cola de sus neumáticos traseros, 1,209 m detrás del centro del tándem: voladizo trasero 1,21 m, redondeado hacia arriba, y largo 1,60 + 5,50 + 1,21 = 8,31 m, todo del ancho de la cabina (lado seguro). (2) Primer semirremolque: frente 1,40 m por delante del pivote, 9,50 m de él al centro de su eje triple y cola de 2,70 m desde ese centro; largo 1,40 + 9,50 + 2,70 = 13,60 m. El enganche del dolly va 2,60 m detrás de ese centro, 0,10 m dentro de la cola. (3) Dolly: el ojo de su lanza en el enganche y el centro de su tándem 5,00 m detrás, con la quinta rueda, el segundo pivote, en ese centro, donde se encuentran las cotas de 1,40, 5,00 y 9,50 m (desplazamiento 0). La figura lo dibuja como su tándem y una lanza en A del ojo a su primer eje; sus neumáticos traseros terminan 1,209 m detrás del centro del tándem: cola de 1,21 m, redondeada hacia arriba, y largo 5,00 + 1,21 = 6,21 m, todo del ancho de las ruedas, con la lanza dentro (lado seguro). (4) Segundo semirremolque: frente 1,40 m por delante del segundo pivote, 9,50 m de él al centro de su eje triple y cola de 2,80 m desde ese centro; largo 1,40 + 9,50 + 2,80 = 13,70 m. Una unidad arrastrada mide su voladizo delantero desde el enganche. Cierre: 1,60 + 5,50 − 0,30 + 9,50 + 2,60 + 5,00 + 9,50 + 2,80 = 36,20 m."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Figure 2.11 «A-double (Type I) (36.2 m)», p. 6: «2500» de ancho; la figura dibuja los neumáticos, simples delante y gemelos en los demás ejes, los del dolly incluidos, a ras del costado, sin acotarlos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 2,50 m del ancho como escala. (1) Eje delantero: neumáticos de 0,279 m con la cara exterior en el costado; vía de centro a centro, 2,221 m. El neumático se redondea hacia arriba al centímetro, 0,28 m, con la cara exterior en el costado (vía + ancho de neumático = ancho): vía = 2,50 − 0,28 = 2,220 m, con el borde exterior de la rueda a 1,25 m del centro del eje, donde lo dibuja la figura. (2) Tándem, ejes triples y dolly: dos neumáticos de 0,279 m por lado con un hueco de unos 0,056 m; el par mide 0,615 m, con la cara exterior en el costado y los centros de los pares a 1,885 m. Steerline representa cada par por una sola huella: 0,615 m, redondeado hacia arriba al centímetro, 0,62 m, con la cara exterior en el costado: vía = 2,50 − 0,62 = 1,880 m. Así las trazas de las ruedas traseras quedan iguales o por dentro de las que da la figura."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Appendix A «List of Turning Templates Available», p. 20, «A-double (Type I road train) (36.2 m)»: «15 m radius, 5 to 15 km/h», 20 m y 30 m, sin plantilla de 12,5 m; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11: el radio mínimo absoluto, que la guía fija en 12,5 m, el círculo de la ADR 43/04, solo para el camión o bus rígido y el tracto con semirremolque de 19 m, y en el que el conductor no necesita detenerse y «reach full wheel lock on-the-spot» antes de girar; nota 1: ese radio admite giros con distintos ángulos de dirección"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas, salvo los de Japón y Corea, que se leen en el centro de la huella, los de España y China, en el centro del eje director, y los de Nueva Zelanda, en la carrocería, y como mide la ADR 43/04 el círculo de giro, y el ángulo sale de la plantilla menor del vehículo, la de 15 m, la única que la guía le da bajo 20 m: R = 15 m, con L = 5,50 m, la distancia entre ejes del tracto, al centro de su tándem. Con el borde exterior de la rueda delantera exterior a d = 1,25 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(5,50 / (13,9553 − 1,25)) = 23,407°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 13,845 m. Así el tracto gira en unos 30 m de diámetro, medidos en el borde exterior del neumático: más que los 25 m que la ADR 43/04 exige a todo vehículo. Es el ángulo menor que publica la guía, del lado seguro (decisión del mantenedor, 2026-12-21), y no describe al tracto solo: como vehículo de diseño, el tren queda fuera de la prueba de esa ADR. Con 12,5 m, el radio mínimo absoluto que la guía fija al camión rígido y al tracto con semirremolque de 19 m, saldrían 28,87°; la guía no lo da para este vehículo. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 23,18°."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "3.5 «Software Parameters», p. 14: donde haya articulación, el ángulo máximo de articulación de los programas de trayectorias se fija en 70°, el ángulo en el pivote entre el vehículo y la espina del remolque"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "Tope de la articulación que la guía fija para los programas de trayectorias, 70°: 1,221730 rad, redondeado hacia abajo, en las tres articulaciones."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Figure 2.11 «A-double (Type I) (36.2 m)», p. 6: la cabina del tracto y los semirremolques, rectángulos de todo el ancho; el dolly, su tándem y una lanza en A"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "La figura dibuja la cabina y los semirremolques como rectángulos: esquinas vivas (chaflán 0), la forma más ancha; el dolly, como el rectángulo de sus ruedas, con la lanza dentro."

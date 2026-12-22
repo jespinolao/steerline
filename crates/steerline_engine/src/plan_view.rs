@@ -22,6 +22,18 @@ type Point = (f64, f64);
 /// su modelo 3D (`pesado::Part::Lanza`).
 pub(crate) const DRAWBAR_SPREAD: f64 = 0.23;
 
+/// Semiancho (m) del acoplador de la lanza de un remolque, en planta y en su
+/// modelo 3D (`pesado::Part::Lanza`).
+pub(crate) const DRAWBAR_COUPLER: f64 = 0.06;
+
+/// Largo (m) del acoplador de una lanza que va `reach` m del enganche al
+/// frente de la caja de su remolque, en planta y en su modelo 3D: 0,30 m,
+/// como el de un remolque liviano; en una lanza de menos de 0,75 m, el 40 %
+/// de ella, para que tras él quede a la vista el resto.
+pub(crate) fn drawbar_coupler(reach: f64) -> f64 {
+    (reach * 0.4).min(0.30)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Role {
     Body,

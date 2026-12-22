@@ -11,9 +11,11 @@
 //! - si no lo publica, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
-//!   camiones, buses y carros de bomberos. Los vehículos de diseño de las
-//!   normas (AASHTO, REDEVU, DG-2018, 3.1-IC, 道路構造令, 도로구조규칙, JTG D20,
-//!   el manual de la SCT y el IPR 740 del DNIT) toman el de la norma.
+//!   camiones, dobles semirremolques, buses y carros de bomberos. Los
+//!   vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
+//!   道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740 del DNIT,
+//!   la AP-G34-23 de Austroads y la RTS 18 neozelandesa) toman el de la
+//!   norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
@@ -63,7 +65,7 @@ const CAR: LockToLock = LockToLock {
     seconds: 4.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 4,00 s en los autos de los percentiles 50, 85 y 95, también con remolque, con bote o con casa rodante. Largos del índice de láminas del 08-08-2021, con los mismos tiempos: 4,580, 4,888 y 5,060 m (VT0010, VT0011 y VT0015)",
+    locator: "tiempo de tope a tope de cada lámina: 4,00 s en los autos de los percentiles 50, 85 y 95, también con remolque, con bote o con casa rodante. Largos de las láminas: 4,580, 4,888 y 5,060 m (VT0200, VT0100 y VT0201, pp. 9, 2 y 10 del PDF)",
 };
 
 /// Furgones solos, hasta el furgón de reparto.
@@ -71,7 +73,7 @@ const VAN: LockToLock = LockToLock {
     seconds: 4.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 4,00 s en el furgón de reparto. Largo del índice de láminas del 08-08-2021, con el mismo tiempo: 6,363 m (VT0016)",
+    locator: "tiempo de tope a tope de cada lámina: 4,00 s en el furgón de reparto. Largo de su lámina: 6,363 m (VT0101, p. 3 del PDF)",
 };
 
 /// Camiones rígidos, de 8,3 a 12,6 m.
@@ -79,7 +81,7 @@ const TRUCK: LockToLock = LockToLock {
     seconds: 6.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones rígidos. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 8,300 m (VT0050) a 12,600 m (VT0052)",
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones rígidos. Largos de las láminas: de 8,300 m (VT0102, p. 4 del PDF) a 12,600 m (VT0104, p. 6 del PDF)",
 };
 
 /// Camiones rígidos con remolque, de 22,236 a 23,15 m.
@@ -87,7 +89,7 @@ const TRUCK_AND_TRAILER: LockToLock = LockToLock {
     seconds: 6.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones con remolque. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 22,236 m (VT0061) a 23,150 m (VT0063, portaautos), con VT0062 (23,046 m) y VT0070 (22,350 m) entre ellas",
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones con remolque. Largos de las láminas: de 22,236 m (VT0412, p. 37 del PDF) a 23,150 m (VT0411, portaautos, p. 36 del PDF), con VT0205 (23,046 m, p. 14 del PDF) entre ellas",
 };
 
 /// Tractos con semirremolque, de 17,9 a 19,38 m.
@@ -95,7 +97,15 @@ const SEMI_TRAILER: LockToLock = LockToLock {
     seconds: 6.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones con semirremolque. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 17,900 m (VT0053) a 19,380 m (VT0060), con VT0071 (17,930 m) entre ellas",
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los camiones con semirremolque. Largos de las láminas: de 17,900 m (VT0204, p. 13 del PDF) a 19,380 m (VT0105, p. 7 del PDF), con VT0413 (17,930 m, p. 38 del PDF) entre ellas",
+};
+
+/// Dobles semirremolques, hasta 22,35 m.
+const DOUBLE_SEMI_TRAILER: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: AUCKLAND,
+    locator: "tiempo de tope a tope de su lámina: 6,00 s en el doble semirremolque, un tracto con un semirremolque, un antetren y un segundo semirremolque. Largo de su lámina: 22,350 m (VT0414, p. 39 del PDF), la única lámina de un doble semirremolque",
 };
 
 /// Buses rígidos, de 11,3 a 14,5 m.
@@ -103,7 +113,7 @@ const BUS: LockToLock = LockToLock {
     seconds: 6.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los buses rígidos (también eléctricos, de dos pisos y con eje trasero direccional). Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 11,300 m (VT0102) a 14,500 m (VT0109)",
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los buses rígidos (también eléctricos, de dos pisos y con eje trasero direccional). Largos de las láminas: de 11,300 m (VT0306, p. 21 del PDF) a 14,500 m (VT0303, p. 18 del PDF)",
 };
 
 /// Buses articulados, hasta 19 m.
@@ -111,7 +121,7 @@ const ARTICULATED_BUS: LockToLock = LockToLock {
     seconds: 6.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 6,00 s en el bus articulado. Largo del índice de láminas del 08-08-2021, con el mismo tiempo: 19,000 m (VT0110), la única lámina de un bus articulado",
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en el bus articulado. Largo de su lámina: 19,000 m (VT0302, p. 17 del PDF), la única lámina de un bus articulado",
 };
 
 /// Carros de bomberos de 9,05 a 10,7 m.
@@ -119,7 +129,7 @@ const FIRE: LockToLock = LockToLock {
     seconds: 6.0,
     basis: Basis::Class,
     document: AUCKLAND,
-    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los carros de bomberos. Largos del índice de láminas del 08-08-2021, con el mismo tiempo: de 9,050 m (VT0032) a 10,700 m (VT0031)",
+    locator: "tiempo de tope a tope de cada lámina: 6,00 s en los carros de bomberos. Largos de las láminas: de 9,050 m (VT0407, p. 32 del PDF) a 10,700 m (VT0409, p. 34 del PDF)",
 };
 
 /// El camión articulado Caterpillar 745, de su ficha.
@@ -134,7 +144,7 @@ const CAT_745: LockToLock = LockToLock {
 /// la Cat 745, con el de su fabricante, y los de diseño de las normas, con
 /// el de la norma (su clase, como «automóvil» o «semirremolque», podría
 /// darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 60] = [
+const BY_ID: [(&str, LockToLock); 76] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
     ("aashto-mh", STANDARD),
@@ -195,6 +205,22 @@ const BY_ID: [(&str, LockToLock); 60] = [
     ("br-dnit-cg", STANDARD),
     ("br-dnit-bt9", STANDARD),
     ("br-dnit-btl", STANDARD),
+    ("au-austroads-automovil", STANDARD),
+    ("au-austroads-automovil-remolque", STANDARD),
+    ("au-austroads-vehiculo-servicio", STANDARD),
+    ("au-austroads-camion-bus-rigido", STANDARD),
+    ("au-austroads-bus-rigido-largo", STANDARD),
+    ("au-austroads-bus-articulado", STANDARD),
+    ("au-austroads-semirremolque", STANDARD),
+    ("au-austroads-semirremolque-largo", STANDARD),
+    ("au-austroads-bitren-25", STANDARD),
+    ("au-austroads-bitren-26", STANDARD),
+    ("au-austroads-tren-tipo-1", STANDARD),
+    ("au-austroads-tritren", STANDARD),
+    ("nz-rts18-camion-mediano", STANDARD),
+    ("nz-rts18-camion-grande", STANDARD),
+    ("nz-rts18-semirremolque", STANDARD),
+    ("nz-rts18-bus-turismo", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de
@@ -212,7 +238,7 @@ struct Sheets {
 const CARS: &[&str] = &["Automóvil", "Sedán", "SUV", "Pickup"];
 const VANS: &[&str] = &["Furgón", "Ambulancia"];
 const TRUCKS: &[&str] = &["Camión", "camión de 2 ejes", "camión de 3 ejes"];
-/// Las láminas no traen un doble semirremolque.
+/// Tractos con un semirremolque: el doble semirremolque es otro tipo.
 const TRACTORS: &[&str] = &[
     "Tractocamión",
     "Tracto con cama baja",
@@ -220,6 +246,9 @@ const TRACTORS: &[&str] = &[
     "T2S1",
     "T3S3",
 ];
+/// El doble semirremolque, la clase del WB-20D de AASHTO: un tracto con un
+/// semirremolque, un antetren y un segundo semirremolque, como su lámina.
+const DOUBLES: &[&str] = &["doble semirremolque"];
 const BUSES: &[&str] = &[
     "Bus",
     "Bus articulado",
@@ -238,10 +267,10 @@ const FIRE_TRUCKS: &[&str] = &["Carro escala telescópica", "Carro bomba foresta
 /// láminas, cada uno con los largos de sus propias láminas: ninguno toma los
 /// de otro. Un auto, hasta el del percentil 95 (las láminas son los
 /// percentiles 50, 85 y 95 de los autos). Un tipo de una sola lámina, el
-/// furgón de reparto o el bus articulado, hasta el largo de esa lámina. Los
-/// demás, de su lámina más corta a la más larga. Las láminas no traen un
-/// tracto solo.
-const TYPES: [Sheets; 8] = [
+/// furgón de reparto, el doble semirremolque o el bus articulado, hasta el
+/// largo de esa lámina. Los demás, de su lámina más corta a la más larga.
+/// Las láminas no traen un tracto solo.
+const TYPES: [Sheets; 9] = [
     Sheets {
         classes: CARS,
         towing: false,
@@ -276,6 +305,13 @@ const TYPES: [Sheets; 8] = [
         shortest: 17.900,
         longest: 19.380,
         time: SEMI_TRAILER,
+    },
+    Sheets {
+        classes: DOUBLES,
+        towing: true,
+        shortest: 0.0,
+        longest: 22.350,
+        time: DOUBLE_SEMI_TRAILER,
     },
     Sheets {
         classes: BUSES,

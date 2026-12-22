@@ -1,0 +1,18 @@
+# Tracto con semirremolque largo 25,00 m (Austroads): ficha de forma del
+# modelo 3D. Vehículo de diseño: la tractora de cabina avanzada y el
+# semirremolque furgón del vehículo articulado de la Norma 3.1-IC (los del
+# WB-20D de AASHTO), a las medidas de cada unidad de su archivo: tracto de
+# 2,50 m con tándem y semirremolque de 3,00 m con eje triple. Las patas de
+# apoyo quedan 4,61 m detrás del pivote, fuera del alcance de la cola del
+# tracto al girar (2,04 m). Cambian los colores.
+base = "es31ic-vehiculo-articulado"
+vehicles = ["au-austroads-semirremolque-largo"]
+style = "tracto"
+
+[colors]
+paint = [188, 204, 222]
+paint_note = "color de catálogo: azul acero claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [224, 220, 210]
+cargo_note = "semirremolque arena muy claro (vehículo de diseño, sin catálogo)"

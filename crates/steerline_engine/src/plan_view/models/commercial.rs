@@ -1,6 +1,7 @@
 //! Plantas de pickups, furgones, tolvas, buses y conjuntos de carga.
 
 use super::{passenger, Role, Sketch};
+use crate::plan_view::{drawbar_coupler, DRAWBAR_COUPLER, DRAWBAR_SPREAD};
 use crate::Unit;
 
 type Point = (f64, f64);
@@ -1655,6 +1656,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "dg2018-b4-1"
             | "br-dnit-o"
             | "br-dnit-or"
+            | "nz-rts18-bus-turismo"
     );
     let nose = if is_rosa {
         0.74
@@ -1876,6 +1878,65 @@ pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0);
 }
 
+/// Frente de la caja de la casa rodante del automóvil con remolque de
+/// Austroads, en fracciones del largo del remolque desde su frente, que es
+/// su enganche: donde llega la lanza de su ficha 3D
+/// (`models3d/au-austroads-automovil-remolque.toml`, la pieza `lanza`, con
+/// su `x` y su `body`). Si cambia allí, cambia aquí (una prueba las
+/// compara).
+const CARAVAN_BODY: f64 = 0.10;
+
+/// Ancho (m) de los perfiles de la lanza de la casa rodante: el de la pieza
+/// `lanza` de su ficha 3D, que no lo da (`pesado::Part::Lanza`).
+const CARAVAN_DRAWBAR_WEB: f64 = 0.08;
+
+/// Casa rodante del automóvil con remolque de Austroads, como en su modelo
+/// 3D: la caja, de esquinas delanteras redondeadas, desde `CARAVAN_BODY`
+/// hasta la cola, con el borde de su techo; y la lanza en A, con su
+/// enganche en el frente del remolque: el contorno va del frente del
+/// acoplador al arranque de sus perfiles, en la mitad de él, y por sus
+/// cantos exteriores hasta el frente de la caja, donde la V llega a su
+/// semiancho (`DRAWBAR_SPREAD`); cada punto de ese contorno es un vértice
+/// del modelo. Dentro, el acoplador y el canto interior de los perfiles. La
+/// planta de cálculo sigue siendo el rectángulo de la guía, del enganche a
+/// la cola.
+pub(super) fn caravan(sketch: &mut Sketch<'_>) {
+    let from = CARAVAN_BODY;
+    sketch.shell(
+        &[(from, 0.86), (from + 0.03, 1.0), (0.985, 1.0), (1.0, 0.96)],
+        Role::Body,
+    );
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let reach = from * l;
+    let spread = DRAWBAR_SPREAD * sketch.unit.width;
+    let coupler = drawbar_coupler(reach);
+    let start = coupler * 0.5;
+    let outer = |x: f64| spread * x / reach;
+    let flank = [
+        (0.0, DRAWBAR_COUPLER),
+        (start, outer(start)),
+        (reach, outer(reach)),
+    ];
+    sketch.shape(
+        flank
+            .iter()
+            .copied()
+            .chain(flank.iter().rev().map(|&(x, y)| (x, -y)))
+            .map(|(x, y)| (x / l, y / half)),
+        true,
+        Role::Body,
+    );
+    sketch.rect(
+        0.0,
+        coupler / l,
+        -DRAWBAR_COUPLER / half,
+        DRAWBAR_COUPLER / half,
+    );
+    let inner = |x: f64| (outer(x) - CARAVAN_DRAWBAR_WEB) / half;
+    sketch.pair(&[(coupler / l, inner(coupler)), (from, inner(reach))]);
+    sketch.rect(from + 0.026, 0.976, -0.87, 0.87);
+}
+
 /// Primer semirremolque de un tren doble B: la caja hasta `to` metros del
 /// frente, como la de `roof_box`, y detrás el bastidor que lleva la quinta
 /// rueda del segundo, como el de un tracto (`tractor_with_cab`).
@@ -1999,6 +2060,7 @@ fn roof_box(sketch: &mut Sketch<'_>, from: f64) {
 mod tests {
     use super::{
         BOAT_COCKPIT, BOAT_MOTOR, BOAT_WINDSHIELD_RAKE, BOAT_WINDSHIELD_U, BOAT_WINDSHIELD_X,
+        CARAVAN_BODY,
     };
     use crate::{
         library::builtin,
@@ -2193,5 +2255,51 @@ mod tests {
                 .collect();
             assert_eq!(motors, [BOAT_MOTOR], "{id}: motor");
         }
+    }
+
+    /// La casa rodante de la planta (`caravan`) copia su ficha 3D, leída
+    /// como la lee el modelo: la lanza de su remolque llega al frente de la
+    /// caja, donde empieza la caja de la planta (`CARAVAN_BODY`), y su
+    /// casco sigue esa caja (el primer contorno). La planta empieza en el
+    /// enganche, con el acoplador.
+    #[test]
+    fn the_caravan_plan_copies_its_3d_sheet() {
+        let id = "au-austroads-automovil-remolque";
+        let heavy = spec::for_vehicle(id)
+            .and_then(|s| s.heavy.as_ref())
+            .unwrap_or_else(|| panic!("{id}: sin ficha de forma pesada"));
+        let drawbars: Vec<_> = heavy
+            .parts
+            .iter()
+            .filter(|p| p.unit() == 1)
+            .filter_map(|p| match p {
+                Part::Lanza { x, body, .. } => Some((*x, *body)),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(drawbars, [(CARAVAN_BODY, Some(CARAVAN_BODY))]);
+        assert!(heavy
+            .shells
+            .iter()
+            .filter(|s| s.unit == 1)
+            .any(|s| s.outline == Some(0)));
+        let paths = unit_paths(id, 1);
+        let body: Vec<_> = paths
+            .iter()
+            .filter(|p| p.role == Role::Body)
+            .map(bounds)
+            .collect();
+        assert_eq!(body.len(), 2);
+        let length = 12.2;
+        assert!(
+            (body[0][0] - CARAVAN_BODY * length).abs() < 1e-9,
+            "{body:?}"
+        );
+        assert!((body[0][1] - length).abs() < 1e-9, "{body:?}");
+        assert!(body[1][0].abs() < 1e-9, "{body:?}");
+        assert!(
+            (body[1][1] - CARAVAN_BODY * length).abs() < 1e-9,
+            "{body:?}"
+        );
     }
 }

@@ -11,7 +11,7 @@ use std::collections::HashMap;
 use codec::xdata::{ExtendedDataRecord, XDataValue};
 use codec::Handle;
 use ocs_plugin_api::dialog::{DialogActionResponse, DialogDef, DialogEvent, DialogResponse};
-use ocs_plugin_api::host::{CommandStep, InteractiveCommand, PreviewWire};
+use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef, PreviewWire};
 use steerline_engine::free::{FreeSteer, Steering, NOT_REACHABLE};
 use steerline_engine::model_3d::VehicleModel;
 use steerline_engine::path::{length, Click, Solved};
@@ -1031,6 +1031,10 @@ impl InteractiveCommand for EditNodes {
         CommandStep::NeedPoint
     }
 
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
+    }
+
     fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {
         let Some(t) = &self.picked else {
             return Vec::new();
@@ -1054,10 +1058,9 @@ enum Waiting {
 /// el registro queda una copia completa de sus medidas), por los mismos
 /// clics, que se resuelven de nuevo con el largo y el radio mínimo del
 /// vehículo nuevo. Sin `id` (el botón «Cambiar vehículo»), el vehículo se
-/// elige primero en la biblioteca: OCS abre el cuadro de un comando de
-/// complemento al empezarlo, no tras elegir una entidad. Después se rehace
-/// la trayectoria que estaba seleccionada al empezar o, si no había una sola,
-/// la que se elija.
+/// elige primero en la biblioteca, el cuadro con que empieza el comando.
+/// Después se rehace la trayectoria que estaba seleccionada al empezar o, si
+/// no había una sola, la que se elija.
 pub struct ChangeVehicle {
     waiting: Waiting,
     /// La trayectoria seleccionada en OCS al empezar el comando.
@@ -1306,6 +1309,10 @@ impl InteractiveCommand for ChangeVehicle {
         };
         self.redo(t)
     }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
+    }
 }
 
 /// Error de que la trayectoria elegida no tiene remolque.
@@ -1390,6 +1397,10 @@ impl InteractiveCommand for Uncouple {
             Err(why) => self.note = Some(why),
         }
         CommandStep::NeedPoint
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 
     fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {
@@ -1507,6 +1518,10 @@ impl InteractiveCommand for Couple {
             }
         }
     }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
+    }
 }
 
 fn missing_height() -> String {
@@ -1610,6 +1625,10 @@ impl InteractiveCommand for ToggleModel {
             }
         }
     }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
+    }
 }
 
 /// `STLN DELETE`: quitar la trayectoria elegida, entidades y registro.
@@ -1656,6 +1675,10 @@ impl InteractiveCommand for Delete {
                 CommandStep::NeedPoint
             }
         }
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 }
 
@@ -1713,6 +1736,10 @@ impl InteractiveCommand for RemoveLast {
             return CommandStep::NeedPoint;
         }
         self.ticket.post(Change::RemoveLast(before))
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 }
 
@@ -1782,6 +1809,10 @@ impl InteractiveCommand for PlaceStamp {
             }
         }
         CommandStep::NeedPoint
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 }
 

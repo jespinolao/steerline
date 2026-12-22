@@ -1,0 +1,19 @@
+# Bus articulado 19,00 m (Austroads): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del bus articulado urbano de piso bajo de
+# REDEVU, en dos unidades unidas por un fuelle, a las medidas de su archivo:
+# la delantera con su tándem, la trasera con un eje. Cambian los colores:
+# el cuerpo en azul grisáceo suave y el faldón en blanco.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["au-austroads-bus-articulado"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [150, 172, 196]
+paint_note = "color de catálogo: azul grisáceo suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"
+
+# Pasos de rueda de tramos de 0,2 m de arco: con cuatro ejes, tres en la
+# unidad delantera, el modelo queda dentro de los vértices de un bus, como
+# el autobús rígido de 3 ejes de la 3.1-IC.
+[section]
+arch_step = 0.2

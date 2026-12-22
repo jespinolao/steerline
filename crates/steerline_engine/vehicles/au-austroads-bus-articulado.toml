@@ -1,0 +1,88 @@
+# Bus articulado 19,00 m (Austroads): el «Articulated bus (19 m)» de la
+# Design Vehicles and Turning Path Templates Guide de Austroads (AP-G34-23,
+# 2023), Figure 2.6: unidad delantera con eje delantero y tándem de ruedas
+# gemelas, y unidad trasera de un eje, unidas por un fuelle de 1,00 m
+# centrado en la articulación. Mide un metro más que el largo legal de un
+# bus articulado en Australia (18 m, ADR 43/04, cl. 6.1.1.2); la guía no lo
+# comenta. Gira con su plantilla menor, de 12,5 m de radio en la rueda
+# delantera exterior; articulación máxima, los 70° de los parámetros de los
+# programas de la guía. Las vías y los neumáticos se leen en la figura; el
+# alto es el del bus articulado de 19,0 m de Auckland Transport.
+id = "au-austroads-bus-articulado"
+name = "Bus articulado 19,00 m (Austroads)"
+class = "Articulated bus (19 m)"
+# atan(6.20 / (sqrt(12.5² - 6.20²) - 1.25)) = 32.845°
+max_steer = 0.573249194218
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "bus-articulado"
+
+[[units]]
+length = 11.000
+width = 2.500
+height = { metres = 3.31, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0302, aprobada el 14-08-2024)", locator = "lámina VT0302 «AT - 19.0m Articulated Bus», p. 17 del PDF: «Overall Body Height» 3.303m, con «Overall Length» 19.000m, «Overall Width» 2.550m y las cotas «2.6m», «5.5m», «1.4m», «11.5m», «5m» y «2.5m»; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "La AP-G34-23 no da el alto de sus vehículos: sus figuras son plantas, sin vista lateral. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal. No se pudo leer ninguna ficha de fabricante con el alto de un bus articulado vendido en Australia; se toma el del bus articulado de 19,0 m de Auckland Transport, un documento oficial de diseño de la región de Austroads (Australia y Nueva Zelanda), con las cotas de largo de este (2,6 m de voladizo delantero, 5,5 y 1,4 m entre ejes, la articulación a 11,5 m del frente, 5 m de ella al eje trasero y 2,5 m de cola), aunque de 2,55 m de ancho: 3,303 m, redondeado hacia arriba, 3,310 m, en las dos unidades, bajo el máximo legal de un vehículo de motor en Australia, 4,3 m (ADR 43/04, cl. 6.1.3.1). Es un alto tomado de otro documento, de referencia." }
+front_overhang = 2.600
+rear_overhang = 2.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.700
+
+[units.steer_axle]
+position = 2.600
+track = 2.240
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 8.800
+track = 1.940
+# Ruedas gemelas: el par que dibuja la figura, a ras del costado (ver su
+# fuente).
+tyre_width = 0.56
+
+[[units]]
+length = 7.000
+width = 2.500
+height = { metres = 3.31, basis = "reference", document = "Auckland Transport · Transport Design Manual, Vehicle Tracking Envelopes, versión 2 (lámina VT0302, aprobada el 14-08-2024)", locator = "lámina VT0302 «AT - 19.0m Articulated Bus», p. 17 del PDF: «Overall Body Height» 3.303m, con «Overall Length» 19.000m y «Overall Width» 2.550m; la AP-G34-23 no da el alto de sus vehículos (sus figuras, pp. 3 a 6, son plantas)", derived = "El alto del bus articulado de 19,0 m de Auckland Transport, 3,303 m, redondeado hacia arriba, 3,310 m, también en la unidad trasera del bus. Es un alto tomado de otro documento, de referencia." }
+front_overhang = -0.500
+rear_overhang = 2.500
+corner_chamfer = 0.0
+towed_from_hitch = 5.000
+
+[units.rear_axle]
+position = 4.500
+track = 1.940
+tyre_width = 0.56
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Figure 2.6 «Articulated bus (19 m)», p. 4: planta acotada, de adelante hacia atrás, con «2600» del frente al eje delantero, «6200» del eje delantero al centro del tándem, «1400» entre los ejes del tándem, «2700» de ese centro a la articulación, «1000» del fuelle, «5000» de la articulación al eje trasero, «2500» de ese eje a la cola, «19000» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "El tándem de la unidad delantera, de 1,40 m entre ejes, se trata con un eje equivalente en su centro, al que la figura acota la distancia entre ejes y la articulación. La figura no acota dónde terminan las carrocerías; se midió en ella, que es vectorial, con la cota de 19,00 m como escala: el fuelle de 1,00 m está centrado en la articulación, la carrocería delantera termina en su frente, 0,50 m delante de la articulación, y la trasera empieza en su cola, 0,50 m detrás de ella. Los costados de la unidad delantera están dibujados hasta 1,14 m detrás de la articulación, por encima del fuelle y de la unidad trasera: se toman como un solape del dibujo, no como carrocería. (1) Unidad delantera: voladizo delantero 2,60 m, 6,20 m al centro del tándem y voladizo trasero 2,70 − 0,50 = 2,20 m; largo 2,60 + 6,20 + 2,20 = 11,00 m, con la articulación 2,70 m detrás del centro del tándem. (2) Unidad trasera: su voladizo delantero, medido desde la articulación, vale −0,50 m; su eje queda a 5,00 − 0,50 = 4,50 m de su frente y su cola, 2,50 m detrás del eje; largo 4,50 + 2,50 = 7,00 m. Cierre: 11,00 + 1,00 + 7,00 = 19,00 m, y 2,60 + 6,20 + 2,70 + 5,00 + 2,50 = 19,00 m. El fuelle no tiene medida propia en el cálculo: la huella lo cubre con la envolvente de las caras de las dos carrocerías en la articulación."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Figure 2.6 «Articulated bus (19 m)», p. 4: «2500» de ancho; la figura dibuja los neumáticos, simples delante y gemelos en el tándem y en el eje trasero, a ras del costado, sin acotarlos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La guía no da vías ni neumáticos: se leen en la figura, que es vectorial, con la cota de 2,50 m del ancho como escala. (1) Eje delantero: neumáticos de 0,254 m con la cara exterior en el costado; vía de centro a centro, 2,246 m. El neumático se redondea hacia arriba al centímetro, 0,26 m, con la cara exterior en el costado (vía + ancho de neumático = ancho): vía = 2,50 − 0,26 = 2,240 m, con el borde exterior de la rueda a 1,25 m del centro del eje, donde lo dibuja la figura. (2) Tándem y eje trasero: dos neumáticos de 0,254 m por lado con un hueco de unos 0,05 m; el par mide 0,559 m, con la cara exterior en el costado y los centros de los pares a 1,941 m. Steerline representa cada par por una sola huella: 0,559 m, redondeado hacia arriba al centímetro, 0,56 m, con la cara exterior en el costado: vía = 2,50 − 0,56 = 1,940 m. Así las trazas de las ruedas traseras quedan iguales o por dentro de las que da la figura."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Appendix A «List of Turning Templates Available», p. 19, «Articulated bus (19 m)»: «12.5 m radius, 5 km/h», 15 m, 20 m y 30 m; 1 «Introduction», p. 1: las plantillas trazan la envolvente a un radio «measured to the outside front steer wheel»; 4 «Applying Turning Path Templates», p. 15: el radio de cada plantilla se mide a la trayectoria de la rueda delantera exterior; 3.1 «Turning Radius», p. 11: el radio mínimo absoluto, que la guía fija en 12,5 m solo para el camión o bus rígido y el tracto con semirremolque de 19 m, y en el que el conductor no necesita detenerse y «reach full wheel lock on-the-spot» antes de girar; nota 1: ese radio admite giros con distintos ángulos de dirección"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no da un tope de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas, medidos en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21), el radio se lee en el borde exterior del neumático, como en los vehículos de diseño de las otras normas, salvo los de Japón y Corea, que se leen en el centro de la huella, los de España y China, en el centro del eje director, y los de Nueva Zelanda, en la carrocería, y como mide la ADR 43/04 el círculo de giro, que la guía iguala al radio mínimo absoluto de 12,5 m que fija al camión o bus rígido y al tracto con semirremolque de 19 m (p. 11), y el ángulo sale del radio menor de las plantillas del vehículo: R = 12,5 m, con L = 6,20 m, al centro del tándem. Con el borde exterior de la rueda delantera exterior a d = 1,25 m del centro del eje (ver la fuente de las vías), δ = atan(L / (√(R² − L²) − d)) = atan(6,20 / (10,8540 − 1,25)) = 32,845°, redondeado hacia abajo. A giro máximo, ese borde pasa por R (prueba crates/steerline_engine/tests/published_radius.rs) y el centro del eje delantero gira con radio L / sen δ = 11,431 m. El radio de una plantilla no es el giro a tope: la guía dice que en el radio mínimo absoluto el vehículo casi se detiene, pero el conductor no necesita detenerse y llegar al tope de la dirección en el sitio antes de girar (p. 11), y que ese radio admite giros con distintos ángulos de dirección (nota 1), así que el ángulo real del bus puede ser mayor. Leído en el centro de la huella, con la vía delantera del archivo, el ángulo sería 32,50°. Como vehículo de diseño, el bus queda fuera del anillo legal de los buses articulados."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "3.5 «Software Parameters», p. 14: donde haya articulación, el ángulo máximo de articulación de los programas de trayectorias se fija en 70°, el ángulo en el pivote entre el vehículo y la espina del remolque"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "Tope de la articulación que la guía fija para los programas de trayectorias, 70°: 1,221730 rad, redondeado hacia abajo."
+
+[[sources]]
+document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"
+locator = "Figure 2.6 «Articulated bus (19 m)», p. 4: recto, el contorno es un rectángulo continuo de «19000» por «2500»"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "La figura dibuja las carrocerías como rectángulos: esquinas vivas (chaflán 0), la forma más ancha."

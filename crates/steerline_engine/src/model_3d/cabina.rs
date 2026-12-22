@@ -229,5 +229,15 @@ fn fields(r: &pesado::Region, l: f64, half: f64, h: f64, palette: &Palette) -> V
             }
         }
     }
+    // A un solo lado (la puerta de una casa rodante): 1 el izquierdo y −1 el
+    // derecho.
+    let hand = match r.side {
+        pesado::Side::Ambos => 0.0,
+        pesado::Side::Izquierda => 1.0,
+        pesado::Side::Derecha => -1.0,
+    };
+    for f in &mut out {
+        f.hand = hand;
+    }
     out
 }

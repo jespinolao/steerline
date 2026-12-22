@@ -1,0 +1,21 @@
+# Tren de carretera tipo I 36,20 m (Austroads): ficha de forma del modelo
+# 3D. Vehículo de diseño: la forma del semirremolque remolque T3S2S1S2 del
+# DG-2018, a las medidas de cada unidad de su archivo: el tracto de cabina
+# convencional con litera, aquí de 8,31 m, con su tándem; dos semirremolques
+# furgón con eje triple, el primero con el gancho pinzote en su cola, y entre
+# ellos el dolly de tándem, que dibuja su generador propio
+# (`model_3d/logistica_especial.rs`) con los colores de esta ficha. Las patas
+# del primer semirremolque quedan 5,53 m detrás de su pivote, y las del
+# segundo, 3,33 m, fuera del giro de las ruedas del dolly. Cambian los
+# colores.
+base = "dg2018-t3s2s1s2"
+vehicles = ["au-austroads-tren-tipo-1"]
+style = "tracto"
+
+[colors]
+paint = [214, 194, 214]
+paint_note = "color de catálogo: malva claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [222, 222, 214]
+cargo_note = "semirremolques gris cálido muy claro (vehículo de diseño, sin catálogo); el dolly, galvanizado (metal)"

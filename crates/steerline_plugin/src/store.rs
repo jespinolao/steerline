@@ -37,9 +37,11 @@ use steerline_engine::Vehicle;
 /// (`Trajectory::uncoupled_at`), que el formato 19 dejaría caer: dibujaría
 /// enganchada una trayectoria desenganchada; el 21, las tablas del Perú y de
 /// Brasil (`Standard::PeDg2018` y `Standard::BrDner1999`), que el formato 20
-/// no conoce. Un Steerline anterior rechaza un formato más nuevo en vez de
-/// dejar caer esos campos o de tomar el registro por dañado.
-pub const FORMAT_VERSION: u32 = 21;
+/// no conoce; el 22, las dos tablas de Australia, la de Australia Occidental
+/// y la de Austroads (`Standard::AuMrwa2026` y `Standard::AuAustroads2026`),
+/// que el formato 21 no conoce. Un Steerline anterior rechaza un formato más
+/// nuevo en vez de dejar caer esos campos o de tomar el registro por dañado.
+pub const FORMAT_VERSION: u32 = 22;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
 /// si no hay una por unidad de `vehicle` o alguna no es un número.
@@ -945,7 +947,7 @@ mod tests {
             (Click { x: 5.0, y: 3.0 }, free),
             (Click { x: 9.0, y: 3.0 }, table),
         ]);
-        assert_eq!(FORMAT_VERSION, 21);
+        assert_eq!(FORMAT_VERSION, 22);
         let back = decode(&encode(&t)).unwrap();
         assert_eq!(back, t);
         assert_eq!(back.steering, vec![Steering::Arc, free, table]);
@@ -982,7 +984,7 @@ mod tests {
 
     #[test]
     fn format_6_round_trips_a_fixed_arc_and_format_5_opens_unchanged() {
-        assert_eq!(FORMAT_VERSION, 21);
+        assert_eq!(FORMAT_VERSION, 22);
         let old = decode(&[XRecordEntry::string(TEXT_CODE, FORMAT_5_JSON)]).unwrap();
         assert_eq!(old.version, 5);
         assert_eq!(old.clicks.len(), 3);
@@ -1354,6 +1356,44 @@ mod tests {
         }
     }
 
+    /// Las dos tablas de Australia, la de Australia Occidental y la de
+    /// Austroads, llegaron con el formato 22: un registro que guarda una, en
+    /// la simulación o en el perfil, dice 22 o más, que un Steerline del
+    /// formato 21 rechaza como más nuevo, en vez de tomar por dañada la norma
+    /// que no conoce.
+    #[test]
+    fn the_tables_of_australia_are_written_as_format_22() {
+        use steerline_engine::side_friction::Standard;
+        const _: () = assert!(FORMAT_VERSION >= 22);
+        for (standard, id) in [
+            (Standard::AuMrwa2026, "mrwa-2026"),
+            (Standard::AuAustroads2026, "austroads-2026"),
+        ] {
+            let mut t = trajectory("T-35", 2);
+            t.simulation = Some(FreeSteer {
+                speed_kmh: 30.0,
+                standard,
+                ..FreeSteer::default()
+            });
+            t.profile = Some(Profile {
+                settings: steerline_engine::speed::SpeedSettings {
+                    standard,
+                    ..steerline_engine::speed::SpeedSettings::default()
+                },
+                marks_every: 10.0,
+                at: Click { x: 0.0, y: 0.0 },
+            });
+            let value = record_json(&t);
+            assert_eq!(value["version"], u64::from(FORMAT_VERSION));
+            assert_eq!(value["simulation"]["standard"], id);
+            assert_eq!(value["profile"]["settings"]["standard"], id);
+            let back = decode(&encode(&t)).unwrap();
+            assert_eq!(back, t);
+            assert_eq!(back.simulation.unwrap().standard, standard);
+            assert_eq!(back.profile.unwrap().settings.standard, standard);
+        }
+    }
+
     #[test]
     fn the_simulation_options_round_trip_and_old_records_open_with_the_defaults() {
         let mut t = trajectory("T-23", 2);
@@ -1464,7 +1504,7 @@ mod tests {
 
     #[test]
     fn format_7_round_trips_a_geometric_click_and_old_free_clicks_solve_as_before() {
-        assert_eq!(FORMAT_VERSION, 21);
+        assert_eq!(FORMAT_VERSION, 22);
         let mut t = trajectory("T-19", 0);
         let geo = Steering::Geometric { radius: None };
         let fixed = Steering::Geometric { radius: Some(8.0) };
@@ -1527,7 +1567,7 @@ mod tests {
         );
         assert!(matches!(older.steering[1], Steering::Free(f) if f.friction == Some(0.15)));
 
-        assert_eq!(FORMAT_VERSION, 21);
+        assert_eq!(FORMAT_VERSION, 22);
         let mut t = trajectory("T-15", 2);
         t.stamp = Some(Click { x: 3.25, y: -8.5 });
         t.template = Some(Template {
@@ -2093,17 +2133,22 @@ mod tests {
         assert_eq!(t.frame_every, crate::drive::DEFAULT_FRAME_EVERY);
     }
 
-    /// Hallazgo: el escritor de DWG descarta el XDATA de una aplicación que no
-    /// está en la tabla APPID. `HostApi::add_entity` no la registra; sí lo hace
-    /// `HostApi::write_record`. Quien dibuje debe registrar `STEERLINE` (T10).
+    /// Hallazgo: desde OCS 2026.52, el escritor de DWG registra en la tabla
+    /// APPID la aplicación que falta y conserva su XDATA; antes la descartaba.
+    /// `HostApi::add_entity` sigue sin registrarla y `HostApi::write_record` sí,
+    /// así que Steerline registra `STEERLINE` al dibujar (T10) y no depende de
+    /// lo que haga el escritor.
     #[test]
-    fn a_dwg_round_trip_drops_the_xdata_of_an_unregistered_application() {
+    fn a_dwg_round_trip_registers_a_missing_application_and_keeps_its_xdata() {
         let mut doc = Document::new();
         doc.add_entity(tagged_polyline("STEERLINE", "T-10"))
             .unwrap();
+        assert!(!doc.app_ids.contains("STEERLINE"));
 
         let reread = round_trip_dwg(doc);
-        assert_eq!(reread.entities().filter_map(id_of).count(), 0);
+        let ids: Vec<_> = reread.entities().filter_map(id_of).collect();
+        assert_eq!(ids, vec!["T-10".to_string()]);
+        assert!(reread.app_ids.contains("STEERLINE"));
     }
 
     #[test]
@@ -2809,7 +2854,7 @@ mod tests {
     /// seguido) se guardan desde el formato 13 y se leen igual.
     #[test]
     fn format_13_round_trips_the_new_libre_clicks() {
-        assert_eq!(FORMAT_VERSION, 21);
+        assert_eq!(FORMAT_VERSION, 22);
         let mut t = trajectory("T-27", 0);
         t.set_steps(vec![
             (
@@ -3105,7 +3150,7 @@ mod tests {
     #[test]
     fn format_14_round_trips_the_grader_with_its_frame_articulation() {
         use steerline_engine::RearSteering;
-        assert_eq!(FORMAT_VERSION, 21);
+        assert_eq!(FORMAT_VERSION, 22);
         let mut t = trajectory("T-30", 2);
         t.vehicle = grader();
         assert!(matches!(

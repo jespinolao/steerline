@@ -986,6 +986,12 @@ mod tests {
         assert!(toml.contains(&format!("id = \"{}\"", manifest.id)));
         assert!(toml.contains(&format!("version = \"{}\"", manifest.version)));
         assert!(toml.contains(&format!("api_version = {}", ApiVersion::CURRENT.major)));
+        // Con él, un OCS de otro esquema muestra Steerline como incompatible y
+        // no lo ofrece, en vez de instalarlo y que falle al reiniciar.
+        assert!(toml.contains(&format!(
+            "wire_schema = \"{}\"",
+            ocs_plugin_api::version_info::wire_schema()
+        )));
         assert!(toml.contains(&format!("ribbon_order = {}", manifest.ribbon_order)));
         for prefix in manifest.command_prefixes {
             assert!(toml.contains(&format!("\"{prefix}\"")), "{prefix}");
@@ -1363,14 +1369,14 @@ mod tests {
 
     #[test]
     fn wire_schema_matches_the_supported_host() {
-        // OCS 2026.49 escribe este esquema de transporte y rechaza el
+        // OCS 2026.52 escribe este esquema de transporte y rechaza el
         // complemento si no coincide. Cambia junto con los pines de
-        // ocs_plugin_api y opencaddocument en Cargo.toml y con la revisión
+        // ocs_plugin_api y opencaddocument en Cargo.toml, con la revisión
         // de la biblioteca de dibujo que fija opencaddocument y anota
-        // Cargo.lock.
+        // Cargo.lock, y con wire_schema en plugin.toml.
         assert_eq!(
             ocs_plugin_api::version_info::wire_schema(),
-            "a7aaeb1c3d6954d0"
+            "5a27ddbe4ef52f3a"
         );
     }
 
@@ -2835,6 +2841,73 @@ mod tests {
         );
     }
 
+    /// OCS entrega el clic sobre un objeto civil (un eje, un perfil, una
+    /// superficie, un punto COGO) por `on_object_pick_ref`, que de fábrica
+    /// cancela el comando. Una trayectoria suele ir sobre un eje, así que es
+    /// fácil hacer ese clic: cada comando que pide una trayectoria dice que
+    /// eso no lo es y la vuelve a pedir, como con cualquier otro objeto.
+    #[test]
+    fn a_click_on_a_civil_object_keeps_every_command_asking_for_a_path() {
+        use ocs_plugin_api::dialog::DialogResponse;
+        use ocs_plugin_api::host::{CommandStep, ObjectPickRef};
+        let mut host = empty_host();
+        cambiar_vehiculo::drawn(&mut host.fake, "yutong-e12", cambiar_vehiculo::bend());
+        let mut asked = Vec::new();
+        for (command, _) in commands::help() {
+            let line = match command {
+                "STLN VEHICLE [id]" => "STLN VEHICLE yutong-e9",
+                _ => command.trim_end_matches(" [id]"),
+            };
+            host.started.clear();
+            assert!(Steerline::default().dispatch(&mut host, line), "{line}");
+            let Some(mut started) = host.started.pop() else {
+                continue;
+            };
+            // «Perfil» pide la trayectoria después de su cuadro.
+            if line == "STLN PROFILE" {
+                let def = started.modal_dialog().expect("el cuadro del perfil");
+                started.on_dialog_response(DialogResponse::Submitted(as_shown(&def)));
+            }
+            if !started.needs_object_pick() {
+                continue;
+            }
+            let step = started.on_object_pick_ref(ObjectPickRef {
+                handle: codec::Handle::new(0xFFFF_FFFF),
+                pt: [1.0, 5.0, 0.0],
+                kind: "alignment".into(),
+                element: Some(0),
+            });
+            assert!(matches!(step, CommandStep::NeedPoint), "{line}: {step:?}");
+            assert!(started.needs_object_pick(), "{line}");
+            assert!(
+                started
+                    .prompt()
+                    .starts_with("No es una trayectoria de Steerline."),
+                "{line}: {}",
+                started.prompt()
+            );
+            asked.push(line);
+        }
+        assert_eq!(
+            asked,
+            [
+                "STLN CONTINUE",
+                "STLN BRANCH",
+                "STLN COPY",
+                "STLN EDIT",
+                "STLN REMOVE",
+                "STLN VEHICLE yutong-e9",
+                "STLN UNCOUPLE",
+                "STLN COUPLE",
+                "STLN SHEET",
+                "STLN SIMULATE",
+                "STLN PROFILE",
+                "STLN 3D",
+                "STLN DELETE",
+            ]
+        );
+    }
+
     /// «Cambiar vehículo» (`STLN VEHICLE`, sin id): la biblioteca, y la
     /// trayectoria seleccionada antes del comando, o la que se elija después,
     /// rehecha con el vehículo elegido por los mismos clics.
@@ -2854,7 +2927,7 @@ mod tests {
 
         /// Una trayectoria de `vehicle` que parte del origen hacia +X por
         /// `steps`, dibujada en `doc`.
-        fn drawn(
+        pub(super) fn drawn(
             doc: &mut FakeDoc,
             vehicle: &str,
             steps: Vec<(Click, Steering)>,
@@ -2889,7 +2962,7 @@ mod tests {
         }
 
         /// Un recto y una curva suave, que cualquier bus o camión sigue.
-        fn bend() -> Vec<(Click, Steering)> {
+        pub(super) fn bend() -> Vec<(Click, Steering)> {
             [(40.0, 0.0), (80.0, 12.0)]
                 .into_iter()
                 .map(|(x, y)| (Click { x, y }, Steering::Geometric { radius: None }))

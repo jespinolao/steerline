@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 62] = [
+const BUILTIN_FILES: [(&str, &str); 78] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -409,6 +409,70 @@ const BUILTIN_FILES: [(&str, &str); 62] = [
     (
         "br-dnit-btl.toml",
         include_str!("../vehicles/br-dnit-btl.toml"),
+    ),
+    (
+        "au-austroads-automovil.toml",
+        include_str!("../vehicles/au-austroads-automovil.toml"),
+    ),
+    (
+        "au-austroads-automovil-remolque.toml",
+        include_str!("../vehicles/au-austroads-automovil-remolque.toml"),
+    ),
+    (
+        "au-austroads-vehiculo-servicio.toml",
+        include_str!("../vehicles/au-austroads-vehiculo-servicio.toml"),
+    ),
+    (
+        "au-austroads-camion-bus-rigido.toml",
+        include_str!("../vehicles/au-austroads-camion-bus-rigido.toml"),
+    ),
+    (
+        "au-austroads-bus-rigido-largo.toml",
+        include_str!("../vehicles/au-austroads-bus-rigido-largo.toml"),
+    ),
+    (
+        "au-austroads-bus-articulado.toml",
+        include_str!("../vehicles/au-austroads-bus-articulado.toml"),
+    ),
+    (
+        "au-austroads-semirremolque.toml",
+        include_str!("../vehicles/au-austroads-semirremolque.toml"),
+    ),
+    (
+        "au-austroads-semirremolque-largo.toml",
+        include_str!("../vehicles/au-austroads-semirremolque-largo.toml"),
+    ),
+    (
+        "au-austroads-bitren-25.toml",
+        include_str!("../vehicles/au-austroads-bitren-25.toml"),
+    ),
+    (
+        "au-austroads-bitren-26.toml",
+        include_str!("../vehicles/au-austroads-bitren-26.toml"),
+    ),
+    (
+        "au-austroads-tren-tipo-1.toml",
+        include_str!("../vehicles/au-austroads-tren-tipo-1.toml"),
+    ),
+    (
+        "au-austroads-tritren.toml",
+        include_str!("../vehicles/au-austroads-tritren.toml"),
+    ),
+    (
+        "nz-rts18-camion-mediano.toml",
+        include_str!("../vehicles/nz-rts18-camion-mediano.toml"),
+    ),
+    (
+        "nz-rts18-camion-grande.toml",
+        include_str!("../vehicles/nz-rts18-camion-grande.toml"),
+    ),
+    (
+        "nz-rts18-semirremolque.toml",
+        include_str!("../vehicles/nz-rts18-semirremolque.toml"),
+    ),
+    (
+        "nz-rts18-bus-turismo.toml",
+        include_str!("../vehicles/nz-rts18-bus-turismo.toml"),
     ),
 ];
 

@@ -33,27 +33,28 @@ Es la misma ficha de sus medidas. Ninguna otra ficha de la biblioteca publica el
 
 Auckland Transport, *Transport Design Manual – Vehicle Tracking Envelopes*, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024). Cada lámina trae su tiempo de tope a tope y se traza a 5 km/h, con otra versión a 10 km/h. Es la única fuente oficial que asigna el tiempo por clase.
 
-Los largos de las láminas no se leyeron en la versión 2: se tomaron del índice de láminas del 08-08-2021, un borrador de revisión anterior, con los mismos tiempos: 4,00 s en los autos y el furgón, 6,00 s en los camiones, recolectores, buses y carros de bomberos, y 2,00 s en el scooter de movilidad. Los números de lámina de esta tabla son los de ese índice.
+Los largos y los tiempos se leyeron en la versión 2 (índice VT0000, revisión D del 10-07-2025), en las láminas trazadas a 5 km/h (pp. 2 a 39 del PDF; las de 10 km/h, VT1100 a VT1414, repiten los mismos datos): 4,00 s en los autos y el furgón, 6,00 s en los camiones, recolectores, dobles semirremolques, buses y carros de bomberos, y 2,00 s en el scooter de movilidad y en la bicicleta de carga (VT0106, p. 8 del PDF). Coinciden con los del índice de láminas del 08-08-2021, un borrador de revisión que se usó antes, aunque los números de lámina cambiaron. Los números de lámina de esta tabla son los de la versión 2.
 
-Un vehículo toma el valor de su clase solo si cabe en ella como la definen las láminas: por su tipo (la clase, y si va solo o con remolques, como ellas) y por su largo total recto, entre la lámina más corta y la más larga de ese tipo. Cada tipo usa solo los largos de sus propias láminas, nunca los de otro. Un tipo de una sola lámina, el furgón de reparto o el bus articulado, vale hasta el largo de esa lámina, y los autos, hasta el del percentil 95. Si no cabe, su lista trae solo **Norma** y **Otro**.
+Un vehículo toma el valor de su clase solo si cabe en ella como la definen las láminas: por su tipo (la clase, y si va solo o con remolques, como ellas) y por su largo total recto, entre la lámina más corta y la más larga de ese tipo. Cada tipo usa solo los largos de sus propias láminas, nunca los de otro. Un tipo de una sola lámina, el furgón de reparto, el doble semirremolque o el bus articulado, vale hasta el largo de esa lámina, y los autos, hasta el del percentil 95. Si no cabe, su lista trae solo **Norma** y **Otro**.
 
 | Tipo de las láminas | Clases de la biblioteca | Solo o con remolques | Largo total | Láminas | Tiempo |
 |---|---|---|---|---|---|
-| Autos | Automóvil, Sedán, SUV, Pickup | solo | hasta 5,060 m | VT0010, VT0011 y VT0015: autos de los percentiles 50, 85 y 95, de 4,580, 4,888 y 5,060 m | 4 s |
-| Furgón de reparto | Furgón, Ambulancia | solo | hasta 6,363 m | VT0016 | 4 s |
-| Camiones rígidos | Camión, camión de 2 ejes, camión de 3 ejes | solo | de 8,300 a 12,600 m | VT0050, VT0051 y VT0052, de 8,3, 11,5 y 12,6 m | 6 s |
-| Camiones con remolque | Camión, camión de 2 ejes, camión de 3 ejes | con remolques | de 22,236 a 23,150 m | VT0061, VT0070, VT0062 y VT0063, de 22,236, 22,35, 23,046 y 23,15 m | 6 s |
-| Camiones con semirremolque | Tractocamión, Tracto con cama baja, semirremolque, T2S1, T3S3 | con remolques: las láminas no traen un tracto solo | de 17,900 a 19,380 m | VT0053, VT0071 y VT0060, de 17,9, 17,93 y 19,38 m | 6 s |
-| Buses rígidos | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0102, bus de 11,3 m, a VT0109, interurbano de 14,5 m | 6 s |
-| Bus articulado | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0110 | 6 s |
-| Carros de bomberos | Carro escala telescópica, Carro bomba forestal | solo | de 9,050 a 10,700 m | VT0032, VT0030 y VT0031, de 9,05, 9,25 y 10,7 m | 6 s |
+| Autos | Automóvil, Sedán, SUV, Pickup | solo | hasta 5,060 m | VT0200, VT0100 y VT0201: autos de los percentiles 50, 85 y 95, de 4,580, 4,888 y 5,060 m | 4 s |
+| Furgón de reparto | Furgón, Ambulancia | solo | hasta 6,363 m | VT0101 | 4 s |
+| Camiones rígidos | Camión, camión de 2 ejes, camión de 3 ejes | solo | de 8,300 a 12,600 m | VT0102, VT0410 y VT0104, de 8,3, 11,5 y 12,6 m | 6 s |
+| Camiones con remolque | Camión, camión de 2 ejes, camión de 3 ejes | con remolques | de 22,236 a 23,150 m | VT0412, VT0205 y VT0411, de 22,236, 23,046 y 23,15 m | 6 s |
+| Camiones con semirremolque | Tractocamión, Tracto con cama baja, semirremolque, T2S1, T3S3 | con remolques: las láminas no traen un tracto solo | de 17,900 a 19,380 m | VT0204, VT0413 y VT0105, de 17,9, 17,93 y 19,38 m | 6 s |
+| Doble semirremolque | doble semirremolque | con remolques | hasta 22,350 m | VT0414, la única de un doble semirremolque, de 22,35 m | 6 s |
+| Buses rígidos | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | solo | de 11,300 a 14,500 m | de VT0306, bus de 11,3 m, a VT0303, interurbano de 14,5 m | 6 s |
+| Bus articulado | Bus, Bus articulado, bus interurbano, A, A1, B, B1, B2, B3-1, C | articulado | hasta 19,000 m | VT0302 | 6 s |
+| Carros de bomberos | Carro escala telescópica, Carro bomba forestal | solo | de 9,050 a 10,700 m | VT0407, VT0408 y VT0409, de 9,05, 9,25 y 10,7 m | 6 s |
 
 Con su clase toman el valor estos vehículos de la biblioteca:
 
 - 4 s: los 7 automóviles Toyota, el Camry, los 4 SUV y el IVECO Daily 42S de batalla 3,52 m (6,118 m);
 - 6 s: la hormigonera Arocs 3236 (9,80 m), el recolector Econic 2630 (10,68 m), los buses Yutong E12 (12,17 m), Mercedes-Benz O 500 U (11,787 m), Mercedes-Benz eCitaro (12,135 m), Irizar ie bus 12 m y ie tram 12 m (12,16 m), IVECO Urbanway 12 m GNC (12,09 m), Heuliez GX 337 ELEC (12,05 m), Bluebus 12 m (12,068 m), Alexander Dennis Enviro400 de dos pisos (11,5 m), Menarini Citymood 12 y 12e (12,1 m), Volvo Access Euro 6 (12,5 m), Volvo Procity Euro 6 (11,38 m), Eletra e-Bus Básico Piso Baixo (12,15 m), Eletra e-Bus Básico Piso Alto (12,0 m) y Eletra e-Bus Escolar (11,38 m), los buses articulados Mercedes-Benz eCitaro G (18,125 m), Irizar ie tram 18 m (18,73 m), IVECO Urbanway 18 m GNC (18,00 m), Heuliez GX 437 ELEC (17,96 m), Volvo 7900 Electric Articulated de 18,0 m (17,952 m) y Menarini Citymood 18 (18,05 m) y el carro escala Rosenbauer L32A-XS (10,35 m).
 
-Las láminas no traen un doble semirremolque, así que esa clase no tiene valor; en la biblioteca solo la usa el WB-20D de AASHTO, que toma la norma.
+La versión 2 trae un doble semirremolque, VT0414 (22,35 m, 6,00 s; p. 39 del PDF): un tracto, un semirremolque y, tras un antetren, un segundo semirremolque, que el borrador de 2021 contaba entre los camiones con remolque. Por decisión del mantenedor (2026-12-21), da sus 6 s a la clase del doble semirremolque, hasta su largo, como el furgón de reparto y el bus articulado. En la biblioteca esa clase solo la usa el WB-20D de AASHTO, que sigue tomando la norma por su id; la toma un doble semirremolque del usuario de esa clase, de hasta 22,35 m.
 
 Estos no caben en su clase y no tienen tiempo publicado:
 
@@ -88,7 +89,7 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
-Los **vehículos de diseño de las normas** (los 10 de AASHTO, los 9 de DG-2018, los 8 de REDEVU, los 7 de la Norma 3.1-IC española, los 4 del 道路構造令 japonés, los 4 del 도로구조규칙 coreano, los 3 de la JTG D20 china, los 5 del manual de la SCT mexicana y los 9 del IPR 740 del DNIT brasileño) toman la norma, 6 s. Ninguno de los documentos japoneses, coreanos, chinos ni mexicanos leídos da un tiempo de tope a tope. La JTG D20 y la CJJ 37 solo nombran el volante en los comentarios de su trazado en planta. El manual de la SCT (2018, p. 35) solo dice que un vehículo no puede pasar de golpe de una recta a una curva, porque el conductor necesita tiempo para accionar el volante, sin dar ese tiempo. El comentario coreano (해설, diciembre de 2021, p. 230, §2 (1) «운전자가 핸들 조작에 곤란을 느끼지 않을 길이») solo da, para el largo mínimo de una curva, los 2 a 3 s que se tarda en girar el volante en un sentido («한 방향으로 핸들 조작을 할 때 2~3초가 필요한 것으로 알려져 있으나»), que no es ese tiempo. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
+Los **vehículos de diseño de las normas** (los 10 de AASHTO, los 9 de DG-2018, los 8 de REDEVU, los 7 de la Norma 3.1-IC española, los 4 del 道路構造令 japonés, los 4 del 도로구조규칙 coreano, los 3 de la JTG D20 china, los 5 del manual de la SCT mexicana, los 9 del IPR 740 del DNIT brasileño, los 12 de la AP-G34-23 de Austroads, la guía que fija ese tiempo, y los 4 de la RTS 18 neozelandesa) toman la norma, 6 s. Ninguno de los documentos japoneses, coreanos, chinos, mexicanos ni neozelandeses leídos da un tiempo de tope a tope: las curvas de la RTS 18 (2007) son de baja velocidad, sin velocidad de trazado, y sus ruedas directrices giran lo necesario para que el frente siga el giro (p. 13). La JTG D20 y la CJJ 37 solo nombran el volante en los comentarios de su trazado en planta. El manual de la SCT (2018, p. 35) solo dice que un vehículo no puede pasar de golpe de una recta a una curva, porque el conductor necesita tiempo para accionar el volante, sin dar ese tiempo. El comentario coreano (해설, diciembre de 2021, p. 230, §2 (1) «운전자가 핸들 조작에 곤란을 느끼지 않을 길이») solo da, para el largo mínimo de una curva, los 2 a 3 s que se tarda en girar el volante en un sentido («한 방향으로 핸들 조작을 할 때 2~3초가 필요한 것으로 알려져 있으나»), que no es ese tiempo. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
 
 ### Sin un valor publicado
 
@@ -98,7 +99,7 @@ Además de los 28 de la tabla anterior, estos vehículos de la biblioteca no tie
 - el cargador frontal Cat 950 GC, el cargador subterráneo Epiroc ST14, la motoniveladora Cat 140, la grúa Tadano GR-500EXL y el portacontenedores Kalmar DRG450;
 - las retroexcavadoras CASE 580N y John Deere 310SL, el manipulador Manitou MT 625 H, la grúa horquilla Linde H25 D, la barredora Schmidt Swingo 200+ y el rodillo Dynapac CC1400 VI;
 - el minicargador Bobcat S650 y la excavadora Cat 320, que giran por la diferencia de velocidad entre sus lados;
-- las motos Honda CRF250L, Honda PCX160 y Yamaha MT-03, la bicicleta y el triciclo Honda Gyro Canopy.
+- las motos Honda CRF250L, Honda PCX160 y Yamaha MT-03, la bicicleta y el triciclo Honda Gyro Canopy. La bicicleta de carga de las láminas (VT0106, 2,6 m, 2,00 s) es otro tipo: la bicicleta de la biblioteca no toma su tiempo, y ningún tipo toma el valor de otro.
 
 ### Vehículos propios y del usuario
 
@@ -109,8 +110,8 @@ Además de los 28 de la tabla anterior, estos vehículos de la biblioteca no tie
 
 ## Lo que queda abierto
 
-- Confirmar en la versión 2 de Auckland Transport los largos de las láminas, tomados del borrador de 2021.
-- Autos con remolque: las láminas VT0012 a VT0014 dan 4 s al auto del percentil 85 con remolque, bote o casa rodante, hasta 14,217 m. Steerline no las usa: los autos con remolque de la biblioteca, el P/T y el P/B de AASHTO, son vehículos de diseño y toman la norma, y un auto con remolque del usuario queda sin valor.
-- Recolectores: las láminas VT0040 a VT0043 (de 7,346 a 10,3 m) también dan 6 s. En Steerline son de la clase «Camión», que se juzga con el largo de los camiones, desde 8,3 m.
+- Dobles de otras clases: los 6 s de la lámina VT0414 van a la clase «doble semirremolque», la del WB-20D de AASHTO. Las de los otros dobles de la biblioteca, el T3S2S2 y el T3S2S1S2 del DG-2018, el DE-2545 y el DE-2970 de la SCT, los tres bitrenes del DNIT y los dos bitrenes y el tren de carretera tipo I de Austroads, no están en ella: son vehículos de diseño y toman la norma, y un vehículo propio de esas clases que no sea copia de uno de ellos queda sin valor.
+- Autos con remolque: las láminas VT0401 a VT0403 (pp. 26 a 28 del PDF) dan 4 s al auto del percentil 85 con remolque, bote o casa rodante, hasta 14,217 m. Steerline no las usa: los autos con remolque de la biblioteca, el P/T y el P/B de AASHTO y el automóvil con remolque de Austroads, son vehículos de diseño y toman la norma, y un auto con remolque del usuario queda sin valor.
+- Recolectores: las láminas VT0404, VT0405, VT0406 y VT0202 (de 7,346 a 10,3 m) también dan 6 s. En Steerline son de la clase «Camión», que se juzga con el largo de los camiones, desde 8,3 m.
 - Camiones y buses: no se halló una ficha que publique sus vueltas de tope a tope. Con la relación de las cajas de dirección de pesados (22,2 a 26,2:1, Bosch Servocom) salen unas 5 a 6 vueltas: a una vuelta por segundo, los 6 s de la norma.
 - Máquinas sin dato: el manual del operador o la ficha de otra región a veces trae los tiempos de dirección. La ficha del cargador Cat 992 (AEXQ2899-02), que no está en la biblioteca, da 3,1 s a ralentí alto y 4,9 s a ralentí bajo.

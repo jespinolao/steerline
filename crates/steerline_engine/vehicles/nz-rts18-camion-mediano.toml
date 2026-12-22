@@ -1,0 +1,58 @@
+# Camión rígido mediano 8,00 m (RTS 18): el «Medium rigid truck», vehículo de
+# diseño de Land Transport New Zealand, New Zealand on-road tracking curves for
+# heavy motor vehicles (RTS 18, agosto de 2007), figura de la p. 6 y láminas 1
+# a 5 de sus curvas de 2007: dos ejes y 2,5 m de ancho. Sus láminas confirman
+# los 5,0 m entre ejes. Su radio menor, 10 m (lámina 1), lo recorre la esquina
+# delantera exterior de la carrocería. El alto se mide a escala en su
+# propio dibujo.
+id = "nz-rts18-camion-mediano"
+name = "Camión rígido mediano 8,00 m (RTS 18)"
+class = "Medium rigid truck"
+# atan(5.0 / (sqrt(10² - 6.25²) - 1.25)) = 37.330°
+max_steer = 0.651536292717
+silueta = "camion"
+
+[[units]]
+length = 8.000
+width = 2.500
+height = { metres = 3.76, basis = "design", document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007", locator = "lámina 1 de «2007 on-road tracking curves» (8m MEDIUM RIGID TRUCK), vista lateral del recuadro del vehículo, y figura de la p. 6 de la guía: el camión dibujado hasta el techo de su caja, sin acotar el alto", derived = "La RTS 18 no acota el alto de sus vehículos de diseño: su figura (p. 6) y sus láminas solo los dibujan, para identificarlos. Medido a escala en la vista lateral, del suelo al techo de la caja, con el largo impreso de 8000 mm como escala (lectura del dibujo): 3,76 m en la lámina 1 y 3,75 m en la figura de la p. 6. Por decisión del mantenedor (2026-12-21) se toma la mayor, 3,760 m, y no los 3,471 m que imprime Auckland Transport para su camión de diseño de 8,3 m (Transport Design Manual, Vehicle Tracking Envelopes, versión 2, lámina VT0102, p. 4 del PDF), del lado seguro: la altura nunca queda por debajo de la del propio dibujo de la norma. Queda bajo el máximo legal de Nueva Zelanda, 4,3 m (Land Transport Rule: Vehicle Dimensions and Mass 2016, Schedule 2). No se pudo leer ninguna ficha de fabricante o carrocero de Nueva Zelanda con el alto de un camión rígido mediano con caja." }
+front_overhang = 1.250
+rear_overhang = 1.750
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.250
+track = 2.210
+tyre_width = 0.29
+
+[units.rear_axle]
+position = 6.250
+track = 1.960
+tyre_width = 0.54
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "«Medium rigid truck», p. 6: figura acotada con «8000» de largo, «1250» (del frente al eje delantero), «5000» (entre los ejes) y «1750» (del eje trasero a la cola), y «All dimensions are in millimetres. Vehicle width is 2500 mm.»; las mismas cotas en el recuadro «DESIGN VEHICLE DIMENSIONS (mm)» de las láminas 1 a 5 de sus curvas, «2007 on-road tracking curves», con «VEHICLE WIDTH 2500»; Table 1, p. 15: «8 m rigid truck»"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "láminas 1 a 5 de «2007 on-road tracking curves» (8m MEDIUM RIGID TRUCK, a 1:250): la planta del camión, recto en su partida, con sus ruedas dibujadas como rectángulos grises que llegan al costado de la carrocería; la RTS 18 no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo: la RTS 18 no da vías ni neumáticos. Medidos en la planta de partida de las láminas 1 a 5, con el camión recto, del centro de la línea del costado a la cara interior de cada rueda, con el ancho impreso de 2500 mm entre las líneas de los dos costados como escala: el neumático delantero, de 0,266 a 0,285 m, y el par de gemelas traseras, de 0,511 a 0,536 m (±0,02 m). Se toma el mayor de cada eje, redondeado hacia arriba al centímetro, del lado seguro, con su cara exterior en el costado, como lo dibujan las láminas: neumático delantero de 0,29 m, vía 2,50 − 0,29 = 2,210 m; par trasero de 0,54 m, un solo neumático ancho por lado, como en la biblioteca, vía 2,50 − 0,54 = 1,960 m. No mueven el ángulo, que sale de la carrocería (ver la fuente de max_steer)"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "lámina 1 de 17 de «2007 on-road tracking curves», «VEHICLE: 8m MEDIUM RIGID TRUCK», «TURN: 10m RADIUS»: la flecha «10m radius» va del centro «+» del giro a la envolvente exterior, y el recuadro dice «THIS SWEPT PATH ENVELOPE SHOWS THE EXTREMITY OF THE VEHICLE'S BODY AND DOES NOT SHOW THE PATH FOLLOWED BY ANY WHEELS»; Table 1, p. 15: láminas 1 a 5, de 10 a 25 m, y «all vehicles have a legal requirement to be able to execute a 12.5 metre radius turn»; p. 13: «The forward-most part of the vehicle's body controls the direction of the vehicle throughout the turn»; p. 14: «The tracking curves show the paths followed by the outermost parts of the vehicle's body»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La RTS 18 no da ángulo ni tope de dirección: sus curvas son de baja velocidad, y la parte más adelantada de la carrocería guía el giro, con las ruedas girando lo necesario (p. 13). El radio de cada lámina lo recorre la esquina delantera exterior de la carrocería: la envolvente es la de la carrocería, no la de ninguna rueda, y su arco exterior, en régimen, mide el radio rotulado, de −1,1 % a +1,1 % según la escala que se use (lectura del dibujo); si lo recorriera el centro del frente o la rueda delantera exterior, mediría de un 5 % a un 12 % más. Por decisión del mantenedor (2026-12-21), se toma el menor radio de sus láminas, R = 10 m (lámina 1), con la esquina delantera exterior de la planta sobre él: las láminas la dibujan viva, así que ρ = 0 es la del propio vehículo de diseño. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,00 m, a = 1,25 m y w = 2,50 m: atan(5,00 / (√(10² − 6,25²) − 1,25)) = atan(5,00 / (7,8062 − 1,25)) = 37,330°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el giro de esa lámina, no un tope: un camión real puede girar más cerrado, y el ángulo menor es el del lado seguro. La RTS 18 da a todos sus vehículos el giro de 12,5 m de radio que la ley exige, y a este, que a baja velocidad gira más cerrado, una lámina de 10 m (p. 15). A giro máximo, el eje trasero gira con radio 6,556 m, el costado interior pasa a 5,306 m del centro del giro y el centro del eje delantero, a 8,245 m"
+
+[[sources]]
+document = "Land Transport New Zealand · New Zealand on-road tracking curves for heavy motor vehicles (RTS 18), agosto de 2007"
+locator = "láminas 1 a 5 de «2007 on-road tracking curves»: la planta del camión, un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantas de sus láminas"

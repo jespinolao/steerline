@@ -4,9 +4,8 @@
 //! trayectoria y se dibuja encima, en `STEERLINE-SIMULACION`.
 //!
 //! Primero la trayectoria y después el cuadro, que así trae el tiempo de
-//! tope a tope de su vehículo (`lock_to_lock_choice`). OCS abre el cuadro de
-//! un comando de complemento solo al empezarlo o tras otro cuadro: al elegir
-//! la trayectoria, el comando termina y envía `STLN SIMULATE <id>`,
+//! tope a tope de su vehículo (`lock_to_lock_choice`): al elegir la
+//! trayectoria, el comando termina y envía `STLN SIMULATE <id>`,
 //! que empieza con el cuadro de esa trayectoria. Con una trayectoria
 //! seleccionada al empezar, el cuadro es el suyo, sin pedirla, como en
 //! `VEHICLE`. Escribe como los demás: deja el cambio en el buzón y pide
@@ -18,7 +17,7 @@ use codec::Handle;
 use ocs_plugin_api::dialog::{
     DialogActionResponse, DialogDef, DialogEvent, DialogResponse, DialogValue,
 };
-use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
+use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef};
 use std::collections::HashMap;
 use steerline_engine::free::FreeSteer;
 use steerline_engine::side_friction::Standard;
@@ -342,6 +341,10 @@ impl InteractiveCommand for SimulateCommand {
                 CommandStep::NeedPoint
             }
         }
+    }
+
+    fn on_object_pick_ref(&mut self, pick: ObjectPickRef) -> CommandStep {
+        self.on_object_pick(pick.handle, pick.pt)
     }
 }
 

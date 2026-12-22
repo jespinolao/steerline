@@ -9,7 +9,7 @@ use super::{
     pesado::Part,
     Builder, Ctx, Point3,
 };
-use crate::plan_view::{boat_windshield, DRAWBAR_SPREAD};
+use crate::plan_view::{boat_windshield, drawbar_coupler, DRAWBAR_COUPLER, DRAWBAR_SPREAD};
 
 pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
     let (l, h, half) = (c.l, c.h, c.half());
@@ -91,6 +91,7 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             knee,
             rise,
             jack,
+            body,
             ..
         } => drawbar(
             b,
@@ -103,6 +104,7 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
                 knee: *knee,
                 rise: rise * h,
                 jack: *jack,
+                front: body.map_or(0.0, |v| v * l),
             },
         ),
         Part::Parabrisas {
@@ -174,35 +176,42 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
 
 /// Los perfiles de una lanza (`Part::Lanza`), en metros: su ancho (`web`),
 /// su codo, a `knee` del enganche, desde el que sube `rise` hasta su fin
-/// (con `rise` 0, recta), y si lleva gato (`jack`).
+/// (con `rise` 0, recta), si lleva gato (`jack`) y el frente de la caja a
+/// la que llega (`front`, desde el frente de la unidad: 0, o su `body`).
 struct Bar {
     web: f64,
     knee: f64,
     rise: f64,
     jack: bool,
+    front: f64,
 }
 
-/// Lanza en A (`Part::Lanza`) de la unidad `c`, cuyo enganche queda
-/// `-front_overhang` delante de su frente; sin ese tramo no hay lanza. `end`
-/// es su fin bajo la unidad (m desde el frente), `z` el alto de sus perfiles
-/// en el enganche y `bar`, sus perfiles (`Bar`). El gato va solo si la
-/// lanza lo lleva y cabe delante del frente.
+/// Lanza en A (`Part::Lanza`) de la unidad `c`: de su enganche, a
+/// `front_overhang` del frente de la unidad (delante de él, o en él), al
+/// frente de la caja (`Bar::front`), donde la V de la planta llega a su
+/// semiancho; sin ese tramo no hay lanza. `end` es su fin (m desde el
+/// frente de la unidad), `z` el alto de sus perfiles en el enganche y
+/// `bar`, sus perfiles (`Bar`). El gato va solo si la lanza lo lleva y cabe
+/// delante del frente de la caja.
 fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], bar: Bar) {
     let Bar {
         web,
         knee,
         rise,
         jack,
+        front,
     } = bar;
     let pivot = c.unit.front_overhang;
-    if pivot >= 0.0 {
+    // Del enganche al frente de la caja.
+    let reach = front - pivot;
+    if reach <= 0.0 {
         return;
     }
     let [z0, z1] = z;
     // Canto exterior de cada brazo: la V de la planta, del enganche (y = 0)
-    // al frente, prolongada bajo la unidad.
+    // al frente de la caja, prolongada bajo ella.
     let spread = DRAWBAR_SPREAD * c.w;
-    let outer = |x: f64| spread * (x - pivot) / -pivot;
+    let outer = |x: f64| spread * (x - pivot) / reach;
     // Cuánto ha subido la lanza en `x`: nada hasta el codo y, desde él,
     // en línea recta hasta su fin.
     let bend = (pivot + knee).min(end);
@@ -214,16 +223,14 @@ fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], bar: B
         }
     };
     // Acoplador sobre la bola, con su cara delantera en el enganche, y la
-    // palanca de su cierre encima. Mide 0,30 m, como el acoplador de un
-    // remolque liviano; en una lanza de menos de 0,75 m, solo el 40 % de
-    // ella, para que tras él quede a la vista el resto: los brazos, que
-    // arrancan en su mitad, y el gato.
-    let coupler = (-pivot * 0.4).min(0.30);
+    // palanca de su cierre encima (`drawbar_coupler`): tras él quedan a la
+    // vista los brazos, que arrancan en su mitad, y el gato.
+    let coupler = drawbar_coupler(reach);
     rounded_box(
         b,
         rgb,
         [pivot, pivot + coupler],
-        [-0.06, 0.06],
+        [-DRAWBAR_COUPLER, DRAWBAR_COUPLER],
         [z0, z1 + 0.03],
         0.012,
     );
@@ -280,10 +287,10 @@ fn drawbar(b: &mut Builder, c: &Ctx, rgb: [u8; 3], end: f64, z: [f64; 2], bar: B
     // la caña con su pie y la caja de la manivela arriba. La caña va 0,12 m
     // tras el acoplador, y su placa, de 0,12 m de largo, queda 0,06 m libre
     // de él. El gato ocupa hasta 0,06 m tras la caña, y solo se dibuja si
-    // la lanza lo lleva y eso queda delante del frente (x = 0): con el
+    // la lanza lo lleva y eso queda delante del frente de la caja: con el
     // acoplador de arriba, en una lanza de 0,30 m o más.
     let at = pivot + coupler + 0.12;
-    if !jack || at + 0.06 > 0.0 {
+    if !jack || at + 0.06 > front {
         return;
     }
     let (z0, z1) = (z0 + lift(at), z1 + lift(at));

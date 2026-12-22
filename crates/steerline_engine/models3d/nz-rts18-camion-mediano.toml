@@ -1,0 +1,104 @@
+# Camión rígido mediano 8,00 m (RTS 18): ficha de forma del modelo 3D.
+# Vehículo de diseño: la forma del camión de 2 ejes de REDEVU, de cabina
+# avanzada con furgón, a las medidas de su archivo, con los cascos del
+# vehículo de servicio de Austroads (su ficha), en las mismas fracciones de
+# su alto, 3,76 m: la cabina, hasta 2,97 m, y el piso del furgón, a 1,19 m,
+# quedan un 8 % más altos que en aquel. Cambian los colores, las
+# ruedas traseras son gemelas, como en REDEVU, y la baranda lateral termina
+# antes: el eje trasero cae en una fracción menor del largo que en REDEVU, y
+# la baranda termina 0,27 m antes de su rueda, como en REDEVU. x en
+# fracciones del largo desde el frente, z de la altura total y u del
+# semiancho; radios y retiros en metros.
+base = "au-austroads-vehiculo-servicio"
+vehicles = ["nz-rts18-camion-mediano"]
+style = "furgon"
+
+[colors]
+paint = [214, 222, 236]
+paint_note = "color de catálogo: azul muy claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.wheels]
+inner_duals = true
+
+[heavy.colors]
+cargo = [228, 226, 220]
+cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"
+
+# Las piezas de REDEVU en las fracciones del vehículo de servicio; la baranda
+# termina antes.
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.09836, 0.98579]
+z = [0.21265, 0.31609]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.25355, 0.35191]
+u = 0.70492
+z = 0.17816
+radius = 0.29
+side = "izquierda"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.25355, 0.31475]
+u = [-0.92623, -0.45902]
+z = [0.11494, 0.26436]
+round = 0.02
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "silenciador"
+color = "metal"
+axis = "x"
+center = [-0.70492, 0.17816]
+span = [0.32787, 0.40437]
+radius = 0.22
+
+[[heavy.parts]]
+kind = "baranda"
+x = [0.43169, 0.685]
+z = [0.15805, 0.24713]
+u = 0.985
+top = 0.31609
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.02951
+z = 0.55172
+u = 1.0
+size = [0.08, 0.1, 0.48]
+arm = 0.84
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+width = 0.66
+clear = 0.06
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.08046
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "neumático de repuesto"
+color = "trim"
+axis = "z"
+center = [0.91803, 0.0]
+span = [0.12069, 0.1954]
+radius = 0.48
+
+[[heavy.parts]]
+kind = "defensa"
+x = [0.98579, 0.99836]
+u = 0.88
+z = [0.12931, 0.16667]
+top = 0.31609
