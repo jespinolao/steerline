@@ -1,0 +1,13 @@
+# Bus de dos ejes 13,50 m (WR-D-31-1): ficha de forma del modelo 3D.
+# Vehículo de diseño de las directrices polacas, de 4,00 m de alto: la forma
+# del autocar de piso alto del BUS-12 de AASHTO, a las medidas de su
+# archivo. Cambian los colores.
+base = "aashto-bus-12"
+vehicles = ["pl-wrd31-bus-2-ejes"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [236, 236, 230]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en ocre suave, sin logos"
+livery = [216, 186, 124]

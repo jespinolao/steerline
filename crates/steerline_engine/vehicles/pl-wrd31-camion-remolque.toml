@@ -1,0 +1,88 @@
+# Camión con remolque 18,75 m (WR-D-31-1): el «Pojazd ciężarowy z przyczepą
+# (PP1)», camión de tres ejes y remolque de dos, vehículo de diseño de las
+# intersecciones de Polonia, Ministerstwo Infrastruktury, WR-D-31-1 (versión
+# 01, 2022), Tab. 5.4.1 y lámina Z.5. Su radio exterior mínimo, 12,25 m, lo
+# recorren las ruedas. El remolque se modela con dos unidades, como gira: el
+# eje delantero, que dirige la lanza, y la caja sobre él.
+id = "pl-wrd31-camion-remolque"
+name = "Camión con remolque 18,75 m (WR-D-31-1)"
+class = "Pojazd ciężarowy z przyczepą"
+# atan(5.55 / (sqrt(12.25² - 5.55²) - 1.275)) = 29.916°
+max_steer = 0.522127727570
+silueta = "camion"
+
+[[units]]
+length = 9.790
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Schmitz Cargobull ofrece su caja para camión y la de su remolque hasta los 4000 mm de alto total, 4,000 m, también el máximo legal; Schwarzmüller ajusta al mismo alto la suya para un camión de tres ejes" }
+front_overhang = 1.290
+rear_overhang = 2.950
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.910
+
+[units.steer_axle]
+position = 1.290
+track = 2.290
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 6.840
+track = 1.840
+tyre_width = 0.71
+
+[[units]]
+length = 2.800
+width = 2.550
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: las directrices no dan el alto del eje delantero direccional del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 0.510
+corner_chamfer = 0.0
+towed_from_hitch = 2.290
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.290
+track = 2.290
+tyre_width = 0.26
+
+[[units]]
+length = 7.800
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Schmitz Cargobull ofrece su caja para camión y la de su remolque hasta los 4000 mm de alto total, 4,000 m, también el máximo legal; Schwarzmüller ajusta al mismo alto la suya para un camión de tres ejes" }
+front_overhang = 1.090
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 5.510
+
+[units.rear_axle]
+position = 6.600
+track = 2.290
+tyre_width = 0.26
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd ciężarowy z przyczepą» (PP1): «Długość pojazdu» 18,75 m y «Szerokość pojazdu» 2,55 m; lámina «Z.5. Pojazd ciężarowy z przyczepą (PP1)», p. 67 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes, el enganche, la lanza y las cajas se leen en su planta, con el largo total como escala, a ±0,02 m. Camión: 9,79 m de largo, con el eje delantero a 1,29 m del frente y los del tándem a 6,21 y 7,47 m, tratados con un eje equivalente en su centro, a 6,84 m: 5,55 m entre ejes y 9,79 − 6,84 = 2,95 m de voladizo trasero; el enganche, a 9,75 m, queda 2,91 m detrás de ese eje. Remolque: la lanza va del enganche al centro del eje delantero, a 12,04 m del frente: 2,29 m, y la unidad que forma con él llega hasta el borde de sus neumáticos, 0,51 m detrás; la caja, de 10,95 a 18,75 m, empieza 1,09 m delante de ese eje, y el trasero, a 17,55 m, queda 5,51 m detrás, con 18,75 − 17,55 = 1,20 m de voladizo trasero. Cierre: 10,95 + 7,80 = 18,75 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.5. Pojazd ciężarowy z przyczepą (PP1)», p. 67 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos delanteros del camión y los del remolque, de 0,25 m, y pares de gemelas del tándem de 0,71 m, de la cara exterior de uno a la interior del otro. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina, y cada par de gemelas como un solo neumático ancho, como en la biblioteca: delante y en el remolque, 0,26 m, vía 2,55 − 0,26 = 2,290 m; en el tándem, 0,71 m, vía 2,55 − 0,71 = 1,840 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd ciężarowy z przyczepą» (PP1): «Minimalny zewnętrzny promień skrętu» 12,25 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 12,75 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 6,75 m; leyenda de la lámina «Z.5. Pojazd ciężarowy z przyczepą (PP1)», p. 67 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,55 m, w = 2,55 m y R = 12,25 m: atan(5,55 / (√(12,25² − 5,55²) − 1,275)) = 29,916°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 12,75 m del corredor serían 30,333°. Con él, esa esquina, viva, pasa a 12,89 m, y en el giro de 180° de la lámina el borde interior pasa a 6,84 m, frente a los 6,75 m impresos (prueba crates/steerline_engine/tests/wrd31.rs). Las directrices no dan un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.5. Pojazd ciężarowy z przyczepą (PP1)», p. 67 del PDF: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

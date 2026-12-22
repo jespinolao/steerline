@@ -1,23 +1,24 @@
 # Tiempo de tope a tope del volante
 
-Recopilado el 2026-11-30. El tiempo de tope a tope es lo que tarda el conductor en llevar la dirección de un tope al otro. En **Simular** limita lo rápido que giran las ruedas: a la velocidad v, la dirección va de un tope al otro en ese tiempo (ver [la guía](guia.md#simular)).
+Recopilado el 2026-11-30; Suecia, Finlandia y Polonia, el 2026-12-21. El tiempo de tope a tope es lo que tarda el conductor en llevar la dirección de un tope al otro. En **Simular** limita lo rápido que giran las ruedas: a la velocidad v, la dirección va de un tope al otro en ese tiempo (ver [la guía](guia.md#simular)).
 
 Los valores están en el código (`crates/steerline_engine/src/lock_to_lock.rs`), en una tabla por id de vehículo y otra por clase, cada uno con su fuente. No van en los archivos de los vehículos, así que el formato de los vehículos y de las trayectorias no cambia. El orden es este:
 
 1. la norma, la opción por defecto;
-2. el valor del vehículo: el que publica su fabricante o, si no lo publica, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
+2. el valor del vehículo: el que publica su fabricante; en un camión o un bus de diseño de la VGU sueca, el que da su propia norma, o, si no hay ninguno de los dos, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
 
 ## 1. La norma: Austroads AP-G34-23, §3.5
 
 Austroads, *Design Vehicles and Turning Path Templates Guide*, AP-G34-23, ed. 4.0 (mayo de 2023), §3.5 «Software Parameters», p. 14. Dice que el tiempo de tope a tope (lo que tarda el conductor en llevar la dirección de un tope al otro en un solo movimiento continuo) se fija en **6 s**, para todos los vehículos. Según §3.1, los giros se trazan a **5 km/h**, la velocidad inicial de **Simular**.
 
-Es la única norma consultada que fija un tiempo:
+Es la única norma consultada que fija un mismo tiempo para todos los vehículos. La VGU sueca da uno para los camiones y buses rígidos y otro para los articulados (abajo), y las demás no fijan ninguno:
 
 - el Manual de Carreteras, Vol. 3 (MOP, 2020), y REDEVU (MINVU, 2009) dimensionan la clotoide por la tasa de aceleración transversal, no por el volante;
 - AASHTO (Green Book, 2011) y Caltrans (Highway Design Manual, cap. 400) no fijan un valor;
 - la edición de 2013 de la misma guía (AP-G34-13, igual a la HB 72-2013) tampoco lo daba;
 - la FGSV alemana (RBSV 2020) supone que a velocidad de maniobra el volante gira tan rápido que las transiciones se desprecian;
-- la NOM-067-SCT-2/SECOFI-1999 mexicana (*DOF*, 1-11-1999), 6.4.3, limita a 5 vueltas del volante la carrera de la dirección de tope a tope de los midibuses nuevos de 16 a 30 pasajeros (cláusula 1): son vueltas, no segundos, así que no entra en el código.
+- la NOM-067-SCT-2/SECOFI-1999 mexicana (*DOF*, 1-11-1999), 6.4.3, limita a 5 vueltas del volante la carrera de la dirección de tope a tope de los midibuses nuevos de 16 a 30 pasajeros (cláusula 1): son vueltas, no segundos, así que no entra en el código;
+- la guía finlandesa de intersecciones (Väyläviraston ohjeita 6/2026) y las directrices polacas WR-D-31-1 (2022) dan los radios de sus vehículos de diseño, no un tiempo.
 
 ## 2. El valor de cada vehículo
 
@@ -29,9 +30,25 @@ Es la única norma consultada que fija un tiempo:
 
 Es la misma ficha de sus medidas. Ninguna otra ficha de la biblioteca publica el tiempo. La de la retroexcavadora John Deere 310SL da vueltas del volante (de 2,6 a 3,6 con doble tracción), no segundos.
 
+### De su norma: la VGU sueca (2024:148)
+
+Trafikverket, *Vägars och gators utformning (VGU): Krav, Grundvärden*, publicación 2024:148, versión 2.0, de 16 de diciembre de 2026, p. 16 del PDF: la Tabell 3.4 «Maximalt hjulutslag samt värden för hjulutslag per rattvarv och ”Lock-to-lock time”» da valores generales del giro de las ruedas de los camiones y los buses, para ponerlos en los programas de trayectorias («För användning vid parametersättning av körspårsprogram»):
+
+| Columna de la tabla | Giro teórico de las ruedas | Giro por vuelta del volante | «Max ”Lock-to-lock time”» |
+|---|---|---|---|
+| Vehículos rígidos («stela fordon») | 42,5° | 11,5° (y 11,5° por segundo) | 7,4 s |
+| Vehículos articulados («ledade fordon») | 40° | 11,5° (y 11,5° por segundo) | 7 s |
+
+Los dos tiempos salen de ahí: 2 × 42,5 / 11,5 = 7,39 s y 2 × 40 / 11,5 = 6,96 s. Los toman los 15 camiones y buses de diseño de la VGU de la biblioteca, por su id:
+
+- 7,4 s: el minibús (Lbm), el camión cisterna (Los), el camión pesado y el bus urbano (Lbn), el bus largo (Bf), los dos buses de tres ejes (Bb y Bbsa), el carro de bomberos con escala (Lu) y el quitanieves (Ldrift);
+- 7 s: el bus articulado (Bl), el tracto con semirremolque (Lps), el camión forestal con remolque (Ls), el camión modular con remolque (Lmod), el tren modular de 34,50 m (Lmodf) y el tracto con cama baja (Lspec). Giran con 33°, el ángulo de la conducción normal, no con los 40° de la tabla: el tiempo es el que la norma da para llevar el volante de un tope al otro, y se usa tal cual, sin acortarlo. El camión de cualquiera de los cinco, sin sus remolques, es un vehículo rígido, y toma los 7,4 s.
+
+Los tres vehículos de la VGU que no son camiones ni buses, el automóvil, solo y con la casa rodante, y el tractor agrícola con remolque, toman los 6 s de la norma. Los 7,4 y los 7 s son más lentos que los 6 s de Austroads: con ellos la dirección tarda más y la curva se abre más. **Norma** sigue siendo la opción por defecto, como en los demás vehículos, y **Vehículo** ofrece el de la VGU.
+
 ### De su clase: Auckland Transport (2024)
 
-Auckland Transport, *Transport Design Manual – Vehicle Tracking Envelopes*, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024). Cada lámina trae su tiempo de tope a tope y se traza a 5 km/h, con otra versión a 10 km/h. Es la única fuente oficial que asigna el tiempo por clase.
+Auckland Transport, *Transport Design Manual – Vehicle Tracking Envelopes*, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024). Cada lámina trae su tiempo de tope a tope y se traza a 5 km/h, con otra versión a 10 km/h. Es la única fuente oficial consultada que asigna el tiempo por clase a vehículos de toda clase; la VGU sueca solo lo da para sus camiones y buses (arriba).
 
 Los largos y los tiempos se leyeron en la versión 2 (índice VT0000, revisión D del 10-07-2025), en las láminas trazadas a 5 km/h (pp. 2 a 39 del PDF; las de 10 km/h, VT1100 a VT1414, repiten los mismos datos): 4,00 s en los autos y el furgón, 6,00 s en los camiones, recolectores, dobles semirremolques, buses y carros de bomberos, y 2,00 s en el scooter de movilidad y en la bicicleta de carga (VT0106, p. 8 del PDF). Coinciden con los del índice de láminas del 08-08-2021, un borrador de revisión que se usó antes, aunque los números de lámina cambiaron. Los números de lámina de esta tabla son los de la versión 2.
 
@@ -89,7 +106,7 @@ Estos no caben en su clase y no tienen tiempo publicado:
 | Marcopolo Paradiso 1800 DD | Bus | 15,000 m | más largo que el bus rígido más largo (14,5 m) |
 | Mercedes-Benz Unimog U 5023, Schlingmann VARUS | Carro bomba forestal | 6,950 m | más corto que el carro de bomberos más corto (9,05 m) |
 
-Los **vehículos de diseño de las normas** (los 10 de AASHTO, los 9 de DG-2018, los 8 de REDEVU, los 7 de la Norma 3.1-IC española, los 4 del 道路構造令 japonés, los 4 del 도로구조규칙 coreano, los 3 de la JTG D20 china, los 5 del manual de la SCT mexicana, los 9 del IPR 740 del DNIT brasileño, los 12 de la AP-G34-23 de Austroads, la guía que fija ese tiempo, y los 4 de la RTS 18 neozelandesa) toman la norma, 6 s. Ninguno de los documentos japoneses, coreanos, chinos, mexicanos ni neozelandeses leídos da un tiempo de tope a tope: las curvas de la RTS 18 (2007) son de baja velocidad, sin velocidad de trazado, y sus ruedas directrices giran lo necesario para que el frente siga el giro (p. 13). La JTG D20 y la CJJ 37 solo nombran el volante en los comentarios de su trazado en planta. El manual de la SCT (2018, p. 35) solo dice que un vehículo no puede pasar de golpe de una recta a una curva, porque el conductor necesita tiempo para accionar el volante, sin dar ese tiempo. El comentario coreano (해설, diciembre de 2021, p. 230, §2 (1) «운전자가 핸들 조작에 곤란을 느끼지 않을 길이») solo da, para el largo mínimo de una curva, los 2 a 3 s que se tarda en girar el volante en un sentido («한 방향으로 핸들 조작을 할 때 2~3초가 필요한 것으로 알려져 있으나»), que no es ese tiempo. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
+Los **demás vehículos de diseño de las normas** (los 10 de AASHTO, los 9 de DG-2018, los 8 de REDEVU, los 7 de la Norma 3.1-IC española, los 4 del 道路構造令 japonés, los 4 del 도로구조규칙 coreano, los 3 de la JTG D20 china, los 5 del manual de la SCT mexicana, los 9 del IPR 740 del DNIT brasileño, los 12 de la AP-G34-23 de Austroads, la guía que fija ese tiempo, los 4 de la RTS 18 neozelandesa, los 3 de la VGU sueca que no son camiones ni buses, los 6 de la guía finlandesa de Väylävirasto y los 9 de la WR-D-31-1 polaca) toman la norma, 6 s. Ninguno de los documentos japoneses, coreanos, chinos, mexicanos, neozelandeses, finlandeses ni polacos leídos da un tiempo de tope a tope: las curvas de la RTS 18 (2007) son de baja velocidad, sin velocidad de trazado, y sus ruedas directrices giran lo necesario para que el frente siga el giro (p. 13). La JTG D20 y la CJJ 37 solo nombran el volante en los comentarios de su trazado en planta. El manual de la SCT (2018, p. 35) solo dice que un vehículo no puede pasar de golpe de una recta a una curva, porque el conductor necesita tiempo para accionar el volante, sin dar ese tiempo. El comentario coreano (해설, diciembre de 2021, p. 230, §2 (1) «운전자가 핸들 조작에 곤란을 느끼지 않을 길이») solo da, para el largo mínimo de una curva, los 2 a 3 s que se tarda en girar el volante en un sentido («한 방향으로 핸들 조작을 할 때 2~3초가 필요한 것으로 알려져 있으나»), que no es ese tiempo. Su clase (por ejemplo, «automóvil» en el auto de 4,68 m de REDEVU) podría darles el valor de Auckland Transport, así que se nombran por su id.
 
 ### Sin un valor publicado
 
@@ -103,15 +120,15 @@ Además de los 28 de la tabla anterior, estos vehículos de la biblioteca no tie
 
 ### Vehículos propios y del usuario
 
-- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
+- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante, de la VGU o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
 - El valor de una clase se juzga por el tipo y el largo de la propia copia: un Yaris alargado a 5,2 m ya no cabe en los autos, y un Hino 300 alargado a 9 m cabe en los camiones.
 - Un vehículo del usuario que no es copia toma el de su clase si cabe en ella, por su tipo y su largo (la clase, sin distinguir mayúsculas). Si no, no tiene tiempo publicado.
-- Un vehículo **(sin remolque)** toma el del fabricante o el de la norma del completo; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
+- Un vehículo **(sin remolque)** toma el del fabricante o el de la norma del completo, y uno de la VGU, los 7,4 s de sus rígidos; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
 
 ## Lo que queda abierto
 
-- Dobles de otras clases: los 6 s de la lámina VT0414 van a la clase «doble semirremolque», la del WB-20D de AASHTO. Las de los otros dobles de la biblioteca, el T3S2S2 y el T3S2S1S2 del DG-2018, el DE-2545 y el DE-2970 de la SCT, los tres bitrenes del DNIT y los dos bitrenes y el tren de carretera tipo I de Austroads, no están en ella: son vehículos de diseño y toman la norma, y un vehículo propio de esas clases que no sea copia de uno de ellos queda sin valor.
-- Autos con remolque: las láminas VT0401 a VT0403 (pp. 26 a 28 del PDF) dan 4 s al auto del percentil 85 con remolque, bote o casa rodante, hasta 14,217 m. Steerline no las usa: los autos con remolque de la biblioteca, el P/T y el P/B de AASHTO y el automóvil con remolque de Austroads, son vehículos de diseño y toman la norma, y un auto con remolque del usuario queda sin valor.
+- Dobles de otras clases: los 6 s de la lámina VT0414 van a la clase «doble semirremolque», la del WB-20D de AASHTO. Las de los otros dobles de la biblioteca, el T3S2S2 y el T3S2S1S2 del DG-2018, el DE-2545 y el DE-2970 de la SCT, los tres bitrenes del DNIT, los dos bitrenes y el tren de carretera tipo I de Austroads, el tren modular de 34,50 m de la VGU y el conjunto de 34,50 m de Väylävirasto, no están en ella: son vehículos de diseño y toman la norma, o el tiempo de la VGU el suyo, y un vehículo propio de esas clases que no sea copia de uno de ellos queda sin valor.
+- Autos con remolque: las láminas VT0401 a VT0403 (pp. 26 a 28 del PDF) dan 4 s al auto del percentil 85 con remolque, bote o casa rodante, hasta 14,217 m. Steerline no las usa: los autos con remolque de la biblioteca, el P/T y el P/B de AASHTO, el automóvil con remolque de Austroads y el de la casa rodante de la VGU, son vehículos de diseño y toman la norma, y un auto con remolque del usuario queda sin valor.
 - Recolectores: las láminas VT0404, VT0405, VT0406 y VT0202 (de 7,346 a 10,3 m) también dan 6 s. En Steerline son de la clase «Camión», que se juzga con el largo de los camiones, desde 8,3 m.
 - Camiones y buses: no se halló una ficha que publique sus vueltas de tope a tope. Con la relación de las cajas de dirección de pesados (22,2 a 26,2:1, Bosch Servocom) salen unas 5 a 6 vueltas: a una vuelta por segundo, los 6 s de la norma.
 - Máquinas sin dato: el manual del operador o la ficha de otra región a veces trae los tiempos de dirección. La ficha del cargador Cat 992 (AEXQ2899-02), que no está en la biblioteca, da 3,1 s a ralentí alto y 4,9 s a ralentí bajo.

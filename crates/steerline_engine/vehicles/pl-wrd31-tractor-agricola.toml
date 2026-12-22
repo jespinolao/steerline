@@ -1,0 +1,119 @@
+# Tractor agrícola con dos remolques 22,00 m (WR-D-31-1): el «Ciągnik rolniczy
+# z dwiema przyczepami (CR2)», un tractor con dos remolques de dos ejes,
+# vehículo de diseño de las intersecciones de Polonia, Ministerstwo
+# Infrastruktury, WR-D-31-1 (versión 01, 2022), Tab. 5.4.1 y lámina Z.6. Su
+# radio exterior mínimo, 7,25 m, lo recorren las ruedas. Cada remolque se
+# modela con dos unidades, como gira: el eje delantero, que dirige la lanza, y
+# la caja sobre él.
+id = "pl-wrd31-tractor-agricola"
+name = "Tractor agrícola con dos remolques 22,00 m (WR-D-31-1)"
+class = "Ciągnik rolniczy z dwiema przyczepami"
+# atan(2.48 / (sqrt(7.25² - 2.48²) - 1.275)) = 24.125°
+max_steer = 0.421059543059
+silueta = "camion"
+
+[[units]]
+length = 4.720
+width = 2.550
+height = { metres = 2.98, basis = "reference", document = "John Deere · Serie 6M, folleto en polaco (YY2614149POL_PL, septiembre de 2026)", locator = "pp. 80-81 (p. 41 del PDF), «Wymiary i masy», columna de los modelos 6M 145, 6M 155 y 6M 165: «Szerokość × wysokość × długość, mm (maks.)» 2550 × 2980 × 4875, con «Rozstaw osi, mm» 2765", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el tractor de John Deere que mide el ancho de la tabla, 2,55 m, y casi el largo de la lámina, 4,88 m frente a 4,72 m: 2980 mm, 2,980 m, con sus neumáticos más grandes; su distancia entre ejes es 0,29 m mayor que la leída en la lámina. El Forterra CL de Zetor, con 2,49 m entre ejes, llega a 2943 mm, y los dos mayores de la Serie 6 de cuatro cilindros de Deutz-Fahr, a 3020 mm, o 3158 mm con la transmisión TTV, pero miden hasta 2,72 m de ancho, más que la tabla" }
+front_overhang = 1.020
+rear_overhang = 1.220
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.900
+
+[units.steer_axle]
+position = 1.020
+track = 2.280
+tyre_width = 0.27
+
+[units.rear_axle]
+position = 3.500
+track = 1.820
+tyre_width = 0.73
+
+[[units]]
+length = 3.410
+width = 2.550
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: las directrices no dan el alto del eje delantero direccional del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 0.510
+corner_chamfer = 0.0
+towed_from_hitch = 2.900
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.900
+track = 2.020
+tyre_width = 0.53
+
+[[units]]
+length = 7.310
+width = 2.550
+height = { metres = 3.25, basis = "reference", document = "Pronar · Katalog przyczep, catálogo de remolques en polaco", locator = "p. 25, «Dane techniczne», columna T680P: «Wymiary gabarytowe (długość/szerokość/wysokość) [mm]» 7300/2550/3250, con «Wysokość ścian skrzyni [mm]» 1540", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el más alto de los remolques agrícolas de dos ejes, con el delantero direccional, que vende Pronar, fabricante polaco: el T680P, de paredes de 1,54 m, 3250 mm, 3,250 m, los mismos de su manual de uso, con salidas para un segundo remolque. Su caja mide 5,25 m, menos que los 7,30 m de la lámina; el que lleva una plataforma de ese largo, la de pacas T025, llega a 2880 mm, y la caja más alta de Wielton Agro que se pudo leer, la de la PRS-2/W14, a 2820 mm" }
+front_overhang = 1.100
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 5.010
+hitch_from_rear_axle = 0.590
+
+[units.rear_axle]
+position = 6.110
+track = 1.820
+tyre_width = 0.73
+
+[[units]]
+length = 3.410
+width = 2.550
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: las directrices no dan el alto del eje delantero direccional del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 0.510
+corner_chamfer = 0.0
+towed_from_hitch = 2.900
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.900
+track = 2.020
+tyre_width = 0.53
+
+[[units]]
+length = 7.310
+width = 2.550
+height = { metres = 3.25, basis = "reference", document = "Pronar · Katalog przyczep, catálogo de remolques en polaco", locator = "p. 25, «Dane techniczne», columna T680P: «Wymiary gabarytowe (długość/szerokość/wysokość) [mm]» 7300/2550/3250, con «Wysokość ścian skrzyni [mm]» 1540", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el más alto de los remolques agrícolas de dos ejes, con el delantero direccional, que vende Pronar, fabricante polaco: el T680P, de paredes de 1,54 m, 3250 mm, 3,250 m, los mismos de su manual de uso, con salidas para un segundo remolque. Su caja mide 5,25 m, menos que los 7,30 m de la lámina; el que lleva una plataforma de ese largo, la de pacas T025, llega a 2880 mm, y la caja más alta de Wielton Agro que se pudo leer, la de la PRS-2/W14, a 2820 mm" }
+front_overhang = 1.110
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 5.000
+
+[units.rear_axle]
+position = 6.110
+track = 1.820
+tyre_width = 0.73
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Ciągnik rolniczy z dwiema przyczepami» (CR2): «Długość pojazdu» 22,00 m y «Szerokość pojazdu» 2,55 m; lámina «Z.6. Ciągnik rolniczy z dwiema przyczepami (CR2)», p. 68 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes, los enganches, las lanzas y las cajas se leen en su planta, con el largo total como escala, a ±0,02 m. Tractor: 4,72 m de largo, con sus ejes a 1,02 y 3,50 m del frente (2,48 m entre ellos), 1,22 m de voladizo trasero y el enganche a 4,40 m, 0,90 m detrás del eje trasero. Primer remolque: la lanza, de 2,90 m, va del enganche al eje delantero, a 7,30 m; la unidad que forma con él llega hasta el borde de sus neumáticos, 0,51 m detrás; la caja, de 6,20 a 13,51 m, empieza 1,10 m delante de ese eje, y el trasero, a 12,31 m, queda 5,01 m detrás, con 1,20 m de voladizo; el segundo enganche va a 12,90 m, 0,59 m detrás del eje trasero. Segundo remolque: lanza de 2,90 m hasta el eje delantero, a 15,80 m; la caja, de 14,69 a 22,00 m, empieza 1,11 m delante, y el trasero, a 20,80 m, queda 5,00 m detrás, con 1,20 m de voladizo. Cierre: 14,69 + 7,31 = 22,00 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.6. Ciągnik rolniczy z dwiema przyczepami (CR2)», p. 68 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos delanteros del tractor de 0,26 m; pares de gemelas, de la cara exterior de uno a la interior del otro, de 0,72 m en el eje trasero del tractor y en los traseros de los remolques, y de 0,52 m en los delanteros de los remolques. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina, y cada par de gemelas como un solo neumático ancho, como en la biblioteca: 0,27 m, vía 2,55 − 0,27 = 2,280 m; 0,73 m, vía 2,55 − 0,73 = 1,820 m, y 0,53 m, vía 2,55 − 0,53 = 2,020 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Ciągnik rolniczy z dwiema przyczepami» (CR2): «Minimalny zewnętrzny promień skrętu» 7,25 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 7,50 m y «Wewnętrzny promień korytarza wyjściowego ruchu» «–»; leyenda de la lámina «Z.6. Ciągnik rolniczy z dwiema przyczepami (CR2)», p. 68 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 2,48 m, w = 2,55 m y R = 7,25 m: atan(2,48 / (√(7,25² − 2,48²) − 1,275)) = 24,125°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 7,50 m del corredor serían 24,836°. Con él, esa esquina, viva, pasa a 7,66 m, y los remolques no pueden sostener ese círculo: pasan por su centro, y por eso la tabla no da radio interior. Las directrices no dan un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.6. Ciągnik rolniczy z dwiema przyczepami (CR2)», p. 68 del PDF: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

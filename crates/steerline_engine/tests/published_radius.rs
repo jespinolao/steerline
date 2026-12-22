@@ -36,7 +36,12 @@
 //! outermost front point is the plan's square corner or, where the maker's
 //! own figures or plan drawing give the radius of the front corners
 //! (`FRONT_CORNERS`, AGENTS.md «Rounded fronts»), the arc of those corners;
-//! the swept outline keeps its square corners.
+//! the swept outline keeps its square corners. A design vehicle whose
+//! standard gives the angle its turns are computed with never turns beyond
+//! it (`DESIGN_ANGLE`); where that angle governs one read at the body, it
+//! passes its printed radius on or outside it. The design vehicles whose
+//! printed radius is not that of any of these points at full lock have a
+//! test of their own (`OWN_TEST`).
 
 mod common;
 
@@ -54,7 +59,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 162] = [
+const PUBLISHED: [(&str, f64, &str); 195] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -670,6 +675,155 @@ const PUBLISHED: [(&str, f64, &str); 162] = [
     ("nz-rts18-camion-grande", 12.5, "«12.5m radius»"),
     ("nz-rts18-semirremolque", 12.5, "«12.5m radius»"),
     ("nz-rts18-bus-turismo", 12.5, "«12.5m radius»"),
+    // Sweden's VGU (Trafikverket, 2024:148), Figures 3.6 to 3.23: the
+    // «Vändradie» each one prints. On a rigid vehicle and on the articulated
+    // bus, the front corner of the body traces it (`BODY_ONLY`): only there
+    // do the figures' own dimensions give the swept width («körvidd»)
+    // printed beside it. The others' is another turn's (`OWN_TEST`).
+    ("se-vgu-automovil", 5.6, "«Vändradie 5,6 m med körvidd"),
+    (
+        "se-vgu-automovil-casa-rodante",
+        13.5,
+        "«Vändradie 13,5 m med körvidd",
+    ),
+    ("se-vgu-minibus", 7.5, "«Vändradie 7,5 m med körvidd"),
+    (
+        "se-vgu-camion-cisterna",
+        10.0,
+        "«Vändradie 10,0 m med körvidd",
+    ),
+    (
+        "se-vgu-camion-pesado",
+        12.0,
+        "«Vändradie 12,0 m med körvidd",
+    ),
+    ("se-vgu-bus-urbano", 12.0, "«Vändradie 12,0 m med körvidd"),
+    ("se-vgu-bus-largo", 12.5, "«Vändradie 12,5 m med körvidd"),
+    ("se-vgu-bus-3-ejes", 14.0, "«Vändradie 14,0 m med körvidd"),
+    (
+        "se-vgu-bus-3-ejes-direccional",
+        13.0,
+        "«Vändradie 13,0 m med körvidd",
+    ),
+    (
+        "se-vgu-bus-articulado",
+        12.0,
+        "«Vändradie 12,0 m med körvidd",
+    ),
+    (
+        "se-vgu-semirremolque",
+        17.0,
+        "«Vändradie 17,0 m med körvidd",
+    ),
+    (
+        "se-vgu-camion-forestal",
+        17.0,
+        "«Vändradie 17,0 m med körvidd",
+    ),
+    (
+        "se-vgu-tractor-agricola",
+        15.0,
+        "«Vändradie 15,0 m med körvidd",
+    ),
+    (
+        "se-vgu-tren-modular-25",
+        17.0,
+        "«Vändradie 17,0 m med körvidd",
+    ),
+    (
+        "se-vgu-tren-modular-34",
+        18.5,
+        "«Vändradie 18,5 m med körvidd",
+    ),
+    ("se-vgu-cama-baja", 18.5, "«Vändradie 18,5 m med körvidd"),
+    (
+        "se-vgu-bomberos-escala",
+        13.0,
+        "«Vändradie 13,0 m med körvidd",
+    ),
+    ("se-vgu-quitanieves", 12.0, "«Vändradie 12,0 m med körvidd"),
+    // Finland's guide of intersections (Väylävirasto, VO 6/2026), Table 2:
+    // the radius of the centre of the front axle in the driving modes B to D,
+    // close to the tightest with which the vehicle turns without stopping.
+    (
+        "fi-vayla-automovil",
+        6.0,
+        "fila «Ha»: 8 m con el modo de conducción A y 6 m con los modos B a D",
+    ),
+    (
+        "fi-vayla-camion",
+        8.0,
+        "fila «Ka»: 10 m con el modo de conducción A y 8 m con los modos B a D",
+    ),
+    (
+        "fi-vayla-bus",
+        10.0,
+        "fila «La»: 12 m con el modo de conducción A y 10 m con los modos B a D",
+    ),
+    (
+        "fi-vayla-tren-modular",
+        10.0,
+        "fila «Kam»: 12 m con el modo de conducción A y 10 m con los modos B a D",
+    ),
+    (
+        "fi-vayla-camion-remolque",
+        11.0,
+        "fila «Kap/Kapp+p»: 13 m con el modo de conducción A y 11 m con los modos B a D",
+    ),
+    (
+        "fi-vayla-semirremolque-remolque",
+        11.0,
+        "fila «Kap/Kapp+p»: 13 m con el modo de conducción A y 11 m con los modos B a D",
+    ),
+    // Poland's WR-D-31-1 (2022), Table 5.4.1: the smallest outer turning
+    // radius, traced by the wheels («śladu kół»). It does not say where on
+    // the tyre, and it is read at its outer edge, which the plates draw at
+    // the side of the body.
+    (
+        "pl-wrd31-automovil",
+        7.35,
+        "«Minimalny zewnętrzny promień skrętu» 7,35 m",
+    ),
+    (
+        "pl-wrd31-camion-municipal",
+        9.15,
+        "«Minimalny zewnętrzny promień skrętu» 9,15 m",
+    ),
+    (
+        "pl-wrd31-semirremolque",
+        12.0,
+        "«Minimalny zewnętrzny promień skrętu» 12,00 m",
+    ),
+    (
+        "pl-wrd31-camion",
+        11.0,
+        "«Minimalny zewnętrzny promień skrętu» 11,00 m",
+    ),
+    (
+        "pl-wrd31-camion-remolque",
+        12.25,
+        "«Minimalny zewnętrzny promień skrętu» 12,25 m",
+    ),
+    (
+        "pl-wrd31-tractor-agricola",
+        7.25,
+        "«Minimalny zewnętrzny promień skrętu» 7,25 m",
+    ),
+    (
+        "pl-wrd31-bus-2-ejes",
+        10.5,
+        "«Minimalny zewnętrzny promień skrętu» 10,50 m",
+    ),
+    (
+        "pl-wrd31-bus-3-ejes",
+        10.5,
+        "«Minimalny zewnętrzny promień skrętu» 10,50 m",
+    ),
+    (
+        "pl-wrd31-bus-articulado",
+        12.0,
+        "«Minimalny zewnętrzny promień skrętu» 12,00 m",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -806,7 +960,7 @@ const WALL: [(&str, f64, &str); 5] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 29] = [
+const CLEARANCE: [(&str, f64, &str); 38] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -948,6 +1102,54 @@ const CLEARANCE: [(&str, f64, &str); 29] = [
         "«Entre paredes Ø 24,0 m»",
     ),
     ("ficha-bus-eletra-escolar", 11.4, "«Entre paredes Ø 22,8 m»"),
+    // The outer radius of the corridor of Poland's design vehicles, traced by
+    // the body («obrys pojazdu»): the radius of the wheels governs, and the
+    // square corner passes 1 to 58 cm outside it.
+    (
+        "pl-wrd31-automovil",
+        7.75,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 7,75 m",
+    ),
+    (
+        "pl-wrd31-camion-municipal",
+        10.0,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 10,00 m",
+    ),
+    (
+        "pl-wrd31-semirremolque",
+        12.5,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 12,50 m",
+    ),
+    (
+        "pl-wrd31-camion",
+        11.8,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 11,80 m",
+    ),
+    (
+        "pl-wrd31-camion-remolque",
+        12.75,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 12,75 m",
+    ),
+    (
+        "pl-wrd31-tractor-agricola",
+        7.5,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 7,50 m",
+    ),
+    (
+        "pl-wrd31-bus-2-ejes",
+        12.0,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 12,00 m",
+    ),
+    (
+        "pl-wrd31-bus-3-ejes",
+        12.0,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 12,00 m",
+    ),
+    (
+        "pl-wrd31-bus-articulado",
+        13.35,
+        "«Zewnętrzny promień korytarza wyjściowego ruchu» 13,35 m",
+    ),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a
@@ -961,7 +1163,7 @@ const CLEARANCE: [(&str, f64, &str); 29] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 13] = [
+const BODY_ONLY: [&str; 23] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -984,6 +1186,80 @@ const BODY_ONLY: [&str; 13] = [
     "nz-rts18-camion-grande",
     "nz-rts18-semirremolque",
     "nz-rts18-bus-turismo",
+    // Sweden's rigid design vehicles and its articulated bus: with the front
+    // corner of the body, or of the plough's folded blade, on the printed
+    // radius, or outside it at the standard's angle (`DESIGN_ANGLE`), the
+    // figures' dimensions give the printed swept width (tests/vgu.rs); with
+    // the wheel on it, one 0,75 to 2,80 m narrower.
+    "se-vgu-automovil",
+    "se-vgu-minibus",
+    "se-vgu-camion-cisterna",
+    "se-vgu-camion-pesado",
+    "se-vgu-bus-urbano",
+    "se-vgu-bus-largo",
+    "se-vgu-bus-3-ejes",
+    "se-vgu-bus-3-ejes-direccional",
+    "se-vgu-quitanieves",
+    "se-vgu-bus-articulado",
+];
+
+/// How a source locator quotes the angle of the front wheels with which
+/// Sweden's VGU (2024:148, PDF p. 16) computes the turns of its rigid design
+/// vehicles, and that of its articulated ones in normal driving.
+const RIGID_ANGLE: &str = "«Styrlinje, teoretiskt hjulutslag för stela fordon»: 42,5˚";
+const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutslag 33°";
+
+/// Design vehicles whose standard gives the angle of the front wheels its
+/// turns are computed with (vehicle id, that angle in degrees, how a source
+/// locator quotes it, whether it governs). A rigid one takes the smaller of
+/// that angle and the one its printed radius asks for; an articulated one,
+/// the standard's angle. Where it governs, `max_steer` is that angle rounded
+/// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
+/// radius on or outside it, never inside; the printed radius of the others is
+/// that of another turn (`OWN_TEST`).
+const DESIGN_ANGLE: [(&str, f64, &str, bool); 18] = [
+    ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-camion-cisterna", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-camion-pesado", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-bus-urbano", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-bus-largo", 42.5, RIGID_ANGLE, true),
+    ("se-vgu-bus-3-ejes", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-bus-3-ejes-direccional", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-bomberos-escala", 42.5, RIGID_ANGLE, false),
+    ("se-vgu-quitanieves", 42.5, RIGID_ANGLE, true),
+    (
+        "se-vgu-automovil-casa-rodante",
+        33.0,
+        ARTICULATED_ANGLE,
+        true,
+    ),
+    ("se-vgu-bus-articulado", 33.0, ARTICULATED_ANGLE, true),
+    ("se-vgu-semirremolque", 33.0, ARTICULATED_ANGLE, true),
+    ("se-vgu-camion-forestal", 33.0, ARTICULATED_ANGLE, true),
+    ("se-vgu-tractor-agricola", 33.0, ARTICULATED_ANGLE, true),
+    ("se-vgu-tren-modular-25", 33.0, ARTICULATED_ANGLE, true),
+    ("se-vgu-tren-modular-34", 33.0, ARTICULATED_ANGLE, true),
+    ("se-vgu-cama-baja", 33.0, ARTICULATED_ANGLE, true),
+];
+
+/// Design vehicles whose printed radius is not that of their outermost front
+/// point, nor of a wheel, at full lock: a test of its own checks each.
+const OWN_TEST: [&str; 8] = [
+    // The VGU prints the radius of a turn with the inner side of the whole
+    // combination on 10,0 m, which its 33° leave room for: tests/vgu.rs
+    // drives that turn.
+    "se-vgu-automovil-casa-rodante",
+    "se-vgu-semirremolque",
+    "se-vgu-camion-forestal",
+    "se-vgu-tractor-agricola",
+    "se-vgu-tren-modular-25",
+    "se-vgu-tren-modular-34",
+    "se-vgu-cama-baja",
+    // The corner of the truck's body traces it, behind the ladder, whose tip
+    // is the front of the plan:
+    // `the_ladder_truck_puts_its_body_on_the_radius_and_its_ladder_outside`.
+    "se-vgu-bomberos-escala",
 ];
 
 /// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,
@@ -1234,7 +1510,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 10] = [
+const AT_STEER_AXLE_CENTRE: [&str; 16] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -1250,13 +1526,24 @@ const AT_STEER_AXLE_CENTRE: [&str; 10] = [
     "cn-jtg-d20-turismo",
     "cn-jtg-d20-camion",
     "cn-jtg-d20-bus-articulado",
+    // Finland's design vehicles: Table 2 of the VO 6/2026 gives the turning
+    // radii «etuakselin keskelle», to the centre of the front axle.
+    "fi-vayla-automovil",
+    "fi-vayla-camion",
+    "fi-vayla-bus",
+    "fi-vayla-tren-modular",
+    "fi-vayla-camion-remolque",
+    "fi-vayla-semirremolque-remolque",
 ];
 
-/// A figure traced by the body alone is read only there: its vehicle is in
-/// no other list of readings.
+/// A figure traced by the body alone, or checked in a test of its own, is
+/// read only there: its vehicle is in no other list of readings.
 #[test]
 fn a_body_only_figure_has_no_other_reading() {
-    for id in BODY_ONLY {
+    for id in OWN_TEST {
+        assert!(!BODY_ONLY.contains(&id), "{id}: read in its own test alone");
+    }
+    for id in BODY_ONLY.into_iter().chain(OWN_TEST) {
         assert!(
             PUBLISHED.iter().any(|p| p.0 == id),
             "{id}: not in PUBLISHED"
@@ -1268,7 +1555,33 @@ fn a_body_only_figure_has_no_other_reading() {
                 && !CLEARANCE.iter().any(|c| c.0 == id)
                 && !RING_CAP.iter().any(|r| r.0 == id)
                 && !RING_INSIDE.iter().any(|r| r.0 == id),
-            "{id}: read at the body alone"
+            "{id}: read at the body, or in its own test, alone"
+        );
+    }
+}
+
+/// The angle a standard computes its design vehicles' turns with caps them:
+/// a source of their steering quotes it, and `max_steer` is that angle,
+/// rounded down, where it governs, and smaller elsewhere.
+#[test]
+fn the_design_angle_of_a_standard_caps_its_vehicles() {
+    let library = builtin();
+    for (id, degrees, quoted, governs) in DESIGN_ANGLE {
+        let v = library
+            .iter()
+            .find(|v| v.id == id)
+            .unwrap_or_else(|| panic!("{id} is not in the library"));
+        assert!(
+            v.sources
+                .iter()
+                .any(|s| s.fields.iter().any(|f| f == "max_steer") && s.locator.contains(quoted)),
+            "{id}: no source of max_steer quotes «{quoted}»"
+        );
+        let room = degrees.to_radians() - v.max_steer;
+        assert!(
+            room >= 0.0 && (room < 1e-11) == governs,
+            "{id}: max_steer {}° against the standard's {degrees}°",
+            v.max_steer.to_degrees()
         );
     }
 }
@@ -1353,6 +1666,9 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             v.sources.iter().any(|s| s.locator.contains(quoted)),
             "{id}: no source quotes «{quoted}»"
         );
+        if OWN_TEST.contains(&id) {
+            continue;
+        }
         let published = if AT_TYRE_CENTRE.contains(&id) {
             let unit = &v.units[0];
             let steer = unit.steer_axle.as_ref().unwrap();
@@ -1418,8 +1734,10 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
                 ));
             }
         }
-        // A turn capped at an axle stop passes its figures on or outside them.
-        let capped = AXLE_STOP.iter().any(|s| s.0 == id && s.2);
+        // A turn capped at an axle stop, or at a standard's own angle, passes
+        // its figures on or outside them.
+        let capped = AXLE_STOP.iter().any(|s| s.0 == id && s.2)
+            || DESIGN_ANGLE.iter().any(|d| d.0 == id && d.3);
         if BODY_ONLY.contains(&id) {
             if wall < published || (!capped && wall > published + TOLERANCE) {
                 failures.push(format!(
@@ -1749,6 +2067,51 @@ fn cat_140_puts_the_centre_of_its_outer_front_tyre_on_7_5_m() {
             "the outer front tyre centre passes at {centre:.5} m"
         );
     }
+}
+
+/// Sweden's ladder truck: the VGU's radius, 13,0 m, is traced by the front
+/// corner of the truck's body, 1,80 m behind the tip of the ladder, which is
+/// the front of the plan. At full lock that corner passes on it, and the
+/// ladder's, 0,925 m from the axis, 1,03 m outside: within the 1,1 m the
+/// standard keeps clear there for tall equipment («hinderfri bredd om 1,1 m
+/// för hög vägutrustning»).
+#[test]
+fn the_ladder_truck_puts_its_body_on_the_radius_and_its_ladder_outside() {
+    let id = "se-vgu-bomberos-escala";
+    let v = builtin().into_iter().find(|v| v.id == id).unwrap();
+    let &(_, published, _) = PUBLISHED.iter().find(|p| p.0 == id).unwrap();
+    let unit = &v.units[0];
+    let [ladder, body] = unit.body[..] else {
+        panic!("{id}: its plan is the ladder and the body")
+    };
+    assert_eq!((ladder.from, ladder.to, body.from), (0.0, 1.8, 1.8));
+    let radius = v.min_front_axle_radius();
+    let path = Path {
+        start: Pose {
+            x: 0.0,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![Segment::Arc {
+            radius,
+            sweep: 3.0 * 2.0 * PI,
+        }],
+    };
+    let pose = simulate(&v, &path, 0.01).last().unwrap().units[0];
+    let corner = |from: f64, width: f64| {
+        let (x, y) = pose.world_point(unit.rear_axle.position - from, -width / 2.0);
+        x.hypot(y - radius)
+    };
+    let traced = corner(body.from, body.width);
+    assert!(
+        (published..=published + TOLERANCE).contains(&traced),
+        "{id}: the corner of the body passes at {traced:.4} m; the printed radius is {published} m"
+    );
+    let outside = corner(ladder.from, ladder.width) - published;
+    assert!(
+        (outside - 1.03).abs() < 0.005 && outside < 1.1,
+        "{id}: the ladder passes {outside:.4} m outside the printed radius"
+    );
 }
 
 /// The Kalmar DRG450 carries its 40' container crosswise ahead of the

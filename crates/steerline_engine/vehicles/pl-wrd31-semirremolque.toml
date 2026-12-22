@@ -1,0 +1,72 @@
+# Tracto con semirremolque 16,50 m (WR-D-31-1): el «Pojazd ciężarowy z naczepą
+# (PN)», tracto de dos ejes y semirremolque de tres, vehículo de diseño de las
+# intersecciones de Polonia, Ministerstwo Infrastruktury, WR-D-31-1 (versión
+# 01, 2022), Tab. 5.4.1 y lámina Z.3. Su radio exterior mínimo, 12,00 m, lo
+# recorren las ruedas.
+id = "pl-wrd31-semirremolque"
+name = "Tracto con semirremolque 16,50 m (WR-D-31-1)"
+class = "Pojazd ciężarowy z naczepą"
+# atan(3.81 / (sqrt(12.00² - 3.81²) - 1.275)) = 20.660°
+max_steer = 0.360588326378
+silueta = "semirremolque"
+
+[[units]]
+length = 5.810
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el alto del conjunto, el de su semirremolque: 4000 mm, 4,000 m, del Profi Liner de cortinas de Krone, también el máximo legal; el frigorífico S.KO COOL SMART de Schmitz Cargobull, de unos 4009 mm en vacío, lo pasa. Se aplica también al tracto, como en los demás tractos de la biblioteca: la cabina de un tracto, con su deflector de techo, llega a 3,5 a 4,1 m, y una cota menor podría quedar bajo la real; el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.430
+rear_overhang = 0.570
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.740
+
+[units.steer_axle]
+position = 1.430
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.240
+track = 1.750
+tyre_width = 0.80
+
+[[units]]
+length = 13.610
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el semirremolque de cortinas Profi Liner de Krone: 4000 mm, 4,000 m, también el máximo legal; el frigorífico S.KO COOL SMART de Schmitz Cargobull, de unos 4009 mm en vacío, lo pasa" }
+front_overhang = 1.610
+rear_overhang = 4.250
+corner_chamfer = 0.0
+towed_from_hitch = 7.750
+
+[units.rear_axle]
+position = 9.360
+track = 1.820
+tyre_width = 0.73
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd ciężarowy z naczepą» (PN): «Długość pojazdu» 16,50 m y «Szerokość pojazdu» 2,55 m; lámina «Z.3. Pojazd ciężarowy z naczepą (PN)», p. 65 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes, el pivote y el frente del semirremolque se leen en su planta, con el largo total como escala, a ±0,02 m. Tracto: ejes a 1,43 y 5,24 m del frente, 3,81 m entre ellos; la lámina dibuja su bastidor solo hasta el eje trasero, y se toma hasta el borde de sus neumáticos, 0,57 m detrás: 5,81 m de largo. El pivote, a 4,50 m del frente, queda 0,74 m delante del eje trasero. Semirremolque: empieza a 2,89 m del frente del tracto, 1,61 m delante del pivote; sus tres ejes, a 10,98, 12,25 y 13,52 m, se tratan con uno equivalente en el del centro, a 12,25 − 4,50 = 7,75 m del pivote, con 16,50 − 12,25 = 4,25 m de voladizo trasero. Cierre: 2,89 + 13,61 = 16,50 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.3. Pojazd ciężarowy z naczepą (PN)», p. 65 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos delanteros de 0,29 m, pares de gemelas del eje motriz de 0,79 m, de la cara exterior de uno a la interior del otro, y de los ejes del semirremolque, de 0,72 m. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina, y cada par de gemelas como un solo neumático ancho, como en la biblioteca: delante, 0,30 m, vía 2,55 − 0,30 = 2,250 m; motriz, 0,80 m, vía 2,55 − 0,80 = 1,750 m; semirremolque, 0,73 m, vía 2,55 − 0,73 = 1,820 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd ciężarowy z naczepą» (PN): «Minimalny zewnętrzny promień skrętu» 12,00 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 12,50 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 6,00 m; leyenda de la lámina «Z.3. Pojazd ciężarowy z naczepą (PN)», p. 65 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,81 m, w = 2,55 m y R = 12,00 m: atan(3,81 / (√(12,00² − 3,81²) − 1,275)) = 20,660°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 12,50 m del corredor serían 20,717°. Con él, esa esquina, viva, pasa a 12,53 m, y en el giro de 180° de la lámina el borde interior pasa a 5,64 m, frente a los 6,00 m impresos (prueba crates/steerline_engine/tests/wrd31.rs). Las directrices no dan un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.3. Pojazd ciężarowy z naczepą (PN)», p. 65 del PDF: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

@@ -1,0 +1,56 @@
+# Bus de dos ejes 13,50 m (WR-D-31-1): el «Autobus dwuosiowy (A2)», vehículo
+# de diseño de las intersecciones de Polonia, Ministerstwo Infrastruktury,
+# WR-D-31-1 (versión 01, 2022), Tab. 5.4.1 y lámina Z.7. Su radio exterior
+# mínimo, 10,50 m, lo recorren las ruedas.
+id = "pl-wrd31-bus-2-ejes"
+name = "Bus de dos ejes 13,50 m (WR-D-31-1)"
+class = "Autobus dwuosiowy"
+# atan(7.00 / (sqrt(10.50² - 7.00²) - 1.275)) = 46.897°
+max_steer = 0.818502012791
+silueta = "bus"
+
+[[units]]
+length = 13.500
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Scania · Scania Irizar i6, i6S & i8, especificación técnica en inglés (21MC256, edición 2022.04)", locator = "p. 2, «Dimensions»: «Height» «i8: 4.0 m», con «i8: 12.4, 13.2, 14.1, 15.0 m» de largo y «Width: 2.55 m»; «Axles and suspensions»: «Configurations: 2-axle, 3-axle with tag axle (steered or non-steered)»", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el autocar de dos ejes más alto de las fichas que se pudieron leer, el Scania Irizar i8, de un piso, que Scania ofrece en Polonia: 4,0 m, 4,000 m, también el máximo legal. La ficha de Irizar, su carrocero, da 3980 mm a sus cuatro largos, y dos ejes solo al de 12,40 m; se toma el mayor de los dos altos. Lo siguen el Lion's Coach C de MAN, de 3870 mm, casi del largo y de la distancia entre ejes de la lámina, el Scania Touring, de 3,8 m, el Setra S 516 HD/2, de 3770 mm, y el Mercedes-Benz Tourismo M/2, de 3680 mm" }
+front_overhang = 2.700
+rear_overhang = 3.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.700
+track = 2.280
+tyre_width = 0.27
+
+[units.rear_axle]
+position = 9.700
+track = 2.280
+tyre_width = 0.27
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Autobus dwuosiowy» (A2): «Długość pojazdu» 13,50 m y «Szerokość pojazdu» 2,55 m; lámina «Z.7. Autobus dwuosiowy (A2)», p. 69 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes se leen en su planta, con el largo total como escala, a ±0,02 m. Eje delantero, a 2,70 m del frente, y trasero, a 9,70 m: 7,00 m entre ejes y 13,50 − 9,70 = 3,80 m de voladizo trasero"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.7. Autobus dwuosiowy (A2)», p. 69 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos de 0,27 m en los dos ejes. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina: neumático de 0,27 m, vía 2,55 − 0,27 = 2,280 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Autobus dwuosiowy» (A2): «Minimalny zewnętrzny promień skrętu» 10,50 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 12,00 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 5,00 m; leyenda de la lámina «Z.7. Autobus dwuosiowy (A2)», p. 69 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,00 m, w = 2,55 m y R = 10,50 m: atan(7,00 / (√(10,50² − 7,00²) − 1,275)) = 46,897°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 12,00 m del corredor serían 50,406°. Con él, esa esquina, viva, pasa a 12,46 m, y en el giro de 180° de la lámina el borde interior pasa a 5,48 m, frente a los 5,00 m impresos (prueba crates/steerline_engine/tests/wrd31.rs). La anchura de paso en ese giro sale casi igual a la de la tabla, 6,96 m frente a 7,00 m, corrida hacia fuera"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.7. Autobus dwuosiowy (A2)», p. 69 del PDF: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

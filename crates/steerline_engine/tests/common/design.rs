@@ -1,7 +1,7 @@
 //! The design vehicles of a standard against the table that defines them:
 //! their dimensions and heights, the axles of their side view and the king
 //! pin of their semi-trailer. Shared by kozorei.rs, gujo.rs, jtg_d20.rs,
-//! sct.rs, dnit.rs, austroads.rs and rts18.rs.
+//! sct.rs, dnit.rs, austroads.rs, rts18.rs, vgu.rs, vayla.rs and wrd31.rs.
 
 use steerline_engine::side_view::{side_view, straight_length, Stroke};
 
@@ -81,15 +81,25 @@ pub fn assert_side_view_axles(designs: &[Design]) {
 /// `hitches` puts them, from the front.
 pub fn assert_king_pins_over_the_rear_axle(designs: &[Design], towed: f64) {
     for d in designs {
+        for pair in vehicle(d.id).units.windows(2) {
+            assert_eq!(pair[0].hitch_from_rear_axle, Some(0.0), "{}", d.id);
+            assert_eq!(pair[1].towed_from_hitch, Some(towed), "{}", d.id);
+        }
+    }
+    assert_couplings(designs);
+}
+
+/// Each towed unit hangs where `hitches` puts its king pin or coupling, from
+/// the front.
+pub fn assert_couplings(designs: &[Design]) {
+    for d in designs {
         let v = vehicle(d.id);
         let mut hitches = Vec::new();
         let mut front = 0.0;
         for pair in v.units.windows(2) {
             let (lead, trailer) = (&pair[0], &pair[1]);
-            assert_eq!(lead.hitch_from_rear_axle, Some(0.0), "{}", d.id);
             let hitch = front + lead.rear_axle.position + lead.hitch_from_rear_axle.unwrap();
             hitches.push(hitch);
-            assert_eq!(trailer.towed_from_hitch, Some(towed), "{}", d.id);
             front = hitch - trailer.front_overhang;
         }
         assert_eq!(hitches.len(), d.hitches.len(), "{}", d.id);

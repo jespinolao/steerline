@@ -1,0 +1,12 @@
+# Bus largo 13,00 m (VGU): ficha de forma del modelo 3D. Vehículo de diseño
+# de la norma sueca, de dos ejes y 3,20 m de alto: la forma del bus urbano
+# de piso bajo Yutong E12 de la biblioteca, a las medidas de su archivo.
+# Cambia el color.
+base = "yutong-e12"
+vehicles = ["se-vgu-bus-largo"]
+style = "bus urbano de piso bajo"
+doors = 3
+
+[colors]
+paint = [134, 176, 156]
+paint_note = "color de catálogo: verde suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"

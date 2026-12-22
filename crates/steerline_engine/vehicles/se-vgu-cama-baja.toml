@@ -1,0 +1,73 @@
+# Tracto con cama baja 19,00 m (VGU): el «Specialfordon Lspec», un tracto de
+# tres ejes con un remolque de cuatro para transportes especiales, como el de
+# una excavadora, vehículo tipo de la norma sueca de trazado, Trafikverket,
+# VGU, Krav, Grundvärden (2024:148, versión 2.0, 2026), Figur 3.21. Gira con
+# los 33° con que la norma calcula los vehículos articulados; su radio
+# impreso, 18,5 m, es el de un giro con 10 m de radio interior.
+id = "se-vgu-cama-baja"
+name = "Tracto con cama baja 19,00 m (VGU)"
+class = "Specialfordon Lspec"
+# 33°, el ángulo de diseño de la norma para los vehículos articulados, redondeado hacia abajo.
+max_steer = 0.575958653158
+silueta = "semirremolque"
+
+[[units]]
+length = 6.900
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, Figur 3.21: «Höjd» 4,5 m", derived = "La norma da un solo alto para todo el conjunto, y se aplica también al tracto, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.400
+rear_overhang = 2.100
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.160
+
+[units.steer_axle]
+position = 1.400
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.800
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 15.430
+width = 2.600
+height = { metres = 2.86, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, Figur 3.21: vista lateral del conjunto sin carga, con su largo acotado, «19,0», como escala; la tabla da «Höjd» 4,5 m, el del conjunto", derived = "La norma da un solo alto, 4,5 m, el del conjunto, que lleva el tracto: con una excavadora encima, la cama baja puede llegar hasta él. La cama se dibuja vacía, como en la figura, y su alto es el de su cuello de cisne, 2,85 m leídos a la escala del largo, redondeado hacia arriba" }
+front_overhang = 1.070
+rear_overhang = 2.500
+corner_chamfer = 0.0
+towed_from_hitch = 11.860
+
+[units.rear_axle]
+position = 12.930
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, Figur 3.21: «Lspec är störst bland typfordonen med en 3-axlig lastbil med 4-axlig trailer med en total ekipagelängd på 19,0 meter. Detta specialfordon kan liknas vid en grävmaskintrailer.»; «Längd» 19,0 m, «Bredd» 2,6 m, «Axelavstånd framaxel till boggiens teoretiska tyngdpunkt» 3,4 m y «Axelavstånd framaxel till kopplingstappen» 3,24 m; la figura acota 1,4, 2,8, 1,3 y 1,4 m en el tracto, 7,6 (de su cola al primer eje del remolque), 2,0 (al centro del grupo de cuatro) y 2,5 m (a la cola), con 0,21 m del pivote al centro del tándem del tracto y 19,0 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Tracto: 1,40 + 2,80 + 1,30 + 1,40 = 6,90 m de largo; su tándem se trata con un eje equivalente donde lo pone la norma, a 3,40 m del delantero (0,60 m detrás del primero de sus dos ejes), con 6,90 − 1,40 − 3,40 = 2,100 m de voladizo trasero; el pivote, a 3,24 m del delantero, queda 3,24 − 3,40 = −0,16 m, delante de ese eje. Remolque: el eje equivalente de sus cuatro ejes va donde lo acota la figura, 2,00 m detrás del primero: a 6,90 + 7,60 + 2,00 = 16,50 m del frente, 16,50 − 4,64 = 11,86 m detrás del pivote, con 2,50 m de voladizo trasero. Su frente no está acotado: leído en la figura con su largo total como escala, queda a 3,57 m del frente del tracto, 1,07 m delante del pivote. Largo: 19,00 − 3,57 = 15,43 m. Los cuatro ejes se dibujan centrados en el equivalente, con el primero donde lo acota la figura: a 2,00 / 1,5 = 1,333 m"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, Figur 3.21: la tabla da el ancho, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, Figur 3.21: «Vändradie 18,5 m med körvidd 8,5 m»; p. 16 del PDF: «För ledade fordon med normalt körsätt har förutsatts att framhjul/styrhjul har dimensionerande hjulutslag 33° vilket ger inre minimiradie (Rmin) 10,0 m, alla större radier än Rmin kan således väljas.» y «För analys av maxutnyttjande av vändförmåga kan dimensionerande styrlinje för hjulutslag om 40˚ istället användas»; Tabell 3.4, «Medelvärde maximalt hjulutslag», vehículos articulados: 41,25˚"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La VGU calcula los giros de los vehículos articulados, con conducción normal, con 33° de giro de las ruedas, y deja 40° para analizar toda su capacidad de giro; 41,25° es su media del tope real. Se toman los 33°, el menor y el del lado seguro, redondeados hacia abajo. El radio impreso, 18,5 m, no es el de ese ángulo: con la anchura de paso, 8,5 m, deja el borde interior en 10,0 m, el radio interior mínimo que la norma fija en su p. 16. En un giro en régimen con el borde interior del conjunto en 10,0 m, la esquina delantera exterior del modelo pasa a 18,32 m, y la anchura de paso es de 8,32 m (prueba crates/steerline_engine/tests/vgu.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.16 «Specialfordon Lspec», p. 28 del PDF, Figur 3.21: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

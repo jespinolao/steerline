@@ -121,13 +121,20 @@ def trazo(draw, puntos, color, ancho):
 
 
 def dentro(poligono, p, tol=1e-6):
-    n = len(poligono)
-    for i in range(n):
-        (ax, ay), (bx, by) = poligono[i], poligono[(i + 1) % n]
-        cruz = (bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax)
-        if cruz / max(math.hypot(bx - ax, by - ay), 1e-12) < -tol:
-            return False
-    return True
+    """Si `p` cae en el polígono o en su borde. El contorno escalonado de una
+    planta de rectángulos no es convexo."""
+    x, y = p
+    adentro = False
+    for i, (ax, ay) in enumerate(poligono):
+        bx, by = poligono[(i + 1) % len(poligono)]
+        dx, dy = bx - ax, by - ay
+        t = ((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-12)
+        t = min(max(t, 0.0), 1.0)
+        if math.hypot(x - ax - t * dx, y - ay - t * dy) <= tol:
+            return True
+        if (ay > y) != (by > y) and x < ax + (y - ay) * dx / dy:
+            adentro = not adentro
+    return adentro
 
 
 def encuadre(vehiculo, zoom):

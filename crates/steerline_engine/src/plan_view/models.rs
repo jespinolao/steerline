@@ -4,6 +4,7 @@ use super::{Role, Sketch};
 use crate::{Silhouette, Vehicle};
 
 mod commercial;
+mod diseno;
 mod passenger;
 
 pub(crate) use commercial::{
@@ -13,11 +14,15 @@ pub(crate) use passenger::car_cabin;
 
 /// Si el dibujo propio de la unidad `index` sigue su planta de rectángulos
 /// (`Unit::body`): el reach stacker dibuja su contenedor y su máquina en
-/// los rectángulos de ella.
+/// los rectángulos de ella, y el carro con escala de la VGU, su escala y su
+/// carrocería.
 pub(super) fn follows_body_plan(vehicle: &Vehicle, index: usize) -> bool {
     matches!(
         (vehicle.catalogue_id(), index),
-        ("ficha-portuario-kalmar-drg450", 0)
+        (
+            "ficha-portuario-kalmar-drg450" | "se-vgu-bomberos-escala",
+            0
+        )
     )
 }
 
@@ -33,6 +38,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // su caja llega a 8,00 m del frente, 0,82 m antes del frente del
         // segundo, y detrás va el bastidor con su quinta rueda.
         ("dg2018-t3s2s2", 1) => return commercial::lead_semitrailer(sketch, 8.0),
+        // El «link» del tren modular de 34,50 m de la VGU: su caja, de 7,8 m,
+        // y detrás el bastidor con la quinta rueda del último semirremolque.
+        ("se-vgu-tren-modular-34", 2) => return commercial::lead_semitrailer(sketch, 7.8),
         // El automóvil del P/T y del P/B de AASHTO arrastra su remolque: se
         // dibuja como la F-150 de cabina simple, a sus medidas.
         ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
@@ -40,22 +48,54 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // El remolque del automóvil con remolque de Austroads es una casa
         // rodante con su lanza, dentro de la planta de cálculo de la guía.
         ("au-austroads-automovil-remolque", 1) => return commercial::caravan(sketch),
+        // La casa rodante de la VGU empieza en el frente de su caja, 1,10 m
+        // detrás del enganche: su lanza la dibuja `PlanView::at`.
+        ("se-vgu-automovil-casa-rodante", 1) => return commercial::caravan_box(sketch, 0.0),
         // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
         // frente de furgón, como en su modelo 3D.
         ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
-        // (el del T3S2S1S2 y el del remolque del C2R1), y el dolly de dos
+        // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
-        // atrás del eje que la del WB-20D.
-        ("mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2", 2)
-        | ("dg2018-c2r1", 1)
-        | ("au-austroads-tren-tipo-1", 2) => {
+        // atrás del eje que la del WB-20D, y los de los trenes de la VGU, de
+        // Väylävirasto y de las WR-D.
+        _ if id != "aashto-wb-20d" && crate::side_view::is_converter_dolly(id, index) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
         }
         ("ficha-camabaja-tracto-fontaine-55t", 0) => return commercial::heavy_tractor(sketch),
         ("ficha-camabaja-tracto-fontaine-55t", 1) => return commercial::lowboy_trailer(sketch),
         ("ficha-portuario-kalmar-drg450", 0) => return commercial::reach_stacker(sketch),
+        // Vehículos de diseño con dibujo propio (`diseno`).
+        ("se-vgu-camion-forestal", 0) => return diseno::timber_truck(sketch),
+        ("se-vgu-camion-forestal", 2) => return diseno::timber_trailer(sketch),
+        ("se-vgu-tractor-agricola" | "pl-wrd31-tractor-agricola", 0) => {
+            return diseno::farm_tractor(sketch)
+        }
+        ("se-vgu-tractor-agricola", 1) => return diseno::farm_tipper(sketch),
+        ("pl-wrd31-tractor-agricola", 2 | 4) => return diseno::bale_trailer(sketch),
+        ("se-vgu-cama-baja", 0)
+        | ("se-vgu-semirremolque", 0)
+        | ("fi-vayla-semirremolque-remolque", 0)
+        | ("pl-wrd31-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        ("se-vgu-cama-baja", 1) => return diseno::low_loader(sketch),
+        // Los camiones de la VGU, de Väylävirasto y de las WR-D, solos o con
+        // su remolque: su cabina llega 0,82 m detrás del eje delantero, como
+        // la del camión de 2 ejes de REDEVU.
+        (
+            "se-vgu-camion-pesado"
+            | "se-vgu-tren-modular-25"
+            | "se-vgu-tren-modular-34"
+            | "fi-vayla-camion"
+            | "fi-vayla-tren-modular"
+            | "fi-vayla-camion-remolque"
+            | "pl-wrd31-camion"
+            | "pl-wrd31-camion-remolque",
+            0,
+        ) => {
+            let axle = sketch.unit.steer_axle.as_ref().map_or(1.22, |a| a.position);
+            return commercial::truck_with_cab(sketch, axle + 0.82);
+        }
         _ => {}
     }
     if vehicle.units.len() == 1 {
@@ -76,6 +116,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             // detrás de él.
             "au-austroads-vehiculo-servicio" => return commercial::truck_with_cab(sketch, 2.32),
             "au-austroads-camion-bus-rigido" => return commercial::truck_with_cab(sketch, 3.02),
+            "se-vgu-camion-cisterna" => return diseno::tank_truck(sketch),
+            "se-vgu-bomberos-escala" => return diseno::ladder_truck(sketch),
+            "se-vgu-quitanieves" => return diseno::snow_plough(sketch),
+            "pl-wrd31-camion-municipal" => return diseno::refuse_collector(sketch),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha
@@ -146,20 +190,35 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
         return (0.96, 0.96);
     }
     // Los remolques de los vehículos recreativos de AASHTO (la casa rodante
-    // del P/T y el bote del P/B y del MH/B) y la casa rodante de Austroads
-    // llevan neumáticos de automóvil: el largo gráfico de su clase.
+    // del P/T y el bote del P/B y del MH/B) y las casas rodantes de Austroads
+    // y de la VGU llevan neumáticos de automóvil: el largo gráfico de su
+    // clase.
     if index > 0
         && matches!(
             id,
-            "aashto-p-t" | "aashto-p-b" | "aashto-mh-b" | "au-austroads-automovil-remolque"
+            "aashto-p-t"
+                | "aashto-p-b"
+                | "aashto-mh-b"
+                | "au-austroads-automovil-remolque"
+                | "se-vgu-automovil-casa-rodante"
         )
     {
         return (0.66, 0.66);
+    }
+    // El remolque del tractor agrícola de la VGU, a la escala vertical de su
+    // figura (1,15 m).
+    if (id, index) == ("se-vgu-tractor-agricola", 1) {
+        return (1.15, 1.15);
     }
     if index > 0 {
         return (0.98, 0.98);
     }
     match id {
+        // Los tractores agrícolas: el de la VGU, a la escala vertical de su
+        // figura (1,55 y 1,84 m); el de las WR-D, más chico, con los que
+        // caben entre sus ejes, a 2,48 m.
+        "se-vgu-tractor-agricola" => return (1.55, 1.85),
+        "pl-wrd31-tractor-agricola" => return (1.25, 1.70),
         // 18.00-25 de puerto: 1,666 a 1,675 m (BKT, Titan); X = 0,835 m.
         "ficha-portuario-kalmar-drg450" => return (1.670, 1.670),
         "ficha-cargador-cat-950gc" => return (1.615, 1.615),
@@ -186,6 +245,17 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     }
     let d = tyre_diameter(vehicle, index);
     (d, d)
+}
+
+/// Los tractores agrícolas de la VGU y de las WR-D: sus ruedas, más grandes
+/// que el tope gráfico de `Sketch::tyres` para su largo, van en su tamaño
+/// real.
+pub(super) fn is_farm_tractor(vehicle: &Vehicle, index: usize) -> bool {
+    index == 0
+        && matches!(
+            vehicle.catalogue_id(),
+            "se-vgu-tractor-agricola" | "pl-wrd31-tractor-agricola"
+        )
 }
 
 /// Las motocicletas y el triciclo de las fichas dibujan sus neumáticos en su

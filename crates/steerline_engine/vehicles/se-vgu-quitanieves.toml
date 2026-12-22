@@ -1,0 +1,59 @@
+# Camión quitanieves 10,95 m (VGU): el «Driftfordon Ldrift», el vehículo de
+# conservación que más espacio pide, un camión de tres ejes con hoja
+# quitanieves, vehículo tipo de la norma sueca de trazado, Trafikverket, VGU,
+# Krav, Grundvärden (2024:148, versión 2.0, 2026), Figur 3.23. Lleva la hoja
+# plegada, de 3,7 m de ancho, la única con radio de giro impreso; desplegada
+# mide 4,5 m. Como la norma, cuenta ese ancho en todo el largo; los dibujos
+# llevan el camión con sus 2,6 m.
+id = "se-vgu-quitanieves"
+name = "Camión quitanieves 10,95 m (VGU)"
+class = "Driftfordon Ldrift"
+# 42,5°, el ángulo de la norma; atan(5.90 / (sqrt(12.0² - 8.75²) - 1.850)) = 42.842°, mayor
+max_steer = 0.741764932097
+silueta = "camion"
+
+[[units]]
+length = 10.950
+width = 3.700
+height = { metres = 3.4, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.18 «Driftfordon Ldrift», p. 30 del PDF, Figur 3.23: «Höjd» 3,4 m" }
+front_overhang = 2.850
+rear_overhang = 2.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.850
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.750
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.18 «Driftfordon Ldrift», p. 30 del PDF, Figur 3.23: «Längd» 10,95 m, «Bredd fordon» 2,6 m, «Bredd utfällt snöblad» 4,5 m, «Bredd infällt snöblad» 3,7 m, «Axelavstånd framaxelboggins teoretiska tyngdpunkt» 5,90 m, «Överhäng fram kaross» 1,40 m, «Tilläggsöverhäng fäste snöblad» 0,45 m y «Djup snöblad» 1,0 m; la figura acota 1,0, 0,45, 1,4, 5,2, 1,4, 1,5 y 10,95 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La hoja y su soporte van delante del camión: voladizo delantero 1,00 + 0,45 + 1,40 = 2,850 m. El tándem se trata con un eje equivalente donde lo pone la norma, a 5,90 m del eje delantero, el centro de sus dos ejes (5,20 + 1,40 / 2). Voladizo trasero desde ese eje: 10,95 − 2,85 − 5,90 = 2,200 m. El ancho es el de la hoja plegada, 3,70 m, en todo el largo, como lo cuenta la VGU en la anchura de paso que imprime: a giro máximo, de la esquina exterior de la hoja al costado interior, el modelo barre 7,46 m, los 7,5 m impresos, y con los 2,60 m del camión detrás de la hoja barrería 6,91 m (prueba crates/steerline_engine/tests/vgu.rs). Así, cada costado del camión se calcula 0,55 m más afuera que el real, y al entrar a tope en un giro la cola se sale hasta 0,29 m de la línea de la hoja, lo que el camión real no hace, del lado seguro. Los dibujos llevan la hoja, su soporte y el camión con sus anchos"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.18 «Driftfordon Ldrift», p. 30 del PDF, Figur 3.23: la tabla da el ancho, 2,6 m, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,60 − 0,30 = 2,300 m en todos los ejes, con el ancho del camión y no el de la hoja. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.18 «Driftfordon Ldrift», p. 30 del PDF, Figur 3.23: «Vändradie 12,0 m med körvidd 7,5 m» «(vid infällt snöblad)»; p. 16 del PDF, Tabell 3.4 «Maximalt hjulutslag samt värden för hjulutslag per rattvarv och ”Lock-to-lock time”», columna «Styrlinje, teoretiskt hjulutslag för stela fordon»: 42,5˚; y su texto: «Vänddiameter kan liknas vid vändning mellan två trottoarer. Vid beräkning av vändradie och körvidd för oledade fordon har maximalt rattutslag på 42,5˚ använts.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la esquina delantera exterior de la hoja plegada, y no la rueda delantera exterior: con la esquina sobre 12,0 m, las cotas de la figura dan una anchura de paso («körvidd») de 7,49 m, los 7,5 m impresos, y con la rueda exterior sobre ese radio darían 4,70 m, con un giro de 32,8°. La VGU calcula el radio y la anchura de paso de los vehículos rígidos con 42,5° de giro de las ruedas, así que se toma el menor de dos ángulos: esos 42,5° y el que pone esa esquina, viva, sobre el radio impreso, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,90 m, a = 2,85 m, w = 3,70 m y R = 12,00 m: atan(5,90 / (√(12,00² − 8,75²) − 1,85)) = 42,842°. Mandan los 42,5° de la norma, redondeados hacia abajo, y la esquina pasa a 12,053 m, 0,053 m por fuera del radio impreso (prueba crates/steerline_engine/tests/published_radius.rs)"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.18 «Driftfordon Ldrift», p. 30 del PDF, Figur 3.23: la planta dibuja la cabina y la plataforma con esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta de la figura"

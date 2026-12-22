@@ -126,10 +126,11 @@ fn only_the_sources_of_a_body_plan_name_it() {
 /// Factory profiles with documented wheel envelopes use the published dimensions.
 /// Legacy profiles and commercial dual-tyre profiles reach the body side, unless
 /// their sheet gives the width over the rear twins: the O 500 U's rear view gives
-/// 2 464 mm over them, narrower than the 2 515 mm of its front view.
+/// 2 464 mm over them, narrower than the 2 515 mm of its front view, and Sweden's
+/// VGU prints the 2,6 m of the plough truck, narrower than its 3,7 m blade.
 #[test]
 fn rear_wheel_traces_match_the_documented_width() {
-    const WIDTH_OVER_THE_REAR_TWINS: [&str; 1] = ["mercedes-benz-o500u"];
+    const WIDTH_OVER_THE_REAR_TWINS: [&str; 2] = ["mercedes-benz-o500u", "se-vgu-quitanieves"];
     use steerline_engine::kinematics::simulate;
     use steerline_engine::path::{Path, Pose, Segment};
     use steerline_engine::sweep::sweep;
@@ -224,10 +225,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 162);
+    assert_eq!(ids.len(), 195);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 162);
+    assert_eq!(ids.len(), 195);
 }
 
 #[test]
@@ -356,7 +357,11 @@ fn every_builtin_names_its_silhouette() {
             | "aashto-p-b"
             | "br-dnit-vp"
             | "au-austroads-automovil"
-            | "au-austroads-automovil-remolque" => Auto,
+            | "au-austroads-automovil-remolque"
+            | "se-vgu-automovil"
+            | "se-vgu-automovil-casa-rodante"
+            | "fi-vayla-automovil"
+            | "pl-wrd31-automovil" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -373,7 +378,15 @@ fn every_builtin_names_its_silhouette() {
             | "br-dnit-o"
             | "br-dnit-or"
             | "au-austroads-bus-rigido-largo"
-            | "nz-rts18-bus-turismo" => Bus,
+            | "nz-rts18-bus-turismo"
+            | "se-vgu-minibus"
+            | "se-vgu-bus-urbano"
+            | "se-vgu-bus-largo"
+            | "se-vgu-bus-3-ejes"
+            | "se-vgu-bus-3-ejes-direccional"
+            | "fi-vayla-bus"
+            | "pl-wrd31-bus-2-ejes"
+            | "pl-wrd31-bus-3-ejes" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
             | "es31ic-furgon"
@@ -390,7 +403,22 @@ fn every_builtin_names_its_silhouette() {
             | "au-austroads-vehiculo-servicio"
             | "au-austroads-camion-bus-rigido"
             | "nz-rts18-camion-mediano"
-            | "nz-rts18-camion-grande" => Camion,
+            | "nz-rts18-camion-grande"
+            | "se-vgu-camion-cisterna"
+            | "se-vgu-camion-pesado"
+            | "se-vgu-camion-forestal"
+            | "se-vgu-tractor-agricola"
+            | "se-vgu-tren-modular-25"
+            | "se-vgu-tren-modular-34"
+            | "se-vgu-bomberos-escala"
+            | "se-vgu-quitanieves"
+            | "fi-vayla-camion"
+            | "fi-vayla-tren-modular"
+            | "fi-vayla-camion-remolque"
+            | "pl-wrd31-camion-municipal"
+            | "pl-wrd31-camion"
+            | "pl-wrd31-camion-remolque"
+            | "pl-wrd31-tractor-agricola" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -418,12 +446,18 @@ fn every_builtin_names_its_silhouette() {
             | "au-austroads-bitren-26"
             | "au-austroads-tren-tipo-1"
             | "au-austroads-tritren"
-            | "nz-rts18-semirremolque" => Semirremolque,
+            | "nz-rts18-semirremolque"
+            | "se-vgu-semirremolque"
+            | "se-vgu-cama-baja"
+            | "fi-vayla-semirremolque-remolque"
+            | "pl-wrd31-semirremolque" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
             | "es31ic-autobus-articulado"
             | "cn-jtg-d20-bus-articulado"
-            | "au-austroads-bus-articulado" => BusArticulado,
+            | "au-austroads-bus-articulado"
+            | "se-vgu-bus-articulado"
+            | "pl-wrd31-bus-articulado" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
             other => panic!("{other}: sin silueta esperada en la prueba"),

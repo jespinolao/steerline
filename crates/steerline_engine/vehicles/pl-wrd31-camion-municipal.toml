@@ -1,0 +1,57 @@
+# Camión recolector 9,90 m (WR-D-31-1): el «Pojazd komunalny (np. śmieciarka)
+# (PK)», camión de servicio municipal de tres ejes, por ejemplo un recolector
+# de basura, vehículo de diseño de las intersecciones de Polonia, Ministerstwo
+# Infrastruktury, WR-D-31-1 (versión 01, 2022), Tab. 5.4.1 y lámina Z.2. Su
+# radio exterior mínimo, 9,15 m, lo recorren las ruedas.
+id = "pl-wrd31-camion-municipal"
+name = "Camión recolector 9,90 m (WR-D-31-1)"
+class = "Pojazd komunalny (np. śmieciarka)"
+# atan(4.78 / (sqrt(9.15² - 4.78²) - 1.275)) = 36.216°
+max_steer = 0.632090698596
+silueta = "camion"
+
+[[units]]
+length = 9.900
+width = 2.550
+height = { metres = 3.5, basis = "reference", document = "FAUN Umwelttechnik y Ekocel · Variopress, folleto en polaco (VP 04/2014 A-D)", locator = "p. 1, «Przykładowo cały pojazd»: «Wysokość, bez ładunku ok., przy wysokości ramy 1.000 mm» 3.500 en las cajas de 10 a 29 m³, entre ellas las de los modelos 522 y 524, de 22 y 24 m³, con «Długość całkowita ok., bez układu zasypowego [mm]» de 9.050 y 9.270", derived = "Las directrices no dan el alto de sus vehículos de diseño: su tabla da el largo y el ancho, y sus láminas son plantas. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Polonia 4,00 m (Dz.U. 2024 poz. 502, § 2 ust. 4). Se toma el recolector de carga trasera Variopress de FAUN, que vende en Polonia Ekocel: 3500 mm en marcha, 3,500 m, sobre un bastidor de 1000 mm de alto; los demás carroceros cuyos folletos se pudieron leer no dan el alto del camión completo, salvo el Rotopress de FAUN, de 3370 mm. Vaciando la carga, con el portón arriba, llega a 5600 mm: ese alto no es el de un camión que circula, y no se dibuja" }
+front_overhang = 1.520
+rear_overhang = 3.600
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.520
+track = 2.290
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 6.300
+track = 1.830
+tyre_width = 0.72
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd komunalny (np. śmieciarka)» (PK): «Długość pojazdu» 9,90 m y «Szerokość pojazdu» 2,55 m; lámina «Z.2. Pojazd komunalny, np. śmieciarka (PK)», p. 64 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes se leen en su planta, con el largo total como escala, a ±0,02 m. Eje delantero, a 1,52 m del frente; los del tándem, a 5,67 y 6,93 m, se tratan con un eje equivalente en su centro, a 6,30 m: 4,78 m entre ejes y 9,90 − 6,30 = 3,60 m de voladizo trasero"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.2. Pojazd komunalny, np. śmieciarka (PK)», p. 64 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos delanteros de 0,26 m y pares de gemelas del tándem de 0,72 m, de la cara exterior de uno a la interior del otro. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina, y cada par de gemelas como un solo neumático ancho, como en la biblioteca: delante, 0,26 m, vía 2,55 − 0,26 = 2,290 m; detrás, 0,72 m, vía 2,55 − 0,72 = 1,830 m"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd komunalny (np. śmieciarka)» (PK): «Minimalny zewnętrzny promień skrętu» 9,15 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 10,00 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 5,75 m; leyenda de la lámina «Z.2. Pojazd komunalny, np. śmieciarka (PK)», p. 64 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,78 m, w = 2,55 m y R = 9,15 m: atan(4,78 / (√(9,15² − 4,78²) − 1,275)) = 36,216°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 10,00 m del corredor serían 36,368°. Con él, esa esquina, viva, pasa a 10,03 m, y en el giro de 180° de la lámina el borde interior pasa a 5,28 m, frente a los 5,75 m impresos (prueba crates/steerline_engine/tests/wrd31.rs)"
+
+[[sources]]
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+locator = "lámina «Z.2. Pojazd komunalny, np. śmieciarka (PK)», p. 64 del PDF: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

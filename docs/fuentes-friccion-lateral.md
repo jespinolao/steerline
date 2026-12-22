@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia, el 2026-12-21.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia, Suecia, Finlandia y Polonia, el 2026-12-21.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -238,7 +238,7 @@ Radios mínimos del Quadro 5.4.3.2 (p. 71), en m, por peralte máximo:
 - **La columna deseable.** Steerline toma el máximo deseable, el que Main Roads pide aplicar primero: usar el absoluto (0,30 de 30 a 70 km/h; 0,26, 0,20, 0,16 y 0,12 de 80 a 110 km/h) es en Australia Occidental una «Departure from Standards», sujeta a la aprobación de su Manager Road & Traffic Engineering (§1.2, p. 9).
 - **La relación.** La misma de Steerline. El suplemento no la repite: se lee con la Part 3 de Austroads de 2021 (p. 8). Sus *Horizontal Curve Tables for General Road Design* (Main Roads, versión 5, D24#871795, junio de 2024), hechas con la columna deseable de esta tabla (suplemento, p. 30; tablas, §1, p. 4), calculan con ella el peralte (§3.4, p. 5): sobre 6 %, e = V² / (127 · R) − f, la «Horizontal Curve Equation»; hasta 6 %, lo reparten con e = V² · e<sub>max</sub> / (127 · R · (e<sub>max</sub> + f)), con e<sub>max</sub> = 6 %.
 - **Los peraltes de esas tablas.** No dicen cómo redondean el peralte; sus filas lo suben al 0,5 % siguiente. Donde no pasa del bombeo de 3 %, imprimen el bombeo, o −3 % donde admiten el peralte adverso. De 30 a 110 km/h, la fórmula da con la f de Steerline cada peralte impreso sobre el bombeo de sus 108 radios, de 45 a 3 000 m; a 120 y 130 km/h los da con 0,11, no con el 0,12 que Steerline aplica sobre 110 km/h (abajo, «Sobre 110 km/h»). Desde 40 km/h, una centésima más o menos ya no da algunos (prueba `mrwa_2026_friction_gives_the_superelevations_of_its_curve_tables`, en `crates/steerline_engine/tests/side_friction.rs`, con 28 de ellos).
-- **No coincide con ninguna de las otras catorce tablas:** cada una da otra f en alguna de sus velocidades (prueba `mrwa_2026_is_its_table_7_5`, en el mismo archivo).
+- **No coincide con ninguna de las otras tablas:** cada una da otra f en alguna de sus velocidades (prueba `mrwa_2026_is_its_table_7_5`, en el mismo archivo).
 - **Llana en dos tramos:** 0,24 de 30 a 60 km/h y 0,12 de 100 a 110 km/h.
 - **Peralte.** El máximo general de Main Roads es 6 %, y 10 % en los ramales de giro y los lazos (§7.7.3, p. 31): cabe en el de Steerline, de −10 a 10 %.
 - **Bajo 30 km/h** Steerline aplica la primera fila, 0,24, por su regla general: el suplemento no da fila ni regla bajo 30 km/h, y es el mismo valor que la tabla da de 30 a 60 km/h. En una curva de 15 m sin peralte, la tabla da 21,4 km/h (véase abajo).
@@ -265,7 +265,7 @@ Radios mínimos del Quadro 5.4.3.2 (p. 71), en m, por peralte máximo:
 - **Bajo 40 km/h** Steerline aplica la primera fila, 0,30, por su regla general: la guía no da f deseable ni regla bajo 40 km/h. Las tablas y figuras de su capítulo 7 empiezan en 40 km/h, y la línea deseable de los coches de la Figure G.3, en 50 km/h. En una curva de 15 m sin peralte, la tabla da 23,9 km/h (cálculo propio, véase abajo).
 - **Sobre 130 km/h** Steerline aplica la última fila, 0,11, y la nota del cuadro nombra los 130 km/h.
 - **Frente a MRWA 2026.** La columna deseable de Main Roads Western Australia es igual de 60 a 110 km/h, y a 40 y 50 km/h da 0,24 donde Austroads da 0,30. En Australia Occidental rige la de Main Roads (arriba): su suplemento reemplaza allí a esta tabla (suplemento de Main Roads, p. 8).
-- **No coincide con ninguna de las otras catorce tablas:** a 40 km/h, su 0,30 es la f más alta de todas (prueba `austroads_2026_is_its_table_7_5`, en el mismo archivo).
+- **No coincide con ninguna de las otras tablas:** a 40 km/h, su 0,30 es la f más alta de todas (prueba `austroads_2026_is_its_table_7_5`, en el mismo archivo).
 
 | km/h | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -301,9 +301,61 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 | 120 | – | 667 | – | – |
 | 130 | – | 783 | – | – |
 
+## VGU 2024 (Suecia)
+
+**Basada en** Trafikverket, *Vägars och gators utformning (VGU): Krav, Grundvärden*, publicación 2024:148, versión 2.0, de 16 de diciembre de 2026: la fricción lateral de diseño («dimensionerande sidofriktion») de los apartados 3.1.3 «Sidofriktion och sidoacceleration», p. 8, y 3.3.1 «Hastighetsbeteende i kurva», p. 38. Recopilada el 2026-12-21. Las páginas son las del PDF.
+
+- **Su nombre.** «VGU 2024», la sigla de la norma y el año de la publicación.
+- **Una fórmula, no una tabla:** f<sub>s</sub> = 0,28 · e<sup>−0,0096 · V</sup>, con V en km/h, que la Figur 3.1 (p. 7) dibuja de 10 a 130 km/h. Steerline la guarda cada 10 km/h, redondeada hacia abajo a la milésima. Entre dos filas, la recta no pasa de la fórmula en más de una diezmilésima (prueba `vgu_2024_is_its_formula_rounded_down`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **La de la conducción suave.** Ya considera la comodidad (p. 8). Para estimar la velocidad en radios pequeños, la VGU distingue la conducción suave («mjukt»), con esta fricción, y la dura («hårt»), con un 50 % más (p. 42). Steerline toma la suave, la menor.
+- **La relación.** La misma de Steerline, con las unidades de la VGU: R ≥ V² / (g · (f<sub>s</sub> ± E)), con V en m/s, g = 9,82 m/s² y E el peralte (p. 38). Con V en km/h, g · 3,6² es 127,3, no 127: la diferencia es del 0,2 %.
+- **Su ejemplo.** En una curva de 50 m con un peralte de 5,5 %, la VGU da algo más de 39 km/h con la conducción suave y algo más de 45 km/h con la dura (p. 42): son los que da Steerline con esta fricción y con un 50 % más (prueba `vgu_2024_friction_gives_the_speeds_of_its_example`).
+- **Peralte.** Para estimar la velocidad en radios pequeños, la VGU usa normalmente 0 % (p. 42).
+- **Bajo 10 km/h y sobre 130 km/h** Steerline aplica la primera y la última fila, por su regla general. En una curva de 15 m sin peralte da 20,9 km/h (véase abajo).
+
+| km/h | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,254 | 0,231 | 0,209 | 0,190 | 0,173 | 0,157 | 0,142 | 0,129 | 0,118 | 0,107 | 0,097 | 0,088 | 0,080 |
+
+## LO 30/2013 (Finlandia)
+
+**Basada en** Liikennevirasto (hoy, Väylävirasto), *Tien suuntauksen suunnittelu*, Liikenneviraston ohjeita 30/2013: la Taulukko 2.5 «Mitoittavat sivukitkakertoimet», p. 12, columna «Hyvä/tyydyttävä» (nivel bueno y satisfactorio), por velocidad de cálculo, de 30 a 120 km/h. Sigue en la lista de guías de carreteras vigentes de Väylävirasto del 1 de septiembre de 2026. Recopilada el 2026-12-21. Las páginas citadas son las impresas.
+
+- **Su nombre.** «LO 30/2013», la serie y el número de la guía: *Liikenneviraston ohjeita* 30/2013.
+- **La columna.** La tabla da otra, «Välttävä» (nivel aceptable), con más fricción, de 0,22 a 30 km/h a 0,08 a 120 km/h, y la Taulukko 5.1 solo la usa en zonas urbanas («taajama»). Steerline toma la menor.
+- **Un máximo, por seguridad y comodidad,** que la fricción lateral de cálculo no debe pasar (p. 12). Con el pavimento resbaladizo o helado puede ser menor que el de la tabla, dice la misma página.
+- **La relación.** La misma de Steerline: R = v² / (127 · (q + f<sub>s</sub>)), con q el peralte (apartado 5.2.2, p. 33).
+- **Los radios de la Taulukko 5.1** (p. 34). Da, por velocidad y peralte de 2 a 6 %, el radio mínimo («Vähimmäisarvo») de esa fórmula, redondeado a los 5, 10, 50 o 100 m. De 40 a 120 km/h, la f de Steerline es la que mejor los da: una centésima más o menos se aleja más. A 30 km/h, donde el redondeo pesa más, cada uno queda a 3,1 m o menos (prueba `lo_30_2013_friction_gives_the_minimum_radii_of_its_table_5_1`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,17, por su regla general: la guía no da fila ni regla bajo esa velocidad. En una curva de 15 m sin peralte da 18,0 km/h, como la DG-2018 (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,06, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 100 | 120 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,17 | 0,15 | 0,13 | 0,11 | 0,10 | 0,09 | 0,07 | 0,06 |
+
+## WR-D-24-2 (Polonia)
+
+**Basada en** Ministerstwo Infrastruktury, *Wytyczne projektowania ulic. Część 2: Kształtowanie geometryczne i wyposażenie techniczne*, WR-D-24-2, versión 01, recomendada por el ministro el 27 de julio de 2026 y vigente desde ese día: la fórmula (6.2.1) del apartado 6.2, p. 21, de 30 a 80 km/h. Su coeficiente de fricción es el de *Wytyczne projektowania odcinków dróg zamiejskich. Część 2: Kształtowanie geometryczne*, WR-D-22-2, versión 01, de 23 de enero de 2023: la fórmula (7.1.3), p. 40. Recopilada el 2026-12-21. Las páginas son las de los PDF.
+
+- **Su nombre.** «WR-D-24-2», el de la directriz de calles, de donde salen la fórmula y sus partes. Es de uso voluntario, como las demás directrices WR-D (p. 2).
+- **La relación.** La misma de Steerline: R = V² / (127 · (0,925 · n · f + 0,01 · q)), con q el peralte en %. La fricción lateral de Steerline es 0,925 · n · f:
+  - f = −0,124 · ln V + 0,8912, el coeficiente de fricción de cálculo («miarodajny współczynnik tarcia»), con V en km/h;
+  - 0,925 lo reduce en el sentido transversal;
+  - n, la parte que se deja usar de lado: 0,40 a 30 y 40 km/h, 0,35 a 50 km/h y, desde 60 km/h, 0,30 en la clase G y 0,25 en la clase GP.
+- **Una sola f por velocidad.** A 60 y 70 km/h, la clase G daría 0,106 y 0,101: Steerline toma la de la clase GP, la menor. Cada fila es la fórmula, redondeada hacia abajo a la milésima (prueba `wr_d_24_2_is_its_formula_rounded_down`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **A 80 km/h con más de 5 % de peralte,** el texto baja n a 0,20, pero la Tab. 6.2.2 imprime 360 m con 6 %, el radio que sale con 0,25; con 0,20 serían 405 m. Steerline sigue la tabla.
+- **Los radios de la Tab. 6.2.2** (p. 21). Da el radio por velocidad, clase y peralte, de −2,5 a 6 %, y admite redondear hasta un 5 %. Con la f de Steerline salen los de 50 km/h y los de la clase GP a menos de un 2 %, y los de 30 y 40 km/h, redondeados a los 5 m, a menos de 3,4 m (prueba `wr_d_24_2_friction_gives_the_radii_of_its_table_6_2_2`, en el mismo archivo).
+- **Solo las calles.** Fuera de las ciudades, la WR-D-22-2 (p. 40) hace que n suba con el peralte (0,20 con el bombeo contrario, y 0,06 · q − 0,02 desde el 2 %), así que su fricción no depende solo de la velocidad y no cabe en una tabla: no está.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,173, por su regla general: la directriz no da valores bajo esa velocidad. En una curva de 15 m sin peralte da 18,2 km/h (véase abajo).
+- **Sobre 80 km/h** Steerline aplica la última fila, 0,080, y la nota del cuadro nombra los 80 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 |
+|---|---|---|---|---|---|---|
+| f | 0,173 | 0,160 | 0,131 | 0,088 | 0,084 | 0,080 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, 18,5 km/h con la Norma 3.1-IC, 19,5 km/h con la DNER 1999, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018 y con la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la Norma 3.1-IC, 19,5 km/h con la DNER 1999, 20,9 km/h con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

@@ -26,6 +26,9 @@ pub enum Category {
     BrDnit,
     AuAustroads,
     NzRts18,
+    SeVgu,
+    FiVayla,
+    PlWrd31,
     Car,
     Suv,
     Pickup,
@@ -46,7 +49,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 31] = [
+const CATEGORIES: [Category; 34] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -60,6 +63,9 @@ const CATEGORIES: [Category; 31] = [
     Category::BrDnit,
     Category::AuAustroads,
     Category::NzRts18,
+    Category::SeVgu,
+    Category::FiVayla,
+    Category::PlWrd31,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -97,6 +103,9 @@ impl Category {
             Category::BrDnit => tr!("category", "br-dnit"),
             Category::AuAustroads => tr!("category", "au-austroads"),
             Category::NzRts18 => tr!("category", "nz-rts18"),
+            Category::SeVgu => tr!("category", "se-vgu"),
+            Category::FiVayla => tr!("category", "fi-vayla"),
+            Category::PlWrd31 => tr!("category", "pl-wrd31"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -161,6 +170,12 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::AuAustroads
     } else if v.id.starts_with("nz-rts18-") {
         Category::NzRts18
+    } else if v.id.starts_with("se-vgu-") {
+        Category::SeVgu
+    } else if v.id.starts_with("fi-vayla-") {
+        Category::FiVayla
+    } else if v.id.starts_with("pl-wrd31-") {
+        Category::PlWrd31
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -261,6 +276,9 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::BrDnit => " (DNIT)",
         Category::AuAustroads => " (Austroads)",
         Category::NzRts18 => " (RTS 18)",
+        Category::SeVgu => " (VGU)",
+        Category::FiVayla => " (Väylävirasto)",
+        Category::PlWrd31 => " (WR-D-31-1)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -969,6 +987,22 @@ mod tests {
         assert_eq!(label("jp-kozorei-camion"), "Camión 12,00 m (Kozorei)");
         assert_eq!(label("cn-jtg-d20-camion"), "Camión 12,00 m (JTG D20)");
         assert_eq!(label("cn-jtg-d20-turismo"), "Turismo 6,00 m");
+        assert_eq!(
+            label("se-vgu-tren-modular-25"),
+            "Camión modular con remolque 25,25 m (VGU)"
+        );
+        assert_eq!(
+            label("fi-vayla-tren-modular"),
+            "Camión modular con remolque 25,25 m (Väylävirasto)"
+        );
+        assert_eq!(
+            label("pl-wrd31-bus-3-ejes"),
+            "Bus de tres ejes 15,00 m (WR-D-31-1)"
+        );
+        assert_eq!(
+            label("se-vgu-bomberos-escala"),
+            "Bomberos con escala 14,30 m"
+        );
     }
 
     /// En inglés, la biblioteca muestra las categorías, el nombre, la variante
@@ -994,6 +1028,9 @@ mod tests {
             assert!(categories.contains(&"Brazil — DNIT".to_string()));
             assert!(categories.contains(&"Australia — Austroads".to_string()));
             assert!(categories.contains(&"New Zealand — RTS 18".to_string()));
+            assert!(categories.contains(&"Sweden — VGU".to_string()));
+            assert!(categories.contains(&"Finland — Väylävirasto".to_string()));
+            assert!(categories.contains(&"Poland — WR-D-31-1".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1011,6 +1048,11 @@ mod tests {
                 "Prime mover and semi-trailer 19.00 m"
             );
             assert_eq!(label("nz-rts18-bus-turismo"), "Tour coach 12.60 m");
+            assert_eq!(label("se-vgu-quitanieves"), "Snowplow truck 10.95 m");
+            assert_eq!(
+                label("pl-wrd31-tractor-agricola"),
+                "Farm tractor with two trailers 22.00 m"
+            );
             assert!(
                 label("ficha-furgon-iveco-daily-42s-3520-2026").ends_with(" · wheelbase 3.52 m")
             );
@@ -1200,6 +1242,9 @@ mod tests {
             "br-dnit-mio",
             "au-austroads-mio",
             "nz-rts18-mio",
+            "se-vgu-mio",
+            "fi-vayla-mio",
+            "pl-wrd31-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

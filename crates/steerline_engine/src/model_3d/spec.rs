@@ -460,6 +460,9 @@ pub enum RimStyle {
     #[default]
     Rayos,
     Acero,
+    /// Honda y chica, bajo un solo neumático ancho: la de un tractor agrícola
+    /// y su remolque.
+    Tractor,
 }
 
 /// Color de una pieza: uno de los de la ficha.

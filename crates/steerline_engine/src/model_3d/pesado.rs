@@ -35,7 +35,8 @@ pub struct Heavy {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Wheels {
-    /// `acero` (disco con perforaciones) o `rayos`.
+    /// `acero` (disco con perforaciones), `rayos` o `tractor` (honda, bajo un
+    /// solo neumático ancho).
     #[serde(default = "steel")]
     pub rim: RimStyle,
     /// Rayos de una llanta `rayos`.
@@ -566,6 +567,17 @@ pub enum Part {
         z: [f64; 2],
         radius: f64,
     },
+    /// Hoja quitanieves: una plancha cóncava hacia delante sobre el contorno
+    /// `outline` de la planta, un cuadrilátero que puede ir oblicuo, entre
+    /// `z[0]`, con su cuchilla, y `z[1]`.
+    Hoja {
+        #[serde(default)]
+        unit: usize,
+        #[serde(default)]
+        color: Paint,
+        outline: usize,
+        z: [f64; 2],
+    },
 }
 
 /// Eje de un cilindro.
@@ -626,7 +638,8 @@ impl Part {
             | Part::Defensa { unit, .. }
             | Part::Baranda { unit, .. }
             | Part::Tolva { unit, .. }
-            | Part::Volteo { unit, .. } => *unit,
+            | Part::Volteo { unit, .. }
+            | Part::Hoja { unit, .. } => *unit,
         }
     }
 }

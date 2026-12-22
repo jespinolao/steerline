@@ -1,0 +1,56 @@
+# Automóvil 4,90 m (VGU): el «Personbil P», vehículo tipo de la norma sueca de
+# trazado, Trafikverket, VGU, Krav, Grundvärden (2024:148, versión 2.0, 2026),
+# Figur 3.6. Su radio de giro impreso, 5,6 m, lo recorre la esquina delantera
+# de la carrocería.
+id = "se-vgu-automovil"
+name = "Automóvil 4,90 m (VGU)"
+class = "Personbil P"
+# atan(2.80 / (sqrt(5.6² - 3.80²) - 0.950)) = 41.513°
+max_steer = 0.72453
+silueta = "auto"
+
+[[units]]
+length = 4.900
+width = 1.900
+height = { metres = 1.7, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.1 «Personbil P», p. 17 del PDF, Figur 3.6: «Höjd» 1,7 m" }
+front_overhang = 1.000
+rear_overhang = 1.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.000
+track = 1.600
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.800
+track = 1.600
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.1 «Personbil P», p. 17 del PDF, Figur 3.6: «Längd» 4,9 m, «Bredd» 1,9 m, «Axelavstånd» 2,8 m y «Överhäng fram» 1,0 m; la figura acota 1,0, 2,8 y 1,1 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Voladizo trasero: 4,90 − 1,00 − 2,80 = 1,10 m, el que acota la figura"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.1 «Personbil P», p. 17 del PDF, Figur 3.6: la tabla da el ancho, 1,9 m, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 1,90 − 0,30 = 1,600 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.1 «Personbil P», p. 17 del PDF, Figur 3.6: «Vändradie 5,6 m med körvidd 3,4 m.»; p. 16 del PDF, Tabell 3.4 «Maximalt hjulutslag samt värden för hjulutslag per rattvarv och ”Lock-to-lock time”», columna «Styrlinje, teoretiskt hjulutslag för stela fordon»: 42,5˚; y su texto: «Vänddiameter kan liknas vid vändning mellan två trottoarer. Vid beräkning av vändradie och körvidd för oledade fordon har maximalt rattutslag på 42,5˚ använts.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la esquina delantera exterior de la carrocería, y no la rueda delantera exterior: con la esquina sobre 5,6 m, las cotas de la figura dan una anchura de paso («körvidd») de 3,39 m, frente a los 3,4 m impresos, y con la rueda exterior sobre ese radio darían 2,65 m, con un giro de 35,7°. La VGU calcula el radio y la anchura de paso de los vehículos rígidos con 42,5° de giro de las ruedas, así que se toma el menor de dos ángulos: esos 42,5° y el que pone esa esquina, viva, sobre el radio impreso, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 2,80 m, a = 1,00 m, w = 1,90 m y R = 5,60 m: atan(2,80 / (√(5,60² − 3,80²) − 0,95)) = 41,513°. Manda el segundo, redondeado hacia abajo, del lado seguro: con el ángulo exacto, el giro simulado deja la esquina hasta unos 0,05 mm por dentro del radio, y con este pasa sobre él o apenas por fuera (prueba crates/steerline_engine/tests/published_radius.rs)"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.1 «Personbil P», p. 17 del PDF, Figur 3.6: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

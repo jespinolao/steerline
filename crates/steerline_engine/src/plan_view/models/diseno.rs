@@ -1,0 +1,278 @@
+//! Trazado en planta de los vehículos de diseño que no se parecen a ningún
+//! modelo de ficha: de la VGU sueca, el camión cisterna, el forestal con su
+//! remolque, el remolque de la cama baja, el carro con escala y el
+//! quitanieves; de las WR-D polacas, el recolector, y de las dos, el tractor
+//! agrícola y sus remolques. Sus medidas van en metros desde el frente de la
+//! unidad, y cada contorno (`Role::Body`) lo sigue un casco o una pieza de su
+//! ficha 3D.
+
+use super::super::{Point, Role, Sketch};
+use super::commercial::{cab_from, manhole};
+
+/// Semianchos (fracción del de la unidad) de la escala del carro con escala
+/// de la VGU, de 1,85 m sobre 2,55 m, y del camión y del soporte de la hoja
+/// de su quitanieves sobre los 3,70 m de la hoja plegada, que el cálculo
+/// cuenta en todo el largo: 2,60 m el camión, y 1,10 m el soporte, que la
+/// VGU no acota (1,08 m en la planta de su Figur 3.23, con los 2,6 m del
+/// camión como escala).
+const LADDER: f64 = 1.85 / 2.55;
+const PLOUGH_TRUCK: f64 = 2.60 / 3.70;
+const PLOUGH_MOUNT: f64 = 1.10 / 3.70;
+
+/// Camión cisterna: la cabina, hasta 0,82 m detrás del eje delantero, y el
+/// estanque de fondos abombados hasta la cola, con la pasarela de su lomo y
+/// sus tapas.
+pub(super) fn tank_truck(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    cab_from(sketch, 0.0, x(2.22), 0.96, false);
+    let from = 2.42;
+    sketch.shell(
+        &[
+            (x(from), 0.66),
+            (x(from + 0.30), 1.0),
+            (x(l - 0.30), 1.0),
+            (1.0, 0.66),
+        ],
+        Role::Body,
+    );
+    sketch.rect(x(from + 0.55), x(l - 0.55), -0.27, 0.27);
+    for k in 0..4 {
+        let centre = from + 1.25 + f64::from(k) * (l - from - 2.5) / 3.0;
+        manhole(sketch, (centre, 0.0), 0.24);
+    }
+}
+
+/// Recolector de basura: la cabina, hasta 0,82 m detrás del eje delantero, la
+/// caja compactadora hasta 1,40 m de la cola y el portón con su tolva, algo
+/// más angosto, hasta ella.
+pub(super) fn refuse_collector(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    cab_from(sketch, 0.0, x(2.34), 0.96, false);
+    let gate = l - 1.40;
+    sketch.shell(&[(x(2.52), 1.0), (x(gate), 1.0)], Role::Body);
+    sketch.shell(&[(x(gate), 0.94), (1.0, 0.94)], Role::Body);
+    sketch.rect(x(2.67), x(gate - 0.15), -0.86, 0.86);
+    sketch.rect(x(gate + 0.55), x(l - 0.12), -0.80, 0.80);
+}
+
+/// Las trozas de una pila de madera, de `x[0]` a `x[1]` metros del frente:
+/// su contorno, los cantos de las trozas de arriba y los dos pares de
+/// estacas, a 0,80 m de cada testa.
+fn log_pile(sketch: &mut Sketch<'_>, x: [f64; 2]) {
+    let l = sketch.unit.length;
+    let (a, b) = (x[0] / l, x[1] / l);
+    sketch.rect(a, b, -0.90, 0.90);
+    for k in 1..6 {
+        let y = -0.90 + f64::from(k) * 0.30;
+        sketch.line(&[(a, y), (b, y)]);
+    }
+    for stake in [x[0] + 0.80, x[1] - 0.80] {
+        sketch.rect((stake - 0.05) / l, (stake + 0.05) / l, -1.0, 1.0);
+    }
+}
+
+/// Camión forestal: cabina con litera de 2,30 m, la reja que la protege y la
+/// plataforma de las pilas, con una de 5,86 m hasta 0,10 m de la cola.
+pub(super) fn timber_truck(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    cab_from(sketch, 0.0, 2.30 / l, 0.96, true);
+    sketch.shell(&[(2.45 / l, 1.0), (1.0, 1.0)], Role::Body);
+    sketch.rect(3.38 / l, 3.46 / l, -0.96, 0.96);
+    log_pile(sketch, [3.64, l - 0.10]);
+}
+
+/// Remolque forestal: su plataforma con dos pilas de madera, de 5,90 y
+/// 5,75 m, separadas 0,75 m.
+pub(super) fn timber_trailer(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    sketch.shell(&[(0.0, 1.0), (1.0, 1.0)], Role::Body);
+    log_pile(sketch, [0.73, 6.63]);
+    log_pile(sketch, [7.38, l - 0.10]);
+}
+
+/// Tractor agrícola, a las medidas de su unidad: de adelante hacia atrás, el
+/// elevador o los contrapesos del frente, el capó, desde 0,67 m delante del
+/// eje delantero, la cabina, desde 1,50 m delante del trasero, los
+/// guardabarros planos sobre las ruedas traseras, a todo el ancho, y el
+/// enganche de la cola. Cada uno es un contorno.
+pub(super) fn farm_tractor(sketch: &mut Sketch<'_>) {
+    let unit = sketch.unit;
+    let (l, half) = (unit.length, unit.width * 0.5);
+    let front = unit.steer_axle.as_ref().map_or(0.0, |a| a.position);
+    let rear = unit.rear_axle.position;
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    let nose = front - 0.67;
+    let cab = [rear - 1.50, rear + 0.15];
+    sketch.shape(
+        [
+            (0.0, y(-0.42)),
+            (x(nose), y(-0.30)),
+            (x(nose), y(0.30)),
+            (0.0, y(0.42)),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.shell(
+        &[
+            (x(nose), y(0.28)),
+            (x(nose + 0.12), y(0.38)),
+            (x(cab[0]), y(0.44)),
+        ],
+        Role::Body,
+    );
+    sketch.shell(
+        &[
+            (x(cab[0]), y(0.58)),
+            (x(cab[0] + 0.25), y(0.78)),
+            (x(cab[1] - 0.20), y(0.78)),
+            (x(cab[1]), y(0.70)),
+        ],
+        Role::Body,
+    );
+    sketch.shape(
+        [
+            (x(rear - 0.62), -1.0),
+            (x(rear + 0.62), -1.0),
+            (x(rear + 0.62), 1.0),
+            (x(rear - 0.62), 1.0),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.shape(
+        [
+            (x(rear + 0.62), y(-0.40)),
+            (1.0, y(-0.30)),
+            (1.0, y(0.30)),
+            (x(rear + 0.62), y(0.40)),
+        ],
+        true,
+        Role::Body,
+    );
+    // Techo de la cabina, escape y el lomo del capó.
+    sketch.rect(x(cab[0] + 0.20), x(cab[1] - 0.05), y(-0.62), y(0.62));
+    manhole(sketch, (cab[0] - 0.28, -0.36), 0.06);
+    sketch.pair(&[(x(nose + 0.15), y(0.20)), (x(cab[0] - 0.05), y(0.24))]);
+}
+
+/// Remolque de volteo del tractor de la VGU: su caja abierta, con el borde y
+/// las costillas de sus barandas.
+pub(super) fn farm_tipper(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    sketch.shell(&[(0.0, 1.0), (1.0, 1.0)], Role::Body);
+    sketch.rect(x(0.06), x(l - 0.06), -0.94, 0.94);
+    for k in 1..6 {
+        let rib = x(f64::from(k) * l / 6.0);
+        sketch.pair(&[(rib, 0.94), (rib, 1.0)]);
+    }
+}
+
+/// Remolque de plataforma de los del tractor de las WR-D, cargado: las rejas
+/// de los extremos y seis pacas de 2,33 × 1,20 m, con sus hilos.
+pub(super) fn bale_trailer(sketch: &mut Sketch<'_>) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    let bales: Vec<[f64; 2]> = (0..3)
+        .map(|k| x(0.12 + f64::from(k) * (l - 0.24) / 3.0))
+        .map(|a| [a, a + x(BALE[0])])
+        .collect();
+    let (inner, outer) = (y(0.01), y(0.01 + BALE[1]));
+    let strings = [0.30, 0.90].map(|v| y(0.01 + v));
+    let rack = y(1.22);
+    sketch.shell(&[(0.0, 1.0), (1.0, 1.0)], Role::Body);
+    for at in [0.0, l - 0.06] {
+        sketch.rect(x(at), x(at + 0.06), -rack, rack);
+    }
+    for [a, b] in bales {
+        for side in [-1.0, 1.0] {
+            sketch.rect(a, b, side * inner, side * outer);
+            for string in strings {
+                sketch.line(&[(a, side * string), (b, side * string)]);
+            }
+        }
+    }
+}
+
+/// Largo y ancho (m) de las pacas de `bale_trailer`.
+const BALE: [f64; 2] = [2.33, 1.20];
+
+/// Remolque de cama baja de cuatro ejes: el cuello de cisne, de 4,15 m, la
+/// cama a todo el ancho y la plataforma alta sobre las ruedas, desde
+/// 10,13 m, como los dibuja la figura de la VGU.
+pub(super) fn low_loader(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    sketch.shell(&[(0.0, 0.52), (x(4.15), 0.52)], Role::Body);
+    sketch.shell(&[(x(4.15), 1.0), (1.0, 1.0)], Role::Body);
+    sketch.line(&[(x(3.35), -0.52), (x(3.35), 0.52)]);
+    sketch.rect(x(4.40), x(10.00), -0.86, 0.86);
+    sketch.line(&[(x(10.13), -1.0), (x(10.13), 1.0)]);
+    for side in [-1.0, 1.0] {
+        sketch.rect(x(10.30), x(l - 0.25), side * 0.42, side * 0.94);
+    }
+}
+
+/// Carro con escala, en los dos rectángulos de su planta de cálculo: la
+/// cabina, desde 1,80 m del frente, donde termina la escala que sale delante
+/// de ella, la caja hasta la cola y la escala, de 1,85 m de ancho, plegada
+/// encima hasta 12,86 m del frente: la canastilla de su punta, los tramos con
+/// sus peldaños y la plataforma de su torreón.
+pub(super) fn ladder_truck(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    cab_from(sketch, x(1.80), x(5.35), 1.0, false);
+    sketch.shell(&[(x(5.42), 1.0), (1.0, 1.0)], Role::Body);
+    sketch.shape(
+        [
+            (0.0, -LADDER),
+            (x(12.86), -LADDER),
+            (x(12.86), LADDER),
+            (0.0, LADDER),
+        ],
+        true,
+        Role::Body,
+    );
+    for at in [1.35, 10.90] {
+        sketch.line(&[(x(at), -LADDER), (x(at), LADDER)]);
+    }
+    for k in 0..17 {
+        let rung = x(1.75 + f64::from(k) * 0.55);
+        sketch.line(&[(rung, -0.36), (rung, 0.36)]);
+    }
+    sketch.pair(&[(x(1.35), 0.36), (x(12.30), 0.36)]);
+    sketch.pair(&[(x(2.20), 0.50), (x(12.30), 0.50)]);
+}
+
+/// Camión quitanieves: la hoja plegada, oblicua dentro de su metro de fondo,
+/// con el canto izquierdo delante, el que echa la nieve a la derecha; el
+/// soporte, y el camión, más angosto que la hoja, con su cabina hasta 0,82 m
+/// detrás del eje delantero y su plataforma con barandas.
+pub(super) fn snow_plough(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    // La hoja: un canto llega al frente y el otro, al fondo de su rectángulo.
+    let blade: [Point; 4] = [(0.62, -1.0), (1.0, -1.0), (0.38, 1.0), (0.0, 1.0)];
+    sketch.shape(blade.map(|(a, b)| (x(a), b)), true, Role::Body);
+    sketch.shape(
+        [
+            (x(0.82), -PLOUGH_MOUNT),
+            (x(1.45), -PLOUGH_MOUNT),
+            (x(1.45), PLOUGH_MOUNT),
+            (x(0.82), PLOUGH_MOUNT),
+        ],
+        true,
+        Role::Body,
+    );
+    cab_from(sketch, x(1.45), x(3.67), PLOUGH_TRUCK * 0.96, false);
+    sketch.shell(&[(x(3.80), PLOUGH_TRUCK), (1.0, PLOUGH_TRUCK)], Role::Body);
+    sketch.rect(
+        x(3.88),
+        x(l - 0.08),
+        -PLOUGH_TRUCK * 0.94,
+        PLOUGH_TRUCK * 0.94,
+    );
+}

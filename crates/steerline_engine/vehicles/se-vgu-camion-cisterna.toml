@@ -1,0 +1,57 @@
+# Camión cisterna o recolector 9,40 m (VGU): el «Oljebil, sopbil Los», camión
+# de tres ejes que reparte combustible o recoge basura en zonas residenciales,
+# vehículo tipo de la norma sueca de trazado, Trafikverket, VGU, Krav,
+# Grundvärden (2024:148, versión 2.0, 2026), Figur 3.9, que lo dibuja como
+# camión cisterna. La batalla es la teórica de la norma, 5,1 m.
+id = "se-vgu-camion-cisterna"
+name = "Camión cisterna o recolector 9,40 m (VGU)"
+class = "Oljebil, sopbil Los"
+# atan(5.10 / (sqrt(10.0² - 6.50²) - 1.275)) = 38.883°
+max_steer = 0.67863
+silueta = "camion"
+
+[[units]]
+length = 9.400
+width = 2.550
+height = { metres = 3.4, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.4 «Oljebil, sopbil Los», p. 19 del PDF, Figur 3.9: «Höjd» 3,4 m" }
+front_overhang = 1.400
+rear_overhang = 2.900
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.400
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.500
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.4 «Oljebil, sopbil Los», p. 19 del PDF, Figur 3.9: «Längd» 9,4 m, «Bredd» 2,55 m, «Axelavstånd framaxel-boggiens teoretiska tyngdpunkt» 5,1 m y «Överhäng fram» 1,4 m; la figura acota 1,4, 4,7, 1,3, 2,0 y 9,4 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El tándem se trata con un eje equivalente donde lo pone la norma, a 5,10 m del eje delantero: 0,40 m detrás del primero de sus dos ejes, que van a 4,7 y 6,0 m, y 0,90 m delante del segundo. Voladizo trasero desde ese eje: 9,40 − 1,40 − 5,10 = 2,900 m. La vista lateral, la planta y el modelo 3D dibujan los dos ejes donde los acota la figura"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.4 «Oljebil, sopbil Los», p. 19 del PDF, Figur 3.9: la tabla da el ancho, 2,55 m, y ni vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, con la regla de los vehículos de diseño de REDEVU: la VGU no da vías ni neumáticos, ni dibuja las ruedas en planta, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.4 «Oljebil, sopbil Los», p. 19 del PDF, Figur 3.9: «Vändradie 10,0 m med körvidd 5,5 m.»; p. 16 del PDF, Tabell 3.4 «Maximalt hjulutslag samt värden för hjulutslag per rattvarv och ”Lock-to-lock time”», columna «Styrlinje, teoretiskt hjulutslag för stela fordon»: 42,5˚; y su texto: «Vänddiameter kan liknas vid vändning mellan två trottoarer. Vid beräkning av vändradie och körvidd för oledade fordon har maximalt rattutslag på 42,5˚ använts.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la esquina delantera exterior de la carrocería, y no la rueda delantera exterior: con la esquina sobre 10,0 m, las cotas de la figura dan una anchura de paso («körvidd») de 4,95 m, frente a los 5,5 m impresos, y con la rueda exterior sobre ese radio darían 3,95 m, con un giro de 34,8°. La VGU calcula el radio y la anchura de paso de los vehículos rígidos con 42,5° de giro de las ruedas, así que se toma el menor de dos ángulos: esos 42,5° y el que pone esa esquina, viva, sobre el radio impreso, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,10 m, a = 1,40 m, w = 2,55 m y R = 10,00 m: atan(5,10 / (√(10,00² − 6,50²) − 1,275)) = 38,883°. Manda el segundo, redondeado hacia abajo, del lado seguro: con el ángulo exacto, el giro simulado deja la esquina hasta unos 0,05 mm por dentro del radio, y con este pasa sobre él o apenas por fuera (prueba crates/steerline_engine/tests/published_radius.rs). La anchura de paso del modelo, 4,95 m, es menor que los 5,5 m impresos porque gira con un ángulo menor: con los 42,5° de la norma sería de 5,15 m, que redondeados al medio metro de arriba son los impresos, pero la esquina pasaría a 9,44 m, por dentro de los 10,0 m del radio (prueba crates/steerline_engine/tests/vgu.rs)"
+
+[[sources]]
+document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)"
+locator = "apartado 3.2.1.4 «Oljebil, sopbil Los», p. 19 del PDF, Figur 3.9: la figura solo dibuja la vista lateral, y la tabla da el largo y el ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

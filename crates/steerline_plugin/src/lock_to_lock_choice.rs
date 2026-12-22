@@ -259,7 +259,7 @@ mod tests {
     }
 
     /// «Vehículo» va solo con un tiempo publicado: del fabricante, de su
-    /// clase o, en los de diseño, la norma.
+    /// clase o, en los de diseño, la norma o el de su propia norma.
     #[test]
     fn the_vehicle_option_needs_a_published_time() {
         for (id, options) in [
@@ -272,6 +272,15 @@ mod tests {
                 &["Norma: 6 s", "Vehículo: 4 s", "Otro"],
             ),
             ("aashto-wb-19", &["Norma: 6 s", "Vehículo: 6 s", "Otro"]),
+            // Los camiones y buses de la VGU sueca, con el tiempo de ella.
+            (
+                "se-vgu-camion-pesado",
+                &["Norma: 6 s", "Vehículo: 7,4 s", "Otro"],
+            ),
+            (
+                "se-vgu-semirremolque",
+                &["Norma: 6 s", "Vehículo: 7 s", "Otro"],
+            ),
             ("ficha-minero-cat-777-05", &["Norma: 6 s", "Otro"]),
             ("ficha-minicargador-bobcat-s650", &["Norma: 6 s", "Otro"]),
         ] {

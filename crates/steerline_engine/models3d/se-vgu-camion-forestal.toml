@@ -1,0 +1,1746 @@
+# Camión forestal con remolque de la norma sueca (VGU 2024:148, Ls): un
+# camión de tres ejes con una pila de trozas, el bogie delantero del
+# remolque, con su lanza (`logistica_especial`), y el remolque con dos pilas
+# entre sus estacas, de 2,55 m de ancho y 4,50 m de alto. Largos en
+# fracciones del largo de la unidad desde su frente (x), alturas en
+# fracciones de su alto (z), anchos en fracciones de su semiancho; radios y
+# retiros en metros.
+vehicles = ["se-vgu-camion-forestal"]
+style = "furgon"
+
+[colors]
+paint = [188, 210, 186]
+paint_note = "color de catálogo: verde bosque claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "acero"
+inner_duals = true
+
+[heavy.colors]
+cargo = [214, 188, 152]
+cargo_note = "trozas de madera (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+[[heavy.shells]]
+name = "cabina"
+outline = 0
+x = [0.0, 0.24479]
+z = [0.08, 0.86667]
+shoulder = 0.16667
+front = [[0.08, 0.0], [0.24444, 0.0], [0.3091, 0.03], [0.38565, 0.055], [0.4499, 0.08], [0.57186, 0.145], [0.66222, 0.21], [0.75422, 0.3388], [0.86222, 0.7804]]
+width = [[0.08, 1.0], [0.4499, 1.0], [0.86667, 0.94]]
+round = [0.22, 0.1, 0.06]
+crown = 0.015
+arch = 1.3
+flare = 0.06
+
+[[heavy.shells.regions]]
+name = "parachoques"
+color = "chrome"
+view = "front"
+rect = [-1.4, 1.4, -0.17778, 0.22]
+
+[[heavy.shells.regions]]
+name = "labio inferior"
+color = "trim"
+view = "front"
+rect = [-1.4, 1.4, -0.17778, 0.09556]
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+outline = [[-0.6256, 0.16266], [-0.62097, 0.15858], [-0.61269, 0.15567], [-0.60074, 0.15391], [-0.58514, 0.15333], [0.58514, 0.15333], [0.60074, 0.15391], [0.61269, 0.15567], [0.62097, 0.15858], [0.6256, 0.16266], [0.71226, 0.33266], [0.71264, 0.33995], [0.70602, 0.34517], [0.69241, 0.34829], [0.67181, 0.34933], [-0.67181, 0.34933], [-0.69241, 0.34829], [-0.70602, 0.34517], [-0.71264, 0.33995], [-0.71226, 0.33266]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "ranura superior de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.62295, 0.62295, 0.23437, 0.24443]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "ranura inferior de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.59016, 0.59016, 0.17778, 0.18556]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "ranura alta de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.64754, 0.64754, 0.30335, 0.31341]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+outline = [[0.64733, 0.16058], [0.64799, 0.15741], [0.65229, 0.15515], [0.66024, 0.15379], [0.67183, 0.15333], [0.8908, 0.15333], [0.90379, 0.15382], [0.91354, 0.1553], [0.92007, 0.15776], [0.92337, 0.16119], [0.93575, 0.19008], [0.93531, 0.19442], [0.92973, 0.19752], [0.91902, 0.19938], [0.90318, 0.2], [0.68254, 0.2], [0.67256, 0.19962], [0.66515, 0.19848], [0.66031, 0.19658], [0.65804, 0.19391]]
+sharp = true
+frame = 0.015
+inset = 0.006
+
+[[heavy.shells.regions]]
+name = "intermitentes"
+color = "headlamp"
+view = "front"
+rect = [0.8, 0.95, 0.23111, 0.26222]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "neblineros"
+color = "headlamp"
+view = "front"
+rect = [0.74016, 0.85984, 0.10444, 0.11778]
+round = 0.025
+
+[[heavy.shells.regions]]
+name = "porta patente"
+color = "trim"
+view = "front"
+rect = [-0.2, 0.2, 0.10444, 0.14667]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.8, 0.8, 0.46667, 0.66222]
+round = 0.12
+frame = 0.03
+
+[[heavy.shells.regions]]
+name = "asidero"
+color = "trim"
+view = "front"
+rect = [-0.28033, 0.28033, 0.41917, 0.43454]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.18033, 0.27869, 0.8, 0.80889]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.60656, 0.70492, 0.8, 0.80889]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "bajos de la cabina"
+color = "trim"
+view = "rear"
+rect = [-1.4, 1.4, -0.08889, 0.21111]
+
+[[heavy.shells.regions]]
+name = "luneta"
+color = "glass"
+view = "rear"
+rect = [-0.24863, 0.24863, 0.51792, 0.60693]
+round = 0.05
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "faldón de la cabina"
+color = "trim"
+view = "side"
+rect = [0.02813, 1.1, -0.08889, 0.17778]
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla bajo la puerta"
+color = "paint"
+view = "side"
+rect = [0.06867, 0.077, 0.21556, 0.23333]
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla tras la puerta"
+color = "paint"
+view = "side"
+rect = [0.15938, 0.16562, 0.28222, 0.29556]
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+outline = [[0.04844, 0.19111], [0.045, 0.19378], [0.04375, 0.20222], [0.04688, 0.3091], [0.05208, 0.4499], [0.05813, 0.55838], [0.06302, 0.64444], [0.06604, 0.65556], [0.07021, 0.65778], [0.14479, 0.65778], [0.14708, 0.656], [0.14792, 0.65111], [0.14792, 0.55838], [0.14792, 0.4499], [0.14792, 0.28772], [0.14792, 0.27438], [0.143, 0.27433], [0.13808, 0.27361], [0.13317, 0.27219], [0.12825, 0.27008], [0.12333, 0.26723], [0.11842, 0.26361], [0.1135, 0.25916], [0.10858, 0.25381], [0.10367, 0.24744], [0.09875, 0.23991], [0.09383, 0.23099], [0.08892, 0.22036], [0.084, 0.20743], [0.07908, 0.19111]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+outline = [[0.06151, 0.48359], [0.06145, 0.47953], [0.06179, 0.47659], [0.06254, 0.47478], [0.0637, 0.47408], [0.06525, 0.47449], [0.13025, 0.51025], [0.13173, 0.5115], [0.13289, 0.51346], [0.13371, 0.51609], [0.13421, 0.51942], [0.13437, 0.52344], [0.13437, 0.62041], [0.13412, 0.62624], [0.13337, 0.63077], [0.13212, 0.634], [0.13038, 0.63596], [0.12813, 0.6366], [0.07477, 0.6366], [0.07313, 0.63613], [0.0718, 0.63476], [0.07076, 0.63245], [0.07004, 0.62924], [0.06963, 0.62509]]
+sharp = true
+frame = 0.022
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "chrome"
+view = "side"
+rect = [0.10729, 0.12187, 0.39403, 0.40403]
+round = 0.008
+
+[[heavy.shells.regions]]
+name = "ventana de la litera"
+color = "glass"
+view = "side"
+rect = [0.16875, 0.21875, 0.51792, 0.61772]
+round = 0.05
+frame = 0.02
+
+[[heavy.shells]]
+name = "plataforma"
+color = "chassis"
+outline = 1
+z = [0.24444, 0.28444]
+floor = true
+
+[[heavy.shells]]
+name = "reja de la cabina"
+color = "chassis"
+x = [0.35208, 0.36042]
+half = 0.96
+z = [0.28444, 0.94444]
+
+[[heavy.shells.regions]]
+name = "malla de la reja"
+color = "trim"
+view = "front"
+rect = [-0.86, 0.86, 0.34444, 0.91111]
+
+[[heavy.shells.regions]]
+name = "malla de la reja, detrás"
+color = "trim"
+view = "rear"
+rect = [-0.86, 0.86, 0.34444, 0.91111]
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.02813
+z = 0.48285
+u = 0.99922
+size = [0.08, 0.1, 0.58262]
+arm = 0.84
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.35556]
+span = [0.37917, 0.98438]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.35556]
+span = [0.3875, 0.97604]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.35556]
+span = [0.39167, 0.97188]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.35556]
+span = [0.38333, 0.98021]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.35556]
+span = [0.3875, 0.97604]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.35556]
+span = [0.37917, 0.98438]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.43873]
+span = [0.38958, 0.97917]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.43873]
+span = [0.40208, 0.96667]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.43873]
+span = [0.39375, 0.975]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.43873]
+span = [0.39792, 0.97083]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.43873]
+span = [0.38958, 0.97917]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.5219]
+span = [0.38438, 0.98958]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.5219]
+span = [0.38854, 0.98542]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.5219]
+span = [0.39271, 0.98125]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.5219]
+span = [0.39688, 0.97708]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.5219]
+span = [0.38854, 0.98542]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.5219]
+span = [0.38438, 0.98958]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.60508]
+span = [0.37917, 0.98438]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.60508]
+span = [0.3875, 0.97604]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.60508]
+span = [0.39167, 0.97188]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.60508]
+span = [0.38333, 0.98021]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.60508]
+span = [0.37917, 0.98438]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.68825]
+span = [0.38958, 0.97917]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.68825]
+span = [0.40208, 0.96667]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.68825]
+span = [0.39375, 0.975]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.68825]
+span = [0.39792, 0.97083]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.68825]
+span = [0.40208, 0.96667]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.68825]
+span = [0.38958, 0.97917]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.77143]
+span = [0.38438, 0.98958]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.77143]
+span = [0.38854, 0.98542]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.77143]
+span = [0.39271, 0.98125]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.77143]
+span = [0.39688, 0.97708]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.77143]
+span = [0.38438, 0.98958]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.8546]
+span = [0.37917, 0.98438]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.8546]
+span = [0.3875, 0.97604]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.8546]
+span = [0.39167, 0.97188]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.8546]
+span = [0.38333, 0.98021]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.8546]
+span = [0.3875, 0.97604]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.8546]
+span = [0.37917, 0.98438]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.93778]
+span = [0.38958, 0.97917]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.93778]
+span = [0.40208, 0.96667]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.93778]
+span = [0.39375, 0.975]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.93778]
+span = [0.39792, 0.97083]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.93778]
+span = [0.38958, 0.97917]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.45729, 0.46771]
+u = [0.74902, 0.81961]
+z = [0.25778, 1.0]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "cuna de las trozas"
+color = "metal"
+x = [0.45417, 0.47083]
+u = [-0.81961, 0.81961]
+z = [0.28444, 0.31111]
+round = 0.0
+
+[[heavy.parts]]
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.90104, 0.91146]
+u = [0.74902, 0.81961]
+z = [0.25778, 1.0]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "cuna de las trozas"
+color = "metal"
+x = [0.89792, 0.91458]
+u = [-0.81961, 0.81961]
+z = [0.28444, 0.31111]
+round = 0.0
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.12083, 0.98646]
+z = [0.16444, 0.24444]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.26875, 0.3625]
+u = 0.67451
+z = 0.13778
+radius = 0.29
+side = "izquierda"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.26875, 0.32708]
+u = [-0.88627, -0.43922]
+z = [0.08889, 0.20444]
+round = 0.02
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "silenciador"
+color = "metal"
+axis = "x"
+center = [-0.67451, 0.13778]
+span = [0.33958, 0.4125]
+radius = 0.22
+
+[[heavy.parts]]
+kind = "baranda"
+x = [0.43542, 0.56771]
+z = [0.12222, 0.19111]
+u = 0.985
+top = 0.24444
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+width = 0.66
+clear = 0.06
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06222
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "bulón del enganche"
+color = "chassis"
+axis = "z"
+center = [0.99479, 0.0]
+span = [0.16889, 0.21333]
+radius = 0.04
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño del enganche"
+x = [0.97188, 0.99896]
+u = [-0.28235, 0.28235]
+z = [0.21333, 0.24444]
+
+[[heavy.parts]]
+kind = "caja"
+name = "pilotos"
+color = "taillamp"
+x = [0.99479, 0.99875]
+u = [0.72, 0.9]
+z = [0.13778, 0.16444]
+pair = true
+
+
+[[heavy.shells]]
+unit = 2
+name = "plataforma"
+color = "chassis"
+outline = 0
+z = [0.28, 0.31111]
+floor = true
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.37778]
+span = [0.05518, 0.49735]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.37778]
+span = [0.06122, 0.49131]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.37778]
+span = [0.06425, 0.48828]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.37778]
+span = [0.0582, 0.49433]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.37778]
+span = [0.06122, 0.49131]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.37778]
+span = [0.05518, 0.49735]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.45778]
+span = [0.06274, 0.49358]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.45778]
+span = [0.07181, 0.4845]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.45778]
+span = [0.06576, 0.49055]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.45778]
+span = [0.06878, 0.48753]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.45778]
+span = [0.06274, 0.49358]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.53778]
+span = [0.05896, 0.50113]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.53778]
+span = [0.06198, 0.49811]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.53778]
+span = [0.065, 0.49509]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.53778]
+span = [0.06803, 0.49206]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.53778]
+span = [0.06198, 0.49811]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.53778]
+span = [0.05896, 0.50113]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.61778]
+span = [0.05518, 0.49735]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.61778]
+span = [0.06122, 0.49131]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.61778]
+span = [0.06425, 0.48828]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.61778]
+span = [0.0582, 0.49433]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.61778]
+span = [0.05518, 0.49735]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.69778]
+span = [0.06274, 0.49358]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.69778]
+span = [0.07181, 0.4845]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.69778]
+span = [0.06576, 0.49055]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.69778]
+span = [0.06878, 0.48753]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.69778]
+span = [0.07181, 0.4845]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.69778]
+span = [0.06274, 0.49358]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.77778]
+span = [0.05896, 0.50113]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.77778]
+span = [0.06198, 0.49811]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.77778]
+span = [0.065, 0.49509]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.77778]
+span = [0.06803, 0.49206]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.77778]
+span = [0.05896, 0.50113]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.85778]
+span = [0.05518, 0.49735]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.85778]
+span = [0.06122, 0.49131]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.85778]
+span = [0.06425, 0.48828]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.85778]
+span = [0.0582, 0.49433]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.85778]
+span = [0.06122, 0.49131]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.85778]
+span = [0.05518, 0.49735]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.93778]
+span = [0.06274, 0.49358]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.93778]
+span = [0.07181, 0.4845]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.93778]
+span = [0.06576, 0.49055]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.93778]
+span = [0.06878, 0.48753]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.93778]
+span = [0.06274, 0.49358]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.11187, 0.11943]
+u = [0.74902, 0.81961]
+z = [0.25778, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "cuna de las trozas"
+color = "metal"
+x = [0.1096, 0.12169]
+u = [-0.81961, 0.81961]
+z = [0.28444, 0.33333]
+round = 0.0
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.43689, 0.44444]
+u = [0.74902, 0.81961]
+z = [0.25778, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "cuna de las trozas"
+color = "metal"
+x = [0.43462, 0.44671]
+u = [-0.81961, 0.81961]
+z = [0.28444, 0.33333]
+round = 0.0
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.37778]
+span = [0.55782, 0.98866]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.37778]
+span = [0.56387, 0.98262]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.37778]
+span = [0.56689, 0.97959]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.37778]
+span = [0.56085, 0.98564]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.37778]
+span = [0.56387, 0.98262]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.37778]
+span = [0.55782, 0.98866]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.45778]
+span = [0.56538, 0.98488]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.45778]
+span = [0.57445, 0.97581]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.45778]
+span = [0.56841, 0.98186]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.45778]
+span = [0.57143, 0.97884]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.45778]
+span = [0.56538, 0.98488]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.53778]
+span = [0.5616, 0.99244]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.53778]
+span = [0.56463, 0.98942]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.53778]
+span = [0.56765, 0.98639]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.53778]
+span = [0.57067, 0.98337]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.53778]
+span = [0.56463, 0.98942]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.53778]
+span = [0.5616, 0.99244]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.61778]
+span = [0.55782, 0.98866]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.61778]
+span = [0.56387, 0.98262]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.61778]
+span = [0.56689, 0.97959]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.61778]
+span = [0.56085, 0.98564]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.61778]
+span = [0.55782, 0.98866]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.69778]
+span = [0.56538, 0.98488]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.69778]
+span = [0.57445, 0.97581]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.69778]
+span = [0.56841, 0.98186]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.69778]
+span = [0.57143, 0.97884]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.69778]
+span = [0.57445, 0.97581]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.69778]
+span = [0.56538, 0.98488]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.77778]
+span = [0.5616, 0.99244]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.77778]
+span = [0.56463, 0.98942]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.77778]
+span = [0.56765, 0.98639]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.77778]
+span = [0.57067, 0.98337]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.77778]
+span = [0.5616, 0.99244]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.78431, 0.85778]
+span = [0.55782, 0.98866]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.47059, 0.85778]
+span = [0.56387, 0.98262]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.15686, 0.85778]
+span = [0.56689, 0.97959]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.15686, 0.85778]
+span = [0.56085, 0.98564]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.47059, 0.85778]
+span = [0.56387, 0.98262]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.78431, 0.85778]
+span = [0.55782, 0.98866]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.62745, 0.93778]
+span = [0.56538, 0.98488]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [-0.31373, 0.93778]
+span = [0.57445, 0.97581]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.93778]
+span = [0.56841, 0.98186]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.31373, 0.93778]
+span = [0.57143, 0.97884]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "troza"
+color = "cargo"
+axis = "x"
+center = [0.62745, 0.93778]
+span = [0.56538, 0.98488]
+radius = 0.2
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.61451, 0.62207]
+u = [0.74902, 0.81961]
+z = [0.25778, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "cuna de las trozas"
+color = "metal"
+x = [0.61224, 0.62434]
+u = [-0.81961, 0.81961]
+z = [0.28444, 0.33333]
+round = 0.0
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.92819, 0.93575]
+u = [0.74902, 0.81961]
+z = [0.25778, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "cuna de las trozas"
+color = "metal"
+x = [0.92593, 0.93802]
+u = [-0.81961, 0.81961]
+z = [0.28444, 0.33333]
+round = 0.0
+
+[[heavy.parts]]
+unit = 2
+kind = "bastidor"
+x = [0.02268, 0.99017]
+z = [0.22667, 0.28]
+half = 0.5
+web = 0.09
+
+[[heavy.parts]]
+unit = 2
+kind = "faldones"
+axles = "traseros"
+bottom = 0.06222
+
+[[heavy.parts]]
+unit = 2
+kind = "defensa"
+x = [0.99017, 0.99849]
+u = 0.88
+z = [0.12222, 0.14667]
+top = 0.28
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "pilotos"
+color = "taillamp"
+x = [0.99773, 0.99962]
+u = [0.6, 0.8]
+z = [0.2, 0.22222]
+pair = true

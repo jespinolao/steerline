@@ -1,0 +1,11 @@
+# Automóvil 4,90 m (VGU): ficha de forma del modelo 3D. Vehículo de diseño
+# de la norma sueca, de 1,70 m de alto: la forma del SUV Toyota Highlander
+# de la biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-suv-toyota-highlander-2021"
+vehicles = ["se-vgu-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [176, 194, 212]
+paint_note = "color de catálogo: azul acero claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

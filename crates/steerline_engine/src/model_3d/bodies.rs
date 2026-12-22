@@ -152,12 +152,17 @@ impl Style {
             // Los automóviles de diseño de 5,79 m (REDEVU), de 5,80 m (DNIT)
             // y de 5,20 m (Austroads), este solo o con su remolque, se
             // modelan como una Chevrolet Suburban, y los turismos de diseño
-            // de Japón, de Corea y de China, de 2,0 m de alto, como el Land
-            // Cruiser (sus fichas de forma).
+            // de Japón, de Corea y de China, de 2,0 m de alto, y el de las
+            // WR-D polacas, de 1,94 m, como el Land Cruiser (sus fichas de
+            // forma). El de la VGU, solo o con su casa rodante, como el
+            // Highlander.
             "redevu-auto-579"
             | "br-dnit-vp"
             | "au-austroads-automovil"
             | "au-austroads-automovil-remolque"
+            | "se-vgu-automovil"
+            | "se-vgu-automovil-casa-rodante"
+            | "pl-wrd31-automovil"
             | "jp-kozorei-turismo"
             | "kr-gujo-turismo"
             | "cn-jtg-d20-turismo" => Self::Suv,

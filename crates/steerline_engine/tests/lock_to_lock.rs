@@ -1,7 +1,8 @@
 //! Tiempo de tope a tope del volante de cada vehículo, con su fuente: el
 //! del fabricante, el de su clase en una guía oficial o, en los vehículos de
-//! diseño de las normas, la norma (Austroads AP-G34-23, §3.5). Los demás no
-//! tienen un tiempo publicado.
+//! diseño de las normas, la norma (Austroads AP-G34-23, §3.5), salvo los
+//! camiones y buses de la VGU sueca, que da el suyo. Los demás no tienen un
+//! tiempo publicado.
 
 use steerline_engine::library::{builtin, origin};
 use steerline_engine::lock_to_lock::{for_vehicle, Basis, STANDARD};
@@ -29,10 +30,33 @@ fn is_design(v: &Vehicle) -> bool {
         "(DNIT)",
         "(Austroads)",
         "(RTS 18)",
+        "(VGU)",
+        "(Väylävirasto)",
+        "(WR-D-31-1)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))
 }
+
+/// Los camiones y buses de la VGU sueca, a los que ella da su tiempo: 7,4 s a
+/// los rígidos y 7 s a los articulados.
+const VGU: [(&str, f64); 15] = [
+    ("se-vgu-minibus", 7.4),
+    ("se-vgu-camion-cisterna", 7.4),
+    ("se-vgu-camion-pesado", 7.4),
+    ("se-vgu-bus-urbano", 7.4),
+    ("se-vgu-bus-largo", 7.4),
+    ("se-vgu-bus-3-ejes", 7.4),
+    ("se-vgu-bus-3-ejes-direccional", 7.4),
+    ("se-vgu-bomberos-escala", 7.4),
+    ("se-vgu-quitanieves", 7.4),
+    ("se-vgu-bus-articulado", 7.0),
+    ("se-vgu-semirremolque", 7.0),
+    ("se-vgu-camion-forestal", 7.0),
+    ("se-vgu-tren-modular-25", 7.0),
+    ("se-vgu-tren-modular-34", 7.0),
+    ("se-vgu-cama-baja", 7.0),
+];
 
 /// Los vehículos de la biblioteca sin un tiempo publicado: los camiones
 /// mineros, las máquinas sin dato del fabricante, las motos, la bicicleta y
@@ -95,14 +119,17 @@ const WITHOUT_A_TIME: [&str; 48] = [
 /// Cada tiempo de un vehículo de la biblioteca tiene su fuente, y solo los
 /// de diseño de las normas toman la norma. Sin tiempo quedan solo los
 /// vehículos sin un valor publicado. Sin remolques, uno de diseño sigue en
-/// la norma.
+/// la norma; los camiones articulados de la VGU pasan al tiempo de los
+/// rígidos (`a_truck_of_the_vgu_alone_takes_the_time_of_the_rigid_ones`).
 #[test]
 fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
     let mut without = Vec::new();
     for v in builtin() {
         let time = for_vehicle(&v);
         if let (Some(alone), true) = (v.without_trailers(), is_design(&v)) {
-            assert_eq!(for_vehicle(&alone), time, "{}", alone.id);
+            if VGU.iter().all(|&(id, _)| id != v.id) {
+                assert_eq!(for_vehicle(&alone), time, "{}", alone.id);
+            }
         }
         let Some(t) = time else {
             without.push(v.id.clone());
@@ -123,11 +150,17 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 
 /// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
 /// 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740 del
-/// DNIT, la AP-G34-23 de Austroads y la RTS 18 neozelandesa) toman la
-/// norma: los 6 s de Austroads AP-G34-23, §3.5.
+/// DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, la guía
+/// finlandesa de intersecciones y la WR-D-31-1 polaca) toman la norma: los
+/// 6 s de Austroads AP-G34-23, §3.5. De la VGU sueca, solo los autos y el
+/// tractor agrícola: sus camiones y buses tienen el tiempo de ella.
 #[test]
 fn design_vehicles_take_the_standard() {
-    let design: Vec<Vehicle> = builtin().into_iter().filter(is_design).collect();
+    let design: Vec<Vehicle> = builtin()
+        .into_iter()
+        .filter(is_design)
+        .filter(|v| VGU.iter().all(|&(id, _)| id != v.id))
+        .collect();
     assert!(!design.is_empty());
     for v in &design {
         let t = for_vehicle(v).unwrap_or_else(|| panic!("{} sin tiempo", v.id));
@@ -137,6 +170,51 @@ fn design_vehicles_take_the_standard() {
         assert!(t.locator.contains("§3.5"), "{}", t.locator);
         assert_eq!(t, STANDARD, "{}", v.id);
     }
+}
+
+/// La Tabell 3.4 de la VGU sueca (p. 16 del PDF) da, para los programas de
+/// trayectorias, el tiempo de tope a tope de los camiones y buses: 7,4 s en
+/// los rígidos y 7 s en los articulados. Son los de recorrer dos veces su
+/// giro teórico, 42,5° y 40°, a 11,5° por segundo, redondeados a la décima.
+/// Una copia los hereda, como los del fabricante.
+#[test]
+fn the_trucks_and_buses_of_the_vgu_take_its_times() {
+    for (id, seconds) in VGU {
+        let v = vehicle(id);
+        let t = for_vehicle(&v).unwrap_or_else(|| panic!("{id} sin tiempo"));
+        assert_eq!((t.seconds, t.basis), (seconds, Basis::Class), "{id}");
+        assert!(t.document.contains("2024:148"), "{id}: {}", t.document);
+        assert!(t.locator.contains("Tabell 3.4"), "{id}: {}", t.locator);
+        let lock: f64 = if v.units.len() > 1 { 40.0 } else { 42.5 };
+        let swept = (2.0 * lock / 11.5 * 10.0).round() / 10.0;
+        assert!((swept - seconds).abs() < 1e-9, "{id}: {swept}");
+    }
+    let swedish: Vec<Vehicle> = builtin()
+        .into_iter()
+        .filter(|v| v.id.starts_with("se-vgu-"))
+        .collect();
+    assert_eq!(swedish.len(), VGU.len() + 3);
+}
+
+/// Sin sus remolques, un articulado de la VGU es un camión rígido y toma los
+/// 7,4 s de los rígidos, el tiempo más largo de los dos; también su copia.
+#[test]
+fn a_truck_of_the_vgu_alone_takes_the_time_of_the_rigid_ones() {
+    let rigid = for_vehicle(&vehicle("se-vgu-camion-pesado"));
+    assert_eq!(rigid.map(|t| t.seconds), Some(7.4));
+    let mut articulated = 0;
+    for (id, seconds) in VGU {
+        let Some(alone) = vehicle(id).without_trailers() else {
+            continue;
+        };
+        articulated += 1;
+        assert_eq!(seconds, 7.0, "{id}");
+        assert_eq!(for_vehicle(&alone), rigid, "{id}");
+        let locator = format!("copia de «{}» sin cambios de medidas", alone.id);
+        let own = copy(alone, "propio-camion", &locator);
+        assert_eq!(for_vehicle(&own), rigid, "copia de {id}");
+    }
+    assert_eq!(articulated, 6);
 }
 
 /// El valor de cada clase de Auckland Transport, para los vehículos que
