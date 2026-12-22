@@ -1302,6 +1302,8 @@ mod tests {
             (Standard::SeVgu2024, "Fricción: según la tabla VGU 2024"),
             (Standard::FiLo30, "Fricción: según la tabla LO 30/2013"),
             (Standard::PlWrd24, "Fricción: según la tabla WR-D-24-2"),
+            (Standard::NoV120, "Fricción: según la tabla N-V120"),
+            (Standard::TwMotc2026, "Fricción: según la tabla MOTC 2026"),
         ] {
             let settings = SpeedSettings {
                 standard,

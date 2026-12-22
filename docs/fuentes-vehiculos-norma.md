@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto y WR-D-31-1)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto, WR-D-31-1, N100 y 公路路線設計規範)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -994,9 +994,115 @@ Medidas en metros. El largo, el ancho y los radios son los de la tabla (el corre
 
 - **El vehículo de las vías de interés para la defensa,** de 25,03 m por 3,672 m (p. 26): solo tiene su largo, su ancho y sus radios, sin lámina de la que leer sus ejes.
 
+## Vehículos de diseño de Noruega (N100)
+
+Recopilado el 2026-12-22. Fuente: Statens vegvesen, *Veg- og gateutforming*, vegnormal N100:2026, vigente desde el 10 de noviembre de 2026. Vale para todas las vías y calles públicas de Noruega (p. 7), y su requisito 5.1.2—1, obligatorio («SKAL»), pide proyectarlas para los vehículos de motor con las medidas de su tabla. Las páginas son las impresas, iguales a las del PDF:
+- Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155: el largo, el ancho sin espejos y el radio de giro de sus seis vehículos. El radio es el de la esquina delantera exterior de la carrocería: «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran»;
+- Figur 5.1.2—1 a 5.1.2—6, pp. 155 a 157: la vista lateral de cada uno, acotada a lo largo;
+- Tillegg A «Sporingskurver», pp. 164 a 169, Figur A—1 a A—6: sus curvas de giro, hasta el de 180°, que Statens vegvesen publica también en DWG («De er også tilgjengelig på DWG-format»): uno con las seis curvas y otro, «Sporingskurve personbil 1,9 meter bredde», con la del automóvil a su ancho de la tabla. Están en metros y a escala real: de ellos se leen las ruedas y el ancho que barre cada vehículo.
+
+Se agregan los seis, con «(N100)» en su nombre:
+
+| Id | Vehículo (símbolo) | Figuras | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `no-n100-automovil` | Personbil, varebil og kombibil (P) | 5.1.2—1 y A—1 | 1,90 | 4,80 | 0,90 | 2,80 | — | 1,10 | 6,00 | 36,577° |
+| `no-n100-camion-pequeno` | Liten lastebil (LL) | 5.1.2—2 y A—2 | 2,55 | 8,00 | 1,50 | 4,30 | — | 2,20 | 10,00 | 32,038° |
+| `no-n100-camion` | Lastebil (inkl. brannbil med stige) (L) | 5.1.2—3 y A—3 | 2,55 | 12,00 | 1,50 | 6,80 | — | 3,70 | 12,00 | 42,613° |
+| `no-n100-bus-3-ejes` | Boggiebuss (B) | 5.1.2—4 y A—4 | 2,55 | 15,00 | 2,70 | 7,465 | — | 4,835 | 12,50 | 51,210° |
+| `no-n100-camion-remolque` | Vogntog (VT) | 5.1.2—5 y A—5 | 2,60 | 22,00 | 1,50 | 5,50 + 4,10 + 7,20 | +2,20 y 0 | 1,50 | 12,50 | 31,271° |
+| `no-n100-tren-modular` | Modulvogntog (MVT) | 5.1.2—6 y A—6 | 2,60 | 25,25 | 1,35 | 3,90 + 8,20 + 8,10 | −0,40 y +0,10 | 4,00 | 13,50 | 19,299° |
+
+Medidas en metros. El largo, el ancho y el radio son los de la tabla, y lo demás sale de las cotas de las figuras. «Entre ejes» va del eje delantero al eje trasero, o al centro del grupo de ejes traseros (en el bus, al primero de los dos), y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. El tren modular es el de tipo 3 de las reglas noruegas («Som MVT er modulvogntog type 3 lagt til grunn»): un tracto con dos semirremolques, el segundo sobre la quinta rueda del primero.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la esquina delantera exterior,** como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)) (`BODY_ONLY`), con L la distancia entre ejes, a el voladizo delantero y w el ancho.
+- **El bus gira sobre el primero de sus dos ejes traseros.** La figura acota 8,1 m hasta el centro del bogie, cuyos ejes van a 1,27 m uno de otro en el DWG. Con el giro sobre ese centro barrería 8,09 m en el giro de 180°, frente a los 7,41 m de la curva de la norma; sobre el primer eje, a 7,465 m del delantero, barre 7,42 m, con un ángulo menor. Los dos ejes se dibujan donde los pone el DWG.
+- **En el tren modular manda el radio de la tabla.** La tabla da 13,5 m, y la curva de la norma se rotula con ese radio, pero en ella la esquina pasa a 13,0 m del centro. El tren que dibuja tiene, al centímetro, las cotas de otra hoja de Statens vegvesen, «Sporingskurve for LINK-modulvogntog», que da 13,0 m. La tabla obliga y pide el ángulo menor, así que se toma: en el giro de 180°, el modelo barre 10,55 m, 0,40 m menos que los 10,95 m de la curva. La prueba deja esa diferencia a la vista.
+- **El tren modular no sostiene ese círculo.** Su radio es el de un giro corto, como el de una intersección: en uno más largo, la última unidad se cerraría hacia el centro. Los otros cinco sí sostienen el suyo.
+- **Ejes equivalentes, donde los acota la figura:** en el centro de cada bogie y de cada grupo de tres, salvo en el bus. El DWG pone los ejes de cada bogie a 1,27 m uno de otro, y los del tren modular, a 1,25 m.
+- **Lo que las figuras dibujan sin acotar.** En el tren modular, dónde empieza y termina cada unidad: los bastidores, leídos en la figura, y los frentes de las cajas, en el DWG, con el largo total como escala. El bogie delantero del remolque del camión, con su lanza, es una unidad, que termina en el borde de los neumáticos de su segundo eje, 1,15 m detrás de su centro.
+- **Vías y neumáticos,** leídos en el DWG: 0,172 m los neumáticos del automóvil, 0,254 m los sencillos de los demás y 0,711 m cada par de gemelas, con la cara exterior en el costado. Se redondean hacia arriba al centímetro, y cada par de gemelas se trata como un solo neumático ancho.
+- **Donde el DWG dibuja otra medida, se toma la de la tabla o la figura:** el de las seis curvas dibuja el automóvil de 1,80 m de ancho (por eso se usa el otro, de 1,90 m), el camión pequeño de 7,95 × 2,53 m y el camión del conjunto con remolque de 9,2 m de largo.
+- **Alturas.** La norma no las da (ver [alturas-vehiculos.md](alturas-vehiculos.md)). Por la regla del mantenedor (2026-12-21), el automóvil, que en la norma es también furgón, toma 1,99 m (Volkswagen Transporter) y el bus, 4,00 m, los del autocar de un piso más alto (Scania Irizar i8); los de dos pisos son otra clase, que la figura no dibuja, y llegan a 4,25 m. De los camiones y los dos conjuntos no se halló una ficha legible con su alto total: el camión, el camión con remolque y el tren modular toman 4,50 m, los de la norma noruega de entregas de mercancías, la BVL, y el camión pequeño, los 4,4 m del camión de 8 m de la guía finlandesa de intersecciones. Noruega no fija un alto máximo general. El bogie delantero del remolque toma los 1,25 m de los demás de la biblioteca.
+- **Articulación:** la norma no da un tope, así que no se fija.
+- **Tiempo de tope a tope:** no da ninguno; toman los 6 s de la norma.
+- **Esquinas:** vivas (chaflán 0), como las dibuja el DWG.
+- **Dibujos:** el automóvil toma la forma del Toyota Land Cruiser de la biblioteca, y el bus, la del autobús rígido de 3 ejes de la Norma 3.1-IC; los camiones y los dos conjuntos, la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/n100.rs` comprueba el nombre, que termina en «(N100)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y el ancho barrido en el giro de 180°, frente al de la curva de la norma medido en su DWG:
+
+| Id | Curva | Ancho de la curva | Ancho del modelo |
+|---|---|---|---|
+| `no-n100-automovil` | A—1 | 3,16 | 3,16 |
+| `no-n100-camion-pequeno` | A—2 | 4,38 | 4,39 |
+| `no-n100-camion` | A—3 | 5,77 | 5,76 |
+| `no-n100-bus-3-ejes` | A—4 | 7,41 | 7,42 |
+| `no-n100-camion-remolque` | A—5 | 8,48 | 8,48 |
+| `no-n100-tren-modular` | A—6 | 10,95 | 10,55 |
+
+En metros. La prueba admite 2 cm de diferencia, y en el tren modular exige los 0,40 m de menos. El automóvil se compara con la curva de su DWG de 1,90 m; en el de las seis, de 1,80 m, barre 3,06 m.
+
+Donde la esquina de la curva pasa por dentro del radio de la tabla, su borde interior queda más cerca del centro que el del modelo: unos 0,15 m en el automóvil, cuya esquina pasa a unos 5,9 m, y unos 0,10 m en el camión pequeño, a unos 9,9 m, los dos con el mismo ancho que el modelo; y 0,9 m en el tren modular. Manda la tabla.
+
+## Vehículos de diseño de Taiwán (公路路線設計規範)
+
+Recopilado el 2026-12-22. Fuente: 交通部 (Ministerio de Transportes y Comunicaciones de Taiwán, MOTC), 公路路線設計規範 (*Gonglu Luxian Sheji Guifan*, norma de diseño geométrico de carreteras), orden 交綜（一）字第11586004125號 del 28 de julio de 2026, vigente desde ese día, publicada en la Gaceta del Yuan Ejecutivo (vol. 32, n.º 137). Rige el trazado de las carreteras nuevas (1.1, p. 1-1). Las páginas son las de la norma:
+- tabla 1.5.1 «設計車種各部尺寸», p. 1-5: el largo, el ancho, el alto, los voladizos y las distancias entre ejes de sus seis vehículos;
+- figuras 1.5.1 a 1.5.6, pp. 1-6 a 1-11, a escala 1:300: la planta de cada uno, con sus ruedas, y sus giros, hasta el de 180°, con tres radios rotulados: el de la rueda delantera exterior («左前輪最小轉向半徑», R), el de la esquina delantera exterior («前懸轉向軌跡», MAX.) y el de la rueda trasera interior («右後輪轉向軌跡», MIN.);
+- apéndice 4 (附錄四), punto 5, p. 附錄四之1: los giros se trazan a 15 km/h, con la rueda delantera exterior sobre el radio mínimo («其外前輪軌跡作為轉向之最小半徑»).
+
+La norma dice que se basa, entre otras, en la AASHTO de 2001, y sus vehículos llevan símbolos como los de aquella (P, SU, BUS, WB12…), pero otras medidas: por eso se agregan los seis, con «(MOTC)» en su nombre, y no se remite a los de AASHTO de la biblioteca:
+
+| Id | Vehículo (símbolo) | Figura | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | R | MAX. / MIN. | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tw-motc-automovil` | 小客車 (P) | 1.5.1 (p. 1-6) | 2,10 | 5,50 | 2,0 | 0,90 | 3,30 | — | 1,30 | 7,50 | 8,05 / 4,94 | 29,491° |
+| `tw-motc-camion` | 貨車 (SU) | 1.5.2 (p. 1-7) | 2,50 | 9,00 | 4,1 | 1,20 | 6,00 | — | 1,80 | 13,00 | 13,59 / 9,04 | 30,264° |
+| `tw-motc-bus` | 大客車 (BUS) | 1.5.3 (p. 1-8) | 2,50 | 12,20 | 4,1 | 2,10 | 7,60 | — | 2,50 | 13,00 | 14,32 / 8,09 | 39,265° |
+| `tw-motc-semirremolque-wb12` | 中型半聯結車 (WB12) | 1.5.4 (p. 1-9) | 2,50 | 15,00 | 4,1 | 1,20 | 3,90 + 7,50 | 0 | 2,40 | 13,00 | 13,41 / 7,17 | 19,275° |
+| `tw-motc-semirremolque-wb15` | 大型半聯結車 (WB15) | 1.5.5 (p. 1-10) | 2,50 | 16,50 | 4,1 | 0,90 | 5,40 + 9,00 | 0 | 1,20 | 14,00 | 14,37 / 6,69 | 24,837° |
+| `tw-motc-doble-semirremolque-wb18` | 全聯結車 (WB18) | 1.5.6 (p. 1-11) | 2,50 | 20,00 | 4,1 | 0,60 | 3,00 + 6,40 + 1,70 + 6,70 | −0,30, +1,20 y −0,30 | 1,00 | 14,00 | 14,14 / 7,21 | 13,574° |
+
+Medidas en metros. El largo, el ancho, el alto y los voladizos son los de la tabla (en los dos semirremolques, el trasero suma Ly y Lb, desde el centro del tándem). «Entre ejes» va del eje delantero al eje trasero, o al centro del tándem, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+**Nombres en letras latinas,** por la misma razón que los de China, Japón y Corea: sus nombres terminan en «(MOTC)», la sigla inglesa del ministerio, la categoría es «Taiwán — MOTC», y la primera fuente nombra la norma en pinyin, con el título chino al comienzo de su `locator`.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio mínimo, en la cara exterior de la rueda delantera exterior:** δ = atan(L / (√(R² − L²) − d)), con d la mitad del ancho entre las caras exteriores de las ruedas. La norma dice qué rueda lo recorre, pero no en qué punto: se lee ahí porque así salen también los otros dos radios de cada lámina.
+- **En el WB12 rige el radio de la esquina.** Leído al centímetro que se imprime, el de 13,41 m pide un ángulo 0,0018° menor que el de 13,00 m de la rueda: se toma, y la rueda pasa a 13,001 m.
+- **Ejes, pivotes y enganches, donde los pone la lámina.** El pivote va sobre el eje trasero del tracto en el WB12, en el centro de su tándem en el WB15 y 0,30 m delante del eje que lo lleva en el WB18, también en su antetren. Los ejes de cada tándem van a 1,20 m uno de otro, y se tratan con uno equivalente en su centro.
+- **Lo que la norma no acota,** leído en las láminas con el largo impreso como escala, a ±0,04 m: dónde terminan los tractos y dónde empiezan y terminan los semirremolques. La lámina del WB15 no dibuja la cola de su tracto: toma los 1,35 m de los tractos de tres ejes de AASHTO. El bastidor del antetren del WB18 termina 0,55 m detrás de su eje, como el del WB-20D de AASHTO.
+- **El primer semirremolque del WB18 lleva una planta escalonada:** su caja, hasta 8,02 m, y la barra angosta que llega al enganche del antetren, 0,40 m detrás, de 0,30 m de ancho, como la dibuja la lámina.
+- **Vías y neumáticos.** Las láminas dibujan las ruedas con la cara exterior en el costado, y no dan el ancho de los neumáticos: se toma uno de 0,30 m, como en los demás vehículos de diseño de la biblioteca. En el automóvil, la lámina las pone 0,15 m más adentro, a 1,80 m entre sus caras exteriores.
+- **Alturas.** Las de la tabla: 2,0 m el automóvil y 4,1 m los demás (ver [alturas-vehiculos.md](alturas-vehiculos.md)). El antetren del WB18 toma los 1,25 m de los demás de la biblioteca.
+- **Articulación:** la norma no da un tope, así que no se fija.
+- **Tiempo de tope a tope:** no da ninguno; toman los 6 s de la norma.
+- **Esquinas:** vivas (chaflán 0). Las láminas dibujan en arco el frente de los semirremolques del WB12 y del WB15, y redondean apenas las esquinas del automóvil: el rectángulo los encierra.
+- **Dibujos:** el automóvil y el camión toman la forma de los de 5,79 m y de dos ejes de REDEVU, y el bus, la del autocar BUS-12 de AASHTO. Los tres tractos los dibuja la norma con capó. Los del WB12 y del WB15 lo llevan, con la cabina corta del WB-12 de AASHTO a la misma distancia del eje delantero; el del WB18, no: su primer semirremolque empieza a 2,48 m del frente, donde un capó no deja sitio para la cabina, y toma la cabina avanzada del WB-20D.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior de cada uno en su radio mínimo, con hasta 1 mm por fuera, y comprueba que la esquina delantera exterior no pase por dentro de su radio impreso.
+- `crates/steerline_engine/tests/motc.rs` comprueba el nombre, que termina en «(MOTC)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y los otros dos radios de cada lámina en el giro de 180°:
+
+| Id | MAX. de la lámina | MAX. del modelo | MIN. de la lámina | MIN. del modelo |
+|---|---|---|---|---|
+| `tw-motc-automovil` | 8,05 | 8,06 | 4,94 | 4,94 |
+| `tw-motc-camion` | 13,59 | 13,59 | 9,04 | 9,04 |
+| `tw-motc-bus` | 14,32 | 14,32 | 8,09 | 8,13 |
+| `tw-motc-semirremolque-wb12` | 13,41 | 13,41 | 7,17 | 7,18 |
+| `tw-motc-semirremolque-wb15` | 14,37 | 14,37 | 6,69 | 6,71 |
+| `tw-motc-doble-semirremolque-wb18` | 14,14 | 14,14 | 7,21 | 7,22 |
+
+En metros. La prueba admite 2 cm de diferencia, y por dentro, en el bus, exige los 4 cm de más.
+
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia, la VGU 2024:148, de Suecia, la guía LO 30/2013, de Finlandia, y la WR-D-24-2, de Polonia), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia, la VGU 2024:148, de Suecia, la guía LO 30/2013, de Finlandia, la WR-D-24-2, de Polonia, la guía N-V120, de Noruega, y la norma del MOTC de 2026, de Taiwán), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 
@@ -1010,3 +1116,4 @@ Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra
 - **El SR y el RE de los manuales anteriores del DNIT** (IPR 706, 1999, e IPR 718, 2005): sin el RED, y el SR sin su pivote (ver arriba).
 - **El A-triple de Austroads** (AP-G34-23, Figure 2.13): sus seis unidades, en una rama propia (ver arriba).
 - **La cosechadora con remolque de la VGU** (S): su dirección trasera, con un remolque (ver arriba).
+- **La norma taiwanesa de vías urbanas** («市區道路及附屬工程設計規範», del Ministerio del Interior), a la que remite la de carreteras: no se leyó.

@@ -332,6 +332,18 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         }
         ("pl-wrd31-semirremolque", 1) => &[-1.27, 0.0, 1.27],
         ("pl-wrd31-bus-3-ejes", 0) => &[-0.65, 0.65],
+        // Vehículos de diseño de la N100 noruega (Figur 5.1.2—3 a —6), con
+        // los ejes donde los dibujan los DWG de sus curvas: los bogies, a
+        // 1,27 m, y los grupos del tren modular, a 1,25 m. El bus gira sobre
+        // el primero de sus dos ejes traseros, como en su curva.
+        ("no-n100-camion", 0) | ("no-n100-camion-remolque", 0..=2) => &[-0.635, 0.635],
+        ("no-n100-bus-3-ejes", 0) => &[0.0, 1.27],
+        ("no-n100-tren-modular", 0) => &[-0.625, 0.625],
+        ("no-n100-tren-modular", 1 | 2) => &[-1.25, 0.0, 1.25],
+        // Vehículos de diseño de Taiwán (公路路線設計規範, 2026, figuras 1.5.4 y
+        // 1.5.5): el segundo eje de cada tándem va 0,6 m detrás de su centro,
+        // la cota Ly de sus láminas.
+        ("tw-motc-semirremolque-wb12", 1) | ("tw-motc-semirremolque-wb15", 0 | 1) => &[-0.60, 0.60],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -362,14 +374,20 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// de Austroads, el dolly de dos ejes del tren de carretera tipo I, su
 /// unidad 2; de la VGU sueca, los dollies de los trenes modulares y el bogie
 /// delantero del remolque forestal, y de Väylävirasto, los de sus tres
-/// remolques, todos de dos ejes; y de las WR-D polacas, los ejes delanteros
+/// remolques, todos de dos ejes; de las WR-D polacas, los ejes delanteros
 /// direccionales, con su lanza, del remolque del camión y de los dos del
-/// tractor agrícola.
+/// tractor agrícola; de la N100 noruega, el bogie delantero, con su lanza, del
+/// remolque del camión, de dos ejes; y del doble semirremolque WB18 de
+/// Taiwán, el suyo, de uno.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
     matches!(
         (id, index),
         (
-            "aashto-wb-20d" | "mx-sct-de-2545" | "mx-sct-de-2970" | "dg2018-t3s2s1s2",
+            "aashto-wb-20d"
+                | "mx-sct-de-2545"
+                | "mx-sct-de-2970"
+                | "dg2018-t3s2s1s2"
+                | "tw-motc-doble-semirremolque-wb18",
             2
         ) | ("au-austroads-tren-tipo-1", 2)
             | ("dg2018-c2r1", 1)
@@ -381,6 +399,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("fi-vayla-semirremolque-remolque", 2)
             | ("pl-wrd31-camion-remolque", 1)
             | ("pl-wrd31-tractor-agricola", 1 | 3)
+            | ("no-n100-camion-remolque", 1)
     )
 }
 
@@ -1502,7 +1521,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 195);
+        assert_eq!(vehicles.len(), 207);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

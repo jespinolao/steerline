@@ -1,0 +1,56 @@
+# Camión pequeño 8,00 m (N100): el «Liten lastebil (LL)», camión de dos ejes,
+# vehículo de diseño de las calles y carreteras de Noruega, Statens vegvesen,
+# vegnormal N100:2026, Tabell 5.1.2—1 y Figur 5.1.2—2. Su radio de giro, 10,00
+# m, lo recorre la esquina delantera exterior.
+id = "no-n100-camion-pequeno"
+name = "Camión pequeño 8,00 m (N100)"
+class = "Liten lastebil (LL)"
+# atan(4.30 / (sqrt(10.00² - 5.80²) - 1.275)) = 32.038°
+max_steer = 0.559177
+silueta = "camion"
+
+[[units]]
+length = 8.000
+width = 2.550
+height = { metres = 4.4, basis = "reference", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Kuorma-auto (Ka)»: «Korkeus» 4,4 m, con «Pituus» 8,0 m y «Leveys» 2,6 m", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un camión de dos ejes de unos 8 m con su carrocería, así que se toma el de la guía finlandesa de intersecciones, que da 4,4 m, 4,400 m, a su camión de 8,0 m, de la misma clase. Los bomberos de Bergen dan 3,2 m a su camión de 8,0 m («Mannskapsbil», guía de acceso de noviembre de 2019, tabla 2, p. 9): se toma el mayor (lado seguro). La Figur 5.1.2—2, leída a la escala de su largo, dibuja un camión de plataforma más bajo, a 2,77 m" }
+front_overhang = 1.500
+rear_overhang = 2.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.290
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 5.800
+track = 1.830
+tyre_width = 0.72
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "krav 5.1.2—1: «Anlegg for motorkjøretøy skal dimensjoneres ut fra mål gitt i tabell 5.1.2—1»; Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155, «Liten lastebil (LL)»: «Lengde» 8,00 y «Bredde» 2,55 m; Figur 5.1.2—2 «Dimensjonerende mål for LL», p. 156: 1,5, 4,3 y 2,2 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 4,30 + 2,20 = 8,00 m. El DWG de la curva dibuja un camión de 7,95 × 2,53 m, y se toman las medidas de la tabla"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tillegg A «Sporingskurver», p. 164: «De er også tilgjengelig på DWG-format»; Figur A—2 «Sporingskurve for liten lastebil», p. 165, y su DWG: planta del vehículo en metros, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del DWG: neumáticos delanteros de 0,254 m y pares de gemelas de 0,711 m, de la cara exterior de uno a la interior del otro, siempre con la cara exterior en el costado. Se redondean hacia arriba al centímetro, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: delante, 0,26 m, vía 2,55 − 0,26 = 2,290 m; detrás, 0,72 m, vía 2,55 − 0,72 = 1,830 m"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tabell 5.1.2—1, p. 155, «Liten lastebil (LL)»: «Svingradius» 10,00 m; «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran. Sporingskurver er vist i tillegg A»; Figur A—2 «Sporingskurve for liten lastebil», p. 165, y su DWG"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio de giro lo recorre la esquina delantera exterior de la carrocería, como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 4,30 m, a = 1,50 m, w = 2,55 m y R = 10,00 m: atan(4,30 / (√(10,00² − 5,80²) − 1,275)) = 32,038°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el modelo barre 4,39 m, frente a los 4,38 m de la curva oficial (prueba crates/steerline_engine/tests/n100.rs). En esa curva la esquina pasa algo por dentro de los 10,00 m, a unos 9,9 m del centro, y el borde interior, unos 0,10 m más cerca de él que en el modelo, con el mismo ancho: manda el radio de la tabla."
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Figur A—2 «Sporingskurve for liten lastebil», p. 165, y su DWG: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja el DWG"

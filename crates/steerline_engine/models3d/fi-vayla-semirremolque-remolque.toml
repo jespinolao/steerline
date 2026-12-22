@@ -364,7 +364,7 @@ web = 0.08
 [[heavy.parts]]
 unit = 1
 kind = "patas"
-x = 0.26076
+x = 0.27289
 u = 0.42
 z = [0.04091, 0.28636]
 
@@ -391,17 +391,6 @@ name = "travesaño del enganche"
 x = [0.94603, 0.9618]
 u = [-0.27692, 0.27692]
 z = [0.21818, 0.25]
-
-[[heavy.parts]]
-unit = 1
-kind = "caja"
-name = "pilotos"
-color = "taillamp"
-x = [0.99697, 0.99927]
-u = [0.72, 0.9]
-z = [0.14091, 0.16818]
-pair = true
-
 
 [[heavy.shells]]
 unit = 3

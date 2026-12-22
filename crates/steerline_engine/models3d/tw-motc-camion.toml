@@ -1,0 +1,15 @@
+# Camión 9,00 m (MOTC): ficha de forma del modelo 3D. Vehículo de diseño de
+# la norma de Taiwán, de dos ejes y 4,10 m de alto: la forma del camión de 2
+# ejes de REDEVU (un Hino Serie 500), a las medidas de su archivo. Cambian
+# los colores.
+base = "redevu-camion-2-ejes"
+vehicles = ["tw-motc-camion"]
+style = "furgon"
+
+[colors]
+paint = [170, 204, 214]
+paint_note = "color de catálogo: celeste turquesa claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [231, 231, 226]
+cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"

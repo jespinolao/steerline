@@ -317,3 +317,13 @@ u = [0.32281, 0.43509]
 z = [0.16949, 0.23051]
 pair = true
 round = 0.0
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "soporte de los balancines"
+x = [0.58589, 0.63191]
+u = [0.32281, 0.38596]
+z = [0.23051, 0.29153]
+pair = true
+round = 0.0

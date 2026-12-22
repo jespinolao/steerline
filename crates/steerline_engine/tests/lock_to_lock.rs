@@ -33,6 +33,8 @@ fn is_design(v: &Vehicle) -> bool {
         "(VGU)",
         "(Väylävirasto)",
         "(WR-D-31-1)",
+        "(N100)",
+        "(MOTC)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))
@@ -151,9 +153,10 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 /// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
 /// 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740 del
 /// DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, la guía
-/// finlandesa de intersecciones y la WR-D-31-1 polaca) toman la norma: los
-/// 6 s de Austroads AP-G34-23, §3.5. De la VGU sueca, solo los autos y el
-/// tractor agrícola: sus camiones y buses tienen el tiempo de ella.
+/// finlandesa de intersecciones, la WR-D-31-1 polaca, la N100 noruega y la
+/// norma de carreteras de Taiwán) toman la norma: los 6 s de Austroads
+/// AP-G34-23, §3.5. De la VGU sueca, solo los autos y el tractor agrícola:
+/// sus camiones y buses tienen el tiempo de ella.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin()

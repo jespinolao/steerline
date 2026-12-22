@@ -363,7 +363,7 @@ web = 0.08
 [[heavy.parts]]
 unit = 1
 kind = "patas"
-x = 0.31636
+x = 0.32562
 u = 0.42
 z = [0.04, 0.28]
 

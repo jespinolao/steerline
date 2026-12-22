@@ -146,7 +146,8 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// «NOM-004-SEDATU-2023 (México)», «SCT 2018, intersecciones (México)»,
 /// «DG-2018 (Perú)», «DNER 1999 (Brasil)», «MRWA 2026 (Australia
 /// Occidental)», «Austroads 2026 (Australia)», «VGU 2024 (Suecia)»,
-/// «LO 30/2013 (Finlandia)» o «WR-D-24-2 (Polonia)».
+/// «LO 30/2013 (Finlandia)», «WR-D-24-2 (Polonia)», «N-V120 (Noruega)» o
+/// «MOTC 2026 (Taiwán)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -167,6 +168,8 @@ pub fn option_name(standard: Standard) -> String {
         Standard::SeVgu2024 => tr!("standard", "se-vgu-2024"),
         Standard::FiLo30 => tr!("standard", "fi-lo-30"),
         Standard::PlWrd24 => tr!("standard", "pl-wr-d-24"),
+        Standard::NoV120 => tr!("standard", "no-v120"),
+        Standard::TwMotc2026 => tr!("standard", "tw-motc-2026"),
     }
 }
 
@@ -174,7 +177,8 @@ pub fn option_name(standard: Standard) -> String {
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
 /// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999», «MRWA 2026»,
-/// «Austroads 2026», «VGU 2024», «LO 30/2013» o «WR-D-24-2».
+/// «Austroads 2026», «VGU 2024», «LO 30/2013», «WR-D-24-2», «N-V120» o
+/// «MOTC 2026».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -195,6 +199,8 @@ pub fn short_name(standard: Standard) -> String {
         Standard::SeVgu2024 => tr!("standard", "se-vgu-2024-short"),
         Standard::FiLo30 => tr!("standard", "fi-lo-30-short"),
         Standard::PlWrd24 => tr!("standard", "pl-wr-d-24-short"),
+        Standard::NoV120 => tr!("standard", "no-v120-short"),
+        Standard::TwMotc2026 => tr!("standard", "tw-motc-2026-short"),
     }
 }
 
@@ -359,7 +365,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 18]| {
+        let named = |options: [&str; 20]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -379,8 +385,10 @@ mod tests {
                 "VGU 2024",
                 "LO 30/2013",
                 "WR-D-24-2",
+                "N-V120",
+                "MOTC 2026",
             ];
-            std::array::from_fn::<_, 18, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 20, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -403,6 +411,8 @@ mod tests {
                 "VGU 2024 (Suecia)",
                 "LO 30/2013 (Finlandia)",
                 "WR-D-24-2 (Polonia)",
+                "N-V120 (Noruega)",
+                "MOTC 2026 (Taiwán)",
             ])
         );
         assert_eq!(
@@ -426,6 +436,8 @@ mod tests {
                 "VGU 2024 (Sweden)",
                 "LO 30/2013 (Finland)",
                 "WR-D-24-2 (Poland)",
+                "N-V120 (Norway)",
+                "MOTC 2026 (Taiwan)",
             ])
         );
         assert_eq!(
@@ -449,6 +461,8 @@ mod tests {
                 "VGU 2024 (Suède)",
                 "LO 30/2013 (Finlande)",
                 "WR-D-24-2 (Pologne)",
+                "N-V120 (Norvège)",
+                "MOTC 2026 (Taïwan)",
             ])
         );
         assert_eq!(
@@ -472,6 +486,8 @@ mod tests {
                 "VGU 2024 (Schweden)",
                 "LO 30/2013 (Finnland)",
                 "WR-D-24-2 (Polen)",
+                "N-V120 (Norwegen)",
+                "MOTC 2026 (Taiwan)",
             ])
         );
         assert_eq!(
@@ -495,6 +511,8 @@ mod tests {
                 "VGU 2024 (Svezia)",
                 "LO 30/2013 (Finlandia)",
                 "WR-D-24-2 (Polonia)",
+                "N-V120 (Norvegia)",
+                "MOTC 2026 (Taiwan)",
             ])
         );
         assert_eq!(
@@ -518,6 +536,8 @@ mod tests {
                 "VGU 2024 (瑞典)",
                 "LO 30/2013 (芬兰)",
                 "WR-D-24-2 (波兰)",
+                "N-V120 (挪威)",
+                "MOTC 2026 (台湾)",
             ])
         );
         assert_eq!(
@@ -541,6 +561,8 @@ mod tests {
                 "VGU 2024 (スウェーデン)",
                 "LO 30/2013 (フィンランド)",
                 "WR-D-24-2 (ポーランド)",
+                "N-V120 (ノルウェー)",
+                "MOTC 2026 (台湾)",
             ])
         );
         assert_eq!(
@@ -564,6 +586,8 @@ mod tests {
                 "VGU 2024 (스웨덴)",
                 "LO 30/2013 (핀란드)",
                 "WR-D-24-2 (폴란드)",
+                "N-V120 (노르웨이)",
+                "MOTC 2026 (대만)",
             ])
         );
         assert_eq!(
@@ -587,6 +611,8 @@ mod tests {
                 "VGU 2024 (Suécia)",
                 "LO 30/2013 (Finlândia)",
                 "WR-D-24-2 (Polônia)",
+                "N-V120 (Noruega)",
+                "MOTC 2026 (Taiwan)",
             ])
         );
         assert_eq!(
@@ -610,6 +636,8 @@ mod tests {
                 "VGU 2024 (Szwecja)",
                 "LO 30/2013 (Finlandia)",
                 "WR-D-24-2 (Polska)",
+                "N-V120 (Norwegia)",
+                "MOTC 2026 (Tajwan)",
             ])
         );
         assert_eq!(
@@ -633,6 +661,8 @@ mod tests {
                 "VGU 2024 (Ruotsi)",
                 "LO 30/2013 (Suomi)",
                 "WR-D-24-2 (Puola)",
+                "N-V120 (Norja)",
+                "MOTC 2026 (Taiwan)",
             ])
         );
     }

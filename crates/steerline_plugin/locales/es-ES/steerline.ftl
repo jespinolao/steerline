@@ -186,6 +186,8 @@ standard =
     .se-vgu-2024 = VGU 2024 (Suecia)
     .fi-lo-30 = LO 30/2013 (Finlandia)
     .pl-wr-d-24 = WR-D-24-2 (Polonia)
+    .no-v120 = N-V120 (Noruega)
+    .tw-motc-2026 = MOTC 2026 (Taiwán)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -204,6 +206,8 @@ standard =
     .se-vgu-2024-short = VGU 2024
     .fi-lo-30-short = LO 30/2013
     .pl-wr-d-24-short = WR-D-24-2
+    .no-v120-short = N-V120
+    .tw-motc-2026-short = MOTC 2026
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -267,6 +271,8 @@ category =
     .se-vgu = Suecia — VGU
     .fi-vayla = Finlandia — Väylävirasto
     .pl-wrd31 = Polonia — WR-D-31-1
+    .no-n100 = Noruega — N100
+    .tw-motc = Taiwán — MOTC
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

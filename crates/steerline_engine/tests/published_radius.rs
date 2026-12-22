@@ -59,7 +59,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 195] = [
+const PUBLISHED: [(&str, f64, &str); 207] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -824,6 +824,37 @@ const PUBLISHED: [(&str, f64, &str); 195] = [
         12.0,
         "«Minimalny zewnętrzny promień skrętu» 12,00 m",
     ),
+    // Norway's N100 (2026), Tabell 5.1.2—1: the turning radius of each design
+    // vehicle, which the standard says the outer front corner of its body
+    // traces (`BODY_ONLY`).
+    ("no-n100-automovil", 6.0, "«Svingradius» 6,00 m"),
+    ("no-n100-camion-pequeno", 10.0, "«Svingradius» 10,00 m"),
+    ("no-n100-camion", 12.0, "«Svingradius» 12,00 m"),
+    ("no-n100-bus-3-ejes", 12.5, "«Svingradius» 12,50 m"),
+    ("no-n100-camion-remolque", 12.5, "«Svingradius» 12,50 m"),
+    ("no-n100-tren-modular", 13.5, "«Svingradius» 13,5 m"),
+    // Taiwan's 公路路線設計規範 (2026), Figures 1.5.1 to 1.5.6: the smallest
+    // radius of the outer front wheel, read at its outer face. Only there do
+    // the figures' other two radii, of the front corner and of the inner rear
+    // wheel, come out too (tests/motc.rs).
+    ("tw-motc-automovil", 7.5, "«左前輪最小轉向半徑», R = 7,50 m"),
+    ("tw-motc-camion", 13.0, "«左前輪最小轉向半徑», R = 13,00 m"),
+    ("tw-motc-bus", 13.0, "«左前輪最小轉向半徑», R = 13,00 m"),
+    (
+        "tw-motc-semirremolque-wb12",
+        13.0,
+        "«左前輪最小轉向半徑», R = 13,00 m",
+    ),
+    (
+        "tw-motc-semirremolque-wb15",
+        14.0,
+        "«左前輪最小轉向半徑», R = 14,00 m",
+    ),
+    (
+        "tw-motc-doble-semirremolque-wb18",
+        14.0,
+        "«左前輪最小轉向半徑», R = 14,00 m",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -912,7 +943,15 @@ const PUBLISHED: [(&str, f64, &str); 195] = [
 /// outermost front point passes on it: the arc of the front corners of a
 /// vehicle in `FRONT_CORNERS`, else the plan's square corner. The wheel
 /// passes on or outside its kerb radius.
-const WALL: [(&str, f64, &str); 5] = [
+const WALL: [(&str, f64, &str); 6] = [
+    // Taiwan's figure prints the radius of the outer front corner to the
+    // centimetre: 13,41 m gives an angle 0,0018° smaller than the 13,00 m of
+    // the wheel, whose outer face passes at 13,001 m.
+    (
+        "tw-motc-semirremolque-wb12",
+        13.41,
+        "«前懸轉向軌跡», 13,41 MAX.",
+    ),
     // Round steer, both axles alike: with the tyres on V2 the front corner
     // would pass at 4,554 m, so the fork radius V governs and the tyres pass
     // wider, at 3,509 m.
@@ -960,7 +999,7 @@ const WALL: [(&str, f64, &str); 5] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 38] = [
+const CLEARANCE: [(&str, f64, &str); 43] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -1150,6 +1189,21 @@ const CLEARANCE: [(&str, f64, &str); 38] = [
         13.35,
         "«Zewnętrzny promień korytarza wyjściowego ruchu» 13,35 m",
     ),
+    // The radius of the outer front corner in Taiwan's figures: the radius of
+    // the wheel governs, and the square corner passes 1 to 15 mm outside it.
+    ("tw-motc-automovil", 8.05, "«前懸轉向軌跡», 8,05 MAX."),
+    ("tw-motc-camion", 13.59, "«前懸轉向軌跡», 13,59 MAX."),
+    ("tw-motc-bus", 14.32, "«前懸轉向軌跡», 14,32 MAX."),
+    (
+        "tw-motc-semirremolque-wb15",
+        14.37,
+        "«前懸轉向軌跡», 14,37 MAX.",
+    ),
+    (
+        "tw-motc-doble-semirremolque-wb18",
+        14.14,
+        "«前懸轉向軌跡», 14,14 MAX.",
+    ),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a
@@ -1163,7 +1217,7 @@ const CLEARANCE: [(&str, f64, &str); 38] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 23] = [
+const BODY_ONLY: [&str; 29] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1201,6 +1255,15 @@ const BODY_ONLY: [&str; 23] = [
     "se-vgu-bus-3-ejes-direccional",
     "se-vgu-quitanieves",
     "se-vgu-bus-articulado",
+    // Norway's design vehicles: the N100 says its turning radius is that of
+    // the outer front corner of the body, which its tracking curves draw
+    // square.
+    "no-n100-automovil",
+    "no-n100-camion-pequeno",
+    "no-n100-camion",
+    "no-n100-bus-3-ejes",
+    "no-n100-camion-remolque",
+    "no-n100-tren-modular",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which

@@ -1,0 +1,57 @@
+# Bus de tres ejes 15,00 m (N100): el «Boggiebuss (B)», vehículo de diseño de
+# las calles y carreteras de Noruega, Statens vegvesen, vegnormal N100:2026,
+# Tabell 5.1.2—1 y Figur 5.1.2—4. Su radio de giro, 12,50 m, lo recorre la
+# esquina delantera exterior. Gira sobre el primero de sus dos ejes traseros,
+# como la curva oficial.
+id = "no-n100-bus-3-ejes"
+name = "Bus de tres ejes 15,00 m (N100)"
+class = "Boggiebuss (B)"
+# atan(7.465 / (sqrt(12.50² - 10.165²) - 1.275)) = 51.210°
+max_steer = 0.893788
+silueta = "bus"
+
+[[units]]
+length = 15.000
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Scania · Scania Irizar i6, i6S & i8, especificación técnica en inglés (21MC074, edición 2021.06)", locator = "p. 2, «Dimensions»: «Height» «i8: 4.0 m», con «i8: 12.4, 13.2, 14.1, 15.0 m» de largo y «Width: 2.55 m»; «Axles and suspensions»: «Configurations: 2-axle, 3-axle with tag axle (steered or non-steered)»", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Se toma el autocar de un piso y tres ejes más alto de las fichas que se pudieron leer, el Scania Irizar i8, que Scania ofrece en Noruega hasta los 15,0 m de largo de la tabla: 4,0 m, 4,000 m. La ficha de Irizar, su carrocero, da 3980 mm; se toma el mayor. La Figur 5.1.2—4, leída a la escala de su largo, dibuja el autocar más bajo, a 3,76 m. Los autocares de dos pisos son otra clase, que la figura no dibuja: el más alto que se ofrecía en Noruega en 2022, el Volvo 9700 DD, llega a 4,25 m" }
+front_overhang = 2.700
+rear_overhang = 4.835
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.700
+track = 2.290
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 10.165
+track = 1.830
+tyre_width = 0.72
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "krav 5.1.2—1: «Anlegg for motorkjøretøy skal dimensjoneres ut fra mål gitt i tabell 5.1.2—1»; Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155, «Boggiebuss (B)»: «Lengde» 15,00 y «Bredde» 2,55 m; Figur 5.1.2—4 «Dimensjonerende mål for B», p. 156: 2,7, 8,1 y 4,2 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La figura acota 8,1 m hasta el centro del bogie, cuyos dos ejes van a 1,27 m uno de otro en el DWG de la curva. El eje equivalente va sobre el primero de ellos, a 8,10 − 1,27 / 2 = 7,465 m del delantero, porque así gira el bus de la curva oficial (abajo, en el ángulo de dirección). Voladizo trasero desde él: 15,00 − 2,70 − 7,465 = 4,835 m, con el segundo eje dentro. La vista lateral, la planta y el modelo 3D dibujan los dos ejes donde los pone el DWG, a 10,165 y 11,435 m del frente"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tillegg A «Sporingskurver», p. 164: «De er også tilgjengelig på DWG-format»; Figur A—4 «Sporingskurve for boggiebuss», p. 167, y su DWG: planta del vehículo en metros, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del DWG: neumáticos delanteros de 0,254 m y pares de gemelas de 0,711 m, de la cara exterior de uno a la interior del otro, siempre con la cara exterior en el costado. Se redondean hacia arriba al centímetro, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: delante, 0,26 m, vía 2,55 − 0,26 = 2,290 m; en el bogie, 0,72 m, vía 2,55 − 0,72 = 1,830 m"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tabell 5.1.2—1, p. 155, «Boggiebuss (B)»: «Svingradius» 12,50 m; «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran. Sporingskurver er vist i tillegg A»; Figur A—4 «Sporingskurve for boggiebuss», p. 167, y su DWG"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio de giro lo recorre la esquina delantera exterior de la carrocería, como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 7,465 m, a = 2,70 m, w = 2,55 m y R = 12,50 m: atan(7,465 / (√(12,50² − 10,165²) − 1,275)) = 51,210°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de dos ángulos (lado seguro): con el eje equivalente en el centro del bogie serían 58,218°, y en el giro de 180° el bus barrería 8,09 m, frente a los 7,41 m de la curva oficial; con él sobre el primero de sus ejes, barre 7,42 m (prueba crates/steerline_engine/tests/n100.rs)."
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Figur A—4 «Sporingskurve for boggiebuss», p. 167, y su DWG: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja el DWG"

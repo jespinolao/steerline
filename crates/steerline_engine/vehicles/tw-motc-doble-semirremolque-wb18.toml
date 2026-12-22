@@ -1,0 +1,119 @@
+# Doble semirremolque WB18 20,00 m (MOTC): el 全聯結車 (WB18), tracto de dos ejes,
+# semirremolque de uno, antetren de uno y segundo semirremolque de uno,
+# vehículo de diseño de las carreteras de Taiwán, MOTC, 公路路線設計規範 (julio de
+# 2026), tabla 1.5.1 y figura 1.5.6. Su radio mínimo de giro, 14,00 m, lo
+# recorre la rueda delantera exterior.
+id = "tw-motc-doble-semirremolque-wb18"
+name = "Doble semirremolque WB18 20,00 m (MOTC)"
+class = "全聯結車"
+# atan(3.00 / (sqrt(14.00² - 3.00²) - 1.25)) = 13.574°
+max_steer = 0.236918
+silueta = "semirremolque"
+
+[[units]]
+length = 4.520
+width = 2.500
+height = { metres = 4.1, basis = "design", document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)", locator = "tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «全聯結車» (WB18), columna 全高 (H): 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.600
+rear_overhang = 0.920
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.300
+
+[units.steer_axle]
+position = 0.600
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.600
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 8.420
+width = 2.500
+height = { metres = 4.1, basis = "design", document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)", locator = "tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «全聯結車» (WB18), columna 全高 (H): 4,1" }
+front_overhang = 0.820
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 6.400
+hitch_from_rear_axle = 1.200
+
+[[units.body]]
+from = 0.000
+to = 8.020
+width = 2.500
+
+[[units.body]]
+from = 8.020
+to = 8.420
+width = 0.300
+
+[units.rear_axle]
+position = 7.220
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 2.250
+width = 2.500
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la tabla da un solo alto, el del conjunto, y no el del antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; el piso del segundo semirremolque se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.550
+corner_chamfer = 0.0
+towed_from_hitch = 1.700
+hitch_from_rear_axle = -0.300
+
+[units.rear_axle]
+position = 1.700
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 8.220
+width = 2.500
+height = { metres = 4.1, basis = "design", document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)", locator = "tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «全聯結車» (WB18), columna 全高 (H): 4,1" }
+front_overhang = 0.520
+rear_overhang = 1.000
+corner_chamfer = 0.0
+towed_from_hitch = 6.700
+
+[units.rear_axle]
+position = 7.220
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "MOTC (Taiwán) · Gonglu Luxian Sheji Guifan, norma de diseño geométrico de carreteras (orden del 28 de julio de 2026)"
+locator = "公路路線設計規範 (交通部, orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026; Gaceta del Yuan Ejecutivo, vol. 32, n.º 137): tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «全聯結車» (WB18): 全長 (L) 20,0, 全寬 (U) 2,5, 前懸 (La) 0,6, 前軸距 (L1) 3,0, 中軸距 (L2) 6,1, 軸結 (Lx) 1,2, 結軸 (Ly) 1,7, 後軸距 (L3) 6,4 y 後懸 (Lb) 1,0; figura 1.5.6 «全聯結車最小轉向軌跡», p. 1-11: planta del vehículo con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla y la lámina acotan de eje a eje: L1, del delantero al trasero del tracto; L2, de este al del primer semirremolque; Lx, de este al enganche; Ly, del enganche al eje del antetren; L3, de este al del segundo semirremolque, y Lb, de este a la cola: 0,60 + 3,00 + 6,10 + 1,20 + 1,70 + 6,40 + 1,00 = 20,00 m. La lámina pone cada pivote 0,30 m delante del eje que lo lleva, el trasero del tracto y el del antetren: 6,10 + 0,30 = 6,40 m del primero al eje de su semirremolque, y 6,40 + 0,30 = 6,70 m del segundo al suyo. La norma no acota dónde empiezan ni dónde terminan las unidades: leídas en la planta con su largo total como escala, a ±0,04 m, el tracto termina a 4,52 m del frente, 0,92 m detrás de su eje trasero; la caja del primer semirremolque va de los 2,48 a los 10,50 m, 0,82 m delante de su pivote y 0,80 m detrás de su eje, y su barra llega 0,40 m más atrás, al enganche: 0,82 + 6,40 + 1,20 = 8,42 m de largo; el segundo empieza a 11,78 m, 0,52 m delante del suyo. Los 0,55 m de bastidor del antetren detrás de su eje son un supuesto del complemento, los del WB-20D de AASHTO, y quedan bajo el segundo semirremolque"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.6 «全聯結車最小轉向軌跡», p. 1-11: la planta dibuja, desde la cola de la caja del primer semirremolque, una barra angosta en su eje, con el punto de enganche del antetren"
+variant = "Standard"
+fields = ["body"]
+derived = "La planta de cálculo del primer semirremolque son dos rectángulos de esquinas vivas: su caja, de 2,50 m de ancho y 8,02 m de largo, y detrás la barra que llega al enganche, de 0,40 m, leídos en la lámina con su largo total como escala. La barra mide 0,29 m de ancho en ella, que se redondean hacia arriba a 0,30 m"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.6 «全聯結車最小轉向軌跡», p. 1-11: planta del vehículo a escala 1:300, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina dibuja las ruedas, sencillas en el eje delantero y gemelas en los demás, con la cara exterior de cada una en el costado, pero no da su ancho, y su escala no deja leerlo. Supuesto del complemento, del lado seguro, como en los demás vehículos de diseño de la biblioteca: un neumático de 0,30 m con su borde exterior en el costado: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.6 «全聯結車最小轉向軌跡», p. 1-11: «左前輪最小轉向半徑», R = 14,00 m; «前懸轉向軌跡», 14,14 MAX., y «右後輪轉向軌跡», 7,21 MIN.; apéndice 4 (附錄四), punto 5, p. 附錄四之1: «其外前輪軌跡作為轉向之最小半徑», con los giros trazados a 15 km/h"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio mínimo lo recorre la rueda delantera exterior, y se lee en su cara exterior, porque así salen también los otros dos radios de la lámina: δ = atan(L / (√(R² − L²) − d)), con L = 3,00 m, R = 14,00 m y d = 1,25 m, la mitad del ancho, donde la lámina pone la cara exterior de la rueda: atan(3,00 / (√(14,00² − 3,00²) − 1,25)) = 13,574°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180° de la lámina, la esquina delantera exterior pasa entonces a 14,14 m, frente a los 14,14 m impresos, y el costado interior de la última unidad, a 7,22 m, frente a los 7,21 m (prueba crates/steerline_engine/tests/motc.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.6 «全聯結車最小轉向軌跡», p. 1-11: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la lámina"

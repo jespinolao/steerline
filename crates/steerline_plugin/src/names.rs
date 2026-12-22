@@ -168,7 +168,7 @@ mod tests {
 
     /// Las normas de los vehículos de diseño, como cierran su nombre. El de
     /// la española, «3.1-IC», lleva un punto que no es decimal.
-    const STANDARDS: [&str; 14] = [
+    const STANDARDS: [&str; 16] = [
         "(AASHTO)",
         "(REDEVU)",
         "(DG-2018)",
@@ -183,6 +183,8 @@ mod tests {
         "(VGU)",
         "(Väylävirasto)",
         "(WR-D-31-1)",
+        "(N100)",
+        "(MOTC)",
     ];
 
     /// Los idiomas que traducen los nombres: todos menos el castellano.
