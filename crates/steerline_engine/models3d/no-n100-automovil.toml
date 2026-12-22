@@ -1,0 +1,13 @@
+# Automóvil 4,80 m (N100): ficha de forma del modelo 3D. Vehículo de diseño
+# de la norma noruega, que cubre el automóvil, el furgón y el familiar: la
+# forma del SUV de techo alto Toyota Land Cruiser de la biblioteca, a las
+# medidas de su archivo y con los bajos a la altura de los neumáticos de su
+# clase, como en el automóvil de la WR-D-31-1. Solo cambia el color.
+base = "pl-wrd31-automovil"
+vehicles = ["no-n100-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [182, 200, 208]
+paint_note = "color de catálogo: azul glaciar claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

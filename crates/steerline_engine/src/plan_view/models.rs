@@ -14,15 +14,16 @@ pub(crate) use passenger::car_cabin;
 
 /// Si el dibujo propio de la unidad `index` sigue su planta de rectángulos
 /// (`Unit::body`): el reach stacker dibuja su contenedor y su máquina en
-/// los rectángulos de ella, y el carro con escala de la VGU, su escala y su
-/// carrocería.
+/// los rectángulos de ella, el carro con escala de la VGU, su escala y su
+/// carrocería, y el primer semirremolque del WB18 de Taiwán, su caja y la
+/// barra de su enganche.
 pub(super) fn follows_body_plan(vehicle: &Vehicle, index: usize) -> bool {
     matches!(
         (vehicle.catalogue_id(), index),
         (
             "ficha-portuario-kalmar-drg450" | "se-vgu-bomberos-escala",
             0
-        )
+        ) | ("tw-motc-doble-semirremolque-wb18", 1)
     )
 }
 
@@ -41,6 +42,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // El «link» del tren modular de 34,50 m de la VGU: su caja, de 7,8 m,
         // y detrás el bastidor con la quinta rueda del último semirremolque.
         ("se-vgu-tren-modular-34", 2) => return commercial::lead_semitrailer(sketch, 7.8),
+        // El primer semirremolque del tren modular de la N100 noruega: su
+        // caja, de 7,82 m en el DWG de su curva, y detrás el bastidor con la
+        // quinta rueda del segundo.
+        ("no-n100-tren-modular", 1) => return commercial::lead_semitrailer(sketch, 7.82),
         // El automóvil del P/T y del P/B de AASHTO arrastra su remolque: se
         // dibuja como la F-150 de cabina simple, a sus medidas.
         ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
@@ -57,8 +62,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
-        // atrás del eje que la del WB-20D, y los de los trenes de la VGU, de
-        // Väylävirasto y de las WR-D.
+        // atrás del eje que la del WB-20D, los de los trenes de la VGU, de
+        // Väylävirasto, de las WR-D y de la N100, y el del WB18 de Taiwán, de
+        // un eje.
         _ if id != "aashto-wb-20d" && crate::side_view::is_converter_dolly(id, index) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
@@ -77,11 +83,27 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("se-vgu-cama-baja", 0)
         | ("se-vgu-semirremolque", 0)
         | ("fi-vayla-semirremolque-remolque", 0)
-        | ("pl-wrd31-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        | ("pl-wrd31-semirremolque", 0)
+        | ("no-n100-tren-modular", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        // El tracto del WB18 de Taiwán, de 4,52 m, con el pivote a 3,30 m del
+        // frente y su semirremolque desde los 2,48 m: cabina frontal corta.
+        ("tw-motc-doble-semirremolque-wb18", 0) => {
+            return commercial::cabover_tractor(sketch, 1.90)
+        }
+        ("tw-motc-doble-semirremolque-wb18", 1) => {
+            return commercial::box_trailer_with_drawbar(sketch)
+        }
+        // Los del WB12 y del WB15 son de capó y cabina corta, como los dibuja
+        // la norma: la del WB-12 de AASHTO, que termina 2,05 m detrás del eje
+        // delantero.
+        ("tw-motc-semirremolque-wb12" | "tw-motc-semirremolque-wb15", 0) => {
+            let axle = sketch.unit.steer_axle.as_ref().map_or(0.92, |a| a.position);
+            return commercial::cabover_tractor(sketch, axle + 2.05);
+        }
         ("se-vgu-cama-baja", 1) => return diseno::low_loader(sketch),
-        // Los camiones de la VGU, de Väylävirasto y de las WR-D, solos o con
-        // su remolque: su cabina llega 0,82 m detrás del eje delantero, como
-        // la del camión de 2 ejes de REDEVU.
+        // Los camiones de la VGU, de Väylävirasto, de las WR-D y de la N100,
+        // solos o con su remolque: su cabina llega 0,82 m detrás del eje
+        // delantero, como la del camión de 2 ejes de REDEVU.
         (
             "se-vgu-camion-pesado"
             | "se-vgu-tren-modular-25"
@@ -90,7 +112,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "fi-vayla-tren-modular"
             | "fi-vayla-camion-remolque"
             | "pl-wrd31-camion"
-            | "pl-wrd31-camion-remolque",
+            | "pl-wrd31-camion-remolque"
+            | "no-n100-camion-pequeno"
+            | "no-n100-camion"
+            | "no-n100-camion-remolque",
             0,
         ) => {
             let axle = sketch.unit.steer_axle.as_ref().map_or(1.22, |a| a.position);

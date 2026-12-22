@@ -1,0 +1,56 @@
+# Automóvil 4,80 m (N100): el «Personbil, varebil og kombibil (P)», automóvil,
+# furgón o familiar, vehículo de diseño de las calles y carreteras de Noruega,
+# Statens vegvesen, vegnormal N100:2026, Tabell 5.1.2—1 y Figur 5.1.2—1. Su
+# radio de giro, 6,00 m, lo recorre la esquina delantera exterior.
+id = "no-n100-automovil"
+name = "Automóvil 4,80 m (N100)"
+class = "Personbil, varebil og kombibil (P)"
+# atan(2.80 / (sqrt(6.00² - 3.70²) - 0.950)) = 36.577°
+max_steer = 0.638391
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.900
+height = { metres = 1.99, basis = "reference", document = "Volkswagen (importador australiano) · The Transporter 6.1, folleto en inglés (VWCTRANBROMY22, especificaciones de diciembre de 2021)", locator = "p. 22, «Dimensions», «Transporter Van», «Normal roof» y «Short wheelbase»: 1,990 mm de alto, con «Vehicle length» 4,904 y 1,904 mm de ancho", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. La clase P reúne el automóvil, el furgón y el familiar («Personbil, varebil og kombibil»), así que se toma el más alto de su tamaño de las fichas que se pudieron leer: el furgón Volkswagen Transporter corto, de techo normal, que su importador noruego vendía («Transporter vare kort», lista de precios de Harald A. Møller del año de modelo 2022, p. 1). Son 1990 mm, 1,990 m. El Toyota Proace de batalla media da 1955 mm. La Figur 5.1.2—1, leída a la escala de su largo, dibuja un automóvil más bajo, a 1,51 m" }
+front_overhang = 0.900
+rear_overhang = 1.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.720
+tyre_width = 0.18
+
+[units.rear_axle]
+position = 3.700
+track = 1.720
+tyre_width = 0.18
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "krav 5.1.2—1: «Anlegg for motorkjøretøy skal dimensjoneres ut fra mål gitt i tabell 5.1.2—1»; Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155, «Personbil, varebil og kombibil (P)»: «Lengde» 4,80 y «Bredde» 1,90 m; Figur 5.1.2—1 «Dimensjonerende mål for P», p. 155: 0,9, 2,8 y 1,1 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 2,80 + 1,10 = 4,80 m. Statens vegvesen publica la curva del automóvil en dos DWG: el de las seis curvas lo dibuja de 1,80 m de ancho, y uno aparte, de 1,90 m, como la tabla y la Figur A—1. Se usa este"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tillegg A «Sporingskurver», p. 164: «De er også tilgjengelig på DWG-format»; Figur A—1 «Sporingskurve for personbil», p. 164, y su DWG de 1,90 m de ancho («Sporingskurve personbil 1,9 meter bredde»): planta del vehículo en metros, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del DWG: neumáticos de 0,172 m, con la cara exterior en el costado. Se redondean hacia arriba al centímetro, 0,18 m: vía 1,90 − 0,18 = 1,720 m en los dos ejes"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tabell 5.1.2—1, p. 155, «Personbil, varebil og kombibil (P)»: «Svingradius» 6,00 m; «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran. Sporingskurver er vist i tillegg A»; Figur A—1 «Sporingskurve for personbil», p. 164, y su DWG de 1,90 m de ancho («Sporingskurve personbil 1,9 meter bredde»)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio de giro lo recorre la esquina delantera exterior de la carrocería, como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 2,80 m, a = 0,90 m, w = 1,90 m y R = 6,00 m: atan(2,80 / (√(6,00² − 3,70²) − 0,95)) = 36,577°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el modelo barre 3,16 m, frente a los 3,16 m de la curva oficial (prueba crates/steerline_engine/tests/n100.rs). En esa curva la esquina pasa algo por dentro de los 6,00 m, a unos 5,9 m del centro, y el borde interior, unos 0,15 m más cerca de él que en el modelo, con el mismo ancho: manda el radio de la tabla."
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Figur A—1 «Sporingskurve for personbil», p. 164, y su DWG de 1,90 m de ancho («Sporingskurve personbil 1,9 meter bredde»): la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja el DWG"

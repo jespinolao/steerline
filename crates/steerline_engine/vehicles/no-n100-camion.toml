@@ -1,0 +1,57 @@
+# Camión 12,00 m (N100): el «Lastebil (inkl. brannbil med stige) (L)», camión
+# de tres ejes, que cubre también el de bomberos con escala, vehículo de
+# diseño de las calles y carreteras de Noruega, Statens vegvesen, vegnormal
+# N100:2026, Tabell 5.1.2—1 y Figur 5.1.2—3. Su radio de giro, 12,00 m, lo
+# recorre la esquina delantera exterior.
+id = "no-n100-camion"
+name = "Camión 12,00 m (N100)"
+class = "Lastebil (inkl. brannbil med stige) (L)"
+# atan(6.80 / (sqrt(12.00² - 8.30²) - 1.275)) = 42.613°
+max_steer = 0.743735
+silueta = "camion"
+
+[[units]]
+length = 12.000
+width = 2.550
+height = { metres = 4.5, basis = "reference", document = "LUKS, NLF y NHO-LT (Noruega) · Bransjestandard for varelevering, BVL (edición 3, marzo de 2018)", locator = "p. 6, tabla «Bilstørrelser + bakløfter, speil etc i meter», columna «Singel bil»: «Høyde» 4,5, con «Lengde» 12,0 + 3,0 y «Bredde» 2,6 + 0,6", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un camión con caja de esta clase, así que se toma el de la norma de entregas de mercancías del transporte noruego, la BVL, que da 4,5 m, 4,500 m, a su «Singel bil» de 12,0 m de largo. La propia N100 pide construir las vías para vehículos de hasta ese alto («kjøretøy med høyde inntil 4,50 m», p. 161), y la VGU, la norma sueca, lo imprime para su camión de 12 m. La Figur 5.1.2—3, leída a la escala de su largo, dibuja el camión más bajo: su deflector llega a 4,10 m sobre el suelo de las ruedas traseras y a 4,29 m sobre el de la delantera, que la figura dibuja 0,19 m más abajo" }
+front_overhang = 1.500
+rear_overhang = 3.700
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.290
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 8.300
+track = 1.830
+tyre_width = 0.72
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "krav 5.1.2—1: «Anlegg for motorkjøretøy skal dimensjoneres ut fra mål gitt i tabell 5.1.2—1»; Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155, «Lastebil (inkl. brannbil med stige) (L)»: «Lengde» 12,00 y «Bredde» 2,55 m; Figur 5.1.2—3 «Dimensjonerende mål for L», p. 156: 1,5, 6,8 y 3,7 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 6,80 + 3,70 = 12,00 m. La figura acota 6,8 m hasta el centro del bogie, cuyos dos ejes, a 1,27 m uno de otro en el DWG de la curva, se tratan con uno equivalente en ese centro"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tillegg A «Sporingskurver», p. 164: «De er også tilgjengelig på DWG-format»; Figur A—3 «Sporingskurve for lastebil», p. 166, y su DWG: planta del vehículo en metros, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del DWG: neumáticos delanteros de 0,254 m y pares de gemelas de 0,711 m, de la cara exterior de uno a la interior del otro, siempre con la cara exterior en el costado. Se redondean hacia arriba al centímetro, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: delante, 0,26 m, vía 2,55 − 0,26 = 2,290 m; en el bogie, 0,72 m, vía 2,55 − 0,72 = 1,830 m"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tabell 5.1.2—1, p. 155, «Lastebil (inkl. brannbil med stige) (L)»: «Svingradius» 12,00 m; «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran. Sporingskurver er vist i tillegg A»; Figur A—3 «Sporingskurve for lastebil», p. 166, y su DWG"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio de giro lo recorre la esquina delantera exterior de la carrocería, como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,80 m, a = 1,50 m, w = 2,55 m y R = 12,00 m: atan(6,80 / (√(12,00² − 8,30²) − 1,275)) = 42,613°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el modelo barre 5,76 m, frente a los 5,77 m de la curva oficial (prueba crates/steerline_engine/tests/n100.rs)."
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Figur A—3 «Sporingskurve for lastebil», p. 166, y su DWG: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja el DWG"

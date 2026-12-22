@@ -39,10 +39,11 @@ use steerline_engine::Vehicle;
 /// Brasil (`Standard::PeDg2018` y `Standard::BrDner1999`), que el formato 20
 /// no conoce; el 22, las dos tablas de Australia, la de Australia Occidental
 /// y la de Austroads (`Standard::AuMrwa2026` y `Standard::AuAustroads2026`),
-/// y las de Suecia, Finlandia y Polonia (`Standard::SeVgu2024`,
-/// `Standard::FiLo30` y `Standard::PlWrd24`), que el formato 21 no conoce. Un
-/// Steerline anterior rechaza un formato más nuevo en vez de dejar caer esos
-/// campos o de tomar el registro por dañado.
+/// las de Suecia, Finlandia y Polonia (`Standard::SeVgu2024`,
+/// `Standard::FiLo30` y `Standard::PlWrd24`) y las de Noruega y Taiwán
+/// (`Standard::NoV120` y `Standard::TwMotc2026`), que el formato 21 no
+/// conoce. Un Steerline anterior rechaza un formato más nuevo en vez de dejar
+/// caer esos campos o de tomar el registro por dañado.
 pub const FORMAT_VERSION: u32 = 22;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -1359,12 +1360,13 @@ mod tests {
     }
 
     /// Las dos tablas de Australia, la de Australia Occidental y la de
-    /// Austroads, y las de Suecia, Finlandia y Polonia llegaron con el formato
-    /// 22: un registro que guarda una, en la simulación o en el perfil, dice
-    /// 22 o más, que un Steerline del formato 21 rechaza como más nuevo, en
-    /// vez de tomar por dañada la norma que no conoce.
+    /// Austroads, las de Suecia, Finlandia y Polonia, y las de Noruega y
+    /// Taiwán llegaron con el formato 22: un registro que guarda una, en la
+    /// simulación o en el perfil, dice 22 o más, que un Steerline del formato
+    /// 21 rechaza como más nuevo, en vez de tomar por dañada la norma que no
+    /// conoce.
     #[test]
-    fn the_tables_of_australia_sweden_finland_and_poland_are_written_as_format_22() {
+    fn the_tables_from_australia_to_taiwan_are_written_as_format_22() {
         use steerline_engine::side_friction::Standard;
         const _: () = assert!(FORMAT_VERSION >= 22);
         for (standard, id) in [
@@ -1373,6 +1375,8 @@ mod tests {
             (Standard::SeVgu2024, "vgu-2024"),
             (Standard::FiLo30, "lo-30-2013"),
             (Standard::PlWrd24, "wr-d-24-2"),
+            (Standard::NoV120, "v120-2022"),
+            (Standard::TwMotc2026, "motc-2026"),
         ] {
             let mut t = trajectory("T-35", 2);
             t.simulation = Some(FreeSteer {

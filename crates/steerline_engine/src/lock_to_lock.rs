@@ -19,8 +19,9 @@
 //!   demás vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018,
 //!   3.1-IC, 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740
 //!   del DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, los autos y
-//!   el tractor agrícola de la VGU, la guía finlandesa de intersecciones y la
-//!   WR-D-31-1 polaca) toman el de la norma.
+//!   el tractor agrícola de la VGU, la guía finlandesa de intersecciones, la
+//!   WR-D-31-1 polaca, la N100 noruega y la norma de diseño geométrico de
+//!   carreteras de Taiwán) toman el de la norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
@@ -169,7 +170,7 @@ const VGU_ARTICULATED: LockToLock = LockToLock {
 /// de la VGU, con el de ella; y los demás de diseño de las normas, con el de
 /// la norma (su clase, como «automóvil» o «semirremolque», podría darles el
 /// de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 109] = [
+const BY_ID: [(&str, LockToLock); 121] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-bus-12", STANDARD),
     ("aashto-mh", STANDARD),
@@ -279,6 +280,18 @@ const BY_ID: [(&str, LockToLock); 109] = [
     ("pl-wrd31-bus-2-ejes", STANDARD),
     ("pl-wrd31-bus-3-ejes", STANDARD),
     ("pl-wrd31-bus-articulado", STANDARD),
+    ("no-n100-automovil", STANDARD),
+    ("no-n100-camion-pequeno", STANDARD),
+    ("no-n100-camion", STANDARD),
+    ("no-n100-bus-3-ejes", STANDARD),
+    ("no-n100-camion-remolque", STANDARD),
+    ("no-n100-tren-modular", STANDARD),
+    ("tw-motc-automovil", STANDARD),
+    ("tw-motc-camion", STANDARD),
+    ("tw-motc-bus", STANDARD),
+    ("tw-motc-semirremolque-wb12", STANDARD),
+    ("tw-motc-semirremolque-wb15", STANDARD),
+    ("tw-motc-doble-semirremolque-wb18", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

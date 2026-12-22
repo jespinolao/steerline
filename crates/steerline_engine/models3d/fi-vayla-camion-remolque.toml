@@ -326,16 +326,6 @@ x = [0.96909, 0.98918]
 u = [-0.27692, 0.27692]
 z = [0.21818, 0.25]
 
-[[heavy.parts]]
-kind = "caja"
-name = "pilotos"
-color = "taillamp"
-x = [0.99614, 0.99907]
-u = [0.72, 0.9]
-z = [0.14091, 0.16818]
-pair = true
-
-
 [[heavy.shells]]
 unit = 2
 name = "caja seca"

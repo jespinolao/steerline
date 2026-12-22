@@ -2,10 +2,10 @@
 //! turn at full lock with the centre of the front axle on its smallest
 //! circle, and a straight exit; centre (0, radius). Shared by the tests that
 //! hold a built-in vehicle to a published 180° turn (aashto.rs, redevu.rs,
-//! dg2018.rs, sct.rs, dnit.rs, vayla.rs and wrd31.rs). Each of them reads only
-//! some of the fields. `table_turn` drives instead the turn of the DG-2018 tables,
-//! with the outer front wheel on the published radius from the start of the
-//! turn. `steady_radii` measures a turn long enough to be steady (redevu.rs
+//! dg2018.rs, sct.rs, dnit.rs, vayla.rs, wrd31.rs, n100.rs and motc.rs). Each
+//! of them reads only some of the fields. `table_turn` drives instead the turn
+//! of the DG-2018 tables, with the outer front wheel on the published radius
+//! from the start of the turn. `steady_radii` measures a turn long enough to be steady (redevu.rs
 //! and vgu.rs), and `steady_rear_axles` gives its closed form.
 #![allow(dead_code)]
 

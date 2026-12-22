@@ -1,0 +1,87 @@
+# Tren modular B doble 25,25 m (N100): el «Modulvogntog (MVT)», tracto de tres
+# ejes con un semirremolque corto que lleva la quinta rueda del segundo, de
+# tres ejes cada uno, vehículo de diseño de las calles y carreteras de
+# Noruega, Statens vegvesen, vegnormal N100:2026, Tabell 5.1.2—1 y Figur
+# 5.1.2—6. Su radio de giro, 13,5 m, lo recorre la esquina delantera exterior.
+id = "no-n100-tren-modular"
+name = "Tren modular B doble 25,25 m (N100)"
+class = "Modulvogntog (MVT)"
+# atan(3.90 / (sqrt(13.50² - 5.25²) - 1.300)) = 19.299°
+max_steer = 0.336829
+silueta = "semirremolque"
+
+[[units]]
+length = 6.870
+width = 2.600
+height = { metres = 4.5, basis = "reference", document = "LUKS, NLF y NHO-LT (Noruega) · Bransjestandard for varelevering, BVL (edición 3, marzo de 2018)", locator = "p. 6, tabla «Bilstørrelser + bakløfter, speil etc i meter», columna «Modulvogntog»: «Høyde» 4,5, con «Lengde» 25,25 + 3,0 y «Bredde» 2,6 + 0,6", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un tren modular de esta clase, así que se toma el de la norma de entregas de mercancías del transporte noruego, la BVL, que da 4,5 m, 4,500 m, a su «Modulvogntog» de 25,25 m de largo. La propia N100 pide construir las vías para vehículos de hasta ese alto («kjøretøy med høyde inntil 4,50 m», p. 161), y la VGU, la norma sueca, lo imprime para sus combinaciones modulares. La Figur 5.1.2—6, leída a la escala de su largo, dibuja el conjunto más bajo, a 3,97 m; Närko, fabricante finlandés que vende en Noruega, da 4,35 m a un semirremolque de 13,6 m (nota de prensa del 2 de febrero de 2026), sin decir dónde circula. Se aplica también al tracto, como en los demás tractos de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.350
+rear_overhang = 1.620
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.400
+
+[units.steer_axle]
+position = 1.350
+track = 2.340
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 5.250
+track = 2.340
+tyre_width = 0.26
+
+[[units]]
+length = 11.790
+width = 2.600
+height = { metres = 4.5, basis = "reference", document = "LUKS, NLF y NHO-LT (Noruega) · Bransjestandard for varelevering, BVL (edición 3, marzo de 2018)", locator = "p. 6, tabla «Bilstørrelser + bakløfter, speil etc i meter», columna «Modulvogntog»: «Høyde» 4,5, con «Lengde» 25,25 + 3,0 y «Bredde» 2,6 + 0,6", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un tren modular de esta clase, así que se toma el de la norma de entregas de mercancías del transporte noruego, la BVL, que da 4,5 m, 4,500 m, a su «Modulvogntog» de 25,25 m de largo. La propia N100 pide construir las vías para vehículos de hasta ese alto («kjøretøy med høyde inntil 4,50 m», p. 161), y la VGU, la norma sueca, lo imprime para sus combinaciones modulares. La Figur 5.1.2—6, leída a la escala de su largo, dibuja el conjunto más bajo, a 3,97 m; Närko, fabricante finlandés que vende en Noruega, da 4,35 m a un semirremolque de 13,6 m (nota de prensa del 2 de febrero de 2026), sin decir dónde circula" }
+front_overhang = 1.550
+rear_overhang = 2.040
+corner_chamfer = 0.0
+towed_from_hitch = 8.200
+hitch_from_rear_axle = 0.100
+
+[units.rear_axle]
+position = 9.750
+track = 2.340
+tyre_width = 0.26
+
+[[units]]
+length = 13.600
+width = 2.600
+height = { metres = 4.5, basis = "reference", document = "LUKS, NLF y NHO-LT (Noruega) · Bransjestandard for varelevering, BVL (edición 3, marzo de 2018)", locator = "p. 6, tabla «Bilstørrelser + bakløfter, speil etc i meter», columna «Modulvogntog»: «Høyde» 4,5, con «Lengde» 25,25 + 3,0 y «Bredde» 2,6 + 0,6", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un tren modular de esta clase, así que se toma el de la norma de entregas de mercancías del transporte noruego, la BVL, que da 4,5 m, 4,500 m, a su «Modulvogntog» de 25,25 m de largo. La propia N100 pide construir las vías para vehículos de hasta ese alto («kjøretøy med høyde inntil 4,50 m», p. 161), y la VGU, la norma sueca, lo imprime para sus combinaciones modulares. La Figur 5.1.2—6, leída a la escala de su largo, dibuja el conjunto más bajo, a 3,97 m; Närko, fabricante finlandés que vende en Noruega, da 4,35 m a un semirremolque de 13,6 m (nota de prensa del 2 de febrero de 2026), sin decir dónde circula" }
+front_overhang = 1.500
+rear_overhang = 4.000
+corner_chamfer = 0.0
+towed_from_hitch = 8.100
+
+[units.rear_axle]
+position = 9.600
+track = 2.340
+tyre_width = 0.26
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "krav 5.1.2—1: «Anlegg for motorkjøretøy skal dimensjoneres ut fra mål gitt i tabell 5.1.2—1»; Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155, «Modulvogntog (MVT)»: «Lengde» 25,25 y «Bredde» 2,60 m; Figur 5.1.2—6 «Dimensjonerende mål for MVT», p. 157: 1,35 (hasta el eje delantero), 3,9 (hasta el centro del bogie del tracto), 7,8 (hasta el eje central del primer semirremolque), 8,2 (hasta el del segundo) y 4 m (hasta la cola), con 25,25 m de largo total, el primer pivote 0,4 m delante del centro del bogie del tracto y el segundo 0,1 m detrás del eje central del primer semirremolque; «Som MVT er modulvogntog type 3 lagt til grunn», p. 155"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,35 + 3,90 + 7,80 + 8,20 + 4,00 = 25,25 m. Los ejes de cada grupo, a 1,25 m unos de otros en el DWG de la curva, se tratan con uno equivalente en su centro, donde los acota la figura. Del primer pivote al eje equivalente del primer semirremolque, 7,80 + 0,40 = 8,20 m; del segundo al suyo, 8,20 − 0,10 = 8,10 m. La figura no acota dónde empiezan ni dónde terminan las unidades. Leídos en ella con su largo total como escala, el bastidor del tracto termina a 6,87 m del frente, 1,62 m detrás del centro de su bogie, y el del primer semirremolque, a 15,09 m, 2,04 m detrás de su eje central. Leídos en el DWG, la caja del primero empieza a 3,30 m del frente, 1,55 m delante de su pivote, y la del segundo, a 11,65 m, 1,50 m delante del suyo: 1,55 + 8,20 + 2,04 = 11,79 m y 1,50 + 8,10 + 4,00 = 13,60 m de largo"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tillegg A «Sporingskurver», p. 164: «De er også tilgjengelig på DWG-format»; Figur A—6 «Sporingskurve for modulvogntog», p. 169, y su DWG: planta del vehículo en metros, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del DWG: neumáticos sencillos de 0,254 m en todos los ejes, con la cara exterior en el costado. Se redondean hacia arriba al centímetro, 0,26 m: vía 2,60 − 0,26 = 2,340 m en todos los ejes"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tabell 5.1.2—1, p. 155, «Modulvogntog (MVT)»: «Svingradius» 13,5 m; «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran. Sporingskurver er vist i tillegg A»; Figur A—6 «Sporingskurve for modulvogntog», p. 169, y su DWG"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio de giro lo recorre la esquina delantera exterior de la carrocería, como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,90 m, a = 1,35 m, w = 2,60 m y R = 13,50 m: atan(3,90 / (√(13,50² − 5,25²) − 1,30)) = 19,299°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La tabla y la curva oficial no coinciden: en el DWG de esa curva la esquina pasa a 13,0 m del centro, por dentro de los 13,5 m de la tabla, que es la que obliga (krav 5.1.2—1, «SKAL») y pide el menor de los dos ángulos. El tren que dibuja el DWG tiene, al centímetro, las cotas de otra hoja de Statens vegvesen, «Sporingskurve for LINK-modulvogntog», que da ese radio, 13,0 m. Con el de la tabla, en el giro de 180° el conjunto barre 10,55 m, 0,40 m menos que los 10,95 m de la curva (prueba crates/steerline_engine/tests/n100.rs). Su borde interior queda 0,9 m más lejos del centro. En régimen, el conjunto no puede sostener ese círculo: es el de un giro corto, como el de una intersección. La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Figur A—6 «Sporingskurve for modulvogntog», p. 169, y su DWG: la planta dibuja la carrocería de cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja el DWG"

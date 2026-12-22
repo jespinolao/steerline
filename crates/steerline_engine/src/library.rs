@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 111] = [
+const BUILTIN_FILES: [(&str, &str); 123] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -605,6 +605,54 @@ const BUILTIN_FILES: [(&str, &str); 111] = [
     (
         "pl-wrd31-bus-articulado.toml",
         include_str!("../vehicles/pl-wrd31-bus-articulado.toml"),
+    ),
+    (
+        "no-n100-automovil.toml",
+        include_str!("../vehicles/no-n100-automovil.toml"),
+    ),
+    (
+        "no-n100-camion-pequeno.toml",
+        include_str!("../vehicles/no-n100-camion-pequeno.toml"),
+    ),
+    (
+        "no-n100-camion.toml",
+        include_str!("../vehicles/no-n100-camion.toml"),
+    ),
+    (
+        "no-n100-bus-3-ejes.toml",
+        include_str!("../vehicles/no-n100-bus-3-ejes.toml"),
+    ),
+    (
+        "no-n100-camion-remolque.toml",
+        include_str!("../vehicles/no-n100-camion-remolque.toml"),
+    ),
+    (
+        "no-n100-tren-modular.toml",
+        include_str!("../vehicles/no-n100-tren-modular.toml"),
+    ),
+    (
+        "tw-motc-automovil.toml",
+        include_str!("../vehicles/tw-motc-automovil.toml"),
+    ),
+    (
+        "tw-motc-camion.toml",
+        include_str!("../vehicles/tw-motc-camion.toml"),
+    ),
+    (
+        "tw-motc-bus.toml",
+        include_str!("../vehicles/tw-motc-bus.toml"),
+    ),
+    (
+        "tw-motc-semirremolque-wb12.toml",
+        include_str!("../vehicles/tw-motc-semirremolque-wb12.toml"),
+    ),
+    (
+        "tw-motc-semirremolque-wb15.toml",
+        include_str!("../vehicles/tw-motc-semirremolque-wb15.toml"),
+    ),
+    (
+        "tw-motc-doble-semirremolque-wb18.toml",
+        include_str!("../vehicles/tw-motc-doble-semirremolque-wb18.toml"),
     ),
 ];
 

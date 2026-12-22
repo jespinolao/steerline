@@ -1,0 +1,13 @@
+# Bus 12,20 m (MOTC): ficha de forma del modelo 3D. Vehículo de diseño de la
+# norma de Taiwán, de dos ejes y 4,10 m de alto: la forma del autocar de
+# piso alto del BUS-12 de AASHTO, a las medidas de su archivo. Cambian los
+# colores.
+base = "aashto-bus-12"
+vehicles = ["tw-motc-bus"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [238, 235, 226]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en naranjo suave, sin logos"
+livery = [226, 176, 130]

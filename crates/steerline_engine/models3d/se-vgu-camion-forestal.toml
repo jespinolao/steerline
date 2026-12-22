@@ -208,6 +208,13 @@ outline = 1
 z = [0.24444, 0.28444]
 floor = true
 
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.66, 0.86, 0.25333, 0.27556]
+round = 0.01
+
 [[heavy.shells]]
 name = "reja de la cabina"
 color = "chassis"
@@ -735,16 +742,6 @@ x = [0.97188, 0.99896]
 u = [-0.28235, 0.28235]
 z = [0.21333, 0.24444]
 
-[[heavy.parts]]
-kind = "caja"
-name = "pilotos"
-color = "taillamp"
-x = [0.99479, 0.99875]
-u = [0.72, 0.9]
-z = [0.13778, 0.16444]
-pair = true
-
-
 [[heavy.shells]]
 unit = 2
 name = "plataforma"
@@ -752,6 +749,13 @@ color = "chassis"
 outline = 0
 z = [0.28, 0.31111]
 floor = true
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.66, 0.86, 0.28556, 0.30556]
+round = 0.01
 
 [[heavy.parts]]
 unit = 2
@@ -1734,13 +1738,3 @@ x = [0.99017, 0.99849]
 u = 0.88
 z = [0.12222, 0.14667]
 top = 0.28
-
-[[heavy.parts]]
-unit = 2
-kind = "caja"
-name = "pilotos"
-color = "taillamp"
-x = [0.99773, 0.99962]
-u = [0.6, 0.8]
-z = [0.2, 0.22222]
-pair = true

@@ -1663,6 +1663,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "fi-vayla-bus"
             | "pl-wrd31-bus-2-ejes"
             | "pl-wrd31-bus-3-ejes"
+            | "no-n100-bus-3-ejes"
+            | "tw-motc-bus"
     );
     let nose = if is_rosa {
         0.74
@@ -1820,7 +1822,7 @@ pub(super) fn truck(sketch: &mut Sketch<'_>) {
 pub(super) fn truck_with_cab(sketch: &mut Sketch<'_>, back: f64) {
     let cab = (back / sketch.unit.length).clamp(0.16, 0.46);
     truck_cab(sketch, cab, 0.96, false);
-    roof_box(sketch, cab + 0.018);
+    roof_box(sketch, cab + 0.018, 1.0);
 }
 
 pub(super) fn tractor(sketch: &mut Sketch<'_>) {
@@ -1829,9 +1831,9 @@ pub(super) fn tractor(sketch: &mut Sketch<'_>) {
     tractor_with_cab(sketch, cab, sketch.unit.length > 7.0);
 }
 
-/// Tracto de cabina frontal de una ficha: su cabina llega hasta `back`
-/// metros del frente (la cota de la ficha, del frente a la cara trasera de
-/// la cabina).
+/// Tracto de cabina frontal de una ficha, o de capó y cabina corta: su
+/// cabina llega hasta `back` metros del frente (la cota de la ficha, del
+/// frente a la cara trasera de la cabina), sin litera.
 pub(super) fn cabover_tractor(sketch: &mut Sketch<'_>, back: f64) {
     let cab = (back / sketch.unit.length).clamp(0.1, 0.6);
     tractor_with_cab(sketch, cab, false);
@@ -1900,7 +1902,7 @@ pub(super) fn motor_home(sketch: &mut Sketch<'_>) {
 }
 
 pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
-    roof_box(sketch, 0.0);
+    roof_box(sketch, 0.0, 1.0);
 }
 
 /// Frente de la caja de la casa rodante del automóvil con remolque de
@@ -1969,20 +1971,34 @@ pub(super) fn caravan_box(sketch: &mut Sketch<'_>, from: f64) {
 }
 
 /// Primer semirremolque de un tren doble B: la caja hasta `to` metros del
-/// frente, como la de `roof_box`, y detrás el bastidor que lleva la quinta
-/// rueda del segundo, como el de un tracto (`tractor_with_cab`).
+/// frente (`cargo_box`), y detrás el bastidor que lleva la quinta rueda del
+/// segundo, como el de un tracto (`tractor_with_cab`).
 pub(super) fn lead_semitrailer(sketch: &mut Sketch<'_>, to: f64) {
     let to = to / sketch.unit.length;
-    sketch.shell(
-        &[(0.0, 0.93), (0.016, 1.0), (to - 0.015, 1.0), (to, 0.96)],
-        Role::Body,
-    );
-    sketch.rect(0.026, to - 0.024, -0.87, 0.87);
+    cargo_box(sketch, 0.0, to);
     sketch.shell(
         &[(to, 0.43), (to + 0.045, 0.54), (0.96, 0.54), (1.0, 0.46)],
         Role::Body,
     );
     sketch.pair(&[(to + 0.02, 0.35), (0.962, 0.35)]);
+}
+
+/// Semirremolque que lleva el enganche de un antetren en una barra detrás de
+/// su caja, como el primero del WB18 de Taiwán: la caja y, en su eje, la
+/// barra hasta la cola, en los dos rectángulos de su planta de cálculo
+/// (`Unit::body`).
+pub(super) fn box_trailer_with_drawbar(sketch: &mut Sketch<'_>) {
+    let [cargo, bar] = sketch.unit.body.as_slice() else {
+        return roof_box(sketch, 0.0, 1.0);
+    };
+    let l = sketch.unit.length;
+    let (to, half, start) = (cargo.to / l, bar.width / sketch.unit.width, bar.from / l);
+    roof_box(sketch, 0.0, to);
+    sketch.shape(
+        [(start, -half), (1.0, -half), (1.0, half), (start, half)],
+        true,
+        Role::Body,
+    );
 }
 
 /// Parabrisas envolvente de un bote, en metros desde el frente y el eje: su
@@ -2077,14 +2093,26 @@ pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
     }
 }
 
-fn roof_box(sketch: &mut Sketch<'_>, from: f64) {
+/// Caja de un furgón de `from` a `to`, en fracciones del largo de su unidad,
+/// con el borde de su techo.
+fn cargo_box(sketch: &mut Sketch<'_>, from: f64, to: f64) {
     sketch.shell(
-        &[(from, 0.93), (from + 0.016, 1.0), (0.985, 1.0), (1.0, 0.96)],
+        &[
+            (from, 0.93),
+            (from + 0.016, 1.0),
+            (to - 0.015, 1.0),
+            (to, 0.96),
+        ],
         Role::Body,
     );
-    sketch.rect(from + 0.026, 0.976, -0.87, 0.87);
-    sketch.line(&[(0.987, -0.94), (0.987, 0.94)]);
-    sketch.line(&[(0.987, 0.0), (1.0, 0.0)]);
+    sketch.rect(from + 0.026, to - 0.024, -0.87, 0.87);
+}
+
+/// La de `cargo_box`, con las puertas de su cola.
+fn roof_box(sketch: &mut Sketch<'_>, from: f64, to: f64) {
+    cargo_box(sketch, from, to);
+    sketch.line(&[(to - 0.013, -0.94), (to - 0.013, 0.94)]);
+    sketch.line(&[(to - 0.013, 0.0), (to, 0.0)]);
 }
 
 #[cfg(test)]

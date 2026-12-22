@@ -1,0 +1,88 @@
+# Camión con remolque 22,00 m (N100): el «Vogntog (VT)», camión de tres ejes
+# con un remolque de cuatro, vehículo de diseño de las calles y carreteras de
+# Noruega, Statens vegvesen, vegnormal N100:2026, Tabell 5.1.2—1 y Figur
+# 5.1.2—5. Su radio de giro, 12,50 m, lo recorre la esquina delantera
+# exterior. El remolque se modela con dos unidades, como gira: el bogie
+# delantero con su lanza y la caja sobre él.
+id = "no-n100-camion-remolque"
+name = "Camión con remolque 22,00 m (N100)"
+class = "Vogntog (VT)"
+# atan(5.50 / (sqrt(12.50² - 7.00²) - 1.300)) = 31.271°
+max_steer = 0.545785
+silueta = "camion"
+
+[[units]]
+length = 9.300
+width = 2.600
+height = { metres = 4.5, basis = "reference", document = "LUKS, NLF y NHO-LT (Noruega) · Bransjestandard for varelevering, BVL (edición 3, marzo de 2018)", locator = "p. 6, tabla «Bilstørrelser + bakløfter, speil etc i meter», columna «Vogntog»: «Høyde» 4,5, con «Lengde» 19,5 + 3,0 y «Bredde» 2,6 + 0,6", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un camión con remolque de esta clase, así que se toma el de la norma de entregas de mercancías del transporte noruego, la BVL, que da 4,5 m, 4,500 m, a su «Vogntog» de 19,5 m de largo. La propia N100 pide construir las vías para vehículos de hasta ese alto («kjøretøy med høyde inntil 4,50 m», p. 161), y la VGU, la norma sueca, lo imprime para sus camiones con remolque. La Figur 5.1.2—5, leída a la escala de su largo, dibuja el conjunto más bajo, a 3,77 m" }
+front_overhang = 1.500
+rear_overhang = 2.300
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.200
+
+[units.steer_axle]
+position = 1.500
+track = 2.340
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 7.000
+track = 1.880
+tyre_width = 0.72
+
+[[units]]
+length = 5.250
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la norma no da el alto del bogie delantero del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja del remolque se apoya sobre él" }
+front_overhang = 0.000
+rear_overhang = 1.150
+corner_chamfer = 0.0
+towed_from_hitch = 4.100
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 4.100
+track = 1.880
+tyre_width = 0.72
+
+[[units]]
+length = 10.200
+width = 2.600
+height = { metres = 4.5, basis = "reference", document = "LUKS, NLF y NHO-LT (Noruega) · Bransjestandard for varelevering, BVL (edición 3, marzo de 2018)", locator = "p. 6, tabla «Bilstørrelser + bakløfter, speil etc i meter», columna «Vogntog»: «Høyde» 4,5, con «Lengde» 19,5 + 3,0 y «Bredde» 2,6 + 0,6", derived = "La norma no da el alto de sus vehículos de diseño: su tabla da el largo, el ancho y el radio de giro, y sus figuras acotan solo a lo largo. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero, y sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase; si el dibujo de la propia norma, leído a escala, lo muestra más alto, manda esa lectura; se redondea hacia arriba al centímetro. Noruega no fija un alto máximo general. Ninguna ficha noruega o nórdica que se pudo leer da el alto total de un camión con remolque de esta clase, así que se toma el de la norma de entregas de mercancías del transporte noruego, la BVL, que da 4,5 m, 4,500 m, a su «Vogntog» de 19,5 m de largo. La propia N100 pide construir las vías para vehículos de hasta ese alto («kjøretøy med høyde inntil 4,50 m», p. 161), y la VGU, la norma sueca, lo imprime para sus camiones con remolque. La Figur 5.1.2—5, leída a la escala de su largo, dibuja el conjunto más bajo, a 3,77 m" }
+front_overhang = 1.500
+rear_overhang = 1.500
+corner_chamfer = 0.0
+towed_from_hitch = 7.200
+
+[units.rear_axle]
+position = 8.700
+track = 1.880
+tyre_width = 0.72
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "krav 5.1.2—1: «Anlegg for motorkjøretøy skal dimensjoneres ut fra mål gitt i tabell 5.1.2—1»; Tabell 5.1.2—1 «Dimensjonerende mål for motorkjøretøy, ekskl. speil», p. 155, «Vogntog (VT)»: «Lengde» 22,00 y «Bredde» 2,60 m; Figur 5.1.2—5 «Dimensjonerende mål for VT», p. 157: 1,5 (hasta el eje delantero), 5,5 (hasta el centro del bogie del camión), 2,2 (hasta el enganche), 4,1 (hasta el centro del bogie delantero del remolque), 7,2 (hasta el centro del trasero) y 1,5 m (hasta la cola); 9,3 m de camión, 2,5 m entre cajas y 10,2 m de caja del remolque, que empieza 1,5 m delante del centro de su bogie"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,50 + 5,50 + 2,20 + 4,10 + 7,20 + 1,50 = 9,30 + 2,50 + 10,20 = 22,00 m. Los dos ejes de cada bogie, a 1,27 m uno de otro en el DWG de la curva, se tratan con uno equivalente en su centro, donde los acota la figura. Camión: 9,30 − 1,50 − 5,50 = 2,300 m de voladizo trasero, con el enganche 0,10 m antes de su cola. Bogie delantero del remolque: 4,10 m del enganche a su centro, y hasta el borde de los neumáticos de su segundo eje, 0,635 + 0,508 = 1,143 m detrás, que se redondean hacia arriba a 1,15 m, con las ruedas de 1,016 m del DWG. Caja: 1,50 + 7,20 + 1,50 = 10,20 m"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tillegg A «Sporingskurver», p. 164: «De er også tilgjengelig på DWG-format»; Figur A—5 «Sporingskurve for vogntog», p. 168, y su DWG: planta del vehículo en metros, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del DWG: neumáticos delanteros de 0,254 m y pares de gemelas de 0,711 m, de la cara exterior de uno a la interior del otro, siempre con la cara exterior en el costado. Se redondean hacia arriba al centímetro, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: delante, 0,26 m, vía 2,60 − 0,26 = 2,340 m; en los tres bogies, 0,72 m, vía 2,60 − 0,72 = 1,880 m"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Tabell 5.1.2—1, p. 155, «Vogntog (VT)»: «Svingradius» 12,50 m; «Angitt svingradius gjelder for kjøretøyenes ytre karosserihjørne foran. Sporingskurver er vist i tillegg A»; Figur A—5 «Sporingskurve for vogntog», p. 168, y su DWG"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio de giro lo recorre la esquina delantera exterior de la carrocería, como dice la norma: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,50 m, a = 1,50 m, w = 2,60 m y R = 12,50 m: atan(5,50 / (√(12,50² − 7,00²) − 1,30)) = 31,271°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el modelo barre 8,48 m, frente a los 8,48 m de la curva oficial (prueba crates/steerline_engine/tests/n100.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Statens vegvesen (Noruega) · Veg- og gateutforming (vegnormal N100:2026, vigente desde el 10 de noviembre de 2026)"
+locator = "Figur A—5 «Sporingskurve for vogntog», p. 168, y su DWG: la planta dibuja la carrocería de cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja el DWG"

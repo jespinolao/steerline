@@ -125,12 +125,17 @@ fn only_the_sources_of_a_body_plan_name_it() {
 
 /// Factory profiles with documented wheel envelopes use the published dimensions.
 /// Legacy profiles and commercial dual-tyre profiles reach the body side, unless
-/// their sheet gives the width over the rear twins: the O 500 U's rear view gives
-/// 2 464 mm over them, narrower than the 2 515 mm of its front view, and Sweden's
-/// VGU prints the 2,6 m of the plough truck, narrower than its 3,7 m blade.
+/// their sheet gives the width over the rear wheels: the O 500 U's rear view gives
+/// 2 464 mm over them, narrower than the 2 515 mm of its front view; Sweden's VGU
+/// prints the 2,6 m of the plough truck, narrower than its 3,7 m blade; and
+/// Taiwan's MOTC draws the car's wheels 0,15 m inside each side of its body.
 #[test]
 fn rear_wheel_traces_match_the_documented_width() {
-    const WIDTH_OVER_THE_REAR_TWINS: [&str; 2] = ["mercedes-benz-o500u", "se-vgu-quitanieves"];
+    const WIDTH_OVER_THE_REAR_WHEELS: [&str; 3] = [
+        "mercedes-benz-o500u",
+        "se-vgu-quitanieves",
+        "tw-motc-automovil",
+    ];
     use steerline_engine::kinematics::simulate;
     use steerline_engine::path::{Path, Pose, Segment};
     use steerline_engine::sweep::sweep;
@@ -151,7 +156,7 @@ fn rear_wheel_traces_match_the_documented_width() {
         let has_documented_wheel_envelope = (v.id.starts_with("ficha-")
             && !matches!(v.class.as_str(), "Bus" | "Camión"))
             || unit.rear_axle.track == 0.0
-            || WIDTH_OVER_THE_REAR_TWINS.contains(&v.id.as_str());
+            || WIDTH_OVER_THE_REAR_WHEELS.contains(&v.id.as_str());
         let half = if has_documented_wheel_envelope {
             (unit.rear_axle.track + unit.rear_axle.tyre_width) / 2.0
         } else {
@@ -225,10 +230,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 195);
+    assert_eq!(ids.len(), 207);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 195);
+    assert_eq!(ids.len(), 207);
 }
 
 #[test]
@@ -361,7 +366,9 @@ fn every_builtin_names_its_silhouette() {
             | "se-vgu-automovil"
             | "se-vgu-automovil-casa-rodante"
             | "fi-vayla-automovil"
-            | "pl-wrd31-automovil" => Auto,
+            | "pl-wrd31-automovil"
+            | "no-n100-automovil"
+            | "tw-motc-automovil" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -386,7 +393,9 @@ fn every_builtin_names_its_silhouette() {
             | "se-vgu-bus-3-ejes-direccional"
             | "fi-vayla-bus"
             | "pl-wrd31-bus-2-ejes"
-            | "pl-wrd31-bus-3-ejes" => Bus,
+            | "pl-wrd31-bus-3-ejes"
+            | "no-n100-bus-3-ejes"
+            | "tw-motc-bus" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
             | "es31ic-furgon"
@@ -418,7 +427,11 @@ fn every_builtin_names_its_silhouette() {
             | "pl-wrd31-camion-municipal"
             | "pl-wrd31-camion"
             | "pl-wrd31-camion-remolque"
-            | "pl-wrd31-tractor-agricola" => Camion,
+            | "pl-wrd31-tractor-agricola"
+            | "no-n100-camion-pequeno"
+            | "no-n100-camion"
+            | "no-n100-camion-remolque"
+            | "tw-motc-camion" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -450,7 +463,11 @@ fn every_builtin_names_its_silhouette() {
             | "se-vgu-semirremolque"
             | "se-vgu-cama-baja"
             | "fi-vayla-semirremolque-remolque"
-            | "pl-wrd31-semirremolque" => Semirremolque,
+            | "pl-wrd31-semirremolque"
+            | "no-n100-tren-modular"
+            | "tw-motc-semirremolque-wb12"
+            | "tw-motc-semirremolque-wb15"
+            | "tw-motc-doble-semirremolque-wb18" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
             | "es31ic-autobus-articulado"

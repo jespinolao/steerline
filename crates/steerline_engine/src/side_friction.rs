@@ -88,6 +88,14 @@ pub enum Standard {
     /// 2026), por velocidad.
     #[serde(rename = "wr-d-24-2")]
     PlWrd24,
+    /// Basada en la guía N-V120 de Statens vegvesen (Noruega, 2022): su tabla
+    /// de fricción lateral, fila del factor de seguridad 1,10.
+    #[serde(rename = "v120-2022")]
+    NoV120,
+    /// Basada en la norma de diseño geométrico de carreteras del MOTC (Taiwán,
+    /// 2026): su tabla de fricción lateral, columna de la vía principal.
+    #[serde(rename = "motc-2026")]
+    TwMotc2026,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -441,9 +449,54 @@ const PL_WRD24: &[(f64, f64)] = &[
     (80.0, 0.080),
 ];
 
+/// La de Statens vegvesen (Noruega), *Premisser for geometrisk utforming av
+/// veger*, guía N-V120:2022: Tabell 2.16.2—1 «Sidefriksjon for ulike
+/// fartsgrenser og sikkerhetsfaktorer», fila del factor de seguridad 1,10, por
+/// velocidad límite («fartsgrense»). La otra fila, la del factor 1,00, da más
+/// fricción, de 0,249 a 40 km/h a 0,079 a 110 km/h. La guía usa el factor 1,0
+/// en las carreteras de 60 y 80 km/h, y el 1,1 en las de 90 y 110 km/h
+/// (Tabell 6.1.2—1): se toma la menor en todas las velocidades, del lado
+/// seguro. La guía usa la fórmula de Steerline (3.1.2—1), y de esta fila salen
+/// los radios mínimos de las carreteras de 90 a 110 km/h de la norma
+/// N100:2026. No cubre sobre 110 km/h ni bajo 40 km/h.
+const NO_V120: &[(f64, f64)] = &[
+    (40.0, 0.226),
+    (50.0, 0.204),
+    (60.0, 0.178),
+    (70.0, 0.165),
+    (80.0, 0.143),
+    (90.0, 0.119),
+    (100.0, 0.098),
+    (110.0, 0.072),
+];
+
+/// La del Ministerio de Transportes y Comunicaciones de Taiwán (交通部,
+/// MOTC), 公路路線設計規範, orden 交綜（一）字第11586004125號, vigente desde el
+/// 28-07-2026: tabla 3.2 «橫向摩擦係數», p. 3-2, columna de la vía principal
+/// (主線), la misma de las rampas (匝環道). La otra columna, la de los carriles
+/// de giro separados de los cruces canalizados (轉向彎道), da más fricción, de
+/// 0,350 a 20 km/h a 0,173 a 60 km/h: se toma la menor, del lado seguro. La
+/// norma usa la fórmula de Steerline (apartado 3.5.3, p. 3-7), y de esta
+/// columna salen los radios mínimos de su tabla 3.4 (p. 3-5). No cubre sobre
+/// 120 km/h ni bajo 20 km/h.
+const TW_MOTC2026: &[(f64, f64)] = &[
+    (20.0, 0.180),
+    (25.0, 0.173),
+    (30.0, 0.170),
+    (40.0, 0.164),
+    (50.0, 0.158),
+    (60.0, 0.152),
+    (70.0, 0.146),
+    (80.0, 0.140),
+    (90.0, 0.130),
+    (100.0, 0.120),
+    (110.0, 0.110),
+    (120.0, 0.100),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 18] = [
+    pub const ALL: [Standard; 20] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -462,6 +515,8 @@ impl Standard {
         Standard::SeVgu2024,
         Standard::FiLo30,
         Standard::PlWrd24,
+        Standard::NoV120,
+        Standard::TwMotc2026,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -485,6 +540,8 @@ impl Standard {
             Standard::SeVgu2024 => SE_VGU2024,
             Standard::FiLo30 => FI_LO30,
             Standard::PlWrd24 => PL_WRD24,
+            Standard::NoV120 => NO_V120,
+            Standard::TwMotc2026 => TW_MOTC2026,
         }
     }
 
@@ -509,6 +566,8 @@ impl Standard {
             Standard::SeVgu2024 => "vgu-2024",
             Standard::FiLo30 => "lo-30-2013",
             Standard::PlWrd24 => "wr-d-24-2",
+            Standard::NoV120 => "v120-2022",
+            Standard::TwMotc2026 => "motc-2026",
         }
     }
 

@@ -853,14 +853,139 @@ fn wr_d_24_2_friction_gives_the_radii_of_its_table_6_2_2() {
     }
 }
 
+/// Noruega: la guía N-V120:2022, Tabell 2.16.2—1, fila del factor de
+/// seguridad 1,10: la del factor 1,00 dividida por 1,1, a menos de una
+/// milésima por el redondeo.
+#[test]
+fn v120_2022_is_its_table_2_16_2_1() {
+    // (velocidad límite en km/h, f con el factor 1,10, f con el 1,00).
+    let rows = [
+        (40.0, 0.226, 0.249),
+        (50.0, 0.204, 0.224),
+        (60.0, 0.178, 0.195),
+        (70.0, 0.165, 0.182),
+        (80.0, 0.143, 0.157),
+        (90.0, 0.119, 0.131),
+        (100.0, 0.098, 0.108),
+        (110.0, 0.072, 0.079),
+    ];
+    let table = Standard::NoV120.table();
+    assert_eq!(table.len(), rows.len());
+    for (&(v, f), (speed, lower, higher)) in table.iter().zip(rows) {
+        assert!(close(v, speed) && close(f, lower), "{v} km/h: {f}");
+        assert!((f - higher / 1.1).abs() < 0.001, "{v} km/h: {f}");
+    }
+}
+
+/// Noruega: el radio mínimo de cada carretera nueva de la norma N100:2026 es el
+/// de la fórmula de la guía con un 8 % de peralte, a la velocidad límite más la
+/// añadida de su clase, redondeado hacia arriba a la serie de la guía
+/// (apartado 6.1.4). Con la f de Steerline salen los de 90, 100 y 110 km/h y
+/// el de 60 km/h. A 80 km/h la norma usa el factor de seguridad 1,0: con la f
+/// de Steerline, menor, el radio sale 5,1 m y 1,0 m mayor que el impreso.
+#[test]
+fn v120_2022_friction_gives_the_minimum_radii_of_n100() {
+    let series = [
+        55.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 300.0, 350.0, 400.0, 450.0,
+        500.0, 550.0, 600.0, 700.0, 800.0, 900.0, 1000.0,
+    ];
+    let radius = |v: f64, added: f64| {
+        let f = table_friction(Standard::NoV120, v).0;
+        min_radius(v + added, 0.08, f)
+    };
+    // (velocidad límite y añadida en km/h, radio en m): las clases Hø2, H2 y
+    // H3, tablas 3.3.5—1, 3.3.2—1, 3.3.3—7 y 3.3.3—6.
+    for (v, added, printed) in [
+        (60.0, 0.0, 125.0),
+        (90.0, 5.0, 400.0),
+        (100.0, 10.0, 550.0),
+        (110.0, 10.0, 800.0),
+    ] {
+        let r = radius(v, added);
+        let up = series.into_iter().find(|s| *s >= r);
+        assert_eq!(up, Some(printed), "{v} km/h: {r}");
+    }
+    // Las clases H1 y Hø1, tablas 3.3.1—1 y 3.3.4—1.
+    for (added, printed) in [(5.0, 250.0), (0.0, 225.0)] {
+        let over = radius(80.0, added) - printed;
+        assert!((0.0..5.2).contains(&over), "80 km/h: {over}");
+    }
+}
+
+/// Taiwán: la norma del MOTC de 2026, tabla 3.2, p. 3-2, columna de la vía
+/// principal (主線). La de los carriles de giro de los cruces canalizados
+/// (轉向彎道) da más fricción en todas sus velocidades.
+#[test]
+fn motc_2026_is_its_table_3_2() {
+    let rows = [
+        (20.0, 0.180),
+        (25.0, 0.173),
+        (30.0, 0.170),
+        (40.0, 0.164),
+        (50.0, 0.158),
+        (60.0, 0.152),
+        (70.0, 0.146),
+        (80.0, 0.140),
+        (90.0, 0.130),
+        (100.0, 0.120),
+        (110.0, 0.110),
+        (120.0, 0.100),
+    ];
+    assert_eq!(Standard::TwMotc2026.table(), &rows);
+    for (v, turning) in [
+        (20.0, 0.350),
+        (25.0, 0.307),
+        (30.0, 0.276),
+        (40.0, 0.230),
+        (50.0, 0.197),
+        (60.0, 0.173),
+    ] {
+        assert!(table_friction(Standard::TwMotc2026, v).0 < turning, "{v}");
+    }
+}
+
+/// Taiwán: la tabla 3.4 de la misma norma (p. 3-5) da, por velocidad y
+/// peralte máximo, el radio mínimo de su fórmula, R = V² / (127 · (e + fs)),
+/// redondeado a los 10 m, o a los 5 m bajo los 100 m. Con la f de Steerline
+/// sale cada uno a menos de ese redondeo.
+#[test]
+fn motc_2026_friction_gives_the_minimum_radii_of_its_table_3_4() {
+    // (velocidad en km/h, radios en m con un 4, 6, 8 y 10 % de peralte): a 100
+    // km/h y más, la tabla no admite el 4 %.
+    let printed: [(f64, &[f64]); 12] = [
+        (120.0, &[700.0, 620.0, 560.0]),
+        (110.0, &[560.0, 500.0, 450.0]),
+        (100.0, &[440.0, 390.0, 360.0]),
+        (90.0, &[380.0, 340.0, 300.0, 280.0]),
+        (80.0, &[280.0, 250.0, 230.0, 210.0]),
+        (70.0, &[210.0, 190.0, 170.0, 160.0]),
+        (60.0, &[150.0, 140.0, 120.0, 110.0]),
+        (50.0, &[100.0, 90.0, 80.0, 75.0]),
+        (40.0, &[60.0, 55.0, 50.0, 45.0]),
+        (30.0, &[35.0, 30.0, 30.0, 25.0]),
+        (25.0, &[25.0, 20.0, 20.0, 20.0]),
+        (20.0, &[15.0, 15.0, 10.0, 10.0]),
+    ];
+    for (v, radii) in printed {
+        let f = table_friction(Standard::TwMotc2026, v).0;
+        let slopes = [0.04, 0.06, 0.08, 0.10];
+        for (&r, e) in radii.iter().zip(&slopes[4 - radii.len()..]) {
+            let model = min_radius(v, *e, f);
+            let step = if r < 100.0 { 5.0 } else { 10.0 };
+            assert!((r - model).abs() < step, "{v} km/h, {e}: {r} / {model}");
+        }
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
 /// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018 y
-/// la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la 3.1-IC,
-/// 19,5 km/h con la DNER 1999, 20,9 km/h con la VGU 2024, 21,4 km/h con la
-/// MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos
-/// 24 km/h con AASHTO y el MOP y 24,7 km/h con la SCT.
+/// la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la 3.1-IC y la
+/// MOTC 2026, 19,5 km/h con la DNER 1999, 20,7 km/h con la N-V120, 20,9 km/h
+/// con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004,
+/// 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y el MOP y
+/// 24,7 km/h con la SCT.
 #[test]
 fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
@@ -878,7 +1003,9 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((at(Standard::FiLo30) - at(Standard::PeDg2018)).abs() < 1e-6);
     assert!((18.1..18.2).contains(&at(Standard::PlWrd24)));
     assert!((18.45..18.55).contains(&at(Standard::Es31Ic)));
+    assert!((at(Standard::TwMotc2026) - at(Standard::Es31Ic)).abs() < 1e-6);
     assert!((19.45..19.55).contains(&at(Standard::BrDner1999)));
+    assert!((20.7..20.8).contains(&at(Standard::NoV120)));
     assert!((20.85..20.95).contains(&at(Standard::SeVgu2024)));
     assert!((21.35..21.45).contains(&at(Standard::AuMrwa2026)));
     assert!((23.0..23.2).contains(&at(Standard::MxNom004)));
@@ -918,6 +1045,8 @@ fn below_its_table_the_first_row_rules() {
     assert_eq!(table_friction(Standard::SeVgu2024, 5.0), (0.254, false));
     assert_eq!(table_friction(Standard::FiLo30, 20.0), (0.17, false));
     assert_eq!(table_friction(Standard::PlWrd24, 20.0), (0.173, false));
+    assert_eq!(table_friction(Standard::NoV120, 30.0), (0.226, false));
+    assert_eq!(table_friction(Standard::TwMotc2026, 10.0), (0.180, false));
 }
 
 #[test]
@@ -943,6 +1072,8 @@ fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::SeVgu2024, 140.0), (0.080, true));
     assert_eq!(table_friction(Standard::FiLo30, 130.0), (0.06, true));
     assert_eq!(table_friction(Standard::PlWrd24, 90.0), (0.080, true));
+    assert_eq!(table_friction(Standard::NoV120, 120.0), (0.072, true));
+    assert_eq!(table_friction(Standard::TwMotc2026, 130.0), (0.100, true));
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
@@ -1008,7 +1139,7 @@ fn each_standard_is_saved_by_its_id() {
 /// Las nuevas van al final: primero las de Italia, luego las de Japón y de
 /// Corea, luego las de China y de México, luego la del Perú y la de Brasil,
 /// luego las dos de Australia, la de Australia Occidental y la de Austroads,
-/// y luego las de Suecia, Finlandia y Polonia.
+/// luego las de Suecia, Finlandia y Polonia, y luego las de Noruega y Taiwán.
 #[test]
 fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [
@@ -1052,8 +1183,12 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
         [Standard::AuMrwa2026, Standard::AuAustroads2026]
     );
     assert_eq!(
-        Standard::ALL[15..],
+        Standard::ALL[15..18],
         [Standard::SeVgu2024, Standard::FiLo30, Standard::PlWrd24]
+    );
+    assert_eq!(
+        Standard::ALL[18..],
+        [Standard::NoV120, Standard::TwMotc2026]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
     assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
@@ -1069,6 +1204,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::SeVgu2024.id(), "vgu-2024");
     assert_eq!(Standard::FiLo30.id(), "lo-30-2013");
     assert_eq!(Standard::PlWrd24.id(), "wr-d-24-2");
+    assert_eq!(Standard::NoV120.id(), "v120-2022");
+    assert_eq!(Standard::TwMotc2026.id(), "motc-2026");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

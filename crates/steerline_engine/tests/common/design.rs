@@ -1,7 +1,8 @@
 //! The design vehicles of a standard against the table that defines them:
 //! their dimensions and heights, the axles of their side view and the king
 //! pin of their semi-trailer. Shared by kozorei.rs, gujo.rs, jtg_d20.rs,
-//! sct.rs, dnit.rs, austroads.rs, rts18.rs, vgu.rs, vayla.rs and wrd31.rs.
+//! sct.rs, dnit.rs, austroads.rs, rts18.rs, vgu.rs, vayla.rs, wrd31.rs,
+//! n100.rs and motc.rs.
 
 use steerline_engine::side_view::{side_view, straight_length, Stroke};
 
@@ -72,6 +73,17 @@ pub fn assert_side_view_axles(designs: &[Design]) {
         assert_eq!(drawn.len(), d.axles.len(), "{}: {drawn:?}", d.id);
         for (x, expected) in drawn.iter().zip(d.axles) {
             assert!((x - expected).abs() < MM, "{}: {drawn:?}", d.id);
+        }
+    }
+}
+
+/// The outer face of every wheel stands `inside` metres inside the side of
+/// its unit: 0,0 where the figures draw it at the side.
+pub fn assert_wheels_at_the_sides(d: &Design, inside: f64) {
+    for u in &vehicle(d.id).units {
+        for axle in u.steer_axle.iter().chain([&u.rear_axle]) {
+            let gap = (u.width - axle.track - axle.tyre_width) / 2.0;
+            assert!((gap - inside).abs() < MM, "{}: {gap:.3} m", d.id);
         }
     }
 }

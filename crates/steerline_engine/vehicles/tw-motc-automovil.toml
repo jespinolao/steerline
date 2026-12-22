@@ -1,0 +1,56 @@
+# Automóvil 5,50 m (MOTC): el 小客車 (P), vehículo de diseño de las carreteras de
+# Taiwán, MOTC, 公路路線設計規範 (julio de 2026), tabla 1.5.1 y figura 1.5.1. Su radio
+# mínimo de giro, 7,50 m, lo recorre la rueda delantera exterior, 0,15 m
+# dentro del costado.
+id = "tw-motc-automovil"
+name = "Automóvil 5,50 m (MOTC)"
+class = "小客車"
+# atan(3.30 / (sqrt(7.50² - 3.30²) - 0.90)) = 29.491°
+max_steer = 0.514706
+silueta = "auto"
+
+[[units]]
+length = 5.500
+width = 2.100
+height = { metres = 2.0, basis = "design", document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)", locator = "tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «小客車» (P), columna 全高 (H): 2,0" }
+front_overhang = 0.900
+rear_overhang = 1.300
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.200
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "MOTC (Taiwán) · Gonglu Luxian Sheji Guifan, norma de diseño geométrico de carreteras (orden del 28 de julio de 2026)"
+locator = "公路路線設計規範 (交通部, orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026; Gaceta del Yuan Ejecutivo, vol. 32, n.º 137): tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «小客車» (P): 全長 (L) 5,5, 全寬 (U) 2,1, 前懸 (La) 0,9, 前軸距 (L1) 3,3 y 後懸 (Lb) 1,3; figura 1.5.1 «小客車最小轉向軌跡», p. 1-6: planta del vehículo con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,30 + 1,30 = 5,50 m"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.1 «小客車最小轉向軌跡», p. 1-6: planta del vehículo a escala 1:300, con sus ruedas dibujadas y acotadas a lo ancho: 0,15 + 1,80 + 0,15 = 2,10 m; la norma no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina acota las ruedas a 0,15 m de cada costado: sus caras exteriores quedan a 1,80 m una de otra. No da el ancho de los neumáticos: supuesto del complemento, el de 0,30 m de los demás vehículos de diseño de la biblioteca, con su borde exterior en esa cara: vía = 1,80 − 0,30 = 1,500 m en los dos ejes"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.1 «小客車最小轉向軌跡», p. 1-6: «左前輪最小轉向半徑», R = 7,50 m; «前懸轉向軌跡», 8,05 MAX., y «右後輪轉向軌跡», 4,94 MIN.; apéndice 4 (附錄四), punto 5, p. 附錄四之1: «其外前輪軌跡作為轉向之最小半徑», con los giros trazados a 15 km/h"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio mínimo lo recorre la rueda delantera exterior, y se lee en su cara exterior, porque así salen también los otros dos radios de la lámina: δ = atan(L / (√(R² − L²) − d)), con L = 3,30 m, R = 7,50 m y d = 0,90 m, la mitad de los 1,80 m entre las caras exteriores de las ruedas: atan(3,30 / (√(7,50² − 3,30²) − 0,90)) = 29,491°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180° de la lámina, la esquina delantera exterior pasa entonces a 8,06 m, frente a los 8,05 m impresos, y el borde exterior de la rueda interior, a 4,94 m, frente a los 4,94 m (prueba crates/steerline_engine/tests/motc.rs)"
+
+[[sources]]
+document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"
+locator = "figura 1.5.1 «小客車最小轉向軌跡», p. 1-6: la planta dibuja la carrocería como un rectángulo de esquinas apenas redondeadas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

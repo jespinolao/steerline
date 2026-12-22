@@ -29,6 +29,8 @@ pub enum Category {
     SeVgu,
     FiVayla,
     PlWrd31,
+    NoN100,
+    TwMotc,
     Car,
     Suv,
     Pickup,
@@ -49,7 +51,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 34] = [
+const CATEGORIES: [Category; 36] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -66,6 +68,8 @@ const CATEGORIES: [Category; 34] = [
     Category::SeVgu,
     Category::FiVayla,
     Category::PlWrd31,
+    Category::NoN100,
+    Category::TwMotc,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -106,6 +110,8 @@ impl Category {
             Category::SeVgu => tr!("category", "se-vgu"),
             Category::FiVayla => tr!("category", "fi-vayla"),
             Category::PlWrd31 => tr!("category", "pl-wrd31"),
+            Category::NoN100 => tr!("category", "no-n100"),
+            Category::TwMotc => tr!("category", "tw-motc"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -176,6 +182,10 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::FiVayla
     } else if v.id.starts_with("pl-wrd31-") {
         Category::PlWrd31
+    } else if v.id.starts_with("no-n100-") {
+        Category::NoN100
+    } else if v.id.starts_with("tw-motc-") {
+        Category::TwMotc
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -279,6 +289,8 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::SeVgu => " (VGU)",
         Category::FiVayla => " (Väylävirasto)",
         Category::PlWrd31 => " (WR-D-31-1)",
+        Category::NoN100 => " (N100)",
+        Category::TwMotc => " (MOTC)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1000,6 +1012,15 @@ mod tests {
             "Bus de tres ejes 15,00 m (WR-D-31-1)"
         );
         assert_eq!(
+            label("no-n100-bus-3-ejes"),
+            "Bus de tres ejes 15,00 m (N100)"
+        );
+        assert_eq!(
+            label("no-n100-tren-modular"),
+            "Tren modular B doble 25,25 m"
+        );
+        assert_eq!(label("tw-motc-bus"), "Bus 12,20 m");
+        assert_eq!(
             label("se-vgu-bomberos-escala"),
             "Bomberos con escala 14,30 m"
         );
@@ -1031,6 +1052,8 @@ mod tests {
             assert!(categories.contains(&"Sweden — VGU".to_string()));
             assert!(categories.contains(&"Finland — Väylävirasto".to_string()));
             assert!(categories.contains(&"Poland — WR-D-31-1".to_string()));
+            assert!(categories.contains(&"Norway — N100".to_string()));
+            assert!(categories.contains(&"Taiwan — MOTC".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1052,6 +1075,11 @@ mod tests {
             assert_eq!(
                 label("pl-wrd31-tractor-agricola"),
                 "Farm tractor with two trailers 22.00 m"
+            );
+            assert_eq!(label("no-n100-camion-pequeno"), "Small truck 8.00 m");
+            assert_eq!(
+                label("tw-motc-doble-semirremolque-wb18"),
+                "Double semitrailer WB18 20.00 m"
             );
             assert!(
                 label("ficha-furgon-iveco-daily-42s-3520-2026").ends_with(" · wheelbase 3.52 m")
@@ -1245,6 +1273,8 @@ mod tests {
             "se-vgu-mio",
             "fi-vayla-mio",
             "pl-wrd31-mio",
+            "no-n100-mio",
+            "tw-motc-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

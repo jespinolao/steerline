@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia, Suecia, Finlandia y Polonia, el 2026-12-21.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia, Suecia, Finlandia y Polonia, el 2026-12-21; Noruega y Taiwán, el 2026-12-22.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -353,9 +353,40 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|
 | f | 0,173 | 0,160 | 0,131 | 0,088 | 0,084 | 0,080 |
 
+## N-V120 (Noruega)
+
+**Basada en** Statens vegvesen, *Premisser for geometrisk utforming av veger*, guía N-V120:2022, del 21 de diciembre de 2022: la Tabell 2.16.2—1 «Sidefriksjon for ulike fartsgrenser og sikkerhetsfaktorer», fila del factor de seguridad 1,10, de 40 a 110 km/h. Es la guía que explica de dónde salen los radios de la norma N100. Recopilada el 2026-12-22.
+
+- **Su nombre.** «N-V120», el código de la guía.
+- **La fila.** La tabla da otra, la del factor de seguridad 1,00, con más fricción, de 0,249 a 40 km/h a 0,079 a 110 km/h. La guía usa el factor 1,0 en las carreteras de 60 y 80 km/h y el 1,1 en las de 90 y 110 km/h (Tabell 6.1.2—1). Steerline toma la menor en todas las velocidades, del lado seguro.
+- **Por velocidad límite.** Cada fila es de un límite de velocidad («fartsgrense»), y no cuenta las velocidades que la guía le suma para proyectar (apartado 2.16.1).
+- **La relación.** La misma de Steerline: R = V² / (127 · (e<sub>maks</sub> + f<sub>k</sub>)) (fórmulas 3.1.2—1 y 6.1.4—1), con V el límite más la velocidad añadida de cada clase de carretera, 0, 5 o 10 km/h.
+- **Los radios mínimos de la N100:2026.** La norma da el de cada clase de carretera nueva, que la guía calcula con esa fórmula y un 8 % de peralte, y redondea hacia arriba a su serie (apartado 6.1.4); el de la mejora de una Hø1, 175 m (Tabell 3.3.4—2, p. 67), lo redondea hacia abajo. Con la f de Steerline salen los de 60 km/h (125 m), 90 km/h (400 m), 100 km/h (550 m) y 110 km/h (800 m). Los de 80 km/h, 250 y 225 m, usan el factor 1,0: con la f de Steerline, menor, saldrían 255 y 226 m (prueba `v120_2022_friction_gives_the_minimum_radii_of_n100`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Bajo 40 km/h** Steerline aplica la primera fila, 0,226, por su regla general: la guía no da fila ni regla bajo esa velocidad. En una curva de 15 m sin peralte da 20,7 km/h (véase abajo).
+- **Sobre 110 km/h** Steerline aplica la última fila, 0,072, y la nota del cuadro nombra los 110 km/h.
+
+| km/h | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,226 | 0,204 | 0,178 | 0,165 | 0,143 | 0,119 | 0,098 | 0,072 |
+
+## MOTC 2026 (Taiwán)
+
+**Basada en** 交通部 (Ministerio de Transportes y Comunicaciones de Taiwán, MOTC), 公路路線設計規範 (*Gonglu Luxian Sheji Guifan*, norma de diseño geométrico de carreteras), orden 交綜（一）字第11586004125號, vigente desde el 28 de julio de 2026: la tabla 3.2, p. 3-2, columna de la vía principal (主線), por velocidad de proyecto, de 20 a 120 km/h. Recopilada el 2026-12-22. Las páginas son las de la norma.
+
+- **Su nombre.** «MOTC 2026», la sigla inglesa del ministerio y el año de la norma.
+- **La columna.** La de la vía principal, igual a la de las rampas (匝環道) en las velocidades de esta. La tabla da otra, la de los carriles de giro separados de los cruces canalizados (轉向彎道), con más fricción, de 0,350 a 20 km/h a 0,173 a 60 km/h. Steerline toma la menor.
+- **La relación.** La misma de Steerline: R = V² / (127 · (e + f<sub>s</sub>)) (apartado 3.5.3, p. 3-7).
+- **Los radios de la tabla 3.4** (p. 3-5). Da, por velocidad y peralte máximo del 4 al 10 %, el radio mínimo de esa fórmula, redondeado a los 10 m, o a los 5 m bajo los 100 m. Con la f de Steerline cada uno sale a menos de ese redondeo (prueba `motc_2026_friction_gives_the_minimum_radii_of_its_table_3_4`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Bajo 20 km/h** Steerline aplica la primera fila, 0,180, por su regla general: la norma no da fila ni regla bajo esa velocidad. En una curva de 15 m sin peralte da 18,5 km/h, como la Norma 3.1-IC (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,100, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 20 | 25 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,180 | 0,173 | 0,170 | 0,164 | 0,158 | 0,152 | 0,146 | 0,140 | 0,130 | 0,120 | 0,110 | 0,100 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018 y con la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la Norma 3.1-IC, 19,5 km/h con la DNER 1999, 20,9 km/h con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018 y con la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la Norma 3.1-IC y con la MOTC 2026, 19,5 km/h con la DNER 1999, 20,7 km/h con la N-V120, 20,9 km/h con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

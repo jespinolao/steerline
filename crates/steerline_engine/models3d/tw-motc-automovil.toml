@@ -1,0 +1,11 @@
+# Automóvil 5,50 m (MOTC): ficha de forma del modelo 3D. Vehículo de diseño
+# de la norma de Taiwán, de 2,00 m de alto: la forma del SUV largo de 5,79 m
+# de REDEVU, a las medidas de su archivo. Solo cambia el color.
+base = "redevu-auto-579"
+vehicles = ["tw-motc-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [198, 206, 190]
+paint_note = "color de catálogo: verde jade claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
