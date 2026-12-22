@@ -242,6 +242,34 @@ fn keep(best: &mut Option<Reach>, point: (f64, f64), centre: (f64, f64), larger:
     }
 }
 
+/// El punto del contorno `outline` (un polígono cerrado) más cercano a
+/// `centre`, que casi nunca es un vértice; `centre` mismo si queda dentro.
+fn closest(outline: &[(f64, f64)], centre: (f64, f64)) -> (f64, f64) {
+    let mut inside = false;
+    let mut best = (f64::INFINITY, centre);
+    for (k, &a) in outline.iter().enumerate() {
+        let b = outline[(k + 1) % outline.len()];
+        if (a.1 > centre.1) != (b.1 > centre.1)
+            && centre.0 < a.0 + (centre.1 - a.1) / (b.1 - a.1) * (b.0 - a.0)
+        {
+            inside = !inside;
+        }
+        let (ex, ey) = (b.0 - a.0, b.1 - a.1);
+        let along = ((centre.0 - a.0) * ex + (centre.1 - a.1) * ey) / (ex * ex + ey * ey);
+        let along = along.clamp(0.0, 1.0);
+        let p = (a.0 + along * ex, a.1 + along * ey);
+        let distance = (p.0 - centre.0).hypot(p.1 - centre.1);
+        if distance < best.0 {
+            best = (distance, p);
+        }
+    }
+    if inside {
+        centre
+    } else {
+        best.1
+    }
+}
+
 /// Cruz de ±0,5 m en el centro del giro y tres rótulos, cada uno con una línea
 /// desde el centro hasta el punto de la huella que mide, en la capa
 /// `STEERLINE-PLANTILLA` con la XDATA de `trajectory_id`. `frames` son los de
@@ -254,7 +282,8 @@ fn keep(best: &mut Option<Reach>, point: (f64, f64), centre: (f64, f64), larger:
 ///   pasado el inicio del giro (el recto de entrada y la cola que aún no ha
 ///   entrado quedan más lejos del centro que el giro mismo);
 /// - interior: contornos de todas las unidades y trazas de todas las ruedas,
-///   hasta el final de la salida, donde un semirremolque se cierra más.
+///   hasta el final de la salida, donde un semirremolque se cierra más. Si una
+///   unidad pasa sobre el centro, la huella lo cubre y no hay tal radio.
 ///
 /// Todo en metros; el dibujo, × `scale`. Sin huella, no devuelve nada. Sus
 /// textos, en el idioma de lo que se dibuja (`i18n::drawing`).
@@ -330,8 +359,9 @@ fn labels(
             .saturating_sub(from_end);
         let in_arc = f.s <= arc_end;
         for (k, (unit, pose)) in vehicle.units.iter().zip(&f.units).enumerate() {
-            for p in unit_outline(unit, pose) {
-                keep(&mut inner, p, centre, false);
+            let outline = unit_outline(unit, pose);
+            keep(&mut inner, closest(&outline, centre), centre, false);
+            for p in outline {
                 if in_arc && k == 0 && in_turn(p) {
                     keep(&mut body, p, centre, true);
                 }
@@ -370,11 +400,13 @@ fn labels(
     let (cx, cy) = centre;
     stroke((cx - CROSS_ARM, cy), (cx + CROSS_ARM, cy));
     stroke((cx, cy - CROSS_ARM), (cx, cy + CROSS_ARM));
-    let labels = [
+    let mut labels = vec![
         (tr!("template", "outer-wheel"), wheel),
         (tr!("template", "outer-body"), body),
-        (tr!("template", "inner"), inner),
     ];
+    if inner.radius > 0.0 {
+        labels.push((tr!("template", "inner"), inner));
+    }
     for (_, reach) in &labels {
         stroke(centre, reach.point);
     }
@@ -738,8 +770,11 @@ fn corner_labels(c: &CornerLabels) -> Vec<EntityType> {
     };
     let count = lines.len();
     let stacked = |origin: (f64, f64), height: f64| -> Vec<(f64, f64)> {
+        // Entre dos líneas, 0,4 alturas de texto, y nunca menos que lo que
+        // separa a dos rótulos: en un bloque muy achicado manda lo segundo.
+        let pitch = (height * 1.4).max(height + 1.01 * CLEARANCE);
         (0..count)
-            .map(|k| (origin.0, origin.1 - height * 1.4 * k as f64))
+            .map(|k| (origin.0, origin.1 - pitch * k as f64))
             .collect()
     };
     let in_disc = {
@@ -1115,9 +1150,10 @@ mod tests {
         let mut inner = f64::INFINITY;
         for f in &frames[from..] {
             for (u, pose) in v.units.iter().zip(&f.units) {
-                for p in unit_outline(u, pose) {
+                let outline = unit_outline(u, pose);
+                inner = inner.min(distance_to_centre(&closest(&outline, (0.0, radius))));
+                for p in outline {
                     outer = outer.max(distance_to_centre(&p));
-                    inner = inner.min(distance_to_centre(&p));
                 }
             }
         }
@@ -1153,9 +1189,8 @@ mod tests {
         let mut measured = f64::INFINITY;
         for (i, f) in r.frames.iter().enumerate().filter(|(_, f)| f.s >= l) {
             for (u, pose) in r.vehicle.units.iter().zip(&f.units) {
-                for p in unit_outline(u, pose) {
-                    measured = measured.min(r.distance_to_centre(&p));
-                }
+                let near = closest(&unit_outline(u, pose), r.centre);
+                measured = measured.min(r.distance_to_centre(&near));
             }
             for trace in &r.sweep.wheels {
                 measured = measured.min(r.distance_to_centre(&trace[i]));
@@ -1164,6 +1199,30 @@ mod tests {
         assert_eq!(inner, round2(measured), "inner");
         let min = r.vehicle.min_front_axle_radius();
         assert!(wheel > min && wheel < body, "wheel {wheel}");
+    }
+
+    /// The side of a unit is closer to the centre than its corners, and a unit
+    /// that passes over the centre leaves no inner radius: Denmark's special
+    /// transport in a U-turn covers it, and in a corner it does not.
+    #[test]
+    fn the_inner_label_measures_the_sides_and_goes_when_the_centre_is_covered() {
+        let square = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)];
+        assert_eq!(closest(&square, (0.25, 3.0)), (0.25, 1.0));
+        assert_eq!(closest(&square, (2.0, 2.0)), (1.0, 1.0));
+        assert_eq!(closest(&square, (0.5, 0.25)), (0.5, 0.25));
+        let written = |angle| {
+            let labels = run("dk-vr-transporte-especial", angle, Side::Right).labels(1.0);
+            let lines = labels
+                .iter()
+                .filter(|e| matches!(e, EntityType::LwPolyline(_)))
+                .count();
+            (lines, texts(labels))
+        };
+        let (lines, corner) = written(45);
+        assert_eq!((lines, corner.len()), (5, 3), "{corner:?}");
+        let (lines, u_turn) = written(180);
+        assert_eq!((lines, u_turn.len()), (4, 2), "{u_turn:?}");
+        assert!(u_turn.iter().all(|t| !t.value.starts_with("R interior")));
     }
 
     /// Index in `Sweep::wheels` of the outer front wheel: the left one on a

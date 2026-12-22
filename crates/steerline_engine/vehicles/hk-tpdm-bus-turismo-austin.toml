@@ -1,0 +1,55 @@
+# Bus de turismo 9,15 m (TPDM): el bus de turismo sobre chasis Austin 950 FJ,
+# vehículo de diseño de Hong Kong, Transport Planning and Design Manual
+# (TPDM), volumen 2 (agosto de 2026), Diagram 2.2.3.8.
+id = "hk-tpdm-bus-turismo-austin"
+name = "Bus de turismo 9,15 m (TPDM)"
+class = "Tourist bus Austin 950 FJ"
+# atan(5.210 / (sqrt(10.82² - 6.555²) - 1.220)) = 35.190°
+max_steer = 0.614180
+silueta = "bus"
+
+[[units]]
+length = 9.150
+width = 2.440
+height = { metres = 3.5, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Bus», columna «Height (m)»: 3,5", derived = "La tabla da 3,5 m al bus de un piso («Single deck») y 4,6 m al de dos («Double deck»). El bus de turismo es de un piso" }
+front_overhang = 1.345
+rear_overhang = 2.595
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.345
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.555
+track = 2.140
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.8 «Turning Circles, Tourist Bus, Austin 950 FJ Chassis, 9.15 x 2.44»: planta del vehículo; su título da el largo y el ancho, 9,15 y 2,44 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El diagrama no acota los ejes: se leen en la planta, a ±0,02 m, en su dibujo vectorial, con el largo total como escala: a 1,345 y 6,555 m del frente. Batalla: 6,555 − 1,345 = 5,21 m; voladizo trasero: 9,15 − 6,555 = 2,595 m"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.8 «Turning Circles, Tourist Bus, Austin 950 FJ Chassis, 9.15 x 2.44»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,44 − 0,30 = 2,140 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.8 «Turning Circles, Tourist Bus, Austin 950 FJ Chassis, 9.15 x 2.44»: «10060», el intermedio de sus tres círculos; «10820» y «6170», los otros dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo exterior lo recorre la esquina delantera, y el intermedio, la rueda delantera exterior. Leído en la esquina, el exterior da un ángulo algo menor, y manda: δ = atan(L / (√(Re² − (L + a)²) − w / 2)), con L = 5,21 m, a = 1,345 m, w = 2,44 m y Re = 10,82 m: atan(5,21 / (√(10,82² − 6,555²) − 1,22)) = 35,190°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La rueda, en el costado de la carrocería, pasa a 10,062 m, por fuera de los 10,06 m del intermedio. Con los ejes leídos en la planta salen también los otros dos círculos del diagrama: la esquina delantera exterior pasa a 10,82 m, frente a los 10,82 m impresos, y el costado interior, a 6,17 m, frente a los 6,17 m (prueba crates/steerline_engine/tests/tpdm.rs)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.8 «Turning Circles, Tourist Bus, Austin 950 FJ Chassis, 9.15 x 2.44»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

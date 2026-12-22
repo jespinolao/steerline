@@ -60,7 +60,9 @@ pub fn configured(vehicles: &[Vehicle], selection: &str) -> Result<Vehicle, Stri
                 RearSteering::RearOnly
                 | RearSteering::SkidSteer
                 | RearSteering::ArticulatedSymmetric { .. }
-                | RearSteering::ArticulatedFrontSteer { .. },
+                | RearSteering::ArticulatedFrontSteer { .. }
+                | RearSteering::ByArticulation { .. }
+                | RearSteering::Reach { .. },
             )
             | None => {}
         }
@@ -122,7 +124,9 @@ pub fn controls(vehicle: &Vehicle) -> Vec<DialogRow> {
                 RearSteering::RearOnly
                 | RearSteering::SkidSteer
                 | RearSteering::ArticulatedSymmetric { .. }
-                | RearSteering::ArticulatedFrontSteer { .. } => return None,
+                | RearSteering::ArticulatedFrontSteer { .. }
+                | RearSteering::ByArticulation { .. }
+                | RearSteering::Reach { .. } => return None,
                 RearSteering::CounterPhase { enabled, .. } => DialogControl::Choice {
                     id: "counterphase".into(),
                     label: tr!("rear-steering", "steering"),
@@ -170,7 +174,9 @@ pub fn update(vehicle: &mut Vehicle, values: &HashMap<String, DialogValue>) -> R
                 RearSteering::RearOnly
                 | RearSteering::SkidSteer
                 | RearSteering::ArticulatedSymmetric { .. }
-                | RearSteering::ArticulatedFrontSteer { .. },
+                | RearSteering::ArticulatedFrontSteer { .. }
+                | RearSteering::ByArticulation { .. }
+                | RearSteering::Reach { .. },
             )
             | None => {}
         }

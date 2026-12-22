@@ -12,11 +12,12 @@
 //! the P/T, P/B and MH/B combinations), whose `max_steer` is derived from
 //! their CTR instead, with their minimum design turning radius placing the
 //! outer front wheel; they are also held to the outer path of the front
-//! unit that their figures print.
+//! unit that their figures print. And so are the nine vehicles read in
+//! Paraguay's *Manual de Carreteras*, which reproduces the edition of 2011.
 
 mod common;
 
-use common::{minimum_turn, rear_track_opened};
+use common::{minimum_turn, rear_track_opened, steady_radii, vehicle};
 
 /// (vehicle id, CTR, minimum inside radius, articulation reached), in metres
 /// and degrees, as published. The inside radius is the smaller of the metric
@@ -196,6 +197,91 @@ fn the_minimum_turn_of_the_recreational_vehicles_is_at_least_as_wide_as_the_publ
             failures.push(format!(
                 "{id}: outer path {:.3} m inside the published {outer} m",
                 t.outer
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+}
+
+/// (vehicle id, CTR, minimum inside radius, outer path of the front unit), in
+/// metres, for the design vehicles read in Paraguay's *Manual de Carreteras*
+/// (MOPC, revision of 2019), which reproduces those of AASHTO's edition of
+/// 2011: Figuras 3.1_111, 3.1_112, 3.1_115 to 3.1_119, 3.1_126 and 3.1_127, pp.
+/// 404 to 420. Each value is printed in metres and in feet, and read on the
+/// wide side: the CTR and the outer path, the larger (the CITY-BUS's outer
+/// path, 13,71 m and 45.0 ft = 13,716 m), and the inside radius, the smaller
+/// (BUS-14 7,54 m and 24.7 ft = 7,529 m).
+const FROM_PARAGUAY: [(&str, f64, f64, f64); 9] = [
+    ("aashto-p", 6.401, 4.389, 7.75),
+    ("aashto-su-9", 11.582, 8.64, 13.21),
+    ("aashto-bus-14", 12.253, 7.529, 14.33),
+    ("aashto-city-bus", 11.521, 7.45, 13.716),
+    ("aashto-s-bus-11", 10.64, 7.25, 12.07),
+    ("aashto-s-bus-12", 10.79, 7.71, 12.863),
+    ("aashto-a-bus", 10.82, 6.49, 13.24),
+    ("aashto-wb-28d", 23.774, 16.94, 25.12),
+    ("aashto-wb-33d", 17.04, 4.19, 18.41),
+];
+
+/// The articulation the A-BUS reaches in its figure, in degrees: «AA1 =
+/// 38.1°».
+const A_BUS_ARTICULATION: f64 = 38.1;
+
+/// The articulations the two doubles print, in degrees: «AA1 = 45.0°», that of
+/// the tractor, and «AA2 = 70.0°», that of the trailers. The WB-33D reaches
+/// them to 1° in its turn; the WB-28D, on its wide one, stays well below.
+const DOUBLE_ARTICULATIONS: (f64, f64) = (45.0, 70.0);
+
+#[test]
+fn the_minimum_turn_of_the_vehicles_from_paraguay_is_at_least_as_wide_as_the_published_path() {
+    let mut failures = Vec::new();
+    for (id, ctr, inside, outer) in FROM_PARAGUAY {
+        let t = minimum_turn(id);
+        println!(
+            "{id}: CTR {:.3} m, inner {:.4} m, outer {:.3} m, articulation {:.2}°",
+            t.centreline, t.inner, t.outer, t.articulation
+        );
+        if t.centreline < ctr - SLACK {
+            failures.push(format!(
+                "{id}: CTR {:.3} m inside the published {ctr} m",
+                t.centreline
+            ));
+        }
+        // The inside radius of the WB-28D is that of the sustained turn: the
+        // 180° one ends before its last trailer settles, 0,12 m farther out.
+        // It comes out on the printed centimetre.
+        let (inner, inside) = if id == "aashto-wb-28d" {
+            let v = vehicle(id);
+            let steady = steady_radii(&v, v.min_front_axle_radius()).1;
+            (steady, inside + 0.002)
+        } else {
+            (t.inner, inside)
+        };
+        if inner > inside || inner < inside - INNER_FIT {
+            failures.push(format!(
+                "{id}: inner path {inner:.4} m, not on the published {inside} m or up to {INNER_FIT} m inside it"
+            ));
+        }
+        if t.outer < outer - SLACK {
+            failures.push(format!(
+                "{id}: outer path {:.3} m inside the published {outer} m",
+                t.outer
+            ));
+        }
+        let (tractor, trailers) = DOUBLE_ARTICULATIONS;
+        if id == "aashto-wb-33d"
+            && !((tractor - 1.0..=tractor).contains(&t.articulation)
+                && (trailers - 1.0..=trailers).contains(&t.last_articulation))
+        {
+            failures.push(format!(
+                "{id}: articulations {:.2}° and {:.2}°",
+                t.articulation, t.last_articulation
+            ));
+        }
+        if id == "aashto-a-bus" && t.articulation < A_BUS_ARTICULATION - ARTICULATION_SLACK {
+            failures.push(format!(
+                "{id}: articulation {:.2}° against the published {A_BUS_ARTICULATION}°",
+                t.articulation
             ));
         }
     }

@@ -2,9 +2,12 @@
 //! modelo de ficha: de la VGU sueca, el camión cisterna, el forestal con su
 //! remolque, el remolque de la cama baja, el carro con escala y el
 //! quitanieves; de las WR-D polacas, el recolector, y de las dos, el tractor
-//! agrícola y sus remolques. Sus medidas van en metros desde el frente de la
-//! unidad, y cada contorno (`Role::Body`) lo sigue un casco o una pieza de su
-//! ficha 3D.
+//! agrícola y sus remolques; de las Vejregler danesas, el tractor barredor con
+//! su remolque y la plataforma del transporte especial; de Columbia Británica,
+//! los troncos y el «jeep» de sus madereros; de Hong Kong, el carro de
+//! bomberos con plataforma, y de AASHTO, el bus escolar con capó. Sus medidas
+//! van en metros desde el frente de la unidad, y cada contorno (`Role::Body`)
+//! lo sigue un casco o una pieza de su ficha 3D.
 
 use super::super::{Point, Role, Sketch};
 use super::commercial::{cab_from, manhole};
@@ -275,4 +278,183 @@ pub(super) fn snow_plough(sketch: &mut Sketch<'_>) {
         -PLOUGH_TRUCK * 0.94,
         PLOUGH_TRUCK * 0.94,
     );
+}
+
+/// Tractor barredor de las Vejregler: la pala oblicua, con el canto izquierdo
+/// delante, su brazo, el capó angosto desde 0,49 m delante del eje delantero,
+/// y la cabina con los guardabarros, a todo el ancho, desde 0,91 m delante
+/// del trasero hasta la cola.
+pub(super) fn path_tractor(sketch: &mut Sketch<'_>) {
+    let unit = sketch.unit;
+    let (l, half) = (unit.length, unit.width * 0.5);
+    let front = unit.steer_axle.as_ref().map_or(0.0, |a| a.position);
+    let rear = unit.rear_axle.position;
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    let (nose, cab) = (front - 0.49, rear - 0.91);
+    let blade: [Point; 4] = [(0.0, 1.0), (0.24, 1.0), (0.62, -1.0), (0.38, -1.0)];
+    sketch.shape(blade.map(|(a, b)| (x(a), b)), true, Role::Body);
+    sketch.shape(
+        [
+            (x(0.40), y(-0.12)),
+            (x(nose), y(-0.12)),
+            (x(nose), y(0.12)),
+            (x(0.40), y(0.12)),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.shell(
+        &[
+            (x(nose), y(0.19)),
+            (x(nose + 0.08), y(0.24)),
+            (x(cab), y(0.28)),
+        ],
+        Role::Body,
+    );
+    sketch.shell(&[(x(cab), 1.0), (1.0, 1.0)], Role::Body);
+    // Techo de la cabina, escape y el lomo del capó.
+    sketch.rect(x(cab + 0.12), x(rear + 0.30), y(-0.46), y(0.46));
+    manhole(sketch, (cab - 0.20, -0.18), 0.04);
+    sketch.pair(&[(x(nose + 0.10), y(0.12)), (x(cab - 0.05), y(0.15))]);
+}
+
+/// Remolque del tractor barredor: la lanza y la caja abierta, en los dos
+/// rectángulos de su planta de cálculo (`Unit::body`).
+pub(super) fn path_trailer(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let [bar, tray] = sketch.unit.body.as_slice() else {
+        sketch.shell(&[(0.0, 1.0), (1.0, 1.0)], Role::Body);
+        return;
+    };
+    let (from, half) = (tray.from / l, bar.width / sketch.unit.width);
+    sketch.shape(
+        [(0.0, -half), (from, -half), (from, half), (0.0, half)],
+        true,
+        Role::Body,
+    );
+    sketch.shell(&[(from, 1.0), (1.0, 1.0)], Role::Body);
+    sketch.rect(from + 0.05 / l, 1.0 - 0.05 / l, -0.92, 0.92);
+}
+
+/// Semirremolque de plataforma, con la baranda de su frente, las tablas del
+/// piso a lo ancho y su carga, dos vigas de hormigón a lo largo.
+pub(super) fn flatbed(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    sketch.shell(&[(0.0, 1.0), (1.0, 1.0)], Role::Body);
+    sketch.line(&[(0.14 / l, -1.0), (0.14 / l, 1.0)]);
+    let planks = 14;
+    for k in 1..planks {
+        let at = (0.14 + f64::from(k) * (l - 0.14) / f64::from(planks)) / l;
+        sketch.line(&[(at, -0.94), (at, 0.94)]);
+    }
+    sketch.pair(&[(0.14 / l, 0.94), (1.0, 0.94)]);
+    let half = sketch.unit.width * 0.5;
+    for side in [-1.0, 1.0] {
+        sketch.rect(
+            0.70 / l,
+            1.0 - 0.35 / l,
+            side * 0.08 / half,
+            side * 0.96 / half,
+        );
+    }
+}
+
+/// Los troncos de los madereros de Columbia Británica, a todo el largo de su
+/// unidad y 2,40 m de ancho, con los bordes de los seis de arriba, y los dos
+/// soportes en que se apoyan, a todo el ancho con sus estacas: el de la unidad
+/// que tira, en el enganche, y el del remolque.
+pub(super) fn log_load(sketch: &mut Sketch<'_>) {
+    let unit = sketch.unit;
+    let (l, half) = (unit.length, unit.width * 0.5);
+    let side = 1.20 / half;
+    let mut body = |from: f64, to: f64, side: f64| {
+        sketch.shape(
+            [(from, -side), (to, -side), (to, side), (from, side)],
+            true,
+            Role::Body,
+        );
+    };
+    body(0.0, 1.0, side);
+    for bunk in [unit.front_overhang, unit.rear_axle.position] {
+        body((bunk - 0.09) / l, (bunk + 0.09) / l, 1.0);
+    }
+    for k in 1..6 {
+        let y = (-1.20 + f64::from(k) * 0.40) / half;
+        sketch.line(&[(0.0, y), (1.0, y)]);
+    }
+}
+
+/// El jeep y los remolques de los madereros de Columbia Británica: su bastidor,
+/// con los travesaños, y la viga que lleva el soporte giratorio de los
+/// troncos, a `bunk` metros del frente.
+pub(super) fn bunk_frame(sketch: &mut Sketch<'_>, bunk: f64) {
+    let l = sketch.unit.length;
+    sketch.shape(
+        [(0.0, -0.36), (1.0, -0.36), (1.0, 0.36), (0.0, 0.36)],
+        true,
+        Role::Body,
+    );
+    for k in 1..7 {
+        let at = f64::from(k) / 7.0;
+        sketch.line(&[(at, -0.36), (at, 0.36)]);
+    }
+    let (from, to) = ((bunk - 0.09) / l, (bunk + 0.09) / l);
+    sketch.shape(
+        [(from, -1.0), (to, -1.0), (to, 1.0), (from, 1.0)],
+        true,
+        Role::Body,
+    );
+}
+
+/// Carro de bomberos con plataforma de Hong Kong, en los rectángulos de su
+/// planta de cálculo: el brazo, que asoma delante de la cabina y detrás de la
+/// carrocería, y la cesta, en la cola.
+pub(super) fn platform_fire_truck(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    let (boom, cage) = (0.83 / 2.44, 1.90 / 2.44);
+    cab_from(sketch, x(1.62), x(4.10), 1.0, false);
+    sketch.shell(&[(x(4.16), 1.0), (x(10.84), 1.0)], Role::Body);
+    sketch.shape(
+        [
+            (0.0, -boom),
+            (x(11.07), -boom),
+            (x(11.07), boom),
+            (0.0, boom),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.shell(&[(x(11.07), cage), (1.0, cage)], Role::Body);
+    sketch.rect(x(11.15), x(l - 0.08), -cage + 0.07, cage - 0.07);
+    sketch.pair(&[(x(0.10), boom * 0.62), (x(10.95), boom * 0.62)]);
+    for at in [1.10, 9.60] {
+        sketch.line(&[(x(at), -boom), (x(at), boom)]);
+    }
+    manhole(sketch, (8.80, 0.0), 0.62);
+}
+
+/// Bus escolar con capó (el S-BUS-11 de AASHTO): el capó, más angosto, hasta
+/// 1,95 m del frente, y la carrocería, a todo el ancho, con el parabrisas y
+/// las escotillas de su techo.
+pub(super) fn school_bus(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let x = |metres: f64| metres / l;
+    sketch.shell(&[(0.0, 0.62), (x(0.14), 0.80), (x(1.95), 0.86)], Role::Body);
+    sketch.shell(
+        &[
+            (x(1.95), 0.92),
+            (x(2.15), 1.0),
+            (x(l - 0.12), 1.0),
+            (1.0, 0.94),
+        ],
+        Role::Body,
+    );
+    sketch.pair(&[(x(0.25), 0.40), (x(1.85), 0.46)]);
+    sketch.line(&[(x(2.02), -0.84), (x(1.97), 0.0), (x(2.02), 0.84)]);
+    sketch.line(&[(x(2.42), -0.90), (x(2.34), 0.0), (x(2.42), 0.90)]);
+    for at in [4.60, 8.40] {
+        sketch.rect(x(at), x(at + 0.60), -0.26, 0.26);
+    }
+    sketch.pair(&[(x(2.60), 0.88), (x(l - 0.25), 0.88)]);
 }

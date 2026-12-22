@@ -1,0 +1,12 @@
+# Bus articulado DV3 18,30 m (RDM 1.3): ficha de forma del modelo 3D.
+# Vehículo de diseño de Kenia, de 3,40 m de alto: la forma del bus
+# articulado urbano de piso bajo de REDEVU, en dos unidades unidas por un
+# fuelle, a las medidas de su archivo. Cambia el color.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["ke-rdm-bus-articulado"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [148, 184, 146]
+paint_note = "color de catálogo: verde suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"

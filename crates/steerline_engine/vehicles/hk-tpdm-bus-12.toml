@@ -1,0 +1,55 @@
+# Bus de dos pisos 12,00 m (TPDM): el bus de 12 m, vehículo de diseño de Hong
+# Kong, Transport Planning and Design Manual (TPDM), volumen 2 (agosto de
+# 2026), Diagram 2.2.3.7.
+id = "hk-tpdm-bus-12"
+name = "Bus de dos pisos 12,00 m (TPDM)"
+class = "12m bus"
+# atan(7.000 / (sqrt(11.80² - 7.000²) - 1.250)) = 40.316°
+max_steer = 0.703645
+silueta = "bus"
+
+[[units]]
+length = 12.000
+width = 2.500
+height = { metres = 4.6, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Bus», columna «Height (m)»: 4,6", derived = "La tabla da 3,5 m al bus de un piso («Single deck») y 4,6 m al de dos («Double deck»), los dos de 12 m, y el diagrama no dice de cuál se trata: se toma el mayor (lado seguro)" }
+front_overhang = 2.500
+rear_overhang = 2.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.500
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.500
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, 12m Bus»: planta del vehículo; «12000» y «2500» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El diagrama solo acota el largo y el ancho. Los ejes se leen en la planta, a ±0,02 m, en su dibujo vectorial, con el largo total como escala: a 2,50 y 9,50 m del frente. Batalla: 9,50 − 2,50 = 7,00 m; voladizo trasero: 12,00 − 9,50 = 2,50 m"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, 12m Bus»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, 12m Bus»: «11800», el intermedio de sus tres círculos; «13750» y «6500», los otros dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo intermedio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,00 m, w = 2,50 m y R = 11,80 m: atan(7,00 / (√(11,80² − 7,00²) − 1,25)) = 40,316°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el dibujo, a escala, esa rueda va en su círculo, y el costado interior, a 0,61 m del círculo interior: ese es un espacio libre, con los 600 mm de holgura que rotulan los Diagrams 2.2.3.4 y 2.2.3.5. A ese ángulo la esquina delantera exterior pasa a 13,43 m, dentro de los 13,75 m del exterior, otro espacio libre, y el costado interior, a 7,00 m, 0,50 m fuera del círculo interior (prueba crates/steerline_engine/tests/tpdm.rs)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, 12m Bus»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

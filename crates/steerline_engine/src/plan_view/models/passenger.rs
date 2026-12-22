@@ -263,12 +263,13 @@ fn profile(id: &str) -> &'static Profile {
         | "se-vgu-automovil"
         | "se-vgu-automovil-casa-rodante" => &HIGHLANDER,
         // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
-        // alto, y los de las WR-D polacas y de la N100 noruega, de más de
-        // 1,90 m, se modelan con la forma del Land Cruiser (sus fichas de
-        // forma).
+        // alto, y los de las WR-D polacas, de la N100 noruega y de las
+        // Vejregler danesas, de más de 1,80 m, se modelan con la forma del
+        // Land Cruiser (sus fichas de forma).
         "ficha-suv-toyota-land-cruiser-48v-2026"
         | "pl-wrd31-automovil"
         | "no-n100-automovil"
+        | "dk-vr-automovil"
         | "jp-kozorei-turismo"
         | "kr-gujo-turismo"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
@@ -277,7 +278,9 @@ fn profile(id: &str) -> &'static Profile {
         | "br-dnit-vp"
         | "au-austroads-automovil"
         | "au-austroads-automovil-remolque"
-        | "tw-motc-automovil" => &DESIGN_LARGE,
+        | "tw-motc-automovil"
+        | "ke-rdm-utilitario"
+        | "aashto-p" => &DESIGN_LARGE,
         _ => &DESIGN_CAR,
     }
 }

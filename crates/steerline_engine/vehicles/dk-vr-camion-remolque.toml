@@ -1,0 +1,87 @@
+# Camión con remolque 18,75 m (Vejregler): el «Påhængsvogntog (PVT)», camión
+# de tres ejes con un remolque de dos, vehículo tipo de las carreteras y
+# calles de Dinamarca, Vejregler, Grundlag for udformning af trafikarealer
+# (septiembre de 2023), p. 42. El remolque se modela con dos unidades, como
+# gira: su eje delantero con la lanza y la caja sobre él.
+id = "dk-vr-camion-remolque"
+name = "Camión con remolque 18,75 m (Vejregler)"
+class = "Påhængsvogntog"
+# 38° = 0.663225115757 rad
+max_steer = 0.663225115757
+silueta = "camion"
+
+[[units]]
+length = 9.050
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m", derived = "El camión lleva su propia caja, y le vale el alto de la parte de carga" }
+front_overhang = 1.400
+rear_overhang = 2.150
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.000
+
+[units.steer_axle]
+position = 1.400
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.900
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 3.410
+width = 2.550
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el manual no da el alto de esta unidad, el eje delantero direccional del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.510
+corner_chamfer = 0.0
+towed_from_hitch = 2.900
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.900
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 8.150
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.200
+rear_overhang = 1.150
+corner_chamfer = 0.0
+towed_from_hitch = 5.800
+
+[units.rear_axle]
+position = 7.000
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 42, «Påhængsvogntog» (PVT): planta acotada: 1,4, 5,5 y 2,15 m el camión, con el enganche 0,15 m antes de su cola, y 1,2, 5,8 y 1,15 m el remolque, 18,75 m de largo y 2,55 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Camión: 1,40 + 5,50 + 2,15 = 9,05 m, con el eje trasero equivalente en el centro de su tándem, de 1,26 m leídos en la vista lateral, y el enganche a 2,15 − 0,15 = 2,00 m de él. Remolque: 1,20 + 5,80 + 1,15 = 8,15 m de caja. Quedan 18,75 − 9,05 − 8,15 = 1,55 m entre las dos cajas, así que del enganche al eje delantero del remolque hay 0,15 + 1,55 + 1,20 = 2,90 m. La unidad de ese eje llega hasta el borde de sus neumáticos, 0,51 m detrás"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 42, «Påhængsvogntog» (PVT): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Påhængsvogntog (PVT)»: 43 gon, 38 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 43 gon son 38,7°, y su columna en grados dice 38. Se toma el menor de los dos (lado seguro), 38°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 9,97 m del centro, y la esquina delantera exterior de la carrocería, a 10,80 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 10,64 m, leídos en su dibujo vectorial. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 42, «Påhængsvogntog» (PVT): la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

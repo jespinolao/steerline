@@ -18,8 +18,8 @@
 use std::{collections::HashMap, f64::consts::TAU};
 
 use crate::{
-    kinematics::{aligned_units, UnitPose},
-    plan_view::{PlanPath, PlanView, Role, DRAWBAR_SPREAD},
+    kinematics::{aligned_units, Pole, UnitPose},
+    plan_view::{PlanPath, PlanView, Role, DRAWBAR_SPREAD, POLE_HALF},
     Silhouette, Unit, Vehicle,
 };
 use geom::{cross, dot, mix, sub};
@@ -1313,6 +1313,8 @@ struct Ctx<'a> {
     front: bool,
     /// Última unidad del vehículo dibujado (la que lleva la cola).
     tail: bool,
+    /// El remolque que lleva una carga sobre su soporte (`Unit::is_load`).
+    under_load: bool,
     wheels: Vec<Wheel>,
     bodies: Vec<Outline>,
     /// Contornos cerrados de detalle de la planta, en su orden.
@@ -1383,6 +1385,8 @@ impl Ctx<'_> {
 pub struct VehicleModel {
     pub units: Vec<Vec<Mesh>>,
     bellows: Vec<Bellows>,
+    /// Las lanzas telescópicas (`RearSteering::Reach`).
+    poles: Vec<Pole>,
     /// Una máquina de articulación central con la unión declarada, cuyo
     /// modelo lleva sus piezas en sus dos bastidores (`at_halves`).
     halves: Option<Halves>,
@@ -1572,13 +1576,14 @@ impl VehicleModel {
         Some(Self {
             units,
             bellows,
+            poles: Pole::all(vehicle),
             halves,
         })
     }
 
     /// Cuántas mallas da `at` en cada postura.
     pub fn meshes_per_pose(&self) -> usize {
-        self.units.iter().map(Vec::len).sum::<usize>() + self.bellows.len()
+        self.units.iter().map(Vec::len).sum::<usize>() + self.bellows.len() + self.poles.len()
     }
 
     pub fn aligned(vehicle: &Vehicle) -> Option<Vec<Mesh>> {
@@ -1628,6 +1633,11 @@ impl VehicleModel {
                     .iter()
                     .zip(units.windows(2))
                     .map(|(link, pair)| link.at(pair[0], pair[1])),
+            )
+            .chain(
+                self.poles
+                    .iter()
+                    .filter_map(|pole| pole.ends(units).map(pole_mesh)),
             )
     }
 }
@@ -1748,7 +1758,9 @@ pub fn report(vehicle: &Vehicle) -> Option<Report> {
         r.touches_length &= any(&|p| (p[0] - front).abs() < e)
             && any(&|p| (p[0] - (front - unit.length)).abs() < e);
         r.touches_width &= any(&|p| (p[1].abs() - unit.width / 2.0).abs() < e);
-        r.touches_height &= any(&|p| p[2].abs() < e) && any(&|p| (p[2] - h).abs() < e);
+        // Una carga va sobre sus soportes: no llega al suelo.
+        r.touches_height &=
+            (unit.is_load() || any(&|p| p[2].abs() < e)) && any(&|p| (p[2] - h).abs() < e);
         for &(x, y) in paths
             .iter()
             .filter(|p| p.role == Role::Body)
@@ -1847,6 +1859,22 @@ pub fn report(vehicle: &Vehicle) -> Option<Report> {
     Some(r)
 }
 
+/// Una lanza telescópica entre sus dos extremos: la barra y, en la mitad del
+/// remolque, el tubo por el que corre.
+fn pole_mesh(ends: [(f64, f64); 2]) -> Mesh {
+    let mut builder = Builder::default();
+    for (half, part, z) in [
+        (POLE_HALF - 0.02, [0.0, 0.5], [0.90, 1.02]),
+        (POLE_HALF, [0.5, 1.0], [0.88, 1.04]),
+    ] {
+        let ring = Pole::bar(ends, half, part).map(|(x, y)| [x, y, z[0]]);
+        builder.prism(BLACK, &ring, [0.0, 0.0, z[1] - z[0]]);
+    }
+    let mut mesh = builder.meshes.pop().expect("una lanza tiene su malla");
+    finish(&mut mesh);
+    mesh
+}
+
 struct Bellows {
     front: f64,
     rear: f64,
@@ -1937,6 +1965,7 @@ fn build_unit(vehicle: &Vehicle, unit: &Unit, index: usize, plan: &PlanView) -> 
         h: unit.height.as_ref().unwrap().metres,
         front: index == 0,
         tail: index + 1 == vehicle.units.len(),
+        under_load: index > 0 && vehicle.units[index - 1].is_load(),
         wheels: paths
             .iter()
             .filter(|p| p.role == Role::Tyre)
@@ -2172,7 +2201,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 207);
+        assert_eq!(vehicles.len(), 256);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -2196,7 +2225,10 @@ mod tests {
                 if v.id.starts_with("ficha-") || v.id.starts_with("yutong-") {
                     assert_eq!(basis, HeightBasis::Published);
                 }
-                assert!(meshes.len() >= 4, "{} unidad {index}", v.id);
+                // Unos troncos no llevan ruedas ni pintura: su madera y sus
+                // soportes.
+                let fewest = if unit.is_load() { 2 } else { 4 };
+                assert!(meshes.len() >= fewest, "{} unidad {index}", v.id);
                 let mut low = f64::INFINITY;
                 let mut high = f64::NEG_INFINITY;
                 let plan_paths = plan.unit_paths(index);
@@ -2226,7 +2258,11 @@ mod tests {
                         high = high.max(z);
                     }
                 }
-                assert!(low.abs() < 1e-8, "{} zmin={low}", v.id);
+                if unit.is_load() {
+                    assert!(low > 1.0, "{} zmin={low}", v.id);
+                } else {
+                    assert!(low.abs() < 1e-8, "{} zmin={low}", v.id);
+                }
                 assert!((high - height.metres).abs() < 1e-8, "{} zmax={high}", v.id);
                 for &(x, y) in plan_paths
                     .iter()
@@ -2243,6 +2279,35 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// La lanza telescópica de un maderero va de su enganche, en la cola del
+    /// camión, al eje que guía, delante de su remolque: con el conjunto en
+    /// recta mide 3,99 m, y si el remolque queda desenganchado, no se dibuja.
+    #[test]
+    fn the_reach_of_a_logging_truck_spans_from_its_hitch_to_the_axle_it_guides() {
+        let truck = builtin()
+            .into_iter()
+            .find(|v| v.id == "ca-bc-camion-maderero")
+            .unwrap();
+        let model = VehicleModel::new(&truck).unwrap();
+        let poses = aligned_units(&truck);
+        let meshes: Vec<Mesh> = model.at(&poses).collect();
+        assert_eq!(meshes.len(), model.meshes_per_pose());
+        let xs = |m: &Mesh| -> (f64, f64) {
+            let x = m.vertices.iter().map(|p| p[0]);
+            (
+                x.clone().fold(f64::INFINITY, f64::min),
+                x.fold(f64::NEG_INFINITY, f64::max),
+            )
+        };
+        // Con el frente en x = 0, el camión mide 10,66 m, y el eje delantero
+        // de su remolque va a 14,65 m.
+        let (guided, hitch) = xs(meshes.last().unwrap());
+        assert!((hitch + 10.66).abs() < 1e-9, "{hitch}");
+        assert!((guided + 14.65).abs() < 1e-9, "{guided}");
+        let alone = model.at(&poses[..1]).count();
+        assert_eq!(alone, model.units[0].len());
     }
 
     #[test]
@@ -3346,7 +3411,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 27);
+        assert_eq!(checked, 32);
     }
 
     /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los

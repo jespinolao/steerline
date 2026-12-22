@@ -1,0 +1,78 @@
+# Tracto con semirremolque 16,50 m (Vejregler): el «Sættevogntog (SVT)»,
+# tracto de dos ejes y semirremolque de tres, vehículo tipo de las carreteras
+# y calles de Dinamarca, Vejregler, Grundlag for udformning af trafikarealer
+# (septiembre de 2023), p. 43.
+id = "dk-vr-semirremolque"
+name = "Tracto con semirremolque 16,50 m (Vejregler)"
+class = "Sættevogntog"
+# 38° = 0.663225115757 rad
+max_steer = 0.663225115757
+silueta = "semirremolque"
+
+[[units]]
+length = 5.700
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m", derived = "Se aplica también al tracto el alto del conjunto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.400
+rear_overhang = 0.700
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.600
+
+[units.steer_axle]
+position = 1.400
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.000
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 13.600
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.500
+rear_overhang = 3.200
+corner_chamfer = 0.0
+towed_from_hitch = 8.900
+
+[units.rear_axle]
+position = 10.400
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 43, «Sættevogntog» (SVT): planta acotada: 1,4, 3,6, 8,3 y 3,2 m, con el pivote 0,6 m delante del eje trasero del tracto, 16,5 m de largo y 2,55 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,40 + 3,60 + 8,30 + 3,20 = 16,50 m. Los tres ejes del semirremolque, a 1,07 m uno de otro en la vista lateral, se tratan con uno equivalente en el del centro, donde los acota la planta: 8,30 + 0,60 = 8,90 m del pivote a él. La planta no acota la cola del tracto, que se lee en la vista lateral, con el largo total como escala, a 5,70 m del frente, ni el frente del semirremolque, que se lee en la lámina de sus curvas de giro (abajo)"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Kørekurver 1:200, Køremåde B (12-7-2013)"
+locator = "lámina «Arealbehov for sættevogntog»: planta del conjunto en reposo, a escala 1:200, con el pivote dibujado, y sus curvas"
+variant = "Standard"
+fields = ["unit2.front_overhang", "unit2.length"]
+derived = "La planta de la lámina, con la que traza sus curvas, pone el frente del semirremolque 1,50 m delante del pivote, leídos con el largo total como escala: 1,50 + 8,90 + 3,20 = 13,60 m de semirremolque. La vista lateral lo dibuja a 1,20 m: se toma el mayor (lado seguro). Con él, y con la rueda delantera exterior por la traza de la lámina, el modelo barre a la salida de un giro de 100 gon lo que ella dibuja, a 5 cm o menos (prueba crates/steerline_engine/tests/vejregler.rs)"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 43, «Sættevogntog» (SVT): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Sættevogntog (SVT)»: 43 gon, 38 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 43 gon son 38,7°, y su columna en grados dice 38. Se toma el menor de los dos (lado seguro), 38°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 6,90 m del centro, y la esquina delantera exterior de la carrocería, a 7,72 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 7,59 m, leídos en su dibujo vectorial. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 43, «Sættevogntog» (SVT): la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

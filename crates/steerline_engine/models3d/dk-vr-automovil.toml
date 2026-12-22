@@ -1,0 +1,12 @@
+# Automóvil 4,80 m (Vejregler): ficha de forma del modelo 3D. Vehículo tipo
+# de las reglas de carreteras danesas, que cubre el automóvil y el furgón
+# pequeño: la forma del SUV de techo alto Toyota Land Cruiser de la
+# biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["dk-vr-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [198, 210, 190]
+paint_note = "color de catálogo: verde salvia claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

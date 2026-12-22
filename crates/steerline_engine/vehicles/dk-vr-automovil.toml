@@ -1,0 +1,56 @@
+# Automóvil 4,80 m (Vejregler): el «Person- og varebil (PV)», automóvil o
+# furgoneta pequeña, vehículo tipo de las carreteras y calles de Dinamarca,
+# Vejregler, Grundlag for udformning af trafikarealer (septiembre de 2023), p.
+# 38.
+id = "dk-vr-automovil"
+name = "Automóvil 4,80 m (Vejregler)"
+class = "Person- og varebil"
+# 36° = 0.628318530717 rad
+max_steer = 0.628318530717
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.850
+height = { metres = 1.9, basis = "reference", document = "Renault Danmark · Prisliste, Renault Kangoo E-tech electric (2026)", locator = "p. 6, «Dimensioner (i mm)»: «Højde på hængslede døre (mm) 1 893»; sus dibujos acotan 1 864 mm de alto en la versión L1 y 1 854 en la L2", derived = "El manual no da el alto de este vehículo, que cubre el automóvil y el furgón pequeño. Se toma el del furgón pequeño más alto de los comunes de ese tamaño que se venden en Dinamarca, entre las hojas que se pudieron leer, y, de los altos que da la suya, el mayor, el de sus puertas batientes: 1,893 m, redondeado hacia arriba al centímetro (lado seguro). Le sigue el Toyota Proace City largo, de 1,880 m" }
+front_overhang = 0.950
+rear_overhang = 1.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.950
+track = 1.550
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.700
+track = 1.550
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Person- og varebil» (PV): planta acotada: 0,95, 2,75 y 1,1 m, 4,8 m de largo y 1,85 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,95 + 2,75 + 1,10 = 4,80 m"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Person- og varebil» (PV): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,85 − 0,30 = 1,550 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Person- og varebil (PV)»: 40 gon, 36 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 40 gon son 36,0°, y su columna en grados dice 36. Se toma el menor de los dos (lado seguro), 36°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 5,45 m del centro, y la esquina delantera exterior de la carrocería, a 5,99 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 5,96 m, leídos en su dibujo vectorial"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Person- og varebil» (PV): la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

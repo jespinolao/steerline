@@ -1,0 +1,12 @@
+# Automóvil grande 5,49 m (TPDM): ficha de forma del modelo 3D. Vehículo de
+# diseño de Hong Kong (TPDM, 2026), de 1,50 m de alto: la forma del sedán de
+# cuatro puertas de 4,68 m de REDEVU, a las medidas de su archivo. Solo
+# cambia el color.
+base = "redevu-auto-468"
+vehicles = ["hk-tpdm-automovil-grande"]
+style = "sedan"
+doors = 4
+
+[colors]
+paint = [208, 194, 206]
+paint_note = "color de catálogo: malva claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

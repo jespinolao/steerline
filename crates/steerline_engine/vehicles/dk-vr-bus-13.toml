@@ -1,0 +1,56 @@
+# Bus de tres ejes 13,70 m (Vejregler): el «BUS 13,7», bus urbano y regional
+# con el tercer eje autodireccional, vehículo tipo de las carreteras y calles
+# de Dinamarca, Vejregler, Grundlag for udformning af trafikarealer
+# (septiembre de 2023), p. 39.
+id = "dk-vr-bus-13"
+name = "Bus de tres ejes 13,70 m (Vejregler)"
+class = "Bus med længden 13,7 m"
+# 41° = 0.715584993317 rad
+max_steer = 0.715584993317
+silueta = "bus"
+
+[[units]]
+length = 13.700
+width = 2.550
+height = { metres = 3.65, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "El manual da tres rangos, con la trampilla del techo cerrada, con ella abierta y con banderas. Se toma el mayor alto de los tres (lado seguro): 3,65 m" }
+front_overhang = 2.610
+rear_overhang = 4.640
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.610
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.060
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 39, «Bus med længden 13,7 m» (BUS 13,7): planta acotada: 2,61, 6,45, 1,49 y 3,15 m, 13,7 m de largo y 2,55 m de ancho; apartado 6.2, p. 49: «For 13,7 m busser og for 15 m bussen er der regnet med, at de har medløbsaksel på bageste aksel»; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,61 + 6,45 + 1,49 + 3,15 = 13,70 m. El tercer eje es autodireccional («medløbsaksel»): en las curvas del manual el bus gira sobre el segundo, y ahí va el eje del modelo. Voladizo trasero desde él: 1,49 + 3,15 = 4,64 m. La vista lateral, la planta y el modelo 3D dibujan los tres ejes donde los acota la planta"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 39, «Bus med længden 13,7 m» (BUS 13,7): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes que calcula el modelo. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Bus med længden 13,7 m (BUS 13,7)»: 46 gon, 41 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 46 gon son 41,4°, y su columna en grados dice 41. Se toma el menor de los dos (lado seguro), 41°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 10,83 m del centro, y la esquina delantera exterior de la carrocería, a 12,56 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 12,45 m, leídos en su dibujo vectorial. El ángulo viene de estudios daneses recientes, según el mismo apartado"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 39, «Bus med længden 13,7 m» (BUS 13,7): la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

@@ -1,0 +1,12 @@
+# Automóvil P 5,79 m (AASHTO): ficha de forma del modelo 3D. Vehículo de
+# diseño de AASHTO, con la planta del automóvil 5,79 m de REDEVU: la forma
+# de esa ficha, una Chevrolet Suburban, a las medidas de su archivo. Solo
+# cambia el color.
+base = "redevu-auto-579"
+vehicles = ["aashto-p"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [196, 208, 184]
+paint_note = "color de catálogo: verde oliva claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

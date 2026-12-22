@@ -31,6 +31,8 @@ const CARGO_FLOOR: f64 = 1.35;
 const RAIL_BOTTOM: f64 = CARGO_FLOOR - 0.25;
 /// Alto del semirremolque.
 const TRAILER_HEIGHT: f64 = 4.0;
+/// Los soportes de una carga (`Unit::is_load`), donde ella empieza.
+const LOAD_FLOOR: f64 = 1.85;
 /// Radio de las ruedas de un vehículo pesado.
 const HEAVY_WHEEL_RADIUS: f64 = 0.5;
 /// Radio de las ruedas de un auto.
@@ -213,7 +215,10 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
     const AU_TRIDEM: &[f64] = &[-1.30, 0.0, 1.30];
     match (id, index) {
         ("dg2018-t3s3", 1) => &[-1.22, 0.0, 1.22],
-        ("dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12", 0) => TANDEM,
+        (
+            "dg2018-t3s3" | "redevu-bus-clase-b" | "dg2018-b3-1" | "aashto-su-12" | "aashto-bus-14",
+            0,
+        ) => TANDEM,
         // DG-2018: los dos ejes traseros del B4-1, a 1,66 m (Figura 202.19,
         // p. 50), y los tándem del T3S2S2, a 1,50 m (Figura 202.43, p. 78),
         // medidos a escala; el T3S2S1S2, que el manual no dibuja, lleva los
@@ -222,6 +227,14 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("dg2018-t3s2s2", 0..=2) | ("dg2018-t3s2s1s2", 0 | 1 | 3) => &[-0.75, 0.75],
         ("redevu-tracto-semirremolque" | "aashto-wb-19" | "aashto-wb-20", 0 | 1) => TANDEM,
         ("aashto-wb-12", 1) => TANDEM,
+        // Los dobles de AASHTO, del Manual de Carreteras del Paraguay
+        // (Figuras 3.1_126 y 3.1_127): el tándem de sus tractos, a 1,28 m; el
+        // del primer semirremolque del WB-28D, que la figura dibuja sin acotar,
+        // a 1,40 m, y los de los semirremolques y del antetren del WB-33D, a
+        // 1,22 m.
+        ("aashto-wb-28d" | "aashto-wb-33d", 0) => &[-0.64, 0.64],
+        ("aashto-wb-28d", 1) => &[-0.70, 0.70],
+        ("aashto-wb-33d", 1..=3) => TANDEM,
         // El tándem del remolque casa rodante del P/T de AASHTO: sus ejes a
         // 0,76 m, medidos a escala en la Figura 2-30 (p. 2-83).
         ("aashto-p-t", 1) => &[-0.38, 0.38],
@@ -344,6 +357,43 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         // 1.5.5): el segundo eje de cada tándem va 0,6 m detrás de su centro,
         // la cota Ly de sus láminas.
         ("tw-motc-semirremolque-wb12", 1) | ("tw-motc-semirremolque-wb15", 0 | 1) => &[-0.60, 0.60],
+        // Vehículos tipo daneses (Vejregler, 2023, pp. 38 a 44), con los ejes
+        // donde los acotan o los dibujan sus láminas. Los buses de 13,7 y 15 m
+        // giran sobre el motriz, y el tercero, autodireccional, va detrás; los
+        // del «link» del tren modular van a 1,82 m, y los del trío de su
+        // segundo semirremolque, a 1,31 m.
+        ("dk-vr-bus-13", 0) => &[0.0, 1.49],
+        ("dk-vr-bus-15", 0) => &[0.0, 1.60],
+        ("dk-vr-camion-recolector", 0) => &[-0.675, 0.675],
+        ("dk-vr-camion" | "dk-vr-transporte-especial", 0) => &[-0.615, 0.615],
+        ("dk-vr-camion-remolque", 0) => &[-0.63, 0.63],
+        ("dk-vr-semirremolque", 1) => &[-1.07, 0.0, 1.07],
+        ("dk-vr-tren-modular", 0) => &[-0.69, 0.69],
+        ("dk-vr-tren-modular", 1) => &[-0.91, 0.91],
+        ("dk-vr-tren-modular", 2) => &[-1.31, 0.0, 1.31],
+        ("dk-vr-transporte-especial", 1) => &[-1.20, 0.0, 1.20],
+        // Vehículos de diseño de Columbia Británica (2019, Figures 720.A a
+        // 720.G): el suplemento da un eje por grupo, en su centro, y el del
+        // semirremolque del WB-24, a 0,7 m del último (p. 720-3). Los demás
+        // tándems se suponen a 1,22 m.
+        ("ca-bc-semirremolque-wb24", 1) => &[-0.70, 0.70],
+        ("ca-bc-semirremolque-wb15", 0 | 1)
+        | ("ca-bc-semirremolque-wb24", 0)
+        | ("ca-bc-doble-rmd31" | "ca-bc-doble-rmd32", 0 | 1)
+        | ("ca-bc-doble-tpd41", 0..=3)
+        | ("ca-bc-camion-maderero", 0 | 2)
+        | ("ca-bc-tracto-maderero", 0 | 1 | 3) => TANDEM,
+        // Vehículos de Hong Kong (TPDM, vol. 2, 2026): los ejes traseros del
+        // carro de bomberos, a 1,355 m (Diagram 2.2.3.4), y los dos del
+        // semirremolque, que dibuja el Diagram 2.2.3.6, supuestos a 1,22 m.
+        ("hk-tpdm-bomberos", 0) => &[-0.678, 0.677],
+        ("hk-tpdm-contenedor", 1) => TANDEM,
+        // Vehículos de diseño de Kenia (RDM 1.3, 2025): los del semirremolque
+        // DV5, a 1,2 m (Figure 3.7); los demás, que el manual no dibuja,
+        // supuestos a 1,22 m.
+        ("ke-rdm-semirremolque-15", 1) => &[-0.60, 0.60],
+        ("ke-rdm-semirremolque-18" | "ke-rdm-semirremolque-22", 0 | 1)
+        | ("ke-rdm-camion-remolque" | "ke-rdm-interlink", 0..=2) => TANDEM,
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -377,8 +427,10 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolques, todos de dos ejes; de las WR-D polacas, los ejes delanteros
 /// direccionales, con su lanza, del remolque del camión y de los dos del
 /// tractor agrícola; de la N100 noruega, el bogie delantero, con su lanza, del
-/// remolque del camión, de dos ejes; y del doble semirremolque WB18 de
-/// Taiwán, el suyo, de uno.
+/// remolque del camión, de dos ejes; del doble semirremolque WB18 de Taiwán,
+/// el suyo, de uno; los de los otros dobles de AASHTO y de los tres de
+/// Columbia Británica, y los ejes delanteros direccionales del remolque del
+/// camión de las Vejregler danesas y del de Kenia.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
     matches!(
         (id, index),
@@ -387,7 +439,12 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
                 | "mx-sct-de-2545"
                 | "mx-sct-de-2970"
                 | "dg2018-t3s2s1s2"
-                | "tw-motc-doble-semirremolque-wb18",
+                | "tw-motc-doble-semirremolque-wb18"
+                | "aashto-wb-28d"
+                | "aashto-wb-33d"
+                | "ca-bc-doble-rmd31"
+                | "ca-bc-doble-rmd32"
+                | "ca-bc-doble-tpd41",
             2
         ) | ("au-austroads-tren-tipo-1", 2)
             | ("dg2018-c2r1", 1)
@@ -400,6 +457,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("pl-wrd31-camion-remolque", 1)
             | ("pl-wrd31-tractor-agricola", 1 | 3)
             | ("no-n100-camion-remolque", 1)
+            | ("dk-vr-camion-remolque" | "ke-rdm-camion-remolque", 1)
     )
 }
 
@@ -454,7 +512,7 @@ type KeptViews = Mutex<Vec<(Vehicle, Option<SideView>)>>;
 static PROJECTED: KeptViews = Mutex::new(Vec::new());
 /// Vistas generadas que se guardan; al pasar de este número se olvida la
 /// más antigua.
-const KEPT_VIEWS: usize = 256;
+const KEPT_VIEWS: usize = 384;
 
 /// Genera una vista lateral de frente a cola con las cotas longitudinales del
 /// vehículo: la de su modelo 3D (la misma malla que se ve en 3D; una copia
@@ -612,7 +670,9 @@ fn drawn_view(vehicle: &Vehicle) -> SideView {
         let base_id = vehicle.catalogue_id();
         for (i, p) in placed.iter().enumerate() {
             draw_unit(&mut pen, base_id, kind, &placed, i);
-            if i > 0 && !is_converter_dolly(base_id, i) {
+            if i > 0 && placed[i - 1].unit.is_load() {
+                reach(&mut pen, &placed[i - 2], &placed[i - 1], p);
+            } else if i > 0 && !p.unit.is_load() && !is_converter_dolly(base_id, i) {
                 draw_coupling(&mut pen, kind, &placed[i - 1], p);
             }
             for x in p.drawing_axles() {
@@ -712,8 +772,12 @@ impl Placed<'_> {
     }
 
     /// Centros de rueda dibujados. Los grupos se abren alrededor de su eje
-    /// equivalente sin cambiar el largo del vehículo ni su simulación.
+    /// equivalente sin cambiar el largo del vehículo ni su simulación. Una
+    /// carga sobre soportes no lleva ruedas.
     pub fn drawing_axles(&self) -> Vec<f64> {
+        if self.unit.is_load() {
+            return Vec::new();
+        }
         // Cada rueda del grupo, a 0,5 m o más de los extremos de la unidad,
         // con 1 nm de holgura: el último eje del primer semirremolque del BTL
         // del DNIT queda justo a 0,5 m de su cola, y la suma lo pasaría.
@@ -751,6 +815,17 @@ fn draw_unit(pen: &mut Pen, id: &str, kind: Silhouette, placed: &[Placed], index
     let last = index + 1 == placed.len();
     if is_converter_dolly(id, index) {
         return converter_dolly(pen, p, &placed[index - 1]);
+    }
+    // Una carga sobre dos soportes, y el bastidor del remolque que la lleva,
+    // con el suyo.
+    let (x0, x1) = p.ends();
+    if p.unit.is_load() {
+        return pen.rounded_rect(x0, LOAD_FLOOR, x1, TRAILER_HEIGHT, 0.06);
+    }
+    if index > 0 && placed[index - 1].unit.is_load() {
+        let (rail, bunk) = (CARGO_FLOOR - 0.1, x0 + p.unit.front_overhang);
+        pen.rounded_rect(x0, 1.0, x1, rail, 0.0);
+        return pen.rounded_rect(bunk - 0.1, rail, bunk + 0.1, LOAD_FLOOR, 0.0);
     }
     match kind {
         Silhouette::Auto if index == 0 => auto(pen, p),
@@ -1286,6 +1361,11 @@ fn tractor(pen: &mut Pen, p: &Placed, next: Option<&Placed>) {
         pen.rounded_rect(from, low, w - 0.62, high, 0.0);
         from = from.max(w + 0.62);
     }
+    if from >= x1 {
+        // El guardabarros de la última rueda llega a la cola o a pocos
+        // centímetros de ella, que los cierra una placa.
+        from = drive.last().map_or(from, |w| w + HEAVY_WHEEL_RADIUS + 0.07);
+    }
     if from < x1 {
         pen.poly(&[(from, low), (x1, low), (x1, high), (from, high)], true);
     }
@@ -1411,6 +1491,18 @@ fn converter_dolly(pen: &mut Pen, p: &Placed, prev: &Placed) {
     );
 }
 
+/// La lanza telescópica bajo una carga, de su enganche, detrás de la unidad
+/// `towing`, al eje que guía en el remolque `trailer`.
+fn reach(pen: &mut Pen, towing: &Placed, load: &Placed, trailer: &Placed) {
+    let Some(RearSteering::Reach { hitch }) = load.unit.rear_steering else {
+        return;
+    };
+    let axle = trailer.unit.steer_axle.as_ref();
+    let guided = axle.unwrap_or(&trailer.unit.rear_axle).position;
+    let from = towing.hitch.unwrap_or(load.front) + hitch;
+    pen.rounded_rect(from, 0.90, trailer.front + guided, 1.0, 0.0);
+}
+
 /// Lo que une una unidad con la anterior: el fuelle de un bus, nada en un
 /// semirremolque (la quinta rueda va con el tracto) o una lanza en los demás.
 fn draw_coupling(pen: &mut Pen, kind: Silhouette, prev: &Placed, next: &Placed) {
@@ -1500,6 +1592,45 @@ mod tests {
         }
     }
 
+    /// Un vehículo propio hecho de un camión maderero, con sus alturas o sin
+    /// ellas: los troncos van sobre sus soportes, sin patas ni chasis debajo.
+    #[test]
+    fn a_custom_logging_truck_carries_its_load_on_the_bunks() {
+        for id in ["ca-bc-camion-maderero", "ca-bc-tracto-maderero"] {
+            let base = builtin().into_iter().find(|v| v.id == id).unwrap();
+            for with_heights in [true, false] {
+                let mut own = base.clone();
+                own.id = format!("propio-{id}");
+                if !with_heights {
+                    for unit in &mut own.units {
+                        unit.height = None;
+                    }
+                }
+                let placed = layout(&own);
+                let load = placed.iter().position(|p| p.unit.is_load()).unwrap();
+                let rear = placed[load].front + placed[load].unit.length;
+                // Entre la cola de la unidad que tira y el remolque, bajo los
+                // troncos, solo la lanza: nada baja de su altura.
+                let tail = placed[load - 1].front + placed[load - 1].unit.length;
+                let gap = (tail + 0.05, placed[load + 1].front - 0.05);
+                assert!(gap.1 > gap.0 + 1.0, "{id}: {gap:?}");
+                let view = side_view(&own);
+                let mut top = 0.0_f64;
+                for stroke in &view.strokes {
+                    let Stroke::Path { vertices, .. } = stroke else {
+                        continue;
+                    };
+                    for v in vertices.iter().filter(|v| v.0 > gap.0 && v.0 < gap.1) {
+                        assert!(v.1 > 0.5, "{id} ({with_heights}): {v:?}");
+                    }
+                    let near = vertices.iter().filter(|v| (v.0 - rear).abs() < 0.05);
+                    top = near.map(|v| v.1).fold(top, f64::max);
+                }
+                assert!(top > 3.8, "{id} ({with_heights}): {top}");
+            }
+        }
+    }
+
     /// Los centros de los neumáticos de `view`: los círculos apoyados en el
     /// suelo, de adelante hacia atrás.
     fn tyres(view: &SideView) -> Vec<f64> {
@@ -1521,7 +1652,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 207);
+        assert_eq!(vehicles.len(), 256);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

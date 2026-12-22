@@ -1,0 +1,71 @@
+# Tracto con semirremolque portacontenedor 16,00 m (TPDM): tracto con un
+# semirremolque de 12,20 m para un contenedor de 40 pies, vehículo de diseño
+# de Hong Kong, Transport Planning and Design Manual (TPDM), volumen 2 (agosto
+# de 2026), Diagram 2.2.3.5.
+id = "hk-tpdm-contenedor"
+name = "Tracto con semirremolque portacontenedor 16,00 m (TPDM)"
+class = "Articulated container vehicle"
+# atan(3.575 / (sqrt(12.20² - 4.495²) - 1.220)) = 19.453°
+max_steer = 0.339523
+silueta = "semirremolque"
+
+[[units]]
+length = 5.170
+width = 2.440
+height = { metres = 4.6, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Articulated Container Vehicles», columna «Height (m)»: 4,6", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.920
+rear_overhang = 0.675
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.345
+
+[units.steer_axle]
+position = 0.920
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.495
+track = 2.140
+tyre_width = 0.30
+
+[[units]]
+length = 12.200
+width = 2.440
+height = { metres = 4.6, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Articulated Container Vehicles», columna «Height (m)»: 4,6" }
+front_overhang = 0.350
+rear_overhang = 2.450
+corner_chamfer = 0.0
+towed_from_hitch = 9.400
+
+[units.rear_axle]
+position = 9.750
+track = 2.140
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.5 «Container Turning Circles»: planta del vehículo; «16000», «12200» y «2440» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "El diagrama solo acota el largo total, el del semirremolque y el ancho. Lo demás se lee en la planta, a ±0,02 m, en su dibujo vectorial, con el largo total como escala: ejes del tracto a 0,92 y 4,495 m del frente, y su cola, a 5,17 m; pivote, a 4,15 m, 0,345 m delante del eje trasero; frente del semirremolque, a 16,00 − 12,20 = 3,80 m, 0,35 m delante del pivote; su eje, a 13,55 m, a 9,40 m del pivote y a 2,45 m de la cola. Batalla del tracto: 4,495 − 0,92 = 3,575 m"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.5 «Container Turning Circles»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,44 − 0,30 = 2,140 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.5 «Container Turning Circles»: «minimum kerb to kerb clearance», «DIA. 23300» y «R 11650»; «minimum wall to wall clearance», «DIA. 25600», con 600 mm de holgura; «path of trailer right rear wheel», «DIA. 7600»; «R 3000», el interior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El diagrama rotula 600 mm de holgura del círculo exterior a la esquina delantera, que gira entonces a 12,80 − 0,60 = 12,20 m; el intermedio lo recorre la rueda delantera exterior. Leído en la esquina, el giro pide un ángulo algo menor, y manda: δ = atan(L / (√(Re² − (L + a)²) − w / 2)), con L = 3,575 m, a = 0,92 m, w = 2,44 m y Re = 12,20 m: atan(3,575 / (√(12,20² − 4,495²) − 1,22)) = 19,453°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La rueda, en el costado de la carrocería, pasa a 11,892 m, por fuera de los 11,65 m del intermedio. En el dibujo, a escala, la esquina gira a 12,19 m y la rueda a 11,84 m. En el giro de 180°, la rueda trasera interior del semirremolque pasa a 4,1 m del centro, unos 0,3 m por fuera de los 3,80 m de la trayectoria que traza el diagrama (prueba crates/steerline_engine/tests/tpdm.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.5 «Container Turning Circles»: la planta dibuja el tracto y el semirremolque como rectángulos de esquinas vivas, con el pivote y los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

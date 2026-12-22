@@ -1,0 +1,55 @@
+# Automóvil 4,57 m (TPDM): el automóvil de los estándares mínimos de giro,
+# vehículo de diseño de Hong Kong, Transport Planning and Design Manual
+# (TPDM), volumen 2 (agosto de 2026), Diagram 2.2.3.1.
+id = "hk-tpdm-automovil"
+name = "Automóvil 4,57 m (TPDM)"
+class = "Private car"
+# atan(2.740 / (sqrt(6.40² - 2.740²) - 0.875)) = 29.169°
+max_steer = 0.509102
+silueta = "auto"
+
+[[units]]
+length = 4.570
+width = 1.750
+height = { metres = 1.5, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Car», columna «Height (m)»: 1,5" }
+front_overhang = 0.760
+rear_overhang = 1.070
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.760
+track = 1.450
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.500
+track = 1.450
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.1 «Recommended Minimum Standards of Turning Circle for Private Cars»: planta del vehículo; «760», «2740», «1070», «4570» y «1750»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,76 + 2,74 + 1,07 = 4,57 m"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.1 «Recommended Minimum Standards of Turning Circle for Private Cars»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,75 − 0,30 = 1,450 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.1 «Recommended Minimum Standards of Turning Circle for Private Cars»: «minimum kerb to kerb clearance», «DIA. 12800»; «minimum wall to wall clearance», «DIA. 14700»; «INSIDE RAD. 3600»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo intermedio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 2,74 m, w = 1,75 m y R = 6,40 m: atan(2,74 / (√(6,40² − 2,74²) − 0,875)) = 29,169°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Los otros dos círculos del diagrama son espacios libres, con holgura: la esquina delantera exterior pasa a 6,76 m, dentro de los 7,35 m del exterior, y el costado interior, a 4,03 m, fuera de los 3,60 m del interior, que el diagrama deja a 380 mm (prueba crates/steerline_engine/tests/tpdm.rs)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.1 «Recommended Minimum Standards of Turning Circle for Private Cars»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

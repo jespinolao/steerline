@@ -1304,6 +1304,15 @@ mod tests {
             (Standard::PlWrd24, "Fricción: según la tabla WR-D-24-2"),
             (Standard::NoV120, "Fricción: según la tabla N-V120"),
             (Standard::TwMotc2026, "Fricción: según la tabla MOTC 2026"),
+            (
+                Standard::DkVejregler2023,
+                "Fricción: según la tabla Vejregler 2023",
+            ),
+            (
+                Standard::CaBcMoti2019,
+                "Fricción: según la tabla BC MoTI 2019",
+            ),
+            (Standard::KeRdm2025, "Fricción: según la tabla RDM 1.3"),
         ] {
             let settings = SpeedSettings {
                 standard,

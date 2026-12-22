@@ -1,0 +1,13 @@
+# Bus de dos pisos 11,45 m (TPDM): ficha de forma del modelo 3D. Vehículo de
+# diseño de Hong Kong (TPDM, 2026), de 4,60 m de alto: la forma del
+# Alexander Dennis Enviro400 de la biblioteca, de dos pisos y con las
+# puertas a la izquierda, a las medidas de su archivo. Cambian los colores.
+base = "ficha-bus-alexander-dennis-enviro400-115"
+vehicles = ["hk-tpdm-bus-metro"]
+style = "bus urbano de dos pisos"
+doors = 1
+
+[colors]
+paint = [232, 204, 130]
+paint_note = "color de catálogo: amarillo suave con franja clara (vehículo de diseño, sin catálogo), en tonos suaves"
+livery = [238, 236, 228]

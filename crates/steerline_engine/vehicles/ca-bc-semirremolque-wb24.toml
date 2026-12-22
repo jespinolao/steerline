@@ -1,0 +1,72 @@
+# Tracto con semirremolque WB-24 34,70 m (BC MoTI): el «WB-24», tracto con un
+# semirremolque de equipo fijo, el más largo que circula con permiso por casi
+# toda la provincia, vehículo de diseño de las carreteras de Columbia
+# Británica (Canadá), BC Supplement to TAC Geometric Design Guide (abril de
+# 2019), Figure 720.D.
+id = "ca-bc-semirremolque-wb24"
+name = "Tracto con semirremolque WB-24 34,70 m (BC MoTI)"
+class = "WB-24 (W24)"
+# asin(6.60 / 13.00) = 30.510°
+max_steer = 0.532504
+silueta = "semirremolque"
+
+[[units]]
+length = 9.600
+width = 2.600
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "El suplemento no da alturas. Se toma el alto del tracto de cabina alta de su marca, que se vende en Canadá, el mayor de su manual: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 1.000
+rear_overhang = 2.000
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.000
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.600
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 27.600
+width = 2.600
+height = { metres = 4.15, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 6, p. 6-4, «Power Unit and Lowbed Semi-Trailer Combinations», tabla de medidas: «OAH 4.15 m»", derived = "El suplemento no da alturas, y no se halló una hoja de fabricante con el alto de un semirremolque de equipo fijo de este largo. Se toma el que da el manual de permisos de la provincia a los tractos con semirremolque de cama baja, sin carga. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7). Con permiso, el equipo fijo puede ser más alto" }
+front_overhang = 0.500
+rear_overhang = 9.500
+corner_chamfer = 0.0
+towed_from_hitch = 17.600
+
+[units.rear_axle]
+position = 18.100
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.D «W24 … Design Vehicle Schematic», p. 720-6: tracto: batalla 6,60, voladizos 1,00 y 2,00 m y pivote sobre el eje trasero; semirremolque: 17,60 m del pivote a su eje y voladizos 0,50 y 9,50 m; ancho 2,60 m; «Overall Length 34.7 m»; p. 720-2: «representative of the maximum allowable wheelbase and rear overhang for path tracking analysis»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Tracto: 1,00 + 6,60 + 2,00 = 9,60 m. Semirremolque: 0,50 + 17,60 + 9,50 = 27,60 m. Largo total: 1,00 + 6,60 + 17,60 + 9,50 = 34,70 m, el impreso. Los ejes de cada grupo se tratan con uno equivalente en su centro, como los da la figura"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.D «W24 … Design Vehicle Schematic», p. 720-6: da el ancho de cada unidad, 2,60 m, y dibuja un solo eje por grupo, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el suplemento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Table 720.C «Turning Radii of Over-length Vehicles», p. 720-3, W24: giro de 90°, 13,0 m en el centro del eje y 14,1 m en la rueda delantera exterior; de 180°, 16,8 y 18,0 m; «These radii correspond to the vehicle beginning a turn from a stationary position and negotiating the turn at speeds up to 15 km/h»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La tabla da dos veces el mismo giro: el radio del centro del eje delantero, 13,00 m, y el de la rueda delantera exterior, 14,10 m. El primero pide un ángulo algo menor, y manda: δ = asin(L / R), con L = 6,60 m: asin(6,60 / 13,00) = 30,510°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El borde exterior de la rueda delantera exterior, en el costado de la carrocería, gira entonces a 14,14 m. La tabla da dos radios, uno para girar 90° y otro para 180°, en que el conjunto necesita abrirse más para que su último eje interior no se acerque a menos de unos 3 m del centro: manda el del giro de 90°, que es el tope de sus ruedas, y el de 180° se hace con 16,80 m en el centro del eje. Ese radio es el de un giro corto: el conjunto no puede sostenerlo en uno más largo. El suplemento no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.D «W24 … Design Vehicle Schematic», p. 720-6: el esquema es una vista lateral, y la planta se da solo por sus largos y su ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -2,7 +2,7 @@
 //! their dimensions and heights, the axles of their side view and the king
 //! pin of their semi-trailer. Shared by kozorei.rs, gujo.rs, jtg_d20.rs,
 //! sct.rs, dnit.rs, austroads.rs, rts18.rs, vgu.rs, vayla.rs, wrd31.rs,
-//! n100.rs and motc.rs.
+//! n100.rs, motc.rs, vejregler.rs, tpdm.rs, rdm13.rs and bc_supplement.rs.
 
 use steerline_engine::side_view::{side_view, straight_length, Stroke};
 
@@ -78,9 +78,10 @@ pub fn assert_side_view_axles(designs: &[Design]) {
 }
 
 /// The outer face of every wheel stands `inside` metres inside the side of
-/// its unit: 0,0 where the figures draw it at the side.
+/// its unit: 0,0 where the figures draw it at the side. The logs of a logging
+/// truck have no wheels: they rest on the trailer that follows them.
 pub fn assert_wheels_at_the_sides(d: &Design, inside: f64) {
-    for u in &vehicle(d.id).units {
+    for u in vehicle(d.id).units.iter().filter(|u| !u.is_load()) {
         for axle in u.steer_axle.iter().chain([&u.rear_axle]) {
             let gap = (u.width - axle.track - axle.tyre_width) / 2.0;
             assert!((gap - inside).abs() < MM, "{}: {gap:.3} m", d.id);

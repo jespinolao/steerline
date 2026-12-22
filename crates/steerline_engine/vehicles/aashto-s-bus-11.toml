@@ -1,0 +1,55 @@
+# Bus escolar S-BUS-11 10,91 m (AASHTO), el convencional, con capó: vehículo
+# de diseño S-BUS-11 de AASHTO, según el Manual de Carreteras del Paraguay
+# (MOPC, revisión 2019), que reproduce los de la edición de 2011.
+id = "aashto-s-bus-11"
+name = "Bus escolar S-BUS-11 10,91 m (AASHTO)"
+class = "bus escolar"
+# atan(6.49 / (sqrt(11.75² - 6.49²) - 1.3635)) = 37.587°
+max_steer = 0.656009
+silueta = "camion"
+
+[[units]]
+length = 10.910
+width = 2.440
+height = { metres = 3.2, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila S-BUS 11, columna «Altura»: 3,20 m" }
+front_overhang = 0.760
+rear_overhang = 3.660
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.760
+track = 2.427
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.250
+track = 2.174
+tyre_width = 0.30
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila S-BUS-11: ancho 2,44, largo 10,91, voladizos 0,79 y 3,66 y WB1 6,49 m; Figura 3.1_117 «Trayectoria mínima de giro para el vehículo de diseño (S-BUS-11 (S-BUS-36)) (Bus escolar convencional)», p. 410, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,76 + 6,49 + 3,66 = 10,91 m. La tabla y la lámina imprimen 0,79 m delante, pero 2,5 pies, que son 0,76 m: se toman los pies, que cierran también el largo en pies, 2,5 + 21,3 + 12,0 = 35,8"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_117 «Trayectoria mínima de giro para el vehículo de diseño (S-BUS-11 (S-BUS-36)) (Bus escolar convencional)», p. 410: radio mínimo de giro 11,75 m y CTR, el de la línea central del eje delantero, 10,64 m; el manual no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en los demás de AASHTO de la biblioteca: el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m. La rueda delantera es la excepción: el radio mínimo, R = 11,75 m, se mide en la rueda delantera exterior, y el CTR = 10,64 m, en el centro del eje; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,364 m del centro del eje (L = 6,49 m), 0,144 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en el CTR a la vez: vía delantera = 2 × 1,3635 − 0,30 = 2,427 m. Las ruedas traseras van además 17 mm por fuera del costado (vía 2,174 m), para que su traza interior en el giro de 180° pase por el radio interior de la lámina, 7,25 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_117 «Trayectoria mínima de giro para el vehículo de diseño (S-BUS-11 (S-BUS-36)) (Bus escolar convencional)», p. 410: radio mínimo de giro 11,75 m, CTR 10,64 m, 12,06 m max. y 7,25 m min.; ángulo máximo 37,6°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de giro R, que mide la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 11,75 m, L = 6,49 m y d = 1,3635 m (ver la fuente de las vías), que da 37,587°, el 37,6° de la lámina, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 10,64 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_117 «Trayectoria mínima de giro para el vehículo de diseño (S-BUS-11 (S-BUS-36)) (Bus escolar convencional)», p. 410: dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

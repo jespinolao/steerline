@@ -1,0 +1,101 @@
+# Doble Turnpike TPD41 40,97 m (BC MoTI): el «TPD41», tracto con dos
+# semirremolques largos y un antetren entre ellos, vehículo de diseño de las
+# carreteras de Columbia Británica (Canadá), BC Supplement to TAC Geometric
+# Design Guide (abril de 2019), Figure 720.G.
+id = "ca-bc-doble-tpd41"
+name = "Doble Turnpike TPD41 40,97 m (BC MoTI)"
+class = "Turnpike Double (TPD41)"
+# asin(6.20 / 13.40) = 27.561°
+max_steer = 0.481023
+silueta = "semirremolque"
+
+[[units]]
+length = 8.970
+width = 2.600
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "El suplemento no da alturas. Se toma el alto del tracto de cabina alta de su marca, que se vende en Canadá, el mayor de su manual: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 1.320
+rear_overhang = 1.450
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.320
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.520
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.100
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "El suplemento no da alturas. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, el mismo de los de 28 pies de la marca (hoja de marzo de 2024), redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 0.910
+rear_overhang = 2.690
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+hitch_from_rear_axle = 2.690
+
+[units.rear_axle]
+position = 13.410
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 4.330
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el suplemento no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 1.260
+corner_chamfer = 0.0
+towed_from_hitch = 3.070
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.070
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.100
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "El suplemento no da alturas. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, el mismo de los de 28 pies de la marca (hoja de marzo de 2024), redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 0.910
+rear_overhang = 2.690
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 13.410
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.G «TPD41 … Design Vehicle Schematic», p. 720-7: tracto: batalla 6,20, voladizos 1,32 y 1,45 m y pivote sobre el eje trasero; dos semirremolques: 12,50 m del pivote a su eje y voladizos 0,91 y 2,69 m, el primero con el enganche 2,69 m detrás de su eje; antetren: 3,07 m del enganche a su eje y 1,26 m de voladizo, con el pivote sobre él; ancho 2,60 m; Table 720.B, p. 720-3: «Turnpike Double, 41 m overall length»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Largo total: 1,32 + 6,20 + 12,50 + 2,69 + 3,07 + 12,50 + 2,69 = 40,97 m, que la tabla redondea a 41. Unidades: 8,97, 16,10, 4,33 y 16,10 m. Los ejes de cada grupo se tratan con uno equivalente en su centro, como los da la figura"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.G «TPD41 … Design Vehicle Schematic», p. 720-7: da el ancho de cada unidad, 2,60 m, y dibuja un solo eje por grupo, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el suplemento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Table 720.C «Turning Radii of Over-length Vehicles», p. 720-3, TPD41: giro de 90°, 13,4 m en el centro del eje y 14,5 m en la rueda delantera exterior; de 180°, 17,1 y 18,2 m; «These radii correspond to the vehicle beginning a turn from a stationary position and negotiating the turn at speeds up to 15 km/h»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La tabla da dos veces el mismo giro: el radio del centro del eje delantero, 13,40 m, y el de la rueda delantera exterior, 14,50 m. El primero pide un ángulo algo menor, y manda: δ = asin(L / R), con L = 6,20 m: asin(6,20 / 13,40) = 27,561°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El borde exterior de la rueda delantera exterior, en el costado de la carrocería, gira entonces a 14,56 m. La tabla da dos radios, uno para girar 90° y otro para 180°, en que el conjunto necesita abrirse más para que su último eje interior no se acerque a menos de unos 3 m del centro: manda el del giro de 90°, que es el tope de sus ruedas, y el de 180° se hace con 17,10 m en el centro del eje. Ese radio es el de un giro corto: el conjunto no puede sostenerlo en uno más largo. El suplemento no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.G «TPD41 … Design Vehicle Schematic», p. 720-7: el esquema es una vista lateral, y la planta se da solo por sus largos y su ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

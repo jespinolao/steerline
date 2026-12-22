@@ -1,17 +1,18 @@
 //! Tiempo de tope a tope del volante: lo que tarda el conductor en llevar la
 //! dirección de un tope al otro, con su fuente.
 //!
-//! La norma va primero. Austroads AP-G34-23 (2023), §3.5, es la única norma
-//! que fija un mismo tiempo para todos los vehículos: 6 s, con los giros
-//! trazados a 5 km/h (§3.1). Es `STANDARD`, la opción por defecto de
-//! «Simular».
+//! La norma va primero. Austroads AP-G34-23 (2023), §3.5, fija un mismo
+//! tiempo para todos los vehículos: 6 s, con los giros trazados a 5 km/h
+//! (§3.1). Es `STANDARD`, la opción por defecto de «Simular». La guía danesa
+//! de las curvas de giro (Vejregler, 2020) recomienda el mismo.
 //!
 //! El tiempo de cada vehículo (`for_vehicle`) es la segunda opción, y solo
 //! existe con fuente:
 //! - el que publica su fabricante;
 //! - en un camión o un bus de diseño de la VGU sueca (2024:148), el que da
 //!   ella para su clase: 7 s en los articulados y 7,4 s en los rígidos,
-//!   también en el camión de un articulado sin sus remolques;
+//!   también en el camión de un articulado sin sus remolques; en uno de
+//!   las Vejregler danesas, los 6 s que recomienda su guía;
 //! - si no hay ninguno de esos, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
@@ -20,16 +21,18 @@
 //!   3.1-IC, 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740
 //!   del DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, los autos y
 //!   el tractor agrícola de la VGU, la guía finlandesa de intersecciones, la
-//!   WR-D-31-1 polaca, la N100 noruega y la norma de diseño geométrico de
-//!   carreteras de Taiwán) toman el de la norma.
+//!   WR-D-31-1 polaca, la N100 noruega, la norma de diseño geométrico de
+//!   carreteras de Taiwán, el suplemento de Columbia Británica, el TPDM de
+//!   Hong Kong, el RDM 1.3 de Kenia y el manual del Paraguay) toman el de la
+//!   norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
-//! hereda el valor del fabricante, el de la VGU o el de la norma; el de una
-//! clase de las láminas se juzga por el tipo y el largo de la copia. Los
-//! valores van en estas tablas, por id y por clase, y no en los archivos de
-//! los vehículos, así que el formato de los vehículos y de las trayectorias
-//! no cambia.
+//! hereda el valor del fabricante, el de la VGU, el de las Vejregler o el de
+//! la norma; el de una clase de las láminas se juzga por el tipo y el largo
+//! de la copia. Los valores van en estas tablas, por id y por clase, y no en
+//! los archivos de los vehículos, así que el formato de los vehículos y de las
+//! trayectorias no cambia.
 
 use crate::library;
 use crate::side_view::straight_length;
@@ -165,14 +168,31 @@ const VGU_ARTICULATED: LockToLock = LockToLock {
     locator: "p. 16 del PDF, Tabell 3.4, valores generales de los camiones y buses para los programas de trayectorias: «Max ”Lock-to-lock time”», columna del giro teórico de los vehículos articulados («ledade fordon»), 7 s: 40° a cada lado, a 11,5° por segundo",
 };
 
+/// Los vehículos tipo de las Vejregler danesas.
+const VEJREGLER: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: "Vejdirektoratet (Dinamarca) · Vejregler: Anvendelse af arealbehovskurver for typekøretøjer (guía de proyecto, diciembre de 2020)",
+    locator: "apartado 6.1, p. 15: recomienda poner en 6,0 s el tiempo de tope a tope («lock to lock time») de las curvas de giro, el que tarda un conductor medio, en condiciones normales, en llevar el volante de un tope al otro; lo considera de validez general, según estudios canadienses",
+};
+
 /// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
 /// láminas, por id: la Cat 745, con el de su fabricante; los camiones y buses
-/// de la VGU, con el de ella; y los demás de diseño de las normas, con el de
-/// la norma (su clase, como «automóvil» o «semirremolque», podría darles el
-/// de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 121] = [
+/// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
+/// de diseño, con el de la norma (su clase, como «automóvil» o
+/// «semirremolque», podría darles el de Auckland Transport).
+const BY_ID: [(&str, LockToLock); 170] = [
     ("ficha-dumper-cat-745", CAT_745),
+    ("aashto-p", STANDARD),
+    ("aashto-su-9", STANDARD),
+    ("aashto-wb-28d", STANDARD),
+    ("aashto-wb-33d", STANDARD),
     ("aashto-bus-12", STANDARD),
+    ("aashto-bus-14", STANDARD),
+    ("aashto-city-bus", STANDARD),
+    ("aashto-s-bus-11", STANDARD),
+    ("aashto-s-bus-12", STANDARD),
+    ("aashto-a-bus", STANDARD),
     ("aashto-mh", STANDARD),
     ("aashto-mh-b", STANDARD),
     ("aashto-p-b", STANDARD),
@@ -292,6 +312,46 @@ const BY_ID: [(&str, LockToLock); 121] = [
     ("tw-motc-semirremolque-wb12", STANDARD),
     ("tw-motc-semirremolque-wb15", STANDARD),
     ("tw-motc-doble-semirremolque-wb18", STANDARD),
+    ("dk-vr-tractor-barredor", VEJREGLER),
+    ("dk-vr-automovil", VEJREGLER),
+    ("dk-vr-bus-12", VEJREGLER),
+    ("dk-vr-bus-13", VEJREGLER),
+    ("dk-vr-bus-15", VEJREGLER),
+    ("dk-vr-bus-biarticulado", VEJREGLER),
+    ("dk-vr-casa-rodante", VEJREGLER),
+    ("dk-vr-camion-recolector", VEJREGLER),
+    ("dk-vr-camion", VEJREGLER),
+    ("dk-vr-camion-remolque", VEJREGLER),
+    ("dk-vr-semirremolque", VEJREGLER),
+    ("dk-vr-tren-modular", VEJREGLER),
+    ("dk-vr-transporte-especial", VEJREGLER),
+    ("ca-bc-semirremolque-wb15", STANDARD),
+    ("ca-bc-semirremolque-wb24", STANDARD),
+    ("ca-bc-doble-rmd31", STANDARD),
+    ("ca-bc-doble-rmd32", STANDARD),
+    ("ca-bc-doble-tpd41", STANDARD),
+    ("ca-bc-camion-maderero", STANDARD),
+    ("ca-bc-tracto-maderero", STANDARD),
+    ("hk-tpdm-automovil", STANDARD),
+    ("hk-tpdm-automovil-grande", STANDARD),
+    ("hk-tpdm-bus-ligero", STANDARD),
+    ("hk-tpdm-bus-turismo-bedford", STANDARD),
+    ("hk-tpdm-bus-turismo-austin", STANDARD),
+    ("hk-tpdm-bus-fleetline", STANDARD),
+    ("hk-tpdm-bus-metro", STANDARD),
+    ("hk-tpdm-bus-12", STANDARD),
+    ("hk-tpdm-camion-reparto", STANDARD),
+    ("hk-tpdm-bomberos", STANDARD),
+    ("hk-tpdm-contenedor", STANDARD),
+    ("ke-rdm-utilitario", STANDARD),
+    ("ke-rdm-bus", STANDARD),
+    ("ke-rdm-bus-articulado", STANDARD),
+    ("ke-rdm-camion", STANDARD),
+    ("ke-rdm-semirremolque-15", STANDARD),
+    ("ke-rdm-semirremolque-18", STANDARD),
+    ("ke-rdm-camion-remolque", STANDARD),
+    ("ke-rdm-interlink", STANDARD),
+    ("ke-rdm-semirremolque-22", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

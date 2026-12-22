@@ -1,0 +1,82 @@
+# Tractor barredor con remolque 6,86 m (Vejregler): el «Traktor med anhænger
+# og kost (T)», tractor pequeño con pala o escoba delantera y un remolque de
+# un eje, para limpiar sendas, vehículo tipo de las carreteras y calles de
+# Dinamarca, Vejregler, Grundlag for udformning af trafikarealer (septiembre
+# de 2023), p. 38.
+id = "dk-vr-tractor-barredor"
+name = "Tractor barredor con remolque 6,86 m (Vejregler)"
+class = "Traktor med anhænger og kost"
+# 48° = 0.837758040957 rad
+max_steer = 0.837758040957
+silueta = "camion"
+
+[[units]]
+length = 4.090
+width = 1.430
+height = { metres = 2.29, basis = "reference", document = "Iseki · Compact Tractoren, serie TG6 (folleto para Bélgica y los Países Bajos)", locator = "p. 12, «Afmetingen TG6407 met cabine», neumático agrícola: «Hoogte cabine» 2290 mm, «Breedte» 1440 mm y «Wielbasis» 1720 mm", derived = "El manual no da el alto de este vehículo. Se toma el de un tractor pequeño con cabina que se vende en Dinamarca, con la misma batalla que el dibujo, 1,72 m: 2,290 m. El dibujo del manual, leído a la escala de su largo, da 2,06 m" }
+front_overhang = 1.740
+rear_overhang = 0.630
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.600
+
+[units.steer_axle]
+position = 1.740
+track = 1.130
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.460
+track = 1.130
+tyre_width = 0.30
+
+[[units]]
+length = 2.800
+width = 1.270
+height = { metres = 1.26, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Traktor med anhænger og kost» (T): vista lateral, con el largo de 6,86 m acotado", derived = "El manual no da el alto del remolque: se lee en su dibujo, con el largo total como escala: 1,05 m la caja y 1,251 m la palanca de su cola, redondeado hacia arriba al centímetro" }
+front_overhang = 0.000
+rear_overhang = 0.350
+corner_chamfer = 0.0
+towed_from_hitch = 2.450
+
+[[units.body]]
+from = 0.000
+to = 1.070
+width = 0.100
+
+[[units.body]]
+from = 1.070
+to = 2.800
+width = 1.270
+
+[units.rear_axle]
+position = 2.450
+track = 0.970
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Traktor med anhænger og kost» (T): planta acotada: 1,74, 1,72, 3,05 y 0,35 m, 6,86 m de largo total, 1,73 m de caja del remolque, y 1,4 y 1,27 m de ancho; apartado 6.1.3 «Køretøjsbredder», p. 44: «en traktor på 1,43 m’s bredde»; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch", "body"]
+derived = "Sus cotas cierran el largo total: 1,74 + 1,72 + 3,05 + 0,35 = 6,86 m, desde el centro de la pala, que la planta dibuja en ángulo. La planta no acota el enganche ni la cola del tractor: leídos en ella con el largo total como escala, van a 0,60 y 0,63 m detrás del eje trasero: 1,74 + 1,72 + 0,63 = 4,09 m de tractor y 3,05 − 0,60 = 2,45 m del enganche al eje del remolque. El tractor se toma como un rectángulo con el ancho de la pala y de su cuerpo trasero, que la planta redondea a 1,4 m y el texto del manual da en 1,43 m: se toma el mayor (lado seguro). El remolque son dos rectángulos: la lanza, 2,45 + 0,35 − 1,73 = 1,07 m, de 0,10 m de ancho supuestos, y la caja, de 1,73 m"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Traktor med anhænger og kost» (T): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,43 − 0,30 = 1,130 m en el tractor y 1,27 − 0,30 = 0,970 m en el remolque"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Traktor med anhænger og kost (T)»: 53,5 gon, 48 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 53,5 gon son 48,1°, y su columna en grados dice 48. Se toma el menor de los dos (lado seguro), 48°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 2,84 m del centro, y la esquina delantera exterior de la carrocería, a 4,13 m. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Traktor med anhænger og kost» (T): la planta dibuja cada unidad como un rectángulo, el tractor con su pala delante"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

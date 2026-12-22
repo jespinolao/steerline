@@ -406,7 +406,9 @@ pub(crate) fn render(vehicle: &Vehicle) -> String {
                     previous_end = b;
                     let measurement =
                         tr!("preview", "hitch-to-axle", value = decimal(axle - hitch));
-                    if text_width(&measurement, 6.2) + 6.0 <= b - a {
+                    // Unos troncos no llevan eje: la cota va de un soporte al
+                    // otro, sin nombre.
+                    if !trailer.unit.is_load() && text_width(&measurement, 6.2) + 6.0 <= b - a {
                         label(&mut svg, &measurement, (a + b) * 0.5, 212.0, 11);
                     } else if let Some((short, size)) = segment_label(b - a, axle - hitch) {
                         label(&mut svg, &short, (a + b) * 0.5, 212.0, size);

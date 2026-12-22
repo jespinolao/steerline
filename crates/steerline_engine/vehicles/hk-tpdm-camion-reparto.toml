@@ -1,0 +1,55 @@
+# Camión de reparto 7,63 m (TPDM): el camión de los estándares mínimos de
+# giro, de dos ejes, vehículo de diseño de Hong Kong, Transport Planning and
+# Design Manual (TPDM), volumen 2 (agosto de 2026), Diagram 2.2.3.3.
+id = "hk-tpdm-camion-reparto"
+name = "Camión de reparto 7,63 m (TPDM)"
+class = "Goods vehicle"
+# atan(4.270 / (sqrt(9.15² - 4.270²) - 1.220)) = 31.853°
+max_steer = 0.555942
+silueta = "camion"
+
+[[units]]
+length = 7.630
+width = 2.440
+height = { metres = 4.0, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Medium Goods Vehicle», columna «Height (m)»: 4,0", derived = "El camión del diagrama, de 7,63 m, es de reparto: la tabla da 1,6 m al «Light Goods Vehicle», de 5,2 m, y 4 m al «Medium Goods Vehicle», de 11 m. Se toma el mayor (lado seguro)" }
+front_overhang = 0.920
+rear_overhang = 2.440
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.920
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.190
+track = 2.140
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.3 «Recommended Minimum Standards of Turning Circle and Turntable for Goods Vehicles»: planta del vehículo; «920», «4270», «2440», «7630» y «2440» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,92 + 4,27 + 2,44 = 7,63 m"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.3 «Recommended Minimum Standards of Turning Circle and Turntable for Goods Vehicles»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,44 − 0,30 = 2,140 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.3 «Recommended Minimum Standards of Turning Circle and Turntable for Goods Vehicles»: «minimum kerb to kerb clearance», «DIA. 18300»; «minimum wall to wall clearance», «DIA. 20200»; «INSIDE RAD 5300»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo intermedio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,27 m, w = 2,44 m y R = 9,15 m: atan(4,27 / (√(9,15² − 4,27²) − 1,22)) = 31,853°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Los otros dos círculos del diagrama son espacios libres, con holgura: la esquina delantera exterior pasa a 9,61 m, dentro de los 10,10 m del exterior, y el costado interior, a 5,65 m, fuera de los 5,30 m del interior (prueba crates/steerline_engine/tests/tpdm.rs)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.3 «Recommended Minimum Standards of Turning Circle and Turntable for Goods Vehicles»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

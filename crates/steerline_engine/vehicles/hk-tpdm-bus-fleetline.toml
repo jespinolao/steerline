@@ -1,0 +1,55 @@
+# Bus de dos pisos 10,01 m (TPDM): el «Daimler Fleetline», bus de dos pisos y
+# dos ejes, vehículo de diseño de Hong Kong, Transport Planning and Design
+# Manual (TPDM), volumen 2 (agosto de 2026), Diagram 2.2.3.7.
+id = "hk-tpdm-bus-fleetline"
+name = "Bus de dos pisos 10,01 m (TPDM)"
+class = "Bus Daimler Fleetline"
+# atan(5.810 / (sqrt(9.45² - 5.810²) - 1.220)) = 42.989°
+max_steer = 0.750292
+silueta = "bus"
+
+[[units]]
+length = 10.010
+width = 2.440
+height = { metres = 4.6, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Bus», columna «Height (m)»: 4,6", derived = "La tabla da 3,5 m al bus de un piso («Single deck») y 4,6 m al de dos («Double deck»). Este es de dos pisos" }
+front_overhang = 1.980
+rear_overhang = 2.220
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.980
+track = 2.140
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.790
+track = 2.140
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, Bus Daimler Fleetline»: planta del vehículo; «10010» y «2440» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El diagrama solo acota el largo y el ancho. La planta dibuja los dos voladizos iguales, de 2,45 m: con ellos el bus no describe los tres círculos que el diagrama imprime, porque el costado interior pasaría 0,49 m por fuera del suyo. Los ejes se sacan de esos círculos: el interior da el centro del eje trasero, r = 5,01 + 2,44 / 2 = 6,23 m; con él, el de la rueda delantera exterior da la batalla, √(9,45² − (6,23 + 1,22)²) = 5,81 m, y el exterior, la distancia del eje trasero al frente, √(10,78² − (6,23 + 1,22)²) = 7,79 m. Voladizos: 1,98 m delante y 2,22 m detrás. Así el modelo barre el mismo anillo que da el manual (lado seguro)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, Bus Daimler Fleetline»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,44 − 0,30 = 2,140 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, Bus Daimler Fleetline»: «9450», el intermedio de sus tres círculos; «10780» y «5010», los otros dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo intermedio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,81 m, w = 2,44 m y R = 9,45 m: atan(5,81 / (√(9,45² − 5,81²) − 1,22)) = 42,989°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La esquina delantera exterior pasa a 10,78 m, frente a los 10,78 m impresos, y el costado interior, a 5,01 m, frente a los 5,01 m (prueba crates/steerline_engine/tests/tpdm.rs)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.7 «Bus Turning Circles, Bus Daimler Fleetline»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

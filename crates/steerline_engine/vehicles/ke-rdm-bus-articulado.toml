@@ -1,0 +1,69 @@
+# Bus articulado DV3 18,30 m (RDM 1.3): el «Articulated bus», vehículo de
+# diseño de Kenia, Road Design Manual, RDM 1.3 (2025), Table 3.3, DV3.
+id = "ke-rdm-bus-articulado"
+name = "Bus articulado DV3 18,30 m (RDM 1.3)"
+class = "Articulated bus"
+# atan(6.70 / (sqrt(12.10² - 6.70²) - 1.30)) = 37.361°
+max_steer = 0.652066
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.600
+width = 2.600
+height = { metres = 3.4, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV3, columna «Height (m)»: 3,4" }
+front_overhang = 2.620
+rear_overhang = 1.280
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.890
+
+[units.steer_axle]
+position = 2.620
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.320
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 6.480
+width = 2.600
+height = { metres = 3.4, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV3, columna «Height (m)»: 3,4" }
+front_overhang = -0.610
+rear_overhang = 3.080
+corner_chamfer = 0.0
+towed_from_hitch = 4.010
+
+[units.rear_axle]
+position = 3.400
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Articulated bus» (DV3): largo 18,3, ancho 2,6, voladizos 2,1 y 2,6 y batallas «6.7 + 5.9 = 12.6» m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Las cotas de la fila no cierran: 2,10 + 12,60 + 2,60 = 17,30 m, 1,00 m menos que el largo impreso, porque repite los voladizos del bus simple. El largo y las batallas son los del bus articulado A-BUS de AASHTO (18,29, 6,71 y 5,91 m), así que se toman también sus voladizos: 2,62 m delante, y detrás lo que cierra el largo impreso, 18,30 − 2,62 − 12,60 = 3,08 m (3,05 en AASHTO). La articulación, que la tabla tampoco da, va 1,89 m detrás del segundo eje, como en el A-BUS, y 5,90 − 1,89 = 4,01 m delante del tercero, con un fuelle de 1,22 m"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Articulated bus» (DV3): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Articulated bus» (DV3): «Minimum turning radius (m)», 12,1; Figures 3.5 a 3.7, pp. 27 y 28: el radio de giro es el de la trayectoria «Outer front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,70 m, w = 2,60 m y R = 12,10 m: atan(6,70 / (√(12,10² − 6,70²) − 1,30)) = 37,361°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Articulated bus» (DV3); Figures 3.5 a 3.7, pp. 27 y 28: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

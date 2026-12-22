@@ -1,0 +1,55 @@
+# Automóvil grande 5,49 m (TPDM): el automóvil de tamaño grande, vehículo de
+# diseño de Hong Kong, Transport Planning and Design Manual (TPDM), volumen 2
+# (agosto de 2026), Diagram 2.2.3.2.
+id = "hk-tpdm-automovil-grande"
+name = "Automóvil grande 5,49 m (TPDM)"
+class = "Private car (large size)"
+# atan(3.495 / (sqrt(6.86² - 3.495²) - 0.940)) = 35.154°
+max_steer = 0.613553
+silueta = "auto"
+
+[[units]]
+length = 5.490
+width = 1.880
+height = { metres = 1.5, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Car», columna «Height (m)»: 1,5" }
+front_overhang = 0.925
+rear_overhang = 1.070
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.925
+track = 1.580
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.420
+track = 1.580
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.2 «Turning Circle, Private Car (Large Size), 5.49 x 1.88»: planta del vehículo; su título da el largo y el ancho, 5,49 y 1,88 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El diagrama no acota los ejes: se leen en la planta, a ±0,02 m, en su dibujo vectorial, con el largo total como escala: a 0,925 y 4,42 m del frente. Batalla: 4,42 − 0,925 = 3,495 m; voladizo trasero: 5,49 − 4,42 = 1,07 m"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.2 «Turning Circle, Private Car (Large Size), 5.49 x 1.88»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,88 − 0,30 = 1,580 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.2 «Turning Circle, Private Car (Large Size), 5.49 x 1.88»: «R 6860», el intermedio de sus tres círculos; «R 7350» y «R 4120», los otros dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo intermedio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,495 m, w = 1,88 m y R = 6,86 m: atan(3,495 / (√(6,86² − 3,495²) − 0,94)) = 35,154°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con los ejes leídos en la planta salen también los otros dos círculos del diagrama: la esquina delantera exterior pasa a 7,37 m, frente a los 7,35 m impresos, y el costado interior, a 4,02 m, frente a los 4,12 m (prueba crates/steerline_engine/tests/tpdm.rs). La planta lo dibuja de 1,75 m de ancho, y no de los 1,88 m de su título: de ahí que el costado interior pase unos 10 cm por dentro (lado seguro)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.2 «Turning Circle, Private Car (Large Size), 5.49 x 1.88»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

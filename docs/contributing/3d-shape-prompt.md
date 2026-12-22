@@ -55,6 +55,7 @@ You are helping me write a shape sheet for Steerline, a swept-path plugin for Op
   Steerline scales them by my vehicle file's length, width and height, and puts the wheels on its axles. Work out from the file where my axles fall, in fractions of the length, and keep each part in its place relative to them.
 - **The model's size.** The model stays within the vehicle's length, width and height and reaches them: the length at the bumpers, the width at the shoulders, the height at the roof. Mirrors stay within the width. Only the wheels may stand out of the body's width.
 - **Curves.** A curve passes smoothly through its points, and can bulge between distant points, so add points where the shape bends. Along a curve, `x` always grows. In a car's `[profile]`, `upper` and `lower` run from `x` = 0 to `x` = 1, and `upper` reaches 1 at its highest point.
+- **A car's roof rack (`[[pods]]`).** Only if my vehicle file's height includes one: its span `x`, its half-width `width`, in `u`, and `top = 1.0`. `upper` then reaches only the roof, below 1.
 - **Parts (`[[regions]]`).** They are windows, pillars, lamps, grilles and mouldings, listed in order: a later part paints over earlier ones.
   - A part without `color` is a seam: only its line shows.
   - Use `sharp = true` for outlines with straight sides.

@@ -14,16 +14,20 @@ pub(crate) use passenger::car_cabin;
 
 /// Si el dibujo propio de la unidad `index` sigue su planta de rectángulos
 /// (`Unit::body`): el reach stacker dibuja su contenedor y su máquina en
-/// los rectángulos de ella, el carro con escala de la VGU, su escala y su
-/// carrocería, y el primer semirremolque del WB18 de Taiwán, su caja y la
-/// barra de su enganche.
+/// los rectángulos de ella; el carro con escala de la VGU, su escala y su
+/// carrocería, y el de Hong Kong, su brazo, su carrocería y su cesta; el
+/// primer semirremolque del WB18 de Taiwán, su caja y la barra de su enganche,
+/// y el remolque del tractor barredor danés, su lanza y su caja.
 pub(super) fn follows_body_plan(vehicle: &Vehicle, index: usize) -> bool {
     matches!(
         (vehicle.catalogue_id(), index),
         (
-            "ficha-portuario-kalmar-drg450" | "se-vgu-bomberos-escala",
+            "ficha-portuario-kalmar-drg450" | "se-vgu-bomberos-escala" | "hk-tpdm-bomberos",
             0
-        ) | ("tw-motc-doble-semirremolque-wb18", 1)
+        ) | (
+            "tw-motc-doble-semirremolque-wb18" | "dk-vr-tractor-barredor",
+            1
+        )
     )
 }
 
@@ -46,6 +50,11 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // caja, de 7,82 m en el DWG de su curva, y detrás el bastidor con la
         // quinta rueda del segundo.
         ("no-n100-tren-modular", 1) => return commercial::lead_semitrailer(sketch, 7.82),
+        // El del tren modular danés, con su caja hasta 10,85 m del frente del
+        // conjunto, y el del interlink de Kenia, que lleva la quinta rueda del
+        // segundo sobre sus ejes.
+        ("dk-vr-tren-modular", 1) => return commercial::lead_semitrailer(sketch, 7.81),
+        ("ke-rdm-interlink", 1) => return commercial::lead_semitrailer(sketch, 6.20),
         // El automóvil del P/T y del P/B de AASHTO arrastra su remolque: se
         // dibuja como la F-150 de cabina simple, a sus medidas.
         ("aashto-p-t" | "aashto-p-b", 0) => return commercial::pickup(sketch, false),
@@ -58,13 +67,16 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("se-vgu-automovil-casa-rodante", 1) => return commercial::caravan_box(sketch, 0.0),
         // La casa rodante de AASHTO, sola o con su remolque de bote, tiene
         // frente de furgón, como en su modelo 3D.
-        ("aashto-mh" | "aashto-mh-b", 0) => return commercial::motor_home(sketch),
+        ("aashto-mh" | "aashto-mh-b" | "dk-vr-casa-rodante", 0) => {
+            return commercial::motor_home(sketch)
+        }
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
         // atrás del eje que la del WB-20D, los de los trenes de la VGU, de
-        // Väylävirasto, de las WR-D y de la N100, y el del WB18 de Taiwán, de
-        // un eje.
+        // Väylävirasto, de las WR-D, de la N100, de las Vejregler y de Kenia,
+        // el del WB18 de Taiwán, de un eje, y los de los otros dobles de
+        // AASHTO y de los de Columbia Británica.
         _ if id != "aashto-wb-20d" && crate::side_view::is_converter_dolly(id, index) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
@@ -84,7 +96,36 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         | ("se-vgu-semirremolque", 0)
         | ("fi-vayla-semirremolque-remolque", 0)
         | ("pl-wrd31-semirremolque", 0)
-        | ("no-n100-tren-modular", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        | ("no-n100-tren-modular", 0)
+        | ("dk-vr-semirremolque" | "dk-vr-tren-modular" | "dk-vr-transporte-especial", 0)
+        | ("hk-tpdm-contenedor", 0)
+        | (
+            "ke-rdm-semirremolque-15"
+            | "ke-rdm-semirremolque-18"
+            | "ke-rdm-semirremolque-22"
+            | "ke-rdm-interlink",
+            0,
+        ) => return commercial::cabover_tractor(sketch, 2.35),
+        // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
+        // el del WB-20D.
+        ("aashto-wb-33d", 0) => return commercial::cabover_tractor(sketch, 1.98),
+        // Vehículos con dibujo propio de Dinamarca y de Columbia Británica.
+        ("dk-vr-tractor-barredor", 0) => return diseno::path_tractor(sketch),
+        ("dk-vr-tractor-barredor", 1) => return diseno::path_trailer(sketch),
+        ("dk-vr-transporte-especial", 1) => return diseno::flatbed(sketch),
+        // El soporte del jeep va en el enganche de los troncos, y el de cada
+        // remolque, en el suyo: a su voladizo delantero del frente.
+        ("ca-bc-tracto-maderero", 1) => {
+            let unit = sketch.unit;
+            let bunk = unit.rear_axle.position + unit.hitch_from_rear_axle.unwrap_or(0.0);
+            return diseno::bunk_frame(sketch, bunk);
+        }
+        ("ca-bc-camion-maderero", 2) | ("ca-bc-tracto-maderero", 3) => {
+            return diseno::bunk_frame(sketch, sketch.unit.front_overhang);
+        }
+        ("ca-bc-camion-maderero", 1) | ("ca-bc-tracto-maderero", 2) => {
+            return diseno::log_load(sketch)
+        }
         // El tracto del WB18 de Taiwán, de 4,52 m, con el pivote a 3,30 m del
         // frente y su semirremolque desde los 2,48 m: cabina frontal corta.
         ("tw-motc-doble-semirremolque-wb18", 0) => {
@@ -93,17 +134,29 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("tw-motc-doble-semirremolque-wb18", 1) => {
             return commercial::box_trailer_with_drawbar(sketch)
         }
-        // Los del WB12 y del WB15 son de capó y cabina corta, como los dibuja
-        // la norma: la del WB-12 de AASHTO, que termina 2,05 m detrás del eje
-        // delantero.
-        ("tw-motc-semirremolque-wb12" | "tw-motc-semirremolque-wb15", 0) => {
+        // Los del WB12 y del WB15 de Taiwán, los del WB-15, de los dobles Rocky
+        // Mountain y de los madereros de Columbia Británica y el del WB-28D de
+        // AASHTO son de capó y cabina corta: la del WB-12 de AASHTO, que
+        // termina 2,05 m detrás del eje delantero.
+        (
+            "tw-motc-semirremolque-wb12"
+            | "tw-motc-semirremolque-wb15"
+            | "ca-bc-semirremolque-wb15"
+            | "ca-bc-doble-rmd31"
+            | "ca-bc-doble-rmd32"
+            | "ca-bc-camion-maderero"
+            | "ca-bc-tracto-maderero"
+            | "aashto-wb-28d",
+            0,
+        ) => {
             let axle = sketch.unit.steer_axle.as_ref().map_or(0.92, |a| a.position);
             return commercial::cabover_tractor(sketch, axle + 2.05);
         }
         ("se-vgu-cama-baja", 1) => return diseno::low_loader(sketch),
-        // Los camiones de la VGU, de Väylävirasto, de las WR-D y de la N100,
-        // solos o con su remolque: su cabina llega 0,82 m detrás del eje
-        // delantero, como la del camión de 2 ejes de REDEVU.
+        // Los camiones de la VGU, de Väylävirasto, de las WR-D, de la N100, de
+        // las Vejregler, de Hong Kong y de Kenia, solos o con su remolque: su
+        // cabina llega 0,82 m detrás del eje delantero, como la del camión de
+        // 2 ejes de REDEVU.
         (
             "se-vgu-camion-pesado"
             | "se-vgu-tren-modular-25"
@@ -115,7 +168,12 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "pl-wrd31-camion-remolque"
             | "no-n100-camion-pequeno"
             | "no-n100-camion"
-            | "no-n100-camion-remolque",
+            | "no-n100-camion-remolque"
+            | "dk-vr-camion"
+            | "dk-vr-camion-remolque"
+            | "hk-tpdm-camion-reparto"
+            | "ke-rdm-camion"
+            | "ke-rdm-camion-remolque",
             0,
         ) => {
             let axle = sketch.unit.steer_axle.as_ref().map_or(1.22, |a| a.position);
@@ -144,7 +202,11 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             "se-vgu-camion-cisterna" => return diseno::tank_truck(sketch),
             "se-vgu-bomberos-escala" => return diseno::ladder_truck(sketch),
             "se-vgu-quitanieves" => return diseno::snow_plough(sketch),
-            "pl-wrd31-camion-municipal" => return diseno::refuse_collector(sketch),
+            "pl-wrd31-camion-municipal" | "dk-vr-camion-recolector" => {
+                return diseno::refuse_collector(sketch)
+            }
+            "hk-tpdm-bomberos" => return diseno::platform_fire_truck(sketch),
+            "aashto-s-bus-11" => return diseno::school_bus(sketch),
             "ficha-camion-hino-300-616-tolva-2525" => return commercial::tipper(sketch, false),
             "ficha-camion-hino-300-717-tolva" => return commercial::tipper(sketch, true),
             // Cabina hasta FOH + WB − CA = 1,400 + 3,988 − 3,315 m (ficha
@@ -235,6 +297,10 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     if (id, index) == ("se-vgu-tractor-agricola", 1) {
         return (1.15, 1.15);
     }
+    // El del tractor barredor danés, a la escala de su lámina.
+    if (id, index) == ("dk-vr-tractor-barredor", 1) {
+        return (0.69, 0.69);
+    }
     if index > 0 {
         return (0.98, 0.98);
     }
@@ -244,6 +310,8 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
         // caben entre sus ejes, a 2,48 m.
         "se-vgu-tractor-agricola" => return (1.55, 1.85),
         "pl-wrd31-tractor-agricola" => return (1.25, 1.70),
+        // El tractor barredor danés, a la escala de su lámina (0,69 y 1,05 m).
+        "dk-vr-tractor-barredor" => return (0.69, 1.05),
         // 18.00-25 de puerto: 1,666 a 1,675 m (BKT, Titan); X = 0,835 m.
         "ficha-portuario-kalmar-drg450" => return (1.670, 1.670),
         "ficha-cargador-cat-950gc" => return (1.615, 1.615),
@@ -272,14 +340,14 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     (d, d)
 }
 
-/// Los tractores agrícolas de la VGU y de las WR-D: sus ruedas, más grandes
+/// Los tractores de la VGU, de las WR-D y de las Vejregler: sus ruedas, más grandes
 /// que el tope gráfico de `Sketch::tyres` para su largo, van en su tamaño
 /// real.
 pub(super) fn is_farm_tractor(vehicle: &Vehicle, index: usize) -> bool {
     index == 0
         && matches!(
             vehicle.catalogue_id(),
-            "se-vgu-tractor-agricola" | "pl-wrd31-tractor-agricola"
+            "se-vgu-tractor-agricola" | "pl-wrd31-tractor-agricola" | "dk-vr-tractor-barredor"
         )
 }
 

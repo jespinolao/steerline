@@ -1,0 +1,13 @@
+# Bus escolar S-BUS-12 12,19 m (AASHTO): ficha de forma del modelo 3D.
+# Vehículo de diseño de AASHTO, el escolar grande, de frente plano y 3,20 m
+# de alto: la forma del Mercedes-Benz O 500 U de la biblioteca, a las
+# medidas de su archivo, en amarillo escolar.
+base = "mercedes-benz-o500u"
+vehicles = ["aashto-s-bus-12"]
+style = "bus escolar de frente plano"
+doors = 2
+
+[colors]
+paint = [240, 200, 108]
+paint_note = "color de catálogo: amarillo escolar (vehículo de diseño, sin catálogo), en un tono suave"
+livery = [96, 100, 106]

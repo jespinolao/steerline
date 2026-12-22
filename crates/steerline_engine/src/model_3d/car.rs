@@ -791,6 +791,9 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     if let Some(s) = &spec.spoiler {
         spoiler(b, &shape, main, s);
     }
+    for rack in &shape.spec.pods {
+        roof_rack(b, &shape, rack);
+    }
     wheel_wells(b, &shape);
     pickup::parts(b, &shape, main);
     match spec.wheels.rim {
@@ -960,6 +963,40 @@ fn spoiler(b: &mut Builder, shape: &Shape, main: &super::Outline, s: &super::spe
     }
     // El anillo gira con la normal hacia +x: es la cara de la punta.
     b.polygon(rgb, &rings[steps], PARTS);
+}
+
+/// Parrilla de techo (`pods` de la ficha): una bandeja de tubos hasta el alto
+/// de la pieza, con dos barras alrededor, los travesaños del piso y sus patas,
+/// que bajan al borde del techo.
+fn roof_rack(b: &mut Builder, shape: &Shape, rack: &super::spec::Pod) {
+    /// Lado de los tubos y alto del borde de la bandeja (m).
+    const TUBE: f64 = 0.03;
+    const RIM: f64 = 0.13;
+    let rgb = shape.spec.colors.of(rack.color.unwrap_or(Role::Trim));
+    let [x0, x1] = rack.x.map(|x| x * shape.l);
+    let half = rack.width * shape.ctx.half();
+    let top = rack.top * shape.h;
+    let floor = top - RIM;
+    let sides = [[-half, TUBE - half], [half - TUBE, half]];
+    let across = [TUBE - half, half - TUBE];
+    for z in [[floor, floor + TUBE], [top - TUBE, top]] {
+        for y in sides {
+            b.cuboid(rgb, [x0, x1], y, z);
+        }
+        for x in [x0, x1 - TUBE] {
+            b.cuboid(rgb, [x, x + TUBE], across, z);
+        }
+    }
+    let at = |k: u32, of: u32| lerp(x0, x1 - TUBE, f64::from(k) / f64::from(of));
+    for x in (0..=4).map(|k| at(k, 4)) {
+        let roof = shape.section(x)[RAIL].1;
+        for y in sides {
+            b.cuboid(rgb, [x, x + TUBE], y, [roof, top - TUBE]);
+        }
+    }
+    for x in (1..12).map(|k| at(k, 12)) {
+        b.cuboid(rgb, [x, x + TUBE], across, [floor, floor + TUBE]);
+    }
 }
 
 /// Paso de rueda: un panel oscuro tras cada neumático que cierra el hueco

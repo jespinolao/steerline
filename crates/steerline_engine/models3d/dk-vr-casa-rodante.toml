@@ -1,0 +1,237 @@
+# Casa rodante 7,50 m (Vejregler): ficha de forma del modelo 3D. Vehículo
+# tipo de las reglas de carreteras danesas: la forma de la casa rodante MH
+# de AASHTO, con su cabina al mismo tamaño y la caja más corta, a las
+# medidas de su archivo. x en fracciones del largo desde el frente, z en
+# fracciones de la altura total, t en fracciones del semiancho del contorno
+# en planta y u en fracciones del semiancho del vehículo.
+base = "aashto-bus-12"
+vehicles = ["dk-vr-casa-rodante"]
+style = "casa rodante"
+doors = 3
+
+[colors]
+paint = [232, 236, 234]
+paint_note = "color de catálogo: blanco grisáceo (vehículo de diseño, sin catálogo), en un tono claro y suave; franja en turquesa suave"
+livery = [140, 184, 188]
+
+# Perfil: el frente bajo y la nariz, el capó corto y el parabrisas
+# inclinado; sobre él, el techo sube en curva hasta el techo plano de la
+# caja, y la cola baja casi vertical. La cintura, el pie de los vidrios
+# laterales, sigue recta a la altura del pie del parabrisas hasta la cola.
+[profile]
+upper = [
+    [0.0, 0.2331], [0.0061, 0.2669], [0.01244, 0.3011], [0.01757, 0.3279], [0.02294, 0.3478],
+    [0.04148, 0.3803], [0.08357, 0.4227], [0.1331, 0.4459], [0.17629, 0.5374], [0.22472, 0.6404],
+    [0.25425, 0.7014], [0.28377, 0.7583], [0.3133, 0.8105], [0.34282, 0.8576], [0.36653, 0.8988],
+    [0.38859, 0.9338], [0.41066, 0.962], [0.43272, 0.9827], [0.45479, 0.9956], [0.47685, 1.0],
+    [0.97721, 1.0], [0.99088, 0.993], [1.0, 0.975],
+]
+lower = [[0.0, 0.10], [0.0366, 0.09], [0.81765, 0.09], [0.90883, 0.10], [1.0, 0.12]]
+shoulder = [[0.0, 0.2023], [0.02647, 0.2428], [0.13213, 0.2914], [0.35158, 0.3238], [1.0, 0.3238]]
+belt = [
+    [0.0, 0.2307], [0.02294, 0.344], [0.05283, 0.374], [0.08808, 0.4007], [0.13298, 0.4209],
+    [1.0, 0.4209],
+]
+rail = [
+    [0.13298, 0.4249], [0.17617, 0.5358], [0.22472, 0.6346], [0.25425, 0.6863], [0.28377, 0.7349],
+    [0.3133, 0.7798], [0.34282, 0.8206], [0.36653, 0.8564], [0.38859, 0.887], [0.41066, 0.9118],
+    [0.43272, 0.9301], [0.45479, 0.9415], [0.47685, 0.9454], [1.0, 0.9454],
+]
+
+# Planta: la cintura y el borde del techo se recogen hacia la nariz y el
+# parabrisas; en la caja, el costado sube vertical hasta el techo.
+[plan]
+belt = [
+    [0.0, 0.84], [0.02294, 0.87], [0.08808, 0.92], [0.13298, 0.95], [0.19386, 0.975], [0.35158, 0.99],
+    [0.38914, 1.0], [1.0, 1.0],
+]
+rail = [
+    [0.13298, 0.92], [0.17617, 0.89], [0.22472, 0.86], [0.25108, 0.89], [0.28194, 0.93], [0.3172, 0.955],
+    [0.36179, 0.975], [0.40738, 1.0], [1.0, 1.0],
+]
+
+[shell]
+roof_radius = 0.15
+
+# Espejos en las puertas de la cabina, al pie del vidrio.
+[mirror]
+x = 0.16116
+z = 0.4154
+length = 0.02123
+height = 0.1012
+color = "trim"
+width = 0.09
+arm = []
+
+# Frente: el parachoques, que envuelve las esquinas, sus luces, la parrilla
+# y los faros.
+[[regions]]
+name = "parachoques delantero"
+color = "trim"
+side = [
+    [-0.1, -0.1], [0.07808, -0.1], [0.08174, 0.12], [0.07808, 0.19], [0.0671, 0.22], [0.04148, 0.2331],
+    [-0.1, 0.2347],
+]
+
+[[regions]]
+name = "luces del parachoques"
+color = "headlamp"
+x = [0.0, 0.02647]
+front = [[0.66, 0.170], [0.82, 0.1724], [0.88, 0.1829], [0.82, 0.1943], [0.66, 0.1926]]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.02647]
+sharp = true
+stripes = 3
+front = [[-0.1, 0.2185], [0.51, 0.2185], [0.64, 0.3011], [-0.1, 0.3011]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+frame = 0.01
+front = [
+    [0.54, 0.3011], [0.70, 0.3116], [0.86, 0.3238], [0.95, 0.34], [1.05, 0.3804], [1.05, 0.2752],
+    [0.90, 0.2873], [0.74, 0.2849], [0.58, 0.2849],
+]
+side = [
+    [-0.01, 0.2833], [0.02647, 0.293], [0.06161, 0.3116], [0.08808, 0.3319], [0.10748, 0.3537],
+    [0.0987, 0.3642], [0.06612, 0.3561], [0.03087, 0.344], [-0.01, 0.34],
+]
+
+# Cabina: el capó, el parabrisas, el vidrio y las costuras de las puertas, y
+# el pilar tras ellas.
+[[regions]]
+name = "capó"
+band = "top"
+x = [0.0, 0.12859]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.13481, 0.22375]
+rail_clear = 0.045
+round = 0.05
+frame = 0.025
+
+[[regions]]
+name = "vidrio de la puerta"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+side = [[0.17617, 0.3238], [0.17617, 0.6273], [0.32245, 0.6273], [0.32245, 0.3238]]
+
+[[regions]]
+name = "puerta de la cabina"
+band = "lower"
+sharp = true
+arch_clear = true
+side = [[0.17092, -0.1], [0.33745, -0.1], [0.33745, 0.5666], [0.17092, 0.5666]]
+
+[[regions]]
+name = "pilar tras la cabina"
+band = "side"
+sharp = true
+side = [[0.33745, 0.3], [0.34957, 0.3], [0.34957, 1.2], [0.33745, 1.2]]
+
+# Bodegas entre la puerta y la rueda trasera: las juntas de sus puertas,
+# hasta la franja.
+[[regions]]
+name = "juntas de las bodegas"
+color = "paint"
+sharp = true
+mullion = 0.012
+mullions = [0.51678, 0.59428, 0.67178]
+side = [[0.44384, -0.1], [0.74472, -0.1], [0.74472, 0.35], [0.44384, 0.35]]
+
+[[regions]]
+name = "pie de las bodegas"
+sharp = true
+side = [[0.44384, -0.1], [0.74472, -0.1], [0.74472, 0.125], [0.44384, 0.125]]
+
+# Puerta de entrada a la derecha, tras la cabina: sus cierres delantero y
+# trasero y su travesaño.
+[[regions]]
+name = "puerta de entrada"
+color = "paint"
+sides = "right"
+sharp = true
+mullion = 0.012
+mullions = [0.36635, 0.42105]
+side = [[0.36179, -0.1], [0.42561, -0.1], [0.42561, 0.70], [0.36179, 0.70]]
+
+[[regions]]
+name = "travesaño de la puerta"
+color = "trim"
+sides = "right"
+sharp = true
+side = [[0.36635, 0.695], [0.42105, 0.695], [0.42105, 0.703], [0.36635, 0.703]]
+
+# Franja turquesa bajo las ventanas, desde el pilar tras la cabina: cruza la
+# puerta y da la vuelta por la cola.
+[[regions]]
+name = "franja"
+color = "livery"
+sharp = true
+side = [[0.34957, 0.35], [1.1, 0.35], [1.1, 0.39], [0.35869, 0.39]]
+
+# Ventanas de la sala y del dormitorio, a la altura del vidrio de las
+# puertas: parten de la cintura, como él, y llegan a su borde superior.
+[[regions]]
+name = "ventana delantera"
+color = "glass"
+band = "side"
+sharp = true
+round = 0.04
+frame = 0.02
+side = [[0.44384, 0.3238], [0.51678, 0.3238], [0.51678, 0.6273], [0.44384, 0.6273]]
+
+[[regions]]
+name = "ventana del medio"
+color = "glass"
+band = "side"
+sharp = true
+round = 0.04
+frame = 0.02
+side = [[0.56237, 0.3238], [0.69001, 0.3238], [0.69001, 0.6273], [0.56237, 0.6273]]
+
+[[regions]]
+name = "ventana trasera"
+color = "glass"
+band = "side"
+sharp = true
+round = 0.04
+frame = 0.02
+side = [[0.85412, 0.3238], [0.9453, 0.3238], [0.9453, 0.6273], [0.85412, 0.6273]]
+
+# Cola: la ventana, entre las mismas alturas que las laterales, los pilotos
+# verticales y el labio del parachoques.
+[[regions]]
+name = "ventana de la cola"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+frame = 0.015
+rear = [[-0.1, 0.425], [0.50, 0.425], [0.50, 0.628], [-0.1, 0.628]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.99088, 1.0]
+sharp = true
+round = 0.02
+frame = 0.01
+rear = [[0.80, 0.16], [1.05, 0.16], [1.05, 0.34], [0.80, 0.34]]
+
+[[regions]]
+name = "labio del parachoques trasero"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.14], [-0.1, 0.14]]

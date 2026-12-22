@@ -230,10 +230,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 207);
+    assert_eq!(ids.len(), 256);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 207);
+    assert_eq!(ids.len(), 256);
 }
 
 #[test]
@@ -368,7 +368,12 @@ fn every_builtin_names_its_silhouette() {
             | "fi-vayla-automovil"
             | "pl-wrd31-automovil"
             | "no-n100-automovil"
-            | "tw-motc-automovil" => Auto,
+            | "tw-motc-automovil"
+            | "dk-vr-automovil"
+            | "hk-tpdm-automovil"
+            | "hk-tpdm-automovil-grande"
+            | "ke-rdm-utilitario"
+            | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
             | "mercedes-benz-o500u"
@@ -395,7 +400,21 @@ fn every_builtin_names_its_silhouette() {
             | "pl-wrd31-bus-2-ejes"
             | "pl-wrd31-bus-3-ejes"
             | "no-n100-bus-3-ejes"
-            | "tw-motc-bus" => Bus,
+            | "tw-motc-bus"
+            | "dk-vr-bus-12"
+            | "dk-vr-bus-13"
+            | "dk-vr-bus-15"
+            | "dk-vr-casa-rodante"
+            | "hk-tpdm-bus-ligero"
+            | "hk-tpdm-bus-turismo-bedford"
+            | "hk-tpdm-bus-turismo-austin"
+            | "hk-tpdm-bus-fleetline"
+            | "hk-tpdm-bus-metro"
+            | "hk-tpdm-bus-12"
+            | "ke-rdm-bus"
+            | "aashto-bus-14"
+            | "aashto-city-bus"
+            | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
             | "es31ic-furgon"
@@ -431,7 +450,18 @@ fn every_builtin_names_its_silhouette() {
             | "no-n100-camion-pequeno"
             | "no-n100-camion"
             | "no-n100-camion-remolque"
-            | "tw-motc-camion" => Camion,
+            | "tw-motc-camion"
+            | "dk-vr-tractor-barredor"
+            | "dk-vr-camion-recolector"
+            | "dk-vr-camion"
+            | "dk-vr-camion-remolque"
+            | "ca-bc-camion-maderero"
+            | "hk-tpdm-camion-reparto"
+            | "hk-tpdm-bomberos"
+            | "ke-rdm-camion"
+            | "ke-rdm-camion-remolque"
+            | "aashto-su-9"
+            | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
             | "aashto-wb-20"
@@ -467,14 +497,33 @@ fn every_builtin_names_its_silhouette() {
             | "no-n100-tren-modular"
             | "tw-motc-semirremolque-wb12"
             | "tw-motc-semirremolque-wb15"
-            | "tw-motc-doble-semirremolque-wb18" => Semirremolque,
+            | "tw-motc-doble-semirremolque-wb18"
+            | "dk-vr-semirremolque"
+            | "dk-vr-tren-modular"
+            | "dk-vr-transporte-especial"
+            | "ca-bc-tracto-maderero"
+            | "ca-bc-semirremolque-wb15"
+            | "ca-bc-semirremolque-wb24"
+            | "ca-bc-doble-rmd31"
+            | "ca-bc-doble-rmd32"
+            | "ca-bc-doble-tpd41"
+            | "hk-tpdm-contenedor"
+            | "ke-rdm-semirremolque-15"
+            | "ke-rdm-semirremolque-18"
+            | "ke-rdm-semirremolque-22"
+            | "ke-rdm-interlink"
+            | "aashto-wb-28d"
+            | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
             | "es31ic-autobus-articulado"
             | "cn-jtg-d20-bus-articulado"
             | "au-austroads-bus-articulado"
             | "se-vgu-bus-articulado"
-            | "pl-wrd31-bus-articulado" => BusArticulado,
+            | "pl-wrd31-bus-articulado"
+            | "dk-vr-bus-biarticulado"
+            | "ke-rdm-bus-articulado"
+            | "aashto-a-bus" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
             other => panic!("{other}: sin silueta esperada en la prueba"),

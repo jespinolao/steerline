@@ -8,7 +8,7 @@
 //! rótulo, y la unidad solo si el vehículo tiene varias.
 
 use steerline_engine::library::{FileError, FileProblem, IoProblem, SaveError, TomlProblem};
-use steerline_engine::{BodyError, RearSteeringError, Vehicle, VehicleError};
+use steerline_engine::{BodyError, RearSteeringError, Vehicle, VehicleError, MIN_REACH};
 
 /// Cómo se nombran los campos y las unidades.
 #[derive(Clone, Copy)]
@@ -48,6 +48,8 @@ fn label(key: &str) -> Option<String> {
         "rear_lock" => tr!("field", "rear-lock"),
         "max_angle" => tr!("field", "max-angle"),
         "joint" => tr!("field", "joint"),
+        "hitch" => tr!("field", "reach-hitch"),
+        "ratio" => tr!("field", "articulation-ratio"),
         "steer_axle" => tr!("field", "steer-axle"),
         "rear_axle" => tr!("field", "rear-axle"),
         "wheelbase" => tr!("field", "wheelbase"),
@@ -150,6 +152,29 @@ fn rear_steering_in(style: Style, error: &RearSteeringError) -> String {
             angle = degrees(*angle),
             limit = degrees(*limit)
         ),
+        E::ArticulationSteerNeedsTowedUnit => {
+            tr!("engine", "articulation-steer-needs-towed-unit")
+        }
+        E::ArticulationSteerRange => tr!(
+            "engine",
+            "articulation-steer-range",
+            field = style.field("ratio")
+        ),
+        E::ReachNeedsTrailer => tr!("engine", "reach-needs-trailer"),
+        E::ReachRange => tr!(
+            "engine",
+            "reach-range",
+            field = style.field("hitch"),
+            reach = number(MIN_REACH)
+        ),
+        E::ReachBunk => tr!(
+            "engine",
+            "reach-bunk",
+            hitch = style.field("hitch_from_rear_axle"),
+            towed = style.field("towed_from_hitch"),
+            axle = style.field("steer_axle")
+        ),
+        E::ReachTrailerSteering => tr!("engine", "reach-trailer-steering"),
         E::NoCounterPhase => tr!("engine", "no-counter-phase"),
         E::NoManual => tr!("engine", "no-manual"),
     }
@@ -334,6 +359,15 @@ fn vehicle_in(style: Style, error: &VehicleError) -> String {
         E::SteerAxleOnTowed { unit } => style.of_unit(
             *unit,
             tr!("engine", "steer-axle-on-towed", field = field("steer_axle")),
+        ),
+        E::GuidedAxle { unit } => style.of_unit(
+            *unit,
+            tr!(
+                "engine",
+                "guided-axle",
+                field = field("steer_axle"),
+                least = number(MIN_REACH)
+            ),
         ),
         E::TowedFront {
             unit,

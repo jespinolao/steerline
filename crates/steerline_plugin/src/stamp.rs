@@ -32,7 +32,7 @@ const CHAR_WIDTH: f64 = 0.6;
 const MIN_LINE_CHARS: usize = 40;
 
 pub(crate) use steerline_engine::side_view::straight_length;
-use steerline_engine::side_view::{layout, side_view, Stroke};
+use steerline_engine::side_view::{layout, side_view, Placed, Stroke};
 
 /// Dibujante de la ficha: pasa metros relativos a `at` a coordenadas del
 /// dibujo y etiqueta cada entidad.
@@ -117,7 +117,7 @@ impl Pen<'_> {
 /// - Planta sobre el perfil lateral, a la misma escala y con el frente alineado.
 /// - Cotas bajo la silueta: de la primera unidad (voladizo delantero, entre
 ///   ejes y voladizo trasero), del enganche al eje de cada unidad arrastrada
-///   y el largo total.
+///   (`towed_dimensions`) y el largo total.
 /// - Tabla: una línea de texto «Rótulo: valor» por dato; con `free`, también
 ///   la velocidad, el tiempo de tope a tope y, si no son los de siempre, el
 ///   peralte y la fricción. Un valor largo sigue en las líneas de abajo,
@@ -133,6 +133,27 @@ pub fn stamp_entities(
     scale: f64,
 ) -> Vec<EntityType> {
     crate::i18n::drawing(|| drawn(vehicle, free, at, trajectory_id, scale))
+}
+
+/// Las cotas del enganche al eje de cada unidad arrastrada, `[desde, hasta]` en
+/// metros desde el frente, por filas. La que empieza antes de que termine la
+/// anterior va en otra (los troncos de un maderero, cuyo soporte va delante de
+/// los ejes del jeep), y una nula (un remolque con sus ejes bajo el soporte)
+/// no se dibuja.
+fn towed_dimensions(placed: &[Placed]) -> Vec<Vec<(f64, f64)>> {
+    let mut rows: Vec<Vec<(f64, f64)>> = Vec::new();
+    for pair in placed.windows(2) {
+        let axle = pair[1].front + pair[1].unit.rear_axle.position;
+        let Some(hitch) = pair[0].hitch.filter(|hitch| axle - hitch > 0.005) else {
+            continue;
+        };
+        let free = |row: &&mut Vec<(f64, f64)>| row.iter().all(|span| span.1 <= hitch + 1e-9);
+        match rows.iter_mut().find(free) {
+            Some(row) => row.push((hitch, axle)),
+            None => rows.push(vec![(hitch, axle)]),
+        }
+    }
+    rows
 }
 
 /// `stamp_entities` en el idioma de Steerline.
@@ -152,10 +173,11 @@ fn drawn(
         .flat_map(|line| wrap(line, limit))
         .collect();
 
-    // Bajo el suelo de la silueta: las filas de cotas (la de los enganches
+    // Bajo el suelo de la silueta: las filas de cotas (las de los enganches
     // solo en los articulados), el espacio hasta la tabla y sus líneas. El
     // suelo se sube eso, para que la última línea quede sobre `at`.
-    let rows = if placed.len() > 1 { 3.0 } else { 2.0 };
+    let towed = towed_dimensions(&placed);
+    let rows = 2.0 + towed.len() as f64;
     let below = rows * ROW_PITCH + TABLE_GAP + (lines.len() as f64 - 1.0) * TABLE_PITCH;
     let mut pen = Pen {
         at: (at.0, at.1 + below + DESCENT),
@@ -182,12 +204,10 @@ fn drawn(
     pen.dimension(0.0, steer, row);
     pen.dimension(steer, rear, row);
     pen.dimension(rear, first.unit.length, row);
-    if placed.len() > 1 {
+    for spans in towed {
         row -= ROW_PITCH;
-        for pair in placed.windows(2) {
-            if let Some(hitch) = pair[0].hitch {
-                pen.dimension(hitch, pair[1].front + pair[1].unit.rear_axle.position, row);
-            }
+        for (hitch, axle) in spans {
+            pen.dimension(hitch, axle, row);
         }
     }
     row -= ROW_PITCH;
@@ -336,7 +356,7 @@ fn table(vehicle: &Vehicle, free: Option<&FreeSteer>) -> Vec<String> {
             Some(RearSteering::Manual { angle: steer, .. }) => {
                 lines.push(tr!("stamp", "bogie", unit = (i + 1), value = angle(steer)))
             }
-            None => {}
+            Some(RearSteering::ByArticulation { .. } | RearSteering::Reach { .. }) | None => {}
         }
     }
     lines.push(tr!(
@@ -477,6 +497,31 @@ mod tests {
         let dims = dimensions(&all);
         let towed = v.units[1].towed_from_hitch.unwrap();
         assert!(dims.iter().any(|d| (d.2 - towed).abs() < 0.01), "{dims:?}");
+    }
+
+    /// In a row of dimensions none starts before another ends, and none is
+    /// zero: the logs of the LG5 start ahead of the jeep's axles, and its
+    /// pole trailer has its own under its bunk.
+    #[test]
+    fn the_dimensions_of_a_row_do_not_overlap() {
+        for v in library::builtin() {
+            let rows = towed_dimensions(&layout(&v));
+            for row in &rows {
+                assert!(row.iter().all(|s| s.1 - s.0 > 0.005), "{}: {row:?}", v.id);
+                let apart = row.windows(2).all(|w| w[0].1 <= w[1].0 + 1e-9);
+                assert!(apart, "{}: {row:?}", v.id);
+            }
+            if v.id == "ca-bc-tracto-maderero" {
+                let rounded: Vec<Vec<(f64, f64)>> = rows
+                    .iter()
+                    .map(|row| {
+                        let cm = |x: f64| (x * 100.0).round() / 100.0;
+                        row.iter().map(|s| (cm(s.0), cm(s.1))).collect()
+                    })
+                    .collect();
+                assert_eq!(rounded, [vec![(6.68, 13.27)], vec![(10.02, 20.82)]]);
+            }
+        }
     }
 
     /// The tyres: the circles with no larger circle around the same centre.
@@ -1152,12 +1197,15 @@ mod tests {
             for t in texts(&all) {
                 assert!(!t.value.contains("  "), "{:?}", t.value);
                 // «3.1-IC», la norma española que cierra el nombre de sus
-                // vehículos, y «LINER 2.0», la versión en el título de las
-                // fichas de Wrightbus («ULTROLINER 2.0», «ELECTROLINER 2.0»),
-                // llevan un punto que no es decimal.
+                // vehículos, «RDM 1.3», la keniana, que puede quedar partida
+                // entre dos líneas, y «LINER 2.0», la versión en el título de
+                // las fichas de Wrightbus («ULTROLINER 2.0», «ELECTROLINER
+                // 2.0»), llevan un punto que no es decimal.
                 let decimal_point = t
                     .value
                     .replace("3.1-IC", "")
+                    .replace("1.3)", "")
+                    .replace("1.3, 2025)", "")
                     .replace("LINER 2.0", "")
                     .as_bytes()
                     .windows(3)

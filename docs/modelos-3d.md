@@ -72,6 +72,7 @@ vehículo.
 | `[wheels]` | `rim` (`rayos` o `acero`) y `spokes`. |
 | `[[regions]]` | Piezas sobre la superficie, en orden: una posterior pinta sobre las anteriores (ver abajo). |
 | `[mirror]`, `[spoiler]` | Espejo exterior y alerón sobre la luneta (opcionales). |
+| `[[pods]]` | Parrilla de techo: su tramo `x`, su semiancho (`width`, en `u`), el alto de su borde (`top`, en `z`) y su color (por omisión, `trim`). Va sobre patas que bajan al borde del techo. Con ella, el máximo de `upper` puede ser menor que 1: el del techo. |
 
 ### Piezas (`[[regions]]`)
 
@@ -118,7 +119,8 @@ que una costura, solo donde la superficie mira al frente o atrás.
   maletero (la línea superior baja a la tapa; la tapa es una costura),
   familiar (techo largo y vidrio de cuarto) y coupé (`doors = 2`).
 - Un crossover pequeño, con el revestimiento negro de los pasos de rueda como
-  piezas `trim` con contorno lateral. Las barras de techo no existen todavía.
+  piezas `trim` con contorno lateral. Una parrilla de techo va en `[[pods]]`;
+  las barras de techo no existen todavía.
 - Las pickups, los furgones, los buses (también los articulados), los
   camiones, los tractos con sus remolques, las máquinas y las motos usan el
   código de su familia, con campos propios en sus fichas (`[shell]`,

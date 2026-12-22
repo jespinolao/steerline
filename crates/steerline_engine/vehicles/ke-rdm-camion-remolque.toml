@@ -1,0 +1,86 @@
+# Camión con remolque DV7 22,00 m (RDM 1.3): el «Rigid truck and drawbar
+# trailer», camión con un remolque de lanza, vehículo de diseño de Kenia, Road
+# Design Manual, RDM 1.3 (2025), Table 3.3, DV7. El remolque se modela con dos
+# unidades, como gira: su eje delantero con la lanza y la caja sobre él.
+id = "ke-rdm-camion-remolque"
+name = "Camión con remolque DV7 22,00 m (RDM 1.3)"
+class = "Rigid truck and drawbar trailer"
+# atan(6.10 / (sqrt(12.00² - 6.10²) - 1.30)) = 34.028°
+max_steer = 0.593909
+silueta = "camion"
+
+[[units]]
+length = 9.500
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV7, columna «Height (m)»: 4,6", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca" }
+front_overhang = 1.200
+rear_overhang = 2.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.100
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 5.070
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el manual no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 1.150
+corner_chamfer = 0.0
+towed_from_hitch = 3.920
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.920
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.110
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV7, columna «Height (m)»: 4,6" }
+front_overhang = 1.430
+rear_overhang = 1.800
+corner_chamfer = 0.0
+towed_from_hitch = 6.880
+
+[units.rear_axle]
+position = 8.310
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV7): largo 22, ancho 2,6, voladizos 1,2 y 1,8 y batallas «6.1 + 12.9 = 19» m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 12,90 + 1,80 = 22,00 m. La tabla da en un solo número, 12,9 m, la distancia del eje trasero del camión al del remolque, y no dice dónde van el enganche ni su eje delantero. Supuesto del complemento: se reparten como en el camión con remolque de la N100 noruega, de los mismos 22,00 m, donde 2,2, 4,1 y 7,2 m suman 13,5: 12,9 / 13,5 × 2,2 = 2,10 m hasta el enganche, 3,92 m de lanza y 12,90 − 2,10 − 3,92 = 6,88 m hasta el eje trasero. La cola del camión va 0,10 m detrás del enganche, y la caja del remolque empieza 1,43 m delante de su eje delantero, con la misma proporción"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV7): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV7): «Minimum turning radius (m)», 12,0; Figures 3.5 a 3.7, pp. 27 y 28: el radio de giro es el de la trayectoria «Outer front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 12,00 m: atan(6,10 / (√(12,00² − 6,10²) − 1,30)) = 34,028°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV7); Figures 3.5 a 3.7, pp. 27 y 28: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -89,19 +89,23 @@ pub fn entities(
 /// Con qué estilo se dibuja una trayectoria.
 pub struct Look<'a> {
     pub style: &'a Style,
-    /// Por cada traza de `Sweep::wheels`, si es de una rueda de un eje
-    /// direccional (`front_wheel_traces`); las que faltan son traseras.
+    /// Por cada traza de `Sweep::wheels`, si es de una rueda delantera
+    /// (`front_wheel_traces`); las que faltan son traseras.
     pub front_wheels: &'a [bool],
 }
 
 /// Por cada traza de `Sweep::wheels` del vehículo, en su orden, si es de una
-/// rueda de un eje direccional (las «ruedas delanteras»).
+/// de las «ruedas delanteras», las del eje direccional de la primera unidad:
+/// las del eje delantero de un remolque van con las demás de los remolques.
+/// Una carga sobre soportes no lleva ruedas.
 pub fn front_wheel_traces(vehicle: &Vehicle) -> Vec<bool> {
     vehicle
         .units
         .iter()
-        .flat_map(|unit| {
-            let steer = unit.steer_axle.iter().flat_map(|_| [true, true]);
+        .enumerate()
+        .filter(|(_, unit)| !unit.is_load())
+        .flat_map(|(i, unit)| {
+            let steer = unit.steer_axle.iter().flat_map(move |_| [i == 0; 2]);
             steer.chain([false, false])
         })
         .collect()
@@ -1214,6 +1218,28 @@ mod tests {
         );
         let s = steerline_engine::sweep::sweep(articulated, &frames, 5.0);
         assert_eq!(s.wheels.len(), flags.len());
+    }
+
+    /// Los troncos de un maderero no llevan ruedas, y el eje delantero de su
+    /// remolque no es de las ruedas delanteras: tantas marcas como trazas.
+    #[test]
+    fn the_logs_have_no_wheel_traces_and_their_trailer_no_front_ones() {
+        for v in steerline_engine::library::builtin() {
+            let frames = steerline_engine::kinematics::simulate(
+                &v,
+                &steerline_engine::path::Path {
+                    start: arrow_pose(0.0),
+                    segments: vec![steerline_engine::path::Segment::Straight { length: 1.0 }],
+                },
+                0.05,
+            );
+            let traces = steerline_engine::sweep::preview(&v, &frames, 5.0).wheels;
+            let flags = front_wheel_traces(&v);
+            assert_eq!(flags.len(), traces.len(), "{}", v.id);
+            let front = flags.iter().filter(|&&f| f).count();
+            assert!(flags[..front].iter().all(|&f| f), "{}: {flags:?}", v.id);
+            assert_eq!(front, 2, "{}", v.id);
+        }
     }
 
     #[test]

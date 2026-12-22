@@ -17,16 +17,19 @@
 //! cruza) y no se corrige, como en la realidad sin un conductor que la
 //! corrija.
 
+mod reach;
 mod steered_trailer;
 
 use std::f64::consts::PI;
 
+pub(crate) use self::reach::Pole;
+use self::reach::Reach;
 use crate::frame_steer::FrameSteer;
 use crate::path::{
     end_pose, is_reverse, poses_at, reverse_steer, sample_runs, sample_runs_turning, Path, Pose,
     Sampled, Segment,
 };
-use crate::vehicle::Vehicle;
+use crate::vehicle::{RearSteering, Vehicle, MAX_ARTICULATION_STEER};
 
 /// Paso máximo de integración, en metros.
 const MAX_STEP: f64 = 0.05;
@@ -178,8 +181,22 @@ struct Link {
     guide_to_axle: f64,
     /// Distancia de la guía al eje virtual a lo largo del cual rueda la carrocería.
     effective_length: f64,
-    manual_steer: f64,
+    rolling: Rolling,
     hitch_behind: f64,
+}
+
+/// Cómo rueda una unidad tras su guía.
+enum Rolling {
+    /// Con sus ejes traseros fijos, o en contrafase con los delanteros.
+    Straight,
+    /// Con los ejes traseros girados a mano (`RearSteering::Manual`).
+    Held(f64),
+    /// Con los ejes girados tantas veces la articulación
+    /// (`RearSteering::ByArticulation`).
+    ByArticulation(f64),
+    /// La carga de una lanza telescópica, que se mueve junto con el remolque
+    /// que la lleva, la unidad siguiente.
+    OnReach(Reach),
 }
 
 /// Simula el vehículo a lo largo del recorrido del centro del eje delantero.
@@ -290,7 +307,8 @@ fn run(vehicle: &Vehicle, path: &Path, step: f64, start: Option<&[UnitPose]>) ->
                         let turned = wrap(g.pose.heading - prev.heading);
                         rear_only_steer(wheelbase, g.s - guides[k - 1].s, turned)
                     } else {
-                        drag(&mut units, &links, (prev.x, prev.y), (g.pose.x, g.pose.y))
+                        let (from, to) = ((prev.x, prev.y), (g.pose.x, g.pose.y));
+                        drag(&mut units, &links, from, to, UNTOWED)
                     }
                     .unwrap_or(steer)
                 }
@@ -502,7 +520,7 @@ pub fn units_at_from(
                 units[0].axle.0 + wheelbase * cos,
                 units[0].axle.1 + wheelbase * sin,
             );
-            drag(&mut units, &links, from, (end.x, end.y));
+            drag(&mut units, &links, from, (end.x, end.y), UNTOWED);
             units
         })
         .collect()
@@ -517,26 +535,83 @@ fn step_size(wheelbase: f64, step: f64) -> f64 {
     h.max(MIN_STEP)
 }
 
-/// Lleva la cadena `units` tras el centro del eje delantero, que avanza en
-/// recta de `from` a `to`; devuelve la dirección de la primera unidad en el
-/// paso (`None` si no se movió).
-fn drag(units: &mut [UnitPose], links: &[Link], from: (f64, f64), to: (f64, f64)) -> Option<f64> {
-    let (mut from, mut to) = (from, to);
+/// El rumbo de la unidad que tira de la primera del vehículo, que no tiene.
+const UNTOWED: (f64, f64) = (0.0, 0.0);
+
+/// Lleva la cadena `units` tras su punto guía, que avanza en recta de `from` a
+/// `to`: el centro del eje delantero o, en marcha atrás, el enganche de la
+/// primera unidad, que empuja a las demás. `lead` es el rumbo de la unidad que
+/// tira de la primera de la cadena, antes y después del paso (`UNTOWED` si es
+/// la primera del vehículo). Devuelve la dirección de la primera de la cadena
+/// en el paso (`None` si no se movió).
+fn drag(
+    units: &mut [UnitPose],
+    links: &[Link],
+    from: (f64, f64),
+    to: (f64, f64),
+    lead: (f64, f64),
+) -> Option<f64> {
+    let (mut from, mut to, mut lead) = (from, to, lead);
     let mut steer = None;
-    for (i, (unit, link)) in units.iter_mut().zip(links).enumerate() {
-        let hitch_before = hitch(unit, link.hitch_behind);
-        let unit_steer = if link.manual_steer != 0.0 {
-            steered_trailer::follow(unit, from, to, link.guide_to_axle, link.manual_steer)
-        } else {
-            follow_axle(unit, from, to, link.effective_length, link.guide_to_axle)
+    let mut i = 0;
+    while let Some((unit, rest)) = units.get_mut(i..).and_then(<[UnitPose]>::split_first_mut) {
+        let link = &links[i];
+        let length = link.guide_to_axle;
+        // La última de las unidades que mueve este paso: la que tira de la que
+        // sigue.
+        let mut pulls = i;
+        let before = match (&link.rolling, rest.first_mut()) {
+            (Rolling::OnReach(reach), Some(trailer)) => {
+                pulls = i + 1;
+                let before = *trailer;
+                reach.follow((unit, trailer), (from, to), length, lead);
+                before
+            }
+            (rolling, _) => {
+                let before = *unit;
+                let unit_steer = match *rolling {
+                    Rolling::Held(angle) => steered_trailer::follow(unit, from, to, length, angle),
+                    Rolling::ByArticulation(ratio) => {
+                        steered_trailer::follow_by(unit, (from, to), length, lead, |bend| {
+                            articulation_steer(ratio, bend)
+                        })
+                    }
+                    Rolling::Straight | Rolling::OnReach(_) => {
+                        follow_axle(unit, from, to, link.effective_length, length)
+                    }
+                };
+                if i == 0 {
+                    steer = unit_steer;
+                }
+                before
+            }
         };
-        if i == 0 {
-            steer = unit_steer;
-        }
-        from = hitch_before;
-        to = hitch(unit, link.hitch_behind);
+        let (after, behind) = (units[pulls], links[pulls].hitch_behind);
+        lead = (before.heading, after.heading);
+        from = hitch(&before, behind);
+        to = hitch(&after, behind);
+        i = pulls + 1;
     }
     steer
+}
+
+/// El ángulo, respecto de su unidad, de unos ejes dirigidos por la articulación
+/// (`RearSteering::ByArticulation`): `ratio` veces la articulación `bend`, el
+/// rumbo de la unidad que tira respecto del de esta, y al revés que ella.
+pub(crate) fn articulation_steer(ratio: f64, bend: f64) -> f64 {
+    (-ratio * wrap(bend)).clamp(-MAX_ARTICULATION_STEER, MAX_ARTICULATION_STEER)
+}
+
+/// El ángulo de los ejes traseros de la unidad `index` respecto de su
+/// carrocería, con las unidades en las posturas `units`: el de mando manual o
+/// el que da la articulación; 0 en unos ejes fijos.
+pub(crate) fn rear_axle_steer(vehicle: &Vehicle, index: usize, units: &[UnitPose]) -> f64 {
+    match (vehicle.units[index].rear_steering, index.checked_sub(1)) {
+        (Some(RearSteering::ByArticulation { ratio }), Some(lead)) => {
+            articulation_steer(ratio, units[lead].heading - units[index].heading)
+        }
+        _ => vehicle.units[index].manual_rear_steer(),
+    }
 }
 
 /// Hacia adelante, con dirección exclusivamente trasera (un vehículo de una
@@ -574,6 +649,7 @@ fn back_up(
     // dirección exclusivamente trasera, `front.heading` ya es el de la carrocería.
     let front_offset = if rear_only { 0.0 } else { delta };
     let body = lead.heading + wrap(front.heading - front_offset - lead.heading);
+    let headings = (lead.heading, body);
     let hitch_before = hitch(lead, links[0].hitch_behind);
     let (s, c) = body.sin_cos();
     *lead = UnitPose {
@@ -581,7 +657,8 @@ fn back_up(
         heading: body,
     };
     let hitch_after = hitch(lead, links[0].hitch_behind);
-    drag(&mut units[1..], &links[1..], hitch_before, hitch_after);
+    let (towed, links) = (&mut units[1..], &links[1..]);
+    drag(towed, links, hitch_before, hitch_after, headings);
 }
 
 /// La dirección δ con que parte el clic siguiente, tras `segments`, los de un
@@ -744,7 +821,7 @@ fn rear_only_steer(wheelbase: f64, travel: f64, turned: f64) -> Option<f64> {
 const LEAD: [Link; 1] = [Link {
     guide_to_axle: 0.0,
     effective_length: 0.0,
-    manual_steer: 0.0,
+    rolling: Rolling::Straight,
     hitch_behind: 0.0,
 }];
 
@@ -769,7 +846,16 @@ fn chain(vehicle: &Vehicle, wheelbase: f64) -> Vec<Link> {
                 } else {
                     guide_to_axle
                 },
-                manual_steer: u.manual_rear_steer(),
+                rolling: match u.rear_steering {
+                    Some(RearSteering::Manual { angle, .. }) if angle != 0.0 => {
+                        Rolling::Held(angle)
+                    }
+                    Some(RearSteering::ByArticulation { ratio }) => Rolling::ByArticulation(ratio),
+                    Some(RearSteering::Reach { hitch }) => {
+                        Rolling::OnReach(Reach::new(hitch, &vehicle.units[i + 1]))
+                    }
+                    _ => Rolling::Straight,
+                },
                 hitch_behind: if i < last {
                     u.hitch_from_rear_axle
                         .expect("validated: hitch_from_rear_axle")

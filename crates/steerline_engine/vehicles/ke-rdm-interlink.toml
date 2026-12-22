@@ -1,0 +1,85 @@
+# Doble semirremolque interlink DV8 22,00 m (RDM 1.3): el «Interlink», tracto
+# corto con un semirremolque que lleva la quinta rueda del segundo, vehículo
+# de diseño de Kenia, Road Design Manual, RDM 1.3 (2025), Table 3.3, DV8.
+id = "ke-rdm-interlink"
+name = "Doble semirremolque interlink DV8 22,00 m (RDM 1.3)"
+class = "Interlink (with a short truck tractor)"
+# atan(4.10 / (sqrt(12.00² - 4.10²) - 1.30)) = 22.338°
+max_steer = 0.389876
+silueta = "semirremolque"
+
+[[units]]
+length = 6.650
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV8, columna «Height (m)»: 4,6", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.300
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 8.780
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV8, columna «Height (m)»: 4,6" }
+front_overhang = 0.910
+rear_overhang = 1.350
+corner_chamfer = 0.0
+towed_from_hitch = 6.520
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 7.430
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 11.090
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV8, columna «Height (m)»: 4,6" }
+front_overhang = 0.910
+rear_overhang = 1.900
+corner_chamfer = 0.0
+towed_from_hitch = 8.280
+
+[units.rear_axle]
+position = 9.190
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Interlink (with a short truck tractor)» (DV8): largo 22, ancho 2,6, voladizos 1,2 y 1,8 y batallas «4.1 + 6.52 + 7.94 = 18.9» m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La suma de la fila no cierra: 4,10 + 6,52 + 7,94 = 18,56 m, y la tabla imprime 18,9; con los voladizos, 1,20 + 18,90 + 1,80 = 21,90 m, y el largo impreso es 22. Se toma la suma impresa, con sus 0,34 m de más en la última batalla, la que más abre el barrido, 7,94 + 0,34 = 8,28 m, y los 0,10 m que faltan para el largo, en la cola: 1,80 + 0,10 = 1,90 m (lado seguro). Cada pivote, que el manual no acota, va sobre el centro de los ejes que lo llevan. El frente de cada semirremolque, que el manual no acota, va 0,91 m delante de su pivote, y las colas del tracto y del primero, 1,35 m detrás del centro de sus ejes, como en los de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Interlink (with a short truck tractor)» (DV8): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Interlink (with a short truck tractor)» (DV8): «Minimum turning radius (m)», 12,0; Figures 3.5 a 3.7, pp. 27 y 28: el radio de giro es el de la trayectoria «Outer front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,10 m, w = 2,60 m y R = 12,00 m: atan(4,10 / (√(12,00² − 4,10²) − 1,30)) = 22,338°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Interlink (with a short truck tractor)» (DV8); Figures 3.5 a 3.7, pp. 27 y 28: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

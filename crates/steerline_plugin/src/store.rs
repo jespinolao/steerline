@@ -40,10 +40,14 @@ use steerline_engine::Vehicle;
 /// no conoce; el 22, las dos tablas de Australia, la de Australia Occidental
 /// y la de Austroads (`Standard::AuMrwa2026` y `Standard::AuAustroads2026`),
 /// las de Suecia, Finlandia y Polonia (`Standard::SeVgu2024`,
-/// `Standard::FiLo30` y `Standard::PlWrd24`) y las de Noruega y Taiwán
-/// (`Standard::NoV120` y `Standard::TwMotc2026`), que el formato 21 no
-/// conoce. Un Steerline anterior rechaza un formato más nuevo en vez de dejar
-/// caer esos campos o de tomar el registro por dañado.
+/// `Standard::FiLo30` y `Standard::PlWrd24`), las de Noruega y Taiwán
+/// (`Standard::NoV120` y `Standard::TwMotc2026`) y las de Dinamarca, Columbia
+/// Británica y Kenia (`Standard::DkVejregler2023`, `Standard::CaBcMoti2019` y
+/// `Standard::KeRdm2025`), la lanza telescópica de los remolques madereros
+/// (`RearSteering::Reach`) y los ejes que giran con la articulación
+/// (`RearSteering::ByArticulation`), que el formato 21 no conoce. Un Steerline
+/// anterior rechaza un formato más nuevo en vez de dejar caer esos campos o de
+/// tomar el registro por dañado.
 pub const FORMAT_VERSION: u32 = 22;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -527,6 +531,9 @@ fn checked(t: Trajectory) -> Result<Trajectory, String> {
         (t.version < 15 && needs_format_15(&t.vehicle)).then(|| tr!("store", "format-15"))
     });
     let problem = problem.or_else(|| {
+        (t.version < 22 && needs_format_22(&t.vehicle)).then(|| tr!("store", "format-22"))
+    });
+    let problem = problem.or_else(|| {
         let k = t.uncoupled_at?;
         if t.version < 20 {
             Some(tr!("store", "format-20"))
@@ -609,6 +616,19 @@ fn needs_format_14(vehicle: &Vehicle) -> bool {
 /// barrería el rectángulo entero.
 fn needs_format_15(vehicle: &Vehicle) -> bool {
     vehicle.units.iter().any(|unit| !unit.body.is_empty())
+}
+
+/// Si `vehicle` usa lo que trajo el formato 22: la carga de una lanza
+/// telescópica o los ejes que giran con la articulación. Un Steerline de
+/// formato 21 no sabe leerlos.
+fn needs_format_22(vehicle: &Vehicle) -> bool {
+    use steerline_engine::RearSteering;
+    vehicle.units.iter().any(|unit| {
+        matches!(
+            unit.rear_steering,
+            Some(RearSteering::ByArticulation { .. } | RearSteering::Reach { .. })
+        )
+    })
 }
 
 /// Si `s` es un clic arrastrado, que se resuelve con su rastro.
@@ -1360,13 +1380,13 @@ mod tests {
     }
 
     /// Las dos tablas de Australia, la de Australia Occidental y la de
-    /// Austroads, las de Suecia, Finlandia y Polonia, y las de Noruega y
-    /// Taiwán llegaron con el formato 22: un registro que guarda una, en la
-    /// simulación o en el perfil, dice 22 o más, que un Steerline del formato
-    /// 21 rechaza como más nuevo, en vez de tomar por dañada la norma que no
-    /// conoce.
+    /// Austroads, las de Suecia, Finlandia y Polonia, las de Noruega y Taiwán,
+    /// y las de Dinamarca, Columbia Británica y Kenia llegaron con el formato
+    /// 22: un registro que guarda una, en la simulación o en el perfil, dice
+    /// 22 o más, que un Steerline del formato 21 rechaza como más nuevo, en
+    /// vez de tomar por dañada la norma que no conoce.
     #[test]
-    fn the_tables_from_australia_to_taiwan_are_written_as_format_22() {
+    fn the_tables_from_australia_to_kenya_are_written_as_format_22() {
         use steerline_engine::side_friction::Standard;
         const _: () = assert!(FORMAT_VERSION >= 22);
         for (standard, id) in [
@@ -1377,6 +1397,9 @@ mod tests {
             (Standard::PlWrd24, "wr-d-24-2"),
             (Standard::NoV120, "v120-2022"),
             (Standard::TwMotc2026, "motc-2026"),
+            (Standard::DkVejregler2023, "vejregler-2023"),
+            (Standard::CaBcMoti2019, "bc-moti-2019"),
+            (Standard::KeRdm2025, "rdm-1.3-2025"),
         ] {
             let mut t = trajectory("T-35", 2);
             t.simulation = Some(FreeSteer {
@@ -3188,6 +3211,27 @@ mod tests {
         assert!(err.contains("format 14"), "{err}");
         t.version = 14;
         assert_eq!(decode(&encode(&t)).unwrap().version, 14);
+    }
+
+    /// La carga de una lanza telescópica y los ejes que giran con la
+    /// articulación llegaron con el formato 22: un registro que trae una se
+    /// guarda y se lee igual, y uno que dice un formato anterior se rechaza.
+    #[test]
+    fn a_telescoping_reach_and_an_articulation_steer_need_format_22() {
+        use crate::i18n::{speaking, Language};
+        for id in ["ca-bc-camion-maderero", "dk-vr-bus-biarticulado"] {
+            let mut t = trajectory("T-36", 2);
+            t.vehicle = steerline_engine::library::builtin()
+                .into_iter()
+                .find(|v| v.id == id)
+                .unwrap();
+            assert_eq!(decode(&encode(&t)).unwrap(), t, "{id}");
+            t.version = 21;
+            let err = decode(&encode(&t)).unwrap_err();
+            assert!(err.contains("formato 22"), "{id}: {err}");
+            let err = speaking(Language::English, || decode(&encode(&t)).unwrap_err());
+            assert!(err.contains("format 22"), "{id}: {err}");
+        }
     }
 
     fn kalmar() -> Vehicle {

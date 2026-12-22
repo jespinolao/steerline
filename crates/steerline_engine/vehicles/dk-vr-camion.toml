@@ -1,0 +1,56 @@
+# Camión 12,00 m (Vejregler): el «Lastbil (LV 12)», camión de tres ejes de
+# hasta 12 m, vehículo tipo de las carreteras y calles de Dinamarca,
+# Vejregler, Grundlag for udformning af trafikarealer (septiembre de 2023), p.
+# 42.
+id = "dk-vr-camion"
+name = "Camión 12,00 m (Vejregler)"
+class = "Lastbil med længden 12 m"
+# 39° = 0.680678408277 rad
+max_steer = 0.680678408277
+silueta = "camion"
+
+[[units]]
+length = 12.000
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.450
+rear_overhang = 3.750
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.450
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.250
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 42, «Lastbil med længden 12 m» (LV 12): planta acotada: 1,45, 6,8 y 3,75 m, 12 m de largo y 2,55 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,45 + 6,80 + 3,75 = 12,00 m. La planta acota un solo eje trasero, el equivalente, en el centro del tándem que dibuja la vista lateral, de 1,23 m leídos en ella"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 42, «Lastbil med længden 12 m» (LV 12): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes que calcula el modelo. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Lastbil med længden 12 m (LV 12)»: 44 gon, 39 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 44 gon son 39,6°, y su columna en grados dice 39. Se toma el menor de los dos (lado seguro), 39°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 11,82 m del centro, y la esquina delantera exterior de la carrocería, a 12,71 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 12,50 m, leídos en su dibujo vectorial"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 42, «Lastbil med længden 12 m» (LV 12): la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

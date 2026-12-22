@@ -977,15 +977,155 @@ fn motc_2026_friction_gives_the_minimum_radii_of_its_table_3_4() {
     }
 }
 
+/// Dinamarca: las Vejregler de 2023, Figur 7.1, p. 83, columna de la fricción
+/// lateral: la fórmula 7.2 (p. 82), µr = 0,28 · e^(−0,0096 · Vd), a la
+/// milésima.
+#[test]
+fn vejregler_2023_is_its_table_7_1_and_its_formula() {
+    let rows = [
+        (30.0, 0.210),
+        (40.0, 0.191),
+        (50.0, 0.173),
+        (55.0, 0.165),
+        (60.0, 0.157),
+        (70.0, 0.143),
+        (80.0, 0.130),
+        (90.0, 0.118),
+        (95.0, 0.112),
+        (100.0, 0.107),
+        (110.0, 0.097),
+        (120.0, 0.088),
+        (130.0, 0.080),
+    ];
+    assert_eq!(Standard::DkVejregler2023.table(), &rows);
+    for (v, f) in rows {
+        let formula = 0.28 * (-0.0096 * v).exp();
+        assert!(close((formula * 1000.0).round() / 1000.0, f), "{v} km/h");
+    }
+}
+
+/// Columbia Británica: el suplemento a la guía de la TAC, Table 330.B, p.
+/// 330-2: el factor z = 1 / emáx − 1 / (e + f)máx de cada velocidad, con el 6
+/// y con el 8 % de peralte máximo, es el de la f de Steerline, a la milésima.
+#[test]
+fn bc_moti_2019_is_its_table_330_b() {
+    // (velocidad en km/h, f, z con el 6 % y z con el 8 %).
+    let rows = [
+        (40.0, 0.17, 12.319, 8.500),
+        (50.0, 0.16, 12.121, 8.333),
+        (60.0, 0.15, 11.905, 8.152),
+        (70.0, 0.15, 11.905, 8.152),
+        (80.0, 0.14, 11.667, 7.955),
+        (90.0, 0.13, 11.404, 7.738),
+        (100.0, 0.12, 11.111, 7.500),
+        (110.0, 0.10, 10.417, 6.944),
+        (120.0, 0.09, 10.000, 6.618),
+        (130.0, 0.08, 9.524, 6.250),
+    ];
+    let table = Standard::CaBcMoti2019.table();
+    assert_eq!(table.len(), rows.len());
+    for (&(v, f), (speed, printed, z6, z8)) in table.iter().zip(rows) {
+        assert!(close(v, speed) && close(f, printed), "{v} km/h: {f}");
+        for (e, z) in [(0.06, z6), (0.08, z8)] {
+            let factor = 1.0 / e - 1.0 / (e + f);
+            assert!((factor - z).abs() < 0.000_51, "{v} km/h, {e}: {factor}");
+        }
+    }
+}
+
+/// Columbia Británica: la Table 330.A (p. 330-1) da el radio mínimo por
+/// velocidad con el 6 y con el 8 % de peralte. Con la f de Steerline sale cada
+/// uno a menos de 10 m, el redondeo de la tabla.
+#[test]
+fn bc_moti_2019_friction_gives_the_minimum_radii_of_its_table_330_a() {
+    for (v, r6, r8) in [
+        (40.0, 55.0, 50.0),
+        (50.0, 90.0, 80.0),
+        (60.0, 130.0, 120.0),
+        (70.0, 190.0, 170.0),
+        (80.0, 250.0, 230.0),
+        (90.0, 340.0, 300.0),
+        (100.0, 440.0, 390.0),
+        (110.0, 600.0, 530.0),
+        (120.0, 750.0, 670.0),
+    ] {
+        let f = table_friction(Standard::CaBcMoti2019, v).0;
+        for (e, printed) in [(0.06, r6), (0.08, r8)] {
+            let r: f64 = min_radius(v, e, f);
+            assert!((r - printed).abs() < 10.0, "{v} km/h, {e}: {r}");
+        }
+    }
+}
+
+/// Kenia: el RDM 1.3 de 2025, Table 3.14, p. 44. En las carreteras sin
+/// pavimentar, la misma tabla da menos hasta 110 km/h.
+#[test]
+fn rdm_1_3_is_its_table_3_14() {
+    let rows = [
+        (25.0, 0.21),
+        (40.0, 0.19),
+        (50.0, 0.17),
+        (60.0, 0.16),
+        (70.0, 0.14),
+        (80.0, 0.13),
+        (90.0, 0.12),
+        (100.0, 0.10),
+        (110.0, 0.10),
+        (120.0, 0.09),
+    ];
+    assert_eq!(Standard::KeRdm2025.table(), &rows);
+    let unpaved = [0.16, 0.15, 0.13, 0.12, 0.12, 0.11, 0.10, 0.09, 0.09];
+    for ((v, paved), unpaved) in rows.into_iter().zip(unpaved) {
+        assert!(paved > unpaved, "{v}");
+    }
+}
+
+/// Kenia: la Table 5.1 (p. 93) da, por velocidad y peralte, el radio mínimo, y
+/// lleva su propia fila de f, algo mayor a 65, 70, 85 y 100 km/h. Con la f de
+/// Steerline, los radios de esas velocidades salen mayores (lado seguro), y los
+/// demás, a menos de 5 m, el redondeo de la tabla.
+#[test]
+fn rdm_1_3_friction_never_gives_a_smaller_radius_than_its_table_5_1() {
+    // (velocidad en km/h, radios en m con un 4, 6 y 8 % de peralte): a 110
+    // km/h y más, la tabla no admite el 4 %.
+    let printed: [(f64, &[f64]); 12] = [
+        (120.0, &[755.0, 665.0]),
+        (110.0, &[595.0, 530.0]),
+        (100.0, &[525.0, 465.0, 415.0]),
+        (90.0, &[400.0, 355.0, 320.0]),
+        (85.0, &[335.0, 300.0, 270.0]),
+        (80.0, &[300.0, 265.0, 240.0]),
+        (70.0, &[205.0, 185.0, 170.0]),
+        (65.0, &[170.0, 155.0, 140.0]),
+        (60.0, &[140.0, 130.0, 120.0]),
+        (50.0, &[95.0, 85.0, 80.0]),
+        (40.0, &[55.0, 50.0, 45.0]),
+        (30.0, &[30.0, 26.0, 24.0]),
+    ];
+    for (v, radii) in printed {
+        let f = table_friction(Standard::KeRdm2025, v).0;
+        let slopes = [0.04, 0.06, 0.08];
+        for (&r, e) in radii.iter().zip(&slopes[3 - radii.len()..]) {
+            let model = min_radius(v, *e, f);
+            let kept = if [65.0, 70.0, 85.0, 100.0].contains(&v) {
+                model > r
+            } else {
+                (r - model).abs() < 5.0
+            };
+            assert!(kept, "{v} km/h, {e}: {r} / {model}");
+        }
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
-/// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018 y
-/// la LO 30/2013, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la 3.1-IC y la
-/// MOTC 2026, 19,5 km/h con la DNER 1999, 20,7 km/h con la N-V120, 20,9 km/h
-/// con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004,
-/// 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y el MOP y
-/// 24,7 km/h con la SCT.
+/// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018, la
+/// LO 30/2013 y la BC MoTI 2019, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la
+/// 3.1-IC y la MOTC 2026, 19,5 km/h con la DNER 1999, 20,0 km/h con las
+/// Vejregler 2023 y el RDM 1.3, 20,7 km/h con la N-V120, 20,9 km/h con la VGU
+/// 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la
+/// Austroads 2026, unos 24 km/h con AASHTO y el MOP y 24,7 km/h con la SCT.
 #[test]
 fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
@@ -1001,10 +1141,13 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((at(Standard::CnCjj37) - at(Standard::KrGujo)).abs() < 1e-6);
     assert!((17.95..18.05).contains(&at(Standard::PeDg2018)));
     assert!((at(Standard::FiLo30) - at(Standard::PeDg2018)).abs() < 1e-6);
+    assert!((at(Standard::CaBcMoti2019) - at(Standard::PeDg2018)).abs() < 1e-6);
     assert!((18.1..18.2).contains(&at(Standard::PlWrd24)));
     assert!((18.45..18.55).contains(&at(Standard::Es31Ic)));
     assert!((at(Standard::TwMotc2026) - at(Standard::Es31Ic)).abs() < 1e-6);
     assert!((19.45..19.55).contains(&at(Standard::BrDner1999)));
+    assert!((19.95..20.05).contains(&at(Standard::DkVejregler2023)));
+    assert!((at(Standard::KeRdm2025) - at(Standard::DkVejregler2023)).abs() < 1e-6);
     assert!((20.7..20.8).contains(&at(Standard::NoV120)));
     assert!((20.85..20.95).contains(&at(Standard::SeVgu2024)));
     assert!((21.35..21.45).contains(&at(Standard::AuMrwa2026)));
@@ -1047,6 +1190,12 @@ fn below_its_table_the_first_row_rules() {
     assert_eq!(table_friction(Standard::PlWrd24, 20.0), (0.173, false));
     assert_eq!(table_friction(Standard::NoV120, 30.0), (0.226, false));
     assert_eq!(table_friction(Standard::TwMotc2026, 10.0), (0.180, false));
+    assert_eq!(
+        table_friction(Standard::DkVejregler2023, 20.0),
+        (0.210, false)
+    );
+    assert_eq!(table_friction(Standard::CaBcMoti2019, 30.0), (0.17, false));
+    assert_eq!(table_friction(Standard::KeRdm2025, 20.0), (0.21, false));
 }
 
 #[test]
@@ -1074,13 +1223,19 @@ fn above_its_table_the_last_row_rules_and_says_so() {
     assert_eq!(table_friction(Standard::PlWrd24, 90.0), (0.080, true));
     assert_eq!(table_friction(Standard::NoV120, 120.0), (0.072, true));
     assert_eq!(table_friction(Standard::TwMotc2026, 130.0), (0.100, true));
+    assert_eq!(
+        table_friction(Standard::DkVejregler2023, 140.0),
+        (0.080, true)
+    );
+    assert_eq!(table_friction(Standard::CaBcMoti2019, 140.0), (0.08, true));
+    assert_eq!(table_friction(Standard::KeRdm2025, 130.0), (0.09, true));
 }
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
 /// bisección: hace falta que f no suba con la velocidad. Baja, salvo en los
 /// tramos llanos de las tablas de Japón, de Corea, de China, del Perú, de
-/// Brasil y de Australia, que la publican igual en varias velocidades;
-/// ninguna sube, y cada una baja en total.
+/// Brasil, de Australia, de Columbia Británica y de Kenia, que la publican
+/// igual en varias velocidades; ninguna sube, y cada una baja en total.
 #[test]
 fn every_table_rises_in_speed_and_never_rises_in_friction() {
     for standard in Standard::ALL {
@@ -1139,7 +1294,8 @@ fn each_standard_is_saved_by_its_id() {
 /// Las nuevas van al final: primero las de Italia, luego las de Japón y de
 /// Corea, luego las de China y de México, luego la del Perú y la de Brasil,
 /// luego las dos de Australia, la de Australia Occidental y la de Austroads,
-/// luego las de Suecia, Finlandia y Polonia, y luego las de Noruega y Taiwán.
+/// luego las de Suecia, Finlandia y Polonia, luego las de Noruega y Taiwán, y
+/// luego las de Dinamarca, Columbia Británica y Kenia.
 #[test]
 fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [
@@ -1187,8 +1343,16 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
         [Standard::SeVgu2024, Standard::FiLo30, Standard::PlWrd24]
     );
     assert_eq!(
-        Standard::ALL[18..],
+        Standard::ALL[18..20],
         [Standard::NoV120, Standard::TwMotc2026]
+    );
+    assert_eq!(
+        Standard::ALL[20..],
+        [
+            Standard::DkVejregler2023,
+            Standard::CaBcMoti2019,
+            Standard::KeRdm2025
+        ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
     assert_eq!(Standard::ItUrban.id(), "dm-2001-urbane");
@@ -1206,6 +1370,9 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::PlWrd24.id(), "wr-d-24-2");
     assert_eq!(Standard::NoV120.id(), "v120-2022");
     assert_eq!(Standard::TwMotc2026.id(), "motc-2026");
+    assert_eq!(Standard::DkVejregler2023.id(), "vejregler-2023");
+    assert_eq!(Standard::CaBcMoti2019.id(), "bc-moti-2019");
+    assert_eq!(Standard::KeRdm2025.id(), "rdm-1.3-2025");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

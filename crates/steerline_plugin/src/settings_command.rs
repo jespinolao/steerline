@@ -492,7 +492,10 @@ mod tests {
                 "LO 30/2013 (Finlandia)",
                 "WR-D-24-2 (Polonia)",
                 "N-V120 (Noruega)",
-                "MOTC 2026 (Taiwán)"
+                "MOTC 2026 (Taiwán)",
+                "Vejregler 2023 (Dinamarca)",
+                "BC MoTI 2019 (Canadá)",
+                "RDM 1.3 (Kenia)"
             ]
         );
         assert_eq!(index, 0);
