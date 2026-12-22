@@ -21,7 +21,7 @@ La vista lateral de un vehículo sale, por regla general, de su [modelo 3D](mode
 - La vista trae aparte el contorno aparente (lo que tiene vehículo a un solo lado, también los arcos de los pasos de rueda), que la vista de la biblioteca repasa más grueso. La ficha dibuja solo los trazos: unos cientos de entidades en el vehículo más detallado.
 - La vista llega al alto publicado del vehículo, como su modelo 3D.
 
-Armar el modelo toma hasta unas décimas de segundo, así que la vista se genera una vez por vehículo (con sus medidas) y se guarda mientras OCS está abierto. Al cargar el complemento, las vistas de la biblioteca se preparan en segundo plano (en unos dos segundos), y la biblioteca las muestra sin esperar.
+Armar el modelo toma hasta unas décimas de segundo, así que la vista se genera una vez por vehículo (con sus medidas) y se guarda mientras OCS está abierto. Al cargar el complemento, las vistas de la biblioteca se preparan en segundo plano (en unos cinco segundos), y la biblioteca las muestra sin esperar.
 
 ## Grupos de ejes
 
