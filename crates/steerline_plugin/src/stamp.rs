@@ -1168,17 +1168,20 @@ mod tests {
     }
 
     /// Las letras con diacríticos de los alfabetos de los idiomas de la
-    /// interfaz, en minúscula: castellano, francés, alemán, italiano y
-    /// portugués (el inglés no tiene). Es una lista fija, no las letras que
-    /// traigan los catálogos: así un nombre traducido con una letra ajena,
-    /// como la «ō» de una transcripción con macrones, no se permite a sí
-    /// mismo. Un idioma nuevo suma su alfabeto.
-    const INTERFACE_ALPHABETS: [&str; 5] = [
+    /// interfaz, en minúscula: castellano, francés, alemán, italiano,
+    /// portugués, polaco y finlandés (el inglés no tiene; el finlandés, sin la
+    /// «š» ni la «ž», que solo trae en préstamos). Es una lista fija, no las
+    /// letras que traigan los catálogos: así un nombre traducido con una letra
+    /// ajena, como la «ō» de una transcripción con macrones, no se permite a
+    /// sí mismo. Un idioma nuevo suma su alfabeto.
+    const INTERFACE_ALPHABETS: [&str; 7] = [
         "áéíñóúü",          // castellano
         "àâæçèéêëîïôœùûüÿ", // francés
         "äöüß",             // alemán
         "àèéìíîòóùú",       // italiano
         "àáâãçéêíóôõú",     // portugués
+        "ąćęłńóśźż",        // polaco
+        "äåö",              // finlandés
     ];
 
     fn interface_letters() -> std::collections::BTreeSet<char> {
@@ -1210,11 +1213,15 @@ mod tests {
     /// La lista es fija: deja pasar las letras de los alfabetos de la
     /// interfaz que ningún catálogo usa todavía, como la «ë» de «Citroën», y
     /// rechaza las demás, aunque un catálogo las escriba. Una mayúscula pasa
-    /// por su minúscula, como la «Ã» y la «Õ» del portugués.
+    /// por su minúscula, como la «Ã» y la «Õ» del portugués, la «Ł» del polaco
+    /// y la «Å» del finlandés.
     #[test]
     fn drawn_letters_are_those_of_the_interface_alphabets() {
         let letters = interface_letters();
-        for c in ['ë', 'Œ', 'ß', 'Ñ', 'ì', 'ã', 'Ã', 'õ', 'Õ'] {
+        for c in [
+            'ë', 'Œ', 'ß', 'Ñ', 'ì', 'ã', 'Ã', 'õ', 'Õ', 'ą', 'ć', 'ę', 'ł', 'Ł', 'ń', 'ś', 'ź',
+            'ż', 'Ż', 'å', 'Å',
+        ] {
             assert!(latin(c, &letters), "{c}");
         }
         for c in ['ō', 'š', 'α', 'あ', '가'] {
@@ -1284,8 +1291,8 @@ mod tests {
 
     /// En chino, japonés y coreano, la ficha se dibuja como en inglés: sus
     /// textos y sus números, el nombre del vehículo y la fricción incluidos.
-    /// El portugués, que se escribe con letras latinas, la dibuja en
-    /// portugués.
+    /// El portugués, el polaco y el finlandés, que se escriben con letras
+    /// latinas, la dibujan en su idioma.
     #[test]
     fn a_language_not_written_in_latin_script_draws_the_stamp_in_english() {
         use crate::i18n::{speaking, Language};
@@ -1322,12 +1329,18 @@ mod tests {
         for language in [Language::Chinese, Language::Japanese, Language::Korean] {
             assert_eq!(drawn(language), english, "{language:?}");
         }
-        let portuguese = drawn(Language::Portuguese);
-        assert!(
-            portuguese[0].iter().any(|t| t.starts_with("Nome: ")),
-            "{:?}",
-            portuguese[0]
-        );
+        for (language, name) in [
+            (Language::Portuguese, "Nome: "),
+            (Language::Polish, "Nazwa: "),
+            (Language::Finnish, "Nimi: "),
+        ] {
+            let own = drawn(language);
+            assert!(
+                own[0].iter().any(|t| t.starts_with(name)),
+                "{language:?}: {:?}",
+                own[0]
+            );
+        }
     }
 
     /// La ficha que se dibuja de la motoniveladora lleva el tope de sus

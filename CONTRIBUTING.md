@@ -65,9 +65,9 @@ A vehicle of the library is more than its file. It also has its 2D and 3D drawin
 
 If you change the code, keep its rules for the interface:
 
-- Every text the user sees lives in the nine catalogs of `crates/steerline_plugin/locales/`: `es-ES/steerline.ftl`, the original, and `en-US`, `fr-FR`, `de-DE`, `it-IT`, `zh-CN`, `ja-JP`, `ko-KR` and `pt-BR`, with the same message ids.
+- Every text the user sees lives in the eleven catalogs of `crates/steerline_plugin/locales/`: `es-ES/steerline.ftl`, the original, and `en-US`, `fr-FR`, `de-DE`, `it-IT`, `zh-CN`, `ja-JP`, `ko-KR`, `pt-BR`, `pl-PL` and `fi-FI`, with the same message ids.
 - The interface shows short prompts, errors, labels, option names and the commands list, and no explanatory messages.
-- Spanish, French, German, Italian and Portuguese text write decimals with a comma; English, Chinese, Japanese and Korean, with a point.
+- Spanish, French, German, Italian, Portuguese, Polish and Finnish text write decimals with a comma; English, Chinese, Japanese and Korean, with a point.
 - Under a Chinese, Japanese or Korean interface, what Steerline draws is in English, because drawing fonts may lack their glyphs.
 
 AI agents working in the repository read [`AGENTS.md`](AGENTS.md).

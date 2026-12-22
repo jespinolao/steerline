@@ -4,14 +4,14 @@
 //!
 //! El castellano (`es-ES`) es el texto original; el inglés (`en-US`), el
 //! francés (`fr-FR`), el alemán (`de-DE`), el italiano (`it-IT`), el chino
-//! simplificado (`zh-CN`), el japonés (`ja-JP`), el coreano (`ko-KR`) y el
-//! portugués de Brasil (`pt-BR`) son sus traducciones. El inglés es además
-//! el respaldo, como en OCS: cualquier otro idioma muestra inglés. El idioma
-//! se decide una vez, al iniciarse el complemento, y todo lo que Steerline
-//! muestra se arma en él, salvo lo que se dibuja en un idioma que no se
-//! escribe con letras latinas: eso va en inglés (`drawing`). Al cambiar de
-//! idioma, OCS inicia de nuevo sus complementos con el idioma nuevo (OCS
-//! #3852, desde la 2026.49).
+//! simplificado (`zh-CN`), el japonés (`ja-JP`), el coreano (`ko-KR`), el
+//! portugués de Brasil (`pt-BR`), el polaco (`pl-PL`) y el finlandés
+//! (`fi-FI`) son sus traducciones. El inglés es además el respaldo, como en
+//! OCS: cualquier otro idioma muestra inglés. El idioma se decide una vez, al
+//! iniciarse el complemento, y todo lo que Steerline muestra se arma en él,
+//! salvo lo que se dibuja en un idioma que no se escribe con letras latinas:
+//! eso va en inglés (`drawing`). Al cambiar de idioma, OCS inicia de nuevo sus
+//! complementos con el idioma nuevo (OCS #3852, desde la 2026.49).
 
 use std::cell::Cell;
 use std::sync::OnceLock;
@@ -36,11 +36,13 @@ pub enum Language {
     Japanese,
     Korean,
     Portuguese,
+    Polish,
+    Finnish,
 }
 
 impl Language {
     /// Todos, en el orden de su declaración: el de sus catálogos.
-    pub const ALL: [Language; 9] = [
+    pub const ALL: [Language; 11] = [
         Language::Spanish,
         Language::English,
         Language::French,
@@ -50,6 +52,8 @@ impl Language {
         Language::Japanese,
         Language::Korean,
         Language::Portuguese,
+        Language::Polish,
+        Language::Finnish,
     ];
 
     /// La etiqueta de su catálogo. El chino es el simplificado, y el
@@ -65,6 +69,8 @@ impl Language {
             Language::Japanese => "ja-JP",
             Language::Korean => "ko-KR",
             Language::Portuguese => "pt-BR",
+            Language::Polish => "pl-PL",
+            Language::Finnish => "fi-FI",
         }
     }
 
@@ -72,10 +78,11 @@ impl Language {
     /// cualquier región: castellano para `es` (`es-ES`, `es-CL`, `es-419`),
     /// francés para `fr` (`fr-FR`, `fr-CA`), alemán para `de` (`de-DE`,
     /// `de-AT`, `de-CH`), italiano para `it` (`it-IT`, `it-CH`), japonés para
-    /// `ja`, coreano para `ko` y el portugués de Brasil para `pt` (`pt-BR`,
-    /// `pt-PT`, `pt-AO`), el único portugués de Steerline y de OCS; el chino,
-    /// según su escritura (`chinese`). Inglés para las demás, también para
-    /// una que solo empieza igual (`frr`, el frisón septentrional).
+    /// `ja`, coreano para `ko`, polaco para `pl`, finlandés para `fi` y el
+    /// portugués de Brasil para `pt` (`pt-BR`, `pt-PT`, `pt-AO`), el único
+    /// portugués de Steerline y de OCS; el chino, según su escritura
+    /// (`chinese`). Inglés para las demás, también para una que solo empieza
+    /// igual (`frr`, el frisón septentrional).
     pub fn of_tag(tag: &str) -> Language {
         let mut subtags = tag.trim().split(['-', '_']);
         let primary = subtags.next().unwrap_or_default();
@@ -88,6 +95,8 @@ impl Language {
             "ja" => Language::Japanese,
             "ko" => Language::Korean,
             "pt" => Language::Portuguese,
+            "pl" => Language::Polish,
+            "fi" => Language::Finnish,
             _ => Language::English,
         }
     }
@@ -106,15 +115,17 @@ impl Language {
     }
 
     /// El separador decimal de sus números: la coma en castellano, francés,
-    /// alemán, italiano y portugués; el punto en inglés, chino, japonés y
-    /// coreano.
+    /// alemán, italiano, portugués, polaco y finlandés; el punto en inglés,
+    /// chino, japonés y coreano.
     pub fn decimal_separator(self) -> char {
         match self {
             Language::Spanish
             | Language::French
             | Language::German
             | Language::Italian
-            | Language::Portuguese => ',',
+            | Language::Portuguese
+            | Language::Polish
+            | Language::Finnish => ',',
             Language::English | Language::Chinese | Language::Japanese | Language::Korean => '.',
         }
     }
@@ -131,7 +142,9 @@ impl Language {
             | Language::French
             | Language::German
             | Language::Italian
-            | Language::Portuguese => self,
+            | Language::Portuguese
+            | Language::Polish
+            | Language::Finnish => self,
         }
     }
 }
@@ -270,9 +283,9 @@ macro_rules! tr {
 }
 
 /// `text`, un número escrito por Rust (con punto decimal), con el separador
-/// decimal del idioma: coma en castellano, francés, alemán, italiano y
-/// portugués, punto en inglés, chino, japonés y coreano. Todos los números
-/// que se muestran pasan por aquí.
+/// decimal del idioma: coma en castellano, francés, alemán, italiano,
+/// portugués, polaco y finlandés, punto en inglés, chino, japonés y coreano.
+/// Todos los números que se muestran pasan por aquí.
 fn localized(text: String) -> String {
     match language().decimal_separator() {
         '.' => text,
@@ -292,13 +305,13 @@ pub fn shortest(x: f64) -> String {
 }
 
 /// Un número como se escribe en un cuadro, con el separador decimal del
-/// idioma: en castellano, francés, alemán, italiano y portugués, la coma o
-/// también el punto, por costumbre del CAD; en inglés, chino, japonés y
-/// coreano, solo el punto, porque allí la coma separa los miles. Con más de
-/// un separador no es un número: un separador de miles no se toma nunca por
-/// el decimal. Las cifras y los signos que escribe un IME chino, japonés o
-/// coreano, y el signo menos de un texto impreso, valen como los ASCII
-/// (`ascii_form`).
+/// idioma: en castellano, francés, alemán, italiano, portugués, polaco y
+/// finlandés, la coma o también el punto, por costumbre del CAD; en inglés,
+/// chino, japonés y coreano, solo el punto, porque allí la coma separa los
+/// miles. Con más de un separador no es un número: un separador de miles no se
+/// toma nunca por el decimal. Las cifras y los signos que escribe un IME
+/// chino, japonés o coreano, y el signo menos de un texto impreso, valen como
+/// los ASCII (`ascii_form`).
 pub fn parse_number(text: &str) -> Option<f64> {
     let text: String = text.trim().chars().map(ascii_form).collect();
     if text.chars().filter(|c| matches!(c, ',' | '.')).count() > 1 {
@@ -505,6 +518,24 @@ mod tests {
         assert_eq!(Language::Portuguese.tag(), "pt-BR");
     }
 
+    #[test]
+    fn ocs_language_in_polish_or_finnish_gives_it() {
+        for tag in ["pl-PL", "pl", "PL-pl", " pl_PL "] {
+            assert_eq!(
+                Language::choose(Some(tag), &system(&["en-US"])),
+                Language::Polish,
+                "{tag}"
+            );
+        }
+        for tag in ["fi-FI", "fi", "FI-fi", " fi_FI "] {
+            assert_eq!(
+                Language::choose(Some(tag), &system(&["en-US"])),
+                Language::Finnish,
+                "{tag}"
+            );
+        }
+    }
+
     /// El chino simplificado, por su escritura (`Hans`) o, sin ella, por su
     /// región: China continental y Singapur. `zh` a secas también, como lo
     /// resuelve OCS.
@@ -531,16 +562,19 @@ mod tests {
     /// Solo la subetiqueta principal decide: `frr` (frisón septentrional) no
     /// es francés, ni `del` (delaware) alemán, ni `itl` (itelmeno) italiano,
     /// ni `jam` (criollo jamaiquino) japonés, ni `kok` (konkani) coreano, ni
-    /// `pto` (zo'é) portugués, ni `zha` (chuang) chino. El neerlandés, que OCS
-    /// tiene y Steerline no, muestra inglés, como el chino tradicional, por
-    /// su escritura (`Hant`) o por su región (Taiwán, Hong Kong y Macao),
-    /// mientras Steerline no tenga su catálogo.
+    /// `pto` (zo'é) portugués, ni `plt` (malgache de la meseta) polaco, ni
+    /// `fil` (filipino) finlandés, ni `zha` (chuang) chino. El neerlandés, que
+    /// OCS tiene y Steerline no, y el sueco, que no tiene ninguno de los dos,
+    /// muestran inglés, como el chino tradicional, por su escritura (`Hant`) o
+    /// por su región (Taiwán, Hong Kong y Macao), mientras Steerline no tenga
+    /// su catálogo.
     #[test]
     fn any_other_ocs_language_gives_english() {
         for tag in [
             "en-US",
             "en-GB",
             "nl-NL",
+            "sv-SE",
             "et-EE",
             "frr-DE",
             "del",
@@ -548,6 +582,8 @@ mod tests {
             "jam",
             "kok-IN",
             "pto",
+            "plt",
+            "fil-PH",
             "zha",
             "zh-TW",
             "zh-HK",
@@ -603,6 +639,14 @@ mod tests {
         assert_eq!(
             Language::choose(None, &system(&["pt-PT", "en-US"])),
             Language::Portuguese
+        );
+        assert_eq!(
+            Language::choose(None, &system(&["pl-PL", "en-US"])),
+            Language::Polish
+        );
+        assert_eq!(
+            Language::choose(None, &system(&["fi-FI", "sv-FI"])),
+            Language::Finnish
         );
         assert_eq!(
             Language::choose(None, &system(&["nl-NL", "it-IT"])),
@@ -667,6 +711,8 @@ mod tests {
                 (Some("ja-JP"), Language::Japanese),
                 (Some("ko-KR"), Language::Korean),
                 (Some("pt-BR"), Language::Portuguese),
+                (Some("pl-PL"), Language::Polish),
+                (Some("fi-FI"), Language::Finnish),
                 (None, system_language()),
             ],
         );
@@ -746,13 +792,15 @@ mod tests {
             assert_eq!(shortest(2.5), "2.5");
             assert_eq!(shortest(3.0), "3");
         });
-        // El francés, el alemán, el italiano y el portugués escriben la coma
-        // decimal, como el castellano.
+        // El francés, el alemán, el italiano, el portugués, el polaco y el
+        // finlandés escriben la coma decimal, como el castellano.
         for language in [
             Language::French,
             Language::German,
             Language::Italian,
             Language::Portuguese,
+            Language::Polish,
+            Language::Finnish,
         ] {
             speaking(language, || {
                 assert_eq!(fixed(1.5, 2), "1,50", "{language:?}");
@@ -800,11 +848,11 @@ mod tests {
         assert_eq!(parse_number("−2,5"), Some(-2.5));
     }
 
-    /// En castellano, francés, alemán, italiano y portugués se lee la coma
-    /// decimal y también el punto, por costumbre del CAD; en inglés, chino,
-    /// japonés y coreano, solo el punto: allí la coma es la de los miles
-    /// («10,430» en una ficha japonesa). Con más de un separador no es un
-    /// número: nunca se lee uno mil veces más chico.
+    /// En castellano, francés, alemán, italiano, portugués, polaco y finlandés
+    /// se lee la coma decimal y también el punto, por costumbre del CAD; en
+    /// inglés, chino, japonés y coreano, solo el punto: allí la coma es la de
+    /// los miles («10,430» en una ficha japonesa). Con más de un separador no
+    /// es un número: nunca se lee uno mil veces más chico.
     #[test]
     fn typed_numbers_read_the_decimal_separator_of_each_language() {
         assert_eq!(parse_number("2,5"), Some(2.5));
@@ -837,13 +885,15 @@ mod tests {
                 }
             });
         }
-        // En francés, en alemán, en italiano y en portugués, como en
-        // castellano: la coma o el punto.
+        // En francés, en alemán, en italiano, en portugués, en polaco y en
+        // finlandés, como en castellano: la coma o el punto.
         for language in [
             Language::French,
             Language::German,
             Language::Italian,
             Language::Portuguese,
+            Language::Polish,
+            Language::Finnish,
         ] {
             speaking(language, || {
                 assert_eq!(parse_number("2,5"), Some(2.5), "{language:?}");
@@ -1047,6 +1097,8 @@ mod tests {
         let japanese = speaking(Language::Japanese, || tr!("plugin", "description"));
         let korean = speaking(Language::Korean, || tr!("plugin", "description"));
         let portuguese = speaking(Language::Portuguese, || tr!("plugin", "description"));
+        let polish = speaking(Language::Polish, || tr!("plugin", "description"));
+        let finnish = speaking(Language::Finnish, || tr!("plugin", "description"));
         assert!(spanish.starts_with("Trayectorias de giro"), "{spanish}");
         assert!(english.starts_with("Vehicle"), "{english}");
         assert!(french.starts_with("Épures de giration"), "{french}");
@@ -1059,5 +1111,7 @@ mod tests {
             portuguese.starts_with("Trajetórias de giro"),
             "{portuguese}"
         );
+        assert!(polish.starts_with("Korytarze ruchu pojazdów"), "{polish}");
+        assert!(finnish.starts_with("Ajoneuvojen ajourat"), "{finnish}");
     }
 }

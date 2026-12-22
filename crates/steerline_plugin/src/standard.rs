@@ -589,5 +589,51 @@ mod tests {
                 "WR-D-24-2 (Polônia)",
             ])
         );
+        assert_eq!(
+            names(Language::Polish),
+            named([
+                "MOP (Chile)",
+                "AASHTO (USA)",
+                "Norma 3.1-IC (Hiszpania)",
+                "Sétra 2006, confort (Francja)",
+                "DM 2001 extraurbane (Włochy)",
+                "DM 2001 urbane (Włochy)",
+                "Kozorei (Japonia)",
+                "Gujo Gyuchik (Korea)",
+                "CJJ 37-2012 (Chiny)",
+                "NOM-004-SEDATU-2023 (Meksyk)",
+                "SCT 2018, intersecciones (Meksyk)",
+                "DG-2018 (Peru)",
+                "DNER 1999 (Brazylia)",
+                "MRWA 2026 (Australia Zachodnia)",
+                "Austroads 2026 (Australia)",
+                "VGU 2024 (Szwecja)",
+                "LO 30/2013 (Finlandia)",
+                "WR-D-24-2 (Polska)",
+            ])
+        );
+        assert_eq!(
+            names(Language::Finnish),
+            named([
+                "MOP (Chile)",
+                "AASHTO (USA)",
+                "Norma 3.1-IC (Espanja)",
+                "Sétra 2006, confort (Ranska)",
+                "DM 2001 extraurbane (Italia)",
+                "DM 2001 urbane (Italia)",
+                "Kozorei (Japani)",
+                "Gujo Gyuchik (Korea)",
+                "CJJ 37-2012 (Kiina)",
+                "NOM-004-SEDATU-2023 (Meksiko)",
+                "SCT 2018, intersecciones (Meksiko)",
+                "DG-2018 (Peru)",
+                "DNER 1999 (Brasilia)",
+                "MRWA 2026 (Länsi-Australia)",
+                "Austroads 2026 (Australia)",
+                "VGU 2024 (Ruotsi)",
+                "LO 30/2013 (Suomi)",
+                "WR-D-24-2 (Puola)",
+            ])
+        );
     }
 }

@@ -7,7 +7,9 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
-  <a href="README.pt-BR.md">Português (Brasil)</a>
+  <a href="README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.fi.md">Suomi</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -65,7 +67,7 @@ Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.
 
 ## 语言
 
-Steerline 使用 OCS 中选择的语言：西班牙语、英语、法语、德语、意大利语、简体中文、日语、韩语或巴西葡萄牙语。任何葡萄牙语（包括欧洲葡萄牙语）都显示巴西葡萄牙语；其他任何语言（包括繁体中文）都显示英语。使用中文、日语或韩语界面时，Steerline 绘制到图形中的文字（车辆参数表、速度曲线和模板标注）使用英语，因为图形字体可能没有这些语言的字符；您为自己的车辆起的名称按输入的原样绘制。更改语言后，Steerline 无需重新启动 OCS 即可切换：自 OCS 2026.49 起（OCS PR #3852），OCS 会以新语言重新启动其插件。用户指南有英语版 [docs/guide.md](../guide.md) 和西班牙语版 [docs/guia.md](../guia.md)。
+Steerline 使用 OCS 中选择的语言：西班牙语、英语、法语、德语、意大利语、简体中文、日语、韩语、巴西葡萄牙语、波兰语或芬兰语。任何葡萄牙语（包括欧洲葡萄牙语）都显示巴西葡萄牙语；其他任何语言（包括繁体中文）都显示英语。使用中文、日语或韩语界面时，Steerline 绘制到图形中的文字（车辆参数表、速度曲线和模板标注）使用英语，因为图形字体可能没有这些语言的字符；您为自己的车辆起的名称按输入的原样绘制。更改语言后，Steerline 无需重新启动 OCS 即可切换：自 OCS 2026.49 起（OCS PR #3852），OCS 会以新语言重新启动其插件。用户指南有英语版 [docs/guide.md](../guide.md) 和西班牙语版 [docs/guia.md](../guia.md)。
 
 ## 参与贡献
 

@@ -7,7 +7,9 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
-  <a href="README.pt-BR.md">Português (Brasil)</a>
+  <a href="README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.fi.md">Suomi</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -65,7 +67,7 @@ Steerline nécessite **OCS 2026.52** (API d'extensions 81) sous Windows, Linux o
 
 ## Langues
 
-Steerline parle la langue choisie dans OCS : espagnol, anglais, français, allemand, italien, chinois simplifié, japonais, coréen ou portugais du Brésil. Tout portugais, y compris celui du Portugal, affiche le portugais du Brésil ; toute autre langue, y compris le chinois traditionnel, affiche l'anglais. En chinois, en japonais et en coréen, les textes que Steerline dessine (la fiche du véhicule, le profil de vitesse et les étiquettes des gabarits) sont en anglais, car les polices du dessin peuvent ne pas en avoir les caractères ; les noms que vous donnez à vos propres véhicules sont dessinés tels que vous les avez écrits. Un changement de langue atteint Steerline sans redémarrer OCS : depuis OCS 2026.49 (PR #3852 d'OCS), OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
+Steerline parle la langue choisie dans OCS : espagnol, anglais, français, allemand, italien, chinois simplifié, japonais, coréen, portugais du Brésil, polonais ou finnois. Tout portugais, y compris celui du Portugal, affiche le portugais du Brésil ; toute autre langue, y compris le chinois traditionnel, affiche l'anglais. En chinois, en japonais et en coréen, les textes que Steerline dessine (la fiche du véhicule, le profil de vitesse et les étiquettes des gabarits) sont en anglais, car les polices du dessin peuvent ne pas en avoir les caractères ; les noms que vous donnez à vos propres véhicules sont dessinés tels que vous les avez écrits. Un changement de langue atteint Steerline sans redémarrer OCS : depuis OCS 2026.49 (PR #3852 d'OCS), OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
 
 ## Contribuer
 

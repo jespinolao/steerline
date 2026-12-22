@@ -29,28 +29,28 @@ track = 1.690
 tyre_width = 0.21
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd osobowy» (PO): «Długość pojazdu» 5,10 m y «Szerokość pojazdu» 1,85 m; lámina «Z.1. Pojazd osobowy (PO)», p. 63 del PDF: planta del vehículo con su largo, «5,1», y su ancho, «1,9», acotados, y sus ruedas dibujadas, sin más cotas"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
 derived = "La tabla solo da el largo y el ancho. Los ejes se leen en su planta, con el largo total como escala, a ±0,02 m. Eje delantero, a 0,90 m del frente (0,895 leídos), y trasero, a 3,90 m (3,888): 3,00 m entre ejes y 5,10 − 3,90 = 1,20 m de voladizo trasero. La tabla da 1,85 m de ancho, y la lámina acota 1,9 m, los que mide su dibujo: se toma el mayor (lado seguro)"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "lámina «Z.1. Pojazd osobowy (PO)», p. 63 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos de 0,21 m en los dos ejes. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina: neumático de 0,21 m, vía 1,90 − 0,21 = 1,690 m"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Pojazd osobowy» (PO): «Minimalny zewnętrzny promień skrętu» 7,35 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 7,75 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 4,85 m; leyenda de la lámina «Z.1. Pojazd osobowy (PO)», p. 63 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,00 m, w = 1,90 m y R = 7,35 m: atan(3,00 / (√(7,35² − 3,00²) − 0,95)) = 27,512°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 7,75 m del corredor serían 27,564°. Con él, esa esquina, viva, pasa a 7,76 m, y en el giro de 180° de la lámina el borde interior pasa a 4,81 m, frente a los 4,85 m impresos (prueba crates/steerline_engine/tests/wrd31.rs)"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "lámina «Z.1. Pojazd osobowy (PO)», p. 63 del PDF: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
 variant = "Standard"
 fields = ["corner_chamfer"]

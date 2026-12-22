@@ -7,7 +7,9 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
-  <a href="README.pt-BR.md">Português (Brasil)</a>
+  <a href="README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.fi.md">Suomi</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -65,7 +67,7 @@ O Steerline requer o **OCS 2026.52** (API de plugins 81) no Windows, no Linux ou
 
 ## Idiomas
 
-O Steerline fala o idioma escolhido no OCS: espanhol, inglês, francês, alemão, italiano, chinês simplificado, japonês, coreano ou português do Brasil. Qualquer português, inclusive o de Portugal, mostra o do Brasil; qualquer outro idioma, inclusive o chinês tradicional, mostra inglês. Em chinês, japonês e coreano, os textos que o Steerline desenha (a ficha do veículo, o perfil de velocidade e os rótulos dos gabaritos) ficam em inglês, porque as fontes do desenho podem não ter os seus caracteres; os nomes que você dá aos seus próprios veículos são desenhados como você os escreveu. Uma mudança de idioma chega ao Steerline sem reiniciar o OCS: desde o OCS 2026.49 (PR #3852 do OCS), o OCS reinicia os seus plugins com o novo idioma. O guia do usuário está em inglês, [docs/guide.md](../guide.md), e em espanhol, [docs/guia.md](../guia.md).
+O Steerline fala o idioma escolhido no OCS: espanhol, inglês, francês, alemão, italiano, chinês simplificado, japonês, coreano, português do Brasil, polonês ou finlandês. Qualquer português, inclusive o de Portugal, mostra o do Brasil; qualquer outro idioma, inclusive o chinês tradicional, mostra inglês. Em chinês, japonês e coreano, os textos que o Steerline desenha (a ficha do veículo, o perfil de velocidade e os rótulos dos gabaritos) ficam em inglês, porque as fontes do desenho podem não ter os seus caracteres; os nomes que você dá aos seus próprios veículos são desenhados como você os escreveu. Uma mudança de idioma chega ao Steerline sem reiniciar o OCS: desde o OCS 2026.49 (PR #3852 do OCS), o OCS reinicia os seus plugins com o novo idioma. O guia do usuário está em inglês, [docs/guide.md](../guide.md), e em espanhol, [docs/guia.md](../guia.md).
 
 ## Como contribuir
 

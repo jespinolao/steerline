@@ -43,28 +43,28 @@ track = 2.270
 tyre_width = 0.28
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Autobus przegubowy» (AP): «Długość pojazdu» 18,75 m y «Szerokość pojazdu» 2,55 m; lámina «Z.9. Autobus przegubowy (AP)», p. 71 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
 derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes, la articulación y las carrocerías se leen en su planta, con el largo total como escala, a ±0,02 m. Carrocería delantera: 10,75 m de largo, con sus ejes a 2,35 y 8,55 m del frente (6,20 m entre ellos) y 2,20 m de voladizo trasero; la articulación, a 11,25 m, queda 2,70 m detrás del segundo eje. Trasera: empieza a 11,74 m, 0,49 m detrás de la articulación (voladizo delantero −0,49); el tercer eje, a 16,25 m, queda 5,00 m detrás de ella, con 18,75 − 16,25 = 2,50 m de voladizo trasero: 7,01 m de largo. El fuelle mide 11,74 − 10,75 = 0,99 m. Cierre: 11,74 + 7,01 = 18,75 m"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "lámina «Z.9. Autobus przegubowy (AP)», p. 71 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos de 0,27 a 0,28 m en los tres ejes. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina: neumático de 0,28 m, vía 2,55 − 0,28 = 2,270 m"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Autobus przegubowy» (AP): «Minimalny zewnętrzny promień skrętu» 12,00 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 13,35 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 7,00 m; leyenda de la lámina «Z.9. Autobus przegubowy (AP)», p. 71 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,20 m, w = 2,55 m y R = 12,00 m: atan(6,20 / (√(12,00² − 6,20²) − 1,275)) = 34,565°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 13,35 m del corredor serían 34,629°. Con él, esa esquina, viva, pasa a 13,37 m, y en el giro de 180° de la lámina el borde interior pasa a 6,68 m, frente a los 7,00 m impresos (prueba crates/steerline_engine/tests/wrd31.rs). Las directrices no dan un ángulo máximo de articulación, y no se fija"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "lámina «Z.9. Autobus przegubowy (AP)», p. 71 del PDF: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
 variant = "Standard"
 fields = ["corner_chamfer"]

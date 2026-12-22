@@ -696,6 +696,8 @@ mod tests {
                     "車両を\n作成",
                     "차량\n만들기",
                     "Criar\nveículo",
+                    "Utwórz\npojazd",
+                    "Luo\najoneuvo",
                 ],
             ),
             // Un ítem de menú, en una sola línea.
@@ -711,6 +713,8 @@ mod tests {
                     "区間を削除",
                     "구간 삭제",
                     "Remover trecho",
+                    "Usuń odcinek",
+                    "Poista osuus",
                 ],
             ),
             (
@@ -725,13 +729,15 @@ mod tests {
                     "車両を\n変更",
                     "차량\n변경",
                     "Trocar\nveículo",
+                    "Zmień\npojazd",
+                    "Vaihda\najoneuvo",
                 ],
             ),
             (
                 "STLN DRIVE",
                 [
                     "Conducir", "Drive", "Conduire", "Fahren", "Conduci", "驾驶", "走行", "주행",
-                    "Conduzir",
+                    "Conduzir", "Jedź", "Aja",
                 ],
             ),
             (
@@ -746,6 +752,8 @@ mod tests {
                     "3D ビュー",
                     "3D 보기",
                     "Vista 3D",
+                    "Widok 3D",
+                    "3D-näkymä",
                 ],
             ),
             (
@@ -760,6 +768,8 @@ mod tests {
                     "設定",
                     "설정",
                     "Configurações",
+                    "Ustawienia",
+                    "Asetukset",
                 ],
             ),
             (
@@ -774,6 +784,8 @@ mod tests {
                     "コマンド",
                     "명령",
                     "Comandos",
+                    "Polecenia",
+                    "Komennot",
                 ],
             ),
         ];
