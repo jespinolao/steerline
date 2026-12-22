@@ -17,7 +17,8 @@
 //! `shell` (su sección de caja), `pods` (equipos del techo), `steps`
 //! (pisaderas), `bellows` (el fuelle de un articulado) y `units` (las
 //! unidades siguientes de un articulado), y en sus piezas `sides`, `cap`,
-//! `mullions` y `splits`. Los automóviles no los leen.
+//! `mullions` y `splits`. De esos campos, un automóvil solo lee `pods`: sus
+//! parrillas de techo.
 
 use std::{collections::BTreeMap, sync::OnceLock};
 
@@ -118,7 +119,8 @@ pub struct Spec {
     /// la leen los furgones y los buses (`shell`).
     #[serde(default)]
     pub shell: Option<Shell>,
-    /// Equipos sobre el techo (climatizador, baterías) de un bus.
+    /// Equipos sobre el techo (climatizador, baterías) de un bus; en un
+    /// automóvil, sus parrillas de techo (`x`, `width`, `top` y `color`).
     #[serde(default)]
     pub pods: Vec<Pod>,
     /// Pisaderas y peldaños (bajo la puerta corrediza de un furgón, en el
@@ -214,7 +216,7 @@ pub struct Pod {
     /// Radio (m) de sus bordes superiores.
     #[serde(default = "Pod::default_edge")]
     pub edge: f64,
-    /// Color (por omisión, la pintura).
+    /// Color (por omisión, la pintura; en una parrilla de techo, `trim`).
     #[serde(default)]
     pub color: Option<Role>,
     /// x (fracciones del largo) de juntas que lo cruzan (líneas).
@@ -889,7 +891,8 @@ impl Spec {
             }
         }
         let top = p.upper.iter().map(|q| q[1]).fold(f64::MIN, f64::max);
-        // Un bus puede llegar a su altura con un equipo del techo.
+        // Un bus puede llegar a su altura con un equipo del techo, y un
+        // automóvil, con su parrilla.
         let pods = self.pods.iter().map(|q| q.top).fold(f64::MIN, f64::max);
         if top > 1.0 + 1e-12 || ((top - 1.0).abs() > 1e-12 && (pods - 1.0).abs() > 1e-12) {
             return Err(if self.pods.is_empty() {

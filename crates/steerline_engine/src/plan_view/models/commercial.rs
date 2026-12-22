@@ -1643,10 +1643,14 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
 }
 
 pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
-    // El Rosa y el minibús de la VGU, que toma su forma.
+    // El Rosa, y el minibús de la VGU y el bus ligero de Hong Kong, que toman
+    // su forma.
     let is_rosa = matches!(
         id,
-        "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" | "se-vgu-minibus"
+        "ficha-bus-fuso-rosa-swb-22"
+            | "ficha-bus-fuso-rosa-lwb-standard"
+            | "se-vgu-minibus"
+            | "hk-tpdm-bus-ligero"
     );
     let interurban = matches!(
         id,
@@ -1665,6 +1669,13 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "pl-wrd31-bus-3-ejes"
             | "no-n100-bus-3-ejes"
             | "tw-motc-bus"
+            | "aashto-bus-14"
+            | "dk-vr-bus-12"
+            | "dk-vr-bus-13"
+            | "dk-vr-bus-15"
+            | "hk-tpdm-bus-turismo-austin"
+            | "hk-tpdm-bus-turismo-bedford"
+            | "ke-rdm-bus"
     );
     let nose = if is_rosa {
         0.74
@@ -1742,6 +1753,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "ficha-bus-wrightbus-new-routemaster" => Some((0.392, 0.513)),
         "ficha-bus-wrightbus-streetdeck-106" => None,
         _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
+        // Los de dos pisos de Hong Kong, con la forma del Enviro400.
+        "hk-tpdm-bus-fleetline" | "hk-tpdm-bus-metro" | "hk-tpdm-bus-12" => None,
         _ if interurban => Some((0.38, 0.62)),
         _ => Some((0.35, 0.57)),
     };

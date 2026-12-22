@@ -1,0 +1,86 @@
+# Tren modular B doble 25,18 m (Vejregler): el «Modulvogntog (MVT)», tracto de
+# tres ejes con un semirremolque corto que lleva la quinta rueda del segundo,
+# vehículo tipo de las carreteras y calles de Dinamarca, Vejregler, Grundlag
+# for udformning af trafikarealer (septiembre de 2023), p. 43.
+id = "dk-vr-tren-modular"
+name = "Tren modular B doble 25,18 m (Vejregler)"
+class = "Modulvogntog"
+# 38° = 0.663225115757 rad
+max_steer = 0.663225115757
+silueta = "semirremolque"
+
+[[units]]
+length = 6.110
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m", derived = "Se aplica también al tracto el alto del conjunto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.420
+rear_overhang = 1.470
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.030
+
+[units.steer_axle]
+position = 1.420
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.640
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 10.800
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.630
+rear_overhang = 1.680
+corner_chamfer = 0.0
+towed_from_hitch = 7.490
+hitch_from_rear_axle = 0.960
+
+[units.rear_axle]
+position = 9.120
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 13.610
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.550
+rear_overhang = 4.330
+corner_chamfer = 0.0
+towed_from_hitch = 7.730
+
+[units.rear_axle]
+position = 9.280
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 43, «Modulvogntog» (MVT): planta acotada: 1,42, 3,22, 0,69, 0,03, 0,78, 6,21, 1,82, 1,5, 0,05, 7,78, 1,31 y 4,33 m, 25,18 m de largo y 2,55 m de ancho; «Der findes forskellige typer af modulvogntog, men ovenstående er den mest pladskrævende»; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Desde el frente: eje delantero, 1,42 m; centro del tándem del tracto, 1,42 + 3,22 = 4,64 m, con sus ejes 0,69 m a cada lado, y el primer pivote 0,03 m detrás, a 4,67 m; cola del tracto, 4,64 + 0,69 + 0,78 = 6,11 m. Desde la cola: eje central del último trío, 25,18 − 4,33 = 20,85 m; segundo eje del primer semirremolque, 20,85 − 7,78 = 13,07 m, el primero 1,82 m antes, a 11,25 m, y su centro, a 12,16 m; el segundo pivote, 0,05 m detrás del segundo eje, a 13,12 m, y el frente del segundo semirremolque, 13,07 − 1,50 = 11,57 m. Del primer pivote al eje equivalente del primer semirremolque, 12,16 − 4,67 = 7,49 m; del segundo al suyo, 20,85 − 13,12 = 7,73 m. La planta no acota el frente de la primera caja ni la cola de su bastidor: leídos en la vista lateral, con el largo total como escala, van a 3,04 y 13,84 m"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 43, «Modulvogntog» (MVT): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Modulvogntog (MVT)»: 43 gon, 38 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 43 gon son 38,7°, y su columna en grados dice 38. Se toma el menor de los dos (lado seguro), 38°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 6,28 m del centro, y la esquina delantera exterior de la carrocería, a 7,12 m. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 43, «Modulvogntog» (MVT): la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

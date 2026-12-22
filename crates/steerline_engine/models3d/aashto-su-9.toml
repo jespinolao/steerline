@@ -1,0 +1,15 @@
+# Camión de 2 ejes SU-9 9,14 m (AASHTO): ficha de forma del modelo 3D.
+# Vehículo de diseño de AASHTO, de 4,11 m de alto: la forma del camión de 2
+# ejes de REDEVU (un Hino Serie 500), del mismo tamaño, a las medidas de su
+# archivo. Cambian los colores.
+base = "redevu-camion-2-ejes"
+vehicles = ["aashto-su-9"]
+style = "furgon"
+
+[colors]
+paint = [180, 196, 220]
+paint_note = "color de catálogo: azul claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [230, 230, 226]
+cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"

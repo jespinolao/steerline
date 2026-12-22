@@ -104,7 +104,33 @@ pub enum RearSteering {
         #[serde(default)]
         angle: f64,
     },
+    /// Ejes de una unidad arrastrada que giran con la articulación (el último
+    /// de un bus biarticulado): al revés que ella, `ratio` veces el ángulo
+    /// que forma con la unidad que la arrastra, sin pasar de
+    /// `MAX_ARTICULATION_STEER`.
+    ByArticulation { ratio: f64 },
+    /// Carga apoyada en dos soportes giratorios (los troncos de un camión
+    /// maderero): el de la unidad que tira, que es su enganche, y el del
+    /// remolque que la sigue, a `Unit::towed_from_hitch` de aquel, donde la
+    /// carga tiene su «eje trasero». La carga no lleva ruedas: las lleva el
+    /// remolque, la unidad siguiente. Una lanza telescópica lo une a la unidad
+    /// que tira, `hitch` metros detrás del soporte de esta, y se alarga y se
+    /// acorta para que la distancia entre los soportes no cambie. Guía el eje
+    /// delantero del remolque o, si este solo lleva los ejes que van bajo su
+    /// soporte, esos ejes: apuntan siempre a su enganche (`kinematics::reach`).
+    Reach { hitch: f64 },
 }
+
+/// Lo más que giran los ejes dirigidos por la articulación
+/// (`RearSteering::ByArticulation`), en radianes: 60°.
+pub(crate) const MAX_ARTICULATION_STEER: f64 = std::f64::consts::FRAC_PI_3;
+
+/// Lo menos que mide una lanza telescópica con el vehículo recto, de su
+/// enganche al eje que guía, y lo menos que va ese eje por delante del trasero
+/// de su remolque, en metros: más cerca, apuntarían a cualquier lado.
+pub const MIN_REACH: f64 = 0.5;
+/// Holgura (m) de los topes de `MIN_REACH`: el redondeo de una suma.
+const REACH_ROUNDING: f64 = 1e-9;
 
 impl RearSteering {
     fn validate(self, index: usize, unit_count: usize) -> Result<(), RearSteeringError> {
@@ -152,6 +178,17 @@ impl RearSteering {
                 }
                 validate_manual_angle(angle, max_angle)
             }
+            Self::ByArticulation { .. } if index == 0 => Err(E::ArticulationSteerNeedsTowedUnit),
+            Self::ByArticulation { ratio } if ratio > 0.0 && ratio <= 2.0 => Ok(()),
+            Self::ByArticulation { .. } => Err(E::ArticulationSteerRange),
+            // La carga va entre la unidad que tira y el remolque que la lleva.
+            Self::Reach { .. } if index == 0 || index + 1 == unit_count => {
+                Err(E::ReachNeedsTrailer)
+            }
+            // Lo que mide la lanza, con las medidas de la carga y del remolque
+            // (`Vehicle::validate`).
+            Self::Reach { hitch } if hitch.is_finite() && hitch > 0.0 => Ok(()),
+            Self::Reach { .. } => Err(E::ReachRange),
         }
     }
 }
@@ -196,6 +233,23 @@ pub enum RearSteeringError {
         angle: f64,
         limit: f64,
     },
+    ArticulationSteerNeedsTowedUnit,
+    /// `ratio` fuera de (0, 2].
+    ArticulationSteerRange,
+    /// La carga de una lanza telescópica no va entre la unidad que tira y el
+    /// remolque que la lleva.
+    ReachNeedsTrailer,
+    /// La lanza, con el vehículo recto, mide menos de `MIN_REACH`, de su
+    /// enganche al eje que guía.
+    ReachRange,
+    /// El remolque de la carga no gira sobre el soporte de esta: ella no lo
+    /// lleva en su «eje trasero» (`hitch_from_rear_axle` distinto de 0) o,
+    /// sin eje delantero, sus ejes no van bajo el soporte (`towed_from_hitch`
+    /// distinto de 0).
+    ReachBunk,
+    /// El remolque de una carga con dirección trasera propia: sus ejes ruedan
+    /// adonde los lleva la lanza.
+    ReachTrailerSteering,
     /// La unidad no tiene contrafase que activar.
     NoCounterPhase,
     /// La unidad no tiene mando manual del eje trasero.
@@ -239,6 +293,24 @@ impl std::fmt::Display for RearSteeringError {
                 degrees(*angle),
                 degrees(*limit)
             ),
+            E::ArticulationSteerNeedsTowedUnit => {
+                f.write_str("el giro de los ejes por la articulación requiere una unidad remolcada")
+            }
+            E::ArticulationSteerRange => {
+                f.write_str("ratio debe ser mayor que 0 y no pasar de 2")
+            }
+            E::ReachNeedsTrailer => f.write_str(
+                "la carga de una lanza telescópica va entre la unidad que tira y el remolque que la lleva",
+            ),
+            E::ReachRange => write!(
+                f,
+                "hitch debe ser mayor que 0 y dejar al menos {} m de lanza hasta el eje guiado",
+                num(MIN_REACH)
+            ),
+            E::ReachBunk => f.write_str(
+                "hitch_from_rear_axle de la carga debe ser 0 y, si su remolque no lleva steer_axle, también towed_from_hitch del remolque",
+            ),
+            E::ReachTrailerSteering => f.write_str("no se admite en el remolque de una carga"),
             E::NoCounterPhase => {
                 f.write_str("Esta unidad carece de dirección trasera en contrafase.")
             }
@@ -312,8 +384,14 @@ pub enum VehicleError {
         wheelbase: f64,
         joint: f64,
     },
-    /// Una unidad arrastrada con eje delantero.
+    /// Una unidad arrastrada con eje delantero, sin ser el remolque de una
+    /// carga (`RearSteering::Reach`).
     SteerAxleOnTowed {
+        unit: usize,
+    },
+    /// El eje delantero del remolque de una carga, el que guía la lanza, va
+    /// detrás del soporte de ella o a menos de `MIN_REACH` del eje trasero.
+    GuidedAxle {
         unit: usize,
     },
     /// El voladizo delantero de una unidad arrastrada no sale del enganche.
@@ -322,7 +400,8 @@ pub enum VehicleError {
         front_overhang: f64,
         from_hitch: f64,
     },
-    /// Una unidad arrastrada sin `towed_from_hitch` positivo.
+    /// Una unidad arrastrada sin `towed_from_hitch` positivo (en el remolque
+    /// de una carga puede ser 0).
     TowedFromHitch {
         unit: usize,
         value: Option<f64>,
@@ -487,9 +566,15 @@ impl std::fmt::Display for VehicleError {
                 num(*wheelbase),
                 num(*joint)
             ),
-            E::SteerAxleOnTowed { unit } => {
-                write!(f, "unit {unit}: steer_axle solo se admite en la unidad 1")
-            }
+            E::SteerAxleOnTowed { unit } => write!(
+                f,
+                "unit {unit}: steer_axle solo se admite en la unidad 1 o en el remolque de una carga"
+            ),
+            E::GuidedAxle { unit } => write!(
+                f,
+                "unit {unit}: steer_axle debe ir en el soporte de la carga o delante de él, y al menos {} m delante del eje trasero",
+                num(MIN_REACH)
+            ),
             E::TowedFront {
                 unit,
                 front_overhang,
@@ -599,7 +684,8 @@ pub struct Unit {
     /// `length` por `width`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub body: Vec<BodyPart>,
-    /// Solo la primera unidad.
+    /// La primera unidad y, si lo lleva, el remolque de una lanza telescópica
+    /// (`RearSteering::Reach`), que guía ese eje.
     pub steer_axle: Option<Axle>,
     /// Eje equivalente (centro del tándem).
     pub rear_axle: Axle,
@@ -691,6 +777,13 @@ impl Unit {
             Some(RearSteering::Manual { angle, .. }) => angle,
             _ => 0.0,
         }
+    }
+
+    /// Si la unidad es la carga de una lanza telescópica
+    /// (`RearSteering::Reach`): no lleva ruedas, van en el remolque que la
+    /// sigue.
+    pub fn is_load(&self) -> bool {
+        matches!(self.rear_steering, Some(RearSteering::Reach { .. }))
     }
 
     pub fn set_manual_rear_steer(&mut self, requested: f64) -> Result<(), RearSteeringError> {
@@ -980,11 +1073,21 @@ impl Vehicle {
                         value: a.track,
                     });
                 }
-                if !(a.tyre_width.is_finite() && a.tyre_width > 0.0) {
+                let tyre = a.tyre_width;
+                if u.is_load() {
+                    // Sobre soportes, sin neumáticos: valen 0.
+                    if !(tyre.is_finite() && tyre >= 0.0) {
+                        return Err(E::Negative {
+                            unit: n,
+                            field: tyre_width,
+                            value: tyre,
+                        });
+                    }
+                } else if !(tyre.is_finite() && tyre > 0.0) {
                     return Err(E::NotPositive {
                         unit: n,
                         field: tyre_width,
-                        value: a.tyre_width,
+                        value: tyre,
                     });
                 }
             }
@@ -1027,11 +1130,13 @@ impl Vehicle {
                     }
                 }
             } else {
-                if u.steer_axle.is_some() {
+                let carrier = self.units[i - 1].is_load();
+                if u.steer_axle.is_some() && !carrier {
                     return Err(E::SteerAxleOnTowed { unit: n });
                 }
                 match u.towed_from_hitch {
-                    Some(t) if t.is_finite() && t > 0.0 => {
+                    // Los ejes de un remolque de poste van bajo su soporte.
+                    Some(t) if t.is_finite() && (t > 0.0 || carrier && t == 0.0) => {
                         let from_hitch = u.rear_axle.position - t;
                         if (u.front_overhang - from_hitch).abs() > SUM_TOLERANCE {
                             return Err(E::TowedFront {
@@ -1048,6 +1153,7 @@ impl Vehicle {
                         })
                     }
                 }
+                self.validate_load(i - 1)?;
             }
             if n < self.units.len() {
                 match u.hitch_from_rear_axle {
@@ -1060,8 +1166,14 @@ impl Vehicle {
                     }
                 }
             }
-            let total =
-                u.front_overhang + (u.rear_axle.position - u.front_reference()) + u.rear_overhang;
+            // En una unidad arrastrada, `front_overhang` llega hasta el enganche
+            // aunque lleve eje delantero.
+            let reference = if i == 0 {
+                u.front_reference()
+            } else {
+                u.front_overhang
+            };
+            let total = u.front_overhang + (u.rear_axle.position - reference) + u.rear_overhang;
             if (total - u.length).abs() > SUM_TOLERANCE {
                 return Err(E::Length {
                     unit: n,
@@ -1072,6 +1184,47 @@ impl Vehicle {
             if let Some(error) = u.body_error() {
                 return Err(E::Body { unit: n, error });
             }
+        }
+        Ok(())
+    }
+
+    /// Si la unidad `index` es una carga con lanza telescópica, lo que ella, la
+    /// lanza y el remolque que la sigue miden juntos; en otra, nada. Las medidas
+    /// de cada una por separado ya son válidas.
+    fn validate_load(&self, index: usize) -> Result<(), VehicleError> {
+        use VehicleError as E;
+        let (load, trailer) = (&self.units[index], &self.units[index + 1]);
+        let Some(RearSteering::Reach { hitch }) = load.rear_steering else {
+            return Ok(());
+        };
+        let (load_number, trailer_number) = (index + 1, index + 2);
+        let refused = |unit, error| Err(E::RearSteering { unit, error });
+        if trailer.is_load() {
+            return refused(load_number, RearSteeringError::ReachNeedsTrailer);
+        }
+        if trailer.rear_steering.is_some() {
+            return refused(trailer_number, RearSteeringError::ReachTrailerSteering);
+        }
+        // Del soporte trasero de la carga al eje trasero del remolque, detrás,
+        // y a su eje delantero, delante.
+        let behind = trailer.towed_from_hitch.unwrap_or(0.0);
+        let lead = trailer
+            .steer_axle
+            .as_ref()
+            .map(|a| trailer.rear_axle.position - behind - a.position);
+        if load.hitch_from_rear_axle != Some(0.0) || (lead.is_none() && behind != 0.0) {
+            return refused(load_number, RearSteeringError::ReachBunk);
+        }
+        if lead.is_some_and(|lead| {
+            lead < -REACH_ROUNDING || lead + behind < MIN_REACH - REACH_ROUNDING
+        }) {
+            return Err(E::GuidedAxle {
+                unit: trailer_number,
+            });
+        }
+        let straight = load.towed_from_hitch.unwrap_or(0.0) - hitch - lead.unwrap_or(0.0);
+        if straight < MIN_REACH - REACH_ROUNDING {
+            return refused(load_number, RearSteeringError::ReachRange);
         }
         Ok(())
     }

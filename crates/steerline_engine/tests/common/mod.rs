@@ -2,11 +2,13 @@
 //! turn at full lock with the centre of the front axle on its smallest
 //! circle, and a straight exit; centre (0, radius). Shared by the tests that
 //! hold a built-in vehicle to a published 180° turn (aashto.rs, redevu.rs,
-//! dg2018.rs, sct.rs, dnit.rs, vayla.rs, wrd31.rs, n100.rs and motc.rs). Each
-//! of them reads only some of the fields. `table_turn` drives instead the turn
+//! dg2018.rs, sct.rs, dnit.rs, vayla.rs, wrd31.rs, n100.rs, motc.rs and
+//! tpdm.rs). Each of them reads only some of the fields. `table_turn` drives instead the turn
 //! of the DG-2018 tables, with the outer front wheel on the published radius
-//! from the start of the turn. `steady_radii` measures a turn long enough to be steady (redevu.rs
-//! and vgu.rs), and `steady_rear_axles` gives its closed form.
+//! from the start of the turn. `steady_radii` measures a turn long enough to
+//! be steady (redevu.rs, vgu.rs, vejregler.rs, tpdm.rs and rdm13.rs), and
+//! `steady_rear_axles` gives its closed form. `outer_wheel_path` drives a
+//! vehicle with its outer front wheel on any line (vejregler.rs).
 #![allow(dead_code)]
 
 pub mod design;
@@ -91,7 +93,6 @@ pub fn table_turn(id: &str, radius: f64) -> Turn {
 /// `table_turn` for a vehicle that need not be in the library.
 pub fn table_turn_of(v: &steerline_engine::Vehicle, radius: f64) -> Turn {
     let (approach, exit) = (40.0, 50.0);
-    let l = v.wheelbase();
     let axle = v.units[0]
         .steer_axle
         .as_ref()
@@ -99,14 +100,37 @@ pub fn table_turn_of(v: &steerline_engine::Vehicle, radius: f64) -> Turn {
     // From the centre of the front axle to the outer edge of its tyre, on the
     // right: the outer side of a left turn.
     let d = (axle.track + axle.tyre_width) / 2.0;
-    // Direction of travel of that edge after `s` metres of it: along x, then
-    // round the circle.
-    let along = |s: f64| ((s - approach) / radius).clamp(0.0, PI).sin_cos();
+    // Along x, then round the circle.
+    let path = outer_wheel_path(
+        v,
+        d,
+        (-approach, 0.0),
+        |s| ((s - approach) / radius).clamp(0.0, PI),
+        approach + radius * PI + exit,
+    );
+    Turn {
+        centreline: v.min_front_axle_radius(),
+        ..measured(v, &path, approach, radius)
+    }
+}
+
+/// The path of the centre of the front axle of `v` while the outer face of
+/// its outer front wheel, `d` to the right of that centre, runs `length`
+/// metres from `from`, with the direction `direction(s)`, in radians, after
+/// `s` metres: the vehicle starts along x and steers as it must for that.
+pub fn outer_wheel_path(
+    v: &steerline_engine::Vehicle,
+    d: f64,
+    from: (f64, f64),
+    direction: impl Fn(f64) -> f64,
+    length: f64,
+) -> Path {
+    let l = v.wheelbase();
     // The rear axle centre (x, y) and the heading of the first unit change,
-    // per metre of the edge, so that the edge moves along its path and the
+    // per metre of the wheel, so that the wheel moves along its path and the
     // rear axle does not slip sideways.
     let rate = |p: [f64; 3], s: f64| -> [f64; 3] {
-        let (ty, tx) = along(s);
+        let (ty, tx) = direction(s).sin_cos();
         let (sin, cos) = p[2].sin_cos();
         let turn = (ty * cos - tx * sin) / l;
         let ahead = tx * cos + ty * sin - d * turn;
@@ -124,8 +148,8 @@ pub fn table_turn_of(v: &steerline_engine::Vehicle, radius: f64) -> Turn {
     let shifted =
         |p: [f64; 3], k: [f64; 3], h: f64| -> [f64; 3] { std::array::from_fn(|i| p[i] + h * k[i]) };
     let ds = 0.01;
-    let n = ((approach + radius * PI + exit) / ds).ceil() as usize;
-    let mut p = [-approach - l, d, 0.0];
+    let n = (length / ds).ceil() as usize;
+    let mut p = [from.0 - l, from.1 + d, 0.0];
     let mut points = Vec::with_capacity(n + 1);
     for k in 0..=n {
         let s = k as f64 * ds;
@@ -157,13 +181,9 @@ pub fn table_turn_of(v: &steerline_engine::Vehicle, radius: f64) -> Turn {
         })
         .collect();
     let ((x, y), heading) = points[0];
-    let path = Path {
+    Path {
         start: Pose { x, y, heading },
         segments,
-    };
-    Turn {
-        centreline: v.min_front_axle_radius(),
-        ..measured(v, &path, approach, radius)
     }
 }
 

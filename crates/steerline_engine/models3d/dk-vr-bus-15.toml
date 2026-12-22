@@ -1,0 +1,17 @@
+# Bus de tres ejes 15,00 m (Vejregler): ficha de forma del modelo 3D.
+# Vehículo tipo de las reglas de carreteras danesas: la forma del autobús
+# rígido de 3 ejes de la 3.1-IC (el autocar de piso alto del BUS-12 de
+# AASHTO, con su tándem trasero), a las medidas de su archivo. Cambian los
+# colores.
+base = "es31ic-autobus-rigido"
+vehicles = ["dk-vr-bus-15"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [234, 236, 238]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en azul suave, sin logos"
+livery = [136, 158, 198]
+
+[section]
+arch_step = 0.2

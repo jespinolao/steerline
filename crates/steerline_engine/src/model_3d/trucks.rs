@@ -336,6 +336,23 @@ pub(super) fn trailer(b: &mut Builder, c: &Ctx) {
     let (l, h, half) = (c.l, c.h, c.half());
     b.mesh(BOX);
     let main = &c.bodies[0];
+    // Una carga sobre dos soportes: sin chasis, patas ni ruedas.
+    if c.unit.is_load() {
+        cargo_box(b, main, 0.45 * h, h);
+        return;
+    }
+    // El remolque que la lleva: su bastidor y el soporte donde ella gira.
+    if c.under_load {
+        cargo_box(b, main, 0.40 * h, 0.55 * h);
+        let bunk = c.unit.front_overhang;
+        b.cuboid(
+            BLACK,
+            [(bunk - 0.1).max(0.0), (bunk + 0.1).min(l)],
+            [-half, half],
+            [0.55 * h, h],
+        );
+        return;
+    }
     let floor = 0.31 * h;
     cargo_box(b, main, floor, h);
     b.cuboid(

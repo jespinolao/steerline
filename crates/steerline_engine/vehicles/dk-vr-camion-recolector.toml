@@ -1,0 +1,56 @@
+# Camión recolector 9,62 m (Vejregler): el «Renovationskøretøj (REN)»,
+# recolector de basura o camión de hasta 10 m, de tres ejes, vehículo tipo de
+# las carreteras y calles de Dinamarca, Vejregler, Grundlag for udformning af
+# trafikarealer (septiembre de 2023), p. 41.
+id = "dk-vr-camion-recolector"
+name = "Camión recolector 9,62 m (Vejregler)"
+class = "Renovationskøretøjer/lastbil 10 m"
+# 35° = 0.610865238198 rad
+max_steer = 0.610865238198
+silueta = "camion"
+
+[[units]]
+length = 9.620
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.850
+rear_overhang = 3.190
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.850
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.430
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 41, «Renovationskøretøjer/lastbil 10 m» (REN): planta acotada: 1,85, 4,58 (hasta el centro del tándem) y 3,19 m, 9,62 m de largo y 2,55 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,85 + 4,58 + 3,19 = 9,62 m. El tándem se trata con un eje equivalente en su centro, donde lo acota la planta; sus dos ejes van a 1,35 m uno de otro, leídos en ella"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 41, «Renovationskøretøjer/lastbil 10 m» (REN): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes que calcula el modelo. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Renovationskøretøjer/lastbil 10 m (REN)»: 39 gon, 35 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 39 gon son 35,1°, y su columna en grados dice 35. Se toma el menor de los dos (lado seguro), 35°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 9,06 m del centro, y la esquina delantera exterior de la carrocería, a 10,12 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 10,13 m, leídos en su dibujo vectorial"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 41, «Renovationskøretøjer/lastbil 10 m» (REN): la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

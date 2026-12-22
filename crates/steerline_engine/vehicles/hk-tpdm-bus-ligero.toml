@@ -1,0 +1,55 @@
+# Bus ligero 6,99 m (TPDM): el «public light bus», minibús del transporte
+# público, vehículo de diseño de Hong Kong, Transport Planning and Design
+# Manual (TPDM), volumen 2 (agosto de 2026), Diagram 2.2.3.11.
+id = "hk-tpdm-bus-ligero"
+name = "Bus ligero 6,99 m (TPDM)"
+class = "Public light bus"
+# atan(3.935 / (sqrt(7.30² - 3.935²) - 1.040)) = 37.606°
+max_steer = 0.656344
+silueta = "bus"
+
+[[units]]
+length = 6.990
+width = 2.080
+height = { metres = 3.0, basis = "design", document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)", locator = "Table 2.2.2.1 «Design Dimensions», fila «Light Bus», columna «Height (m)»: 3,0" }
+front_overhang = 1.150
+rear_overhang = 1.905
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.150
+track = 1.780
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.085
+track = 1.780
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.11 «Turning Circle, Public Light Bus, 6990 x 2080»: planta del vehículo; su título da el largo y el ancho, 6,99 y 2,08 m; Table 2.2.2.4 «Vehicle Dimensions - Light Buses», filas Toyota XZB70R-ZEMSY, XZB70R-ZEPSY, XZB70R-ZEMQY y BZB70R-ZCMSC5: 6.990 x 2.080 m, L1 1.150, L2 3.935 y L3 1.905 m, «Turning Diameter Swept» 15.8 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El diagrama no acota los ejes. Los da la tabla de los buses ligeros del mismo capítulo, en los cuatro Toyota de sus mismas medidas: 1,150 m delante, 3,935 m entre ejes y 1,905 m detrás, que suman 6,99 m. Son los que dibuja la planta, leídos con el largo total como escala, y su diámetro barrido, 15,8 m, es el doble de los 7,90 m del círculo exterior"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.11 «Turning Circle, Public Light Bus, 6990 x 2080»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,08 − 0,30 = 1,780 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.11 «Turning Circle, Public Light Bus, 6990 x 2080»: «R 7300», el intermedio de sus tres círculos; «R 7900» y «R 4000», los otros dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El círculo intermedio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,935 m, w = 2,08 m y R = 7,30 m: atan(3,935 / (√(7,30² − 3,935²) − 1,04)) = 37,606°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con esos ejes salen también los otros dos círculos del diagrama: la esquina delantera exterior pasa a 7,98 m, frente a los 7,90 m impresos, y el costado interior, a 4,07 m, frente a los 4,00 m (prueba crates/steerline_engine/tests/tpdm.rs)"
+
+[[sources]]
+document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"
+locator = "Diagram 2.2.3.11 «Turning Circle, Public Light Bus, 6990 x 2080»: la planta dibuja un rectángulo de esquinas vivas, con los ejes marcados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

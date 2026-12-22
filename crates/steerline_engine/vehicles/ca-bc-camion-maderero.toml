@@ -1,0 +1,96 @@
+# Camión maderero con remolque LG3 21,78 m (BC MoTI): el «LG3 – MoT Tri-Axle
+# Trailer Logging Truck», camión con un remolque de tres ejes y los troncos
+# apoyados en los dos, vehículo de diseño de las carreteras de Columbia
+# Británica (Canadá), BC Supplement to TAC Geometric Design Guide (abril de
+# 2019), Figure 720.A. Es el que gobierna el barrido de la cola de los
+# troncos. Tiene tres unidades: el camión, los troncos, que pivotan sobre él,
+# y, bajo su otro soporte, el remolque, cuyo eje delantero apunta al enganche
+# de una lanza telescópica.
+id = "ca-bc-camion-maderero"
+name = "Camión maderero con remolque LG3 21,78 m (BC MoTI)"
+class = "Tri-Axle Trailer Logging Truck (LG3)"
+# atan(6.80 / (sqrt(13.60² - 6.80²) - 1.30)) = 32.983°
+max_steer = 0.575659
+silueta = "camion"
+
+[[units]]
+length = 10.660
+width = 2.600
+height = { metres = 3.48, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figura i) «Logging Truck Tractor, Single Axle Jeep and Tandem Axle Pole Trailer», con el alto total de 4,15 m acotado", derived = "El suplemento no da alturas. Se lee en la figura del manual de permisos de la provincia, con sus 4,15 m de alto total como escala: la reja que protege la cabina de los troncos llega a 3,472 m, y la cabina, a 2,85 m. Redondeado hacia arriba al centímetro" }
+front_overhang = 1.100
+rear_overhang = 2.760
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.320
+
+[units.steer_axle]
+position = 1.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.900
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.700
+width = 2.600
+height = { metres = 4.15, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figuras i) y iii): «Overall Height Max. 4.15 m»", derived = "El suplemento no da alturas. El manual de permisos de la provincia dibuja camiones madereros parecidos, con los troncos hasta 4,15 m de alto, y a eso llega la carga. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 2.500
+rear_overhang = 3.850
+corner_chamfer = 0.0
+towed_from_hitch = 10.350
+hitch_from_rear_axle = 0.000
+rear_steering = { kind = "reach", hitch = 3.08 }
+
+[units.rear_axle]
+position = 12.850
+track = 0.000
+tyre_width = 0.00
+
+[[units]]
+length = 7.570
+width = 2.600
+height = { metres = 1.85, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figura i) «Logging Truck Tractor, Single Axle Jeep and Tandem Axle Pole Trailer», con el alto total de 4,15 m acotado", derived = "El suplemento no da alturas. El remolque llega hasta el soporte de los troncos. La figura del manual de permisos de la provincia, con sus 4,15 m de alto total como escala, dibuja el del remolque a 1,51 m y el de la unidad que tira, a 1,84 m: se toma el mayor (lado seguro), redondeado hacia arriba. Los troncos, que van encima, llegan a 4,15 m" }
+front_overhang = 3.780
+rear_overhang = 2.420
+corner_chamfer = 0.0
+towed_from_hitch = 1.370
+
+[units.steer_axle]
+position = 0.500
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.150
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.A «LLT Design Vehicle (use LG3 for sweep and LG5 for offtracking)», p. 720-4: camión: batalla 6,80, voladizos 1,10 y 2,76 m y enganche 2,76 m detrás del eje trasero; remolque: 3,99 m del enganche a su eje delantero y 4,65 m de este al trasero, con 0,50 y 2,42 m de voladizo; «Distance Between Log Bunks = 10.35 m», «Log Length FORWARD of Bunk = 2.50 m», «Log Length AFT of Bunk = 3.85 m»; ancho 2,60 m; «Trailer telescopes to allow vehicle articulation»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch", "unit2.rear_steering.hitch", "unit3.steer_axle.position"]
+derived = "Los troncos van apoyados en dos soportes giratorios, uno en el camión y otro en el remolque, a 10,35 m: 2,50 + 10,35 + 3,85 = 16,70 m de tronco. La figura no acota dónde va el del camión: la punta y la cola de los troncos, leídas en ella con sus cotas como escala, lo ponen a unos 0,3 m delante del eje trasero, y se toman los 0,32 m que la misma figura imprime para el pivote del LG5. Del eje trasero del camión al del remolque hay 2,76 + 3,99 + 4,65 = 11,40 m, así que el otro soporte queda 11,40 + 0,32 − 10,35 = 1,37 m delante del eje trasero del remolque y 4,65 − 1,37 = 3,28 m detrás del delantero. La lanza se engancha 2,76 + 0,32 = 3,08 m detrás del soporte del camión: se alarga y se acorta para que los soportes sigan a 10,35 m, y el eje delantero del remolque apunta siempre a su enganche. Remolque: 0,50 + 4,65 + 2,42 = 7,57 m, con su frente a 0,50 + 3,28 = 3,78 m del soporte. Largo total, hasta la cola de los troncos, 6 cm detrás de la del remolque: 1,10 + 6,80 − 0,32 + 10,35 + 3,85 = 21,78 m"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.A «LLT Design Vehicle (use LG3 for sweep and LG5 for offtracking)», p. 720-4: da el ancho de cada unidad, 2,60 m, y dibuja un solo eje por grupo, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el suplemento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. Los troncos no llevan ruedas: las llevan el camión o el jeep y el remolque, y su vía y su neumático valen 0"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Table 720.A «Turning Radii of Design Vehicles», p. 720-2, columna LLT, fila «0-15 km/h»: 13,6 m, «minimum radius of outside front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,80 m, w = 2,60 m y R = 13,60 m: atan(6,80 / (√(13,60² − 6,80²) − 1,30)) = 32,983°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 12,49 m. El suplemento no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.A «LLT Design Vehicle (use LG3 for sweep and LG5 for offtracking)», p. 720-4: el esquema es una vista lateral, y la planta se da solo por sus largos y su ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

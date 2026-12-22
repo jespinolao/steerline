@@ -1,0 +1,70 @@
+# Bus articulado A-BUS 18,29 m (AASHTO): vehículo de diseño A-BUS de AASHTO,
+# según el Manual de Carreteras del Paraguay (MOPC, revisión 2019), que
+# reproduce los de la edición de 2011.
+id = "aashto-a-bus"
+name = "Bus articulado A-BUS 18,29 m (AASHTO)"
+class = "bus articulado"
+# atan(6.71 / (sqrt(12.00² - 6.71²) - 1.4605)) = 38.327°
+max_steer = 0.668929
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.610
+width = 2.590
+height = { metres = 3.35, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila A-BUS, columna «Altura»: 3,35 m" }
+front_overhang = 2.620
+rear_overhang = 1.280
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.890
+
+[units.steer_axle]
+position = 2.620
+track = 2.621
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.330
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 6.460
+width = 2.590
+height = { metres = 3.35, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila A-BUS, columna «Altura»: 3,35 m" }
+front_overhang = -0.610
+rear_overhang = 3.050
+corner_chamfer = 0.0
+towed_from_hitch = 4.020
+
+[units.rear_axle]
+position = 3.410
+track = 2.320
+tyre_width = 0.30
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila A-BUS: ancho 2,59, largo 18,29, voladizos 2,62 y 3,05, WB1 6,71, WB2 5,91, S 1,89 y T 4,02 m; Figura 3.1_119 «Trayectoria mínima de giro para el vehículo de diseño (A-BUS) (Bus articulado)», p. 412, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 2,62 + 6,71 + 1,89 + 4,02 + 3,05 = 18,29 m. S es la distancia del segundo eje a la articulación, y T, la de esta al tercero. El fuelle mide 1,22 m (nota b de la tabla): cada cuerpo termina a 0,61 m de la articulación"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_119 «Trayectoria mínima de giro para el vehículo de diseño (A-BUS) (Bus articulado)», p. 412: radio mínimo de giro 12,00 m y CTR, el de la línea central del eje delantero, 10,82 m; el manual no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en los demás de AASHTO de la biblioteca: el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m. La rueda delantera es la excepción: el radio mínimo, R = 12,00 m, se mide en la rueda delantera exterior, y el CTR = 10,82 m, en el centro del eje; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,461 m del centro del eje (L = 6,71 m), 0,166 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en el CTR a la vez: vía delantera = 2 × 1,4605 − 0,30 = 2,621 m. Las ruedas de la última unidad van además 15 mm por fuera del costado (vía 2,320 m), para que su traza interior en el giro de 180° pase por el radio interior de la lámina, 6,49 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_119 «Trayectoria mínima de giro para el vehículo de diseño (A-BUS) (Bus articulado)», p. 412: radio mínimo de giro 12,00 m, CTR 10,82 m, 13,24 m max. y 6,49 m min.; ángulo máximo 38,3°; «AA1 = 38.1°»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de giro R, que mide la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 12,00 m, L = 6,71 m y d = 1,4605 m (ver la fuente de las vías), que da 38,327°, el 38,3° de la lámina, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 10,82 m (prueba crates/steerline_engine/tests/aashto.rs). La lámina da además 38,1° de ángulo de articulación en ese giro, que no es un tope, y no se fija"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_119 «Trayectoria mínima de giro para el vehículo de diseño (A-BUS) (Bus articulado)», p. 412: dibuja cada unidad en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

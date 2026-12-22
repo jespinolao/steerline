@@ -1,0 +1,56 @@
+# Casa rodante 7,50 m (Vejregler): el «Autocamper (AUT)», casa rodante o
+# furgón grande de hasta 7,5 m, vehículo tipo de las carreteras y calles de
+# Dinamarca, Vejregler, Grundlag for udformning af trafikarealer (septiembre
+# de 2023), p. 41.
+id = "dk-vr-casa-rodante"
+name = "Casa rodante 7,50 m (Vejregler)"
+class = "Autocamper"
+# 35° = 0.610865238198 rad
+max_steer = 0.610865238198
+silueta = "bus"
+
+[[units]]
+length = 7.500
+width = 2.350
+height = { metres = 3.3, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.2 «Typekøretøjer», p. 41: «Højden for autocampere kan variere mellem 1,8 m og 3,3 m afhængig af køretøjets planlagte brug / formål»", derived = "Se toma el mayor alto del rango (lado seguro): 3,30 m" }
+front_overhang = 1.250
+rear_overhang = 1.670
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.250
+track = 2.050
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.830
+track = 2.050
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 41, «Autocamper» (AUT): planta acotada: 7,5 m de largo y 2,35 m de ancho, con los ejes dibujados y sin acotar; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La planta solo acota el largo y el ancho. Sus ejes se leen en ella, con el largo total como escala, a ±0,02 m: a 1,25 y 5,83 m del frente, 4,58 m entre ellos y 7,50 − 5,83 = 1,67 m de voladizo trasero"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 41, «Autocamper» (AUT): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,35 − 0,30 = 2,050 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Renovationskøretøjer/lastbil 10 m (REN)»: 39 gon, 35 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 39 gon son 35,1°, y su columna en grados dice 35. Se toma el menor de los dos (lado seguro), 35°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 8,97 m del centro, y la esquina delantera exterior de la carrocería, a 9,67 m. La tabla no da un ángulo a la casa rodante: se toma el menor de los que da, el del camión recolector (lado seguro)"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 41, «Autocamper» (AUT): la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

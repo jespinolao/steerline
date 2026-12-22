@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto, WR-D-31-1, N100 y 公路路線設計規範)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto, WR-D-31-1, N100, 公路路線設計規範, Vejregler, BC MoTI, TPDM y RDM 1.3)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -258,6 +258,58 @@ La prueba exige:
 - que el exterior no quede más de 3 cm por dentro del de la figura.
 
 El MH/B llega a 0,9° menos de articulación que su figura, dentro de esa tolerancia: su remolque se cierra algo menos que el publicado. Los exteriores del modelo quedan por fuera de los que usa la prueba, de 2,2 cm en el P/T a 5,0 cm en el MH/B.
+
+## Vehículos de AASHTO del Manual de Carreteras del Paraguay
+
+Recopilado el 2026-12-22. Fuente: MOPC (Ministerio de Obras Públicas y Comunicaciones del Paraguay), *Manual de Carreteras del Paraguay*, revisión 2019, unidad 3, volumen 3.1 «Diseño Geométrico Vial», aprobado por la Resolución MOPC 1692/19. El manual adopta los vehículos de diseño de AASHTO y reproduce los de su edición de 2011, con las cotas y los radios en metros y en pies:
+- Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52: el alto, el ancho, el largo, los voladizos y las distancias entre ejes;
+- Figuras 3.1_111 a 3.1_127, pp. 404 a 420: la vista lateral de cada uno, acotada, y su giro mínimo de 180°, con el radio mínimo de giro (de la rueda delantera exterior), el de la línea central (CTR), el exterior («max.»), el interior («min.») y el ángulo máximo.
+
+Steerline ya traía los tractos con semirremolque, el BUS-12, el SU-12, el WB-20D y los recreativos de la edición de 2018 (arriba). De este manual se agregan los nueve que faltaban, con «(AASHTO)» en su nombre, porque son los de AASHTO:
+
+| Id | Vehículo | Figura | Ancho | Largo | Voladizo del. | Entre ejes | Enganches | Voladizo tras. | R | CTR | max. / min. | Dirección |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `aashto-p` | P, automóvil | 3.1_111 (p. 404) | 2,13 | 5,79 | 0,91 | 3,35 | — | 1,53 | 7,26 [23,8 ft] | 6,40 [21,0 ft] | 7,75 / 4,39 | 31,6° |
+| `aashto-su-9` | SU-9 [SU-30], camión de 2 ejes | 3.1_112 (p. 405) | 2,44 | 9,14 | 1,22 | 6,10 | — | 1,82 | 12,73 [41,8 ft] | 11,58 [38,0 ft] | 13,21 / 8,64 | 31,8° |
+| `aashto-bus-14` | BUS-14 [BUS-45], bus interurbano | 3.1_115 (p. 408) | 2,59 | 13,86 | 1,89 | 8,69 | — | 3,28 | 13,40 [44,0 ft] | 12,25 [40,2 ft] | 14,33 / 7,54 | 45,2° |
+| `aashto-city-bus` | CITY-BUS, bus urbano | 3.1_116 (p. 409) | 2,59 | 12,19 | 2,13 | 7,62 | — | 2,44 | 12,80 [41,6 ft] | 11,52 [37,8 ft] | 13,71 / 7,45 | 41,4° |
+| `aashto-s-bus-11` | S-BUS-11 [S-BUS-36], bus escolar convencional | 3.1_117 (p. 410) | 2,44 | 10,91 | 0,76 | 6,49 | — | 3,66 | 11,75 [38,6 ft] | 10,64 [34,9 ft] | 12,06 / 7,25 | 37,6° |
+| `aashto-s-bus-12` | S-BUS-12 [S-BUS-40], bus escolar grande | 3.1_118 (p. 411) | 2,44 | 12,19 | 2,13 | 6,10 | — | 3,96 | 11,92 [39,1 ft] | 10,79 [35,4 ft] | 12,86 / 7,71 | 34,4° |
+| `aashto-a-bus` | A-BUS, bus articulado | 3.1_119 (p. 412) | 2,59 | 18,29 | 2,62 | 6,71 + 4,02 | +1,89 | 3,05 | 12,0 [39,4 ft] | 10,82 [35,5 ft] | 13,24 / 6,49 | 38,3° |
+| `aashto-wb-28d` | WB-28D [WB-92D], doble Rocky Mountain | 3.1_126 (p. 419) | 2,59 | 29,67 | 0,71 | 5,33 + 12,34 + 2,13 + 7,01 | −0,15, +1,37 y 0 | 0,93 | 24,98 [82,0 ft] | 23,77 [78,0 ft] | 25,12 / 16,94 | 13,0° |
+| `aashto-wb-33d` | WB-33D [WB-109D], doble Turnpike | 3.1_127 (p. 420) | 2,59 | 34,75 | 0,71 | 3,72 + 12,34 + 3,05 + 12,34 | −0,15, +1,37 y 0 | 1,37 | 18,25 [59,9 ft] | 17,04 [55,9 ft] | 18,40 / 4,19 | 12,6° |
+
+Medidas en metros. En los conjuntos, «Entre ejes» sigue con la distancia de cada enganche al eje de la unidad que arrastra.
+
+### Lo que la biblioteca deriva o supone
+
+- **Rueda delantera:** como en los demás de AASHTO, el radio mínimo R y la línea central CTR juntos fijan la distancia del centro del eje al borde exterior de esa rueda, y la vía delantera sale de ahí.
+- **El radio del CITY-BUS.** La figura imprime 12,80 m y 41,6 ft, que son 12,68 m. Se toman los pies: con 12,80 m la rueda quedaría entera por fuera de la carrocería. El ángulo es el mismo con los dos, porque lo da el CTR.
+- **Ruedas traseras:** en el costado, y abiertas de 1 a 23 mm por lado, lo justo para que la traza interior del giro de 180° pase por el radio interior impreso, el menor entre metros y pies. En el WB-28D no hace falta: su radio interior es el del giro sostenido (abajo).
+- **Ejes dobles:** cada tándem se trata con un eje equivalente en su centro. La figura del BUS-14 acota 8,08 m al segundo eje y 1,22 m entre los dos traseros: 8,08 + 0,61 = 8,69 m, el WB1 de la tabla.
+- **Los dobles.** El pivote del tracto va 0,15 m delante del centro de su tándem: las figuras acotan 12,34 m del pivote al eje del semirremolque, y 12,19 m entre los dos ejes. El tracto, que las figuras dibujan de 2,44 m de ancho, se toma con los 2,59 m del conjunto. El tándem del primer semirremolque del WB-28D, que su figura dibuja sin acotar, va a 1,40 m. El antetren del WB-28D, de un eje, lleva 0,55 m de bastidor detrás, como el del WB-20D, y el del WB-33D, de dos, llega hasta el borde de sus neumáticos.
+- **Largos.** Las cotas, convertidas de pies, no suman el largo impreso en tres vehículos, por 1 o 2 cm (el P, el SU-9 y el WB-28D): el voladizo trasero cierra el largo impreso. En el S-BUS-11, la figura imprime 0,79 m de voladizo delantero y 2,5 pies, que son 0,76 m: se toman los pies, que cierran el largo, como en la lámina de REDEVU.
+- **Portabicicletas.** Las figuras del BUS-14 y del CITY-BUS dibujan aparte uno de 1,07 m delante del bus: no se cuenta.
+- **Altos:** los de la tabla, y del SU-9, que da un rango de 3,35 a 4,11 m, el mayor. El P es la excepción: la tabla imprime 1,30 m, el alto de un sedán bajo, y la clase P incluye utilitarios deportivos, vans y camionetas. Toma 1,923 m, los de la Chevrolet Suburban, como el automóvil 5,79 m de REDEVU y el VP del DNIT, que tienen su misma planta (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación:** los ángulos que imprimen las figuras no son topes, así que no se fijan.
+
+### Cómo se comprueban
+
+La prueba `the_minimum_turn_of_the_vehicles_from_paraguay_is_at_least_as_wide_as_the_published_path`, en `crates/steerline_engine/tests/aashto.rs`, reproduce el giro mínimo de 180° de cada figura:
+
+| Id | Línea central (publicada) | Interior (publicado) | Exterior (publicado) |
+|---|---|---|---|
+| `aashto-p` | 6,400 (6,401) | 4,389 (4,389) | 7,79 (7,75) |
+| `aashto-su-9` | 11,580 (11,582) | 8,639 (8,64) | 13,27 (13,21) |
+| `aashto-bus-14` | 12,250 (12,253) | 7,527 (7,529) | 14,50 (14,33) |
+| `aashto-city-bus` | 11,520 (11,521) | 7,449 (7,45) | 13,91 (13,72) |
+| `aashto-s-bus-11` | 10,640 (10,64) | 7,249 (7,25) | 12,08 (12,07) |
+| `aashto-s-bus-12` | 10,790 (10,79) | 7,709 (7,71) | 13,04 (12,86) |
+| `aashto-a-bus` | 10,820 (10,82) | 6,489 (6,49) | 13,51 (13,24) |
+| `aashto-wb-28d` | 23,770 (23,774) | 16,941 (16,94), en el giro sostenido | 25,19 (25,12) |
+| `aashto-wb-33d` | 17,040 (17,04) | 4,189 (4,19) | 18,46 (18,41) |
+
+El publicado es el del lado ancho entre metros y pies. La prueba exige lo mismo que en los recreativos, y, además, las articulaciones que imprimen las figuras: 38,0° en el A-BUS (38,1°), y en el WB-33D, 44,8° el tracto y 69,3° los remolques (45° y 70°). **El radio interior del WB-28D es el del giro sostenido:** ahí llega el modelo. En el giro de 180°, que termina antes de que su último semirremolque se asiente, pasa a 17,06 m.
 
 ## Vehículos de diseño del Perú (DG-2018)
 
@@ -1100,9 +1152,240 @@ Medidas en metros. El largo, el ancho, el alto y los voladizos son los de la tab
 
 En metros. La prueba admite 2 cm de diferencia, y por dentro, en el bus, exige los 4 cm de más.
 
+## Vehículos tipo de Dinamarca (Vejregler)
+
+Recopilado el 2026-12-22. Fuente: Vejdirektoratet, Vejregler, *Grundlag for udformning af trafikarealer* (septiembre de 2023, con las correcciones del 9 de agosto de 2024 y del 18 de diciembre de 2025), el manual vigente de bases de diseño de las calles y las carreteras danesas. Reemplazó a la de noviembre de 2021. Las páginas son las impresas, iguales a las del PDF:
+- apartado 6.1.2 «Typekøretøjer», pp. 37 a 44: sus trece vehículos tipo, con su vista lateral y su planta acotadas; «breddemålene er excl. spejle», los anchos no cuentan los espejos;
+- apartado 6.1.3 «Køretøjsbredder», p. 44, y apartado 6.1.4 «Køretøjshøjde», p. 45: los anchos y los altos usuales;
+- apartado 6.2 y Figur 6.7 «Max. hjuldrejning, køremåde B», pp. 48 y 49: el ángulo máximo de las ruedas delanteras con que Vejdirektoratet traza sus curvas de giro a 5 km/h.
+
+Además, las láminas oficiales de esas curvas, vigentes: *Kørekurver 1:200* (láminas del 12-7-2013) y *Kørekurver for 25 m bus, Køremåde B, 1:200* (1-12-2019). Se agregan los trece vehículos, con «(Vejregler)» en su nombre:
+
+| Id | Vehículo | Símbolo y página | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Figur 6.7 | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `dk-vr-tractor-barredor` | Traktor med anhænger og kost | T, p. 38 | 1,43 y 1,27 | 6,86 | 2,29 / 1,26 | 1,74 | 1,72 + 2,45 | +0,60 | 0,35 | 53,5 gon, 48° | 48,00° |
+| `dk-vr-automovil` | Person- og varebil | PV, p. 38 | 1,85 | 4,80 | 1,90 | 0,95 | 2,75 | — | 1,10 | 40 gon, 36° | 36,00° |
+| `dk-vr-bus-12` | Bus med længden 12 m | BUS 12, p. 38 | 2,55 | 12,00 | 3,65 | 2,72 | 6,00 | — | 3,28 | 50 gon, 45° | 45,00° |
+| `dk-vr-bus-13` | Bus med længden 13,7 m | BUS 13,7, p. 39 | 2,55 | 13,70 | 3,65 | 2,61 | 6,45 | — | 4,64 | 46 gon, 41° | 41,00° |
+| `dk-vr-bus-15` | Bus med længden 15 m | BUS 15, p. 39 | 2,55 | 15,00 | 3,65 | 2,71 | 7,29 | — | 5,00 | 59 gon, 53° | 53,00° |
+| `dk-vr-bus-biarticulado` | Flerleddet bus med længde på 25 m | BUS 25, p. 40 | 2,55 | 25,00 | 3,65 | 2,80 | 6,58 + 5,22 + 4,92 | +1,79 y +1,79 | 1,90 | — (su lámina) | 42,00° |
+| `dk-vr-casa-rodante` | Autocamper | AUT, p. 41 | 2,35 | 7,50 | 3,30 | 1,25 | 4,58 | — | 1,67 | — | 35,00° |
+| `dk-vr-camion-recolector` | Renovationskøretøjer/lastbil 10 m | REN, p. 41 | 2,55 | 9,62 | 4,00 | 1,85 | 4,58 | — | 3,19 | 39 gon, 35° | 35,00° |
+| `dk-vr-camion` | Lastbil med længden 12 m | LV 12, p. 42 | 2,55 | 12,00 | 4,00 | 1,45 | 6,80 | — | 3,75 | 44 gon, 39° | 39,00° |
+| `dk-vr-camion-remolque` | Påhængsvogntog | PVT, p. 42 | 2,55 | 18,75 | 4,00 / 1,25 | 1,40 | 5,50 + 2,90 + 5,80 | +2,00 y 0 | 1,15 | 43 gon, 38° | 38,00° |
+| `dk-vr-semirremolque` | Sættevogntog | SVT, p. 43 | 2,55 | 16,50 | 4,00 | 1,40 | 3,60 + 8,90 | −0,60 | 3,20 | 43 gon, 38° | 38,00° |
+| `dk-vr-tren-modular` | Modulvogntog | MVT, p. 43 | 2,55 | 25,18 | 4,00 | 1,42 | 3,22 + 7,49 + 7,73 | +0,03 y +0,96 | 4,33 | 43 gon, 38° | 38,00° |
+| `dk-vr-transporte-especial` | Specialkøretøj | SK, p. 44, y su lámina | 2,55 | 22,00 | 4,00 | 1,20 | 4,80 + 14,00 | −0,60 | 2,60 | — (nota 1: 50 gon) | 45,00° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El ángulo, no un radio.** El manual no da un radio de giro: da el ángulo máximo de las ruedas, en gon y en grados enteros. Se toman los grados, el menor de los dos (`DESIGN_ANGLE`). Es el del eje delantero en el modelo de bicicleta: con él, el manual pone la esquina de su camión de 12 m en el círculo de 12,50 m de la Unión Europea.
+- **El bus de 25 m.** La edición vigente dejó fuera de la Figur 6.7 la fila de este bus, que la de 2019 daba con 47 gon y 42°. Su lámina de curvas imprime «max hjuldrejning 42 gon», pero su curva es la de 42 grados: la esquina delantera exterior pasa a 12,6 m, y con 42 gon (37,8°) pasaría a 13,5 m.
+- **El último eje del bus de 25 m gira con la articulación.** La lámina lo dibuja girado, y sus curvas lo confirman: la cola sale 1,38 m por fuera de la recta de entrada, y con ese eje fijo saldría 0,14 m. La lámina no imprime cuánto gira. Con 0,92 veces la articulación que lo une al segundo cuerpo, al revés que ella, el modelo reproduce esa salida (`kind = "by-articulation"` en el archivo del vehículo). El manual avisa que los fabricantes lo dirigen de formas distintas.
+- **La casa rodante** no está en la Figur 6.7: toma el menor ángulo que esta da, los 35° del camión recolector. Sus ejes, que la planta dibuja sin acotar, se leen en ella.
+- **El transporte especial** tiene su ángulo en la nota 1 de la figura: sus curvas se trazan con las ruedas a 11,1 o 16,7 gon y a 50 gon, el tope, 45°. La planta del manual lleva sus cotas al último eje de cada grupo, y la lámina de sus curvas, al centro del grupo. Con las de la lámina, el modelo pasa por su curva, y con las otras no: rige la lámina.
+- **El frente del semirremolque corriente** (SVT) sale de la planta de su lámina, con la que esta traza sus curvas: 1,50 m delante del pivote. La vista lateral lo dibuja a 1,20 m, y se toma el mayor: el semirremolque mide 13,60 m.
+- **Los buses de 13,7 y 15 m** giran sobre el segundo eje: el tercero es autodireccional («medløbsaksel», p. 49). Los tres se dibujan donde los acota la planta.
+- **Lo que las láminas dibujan sin acotar,** leído en ellas con el largo total como escala: el enganche y la cola del tractor barredor, dónde terminan los tres cuerpos del bus de 25 m, las colas de los tractos y los frentes de los semirremolques, y la separación de los ejes de cada grupo.
+- **Ejes equivalentes:** en el centro de cada grupo, donde los acota la planta o, en el transporte especial, la lámina.
+- **Unidades.** El tractor barredor lleva su pala delante como parte de su rectángulo, de 1,43 m, el ancho que da el texto del manual (p. 44) y que la planta redondea a 1,4 m; y la planta de su remolque son dos rectángulos, la lanza y la caja. El remolque del camión se modela con dos unidades, su eje delantero direccional con la lanza y la caja sobre él.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado de su unidad, con un neumático de 0,30 m.
+- **Alturas:** los camiones, 4,00 m; los buses, 3,65 m, el mayor de los rangos del manual; la casa rodante, 3,30 m. Del tractor, el automóvil y el remolque el manual no da el alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación:** el manual no da un tope, así que no se fija. El semirremolque, el tren modular, el transporte especial y el tractor con remolque no sostienen el círculo de su ángulo: es el de un giro corto.
+- **Tiempo de tope a tope:** el manual no da ninguno; la guía de sus curvas de giro (Vejregler, *Anvendelse af arealbehovskurver for typekøretøjer*, diciembre de 2020, p. 15) recomienda 6,0 s, los mismos de la norma, y los toman los trece.
+- **Esquinas:** vivas (chaflán 0), como las dibuja la planta.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` comprueba que el ángulo de cada uno es el del manual, redondeado hacia abajo (`DESIGN_ANGLE`), y los tiene en la lista de los que no traen radio (`NO_RADIUS`).
+- `crates/steerline_engine/tests/vejregler.rs` comprueba el nombre, la clase, el largo, los anchos y las alturas, los ejes que dibuja la vista lateral y dónde va cada enganche. Y compara el giro con las láminas oficiales, medidas en su dibujo vectorial, a su escala, ajustando un círculo a 12 m de cada arco:
+
+| Id | Lámina: exterior / interior | Modelo con los gon | Modelo con los grados (el de la biblioteca) |
+|---|---|---|---|
+| `dk-vr-automovil` | 5,96 | 5,99 | 5,99 |
+| `dk-vr-camion-recolector` | 10,13 / 5,27 | 10,10 / 5,24 | 10,12 |
+| `dk-vr-camion` | 12,50 / 6,83 | 12,58 / 6,95 | 12,71 |
+| `dk-vr-bus-12` | 11,36 / 4,72 | 11,36 / 4,73 | 11,36 |
+| `dk-vr-bus-13` | 12,45 / 6,02 | 12,49 / 6,04 | 12,56 |
+| `dk-vr-bus-15` | 12,05 / 4,20 | 12,06 / 4,20 | 12,08 |
+| `dk-vr-camion-remolque` | 10,64 | 10,67 | 10,80 |
+| `dk-vr-semirremolque` | 7,59 | 7,63 | 7,72 |
+| `dk-vr-transporte-especial` | 8,52 | 8,54 | 8,54 |
+| `dk-vr-bus-biarticulado` | 12,61 | 12,66 | 12,71 |
+
+En metros, en la esquina delantera exterior y en el costado interior. La prueba exige que el modelo pase por el círculo de la lámina o hasta 22 cm por fuera. Otra prueba del mismo archivo comprueba la salida de la cola del bus de 25 m, a menos de 3 cm de la de su lámina. Y otra lleva la rueda delantera exterior del tracto con semirremolque por la traza de la suya, en su giro de 100 gon: a la salida, la huella queda a 5 cm o menos de la dibujada.
+
+Las láminas dicen que al área barrida se le suman, normalmente, 0,3 m a cada lado del vehículo: el modelo no los suma.
+
+## Vehículos de diseño de Columbia Británica, Canadá (BC MoTI)
+
+Recopilado el 2026-12-22. Fuente: BC Ministry of Transportation and Infrastructure, *BC Supplement to TAC Geometric Design Guide*, tercera edición. La versión en línea vigente es la de abril de 2021, y sus capítulos 300 y 700 son los de abril de 2019. Las páginas son las del suplemento:
+- Figures 720.A, 720.B y 720.D a 720.G, pp. 720-4 a 720-7: el esquema acotado de cada vehículo;
+- Table 720.A, p. 720-2: el radio mínimo de la rueda delantera exterior («minimum radius of outside front wheel») a 0-15 km/h;
+- Table 720.C, p. 720-3: el de los vehículos de largo especial, en el centro del eje delantero y en la rueda delantera exterior, para girar 90° y 180°.
+
+Canadá no tiene una norma nacional pública: la guía de la TAC es de pago, y cada provincia publica la suya. Se agregan los siete vehículos que el suplemento de Columbia Británica dibuja con sus medidas, con «(BC MoTI)» en su nombre:
+
+| Id | Vehículo | Figura y página | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ca-bc-camion-maderero` | Tri-Axle Trailer Logging Truck (LG3) | 720.A, p. 720-4 | 2,60 | 21,78 | 3,48 / 4,15 / 1,85 | 1,10 | 6,80 + 10,35 + 1,37 | −0,32 y 0 | 2,42 | 13,6 | 32,983° |
+| `ca-bc-tracto-maderero` | Tractor Tandem Jeep / Pole Trailer (LG5) | 720.A, p. 720-4 | 2,60 | 22,67 | 3,48 / 1,85 / 4,15 / 1,85 | 1,10 | 5,90 + 6,59 + 10,80 + 0 | −0,32, −3,25 y 0 | 1,85 | 13,6 | 28,309° |
+| `ca-bc-semirremolque-wb15` | WB-15 (BC) (W15) | 720.B, p. 720-5 | 2,60 | 19,55 | 4,10 / 4,12 | 0,90 | 5,50 + 11,00 | 0 | 2,15 | 13,7 | 26,058° |
+| `ca-bc-semirremolque-wb24` | WB-24 (W24) | 720.D, p. 720-6 | 2,60 | 34,70 | 4,10 / 4,15 | 1,00 | 6,60 + 17,60 | 0 | 9,50 | 13,0 (180°: 16,8) | 30,510° |
+| `ca-bc-doble-rmd31` | Rocky Mountain Double, 31 m (RMD31) | 720.E, p. 720-7 | 2,60 | 31,00 | 4,10 / 4,12 / 1,25 | 1,00 | 5,00 + 12,50 + 2,10 + 7,50 | 0, +1,80 y 0 | 1,10 | 11,9 (180°: 14,9) | 24,845° |
+| `ca-bc-doble-rmd32` | Rocky Mountain Double, 32 m (RMD32) | 720.F, p. 720-7 | 2,60 | 32,00 | 4,10 / 4,12 / 1,25 | 1,00 | 5,00 + 12,50 + 2,10 + 8,50 | 0, +1,80 y 0 | 1,10 | 11,9 (180°: 14,9) | 24,845° |
+| `ca-bc-doble-tpd41` | Turnpike Double, 41 m (TPD41) | 720.G, p. 720-7 | 2,60 | 40,97 | 4,10 / 4,12 / 1,25 | 1,32 | 6,20 + 12,50 + 3,07 + 12,50 | 0, +2,69 y 0 | 2,69 | 13,4 (180°: 17,1) | 27,561° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. En los madereros, los troncos son una unidad, y su remolque, la siguiente: 10,35 y 10,80 m es la distancia entre los dos soportes. El radio es el de la rueda delantera exterior, y en los cuatro de largo especial, el del centro del eje delantero.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. De los vehículos de largo especial, la tabla da el mismo giro dos veces, en la rueda y en el centro del eje: el del eje pide un ángulo algo menor, y manda (`AT_STEER_AXLE_CENTRE`).
+- **De los dos giros de los largos especiales, manda el de 90°,** el menor: es el tope de sus ruedas. El suplemento da otro mayor para el giro de 180°, en que el conjunto necesita abrirse más para que su último eje interior no se acerque a menos de unos 3 m del centro (p. 720-3). Para girar 180° use ese radio.
+- **Los madereros llevan una lanza telescópica** («Trailer telescopes to allow vehicle articulation»). Los troncos se apoyan en dos soportes giratorios, uno en el camión o el jeep y otro en el remolque, y la lanza se alarga y se acorta para que la distancia entre ellos no cambie. En el modelo, los troncos son una unidad sin ruedas, que pivota sobre el soporte de la que tira (`kind = "reach"` en el archivo del vehículo), y el remolque, la unidad siguiente. La lanza guía el eje delantero del remolque del LG3, cuyo tándem va fijo a su bastidor, y los dos ejes del remolque de poste del LG5: apuntan siempre a su enganche. El suplemento usa el LG3 para el barrido de la cola de los troncos, y el LG5, para el arrastre de las ruedas («use LG3 for sweep and LG5 for offtracking»).
+- **El soporte del camión del LG3** va 0,32 m delante de su eje trasero. La figura no lo acota: la punta y la cola de los troncos, leídas en ella con sus cotas como escala, lo ponen a unos 0,3 m, y se toman los 0,32 m que la misma figura imprime para el pivote del LG5.
+- **Ejes:** las figuras dan uno por grupo, en su centro. Los tándems se dibujan a 1,22 m, y el último eje del WB-24, 0,7 m detrás del centro (p. 720-3).
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas.** El suplemento no las da (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación:** no da un tope, así que no se fija. Los de largo especial no sostienen el círculo de su radio: es el de un giro corto.
+- **Tiempo de tope a tope:** no da ninguno; toman los 6 s de la norma.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone en su radio, a giro máximo, el borde exterior de la rueda delantera exterior o, en los cuatro de largo especial, el centro del eje delantero, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/bc_supplement.rs` comprueba el nombre, la clase, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches; y que, con los radios de la Table 720.C, la rueda interior del último eje pase a unos 3 m del centro, como pide el suplemento:
+
+| Id | Giro de 90° | Giro de 180° |
+|---|---|---|
+| `ca-bc-semirremolque-wb24` | 3,09 | 3,34 |
+| `ca-bc-doble-rmd31` | 3,60 | 3,98 |
+| `ca-bc-doble-rmd32` | 3,24 | 3,26 |
+| `ca-bc-doble-tpd41` | 3,22 | 3,21 |
+
+En metros, cada giro con su radio de la tabla.
+- La misma prueba comprueba que, en el giro sostenido, el soporte trasero del LG3 describe el círculo que da su geometría. Y `crates/steerline_engine/tests/reach.rs`, que los ejes de los dos remolques ruedan hacia donde apuntan sin resbalar, hacia adelante y en marcha atrás, y que las unidades siguen los rumbos de un cálculo aparte, a menos de 0,002°. El remolque del LG3 se aparta de los troncos hasta 20° en un giro de 90° a tope, y 29° en uno de 180°.
+
+### Lo que no se agregó
+
+- **El I-BUS y el WB-20:** el suplemento da su radio, pero remite sus medidas a la guía de la TAC, que es de pago.
+- **La configuración Expando de 9 ejes** (Figure 720.C): es un ejemplo del transporte que el WB-24 representa.
+
+## Vehículos de diseño de Hong Kong (TPDM)
+
+Recopilado el 2026-12-22. Fuente: Transport Department de Hong Kong, *Transport Planning and Design Manual* (TPDM), volumen 2, capítulo 2, edición de agosto de 2026:
+- Diagrams 2.2.3.1 a 2.2.3.5, 2.2.3.7, 2.2.3.8 y 2.2.3.11: la planta de cada vehículo y tres círculos de su giro: el de la rueda delantera exterior («kerb to kerb»), uno exterior y uno interior;
+- Table 2.2.2.1 «Design Dimensions»: el largo, el ancho y el alto de las clases de vehículos;
+- Table 2.2.2.4 «Vehicle Dimensions - Light Buses»: las medidas de los buses ligeros en servicio, con sus ejes;
+- Table 2.2.1.1: los máximos legales.
+
+Se agregan los once vehículos que tienen su planta y su giro, con «(TPDM)» en su nombre:
+
+| Id | Vehículo | Diagrama | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Círculos: exterior / rueda / interior | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `hk-tpdm-automovil` | Automóvil | 2.2.3.1 | 1,75 | 4,57 | 1,50 | 0,76 | 2,74 | — | 1,07 | 7,35 (libre) / 6,40 / 3,60 (libre) | 29,169° |
+| `hk-tpdm-automovil-grande` | Automóvil grande | 2.2.3.2 | 1,88 | 5,49 | 1,50 | 0,925 | 3,495 | — | 1,07 | 7,35 / 6,86 / 4,12 | 35,154° |
+| `hk-tpdm-bus-ligero` | Public light bus | 2.2.3.11 | 2,08 | 6,99 | 3,00 | 1,15 | 3,935 | — | 1,905 | 7,90 / 7,30 / 4,00 | 37,606° |
+| `hk-tpdm-bus-turismo-bedford` | Bus de turismo Bedford, 35 asientos | 2.2.3.8 | 2,39 | 9,09 | 3,50 | 1,16 | 5,435 | — | 2,495 | 10,67 / 10,00 / 6,00 | 37,051° |
+| `hk-tpdm-bus-turismo-austin` | Bus de turismo Austin 950 FJ | 2.2.3.8 | 2,44 | 9,15 | 3,50 | 1,345 | 5,21 | — | 2,595 | 10,82 / 10,06 / 6,17 | 35,190° |
+| `hk-tpdm-bus-fleetline` | Bus Daimler Fleetline | 2.2.3.7 | 2,44 | 10,01 | 4,60 | 1,98 | 5,81 | — | 2,22 | 10,78 / 9,45 / 5,01 | 42,989° |
+| `hk-tpdm-bus-metro` | Metro bus | 2.2.3.7 | 2,50 | 11,45 | 4,60 | 2,50 | 6,45 | — | 2,50 | 12,34 / 10,86 / 5,70 (libre) | 40,744° |
+| `hk-tpdm-bus-12` | Bus de 12 m | 2.2.3.7 | 2,50 | 12,00 | 4,60 | 2,50 | 7,00 | — | 2,50 | 13,75 (libre) / 11,80 / 6,50 (libre) | 40,316° |
+| `hk-tpdm-camion-reparto` | Camión (goods vehicle) | 2.2.3.3 | 2,44 | 7,63 | 4,00 | 0,92 | 4,27 | — | 2,44 | 10,10 (libre) / 9,15 / 5,30 (libre) | 31,853° |
+| `hk-tpdm-bomberos` | Larger fire appliance | 2.2.3.4 | 2,44 | 11,80 | 4,37 | 3,24 | 5,578 | — | 2,982 | 13,00 (libre) / 11,00 / 6,10 (libre) | 34,025° |
+| `hk-tpdm-contenedor` | Semirremolque portacontenedor | 2.2.3.5 | 2,44 | 16,00 | 4,60 | 0,92 | 3,575 + 9,40 | −0,345 | 2,45 | 12,80 (libre) / 11,65 / 3,00 (libre) | 19,453° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. «Libre» marca los círculos que son un espacio libre, con una holgura hasta la carrocería: en el automóvil, el camión de reparto, el carro de bomberos y el portacontenedor, los dos que el manual da así («minimum wall to wall clearance» el exterior), y en el Metro y el bus de 12 m, los que su dibujo, a escala, separa de ella.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. En el Austin manda el círculo exterior, leído en la esquina delantera, que pide un ángulo 0,009° menor. Y en el portacontenedor, la esquina, a los 600 mm del círculo exterior que rotula el diagrama: gira a 12,20 m, y pide 0,46° menos que la rueda (`WALL`).
+- **Los ejes, por decisión del mantenedor (2026-12-22), se leen en las proporciones de los dibujos** donde el manual no los acota: solo acota los del automóvil, el camión de reparto y el carro de bomberos, y da en su Table 2.2.2.4 los del bus ligero, los de los Toyota de sus mismas medidas. En el automóvil grande y los dos buses de turismo, los ejes leídos en la planta reproducen, a pocos centímetros, los otros dos círculos impresos.
+- **El Metro y el bus de 12 m** se dibujan a escala con sus tres círculos. La rueda delantera va en el suyo, o a 0,12 m en el Metro, y el costado interior pasa a unos 0,6 m del círculo interior, que es un espacio libre. La esquina del Metro pasa 0,17 m por fuera de su círculo exterior, sobre el que la dibuja el diagrama.
+- **En el Daimler Fleetline el dibujo no sirve:** es un esquema con los dos voladizos iguales, y con esos ejes el bus no describe los círculos que el mismo diagrama imprime. Sus ejes se sacan de los tres círculos: el interior da el centro del eje trasero; el de la rueda, la batalla, y el exterior, el voladizo delantero.
+- **El carro de bomberos** lleva encima un brazo que asoma 1,62 m por delante de la carrocería, con la cesta en la cola. Su huella son cuatro rectángulos, los del diagrama. Sus dos ejes traseros se tratan con uno equivalente en su centro.
+- **El portacontenedor:** el pivote, el eje y el frente del semirremolque se leen en la planta. El diagrama dibuja un eje; el 2.2.3.6 dibuja dos, y así se dibuja.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** las de la Table 2.2.2.1. El camión de reparto toma los 4,0 m del «Medium Goods Vehicle»; los buses de dos pisos, 4,6 m, y los de uno, 3,5 m. El carro de bomberos toma 4,37 m, el gálibo que el manual pide para él (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de la norma.
+- **Esquinas:** vivas (chaflán 0), como las dibuja la planta.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la rueda delantera exterior de cada uno en su círculo, o, en el Austin y el portacontenedor, la esquina delantera en el suyo, de 10,82 y 12,20 m, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/tpdm.rs` comprueba el nombre, la clase, el largo, los anchos, las alturas, los ejes de la vista lateral y el pivote, y los otros dos círculos:
+
+| Id | Exterior impreso | Modelo | Interior impreso | Modelo |
+|---|---|---|---|---|
+| `hk-tpdm-automovil-grande` | 7,35 | 7,37 | 4,12 | 4,02 |
+| `hk-tpdm-bus-ligero` | 7,90 | 7,98 | 4,00 | 4,07 |
+| `hk-tpdm-bus-turismo-bedford` | 10,67 | 10,67 | 6,00 | 6,00 |
+| `hk-tpdm-bus-turismo-austin` | 10,82 | 10,82 | 6,17 | 6,17 |
+| `hk-tpdm-bus-fleetline` | 10,78 | 10,78 | 5,01 | 5,01 |
+
+En metros. En los que llevan espacios libres comprueba la holgura de la carrocería:
+
+| Id | Exterior impreso | Holgura | Interior impreso | Holgura |
+|---|---|---|---|---|
+| `hk-tpdm-automovil` | 7,35 | 0,59 | 3,60 | 0,43 |
+| `hk-tpdm-bus-metro` | 12,34 | −0,17 | 5,70 | 0,54 |
+| `hk-tpdm-bus-12` | 13,75 | 0,32 | 6,50 | 0,50 |
+| `hk-tpdm-camion-reparto` | 10,10 | 0,49 | 5,30 | 0,35 |
+| `hk-tpdm-bomberos` | 13,00 | 0,63 | 6,10 | 0,94 |
+| `hk-tpdm-contenedor` | 12,80 | 0,60 | 3,00 | 1,12 |
+
+Y en el portacontenedor, la trayectoria de la rueda trasera interior del semirremolque que traza el diagrama, Ø 7,6 m: en el giro de 180°, la del modelo pasa a 4,13 m del centro, **0,33 m por fuera de los 3,80 m**. La esquina delantera, que manda, y esa rueda no salen de un mismo ángulo. La prueba deja esa diferencia a la vista (`CONTAINER_INNER_UNREACHED`).
+
+### Lo que no se agregó
+
+- **El «Extra heavy pump»** del Diagram 2.2.3.4: el manual da su batalla (5,18 m) y su radio (10,5 m), pero no su planta.
+- **Una tabla de fricción lateral:** el manual da radios y peraltes, sin la fricción de cada velocidad.
+
+## Vehículos de diseño de Kenia (RDM 1.3)
+
+Recopilado el 2026-12-22. Fuente: Ministry of Roads and Transport de Kenia, *Road Design Manual* (RDM), volumen 1, parte 3 «Geometric Design of Highways, Rural and Urban Roads» (RDM 1.3), edición de 2025:
+- Table 3.3 «Design Vehicle Characteristics», p. 27: el alto, el ancho, el largo, los voladizos, las distancias entre ejes y el radio mínimo de giro de sus nueve vehículos;
+- Figures 3.5 a 3.7, pp. 27 y 28: la planta acotada y el giro del camión DV4, el bus DV2 y el tracto con semirremolque DV5. El radio es el de la trayectoria «Outer front wheel».
+
+Se agregan los nueve, con «(RDM 1.3)» en su nombre:
+
+| Id | Vehículo | Código | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ke-rdm-utilitario` | 4x4 utility | DV1 | 2,10 | 5,80 | 2,33 | 0,90 | 3,40 | — | 1,50 | 7,3 | 32,149° |
+| `ke-rdm-bus` | Single unit bus | DV2 | 2,60 | 12,30 | 4,10 | 2,10 | 7,60 | — | 2,60 | 12,8 | 40,181° |
+| `ke-rdm-bus-articulado` | Articulated bus | DV3 | 2,60 | 18,30 | 3,40 | 2,62 | 6,70 + 4,01 | +1,89 | 3,08 | 12,1 | 37,361° |
+| `ke-rdm-camion` | Single unit truck | DV4 | 2,60 | 11,00 | 4,30 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,753° |
+| `ke-rdm-semirremolque-15` | Truck + semi-trailer | DV5 | 2,60 | 15,00 | 4,30 | 1,20 | 4,80 + 7,80 | 0 | 1,20 | 13,7 | 22,599° |
+| `ke-rdm-semirremolque-18` | Typical 5-axle truck | DV6 | 2,60 | 18,50 | 4,60 | 1,20 | 5,50 + 10,00 | 0 | 1,80 | 13,7 | 26,058° |
+| `ke-rdm-camion-remolque` | Rigid truck and drawbar trailer | DV7 | 2,60 | 22,00 | 4,60 / 1,25 | 1,20 | 6,10 + 3,92 + 6,88 | +2,10 y 0 | 1,80 | 12,0 | 34,028° |
+| `ke-rdm-interlink` | Interlink (with a short truck tractor) | DV8 | 2,60 | 22,00 | 4,60 | 1,20 | 4,10 + 6,52 + 8,28 | 0 y 0 | 1,90 | 12,0 | 22,338° |
+| `ke-rdm-semirremolque-22` | Rigid truck and drawbar trailer | DV9 | 2,60 | 22,00 | 4,60 | 1,20 | 6,10 + 12,80 | 0 | 1,90 | 13,7 | 29,083° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería.
+- **La fila del bus articulado (DV3) no cierra:** repite los voladizos del bus simple y queda 1,00 m corta de su largo impreso. Su largo y sus batallas son los del A-BUS de AASHTO, así que se toman también sus voladizos y su articulación.
+- **El camión con remolque (DV7):** la tabla da en un solo número, 12,9 m, la distancia del eje trasero del camión al del remolque. Se reparte entre el enganche, la lanza y la caja como en el camión con remolque de 22,00 m de la N100 noruega.
+- **El interlink (DV8):** la tabla imprime 18,9 m como suma de sus tres batallas, 0,34 m más de lo que suman. Se toma la suma impresa, con la diferencia en la última, que es la que más abre el barrido.
+- **El DV9** repite el rótulo del DV7, pero sus batallas y su radio son los de un tracto con semirremolque largo, el «Semi-trailer with long trailer» de los vehículos comunes de la Comunidad de África Oriental (proyecto de norma DEAS 1206:2024, Table 3, p. 12), cuya armonización el manual dice adoptar (p. 26). Se modela como semirremolque.
+- **Los 0,10 m que les faltan al DV8 y al DV9** para su largo impreso van en la cola.
+- **Lo que el manual no acota:** el frente de cada semirremolque, 0,91 m delante de su pivote, y la cola de los tractos, 1,35 m detrás de su eje equivalente, como en los de AASHTO. Los pivotes van sobre el eje equivalente. Los tándems se dibujan a 1,22 m, y el par del DV5, a los 1,2 m de la Figure 3.7.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** las de la tabla, de 3,4 a 4,6 m. El 4×4 es la excepción: la tabla imprime 1,3 m, el alto del automóvil P de AASHTO, y toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, que trae de serie (ver [alturas-vehiculos.md](alturas-vehiculos.md)). El eje delantero del remolque del DV7 toma los 1,25 m de los demás de la biblioteca.
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de la norma.
+- **Esquinas:** vivas (chaflán 0).
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/rdm13.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Y los otros dos radios que la Figure 3.6 imprime para el bus: la esquina delantera pasa a 14,15 m, frente a los 14,1 m impresos, y el costado interior, a 7,70 m, **0,30 m por fuera de los 7,4 m**. Los tres radios de la figura no salen de un mismo ángulo, y rige el menor, el del radio de giro. La prueba deja esa diferencia a la vista (`BUS_INNER_UNREACHED`).
+
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia, la VGU 2024:148, de Suecia, la guía LO 30/2013, de Finlandia, la WR-D-24-2, de Polonia, la guía N-V120, de Noruega, y la norma del MOTC de 2026, de Taiwán), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia, la VGU 2024:148, de Suecia, la guía LO 30/2013, de Finlandia, la WR-D-24-2, de Polonia, la guía N-V120, de Noruega, la norma del MOTC de 2026, de Taiwán, las Vejregler de 2023, de Dinamarca, el suplemento de Columbia Británica de 2019, de Canadá, y el RDM 1.3 de 2025, de Kenia), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 
@@ -1117,3 +1400,5 @@ Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra
 - **El A-triple de Austroads** (AP-G34-23, Figure 2.13): sus seis unidades, en una rama propia (ver arriba).
 - **La cosechadora con remolque de la VGU** (S): su dirección trasera, con un remolque (ver arriba).
 - **La norma taiwanesa de vías urbanas** («市區道路及附屬工程設計規範», del Ministerio del Interior), a la que remite la de carreteras: no se leyó.
+- **La guía canadiense de la TAC,** de pago: traería las medidas del I-BUS y del WB-20, a las que remite el suplemento de Columbia Británica.
+- **El triple WB-30T de AASHTO:** el manual paraguayo da sus medidas en la tabla, sin la figura de su giro.

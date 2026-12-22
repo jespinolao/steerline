@@ -1,9 +1,14 @@
+mod common;
+
 use std::collections::HashMap;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
-use steerline_engine::free::{solve_free, FreeSteer};
-use steerline_engine::kinematics::{simulate, simulate_from, Frame, UnitPose};
-use steerline_engine::path::{end_pose, length, Click, Path, Pose, Segment, Solved};
+use steerline_engine::free::{solve_free, FreeSteer, Reverse};
+use steerline_engine::kinematics::{simulate, simulate_from, steer_after, Frame, UnitPose};
+use steerline_engine::path::{
+    end_pose, length, stop_and_steer, Click, Path, Pose, Segment, Solved,
+};
+use steerline_engine::reverse::solve as solve_reverse;
 use steerline_engine::sweep::{joined, preview, sweep, unit_outline, Sweep};
 use steerline_engine::{Axle, BodyPart, Source, Unit, Variant, Vehicle};
 
@@ -603,6 +608,117 @@ fn outlines_stay_within_the_envelopes_starting_and_ending_in_a_curve() {
     ] {
         let sw = assert_contained(name, &v, in_a_curve.clone());
         assert!(sw.folded.is_empty(), "{name}: {:?}", sw.folded);
+    }
+}
+
+/// Los troncos de un camión maderero, cuyos ejes van en otra unidad, y el
+/// último eje de un bus que gira con la articulación: la huella los cubre
+/// también si el recorrido empieza y termina en curva, y nada se declara
+/// plegado.
+#[test]
+fn outlines_stay_within_the_envelopes_with_steered_trailers() {
+    for id in [
+        "ca-bc-camion-maderero",
+        "ca-bc-tracto-maderero",
+        "dk-vr-bus-biarticulado",
+    ] {
+        let v = common::vehicle(id);
+        let r = v.min_front_axle_radius();
+        for (path, segments) in [
+            ("from an arc", start_in_arc(r, 100.0)),
+            ("S", s_curve(1.2 * r)),
+        ] {
+            let name = format!("{id} {path}");
+            let sw = assert_contained(&name, &v, segments);
+            assert!(sw.folded.is_empty(), "{name}: {:?}", sw.folded);
+        }
+    }
+}
+
+/// Atrás unos metros y adelante otra vez: al retomar la marcha, el recorrido
+/// del último eje parte con un quiebre, que no es un pliegue. Las envolventes
+/// de cada tramo cubren cada contorno y nada se declara plegado.
+#[test]
+fn outlines_stay_within_the_envelopes_after_backing_up() {
+    let bus = "dk-vr-bus-biarticulado";
+    // Lo que gira antes, en grados, y los metros atrás y al lado.
+    for (id, degrees, back, aside) in [
+        (bus, 0.0, 3.0, 0.15),
+        (bus, 0.0, 3.0, 0.2),
+        (bus, 29.0, 4.0, 0.0),
+        (bus, 57.0, 2.0, 0.0),
+        ("ca-bc-camion-maderero", 29.0, 4.0, 0.0),
+        ("ca-bc-tracto-maderero", 29.0, 4.0, 0.0),
+        ("redevu-bus-articulado-clase-c", 57.0, 4.0, 0.0),
+    ] {
+        let name = format!("{id}: {degrees}°, atrás {back} m y {aside} al lado");
+        let v = common::vehicle(id);
+        let r = v.min_front_axle_radius();
+        let mut segments = vec![Segment::Straight { length: 30.0 }];
+        if degrees > 0.0 {
+            segments.push(Segment::Arc {
+                radius: 1.5 * r,
+                sweep: f64::to_radians(degrees),
+            });
+        }
+        // Un punto a `ahead` metros del eje delantero y `left` a su izquierda,
+        // en los ejes de la carrocería.
+        let seen = |at: Pose, steer: f64, ahead: f64, left: f64| {
+            let (sin, cos) = (at.heading - steer).sin_cos();
+            Click {
+                x: at.x + ahead * cos - left * sin,
+                y: at.y + ahead * sin + left * cos,
+            }
+        };
+        let (mut at, mut steer) = (
+            end_pose(ORIGIN, &segments),
+            steer_after(&v, ORIGIN, 0.0, &segments),
+        );
+        for (leg, ahead, left) in [
+            ("atrás", -v.wheelbase() - back, aside),
+            ("adelante", 1.5 * r, 0.3 * r),
+            ("adelante", 1.5 * r, -0.2 * r),
+        ] {
+            let click = seen(at, steer, ahead, left);
+            let solved = if ahead < 0.0 {
+                solve_reverse(&v, at, steer, click, Reverse::Straight)
+            } else {
+                stop_and_steer(&v, at, steer, click, None)
+            };
+            let (Solved::Segments(more) | Solved::Clamped { segments: more, .. }) = solved else {
+                panic!("{name}: el tramo {leg} no tiene solución");
+            };
+            steer = steer_after(&v, at, steer, &more);
+            at = end_pose(at, &more);
+            segments.extend(more);
+        }
+        let sw = assert_body_contains(&name, &v, segments.clone());
+        assert!(sw.folded.is_empty(), "{name}: {:?}", sw.folded);
+        assert_eq!(sw.later_sides.len(), 2, "{name}");
+        let sides = std::iter::once((&sw.body_left, &sw.body_right));
+        let later = sw.later_sides.iter().map(|(left, right)| (left, right));
+        let legs: Vec<Region> = sides
+            .chain(later)
+            .map(|(left, right)| {
+                let back = right.iter().rev();
+                Region::from_rings(&[left.iter().chain(back).copied().collect()])
+            })
+            .collect();
+        let path = Path {
+            start: ORIGIN,
+            segments,
+        };
+        for f in simulate(&v, &path, STEP) {
+            for p in outline_points(&v, &f, 0.2) {
+                let out = legs.iter().map(|leg| leg.outside_by(p));
+                let out = out.fold(f64::INFINITY, f64::min);
+                assert!(
+                    out <= TOLERANCE,
+                    "{name}: {p:?} (s = {}) queda {out} m fuera",
+                    f.s
+                );
+            }
+        }
     }
 }
 

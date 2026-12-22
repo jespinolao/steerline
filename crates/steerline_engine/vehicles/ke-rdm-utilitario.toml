@@ -1,0 +1,55 @@
+# Utilitario 4×4 DV1 5,80 m (RDM 1.3): el «4x4 utility», automóvil o camioneta
+# 4×4, vehículo de diseño de Kenia, Road Design Manual, RDM 1.3 (2025), Table
+# 3.3, DV1.
+id = "ke-rdm-utilitario"
+name = "Utilitario 4×4 DV1 5,80 m (RDM 1.3)"
+class = "4x4 utility"
+# atan(3.40 / (sqrt(7.30² - 3.40²) - 1.05)) = 32.149°
+max_steer = 0.561098
+silueta = "auto"
+
+[[units]]
+length = 5.800
+width = 2.100
+height = { metres = 2.33, basis = "reference", document = "Toyota · Land Cruiser 70 Series, Hard Top, Technical Characteristics (hoja en inglés, 2025)", locator = "p. 1, «Dimensions (Lxwxh) in mm», columnas «2.8L GD Hard Top 6-AT 4x4», 5235 x 1800 x 2330, y «2.8L GD Hard Top 5-MT 4x4», 5130 x 1800 x 2330; «Roof rack», de serie", derived = "El manual imprime 1,3 m, el alto del automóvil P de AASHTO, que no es el de un utilitario 4×4. Se toma el del más alto de los 4×4 que Toyota ofrece en Kenia, el Land Cruiser 78 de tres puertas, con la parrilla de techo que trae de serie: 2,330 m. Su versión de motor más antiguo mide 2080 mm en la misma hoja, y el Prado, 1992 mm en la suya" }
+front_overhang = 0.900
+rear_overhang = 1.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.300
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «4x4 utility» (DV1): largo 5,8, ancho 2,1, voladizos 0,9 y 1,5 y batalla 3,4 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,40 + 1,50 = 5,80 m"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «4x4 utility» (DV1): la tabla da el ancho, 2,1 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,10 − 0,30 = 1,800 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «4x4 utility» (DV1): «Minimum turning radius (m)», 7,3; Figures 3.5 a 3.7, pp. 27 y 28: el radio de giro es el de la trayectoria «Outer front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,40 m, w = 2,10 m y R = 7,30 m: atan(3,40 / (√(7,30² − 3,40²) − 1,05)) = 32,149°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs)"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «4x4 utility» (DV1); Figures 3.5 a 3.7, pp. 27 y 28: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

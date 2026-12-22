@@ -1,0 +1,71 @@
+# Tracto con semirremolque WB-15 19,55 m (BC MoTI): el «WB-15 (BC)», tracto
+# con un semirremolque de 48 pies, vehículo de diseño de las carreteras de
+# Columbia Británica (Canadá), BC Supplement to TAC Geometric Design Guide
+# (abril de 2019), Figure 720.B.
+id = "ca-bc-semirremolque-wb15"
+name = "Tracto con semirremolque WB-15 19,55 m (BC MoTI)"
+class = "WB-15 Tractor Semi-Trailer (W15)"
+# atan(5.50 / (sqrt(13.70² - 5.50²) - 1.30)) = 26.058°
+max_steer = 0.454806
+silueta = "semirremolque"
+
+[[units]]
+length = 7.600
+width = 2.600
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "El suplemento no da alturas. Se toma el alto del tracto de cabina alta de su marca, que se vende en Canadá, el mayor de su manual: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 0.900
+rear_overhang = 1.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.900
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.400
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 14.700
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "El suplemento no da alturas. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, el mismo de los de 28 pies de la marca (hoja de marzo de 2024), redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 1.550
+rear_overhang = 2.150
+corner_chamfer = 0.0
+towed_from_hitch = 11.000
+
+[units.rear_axle]
+position = 12.550
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.B «WB-15 (BC) Design Vehicle», p. 720-5: tracto: batalla 5,50, voladizos 0,90 y 1,20 m y pivote sobre el eje trasero; semirremolque: 11,00 m del pivote a su eje y voladizos 1,55 y 2,15 m; ancho 2,60 m; p. 720-1: «a tractor with a 48’ (14.7 m) semi-trailer»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Tracto: 0,90 + 5,50 + 1,20 = 7,60 m. Semirremolque: 1,55 + 11,00 + 2,15 = 14,70 m, los que dice el texto. Largo total: 0,90 + 5,50 + 11,00 + 2,15 = 19,55 m. Los ejes de cada grupo se tratan con uno equivalente en su centro, como los da la figura"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.B «WB-15 (BC) Design Vehicle», p. 720-5: da el ancho de cada unidad, 2,60 m, y dibuja un solo eje por grupo, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el suplemento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Table 720.A «Turning Radii of Design Vehicles», p. 720-2, columna WB-15 (BC), fila «0-15 km/h»: 13,7 m, «minimum radius of outside front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,50 m, w = 2,60 m y R = 13,70 m: atan(5,50 / (√(13,70² − 5,50²) − 1,30)) = 26,058°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 12,52 m. El suplemento no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.B «WB-15 (BC) Design Vehicle», p. 720-5: el esquema es una vista lateral, y la planta se da solo por sus largos y su ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

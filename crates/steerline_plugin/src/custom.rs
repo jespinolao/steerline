@@ -27,6 +27,7 @@ enum Field {
     Wheelbase,
     RearOverhang,
     CornerChamfer,
+    SteerPosition,
     SteerTrack,
     SteerTyre,
     RearTrack,
@@ -36,6 +37,8 @@ enum Field {
     BogieLock,
     ArticulationJoint,
     FrameArticulation,
+    ArticulationRatio,
+    ReachHitch,
     Hitch,
     Towed,
 }
@@ -51,6 +54,7 @@ impl Field {
             Field::Wheelbase => "wheelbase",
             Field::RearOverhang => "rear_overhang",
             Field::CornerChamfer => "corner_chamfer",
+            Field::SteerPosition => "steer_axle.position",
             Field::SteerTrack => "steer_axle.track",
             Field::SteerTyre => "steer_axle.tyre_width",
             Field::RearTrack => "rear_axle.track",
@@ -60,12 +64,27 @@ impl Field {
             Field::BogieLock => "rear_steering.max_angle",
             Field::ArticulationJoint => "rear_steering.joint",
             Field::FrameArticulation => "rear_steering.max_articulation",
+            Field::ArticulationRatio => "rear_steering.ratio",
+            Field::ReachHitch => "rear_steering.hitch",
             Field::Hitch => "hitch_from_rear_axle",
             Field::Towed => "towed_from_hitch",
         }
     }
 
-    fn label(self, first_unit: bool) -> String {
+    /// Si el cuadro pide la medida en grados.
+    fn in_degrees(self) -> bool {
+        matches!(
+            self,
+            Field::CounterphaseFrontLock
+                | Field::CounterphaseRearLock
+                | Field::BogieLock
+                | Field::FrameArticulation
+        )
+    }
+
+    /// El rótulo de su casilla en la unidad `unit` (desde 0) de `v`.
+    fn label(self, v: &Vehicle, unit: usize) -> String {
+        let first_unit = unit == 0;
         match self {
             Field::Length => tr!("custom", "length"),
             Field::Width => tr!("custom", "width"),
@@ -76,6 +95,7 @@ impl Field {
             Field::Wheelbase => tr!("custom", "front-to-rear-axle"),
             Field::RearOverhang => tr!("custom", "rear-overhang"),
             Field::CornerChamfer => tr!("custom", "corner-chamfer"),
+            Field::SteerPosition => tr!("custom", "front-axle-position"),
             Field::SteerTrack => tr!("custom", "front-track"),
             Field::SteerTyre => tr!("custom", "front-tyre"),
             Field::RearTrack => tr!("custom", "rear-track"),
@@ -85,20 +105,26 @@ impl Field {
             Field::BogieLock => tr!("custom", "bogie-lock"),
             Field::ArticulationJoint => tr!("custom", "articulation-joint"),
             Field::FrameArticulation => tr!("custom", "frame-articulation"),
+            Field::ArticulationRatio => tr!("custom", "articulation-ratio"),
+            Field::ReachHitch => tr!("custom", "reach-hitch"),
             Field::Hitch => tr!("custom", "hitch"),
+            Field::Towed if v.units[unit].is_load() => tr!("custom", "between-bunks"),
             Field::Towed => tr!("custom", "towed"),
         }
     }
 
-    fn get(self, u: &Unit) -> f64 {
+    /// La medida en `u`, que es la primera unidad del vehículo o una
+    /// arrastrada.
+    fn get(self, u: &Unit, first_unit: bool) -> f64 {
         match self {
             Field::Length => u.length,
             Field::Width => u.width,
             Field::Height => u.height.as_ref().map_or(0.0, |h| h.metres),
             Field::FrontOverhang => u.front_overhang,
-            Field::Wheelbase => u.rear_axle.position - front_reference(u),
+            Field::Wheelbase => u.rear_axle.position - front_reference(u, first_unit),
             Field::RearOverhang => u.rear_overhang,
             Field::CornerChamfer => u.corner_chamfer,
+            Field::SteerPosition => u.steer_axle.as_ref().map_or(0.0, |a| a.position),
             Field::SteerTrack => u.steer_axle.as_ref().map_or(0.0, |a| a.track),
             Field::SteerTyre => u.steer_axle.as_ref().map_or(0.0, |a| a.tyre_width),
             Field::RearTrack => u.rear_axle.track,
@@ -128,27 +154,42 @@ impl Field {
                 }) => max_articulation.to_degrees(),
                 _ => 0.0,
             },
+            Field::ArticulationRatio => match u.rear_steering {
+                Some(RearSteering::ByArticulation { ratio }) => ratio,
+                _ => 0.0,
+            },
+            Field::ReachHitch => match u.rear_steering {
+                Some(RearSteering::Reach { hitch }) => hitch,
+                _ => 0.0,
+            },
             Field::Hitch => u.hitch_from_rear_axle.unwrap_or(0.0),
             Field::Towed => u.towed_from_hitch.unwrap_or(0.0),
         }
     }
 
-    fn set(self, u: &mut Unit, x: f64) {
+    fn set(self, u: &mut Unit, first_unit: bool, x: f64) {
         match self {
             Field::Length => u.length = x,
             Field::Width => u.width = x,
             Field::Height => u.height = (x != 0.0).then(|| BodyHeight::declared(x)),
             Field::FrontOverhang => {
-                let wheelbase = Field::Wheelbase.get(u);
+                let wheelbase = Field::Wheelbase.get(u, first_unit);
                 u.front_overhang = x;
-                if let Some(a) = u.steer_axle.as_mut() {
+                // En una unidad arrastrada, el voladizo llega al enganche: su
+                // eje delantero sigue donde estaba.
+                if let Some(a) = u.steer_axle.as_mut().filter(|_| first_unit) {
                     a.position = x;
                 }
                 u.rear_axle.position = x + wheelbase;
             }
-            Field::Wheelbase => u.rear_axle.position = front_reference(u) + x,
+            Field::Wheelbase => u.rear_axle.position = front_reference(u, first_unit) + x,
             Field::RearOverhang => u.rear_overhang = x,
             Field::CornerChamfer => u.corner_chamfer = x,
+            Field::SteerPosition => {
+                if let Some(a) = u.steer_axle.as_mut() {
+                    a.position = x;
+                }
+            }
             Field::SteerTrack => {
                 if let Some(a) = u.steer_axle.as_mut() {
                     a.track = x;
@@ -189,6 +230,16 @@ impl Field {
                     *max_articulation = x.to_radians();
                 }
             }
+            Field::ArticulationRatio => {
+                if let Some(RearSteering::ByArticulation { ratio }) = &mut u.rear_steering {
+                    *ratio = x;
+                }
+            }
+            Field::ReachHitch => {
+                if let Some(RearSteering::Reach { hitch }) = &mut u.rear_steering {
+                    *hitch = x;
+                }
+            }
             Field::Hitch => u.hitch_from_rear_axle = Some(x),
             // El eje se mueve con el enganche; el frente queda donde estaba.
             Field::Towed => {
@@ -199,12 +250,12 @@ impl Field {
     }
 }
 
-/// Dónde se mide la distancia entre ejes: el eje delantero si existe, o el
-/// frente efectivo de la unidad.
-fn front_reference(u: &Unit) -> f64 {
-    u.steer_axle
-        .as_ref()
-        .map_or(u.front_overhang, |a| a.position)
+/// Dónde se mide la distancia hasta el eje trasero: el eje delantero de la
+/// primera unidad, o el frente efectivo (el enganche) de una arrastrada,
+/// aunque lleve eje delantero.
+fn front_reference(u: &Unit, first_unit: bool) -> f64 {
+    let axle = u.steer_axle.as_ref().filter(|_| first_unit);
+    axle.map_or(u.front_overhang, |a| a.position)
 }
 
 /// Qué medida es una casilla numérica del cuadro.
@@ -247,10 +298,17 @@ fn measures(v: &Vehicle) -> Vec<(String, Measure)> {
                 CornerChamfer,
             ]
         };
+        // El remolque de una carga, que gira en el soporte de esta.
+        let carries_load = i > 0 && v.units[i - 1].is_load();
         if unit.steer_axle.is_some() {
+            if carries_load {
+                fields.push(SteerPosition);
+            }
             fields.extend([SteerTrack, SteerTyre]);
         }
-        fields.extend([RearTrack, RearTyre]);
+        if !unit.is_load() {
+            fields.extend([RearTrack, RearTyre]);
+        }
         match unit.rear_steering {
             Some(RearSteering::CounterPhase { .. }) => {
                 fields.extend([CounterphaseFrontLock, CounterphaseRearLock])
@@ -263,6 +321,8 @@ fn measures(v: &Vehicle) -> Vec<(String, Measure)> {
             Some(RearSteering::ArticulatedFrontSteer { .. }) => {
                 fields.extend([ArticulationJoint, FrameArticulation])
             }
+            Some(RearSteering::ByArticulation { .. }) => fields.push(ArticulationRatio),
+            Some(RearSteering::Reach { .. }) => fields.push(ReachHitch),
             Some(
                 RearSteering::RearOnly
                 | RearSteering::SkidSteer
@@ -270,10 +330,12 @@ fn measures(v: &Vehicle) -> Vec<(String, Measure)> {
             )
             | None => {}
         }
-        if i + 1 < v.units.len() {
+        // El soporte trasero de una carga lleva a su remolque, y los ejes de un
+        // remolque de poste van bajo él: las dos distancias son 0.
+        if i + 1 < v.units.len() && !unit.is_load() {
             fields.push(Hitch);
         }
-        if i > 0 {
+        if i > 0 && !(carries_load && unit.steer_axle.is_none()) {
             fields.push(Towed);
         }
         for field in fields {
@@ -302,7 +364,7 @@ pub struct Draft {
 /// El valor exacto de `measure` en `base`, en metros o grados.
 fn raw_value(base: &Vehicle, measure: Measure) -> f64 {
     match measure {
-        Measure::Unit { unit, field } => field.get(&base.units[unit]),
+        Measure::Unit { unit, field } => field.get(&base.units[unit], unit == 0),
         Measure::MaxSteer => base.max_steer.to_degrees(),
         Measure::MaxArticulation => base.max_articulation.unwrap_or(0.0).to_degrees(),
     }
@@ -313,17 +375,8 @@ fn raw_value(base: &Vehicle, measure: Measure) -> f64 {
 /// muestra el valor tal cual).
 fn shown(measure: Measure, x: f64) -> f64 {
     let scale = match measure {
-        Measure::Unit {
-            field:
-                Field::CounterphaseFrontLock
-                | Field::CounterphaseRearLock
-                | Field::BogieLock
-                | Field::FrameArticulation,
-            ..
-        }
-        | Measure::MaxSteer
-        | Measure::MaxArticulation => 1e3,
-        Measure::Unit { .. } => 1e4,
+        Measure::Unit { field, .. } if !field.in_degrees() => 1e4,
+        Measure::Unit { .. } | Measure::MaxSteer | Measure::MaxArticulation => 1e3,
     };
     (x * scale).round() / scale
 }
@@ -390,7 +443,7 @@ fn qualified(unit: usize, field: Field) -> String {
 fn label(base: &Vehicle, measure: Measure) -> String {
     match measure {
         Measure::Unit { unit, field } => {
-            let text = field.label(unit == 0).trim_end_matches(':').to_string();
+            let text = field.label(base, unit).trim_end_matches(':').to_string();
             if base.units.len() > 1 {
                 tr!("custom", "unit-label", unit = (unit + 1), label = text)
             } else {
@@ -483,7 +536,7 @@ pub fn build(
         }
         match measure {
             Measure::Unit { unit, field } => {
-                field.set(&mut vehicle.units[unit], value);
+                field.set(&mut vehicle.units[unit], unit == 0, value);
                 changed.push(Change {
                     name: qualified(unit, field),
                     label: label(base, measure),
@@ -700,7 +753,10 @@ pub fn dialog(base: &Vehicle, draft: &Draft, error: Option<&str>) -> DialogDef {
                 if last_unit != Some(unit) {
                     def = flush(def, &mut pending);
                     last_unit = Some(unit);
-                    let with_angles = base.units[unit].rear_steering.is_some();
+                    let with_angles = measures(base).iter().any(|(_, m)| {
+                        matches!(m, Measure::Unit { unit: u, field }
+                            if *u == unit && field.in_degrees())
+                    });
                     let title = match (base.units.len() > 1, with_angles) {
                         (true, false) => tr!("custom", "unit-metres", unit = (unit + 1)),
                         (true, true) => tr!("custom", "unit-metres-degrees", unit = (unit + 1)),
@@ -712,7 +768,7 @@ pub fn dialog(base: &Vehicle, draft: &Draft, error: Option<&str>) -> DialogDef {
                         align_h: None,
                     });
                 }
-                field.label(unit == 0)
+                field.label(base, unit)
             }
             Measure::MaxSteer | Measure::MaxArticulation => {
                 tr!("custom", "field-label", label = label(base, measure))
@@ -1516,6 +1572,19 @@ mod tests {
         assert!((u.front_overhang + 0.61).abs() < 1e-9, "{u:?}");
     }
 
+    /// Un archivo puede dar a la primera unidad una distancia al enganche, que
+    /// no le sirve de nada: su eje delantero sigue yendo con su voladizo.
+    #[test]
+    fn the_first_unit_is_edited_from_its_front_axle() {
+        let mut base = e12();
+        base.units[0].towed_from_hitch = Some(0.0);
+        assert_eq!(base.validate(), Ok(()));
+        let longer = [("u1.front_overhang", 2.84), ("u1.length", 12.27)];
+        let (own, _) = build(&base, &draft_with(&base, &longer), &[]).unwrap();
+        assert_eq!(own.units[0].steer_axle.as_ref().unwrap().position, 2.84);
+        assert!((own.wheelbase() - base.wheelbase()).abs() < 1e-9);
+    }
+
     #[test]
     fn the_new_id_must_be_free_and_usable() {
         let base = e12();
@@ -2059,6 +2128,132 @@ mod tests {
         );
         assert_eq!(fs::read_dir(&dir).map_or(0, |d| d.count()), 0);
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Una copia de un camión maderero cambia el enganche de la lanza
+    /// telescópica de su remolque en su casilla; uno que casi no deja lanza
+    /// hasta los ejes que guía se rechaza.
+    #[test]
+    fn a_logging_truck_copy_edits_the_hitch_of_its_reach() {
+        let logger = vehicle("ca-bc-tracto-maderero");
+        let key = "u3.rear_steering.hitch";
+        assert_eq!(Draft::of(&logger, &[]).numbers[key], 4.85);
+        let (custom, changes) = build(&logger, &draft_with(&logger, &[(key, 5.2)]), &[]).unwrap();
+        assert_eq!(names(&changes), ["unit3.rear_steering.hitch"]);
+        assert_eq!(
+            custom.units[2].rear_steering,
+            Some(RearSteering::Reach { hitch: 5.2 })
+        );
+        let beyond = [(key, 10.4)];
+        let err = build(&logger, &draft_with(&logger, &beyond), &[]).unwrap_err();
+        assert!(
+            err.contains("enganche de la lanza") && err.contains("0,5 m"),
+            "{err}"
+        );
+    }
+
+    /// Los troncos no piden vías ni neumáticos ni un enganche detrás de su
+    /// soporte, y un remolque con todos sus ejes bajo el suyo no pide la
+    /// distancia hasta ellos: serían siempre 0. Los rótulos nombran los
+    /// soportes, y los títulos solo hablan de grados si hay una casilla en
+    /// grados.
+    #[test]
+    fn the_logs_ask_for_their_bunks_and_not_for_wheels() {
+        let asked = |id: &str, unit: usize| -> Vec<String> {
+            let prefix = format!("u{unit}.");
+            measures(&vehicle(id))
+                .into_iter()
+                .filter_map(|(key, _)| key.strip_prefix(&prefix).map(str::to_string))
+                .collect()
+        };
+        let logs = [
+            "length",
+            "width",
+            "height",
+            "front_overhang",
+            "rear_overhang",
+            "corner_chamfer",
+            "rear_steering.hitch",
+            "towed_from_hitch",
+        ];
+        assert_eq!(asked("ca-bc-tracto-maderero", 3), logs);
+        assert_eq!(asked("ca-bc-camion-maderero", 2), logs);
+        let pole = asked("ca-bc-tracto-maderero", 4);
+        assert!(!pole.contains(&"towed_from_hitch".to_string()), "{pole:?}");
+        let trailer = asked("ca-bc-camion-maderero", 3);
+        for key in ["steer_axle.position", "towed_from_hitch"] {
+            assert!(trailer.contains(&key.to_string()), "{trailer:?}");
+        }
+        let logger = vehicle("ca-bc-tracto-maderero");
+        let bunks = Measure::Unit {
+            unit: 2,
+            field: Field::Towed,
+        };
+        assert_eq!(
+            label(&logger, bunks),
+            "Unidad 3: Entre los dos soportes de la carga (m)"
+        );
+        let def = dialog(&logger, &Draft::of(&logger, &[]), None);
+        let titles: Vec<&str> = def
+            .rows
+            .iter()
+            .flat_map(|r| &r.controls)
+            .filter_map(|c| match c {
+                DialogControl::InfoText { text, .. } => Some(text.as_str()),
+                _ => None,
+            })
+            .collect();
+        assert!(titles.contains(&"Unidad 3 (metros)"), "{titles:?}");
+    }
+
+    /// En el remolque de unos troncos, el voladizo delantero llega al soporte:
+    /// cambiarlo no mueve el eje delantero, que tiene su casilla.
+    #[test]
+    fn the_front_axle_of_a_log_trailer_has_its_own_field() {
+        let logger = vehicle("ca-bc-camion-maderero");
+        let longer = [
+            ("u3.length", 7.77),
+            ("u3.front_overhang", 3.98),
+            ("u3.steer_axle.position", 0.6),
+        ];
+        let (custom, changes) = build(&logger, &draft_with(&logger, &longer), &[]).unwrap();
+        assert_eq!(
+            names(&changes),
+            [
+                "unit3.length",
+                "unit3.front_overhang",
+                "unit3.steer_axle.position"
+            ]
+        );
+        let trailer = &custom.units[2];
+        assert_eq!(trailer.steer_axle.as_ref().unwrap().position, 0.6);
+        assert!((trailer.rear_axle.position - 5.35).abs() < 1e-9);
+        let (custom, _) = build(&logger, &draft_with(&logger, &longer[..2]), &[]).unwrap();
+        let axle = custom.units[2].steer_axle.as_ref().unwrap();
+        assert_eq!(axle.position, 0.5);
+    }
+
+    /// Una copia del bus danés de 25 m cambia cuánto gira su último eje con la
+    /// articulación.
+    #[test]
+    fn a_copy_edits_how_much_the_last_axle_steers_with_the_articulation() {
+        let bus = vehicle("dk-vr-bus-biarticulado");
+        let key = "u3.rear_steering.ratio";
+        assert_eq!(Draft::of(&bus, &[]).numbers[key], 0.92);
+        let (custom, changes) = build(&bus, &draft_with(&bus, &[(key, 0.5)]), &[]).unwrap();
+        assert_eq!(names(&changes), ["unit3.rear_steering.ratio"]);
+        assert_eq!(
+            custom.units[2].rear_steering,
+            Some(RearSteering::ByArticulation { ratio: 0.5 })
+        );
+        for ratio in [0.0, 2.5] {
+            let err = build(&bus, &draft_with(&bus, &[(key, ratio)]), &[]).unwrap_err();
+            assert!(err.contains("giro respecto de la articulación"), "{err}");
+        }
+    }
+
+    fn vehicle(id: &str) -> Vehicle {
+        builtin().into_iter().find(|v| v.id == id).unwrap()
     }
 
     fn grader() -> Vehicle {

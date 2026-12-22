@@ -1,0 +1,71 @@
+# Tracto con semirremolque DV9 22,00 m (RDM 1.3): tracto de tres ejes y
+# semirremolque largo de dos, vehículo de diseño de Kenia, Road Design Manual,
+# RDM 1.3 (2025), Table 3.3, DV9. La tabla lo rotula como camión con remolque,
+# pero sus cotas son las de un semirremolque.
+id = "ke-rdm-semirremolque-22"
+name = "Tracto con semirremolque DV9 22,00 m (RDM 1.3)"
+class = "Rigid truck and drawbar trailer"
+# atan(6.10 / (sqrt(13.70² - 6.10²) - 1.30)) = 29.083°
+max_steer = 0.507600
+silueta = "semirremolque"
+
+[[units]]
+length = 8.650
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV9, columna «Height (m)»: 4,6", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 15.610
+width = 2.600
+height = { metres = 4.6, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV9, columna «Height (m)»: 4,6" }
+front_overhang = 0.910
+rear_overhang = 1.900
+corner_chamfer = 0.0
+towed_from_hitch = 12.800
+
+[units.rear_axle]
+position = 13.710
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV9): largo 22, ancho 2,6, voladizos 1,2 y 1,8 y batallas «6.1 + 12.8 = 18.9» m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La fila repite el rótulo de la DV7, pero da otro radio y las batallas de un semirremolque: son las del «Semi-trailer with long trailer» de los vehículos comunes de la Comunidad de África Oriental, cuya armonización el manual dice adoptar (p. 26), con las mismas 6,1 y 12,8 m y el mismo radio, aunque con 21,0 m de largo (proyecto de norma DEAS 1206:2024, Table 3, p. 12). Se modela como semirremolque, que además barre más que un remolque de lanza (lado seguro). Sus cotas dan 1,20 + 18,90 + 1,80 = 21,90 m: los 0,10 m que faltan para el largo impreso van en la cola, 1,90 m. El pivote, que el manual no acota, va sobre el centro del eje trasero del tracto, como en el WB-19 y el WB-20 de AASHTO: algo más adelante, el conjunto barrería algo más. El frente del semirremolque, que el manual no acota, va 0,91 m delante del pivote, como en los semirremolques de AASHTO de la biblioteca, y la cola del tracto, 1,35 m detrás del centro de su eje trasero, también como en ellos"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV9): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV9): «Minimum turning radius (m)», 13,7; Figures 3.5 a 3.7, pp. 27 y 28: el radio de giro es el de la trayectoria «Outer front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 13,70 m: atan(6,10 / (√(13,70² − 6,10²) − 1,30)) = 29,083°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Rigid truck and drawbar trailer» (DV9); Figures 3.5 a 3.7, pp. 27 y 28: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

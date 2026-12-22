@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 123] = [
+const BUILTIN_FILES: [(&str, &str); 172] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -231,12 +231,45 @@ const BUILTIN_FILES: [(&str, &str); 123] = [
         include_str!("../vehicles/aashto-wb-20d.toml"),
     ),
     (
+        "aashto-wb-28d.toml",
+        include_str!("../vehicles/aashto-wb-28d.toml"),
+    ),
+    (
+        "aashto-wb-33d.toml",
+        include_str!("../vehicles/aashto-wb-33d.toml"),
+    ),
+    (
         "redevu-tracto-semirremolque.toml",
         include_str!("../vehicles/redevu-tracto-semirremolque.toml"),
+    ),
+    ("aashto-p.toml", include_str!("../vehicles/aashto-p.toml")),
+    (
+        "aashto-su-9.toml",
+        include_str!("../vehicles/aashto-su-9.toml"),
     ),
     (
         "aashto-bus-12.toml",
         include_str!("../vehicles/aashto-bus-12.toml"),
+    ),
+    (
+        "aashto-bus-14.toml",
+        include_str!("../vehicles/aashto-bus-14.toml"),
+    ),
+    (
+        "aashto-city-bus.toml",
+        include_str!("../vehicles/aashto-city-bus.toml"),
+    ),
+    (
+        "aashto-s-bus-11.toml",
+        include_str!("../vehicles/aashto-s-bus-11.toml"),
+    ),
+    (
+        "aashto-s-bus-12.toml",
+        include_str!("../vehicles/aashto-s-bus-12.toml"),
+    ),
+    (
+        "aashto-a-bus.toml",
+        include_str!("../vehicles/aashto-a-bus.toml"),
     ),
     (
         "aashto-su-12.toml",
@@ -653,6 +686,166 @@ const BUILTIN_FILES: [(&str, &str); 123] = [
     (
         "tw-motc-doble-semirremolque-wb18.toml",
         include_str!("../vehicles/tw-motc-doble-semirremolque-wb18.toml"),
+    ),
+    (
+        "dk-vr-tractor-barredor.toml",
+        include_str!("../vehicles/dk-vr-tractor-barredor.toml"),
+    ),
+    (
+        "dk-vr-automovil.toml",
+        include_str!("../vehicles/dk-vr-automovil.toml"),
+    ),
+    (
+        "dk-vr-bus-12.toml",
+        include_str!("../vehicles/dk-vr-bus-12.toml"),
+    ),
+    (
+        "dk-vr-bus-13.toml",
+        include_str!("../vehicles/dk-vr-bus-13.toml"),
+    ),
+    (
+        "dk-vr-bus-15.toml",
+        include_str!("../vehicles/dk-vr-bus-15.toml"),
+    ),
+    (
+        "dk-vr-bus-biarticulado.toml",
+        include_str!("../vehicles/dk-vr-bus-biarticulado.toml"),
+    ),
+    (
+        "dk-vr-casa-rodante.toml",
+        include_str!("../vehicles/dk-vr-casa-rodante.toml"),
+    ),
+    (
+        "dk-vr-camion-recolector.toml",
+        include_str!("../vehicles/dk-vr-camion-recolector.toml"),
+    ),
+    (
+        "dk-vr-camion.toml",
+        include_str!("../vehicles/dk-vr-camion.toml"),
+    ),
+    (
+        "dk-vr-camion-remolque.toml",
+        include_str!("../vehicles/dk-vr-camion-remolque.toml"),
+    ),
+    (
+        "dk-vr-semirremolque.toml",
+        include_str!("../vehicles/dk-vr-semirremolque.toml"),
+    ),
+    (
+        "dk-vr-tren-modular.toml",
+        include_str!("../vehicles/dk-vr-tren-modular.toml"),
+    ),
+    (
+        "dk-vr-transporte-especial.toml",
+        include_str!("../vehicles/dk-vr-transporte-especial.toml"),
+    ),
+    (
+        "ca-bc-semirremolque-wb15.toml",
+        include_str!("../vehicles/ca-bc-semirremolque-wb15.toml"),
+    ),
+    (
+        "ca-bc-semirremolque-wb24.toml",
+        include_str!("../vehicles/ca-bc-semirremolque-wb24.toml"),
+    ),
+    (
+        "ca-bc-doble-rmd31.toml",
+        include_str!("../vehicles/ca-bc-doble-rmd31.toml"),
+    ),
+    (
+        "ca-bc-doble-rmd32.toml",
+        include_str!("../vehicles/ca-bc-doble-rmd32.toml"),
+    ),
+    (
+        "ca-bc-doble-tpd41.toml",
+        include_str!("../vehicles/ca-bc-doble-tpd41.toml"),
+    ),
+    (
+        "ca-bc-camion-maderero.toml",
+        include_str!("../vehicles/ca-bc-camion-maderero.toml"),
+    ),
+    (
+        "ca-bc-tracto-maderero.toml",
+        include_str!("../vehicles/ca-bc-tracto-maderero.toml"),
+    ),
+    (
+        "hk-tpdm-automovil.toml",
+        include_str!("../vehicles/hk-tpdm-automovil.toml"),
+    ),
+    (
+        "hk-tpdm-automovil-grande.toml",
+        include_str!("../vehicles/hk-tpdm-automovil-grande.toml"),
+    ),
+    (
+        "hk-tpdm-bus-ligero.toml",
+        include_str!("../vehicles/hk-tpdm-bus-ligero.toml"),
+    ),
+    (
+        "hk-tpdm-bus-turismo-bedford.toml",
+        include_str!("../vehicles/hk-tpdm-bus-turismo-bedford.toml"),
+    ),
+    (
+        "hk-tpdm-bus-turismo-austin.toml",
+        include_str!("../vehicles/hk-tpdm-bus-turismo-austin.toml"),
+    ),
+    (
+        "hk-tpdm-bus-fleetline.toml",
+        include_str!("../vehicles/hk-tpdm-bus-fleetline.toml"),
+    ),
+    (
+        "hk-tpdm-bus-metro.toml",
+        include_str!("../vehicles/hk-tpdm-bus-metro.toml"),
+    ),
+    (
+        "hk-tpdm-bus-12.toml",
+        include_str!("../vehicles/hk-tpdm-bus-12.toml"),
+    ),
+    (
+        "hk-tpdm-camion-reparto.toml",
+        include_str!("../vehicles/hk-tpdm-camion-reparto.toml"),
+    ),
+    (
+        "hk-tpdm-bomberos.toml",
+        include_str!("../vehicles/hk-tpdm-bomberos.toml"),
+    ),
+    (
+        "hk-tpdm-contenedor.toml",
+        include_str!("../vehicles/hk-tpdm-contenedor.toml"),
+    ),
+    (
+        "ke-rdm-utilitario.toml",
+        include_str!("../vehicles/ke-rdm-utilitario.toml"),
+    ),
+    (
+        "ke-rdm-bus.toml",
+        include_str!("../vehicles/ke-rdm-bus.toml"),
+    ),
+    (
+        "ke-rdm-bus-articulado.toml",
+        include_str!("../vehicles/ke-rdm-bus-articulado.toml"),
+    ),
+    (
+        "ke-rdm-camion.toml",
+        include_str!("../vehicles/ke-rdm-camion.toml"),
+    ),
+    (
+        "ke-rdm-semirremolque-15.toml",
+        include_str!("../vehicles/ke-rdm-semirremolque-15.toml"),
+    ),
+    (
+        "ke-rdm-semirremolque-18.toml",
+        include_str!("../vehicles/ke-rdm-semirremolque-18.toml"),
+    ),
+    (
+        "ke-rdm-camion-remolque.toml",
+        include_str!("../vehicles/ke-rdm-camion-remolque.toml"),
+    ),
+    (
+        "ke-rdm-interlink.toml",
+        include_str!("../vehicles/ke-rdm-interlink.toml"),
+    ),
+    (
+        "ke-rdm-semirremolque-22.toml",
+        include_str!("../vehicles/ke-rdm-semirremolque-22.toml"),
     ),
 ];
 

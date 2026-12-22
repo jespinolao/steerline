@@ -1,0 +1,95 @@
+# Bus biarticulado 25,00 m (Vejregler): el «BUS 25», bus de tres cuerpos con
+# dos articulaciones, vehículo tipo de las carreteras y calles de Dinamarca,
+# Vejregler, Grundlag for udformning af trafikarealer (septiembre de 2023), p.
+# 40. Su último eje gira con la articulación, como en la lámina oficial de sus
+# curvas de giro.
+id = "dk-vr-bus-biarticulado"
+name = "Bus biarticulado 25,00 m (Vejregler)"
+class = "Flerleddet bus med længde på 25 m"
+# 42° = 0.733038285837 rad
+max_steer = 0.733038285837
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.170
+width = 2.550
+height = { metres = 3.65, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "El manual da tres rangos, con la trampilla del techo cerrada, con ella abierta y con banderas. Se toma el mayor alto de los tres (lado seguro): 3,65 m" }
+front_overhang = 2.800
+rear_overhang = 0.790
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.790
+
+[units.steer_axle]
+position = 2.800
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.380
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 5.210
+width = 2.550
+height = { metres = 3.65, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "El manual da tres rangos, con la trampilla del techo cerrada, con ella abierta y con banderas. Se toma el mayor alto de los tres (lado seguro): 3,65 m" }
+front_overhang = -0.750
+rear_overhang = 0.740
+corner_chamfer = 0.0
+towed_from_hitch = 5.220
+hitch_from_rear_axle = 1.790
+
+[units.rear_axle]
+position = 4.470
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 6.070
+width = 2.550
+height = { metres = 3.65, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "El manual da tres rangos, con la trampilla del techo cerrada, con ella abierta y con banderas. Se toma el mayor alto de los tres (lado seguro): 3,65 m" }
+front_overhang = -0.750
+rear_overhang = 1.900
+corner_chamfer = 0.0
+towed_from_hitch = 4.920
+rear_steering = { kind = "by-articulation", ratio = 0.92 }
+
+[units.rear_axle]
+position = 4.170
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 40, «Flerleddet bus med længde på 25 m» (BUS 25): planta acotada: 2,80, 6,58, 1,79 (hasta la primera articulación), 5,22, 1,79 (hasta la segunda), 4,92 y 1,90 m, 25,00 m de largo y 2,55 m de ancho; «Bussen i denne figur er generisk, og der findes mange forskellige udformninger»; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 2,80 + 6,58 + 1,79 + 5,22 + 1,79 + 4,92 + 1,90 = 25,00 m. La planta no acota dónde terminan los cuerpos: leídos en ella con el largo total como escala, a ±0,02 m, el primero llega a 10,17 m del frente, el segundo va de 11,92 a 17,13 m y el tercero empieza a 18,93 m; entre ellos van los fuelles"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 40, «Flerleddet bus med længde på 25 m» (BUS 25): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Kørekurver for 25 m bus, Køremåde B, 1:200 (1-12-2019)"
+locator = "lámina «Arealbehov for 25 m bus - max hjuldrejning 42 gon», køremåde B"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La tabla del manual vigente no da un ángulo a este bus. Lo da la lámina oficial de sus curvas de giro a 5 km/h, que lo imprime como 42 gon; la edición de diciembre de 2019 del manual (p. 49) lo daba como 47 gon y 42 grados. Son 42 grados: a ese ángulo la esquina delantera exterior gira a 12,71 m, y la curva exterior de la lámina, leída a su escala, a 12,6 m; con 42 gon, 37,8°, giraría a 13,54 m. Se toma 42°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 10,81 m del centro, y la esquina delantera exterior de la carrocería, a 12,71 m. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Kørekurver for 25 m bus, Køremåde B, 1:200 (1-12-2019)"
+locator = "lámina «Arealbehov for 25 m bus - max hjuldrejning 42 gon», køremåde B: planta del bus en giro, con las ruedas del último eje giradas, y sus curvas; manual vigente, apartado 6.1.2, p. 40: «Bussen i denne figur er generisk, og der findes mange forskellige udformninger»"
+variant = "Standard"
+fields = ["unit3.rear_steering.ratio"]
+derived = "Las ruedas del último eje giran al revés que su cuerpo, en proporción a la articulación que lo une al segundo. La lámina no imprime la proporción: en la postura que dibuja, leída en su dibujo vectorial, las ruedas van giradas unos 4,4° con 4,5° de articulación, y sus curvas la fijan. Siguiendo la esquina delantera exterior de su giro de 200 gon, con 0,92 veces la articulación la cola sale 1,38 m por fuera de la recta de entrada, lo que dibuja la lámina; con ese eje fijo saldría 0,14 m (prueba crates/steerline_engine/tests/vejregler.rs)"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 40, «Flerleddet bus med længde på 25 m» (BUS 25): la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

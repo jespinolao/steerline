@@ -146,8 +146,9 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// «NOM-004-SEDATU-2023 (México)», «SCT 2018, intersecciones (México)»,
 /// «DG-2018 (Perú)», «DNER 1999 (Brasil)», «MRWA 2026 (Australia
 /// Occidental)», «Austroads 2026 (Australia)», «VGU 2024 (Suecia)»,
-/// «LO 30/2013 (Finlandia)», «WR-D-24-2 (Polonia)», «N-V120 (Noruega)» o
-/// «MOTC 2026 (Taiwán)».
+/// «LO 30/2013 (Finlandia)», «WR-D-24-2 (Polonia)», «N-V120 (Noruega)»,
+/// «MOTC 2026 (Taiwán)», «Vejregler 2023 (Dinamarca)», «BC MoTI 2019
+/// (Canadá)» o «RDM 1.3 (Kenia)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -170,6 +171,9 @@ pub fn option_name(standard: Standard) -> String {
         Standard::PlWrd24 => tr!("standard", "pl-wr-d-24"),
         Standard::NoV120 => tr!("standard", "no-v120"),
         Standard::TwMotc2026 => tr!("standard", "tw-motc-2026"),
+        Standard::DkVejregler2023 => tr!("standard", "dk-vejregler-2023"),
+        Standard::CaBcMoti2019 => tr!("standard", "ca-bc-moti-2019"),
+        Standard::KeRdm2025 => tr!("standard", "ke-rdm-2025"),
     }
 }
 
@@ -177,8 +181,8 @@ pub fn option_name(standard: Standard) -> String {
 /// «MOP», «AASHTO», «3.1-IC», «Sétra 2006», «DM 2001 extraurbane»,
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
 /// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999», «MRWA 2026»,
-/// «Austroads 2026», «VGU 2024», «LO 30/2013», «WR-D-24-2», «N-V120» o
-/// «MOTC 2026».
+/// «Austroads 2026», «VGU 2024», «LO 30/2013», «WR-D-24-2», «N-V120»,
+/// «MOTC 2026», «Vejregler 2023», «BC MoTI 2019» o «RDM 1.3».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -201,6 +205,9 @@ pub fn short_name(standard: Standard) -> String {
         Standard::PlWrd24 => tr!("standard", "pl-wr-d-24-short"),
         Standard::NoV120 => tr!("standard", "no-v120-short"),
         Standard::TwMotc2026 => tr!("standard", "tw-motc-2026-short"),
+        Standard::DkVejregler2023 => tr!("standard", "dk-vejregler-2023-short"),
+        Standard::CaBcMoti2019 => tr!("standard", "ca-bc-moti-2019-short"),
+        Standard::KeRdm2025 => tr!("standard", "ke-rdm-2025-short"),
     }
 }
 
@@ -365,7 +372,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 20]| {
+        let named = |options: [&str; 23]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -387,8 +394,11 @@ mod tests {
                 "WR-D-24-2",
                 "N-V120",
                 "MOTC 2026",
+                "Vejregler 2023",
+                "BC MoTI 2019",
+                "RDM 1.3",
             ];
-            std::array::from_fn::<_, 20, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 23, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -413,6 +423,9 @@ mod tests {
                 "WR-D-24-2 (Polonia)",
                 "N-V120 (Noruega)",
                 "MOTC 2026 (Taiwán)",
+                "Vejregler 2023 (Dinamarca)",
+                "BC MoTI 2019 (Canadá)",
+                "RDM 1.3 (Kenia)",
             ])
         );
         assert_eq!(
@@ -438,6 +451,9 @@ mod tests {
                 "WR-D-24-2 (Poland)",
                 "N-V120 (Norway)",
                 "MOTC 2026 (Taiwan)",
+                "Vejregler 2023 (Denmark)",
+                "BC MoTI 2019 (Canada)",
+                "RDM 1.3 (Kenya)",
             ])
         );
         assert_eq!(
@@ -463,6 +479,9 @@ mod tests {
                 "WR-D-24-2 (Pologne)",
                 "N-V120 (Norvège)",
                 "MOTC 2026 (Taïwan)",
+                "Vejregler 2023 (Danemark)",
+                "BC MoTI 2019 (Canada)",
+                "RDM 1.3 (Kenya)",
             ])
         );
         assert_eq!(
@@ -488,6 +507,9 @@ mod tests {
                 "WR-D-24-2 (Polen)",
                 "N-V120 (Norwegen)",
                 "MOTC 2026 (Taiwan)",
+                "Vejregler 2023 (Dänemark)",
+                "BC MoTI 2019 (Kanada)",
+                "RDM 1.3 (Kenia)",
             ])
         );
         assert_eq!(
@@ -513,6 +535,9 @@ mod tests {
                 "WR-D-24-2 (Polonia)",
                 "N-V120 (Norvegia)",
                 "MOTC 2026 (Taiwan)",
+                "Vejregler 2023 (Danimarca)",
+                "BC MoTI 2019 (Canada)",
+                "RDM 1.3 (Kenya)",
             ])
         );
         assert_eq!(
@@ -538,6 +563,9 @@ mod tests {
                 "WR-D-24-2 (波兰)",
                 "N-V120 (挪威)",
                 "MOTC 2026 (台湾)",
+                "Vejregler 2023 (丹麦)",
+                "BC MoTI 2019 (加拿大)",
+                "RDM 1.3 (肯尼亚)",
             ])
         );
         assert_eq!(
@@ -563,6 +591,9 @@ mod tests {
                 "WR-D-24-2 (ポーランド)",
                 "N-V120 (ノルウェー)",
                 "MOTC 2026 (台湾)",
+                "Vejregler 2023 (デンマーク)",
+                "BC MoTI 2019 (カナダ)",
+                "RDM 1.3 (ケニア)",
             ])
         );
         assert_eq!(
@@ -588,6 +619,9 @@ mod tests {
                 "WR-D-24-2 (폴란드)",
                 "N-V120 (노르웨이)",
                 "MOTC 2026 (대만)",
+                "Vejregler 2023 (덴마크)",
+                "BC MoTI 2019 (캐나다)",
+                "RDM 1.3 (케냐)",
             ])
         );
         assert_eq!(
@@ -613,6 +647,9 @@ mod tests {
                 "WR-D-24-2 (Polônia)",
                 "N-V120 (Noruega)",
                 "MOTC 2026 (Taiwan)",
+                "Vejregler 2023 (Dinamarca)",
+                "BC MoTI 2019 (Canadá)",
+                "RDM 1.3 (Quênia)",
             ])
         );
         assert_eq!(
@@ -638,6 +675,9 @@ mod tests {
                 "WR-D-24-2 (Polska)",
                 "N-V120 (Norwegia)",
                 "MOTC 2026 (Tajwan)",
+                "Vejregler 2023 (Dania)",
+                "BC MoTI 2019 (Kanada)",
+                "RDM 1.3 (Kenia)",
             ])
         );
         assert_eq!(
@@ -663,6 +703,9 @@ mod tests {
                 "WR-D-24-2 (Puola)",
                 "N-V120 (Norja)",
                 "MOTC 2026 (Taiwan)",
+                "Vejregler 2023 (Tanska)",
+                "BC MoTI 2019 (Kanada)",
+                "RDM 1.3 (Kenia)",
             ])
         );
     }

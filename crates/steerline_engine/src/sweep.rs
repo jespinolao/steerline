@@ -15,10 +15,12 @@
 //! semirremolque casi girando sobre su eje, o vueltas muy cerradas): pueden
 //! quedar más estrechas aunque `folded` no lo marque. Se miden respecto de la línea de referencia: el recorrido
 //! del eje trasero de la última unidad, prolongado en recta antes del inicio y
-//! después del final. Es el recorrido que va más por dentro en las curvas, así
-//! que todo punto del vehículo le queda del lado de afuera o, por dentro, a no
-//! más de media anchura: la proyección no se pliega aunque una unidad
-//! arrastrada pase por el centro de la curva que traza el eje delantero. Cada
+//! después del final. Con ejes fijos es el recorrido que va más por dentro en
+//! las curvas, así que todo punto del vehículo le queda del lado de afuera o,
+//! por dentro, a no más de media anchura: la proyección no se pliega aunque una
+//! unidad arrastrada pase por el centro de la curva que traza el eje delantero.
+//! Unos ejes dirigidos pueden ir más por fuera y quebrar su recorrido al
+//! retomar la marcha: ver `Reference::locate`. Cada
 //! punto del contorno se proyecta sobre esa línea: estación (metros a lo largo
 //! de ella) y desplazamiento lateral, > 0 a la izquierda del sentido de
 //! marcha. La envolvente izquierda es, en cada estación, el punto más a la
@@ -48,17 +50,24 @@
 //! curvatura de la línea de referencia, lo que solo pasa con la última unidad
 //! casi girando sobre su eje), no se puede ubicar entre dos envolventes: no
 //! entra en ellas y su tramo de `s` queda en `Sweep::folded`, para avisarlo.
+//!
+//! La lanza telescópica de un camión maderero, que puede asomar entre dos
+//! carrocerías, entra solo en el contorno exacto.
 
 use i_overlay::core::fill_rule::FillRule;
 use i_overlay::float::simplify::SimplifyShape;
 
-use crate::kinematics::{wrap, Frame, UnitPose};
-use crate::plan_view::tyre_diameters;
+use crate::kinematics::{rear_axle_steer, wrap, Frame, Pole, UnitPose};
+use crate::plan_view::{tyre_diameters, POLE_HALF};
 use crate::side_view::{front_group, rear_group};
-use crate::vehicle::{Axle, BodyPart, Unit, Vehicle};
+use crate::vehicle::{Axle, BodyPart, RearSteering, Unit, Vehicle};
 
 /// Separación máxima entre los puntos de un contorno entero, en metros.
 const EDGE_STEP: f64 = 0.1;
+/// Desde este largo, en metros, la unión de un punto seguido con el del `Frame`
+/// siguiente se parte en tramos de `EDGE_STEP` (`join`): el avance de un paso
+/// queda muy por debajo.
+const LONG_UNION: f64 = 0.5;
 /// Ancho de las casillas de estación de las envolventes, en metros.
 const BIN: f64 = 0.05;
 /// Separación mínima entre los vértices de la línea de referencia, en metros.
@@ -235,10 +244,12 @@ pub struct Sweep {
     /// (`kinks_when_stopped`). Vacío sin cúspides ni esos giros.
     pub later_sides: Vec<(Polyline, Polyline)>,
     /// Una traza por rueda, un punto por `Frame`: por unidad (de adelante
-    /// hacia atrás), por eje (el direccional antes que el trasero), primero la
-    /// izquierda y luego la derecha. Sigue el centro del flanco exterior del
-    /// neumático. Con dirección trasera activa, el semiancho del neumático
-    /// se mide en la normal a la rueda girada. Con articulación central y la
+    /// hacia atrás; una carga sobre soportes no lleva ruedas), por eje (el
+    /// direccional antes que el trasero), primero la izquierda y luego la
+    /// derecha. Sigue el centro del flanco exterior del
+    /// neumático. Con dirección trasera activa o en un eje que guía una
+    /// lanza, el semiancho del neumático se mide en la normal a la rueda
+    /// girada. Con articulación central y la
     /// unión declarada, son las ruedas de los dos bastidores reales
     /// (`Frame::halves`), fijas en ellos.
     pub wheels: Vec<Vec<(f64, f64)>>,
@@ -252,8 +263,8 @@ pub struct Sweep {
     /// Tramos `(s inicial, s final)` en que algún punto del contorno no se
     /// pudo ubicar entre las envolventes (ver el comentario del módulo): ahí
     /// las envolventes pueden quedar más estrechas que la huella real y hay
-    /// que avisarlo. Vacío en todo recorrido dentro de los límites del
-    /// vehículo.
+    /// que avisarlo. Vacío mientras la última unidad no gire casi sobre su eje
+    /// ni el vehículo se cruce.
     pub folded: Vec<(f64, f64)>,
 }
 
@@ -553,6 +564,11 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
     }
     for (i, pair) in vehicle.units.windows(2).enumerate() {
         let (lead, towed) = (&pair[0], &pair[1]);
+        // El remolque de una carga va debajo de ella: no las une nada más que
+        // su lanza, abajo.
+        if lead.is_load() {
+            continue;
+        }
         // Los vértices de la cola de una y del frente de la otra, chaflanes incluidos.
         let rear = lead.rear_axle.position - lead.length + lead.corner_chamfer + 1e-9;
         let front = towed.rear_axle.position - towed.corner_chamfer - 1e-9;
@@ -573,6 +589,23 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
                 points.extend(ends.iter().map(|&(unit, q)| place(&f.units[unit], q)));
             }
             hulls.push(convex_hull(&mut points));
+        }
+    }
+    // Cada lanza telescópica, de su enganche al eje que guía: en una curva
+    // asoma entre la unidad que tira y el remolque.
+    for pole in Pole::all(vehicle) {
+        for k in 0..steps {
+            points.clear();
+            for f in &frames[k..frames.len().min(k + 2)] {
+                let ends = pole.ends(&f.units);
+                points.extend(
+                    ends.into_iter()
+                        .flat_map(|ends| Pole::bar(ends, POLE_HALF, [0.0, 1.0])),
+                );
+            }
+            if !points.is_empty() {
+                hulls.push(convex_hull(&mut points));
+            }
         }
     }
     // Donde el vehículo gira el volante detenido, cada neumático que gira
@@ -875,6 +908,16 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
     let dense: Vec<Vec<(f64, f64)>> = local.iter().map(|o| densify(o, EDGE_STEP)).collect();
     let whole = whole_outline_frames(frames);
     let count = local.iter().map(|o| 2 * o.len()).sum();
+    // Metros del último eje al eje trasero de cada unidad, por la cadena de
+    // enganches: con el vehículo recto, un punto `ahead` metros por delante de
+    // ese eje tiene su pie en la estación del último eje más los dos.
+    let mut chain = vec![0.0; vehicle.units.len()];
+    for (i, pair) in vehicle.units.windows(2).enumerate().rev() {
+        let hitch = pair[0].hitch_from_rear_axle.unwrap_or(0.0);
+        chain[i] = chain[i + 1] + pair[1].towed_from_hitch.unwrap_or(0.0) + hitch;
+    }
+    let onward = if reverse { -1.0 } else { 1.0 };
+    let mut tail_hint = 0;
     let mut acc = Extremes::new(reference.length());
     let mut hints = vec![0usize; count];
     let mut prev: Vec<Sample> = Vec::with_capacity(count);
@@ -889,6 +932,13 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
     for (k, frame) in frames.iter().enumerate() {
         cur.clear();
         repeat.clear();
+        let tail = reference.project(frame.units[chain.len() - 1].axle, &mut tail_hint);
+        let crossed = frame
+            .articulation
+            .iter()
+            .any(|bend| bend.abs() > std::f64::consts::FRAC_PI_2);
+        let station =
+            |unit: usize, ahead: f64| (!crossed).then(|| tail.s + onward * (chain[unit] + ahead));
         for (i, pose) in frame.units.iter().enumerate() {
             let step_pole = match (frames.get(k + 1), k.checked_sub(1)) {
                 (Some(next), _) => pole(pose, &next.units[i]),
@@ -915,7 +965,8 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
                 }
             };
             for (j, &c) in corners.iter().enumerate() {
-                let x = reference.project(c, &mut hints[first + 2 * j]);
+                let ahead = local[i][j].0;
+                let x = reference.locate(c, &mut hints[first + 2 * j], station(i, ahead));
                 add(x, &mut acc);
                 cur.push(x);
                 cur.push(x);
@@ -941,7 +992,9 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
                         cur[v]
                     }
                     None => {
-                        let x = reference.project(lerp(a, b, t), &mut hints[slot]);
+                        let ahead = lerp(local[i][j], local[i][(j + 1) % n], t).0;
+                        let foot = lerp(a, b, t);
+                        let x = reference.locate(foot, &mut hints[slot], station(i, ahead));
                         add(x, &mut acc);
                         x
                     }
@@ -953,7 +1006,7 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
                 ring.extend(
                     dense[i]
                         .iter()
-                        .map(|&q| reference.project(at(q), &mut hint)),
+                        .map(|&q| reference.locate(at(q), &mut hint, station(i, q.0))),
                 );
                 for (j, &a) in ring.iter().enumerate() {
                     if a.ok {
@@ -970,11 +1023,12 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
         if let Some((from, to)) = frame.pivot {
             let mut hint = hints[0];
             for tyre in &steered.tyres {
+                let expected = station(0, tyre.ahead);
                 let mut turned: Vec<[Sample; 4]> = Vec::new();
                 for corners in steered.turn(tyre, &frame.units[0], from, to) {
                     let mut rect = [None; 4];
                     for (slot, p) in rect.iter_mut().zip(corners) {
-                        *slot = Some(reference.project(p, &mut hint));
+                        *slot = Some(reference.locate(p, &mut hint, expected));
                     }
                     turned.push(rect.map(|x| x.expect("cuatro esquinas")));
                 }
@@ -996,7 +1050,7 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
         if k > 0 {
             for (j, (&a, &b)) in prev.iter().zip(&cur).enumerate() {
                 if repeat[j].is_none() || prev_repeat[j] != repeat[j] {
-                    acc.segment(a, b);
+                    join(&reference, &mut acc, a, b, hints[j]);
                 }
             }
         }
@@ -1008,6 +1062,31 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
         right: acc.polyline(RIGHT),
         folded: runs(frames, |k| folded[k]),
     }
+}
+
+/// Une `a`, un punto seguido, con `b`, el mismo en el `Frame` siguiente, cuyo
+/// tramo de la línea de referencia es `hint`. `Extremes::segment` toma la unión
+/// por recta en (estación, desplazamiento), que en una corta es la del plano. En
+/// una larga, junto a una línea de referencia en curva, no: el pie de un lado
+/// salta de una esquina a la otra cuando una unidad que no gira sobre la línea
+/// de su eje (unos troncos sobre dos soportes, un remolque con el eje dirigido)
+/// cambia de sentido de giro. Esa va por tramos de `EDGE_STEP`.
+fn join(reference: &Reference, acc: &mut Extremes, a: Sample, b: Sample, mut hint: usize) {
+    let length = (b.p.0 - a.p.0).hypot(b.p.1 - a.p.1);
+    if length <= LONG_UNION {
+        acc.segment(a, b);
+        return;
+    }
+    let steps = (length / EDGE_STEP).ceil();
+    let mut last = b;
+    for k in 1..steps as usize {
+        let part = k as f64 / steps;
+        let expected = b.s + part * (a.s - b.s);
+        let x = reference.locate(lerp(b.p, a.p, part), &mut hint, Some(expected));
+        acc.segment(last, x);
+        last = x;
+    }
+    acc.segment(last, a);
 }
 
 /// Punto del contorno con su estación `s` y desplazamiento lateral `d`;
@@ -1163,8 +1242,8 @@ fn keep(slot: &mut [Option<Sample>; 2], x: Sample) {
 
 /// Recorrido del centro del eje trasero de la última unidad, como polilínea
 /// con vértices cada `REF_SPACING` como mínimo, prolongado en recta antes del
-/// inicio y después del final (con el rumbo de esa unidad, o el contrario en
-/// marcha atrás) para que todo el vehículo se proyecte.
+/// inicio y después del final (con la marcha de ese eje) para que todo el
+/// vehículo se proyecte.
 struct Reference {
     points: Vec<(f64, f64)>,
     station: Vec<f64>,
@@ -1203,6 +1282,10 @@ impl Reference {
         let dist = |p: (f64, f64), q: (f64, f64)| (p.0 - q.0).hypot(p.1 - q.1);
         // El sentido de marcha de la última unidad.
         let back = if reverse { std::f64::consts::PI } else { 0.0 };
+        // La marcha del último eje: el rumbo de su unidad y lo que giran sus
+        // ruedas respecto de ella.
+        let course =
+            |f: &Frame| f.units[tail].heading + rear_axle_steer(vehicle, tail, &f.units) + back;
         // La prolongación del inicio, abajo, en el primer lugar.
         let mut points = vec![first.axle, first.axle];
         for f in &frames[1..] {
@@ -1217,7 +1300,7 @@ impl Reference {
             }
             points.push(end.axle);
         }
-        // Las prolongaciones van con el rumbo de la unidad. En un borde con un
+        // Las prolongaciones van con la marcha de su eje. En un borde con un
         // giro detenido que quiebra el recorrido del eje
         // (`kinks_when_stopped`), con la marcha del eje en el tramo: así el
         // quiebre queda fuera de la línea.
@@ -1227,7 +1310,7 @@ impl Reference {
             ((b.0 - a.0) / l, (b.1 - a.1) / l)
         };
         let n = points.len();
-        let (sin0, cos0) = (first.heading + back).sin_cos();
+        let (sin0, cos0) = course(&frames[0]).sin_cos();
         let start = if kinks && frames[0].pivot.is_some() && n > 2 {
             unit(points[1], points[2])
         } else {
@@ -1237,7 +1320,7 @@ impl Reference {
             first.axle.0 - extension * start.0,
             first.axle.1 - extension * start.1,
         );
-        let (sin1, cos1) = (end.heading + back).sin_cos();
+        let (sin1, cos1) = course(&frames[frames.len() - 1]).sin_cos();
         let finish = if kinks && frames[frames.len() - 1].pivot.is_some() && n > 2 {
             unit(points[n - 2], points[n - 1])
         } else {
@@ -1358,6 +1441,31 @@ impl Reference {
         }
     }
 
+    /// `project` y, si la búsqueda desde `hint` se detiene antes de un pie
+    /// válido, otra desde la estación `expected`. Donde la línea quiebra (el
+    /// recorrido de unos ejes dirigidos al retomar la marcha), un punto de más
+    /// adelante del vehículo queda más allá del centro de curvatura del
+    /// quiebre, y desde el inicio la búsqueda no lo pasa; su pie está más allá,
+    /// cerca de donde lo pone la cadena de enganches. Si tampoco ahí tiene uno,
+    /// la línea se pliega de verdad. Sin `expected` (el vehículo cruzado, con
+    /// una unidad a más de 90° de la que la arrastra), no hay otra búsqueda; y
+    /// `hint` queda donde se detuvo la primera, así que al cruzarse el punto se
+    /// declara plegado.
+    fn locate(&self, p: (f64, f64), hint: &mut usize, expected: Option<f64>) -> Sample {
+        let found = self.project(p, hint);
+        let Some(expected) = expected.filter(|_| !found.ok) else {
+            return found;
+        };
+        let after = self.station.partition_point(|&s| s <= expected);
+        let mut from = after.clamp(1, self.station.len() - 1) - 1;
+        let again = self.project(p, &mut from);
+        if again.ok {
+            again
+        } else {
+            found
+        }
+    }
+
     /// Fracción `t` del tramo `i` cuya normal interpolada pasa por `p` (fuera
     /// de [0, 1] si `p` corresponde a otro tramo).
     fn along(&self, i: usize, p: (f64, f64)) -> f64 {
@@ -1413,9 +1521,29 @@ fn wheels(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
         .as_ref()
         .filter(|_| ratio != 0.0 && !vehicle.is_skid_steer());
     let mut axles = Vec::new();
+    // Los ejes dirigidos por la articulación: su lugar en `axles` y su unidad.
+    let mut articulated = Vec::new();
+    // Los que guía una lanza: su lugar en `axles`, el eje, lo que va por
+    // delante del trasero y la lanza.
+    let mut guided = Vec::new();
+    let mut poles = Pole::all(vehicle).into_iter().peekable();
     for (i, unit) in vehicle.units.iter().enumerate() {
+        // Una carga sobre soportes no lleva ruedas.
+        if unit.is_load() {
+            continue;
+        }
+        if matches!(
+            unit.rear_steering,
+            Some(RearSteering::ByArticulation { .. })
+        ) {
+            articulated.push((axles.len() + usize::from(unit.steer_axle.is_some()), i));
+        }
+        let pole = poles.next_if(|pole| pole.trailer() == i);
         if let Some(axle) = &unit.steer_axle {
             let ahead = unit.rear_axle.position - axle.position;
+            if let Some(pole) = pole {
+                guided.push((axles.len(), axle, ahead, pole));
+            }
             axles.push((i, wheel_edges(axle, ahead, 0.0)));
         }
         axles.push((
@@ -1434,6 +1562,14 @@ fn wheels(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
             axles[0].1 = wheel_edges(front, lead.rear_axle.position - front.position, f.steer);
             let rear_angle = -(ratio * f.steer.tan()).atan();
             axles[1].1 = wheel_edges(&lead.rear_axle, 0.0, rear_angle);
+        }
+        for &(slot, i) in &articulated {
+            let angle = rear_axle_steer(vehicle, i, &f.units);
+            axles[slot].1 = wheel_edges(&vehicle.units[i].rear_axle, 0.0, angle);
+        }
+        for (slot, axle, ahead, pole) in &guided {
+            let angle = pole.steer(&f.units).unwrap_or(0.0);
+            axles[*slot].1 = wheel_edges(axle, *ahead, angle);
         }
         for (t, u) in turned.iter_mut().zip(&f.units) {
             *t = u.heading.sin_cos();

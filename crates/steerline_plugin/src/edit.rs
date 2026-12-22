@@ -1143,7 +1143,9 @@ fn same_unit_for_start(previous: &Unit, next: &Unit) -> bool {
             RearSteering::RearOnly
             | RearSteering::SkidSteer
             | RearSteering::ArticulatedSymmetric { .. }
-            | RearSteering::ArticulatedFrontSteer { .. },
+            | RearSteering::ArticulatedFrontSteer { .. }
+            | RearSteering::ByArticulation { .. }
+            | RearSteering::Reach { .. },
         )
         | None => return false,
     };

@@ -1,0 +1,79 @@
+# Tracto con semirremolque especial 22,00 m (Vejregler): el «Specialkøretøj
+# (SK)», transporte especial con los ejes traseros fijos, tracto de tres ejes
+# y semirremolque de tres, vehículo tipo de las carreteras y calles de
+# Dinamarca, Vejregler, Grundlag for udformning af trafikarealer (septiembre
+# de 2023), p. 44.
+id = "dk-vr-transporte-especial"
+name = "Tracto con semirremolque especial 22,00 m (Vejregler)"
+class = "Specialkøretøj"
+# 45° = 0.785398163397 rad
+max_steer = 0.785398163397
+silueta = "semirremolque"
+
+[[units]]
+length = 7.710
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m", derived = "Se aplica también al tracto el alto del conjunto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.200
+rear_overhang = 1.710
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.600
+
+[units.steer_axle]
+position = 1.200
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.000
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 18.040
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Moderne lastbiler har typisk et førerhus, der er ca. 3,90 m højt, mens lastdelen typisk er 4,00 m høj»; el máximo legal es también 4,00 m" }
+front_overhang = 1.440
+rear_overhang = 2.600
+corner_chamfer = 0.0
+towed_from_hitch = 14.000
+
+[units.rear_axle]
+position = 15.440
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 44, «Specialkøretøj» (SK): planta acotada: 1,2, 4,8, 13,4 y 2,6 m, 22 m de largo y 2,55 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "front_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 4,80 + 13,40 + 2,60 = 22,00 m. La cola del tracto y el frente del semirremolque, que no acota, se leen en la lámina de sus curvas de giro (abajo)"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Kørekurver 1:200, Køremåde B (12-7-2013)"
+locator = "lámina «Arealbehov for specialkøretøj»: planta acotada: 1,2, 4,8, 13,4 y 2,6 m hasta el centro de cada grupo de ejes, 0,6 m del pivote al centro del tándem del tracto, 22 m de largo y 2,55 m de ancho"
+variant = "Standard"
+fields = ["wheelbase", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Los ejes de cada grupo se tratan con uno equivalente en su centro. La planta del manual lleva las cotas al último eje de cada grupo, pero la lámina oficial de sus curvas de giro las lleva al centro, y con ellas traza las curvas: a 50 gon, su esquina delantera exterior gira a 8,52 m, frente a los 8,54 m que salen de una batalla de 4,80 m, y no de otra menor. Rige la lámina. Del pivote al eje central del semirremolque: 0,60 + 13,40 = 14,00 m. Leídos en ella con el largo total como escala, los dos ejes del tándem van 0,61 m a cada lado de su centro, los del semirremolque, a 1,20 m uno de otro, la cola del tracto, a 7,71 m del frente, y el frente del semirremolque, a 3,96 m"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 44, «Specialkøretøj» (SK): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Specialkøretøj (SK)», nota 1: «Kørekurver findes for hjuldrejning 11,1/16,7 og 50 gon»; apartado 6.2, p. 49: «For SK er den maksimale hjuldrejning for køremåde B for de eksisterende arealbehovskurver ligeledes fastholdt»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La tabla no da un ángulo a este vehículo: su nota dice que sus curvas se trazan con las ruedas a 11,1 o 16,7 gon y a 50 gon. El mayor, 50 gon, es el tope de sus ruedas: 45,0°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 7,74 m del centro, y la esquina delantera exterior de la carrocería, a 8,54 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 8,52 m, leídos en su dibujo vectorial. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 44, «Specialkøretøj» (SK): la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

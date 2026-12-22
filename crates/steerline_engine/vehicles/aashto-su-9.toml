@@ -1,0 +1,55 @@
+# Camión de 2 ejes SU-9 9,14 m (AASHTO): vehículo de diseño SU-9 de AASHTO,
+# según el Manual de Carreteras del Paraguay (MOPC, revisión 2019), que
+# reproduce los de la edición de 2011.
+id = "aashto-su-9"
+name = "Camión de 2 ejes SU-9 9,14 m (AASHTO)"
+class = "camión de 2 ejes"
+# atan(6.10 / (sqrt(12.73² - 6.10²) - 1.3300)) = 31.787°
+max_steer = 0.554786
+silueta = "camion"
+
+[[units]]
+length = 9.140
+width = 2.440
+height = { metres = 4.11, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila SU-9, columna «Altura»: 3,35-4,11 m", derived = "La tabla da un rango, de 3,35 a 4,11 m: se toma el mayor (lado seguro)" }
+front_overhang = 1.220
+rear_overhang = 1.820
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.220
+track = 2.360
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.320
+track = 2.144
+tyre_width = 0.30
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila SU-9: ancho 2,44, largo 9,14, voladizos 1,22 y 1,83 y WB1 6,10 m; Figura 3.1_112 «Trayectoria mínima de giro para el vehículo de diseño (SU-9 (SU-30)) (Camión de unidad simple)», p. 405, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Voladizo trasero: 9,14 − 1,22 − 6,10 = 1,82 m; la tabla imprime 1,83 m, por el redondeo de los pies, y se cierra el largo impreso"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_112 «Trayectoria mínima de giro para el vehículo de diseño (SU-9 (SU-30)) (Camión de unidad simple)», p. 405: radio mínimo de giro 12,73 m y CTR, el de la línea central del eje delantero, 11,58 m; el manual no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en los demás de AASHTO de la biblioteca: el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m. La rueda delantera es la excepción: el radio mínimo, R = 12,73 m, se mide en la rueda delantera exterior, y el CTR = 11,58 m, en el centro del eje; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,330 m del centro del eje (L = 6,10 m), 0,110 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en el CTR a la vez: vía delantera = 2 × 1,3300 − 0,30 = 2,360 m. Las ruedas traseras van además 2 mm por fuera del costado (vía 2,144 m), para que su traza interior en el giro de 180° pase por el radio interior de la lámina, 8,64 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_112 «Trayectoria mínima de giro para el vehículo de diseño (SU-9 (SU-30)) (Camión de unidad simple)», p. 405: radio mínimo de giro 12,73 m, CTR 11,58 m, 13,21 m max. y 8,64 m min.; ángulo máximo 31,8°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de giro R, que mide la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 12,73 m, L = 6,10 m y d = 1,3300 m (ver la fuente de las vías), que da 31,787°, el 31,8° de la lámina, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 11,58 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_112 «Trayectoria mínima de giro para el vehículo de diseño (SU-9 (SU-30)) (Camión de unidad simple)», p. 405: dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

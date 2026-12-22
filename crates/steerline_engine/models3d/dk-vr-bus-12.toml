@@ -1,0 +1,13 @@
+# Bus 12,00 m (Vejregler): ficha de forma del modelo 3D. Vehículo tipo de
+# las reglas de carreteras danesas, de dos ejes: la forma del autocar de
+# piso alto del BUS-12 de AASHTO, como lo dibuja su lámina, a las medidas de
+# su archivo. Cambian los colores.
+base = "aashto-bus-12"
+vehicles = ["dk-vr-bus-12"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [238, 236, 228]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en amarillo suave, sin logos"
+livery = [226, 200, 120]

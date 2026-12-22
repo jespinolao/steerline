@@ -1,0 +1,55 @@
+# Automóvil P 5,79 m (AASHTO): vehículo de diseño P de AASHTO, según el Manual
+# de Carreteras del Paraguay (MOPC, revisión 2019), que reproduce los de la
+# edición de 2011.
+id = "aashto-p"
+name = "Automóvil P 5,79 m (AASHTO)"
+class = "automóvil"
+# atan(3.35 / (sqrt(7.26² - 3.35²) - 0.9875)) = 31.562°
+max_steer = 0.550865
+silueta = "auto"
+
+[[units]]
+length = 5.790
+width = 2.130
+height = { metres = 1.923, basis = "reference", document = "Chevrolet Chile, ficha técnica de la Suburban 2026 (emitida en enero de 2026)", locator = "p. 1, «Dimensiones y capacidades»: Altura (mm) 1.923; en la misma tabla, longitud total 5.732 mm, ancho de carrocería 2.059 mm y distancia entre ejes 3.407 mm", derived = "El manual imprime 1,30 m en su tabla de dimensiones (p. 52, fila P), el alto del sedán bajo que dibuja su lámina, y la clase P de AASHTO incluye también utilitarios deportivos, vans y camionetas (A Policy on Geometric Design of Highways and Streets, 7.ª edición, 2018, sección 2.8.1, p. 2-55). Se toma, como en el automóvil 5,79 m de REDEVU y en el VP del DNIT, que tienen su misma planta, el alto de un vehículo real de planta equivalente, la Chevrolet Suburban, por el lado seguro" }
+front_overhang = 0.910
+rear_overhang = 1.530
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.910
+track = 1.675
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.260
+track = 1.848
+tyre_width = 0.30
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila P: alto 1,30, ancho 2,13, largo 5,79, voladizos 0,91 y 1,52 y WB1 3,35 m; Figura 3.1_111 «Trayectoria mínima de giro para el vehículo de diseño (P) (Automóvil)», p. 404, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Voladizo trasero: 5,79 − 0,91 − 3,35 = 1,53 m; la tabla imprime 1,52 m, por el redondeo de los pies, y se cierra el largo impreso"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_111 «Trayectoria mínima de giro para el vehículo de diseño (P) (Automóvil)», p. 404: radio mínimo de giro 7,26 m y CTR, el de la línea central del eje delantero, 6,40 m; la lámina acota 1,83 m [6,0 ft] entre las caras exteriores de las ruedas, y no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en los demás de AASHTO de la biblioteca: el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m. La rueda delantera es la excepción: el radio mínimo, R = 7,26 m, se mide en la rueda delantera exterior, y el CTR = 6,40 m, en el centro del eje; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 0,988 m del centro del eje (L = 3,35 m), 0,077 m por dentro del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en el CTR a la vez: vía delantera = 2 × 0,9875 − 0,30 = 1,675 m. Las ruedas traseras van además 9 mm por fuera del costado (vía 1,848 m), para que su traza interior en el giro de 180° pase por el radio interior de la lámina, 4,39 m (14,4 ft = 4,389 m, el menor) (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_111 «Trayectoria mínima de giro para el vehículo de diseño (P) (Automóvil)», p. 404: radio mínimo de giro 7,26 m, CTR 6,40 m, 7,75 m max. y 4,39 m min.; ángulo máximo 31,6°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de giro R, que mide la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 7,26 m, L = 3,35 m y d = 0,9875 m (ver la fuente de las vías), que da 31,562°, el 31,6° de la lámina, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 6,40 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_111 «Trayectoria mínima de giro para el vehículo de diseño (P) (Automóvil)», p. 404: dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

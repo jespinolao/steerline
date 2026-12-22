@@ -1,0 +1,54 @@
+# Bus DV2 12,30 m (RDM 1.3): el «Single unit bus», bus de dos ejes, vehículo
+# de diseño de Kenia, Road Design Manual, RDM 1.3 (2025), Table 3.3, DV2.
+id = "ke-rdm-bus"
+name = "Bus DV2 12,30 m (RDM 1.3)"
+class = "Single unit bus"
+# atan(7.60 / (sqrt(12.80² - 7.60²) - 1.30)) = 40.181°
+max_steer = 0.701286
+silueta = "bus"
+
+[[units]]
+length = 12.300
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, fila DV2, columna «Height (m)»: 4,1" }
+front_overhang = 2.100
+rear_overhang = 2.600
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Single unit bus» (DV2): largo 12,3, ancho 2,6, voladizos 2,1 y 2,6 y batalla 7,6 m; Figure 3.6, p. 28, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,10 + 7,60 + 2,60 = 12,30 m"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Single unit bus» (DV2): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Single unit bus» (DV2): «Minimum turning radius (m)», 12,8; Figures 3.5 a 3.7, pp. 27 y 28: el radio de giro es el de la trayectoria «Outer front wheel»; Figure 3.6, p. 28: «14.1 m Maximum» y «7.4 m Minimum»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 12,80 m: atan(7,60 / (√(12,80² − 7,60²) − 1,30)) = 40,181°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura del bus da además el radio del frente, 14,1 m, y el de la rueda trasera interior, 7,4 m. Las tres cifras no salen de un mismo ángulo, y rige el menor, el del radio de giro: la esquina delantera exterior pasa a 14,15 m, y el costado interior, a 7,70 m, 0,30 m por fuera del impreso (prueba crates/steerline_engine/tests/rdm13.rs)"
+
+[[sources]]
+document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"
+locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Single unit bus» (DV2); Figures 3.5 a 3.7, pp. 27 y 28: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

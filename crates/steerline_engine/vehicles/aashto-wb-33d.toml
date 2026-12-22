@@ -1,0 +1,101 @@
+# Doble Turnpike WB-33D 34,75 m (AASHTO): vehículo de diseño WB-33D de AASHTO,
+# según el Manual de Carreteras del Paraguay (MOPC, revisión 2019), que
+# reproduce los de la edición de 2011, tracto con dos semirremolques de 48
+# pies y un antetren de dos ejes entre ellos.
+id = "aashto-wb-33d"
+name = "Doble Turnpike WB-33D 34,75 m (AASHTO)"
+class = "doble semirremolque"
+# atan(3.72 / (sqrt(18.25² - 3.72²) - 1.2380)) = 12.610°
+max_steer = 0.220084
+silueta = "semirremolque"
+
+[[units]]
+length = 5.780
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila WB-33D, columna «Altura»: 4,11 m", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de AASHTO de la biblioteca" }
+front_overhang = 0.710
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.150
+
+[units.steer_axle]
+position = 0.710
+track = 2.176
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.430
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 14.620
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila WB-33D, columna «Altura»: 4,11 m" }
+front_overhang = 0.910
+rear_overhang = 1.370
+corner_chamfer = 0.0
+towed_from_hitch = 12.340
+hitch_from_rear_axle = 1.370
+
+[units.rear_axle]
+position = 13.250
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 4.210
+width = 2.590
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el manual no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 1.160
+corner_chamfer = 0.0
+towed_from_hitch = 3.050
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.050
+track = 2.290
+tyre_width = 0.30
+
+[[units]]
+length = 14.620
+width = 2.590
+height = { metres = 4.11, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila WB-33D, columna «Altura»: 4,11 m" }
+front_overhang = 0.910
+rear_overhang = 1.370
+corner_chamfer = 0.0
+towed_from_hitch = 12.340
+
+[units.rear_axle]
+position = 13.250
+track = 2.336
+tyre_width = 0.30
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila WB-33D: alto 4,11, ancho 2,59, largo 34,75, voladizos 0,71 y 1,37, WB1 3,72, WB2 12,19, S 1,37, T 3,05 y WB3 12,19 m, y 12,34 m del pivote al centro del tándem trasero; Figura 3.1_127 «Trayectoria mínima de giro para el vehículo de diseño (WB-33D (WB-109D)) (Combinación doble para autopista de peaje)», p. 420, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "El pivote del tracto va 12,34 − 12,19 = 0,15 m delante del centro de su tándem, y la cola de su bastidor, 1,35 m detrás de él, la cota que la lámina rotula ahí. Semirremolques: 0,91 + 12,34 + 1,37 = 14,62 m, los 14,63 de la lámina. Antetren de dos ejes: lanza de 3,05 m hasta el centro de sus ejes, con el segundo pivote sobre él, y 1,16 m detrás, hasta el borde de sus neumáticos. Largo total: 0,71 + 3,72 + 12,19 + 1,37 + 3,05 + 12,34 + 1,37 = 34,75 m. El tracto, que la lámina dibuja de 2,44 m de ancho, se toma con los 2,59 del conjunto (lado seguro)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_127 «Trayectoria mínima de giro para el vehículo de diseño (WB-33D (WB-109D)) (Combinación doble para autopista de peaje)», p. 420: radio mínimo de giro 18,25 m y CTR, el de la línea central del eje delantero, 17,04 m; el manual no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en los demás de AASHTO de la biblioteca: el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m. La rueda delantera es la excepción: el radio mínimo, R = 18,25 m, se mide en la rueda delantera exterior, y el CTR = 17,04 m, en el centro del eje; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,238 m del centro del eje (L = 3,72 m), 0,057 m por dentro del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en el CTR a la vez: vía delantera = 2 × 1,2380 − 0,30 = 2,176 m. Las ruedas de la última unidad van además 23 mm por fuera del costado (vía 2,336 m), para que su traza interior en el giro de 180° pase por el radio interior de la lámina, 4,19 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_127 «Trayectoria mínima de giro para el vehículo de diseño (WB-33D (WB-109D)) (Combinación doble para autopista de peaje)», p. 420: radio mínimo de giro 18,25 m, CTR 17,04 m, 18,40 m max. y 4,19 m min.; ángulo máximo 12,6°; «AA1 = 45.0°» y «AA2 = 70.0°»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de giro R, que mide la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 18,25 m, L = 3,72 m y d = 1,2380 m (ver la fuente de las vías), que da 12,610°, el 12,6° de la lámina, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 17,04 m (prueba crates/steerline_engine/tests/aashto.rs). La lámina da además los ángulos de articulación, 45° del tracto y 70° del remolque, con que traza el giro; no son un tope de este vehículo, y no se fijan"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_127 «Trayectoria mínima de giro para el vehículo de diseño (WB-33D (WB-109D)) (Combinación doble para autopista de peaje)», p. 420: dibuja cada unidad en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

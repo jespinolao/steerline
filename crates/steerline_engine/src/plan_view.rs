@@ -2,10 +2,10 @@
 //! sistema de coordenadas, con las medidas de la biblioteca en metros.
 
 use crate::{
-    kinematics::{aligned_units, Frame, UnitPose},
+    kinematics::{aligned_units, articulation_steer, Frame, Pole, UnitPose},
     side_view::{front_group, rear_group},
     sweep::outline_local,
-    Axle, Silhouette, Unit, Vehicle,
+    Axle, RearSteering, Silhouette, Unit, Vehicle,
 };
 
 mod models;
@@ -21,6 +21,10 @@ type Point = (f64, f64);
 /// ancho del remolque: la V que va del frente al enganche, en planta y en
 /// su modelo 3D (`pesado::Part::Lanza`).
 pub(crate) const DRAWBAR_SPREAD: f64 = 0.23;
+
+/// Semiancho (m) de una lanza telescópica (`RearSteering::Reach`), en planta y
+/// en el modelo 3D.
+pub(crate) const POLE_HALF: f64 = 0.08;
 
 /// Semiancho (m) del acoplador de la lanza de un remolque, en planta y en su
 /// modelo 3D (`pesado::Part::Lanza`).
@@ -57,6 +61,9 @@ struct UnitPlan {
     hitch: Option<f64>,
     rear_tyres_start: usize,
     manual_steer: f64,
+    /// Cuánto giran sus ejes traseros por la articulación
+    /// (`RearSteering::ByArticulation`), si giran con ella.
+    articulation_ratio: Option<f64>,
     paths: Vec<PlanPath>,
     /// Lo que pide su modelo (`Sketch::front_frame_to`).
     front_reach: Option<f64>,
@@ -65,6 +72,8 @@ struct UnitPlan {
 /// Dibujo local preparado una vez para ubicarlo en varias posturas.
 pub struct PlanView {
     units: Vec<UnitPlan>,
+    /// Las lanzas telescópicas (`RearSteering::Reach`).
+    poles: Vec<Pole>,
     bellows: bool,
     rear_only: bool,
     /// Con la unión declarada, hasta dónde la planta de la primera unidad va
@@ -116,12 +125,15 @@ impl PlanView {
                     );
                 }
                 let rear_tyres_start = sketch.paths.len();
-                sketch.tyres(
-                    &u.rear_axle,
-                    rear_group(&vehicle.id, index),
-                    rear_diameter,
-                    true_size,
-                );
+                // Una carga sobre soportes no lleva ruedas.
+                if !u.is_load() {
+                    sketch.tyres(
+                        &u.rear_axle,
+                        rear_group(&vehicle.id, index),
+                        rear_diameter,
+                        true_size,
+                    );
+                }
                 UnitPlan {
                     length: u.length,
                     width: u.width,
@@ -130,6 +142,10 @@ impl PlanView {
                     hitch: u.hitch_from_rear_axle,
                     rear_tyres_start,
                     manual_steer: u.manual_rear_steer(),
+                    articulation_ratio: match u.rear_steering {
+                        Some(RearSteering::ByArticulation { ratio }) => Some(ratio),
+                        _ => None,
+                    },
                     paths: sketch.paths,
                     front_reach: sketch.front_reach,
                 }
@@ -141,6 +157,7 @@ impl PlanView {
         });
         Self {
             units,
+            poles: Pole::all(vehicle),
             bellows: vehicle.silhouette_kind() == Silhouette::BusArticulado,
             rear_only: vehicle.is_rear_only(),
             split,
@@ -198,8 +215,16 @@ impl PlanView {
                     front_steer,
                     -(self.counterphase_ratio * front_steer.tan()).atan(),
                 )
+            } else if let (Some(ratio), Some(lead)) =
+                (unit.articulation_ratio, index.checked_sub(1))
+            {
+                let bend = units[lead].heading - pose.heading;
+                (0.0, articulation_steer(ratio, bend))
             } else {
-                (0.0, unit.manual_steer)
+                // El eje delantero de un remolque guiado por una lanza.
+                let mut guides = self.poles.iter().filter(|pole| pole.trailer() == index);
+                let guided = guides.next().and_then(|pole| pole.steer(units));
+                (guided.unwrap_or(0.0), unit.manual_steer)
             };
             out.extend(unit.paths.iter().enumerate().map(|(i, path)| {
                 let angle = if i < unit.rear_tyres_start {
@@ -298,6 +323,13 @@ impl PlanView {
                 }
             }
         }
+        // Cada lanza, bajo la carga, de su enganche al eje que guía.
+        let poles = self.poles.iter().filter_map(|pole| pole.ends(units));
+        out.extend(poles.map(|ends| PlanPath {
+            points: Pole::bar(ends, POLE_HALF, [0.0, 1.0]).to_vec(),
+            closed: true,
+            role: Role::Detail,
+        }));
         out
     }
 }
@@ -532,8 +564,10 @@ mod tests {
                     "{}",
                     vehicle.id
                 );
-                assert!(
+                // Unos troncos sobre dos soportes no llevan ruedas.
+                assert_eq!(
                     p.paths.iter().any(|p| p.role == Role::Tyre),
+                    !u.is_load(),
                     "{}",
                     vehicle.id
                 );

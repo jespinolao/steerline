@@ -1,0 +1,159 @@
+# Bus biarticulado 25,00 m (Vejregler): ficha de forma del modelo 3D.
+# Vehículo tipo de las reglas de carreteras danesas: la forma del bus
+# articulado urbano de piso bajo de REDEVU, en tres unidades unidas por dos
+# fuelles, a las medidas de su archivo. x en fracciones del largo de cada
+# unidad desde su frente y z en fracciones de la altura.
+base = "redevu-bus-articulado-clase-c"
+vehicles = ["dk-vr-bus-biarticulado"]
+style = "bus articulado urbano de piso bajo"
+doors = 4
+
+[colors]
+paint = [150, 186, 204]
+paint_note = "color de catálogo: celeste suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"
+
+# Unidad del medio: un fuelle en cada extremo, sin frente ni cola propios.
+[[units]]
+pods = [{ name = "climatizador del medio", x = [0.24, 0.76], width = 0.78, top = 1.0, round = 0.25, edge = 0.10, vents = [[0.32, 0.45], [0.55, 0.68]] }]
+
+[units.profile]
+upper = [[0.0, 0.895], [1.0, 0.895]]
+lower = [[0.0, 0.085], [1.0, 0.085]]
+rail = [[0.0, 0.873], [1.0, 0.873]]
+
+[[units.regions]]
+name = "faldón blanco"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.25], [-0.1, 0.25]]
+
+[[units.regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.27, 0.50, 0.73]
+side = [[0.03, 0.39], [0.97, 0.39], [0.97, 0.857], [0.03, 0.857]]
+
+[[units.regions]]
+name = "marco del fuelle"
+color = "trim"
+cap = true
+sharp = true
+round = 0.08
+front = [[-0.1, 0.095], [0.45, 0.095], [0.45, 0.87], [-0.1, 0.87]]
+
+[[units.regions]]
+name = "marco del fuelle"
+color = "trim"
+cap = true
+sharp = true
+round = 0.08
+rear = [[-0.1, 0.095], [0.45, 0.095], [0.45, 0.87], [-0.1, 0.87]]
+
+[[units.regions]]
+name = "puerta"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.385]
+side = [[0.27, 0.088], [0.50, 0.088], [0.50, 0.745], [0.27, 0.745]]
+
+[[units.regions]]
+name = "vidrios de la puerta"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.385]
+side = [[0.277, 0.42], [0.493, 0.42], [0.493, 0.728], [0.277, 0.728]]
+
+# Unidad trasera, como la del articulado de REDEVU: puertas, ventanas y la cola.
+[[units]]
+pods = [{ name = "climatizador trasero", x = [0.50, 0.80], width = 0.78, top = 1.0, round = 0.25, edge = 0.10, vents = [[0.56, 0.64], [0.68, 0.76]] }]
+
+[units.profile]
+upper = [[0.0, 0.895], [0.96, 0.895], [0.985, 0.891], [1.0, 0.882]]
+lower = [[0.0, 0.085], [0.95, 0.085], [1.0, 0.11]]
+rail = [[0.0, 0.873], [0.98, 0.873], [1.0, 0.866]]
+
+[[units.regions]]
+name = "faldón blanco"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.25], [-0.1, 0.25]]
+
+[[units.regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.06
+mullions = [0.30, 0.48, 0.66, 0.82]
+side = [[0.03, 0.39], [0.975, 0.39], [0.975, 0.857], [0.03, 0.857]]
+
+[[units.regions]]
+name = "marco del fuelle"
+color = "trim"
+cap = true
+sharp = true
+round = 0.08
+front = [[-0.1, 0.095], [0.45, 0.095], [0.45, 0.87], [-0.1, 0.87]]
+
+[[units.regions]]
+name = "puerta"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.20]
+side = [[0.105, 0.088], [0.295, 0.088], [0.295, 0.745], [0.105, 0.745]]
+
+[[units.regions]]
+name = "vidrios de la puerta"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.20]
+side = [[0.11, 0.42], [0.29, 0.42], [0.29, 0.728], [0.11, 0.728]]
+
+[[units.regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+frame = 0.025
+rear = [[-0.1, 0.60], [0.70, 0.60], [0.74, 0.64], [0.74, 0.86], [-0.1, 0.86]]
+
+[[units.regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.27], [0.66, 0.27], [0.68, 0.30], [0.68, 0.56], [-0.1, 0.56]]
+
+[[units.regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 2
+rear = [[-0.1, 0.50], [0.45, 0.50], [0.45, 0.54], [-0.1, 0.54]]
+
+[[units.regions]]
+name = "luz de freno"
+color = "taillamp"
+x = [0.985, 1.0]
+rear = [[0.80, 0.36], [0.833, 0.367], [0.845, 0.38], [0.833, 0.393], [0.80, 0.40], [0.767, 0.393], [0.755, 0.38], [0.767, 0.367]]
+
+[[units.regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.985, 1.0]
+rear = [[0.80, 0.31], [0.833, 0.317], [0.845, 0.33], [0.833, 0.343], [0.80, 0.35], [0.767, 0.343], [0.755, 0.33], [0.767, 0.317]]

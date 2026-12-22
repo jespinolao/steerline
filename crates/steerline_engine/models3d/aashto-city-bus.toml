@@ -1,0 +1,12 @@
+# Bus urbano CITY-BUS 12,19 m (AASHTO): ficha de forma del modelo 3D.
+# Vehículo de diseño de AASHTO, de dos ejes y 3,20 m de alto: la forma del
+# bus urbano de piso bajo Yutong E12 de la biblioteca, a las medidas de su
+# archivo. Cambia el color.
+base = "yutong-e12"
+vehicles = ["aashto-city-bus"]
+style = "bus urbano de piso bajo"
+doors = 3
+
+[colors]
+paint = [134, 170, 198]
+paint_note = "color de catálogo: azul suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"

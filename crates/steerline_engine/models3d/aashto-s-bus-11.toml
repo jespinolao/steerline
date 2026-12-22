@@ -1,0 +1,322 @@
+# Bus escolar S-BUS-11 de 10,91 m de AASHTO, el convencional: capó corto con
+# sus tapabarros, parabrisas inclinado, carrocería con ventanas separadas,
+# la puerta a la derecha, los rieles oscuros de los costados y la puerta de
+# emergencia en la cola, de 2,44 m de ancho y 3,20 m de alto. Largos en
+# fracciones del largo de la unidad desde su frente (x), alturas en
+# fracciones de su alto (z), anchos en fracciones de su semiancho; radios y
+# retiros en metros.
+vehicles = ["aashto-s-bus-11"]
+style = "furgon"
+
+[colors]
+paint = [242, 202, 106]
+paint_note = "color de catálogo: amarillo escolar (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "acero"
+inner_duals = true
+
+[heavy.colors]
+cargo = [242, 202, 106]
+cargo_note = "carrocería amarillo escolar (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+[[heavy.shells]]
+name = "capó"
+outline = 0
+z = [0.1625, 0.5375]
+shoulder = 0.36875
+front = [[0.1625, 0.05], [0.21875, 0.02], [0.32812, 0.0], [0.36875, 0.0], [0.44375, 0.02], [0.5, 0.1], [0.5375, 0.34]]
+width = [[0.1625, 0.98], [0.32812, 1.0], [0.36875, 1.0], [0.45937, 0.96], [0.5375, 0.8]]
+round = [0.1, 0.12, 0.0]
+floor = true
+arch = 1.2
+
+[[heavy.shells.regions]]
+name = "marco de la parrilla"
+color = "chrome"
+view = "front"
+rect = [-0.42623, 0.42623, 0.24375, 0.45]
+round = 0.05
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+rect = [-0.37705, 0.37705, 0.2625, 0.43125]
+round = 0.03
+bars = 5
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+rect = [0.45902, 0.60656, 0.29375, 0.375]
+round = 0.04
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "toma lateral del capó"
+color = "trim"
+view = "side"
+rect = [0.08708, 0.14665, 0.40625, 0.4625]
+round = 0.03
+
+[[heavy.shells]]
+name = "carrocería"
+outline = 1
+z = [0.15625, 1.0]
+shoulder = 0.40625
+front = [[0.15625, 0.0], [0.54375, 0.0], [0.81875, 0.24], [0.875, 0.3], [0.9625, 0.42], [1.0, 0.62]]
+rear = [[0.15625, 0.0], [0.84375, 0.0], [1.0, 0.16]]
+width = [[0.15625, 0.985], [0.40625, 1.0], [0.81875, 0.97], [1.0, 0.9]]
+round = [0.1, 0.1, 0.16]
+crown = 0.03
+floor = true
+arch = 1.14
+
+[[heavy.shells.regions]]
+name = "zócalo"
+color = "trim"
+view = "side"
+rect = [-0.09166, 1.1, -0.0625, 0.225]
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.83607, 0.83607, 0.5625, 0.80625]
+round = 0.1
+frame = 0.03
+
+[[heavy.shells.regions]]
+name = "letrero"
+color = "trim"
+view = "front"
+rect = [-0.5082, 0.5082, 0.85, 0.9125]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "luces de advertencia delanteras"
+color = "taillamp"
+view = "front"
+rect = [0.60656, 0.7541, 0.85, 0.90625]
+round = 0.05
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.32035, 0.384, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.39225, 0.4559, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.46415, 0.5278, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.53605, 0.5997, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.60795, 0.67161, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.67986, 0.74351, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.75176, 0.81541, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.82366, 0.88731, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana"
+color = "glass"
+view = "side"
+rect = [0.89556, 0.95921, 0.575, 0.7875]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "ventana del conductor"
+color = "glass"
+view = "side"
+rect = [0.23098, 0.30797, 0.575, 0.7875]
+round = 0.04
+frame = 0.012
+side = "izquierda"
+
+[[heavy.shells.regions]]
+name = "puerta"
+color = "trim"
+view = "side"
+rect = [0.22548, 0.30797, 0.19375, 0.8125]
+round = 0.02
+side = "derecha"
+
+[[heavy.shells.regions]]
+name = "vidrios de la puerta"
+color = "glass"
+view = "side"
+rect = [0.2319, 0.26398, 0.26875, 0.78125]
+round = 0.02
+side = "derecha"
+
+[[heavy.shells.regions]]
+name = "vidrios de la puerta, atrás"
+color = "glass"
+view = "side"
+rect = [0.26948, 0.30156, 0.26875, 0.78125]
+round = 0.02
+side = "derecha"
+
+[[heavy.shells.regions]]
+name = "riel de protección"
+color = "trim"
+view = "side"
+rect = [0.31622, 0.99083, 0.31875, 0.33594]
+
+[[heavy.shells.regions]]
+name = "riel de protección"
+color = "trim"
+view = "side"
+rect = [0.31622, 0.99083, 0.4375, 0.45469]
+
+[[heavy.shells.regions]]
+name = "riel de protección"
+color = "trim"
+view = "side"
+rect = [0.31622, 0.99083, 0.525, 0.54219]
+
+[[heavy.shells.regions]]
+name = "puerta de emergencia"
+view = "rear"
+rect = [-0.36066, 0.36066, 0.26875, 0.8]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "vidrio alto de la puerta de emergencia"
+color = "glass"
+view = "rear"
+rect = [-0.29508, 0.29508, 0.575, 0.76875]
+round = 0.04
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "vidrio bajo de la puerta de emergencia"
+color = "glass"
+view = "rear"
+rect = [-0.29508, 0.29508, 0.33125, 0.48125]
+round = 0.04
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventanas de la cola"
+color = "glass"
+view = "rear"
+rect = [0.45902, 0.83607, 0.575, 0.76875]
+round = 0.04
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "luces de advertencia traseras"
+color = "taillamp"
+view = "rear"
+rect = [0.59016, 0.7377, 0.81875, 0.86875]
+round = 0.05
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.65574, 0.83607, 0.40625, 0.475]
+round = 0.05
+
+[[heavy.parts]]
+kind = "caja"
+name = "parachoques delantero"
+color = "trim"
+x = [0.0, 0.01192]
+u = [-0.62295, 0.62295]
+z = [0.14375, 0.2375]
+round = 0.03
+
+[[heavy.parts]]
+kind = "caja"
+name = "parachoques trasero"
+color = "trim"
+x = [0.99083, 1.0]
+u = [-0.91803, 0.91803]
+z = [0.15, 0.23125]
+round = 0.02
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.0275, 0.989]
+z = [0.1625, 0.23125]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "delanteros"
+color = "paint"
+clear = 0.08
+sweep = 150.0
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.08125
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.19065
+z = 0.58125
+u = 1.0
+size = [0.08, 0.16, 0.34]
+arm = 0.93

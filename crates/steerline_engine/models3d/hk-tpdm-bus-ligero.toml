@@ -1,0 +1,13 @@
+# Bus ligero 6,99 m (TPDM): ficha de forma del modelo 3D. Vehículo de diseño
+# de Hong Kong (TPDM, 2026), el minibús del transporte público: la forma del
+# minibús Mitsubishi Fuso Rosa de la biblioteca, a las medidas de su
+# archivo. Cambian los colores.
+base = "ficha-bus-fuso-rosa-lwb-standard"
+vehicles = ["hk-tpdm-bus-ligero"]
+style = "minibús"
+doors = 1
+
+[colors]
+paint = [240, 234, 208]
+paint_note = "color de catálogo: crema (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en verde suave, sin logos"
+livery = [146, 188, 160]

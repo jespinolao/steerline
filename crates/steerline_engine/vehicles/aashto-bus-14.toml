@@ -1,0 +1,55 @@
+# Bus interurbano BUS-14 13,86 m (AASHTO), de tres ejes: vehículo de diseño
+# BUS-14 de AASHTO, según el Manual de Carreteras del Paraguay (MOPC, revisión
+# 2019), que reproduce los de la edición de 2011.
+id = "aashto-bus-14"
+name = "Bus interurbano BUS-14 13,86 m (AASHTO)"
+class = "bus interurbano"
+# atan(8.69 / (sqrt(13.40² - 8.69²) - 1.5660)) = 45.185°
+max_steer = 0.788619
+silueta = "bus"
+
+[[units]]
+length = 13.860
+width = 2.590
+height = { metres = 3.66, basis = "design", document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)", locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila BUS-14, columna «Altura»: 3,66 m" }
+front_overhang = 1.890
+rear_overhang = 3.280
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.890
+track = 2.832
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.580
+track = 2.322
+tyre_width = 0.30
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Tabla 3.1_3 «Dimensiones típicas de vehículos», p. 52, que toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2011), p. 2-3, fila BUS-14: ancho 2,59, largo 13,86, voladizos 1,89 y 2,73 y WB1 8,69 m; Figura 3.1_115 «Trayectoria mínima de giro para el vehículo de diseño (BUS-14 (BUS-45)) (Bus interurbano)», p. 408, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "WB1 llega al centro del tándem: la lámina acota 8,08 m al segundo eje y 1,22 m entre los dos traseros, 8,08 + 0,61 = 8,69 m. Se trata con un eje equivalente en ese centro. Voladizo trasero desde él: 13,86 − 1,89 − 8,69 = 3,28 m, los 2,67 m que la lámina acota detrás del último eje más 0,61 m; la tabla redondea ese voladizo a 2,73 m. No se cuenta el portabicicletas de 1,07 m que la lámina dibuja aparte, delante del bus"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_115 «Trayectoria mínima de giro para el vehículo de diseño (BUS-14 (BUS-45)) (Bus interurbano)», p. 408: radio mínimo de giro 13,40 m y CTR, el de la línea central del eje delantero, 12,25 m; el manual no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro, como en los demás de AASHTO de la biblioteca: el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m. La rueda delantera es la excepción: el radio mínimo, R = 13,40 m, se mide en la rueda delantera exterior, y el CTR = 12,25 m, en el centro del eje; juntos ponen el borde exterior de esa rueda a √(R² − L²) − √(CTR² − L²) = 1,566 m del centro del eje (L = 8,69 m), 0,271 m por fuera del costado de la carrocería. Se toma ese valor, que deja la rueda en R y el eje en el CTR a la vez: vía delantera = 2 × 1,5660 − 0,30 = 2,832 m. Las ruedas traseras van además 16 mm por fuera del costado (vía 2,322 m), para que su traza interior en el giro de 180° pase por el radio interior de la lámina, 7,54 m (24,7 ft = 7,529 m, el menor) (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_115 «Trayectoria mínima de giro para el vehículo de diseño (BUS-14 (BUS-45)) (Bus interurbano)», p. 408: radio mínimo de giro 13,40 m, CTR 12,25 m, 14,33 m max. y 7,54 m min.; ángulo máximo 45,2°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Se deriva del radio mínimo de giro R, que mide la rueda delantera exterior, para que a giro máximo el borde exterior de esa rueda pase justo por él: δ = atan(L / (√(R² − L²) − d)), con R = 13,40 m, L = 8,69 m y d = 1,5660 m (ver la fuente de las vías), que da 45,185°, el 45,2° de la lámina, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 12,25 m (prueba crates/steerline_engine/tests/aashto.rs)"
+
+[[sources]]
+document = "MOPC (Paraguay) · Manual de Carreteras del Paraguay, revisión 2019, unidad 3 «Diseño de Carreteras», Diseño Geométrico Vial (Resolución MOPC 1692/19)"
+locator = "Figura 3.1_115 «Trayectoria mínima de giro para el vehículo de diseño (BUS-14 (BUS-45)) (Bus interurbano)», p. 408: dibuja la carrocería en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

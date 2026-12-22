@@ -31,6 +31,10 @@ pub enum Category {
     PlWrd31,
     NoN100,
     TwMotc,
+    DkVejregler,
+    CaBcMoti,
+    HkTpdm,
+    KeRdm,
     Car,
     Suv,
     Pickup,
@@ -51,7 +55,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 36] = [
+const CATEGORIES: [Category; 40] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -70,6 +74,10 @@ const CATEGORIES: [Category; 36] = [
     Category::PlWrd31,
     Category::NoN100,
     Category::TwMotc,
+    Category::DkVejregler,
+    Category::CaBcMoti,
+    Category::HkTpdm,
+    Category::KeRdm,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -112,6 +120,10 @@ impl Category {
             Category::PlWrd31 => tr!("category", "pl-wrd31"),
             Category::NoN100 => tr!("category", "no-n100"),
             Category::TwMotc => tr!("category", "tw-motc"),
+            Category::DkVejregler => tr!("category", "dk-vejregler"),
+            Category::CaBcMoti => tr!("category", "ca-bc-moti"),
+            Category::HkTpdm => tr!("category", "hk-tpdm"),
+            Category::KeRdm => tr!("category", "ke-rdm"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -186,6 +198,14 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::NoN100
     } else if v.id.starts_with("tw-motc-") {
         Category::TwMotc
+    } else if v.id.starts_with("dk-vr-") {
+        Category::DkVejregler
+    } else if v.id.starts_with("ca-bc-") {
+        Category::CaBcMoti
+    } else if v.id.starts_with("hk-tpdm-") {
+        Category::HkTpdm
+    } else if v.id.starts_with("ke-rdm-") {
+        Category::KeRdm
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -291,6 +311,10 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::PlWrd31 => " (WR-D-31-1)",
         Category::NoN100 => " (N100)",
         Category::TwMotc => " (MOTC)",
+        Category::DkVejregler => " (Vejregler)",
+        Category::CaBcMoti => " (BC MoTI)",
+        Category::HkTpdm => " (TPDM)",
+        Category::KeRdm => " (RDM 1.3)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1020,6 +1044,17 @@ mod tests {
             "Tren modular B doble 25,25 m"
         );
         assert_eq!(label("tw-motc-bus"), "Bus 12,20 m");
+        assert_eq!(label("dk-vr-bus-13"), "Bus de tres ejes 13,70 m");
+        assert_eq!(label("dk-vr-camion"), "Camión 12,00 m (Vejregler)");
+        assert_eq!(
+            label("ca-bc-semirremolque-wb15"),
+            "Tracto con semirremolque WB-15 19,55 m"
+        );
+        assert_eq!(
+            label("hk-tpdm-contenedor"),
+            "Tracto con semirremolque portacontenedor 16,00 m"
+        );
+        assert_eq!(label("ke-rdm-utilitario"), "Utilitario 4×4 DV1 5,80 m");
         assert_eq!(
             label("se-vgu-bomberos-escala"),
             "Bomberos con escala 14,30 m"
@@ -1054,6 +1089,10 @@ mod tests {
             assert!(categories.contains(&"Poland — WR-D-31-1".to_string()));
             assert!(categories.contains(&"Norway — N100".to_string()));
             assert!(categories.contains(&"Taiwan — MOTC".to_string()));
+            assert!(categories.contains(&"Denmark — Vejregler".to_string()));
+            assert!(categories.contains(&"Canada — BC MoTI".to_string()));
+            assert!(categories.contains(&"Hong Kong — TPDM".to_string()));
+            assert!(categories.contains(&"Kenya — RDM 1.3".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1081,6 +1120,8 @@ mod tests {
                 label("tw-motc-doble-semirremolque-wb18"),
                 "Double semitrailer WB18 20.00 m"
             );
+            assert_eq!(label("hk-tpdm-bus-fleetline"), "Double-decker bus 10.01 m");
+            assert_eq!(label("ca-bc-doble-tpd41"), "Turnpike double TPD41 40.97 m");
             assert!(
                 label("ficha-furgon-iveco-daily-42s-3520-2026").ends_with(" · wheelbase 3.52 m")
             );
@@ -1275,6 +1316,10 @@ mod tests {
             "pl-wrd31-mio",
             "no-n100-mio",
             "tw-motc-mio",
+            "dk-vr-mio",
+            "ca-bc-mio",
+            "hk-tpdm-mio",
+            "ke-rdm-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

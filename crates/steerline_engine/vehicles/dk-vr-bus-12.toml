@@ -1,0 +1,55 @@
+# Bus 12,00 m (Vejregler): el «BUS 12», bus urbano y de rutas rurales cortas,
+# vehículo tipo de las carreteras y calles de Dinamarca, Vejregler, Grundlag
+# for udformning af trafikarealer (septiembre de 2023), p. 38.
+id = "dk-vr-bus-12"
+name = "Bus 12,00 m (Vejregler)"
+class = "Bus med længden 12 m"
+# 45° = 0.785398163397 rad
+max_steer = 0.785398163397
+silueta = "bus"
+
+[[units]]
+length = 12.000
+width = 2.550
+height = { metres = 3.65, basis = "design", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "El manual da tres rangos, con la trampilla del techo cerrada, con ella abierta y con banderas. Se toma el mayor alto de los tres (lado seguro): 3,65 m" }
+front_overhang = 2.720
+rear_overhang = 3.280
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.720
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.720
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Bus med længden 12 m» (BUS 12): planta acotada: 2,72, 6 y 3,28 m, 12 m de largo y 2,55 m de ancho; «breddemålene er excl. spejle», p. 37"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,72 + 6,00 + 3,28 = 12,00 m"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Bus med længden 12 m» (BUS 12): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "Figur 6.7 «Max. hjuldrejning, køremåde B», p. 49, fila «Bus med længden 12 m (BUS 12)»: 50 gon, 45 grados; apartado 6.2, pp. 48 y 49, cómo se calcula"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el ángulo máximo de las ruedas con que traza sus curvas de giro a 5 km/h (køremåde B), en gon y en grados: 50 gon son 45,0°, y su columna en grados dice 45. Se toma el menor de los dos (lado seguro), 45°, redondeado hacia abajo (prueba crates/steerline_engine/tests/vejregler.rs). Es el del eje delantero, el de la bicicleta equivalente: con el círculo de la Unión Europea, de 12,50 m de radio en la esquina, el manual obtiene así los 44 gon de su camión de 12 m. A ese ángulo, la rueda delantera exterior pasa a 9,43 m del centro, y la esquina delantera exterior de la carrocería, a 11,36 m; en la lámina oficial de sus curvas de giro (Kørekurver 1:200, køremåde B, 2013), esa esquina gira a 11,36 m, leídos en su dibujo vectorial. El ángulo viene de estudios daneses recientes, según el mismo apartado"
+
+[[sources]]
+document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"
+locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Bus med længden 12 m» (BUS 12): la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

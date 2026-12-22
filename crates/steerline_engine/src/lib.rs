@@ -20,5 +20,5 @@ pub mod vehicle;
 
 pub use vehicle::{
     Axle, BodyError, BodyHeight, BodyPart, HeightBasis, RearSteering, RearSteeringError,
-    Silhouette, Source, Unit, Variant, Vehicle, VehicleError,
+    Silhouette, Source, Unit, Variant, Vehicle, VehicleError, MIN_REACH,
 };

@@ -6,8 +6,8 @@
 //! pares (km/h, f) con f como fracción. Entre dos filas se interpola en
 //! línea recta; bajo la primera fila rige la primera y sobre la última, la
 //! última. En ninguna tabla f sube con la velocidad: baja o, en los tramos
-//! llanos de las de Japón, de Corea, de China, del Perú, de Brasil y de
-//! Australia, se mantiene.
+//! llanos de las de Japón, de Corea, de China, del Perú, de Brasil, de
+//! Australia, de Columbia Británica y de Kenia, se mantiene.
 
 use serde::{Deserialize, Serialize};
 
@@ -96,6 +96,18 @@ pub enum Standard {
     /// 2026): su tabla de fricción lateral, columna de la vía principal.
     #[serde(rename = "motc-2026")]
     TwMotc2026,
+    /// Basada en las Vejregler de Vejdirektoratet (Dinamarca, 2023): la tabla
+    /// de fricción del manual de bases de diseño de las áreas de tráfico.
+    #[serde(rename = "vejregler-2023")]
+    DkVejregler2023,
+    /// Basada en el suplemento de Columbia Británica a la guía de la TAC
+    /// (Canadá, 2019): la fricción con que calcula sus peraltes.
+    #[serde(rename = "bc-moti-2019")]
+    CaBcMoti2019,
+    /// Basada en el Road Design Manual de Kenia (RDM 1.3, 2025): su tabla de
+    /// fricción, fila de las carreteras pavimentadas.
+    #[serde(rename = "rdm-1.3-2025")]
+    KeRdm2025,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -494,9 +506,74 @@ const TW_MOTC2026: &[(f64, f64)] = &[
     (120.0, 0.100),
 ];
 
+/// La de Vejdirektoratet (Dinamarca), Vejregler, *Grundlag for udformning af
+/// trafikarealer* (septiembre de 2023, corregido en diciembre de 2025): Figur
+/// 7.1 «Friktionskoefficienter afhængigt af hastigheden», p. 83, columna
+/// «Sidefriktionskoefficient µr», por velocidad de proyecto. Son los valores,
+/// a la milésima, de la fórmula 7.2 (p. 82), µr = 0,28 · e^(−0,0096 · Vd). No
+/// cubre sobre 130 km/h ni bajo 30 km/h.
+const DK_VEJREGLER2023: &[(f64, f64)] = &[
+    (30.0, 0.210),
+    (40.0, 0.191),
+    (50.0, 0.173),
+    (55.0, 0.165),
+    (60.0, 0.157),
+    (70.0, 0.143),
+    (80.0, 0.130),
+    (90.0, 0.118),
+    (95.0, 0.112),
+    (100.0, 0.107),
+    (110.0, 0.097),
+    (120.0, 0.088),
+    (130.0, 0.080),
+];
+
+/// La del Ministerio de Transportes e Infraestructura de Columbia Británica
+/// (Canadá), *BC Supplement to TAC Geometric Design Guide* (abril de 2019),
+/// apartado 330.01, p. 330-2. El suplemento no imprime f, que toma de la guía
+/// nacional: imprime, por velocidad y peralte máximo, el factor
+/// z = 1 / emáx − 1 / (e + f)máx (Table 330.B «Superelevation Calculation
+/// Factors»), y de él sale f, a la centésima, la misma con el 6 y con el 8 %.
+/// El suplemento usa la fórmula de Steerline, y de esta f salen los radios
+/// mínimos de su Table 330.A (p. 330-1). No cubre sobre 130 km/h ni bajo
+/// 40 km/h.
+const CA_BC_MOTI2019: &[(f64, f64)] = &[
+    (40.0, 0.17),
+    (50.0, 0.16),
+    (60.0, 0.15),
+    (70.0, 0.15),
+    (80.0, 0.14),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (110.0, 0.10),
+    (120.0, 0.09),
+    (130.0, 0.08),
+];
+
+/// La del Ministerio de Carreteras y Transporte de Kenia, *Road Design
+/// Manual*, volumen 1, parte 3 (RDM 1.3, 2025): Table 3.14 «Friction Factors»,
+/// p. 44, fila «Side friction factors, Paved», por velocidad de proyecto. Es la
+/// tabla a la que remite la fórmula del manual (Equation 5.1, p. 91), que es la
+/// de Steerline. La Table 5.1 (p. 93), la de los radios mínimos, lleva 0,01 más
+/// a 70 y a 100 km/h, y a 30 km/h el 0,21 que la otra da a 25: se toma la menor
+/// (lado seguro). En las carreteras sin pavimentar, la Table 3.14 da menos, de
+/// 0,16 a 25 km/h a 0,09 a 100 km/h. No cubre sobre 120 km/h ni bajo 25 km/h.
+const KE_RDM2025: &[(f64, f64)] = &[
+    (25.0, 0.21),
+    (40.0, 0.19),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.14),
+    (80.0, 0.13),
+    (90.0, 0.12),
+    (100.0, 0.10),
+    (110.0, 0.10),
+    (120.0, 0.09),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 20] = [
+    pub const ALL: [Standard; 23] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -517,6 +594,9 @@ impl Standard {
         Standard::PlWrd24,
         Standard::NoV120,
         Standard::TwMotc2026,
+        Standard::DkVejregler2023,
+        Standard::CaBcMoti2019,
+        Standard::KeRdm2025,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -542,6 +622,9 @@ impl Standard {
             Standard::PlWrd24 => PL_WRD24,
             Standard::NoV120 => NO_V120,
             Standard::TwMotc2026 => TW_MOTC2026,
+            Standard::DkVejregler2023 => DK_VEJREGLER2023,
+            Standard::CaBcMoti2019 => CA_BC_MOTI2019,
+            Standard::KeRdm2025 => KE_RDM2025,
         }
     }
 
@@ -568,6 +651,9 @@ impl Standard {
             Standard::PlWrd24 => "wr-d-24-2",
             Standard::NoV120 => "v120-2022",
             Standard::TwMotc2026 => "motc-2026",
+            Standard::DkVejregler2023 => "vejregler-2023",
+            Standard::CaBcMoti2019 => "bc-moti-2019",
+            Standard::KeRdm2025 => "rdm-1.3-2025",
         }
     }
 

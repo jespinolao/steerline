@@ -1,0 +1,107 @@
+# Tracto maderero con dolly jeep y remolque de poste LG5 22,67 m (BC MoTI): el
+# «LG5 – MoT Tractor Tandem Jeep / Pole Trailer», tracto con un semirremolque
+# corto («jeep») y un remolque de poste, con los troncos apoyados en los dos,
+# vehículo de diseño de las carreteras de Columbia Británica (Canadá), BC
+# Supplement to TAC Geometric Design Guide (abril de 2019), Figure 720.A. Es
+# el que gobierna el arrastre de las ruedas traseras. Tiene cuatro unidades:
+# el tracto, el jeep, los troncos, que pivotan sobre él, y, bajo su otro
+# soporte, el remolque de poste, cuyos ejes apuntan al enganche de una lanza
+# telescópica.
+id = "ca-bc-tracto-maderero"
+name = "Tracto maderero con dolly jeep y remolque de poste LG5 22,67 m (BC MoTI)"
+class = "Tractor Tandem Jeep / Pole Trailer (LG5)"
+# atan(5.90 / (sqrt(13.60² - 5.90²) - 1.30)) = 28.309°
+max_steer = 0.494077
+silueta = "semirremolque"
+
+[[units]]
+length = 8.800
+width = 2.600
+height = { metres = 3.48, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figura i) «Logging Truck Tractor, Single Axle Jeep and Tandem Axle Pole Trailer», con el alto total de 4,15 m acotado", derived = "El suplemento no da alturas. Se lee en la figura del manual de permisos de la provincia, con sus 4,15 m de alto total como escala: la reja que protege la cabina de los troncos llega a 3,472 m, y la cabina, a 2,85 m. Redondeado hacia arriba al centímetro" }
+front_overhang = 1.100
+rear_overhang = 1.800
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.320
+
+[units.steer_axle]
+position = 1.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.000
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 8.890
+width = 2.600
+height = { metres = 1.85, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figura i) «Logging Truck Tractor, Single Axle Jeep and Tandem Axle Pole Trailer», con el alto total de 4,15 m acotado", derived = "El suplemento no da alturas. Se lee en la figura del manual de permisos de la provincia, con sus 4,15 m de alto total como escala: el soporte de los troncos sobre el «jeep» llega a 1,84 m, redondeado hacia arriba. Los troncos, que van encima, llegan a 4,15 m" }
+front_overhang = 0.700
+rear_overhang = 1.600
+corner_chamfer = 0.0
+towed_from_hitch = 6.590
+hitch_from_rear_axle = -3.250
+
+[units.rear_axle]
+position = 7.290
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.800
+width = 2.600
+height = { metres = 4.15, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figuras i) y iii): «Overall Height Max. 4.15 m»", derived = "El suplemento no da alturas. El manual de permisos de la provincia dibuja camiones madereros parecidos, con los troncos hasta 4,15 m de alto, y a eso llega la carga. El máximo legal de la provincia es de 4,15 m, con la carga (Commercial Transport Regulations, B.C. Reg. 30/78, división 7)" }
+front_overhang = 4.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+towed_from_hitch = 10.800
+hitch_from_rear_axle = 0.000
+rear_steering = { kind = "reach", hitch = 4.85 }
+
+[units.rear_axle]
+position = 15.000
+track = 0.000
+tyre_width = 0.00
+
+[[units]]
+length = 2.960
+width = 2.600
+height = { metres = 1.85, basis = "reference", document = "BC Ministry of Transportation and Transit (Canadá) · Commercial Transport Procedures Manual (octubre de 2026)", locator = "capítulo 5, apartado 5.3.7.C «Logging Trucks», p. 5-22, figura i) «Logging Truck Tractor, Single Axle Jeep and Tandem Axle Pole Trailer», con el alto total de 4,15 m acotado", derived = "El suplemento no da alturas. El remolque llega hasta el soporte de los troncos. La figura del manual de permisos de la provincia, con sus 4,15 m de alto total como escala, dibuja el del remolque a 1,51 m y el de la unidad que tira, a 1,84 m: se toma el mayor (lado seguro), redondeado hacia arriba. Los troncos, que van encima, llegan a 4,15 m" }
+front_overhang = 1.110
+rear_overhang = 1.850
+corner_chamfer = 0.0
+towed_from_hitch = 0.000
+
+[units.rear_axle]
+position = 1.110
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.A «LLT Design Vehicle (use LG3 for sweep and LG5 for offtracking)», p. 720-4: tracto: batalla 5,90, voladizos 1,10 y 1,80 m y pivote 0,32 m delante del eje trasero; jeep: 6,59 m del pivote a su eje, voladizos 0,70 y 1,60 m y enganche 1,60 m detrás; remolque de poste: 5,95 m del enganche a su eje y 1,85 m de voladizo; «Distance Between Log Bunks = 10.80 m», «Log Length FORWARD of Bunk = 4.20 m», «Log Length AFT of Bunk = 1.80 m»; ancho 2,60 m; «Trailer telescopes to allow vehicle articulation»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch", "unit3.rear_steering.hitch"]
+derived = "Los troncos van apoyados en dos soportes giratorios, uno en el jeep y otro sobre el eje del remolque de poste, como lo dibuja la figura, a 10,80 m: 4,20 + 10,80 + 1,80 = 16,80 m de tronco. Con todo recto, del eje del jeep al del remolque hay 1,60 + 5,95 = 7,55 m, así que el soporte del jeep queda 10,80 − 7,55 = 3,25 m delante de su eje. La lanza se engancha 3,25 + 1,60 = 4,85 m detrás de ese soporte: se alarga y se acorta para que los soportes sigan a 10,80 m, y los ejes del remolque apuntan siempre a su enganche. Del remolque se toma el bastidor con sus ruedas, sin la lanza, que es angosta: de 1,11 m delante del centro de sus ejes, el borde de sus neumáticos, a 1,85 m detrás, 2,96 m. Largo total: 1,10 + 5,90 − 0,32 + 6,59 + 7,55 + 1,85 = 22,67 m"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.A «LLT Design Vehicle (use LG3 for sweep and LG5 for offtracking)», p. 720-4: da el ancho de cada unidad, 2,60 m, y dibuja un solo eje por grupo, sin vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el suplemento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. Los troncos no llevan ruedas: las llevan el camión o el jeep y el remolque, y su vía y su neumático valen 0"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Table 720.A «Turning Radii of Design Vehicles», p. 720-2, columna LLT, fila «0-15 km/h»: 13,6 m, «minimum radius of outside front wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,90 m, w = 2,60 m y R = 13,60 m: atan(5,90 / (√(13,60² − 5,90²) − 1,30)) = 28,309°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 12,44 m. El suplemento no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "BC Ministry of Transportation and Infrastructure (Canadá) · BC Supplement to TAC Geometric Design Guide (abril de 2019)"
+locator = "Figure 720.A «LLT Design Vehicle (use LG3 for sweep and LG5 for offtracking)», p. 720-4: el esquema es una vista lateral, y la planta se da solo por sus largos y su ancho"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

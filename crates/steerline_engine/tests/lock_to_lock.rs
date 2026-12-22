@@ -1,8 +1,8 @@
 //! Tiempo de tope a tope del volante de cada vehículo, con su fuente: el
 //! del fabricante, el de su clase en una guía oficial o, en los vehículos de
 //! diseño de las normas, la norma (Austroads AP-G34-23, §3.5), salvo los
-//! camiones y buses de la VGU sueca, que da el suyo. Los demás no tienen un
-//! tiempo publicado.
+//! camiones y buses de la VGU sueca y los vehículos tipo daneses, cuyas
+//! normas dan el suyo. Los demás no tienen un tiempo publicado.
 
 use steerline_engine::library::{builtin, origin};
 use steerline_engine::lock_to_lock::{for_vehicle, Basis, STANDARD};
@@ -35,6 +35,10 @@ fn is_design(v: &Vehicle) -> bool {
         "(WR-D-31-1)",
         "(N100)",
         "(MOTC)",
+        "(Vejregler)",
+        "(BC MoTI)",
+        "(TPDM)",
+        "(RDM 1.3)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))
@@ -153,16 +157,18 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 /// Los vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018, 3.1-IC,
 /// 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740 del
 /// DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, la guía
-/// finlandesa de intersecciones, la WR-D-31-1 polaca, la N100 noruega y la
-/// norma de carreteras de Taiwán) toman la norma: los 6 s de Austroads
-/// AP-G34-23, §3.5. De la VGU sueca, solo los autos y el tractor agrícola:
-/// sus camiones y buses tienen el tiempo de ella.
+/// finlandesa de intersecciones, la WR-D-31-1 polaca, la N100 noruega, la
+/// norma de carreteras de Taiwán, el suplemento de Columbia Británica, el TPDM
+/// de Hong Kong y el RDM 1.3 de Kenia) toman la norma: los 6 s de Austroads
+/// AP-G34-23, §3.5. De la VGU sueca, solo los autos y el tractor agrícola: sus
+/// camiones y buses tienen el tiempo de ella, y los vehículos tipo daneses, el
+/// de la guía de los suyos.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin()
         .into_iter()
         .filter(is_design)
-        .filter(|v| VGU.iter().all(|&(id, _)| id != v.id))
+        .filter(|v| VGU.iter().all(|&(id, _)| id != v.id) && !v.id.starts_with("dk-vr-"))
         .collect();
     assert!(!design.is_empty());
     for v in &design {
@@ -172,6 +178,27 @@ fn design_vehicles_take_the_standard() {
         assert!(t.document.contains("AP-G34-23"), "{}", t.document);
         assert!(t.locator.contains("§3.5"), "{}", t.locator);
         assert_eq!(t, STANDARD, "{}", v.id);
+    }
+}
+
+/// La guía danesa de las curvas de giro (Vejregler, diciembre de 2020, p. 15)
+/// recomienda 6,0 s de tope a tope para sus vehículos tipo: los toman los 13,
+/// también sin sus remolques.
+#[test]
+fn the_danish_vehicles_take_the_time_of_their_guide() {
+    let danish: Vec<Vehicle> = builtin()
+        .into_iter()
+        .filter(|v| v.id.starts_with("dk-vr-"))
+        .collect();
+    assert_eq!(danish.len(), 13);
+    for v in danish {
+        let t = for_vehicle(&v).unwrap_or_else(|| panic!("{} sin tiempo", v.id));
+        assert_eq!((t.seconds, t.basis), (6.0, Basis::Class), "{}", v.id);
+        assert!(t.document.contains("arealbehovskurver"), "{}", t.document);
+        assert!(t.locator.contains("p. 15"), "{}", t.locator);
+        if let Some(alone) = v.without_trailers() {
+            assert_eq!(for_vehicle(&alone), Some(t), "{}", alone.id);
+        }
     }
 }
 
