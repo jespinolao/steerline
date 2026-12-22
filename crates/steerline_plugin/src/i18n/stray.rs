@@ -1,7 +1,7 @@
 //! Ningún texto para el usuario queda escrito en el código del complemento:
 //! todos están en los catálogos. La prueba lee cada archivo de `src`, sin sus
 //! pruebas, y busca literales que parezcan prosa en castellano, francés,
-//! alemán, italiano, portugués, chino, japonés o coreano.
+//! alemán, italiano, portugués, polaco, finlandés, chino, japonés o coreano.
 
 use std::path::Path;
 
@@ -185,15 +185,17 @@ fn context(source: &str, at: usize, body: &str) -> (usize, String, String) {
 }
 
 /// Las letras y los signos que solo usa la prosa de los idiomas de
-/// Steerline: los del castellano, del francés, del alemán, del italiano y
-/// del portugués.
-const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”ìòÌÒãõÃÕ";
+/// Steerline: los del castellano, del francés, del alemán, del italiano, del
+/// portugués, del polaco y del finlandés.
+const PROSE_CHARS: &str = "áéíóúüñÁÉÍÓÚÜÑ¿¡«»àâæçèêëîïôœùûÿäößÀÂÆÇÈÊËÎÏÔŒÙÛŸÄÖ„“”ìòÌÒãõÃÕ\
+                           ąćęłńśźżĄĆĘŁŃŚŹŻåÅ";
 
 /// Si `text` parece prosa para el usuario: letras con tilde, eñe o signos
-/// del castellano, el francés, el alemán, el italiano o el portugués,
-/// cualquier letra o signo del chino, el japonés o el coreano, dos palabras
-/// seguidas con minúsculas, o una sola palabra con mayúscula inicial. Las
-/// marcas `{…}` de `format!` no cuentan, ni un texto que es marcado SVG.
+/// del castellano, el francés, el alemán, el italiano, el portugués, el
+/// polaco o el finlandés, cualquier letra o signo del chino, el japonés o el
+/// coreano, dos palabras seguidas con minúsculas, o una sola palabra con
+/// mayúscula inicial. Las marcas `{…}` de `format!` no cuentan, ni un texto
+/// que es marcado SVG.
 fn is_prose(text: &str) -> bool {
     let mut plain = String::new();
     let mut depth = 0;
@@ -290,6 +292,18 @@ fn the_detector_tells_prose_from_keys() {
         "não",
         "põe",
         "NÃO",
+        // Y en polaco y en finlandés, con una sola letra de su alfabeto.
+        "są",
+        "być",
+        "tę",
+        "łuk",
+        "koń",
+        "oś",
+        "źle",
+        "że",
+        "ŻE",
+        "ålandi",
+        "Å",
         // Y en chino, en japonés y en coreano, con o sin la marca de un
         // valor.
         "车辆",

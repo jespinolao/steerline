@@ -7,7 +7,9 @@
   <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
   <a href="docs/readme/README.ja.md">日本語</a> ·
   <a href="docs/readme/README.ko.md">한국어</a> ·
-  <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a>
+  <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="docs/readme/README.pl.md">Polski</a> ·
+  <a href="docs/readme/README.fi.md">Suomi</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -65,7 +67,7 @@ Steerline needs **OCS 2026.52** (plugin API 81) on Windows, Linux or macOS, on x
 
 ## Languages
 
-Steerline speaks the language chosen in OCS: Spanish, English, French, German, Italian, simplified Chinese, Japanese, Korean or Brazilian Portuguese. Any Portuguese, European Portuguese included, shows Brazilian Portuguese; any other language, traditional Chinese included, shows English. In Chinese, Japanese and Korean, the texts Steerline draws (the vehicle sheet, the speed profile and the template labels) are in English, because drawing fonts may lack their characters; the names you give your own vehicles are drawn as you wrote them. A language change reaches Steerline without restarting OCS: since OCS 2026.49 (OCS PR #3852), OCS restarts its plugins with the new language. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
+Steerline speaks the language chosen in OCS: Spanish, English, French, German, Italian, simplified Chinese, Japanese, Korean, Brazilian Portuguese, Polish or Finnish. Any Portuguese, European Portuguese included, shows Brazilian Portuguese; any other language, traditional Chinese included, shows English. In Chinese, Japanese and Korean, the texts Steerline draws (the vehicle sheet, the speed profile and the template labels) are in English, because drawing fonts may lack their characters; the names you give your own vehicles are drawn as you wrote them. A language change reaches Steerline without restarting OCS: since OCS 2026.49 (OCS PR #3852), OCS restarts its plugins with the new language. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
 
 ## Contributing
 

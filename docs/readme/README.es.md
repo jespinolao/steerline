@@ -7,7 +7,9 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
-  <a href="README.pt-BR.md">Português (Brasil)</a>
+  <a href="README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.fi.md">Suomi</a>
 </p>
 
 <h1 align="center">Steerline</h1>
@@ -65,7 +67,7 @@ Steerline necesita **OCS 2026.52** (API de complementos 81) en Windows, Linux o 
 
 ## Idiomas
 
-Steerline habla el idioma elegido en OCS: español, inglés, francés, alemán, italiano, chino simplificado, japonés, coreano o portugués de Brasil. Cualquier portugués, también el de Portugal, muestra el de Brasil; cualquier otro idioma, también el chino tradicional, muestra inglés. En chino, japonés y coreano, los textos que Steerline dibuja (la ficha del vehículo, el perfil de velocidad y los rótulos de las plantillas) van en inglés, porque las fuentes del dibujo pueden no tener sus caracteres; los nombres que da a sus propios vehículos se dibujan como los escribió. Un cambio de idioma llega a Steerline sin reiniciar OCS: desde OCS 2026.49 (PR #3852 de OCS), OCS reinicia sus complementos con el idioma nuevo. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
+Steerline habla el idioma elegido en OCS: español, inglés, francés, alemán, italiano, chino simplificado, japonés, coreano, portugués de Brasil, polaco o finlandés. Cualquier portugués, también el de Portugal, muestra el de Brasil; cualquier otro idioma, también el chino tradicional, muestra inglés. En chino, japonés y coreano, los textos que Steerline dibuja (la ficha del vehículo, el perfil de velocidad y los rótulos de las plantillas) van en inglés, porque las fuentes del dibujo pueden no tener sus caracteres; los nombres que da a sus propios vehículos se dibujan como los escribió. Un cambio de idioma llega a Steerline sin reiniciar OCS: desde OCS 2026.49 (PR #3852 de OCS), OCS reinicia sus complementos con el idioma nuevo. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
 
 ## Cómo aportar
 

@@ -3554,9 +3554,10 @@ mod tests {
     /// Al cambiar el idioma, OCS inicia de nuevo el complemento con el idioma
     /// nuevo en `OCS_LANGUAGE`, como al abrirse (OCS #3852, desde la 2026.49).
     /// Aquí OCS empieza en castellano, se cambia a inglés, luego a francés, a
-    /// alemán, a italiano, a chino, a japonés, a coreano y a portugués, y se
-    /// vuelve al castellano: cada vez, Steerline muestra todo en el idioma
-    /// nuevo, como en su catálogo, la cinta y los cuadros incluidos.
+    /// alemán, a italiano, a chino, a japonés, a coreano, a portugués, a polaco
+    /// y a finlandés, y se vuelve al castellano: cada vez, Steerline muestra
+    /// todo en el idioma nuevo, como en su catálogo, la cinta y los cuadros
+    /// incluidos.
     #[test]
     fn a_language_change_in_ocs_shows_everything_in_the_new_language() {
         use crate::i18n::{speaking, Language};
@@ -3571,6 +3572,8 @@ mod tests {
                 ("ja-JP", Language::Japanese),
                 ("ko-KR", Language::Korean),
                 ("pt-BR", Language::Portuguese),
+                ("pl-PL", Language::Polish),
+                ("fi-FI", Language::Finnish),
                 ("es-ES", Language::Spanish),
             ] {
                 i18n::started_by_ocs(LANGUAGE_CHANGE, Some(tag), language);
@@ -3649,6 +3652,11 @@ mod tests {
                 ["Veículo", "Trajetória", "Configurações"],
                 "Configurações do Steerline",
             ),
+            Language::Polish => (
+                ["Pojazd", "Trajektoria", "Ustawienia"],
+                "Ustawienia Steerline",
+            ),
+            Language::Finnish => (["Ajoneuvo", "Ajoura", "Asetukset"], "Steerlinen asetukset"),
         };
         assert_eq!(groups, want);
         assert_eq!(started.dialogs[0].title, settings);

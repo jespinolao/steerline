@@ -28,28 +28,28 @@ track = 1.810
 tyre_width = 0.74
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "«Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe», WR-D-31-1; Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Autobus trzyosiowy» (A3): «Długość pojazdu» 15,00 m y «Szerokość pojazdu» 2,55 m; lámina «Z.8. Autobus trzyosiowy (A3)», p. 70 del PDF: planta del vehículo con su largo y su ancho acotados, y sus ruedas dibujadas, sin más cotas"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
 derived = "La tabla solo da el largo y el ancho, y la lámina acota los mismos. Los ejes se leen en su planta, con el largo total como escala, a ±0,02 m. Eje delantero, a 2,60 m del frente; los del tándem, a 9,90 y 11,20 m, se tratan con un eje equivalente en su centro, a 10,55 m: 7,95 m entre ejes y 15,00 − 10,55 = 4,45 m de voladizo trasero. La lámina dibuja iguales los dos ejes del tándem, con ruedas gemelas, y no dice que el último sea direccional"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "lámina «Z.8. Autobus trzyosiowy (A3)», p. 70 del PDF: planta del vehículo, con sus ruedas dibujadas y la cara exterior de cada una en el costado; las directrices no acotan vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "Lectura del dibujo, con el largo total como escala (±0,02 m): neumáticos delanteros de 0,28 m y pares de gemelas del tándem de 0,73 m, de la cara exterior de uno a la interior del otro. Se toma el mayor de cada grupo, redondeado hacia arriba al centímetro, con su cara exterior en el costado, como lo dibuja la lámina, y cada par de gemelas como un solo neumático ancho, como en la biblioteca: delante, 0,28 m, vía 2,55 − 0,28 = 2,270 m; detrás, 0,74 m, vía 2,55 − 0,74 = 1,810 m"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "Tab. 5.4.1 «Rodzaje pojazdów miarodajnych dopuszczone w przepisach techniczno-budowlanych», p. 25 del PDF, fila «Autobus trzyosiowy» (A3): «Minimalny zewnętrzny promień skrętu» 10,50 m, «Zewnętrzny promień korytarza wyjściowego ruchu» 12,00 m y «Wewnętrzny promień korytarza wyjściowego ruchu» 4,50 m; leyenda de la lámina «Z.8. Autobus trzyosiowy (A3)», p. 70 del PDF: «minimalny zewnętrzny promień skrętu (śladu kół)» y «zewnętrzny promień wyjściowego korytarza ruchu (obrys pojazdu)»"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "El radio exterior mínimo de giro lo recorren las ruedas («śladu kół») y el del corredor, la carrocería («obrys pojazdu»). Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre el primero: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,95 m, w = 2,55 m y R = 10,50 m: atan(7,95 / (√(10,50² − 7,95²) − 1,275)) = 54,916°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos (lado seguro): con la esquina delantera exterior de la carrocería sobre los 12,00 m del corredor serían 60,800°. Con él, esa esquina, viva, pasa a 12,58 m, y en el giro de 180° de la lámina el borde interior pasa a 4,79 m, frente a los 4,50 m impresos (prueba crates/steerline_engine/tests/wrd31.rs). Con el giro sobre el primero de los dos ejes traseros, el borde interior pasaría más lejos de los 4,50 m, a 5,26 m: el centro del tándem sigue mejor la tabla"
 
 [[sources]]
-document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyzowan drogowych, parte 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
+document = "Ministerstwo Infrastruktury (Polonia) · Wytyczne projektowania skrzyżowań drogowych. Część 1: Wymagania podstawowe (WR-D-31-1, versión 01, de 30 de noviembre de 2022)"
 locator = "lámina «Z.8. Autobus trzyosiowy (A3)», p. 70 del PDF: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
 variant = "Standard"
 fields = ["corner_chamfer"]

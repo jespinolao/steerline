@@ -170,7 +170,8 @@ impl SettingsCommand {
         let mut def = DialogDef::new(tr!("settings", "title"))
             .submit_label(tr!("common", "ok"))
             .cancel_label(tr!("common", "cancel"))
-            .width(720.0);
+            // Cabe entera cada opción de las filas de tres listas.
+            .width(820.0);
         if let Some(error) = self.style.error() {
             def = def.with_control(DialogControl::InfoText {
                 text: tr!("style-dialog", "not-applied", error = error),
@@ -662,6 +663,51 @@ mod tests {
         assert_eq!(def.title, "Steerline settings");
         assert_eq!(def.submit_label, "OK");
         assert_eq!(headings(&def), ["Units", "Standard", "Style"]);
+    }
+
+    /// En las filas de tres controles, las listas muestran enteras las
+    /// opciones de Steerline en cada idioma: OCS corta con «…» lo que no
+    /// cabe, y los dos achurados («ANSI31» y «ANSI37») se verían iguales, como
+    /// en un cuadro de 720 px. OCS quita al ancho 28 px de los bordes, 10 de
+    /// la barra de desplazamiento y 12 entre los controles; a cada lista, 118
+    /// del rótulo, 12 de los márgenes y 9 de la flecha. Con la letra de
+    /// Windows a 12 px, una letra latina ocupa unos 6,2 px en estos textos, y
+    /// una china, japonesa o coreana, lo que dos.
+    #[test]
+    fn the_lists_of_a_row_of_three_show_their_whole_options() {
+        use crate::i18n::{is_cjk, speaking, Language};
+        let doc = street(4, 800.0);
+        let cut = |def: &DialogDef, width: f32| -> Vec<String> {
+            let list = (width - 28.0 - 10.0 - 2.0 * 12.0) / 3.0 - 118.0 - 12.0 - 9.0;
+            def.rows
+                .iter()
+                .filter(|row| row.controls.len() == 3)
+                .flat_map(|row| &row.controls)
+                .filter_map(|c| match c {
+                    DialogControl::Choice { options, .. } => Some(options),
+                    _ => None,
+                })
+                .flatten()
+                .filter(|option| {
+                    let letters: usize =
+                        option.chars().map(|c| if is_cjk(c) { 2 } else { 1 }).sum();
+                    letters as f32 * 6.2 > list
+                })
+                .cloned()
+                .collect()
+        };
+        for language in Language::ALL {
+            let def = speaking(language, || {
+                SettingsCommand::start(&doc, Mailbox::default().later(0), None, Standard::Mop)
+                    .modal_dialog()
+                    .unwrap()
+            });
+            let width = def.width.expect("un ancho propio");
+            assert!(cut(&def, width).is_empty(), "{:?}", cut(&def, width));
+            if language == Language::Spanish {
+                assert!(cut(&def, 720.0).contains(&"Achurado ANSI31".to_string()));
+            }
+        }
     }
 
     /// `STLN STYLE` se sigue escribiendo; abre el cuadro de la tuerca
