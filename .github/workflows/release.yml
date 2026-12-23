@@ -33,6 +33,15 @@ jobs:
             exit 1
           fi
 
+      # What is new, in the release itself: GitHub's list of merged pull
+      # requests goes after it.
+      - name: Check the release notes
+        run: |
+          if [ ! -s "docs/releases/$GITHUB_REF_NAME.md" ]; then
+            echo "docs/releases/$GITHUB_REF_NAME.md is missing or empty." >&2
+            exit 1
+          fi
+
   # One library per system and architecture, each built and tested on its
   # own system. OCS's plugin manager installs the one whose name ends in its
   # platform: <windows|linux|macos>-<x86_64|aarch64>.<dll|so|dylib>.
@@ -202,5 +211,6 @@ jobs:
           dist/third-party-notices/THIRD-PARTY-NOTICES.md
           dist/third-party-notices/THIRD-PARTY-NOTICES-rust-std.html
           --title "Steerline $GITHUB_REF_NAME"
+          --notes-file "docs/releases/$GITHUB_REF_NAME.md"
           --generate-notes
           --verify-tag
