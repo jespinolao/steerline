@@ -199,6 +199,7 @@ standard =
     .dk-vejregler-2023 = Vejregler 2023 (덴마크)
     .ca-bc-moti-2019 = BC MoTI 2019 (캐나다)
     .ke-rdm-2025 = RDM 1.3 (케냐)
+    .py-mopc-2019 = MOPC 2019 (파라과이)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -222,6 +223,7 @@ standard =
     .dk-vejregler-2023-short = Vejregler 2023
     .ca-bc-moti-2019-short = BC MoTI 2019
     .ke-rdm-2025-short = RDM 1.3
+    .py-mopc-2019-short = MOPC 2019
     .newer = 도면의 횡방향미끄럼마찰계수 표가 더 새로운 Steerline으로 저장되었습니다.
 
 ## STLN LIBRARY: 차량 라이브러리 대화상자

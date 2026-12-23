@@ -1,6 +1,6 @@
 # Fricción lateral por norma
 
-Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia, Suecia, Finlandia y Polonia, el 2026-12-21; Noruega, Taiwán, Dinamarca, Columbia Británica (Canadá) y Kenia, el 2026-12-22.
+Recopilado el 2026-11-30; Francia, Italia, Japón y Corea, el 2026-12-01; China y México, el 2026-12-02; el Perú y Brasil, el 2026-12-07; Australia, Suecia, Finlandia y Polonia, el 2026-12-21; Noruega, Taiwán, Dinamarca, Columbia Británica (Canadá), Kenia y el Paraguay, el 2026-12-22.
 
 **Dónde se usa.** Steerline usa el radio mínimo por velocidad R<sub>v</sub> = v² / (127 · (e + f)), con v en km/h, e el peralte y f la fricción lateral, ambos como fracción, en:
 
@@ -30,7 +30,6 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 
 - Sus valores de 25 a 65 km/h coinciden con la Tabla 3.404.304.A, y los de 70 a 100 km/h vienen de la Tabla 3.203.302.B; la fila reproduce ambas.
 - La tabla se da en %; aquí va como fracción.
-- **Paraguay.** El *Manual de Carreteras del Paraguay* (MOPC, revisión 2019, unidad 3, «Diseño Geométrico Vial») da los mismos valores, así que un proyecto paraguayo usa esta norma: de 25 a 65 km/h, los de las intersecciones canalizadas (Tabla 3.1_51, p. 191), y de 70 a 100 km/h, los de sus carreteras (Tabla 3.1_18, p. 89; a 80 km/h, el de las primarias).
 
 | km/h | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 | 65 | 70 | 80 | 90 | 100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -173,7 +172,7 @@ Cuando la casilla **Fricción lateral** queda vacía, f sale de la tabla de la n
 - **Frente a AASHTO:** de 30 a 70 km/h es más baja (0,17 frente a 0,28 a 30 km/h y 0,14 frente a 0,15 a 70 km/h); desde 80 km/h es igual.
 - **Llana en dos tramos:** 0,17 de 30 a 40 km/h y 0,14 de 70 a 80 km/h.
 - **Bajo 30 km/h** Steerline aplica la primera fila, 0,17, como el propio manual: la Tabla 302.03 «Fricción transversal máxima en curvas» (p. 132), la de las carreteras de tercera clase, rotula esa fila «30 (ó menos)». En una curva de 15 m sin peralte, la tabla da 18,0 km/h (véase abajo).
-- **Las intersecciones.** La Tabla 502.04 «Radios mínimos en intersecciones canalizadas según peraltes mínimos y máximos aceptables» (p. 226) da, de 25 a 65 km/h, los valores de la tabla del MOP de arriba: no se agrega aparte.
+- **Las intersecciones.** La Tabla 502.04 «Radios mínimos en intersecciones canalizadas según peraltes mínimos y máximos aceptables» (p. 226) admite más, de 0,31 a 25 km/h a 0,16 a 65 km/h: en una de ellas, la casilla **Fricción lateral** acepta ese valor.
 
 | km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -429,9 +428,25 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,09 |
 
+## MOPC 2019 (Paraguay)
+
+**Basada en** el *Manual de Carreteras del Paraguay*, revisión 2019, unidad 3, volumen 3.1 «Diseño Geométrico Vial», del MOPC (Ministerio de Obras Públicas y Comunicaciones), aprobado por la Resolución MOPC 1692/19: la Tabla 3.1_18 «Radios mínimos absolutos en curvas horizontales», p. 89, columna f, por velocidad de proyecto, de 30 a 120 km/h. Recopilada el 2026-12-22.
+
+- **Su nombre.** «MOPC 2019», el ministerio que publica el manual y el año de su revisión.
+- **De dónde sale.** De las dos fórmulas de la Tabla 3.1_17 (p. 89): f = 0,265 − V / 602,4 en los caminos secundarios y terciarios, de 30 a 80 km/h, y f = 0,193 − V / 1134 en las carreteras primarias, de 80 a 120 km/h. La relación del radio es la de Steerline.
+- **A 80 km/h** la tabla da dos valores: 0,132 en los caminos secundarios y terciarios y 0,122 en las carreteras primarias. Steerline toma el menor (lado seguro).
+- **Los radios de la tabla.** Con la f de Steerline y el peralte máximo de cada fila (7 y 8 %), los radios salen a menos de 5 m de los impresos, su redondeo; a 120 km/h, el manual sube de 679 a 700 m (prueba `mopc_2019_is_its_table_3_1_18`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Las intersecciones.** La Tabla 3.1_51 «Radios mínimos absolutos en intersecciones canalizadas» (p. 191) admite más, solo «en casos extremos, obligados por el espacio disponible»: de 0,31 a 25 km/h a 0,16 a 65 km/h. En una de ellas, la casilla **Fricción lateral** acepta ese valor.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,215, por su regla general: la tabla no da fila bajo esa velocidad. En una curva de 15 m sin peralte da 20,2 km/h (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,087, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,215 | 0,198 | 0,182 | 0,165 | 0,149 | 0,122 | 0,114 | 0,105 | 0,096 | 0,087 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, con la LO 30/2013 y con la BC MoTI 2019, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la Norma 3.1-IC y con la MOTC 2026, 19,5 km/h con la DNER 1999, 20,0 km/h con las Vejregler 2023 y con el RDM 1.3, 20,7 km/h con la N-V120, 20,9 km/h con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china, frente a 18,0 km/h con la DG-2018, con la LO 30/2013 y con la BC MoTI 2019, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la Norma 3.1-IC y con la MOTC 2026, 19,5 km/h con la DNER 1999, 20,0 km/h con las Vejregler 2023 y con el RDM 1.3, 20,2 km/h con la MOPC 2019, 20,7 km/h con la N-V120, 20,9 km/h con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y con el MOP y 24,7 km/h con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

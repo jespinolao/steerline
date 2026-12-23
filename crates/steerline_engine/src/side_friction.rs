@@ -108,6 +108,10 @@ pub enum Standard {
     /// fricción, fila de las carreteras pavimentadas.
     #[serde(rename = "rdm-1.3-2025")]
     KeRdm2025,
+    /// Basada en el Manual de Carreteras del Paraguay (MOPC, revisión 2019): su
+    /// tabla de los radios mínimos de las carreteras.
+    #[serde(rename = "mopc-2019")]
+    PyMopc2019,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -571,9 +575,31 @@ const KE_RDM2025: &[(f64, f64)] = &[
     (120.0, 0.09),
 ];
 
+/// La del Ministerio de Obras Públicas y Comunicaciones del Paraguay, *Manual de
+/// Carreteras del Paraguay*, revisión 2019, unidad 3, volumen 3.1: Tabla 3.1_18
+/// «Radios mínimos absolutos en curvas horizontales», p. 89, columna f, por
+/// velocidad de proyecto, que sale de las dos fórmulas de su Tabla 3.1_17. Hasta
+/// 80 km/h es la de los caminos secundarios y terciarios, y desde ahí, la de las
+/// carreteras primarias: a 80 km/h se toma la menor de las dos, 0,122 y no 0,132
+/// (lado seguro). En las intersecciones canalizadas, la Tabla 3.1_51 (p. 191)
+/// admite más, de 0,31 a 25 km/h a 0,16 a 65 km/h, solo en casos extremos. No
+/// cubre sobre 120 km/h ni bajo 30 km/h.
+const PY_MOPC2019: &[(f64, f64)] = &[
+    (30.0, 0.215),
+    (40.0, 0.198),
+    (50.0, 0.182),
+    (60.0, 0.165),
+    (70.0, 0.149),
+    (80.0, 0.122),
+    (90.0, 0.114),
+    (100.0, 0.105),
+    (110.0, 0.096),
+    (120.0, 0.087),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 23] = [
+    pub const ALL: [Standard; 24] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -597,6 +623,7 @@ impl Standard {
         Standard::DkVejregler2023,
         Standard::CaBcMoti2019,
         Standard::KeRdm2025,
+        Standard::PyMopc2019,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -625,6 +652,7 @@ impl Standard {
             Standard::DkVejregler2023 => DK_VEJREGLER2023,
             Standard::CaBcMoti2019 => CA_BC_MOTI2019,
             Standard::KeRdm2025 => KE_RDM2025,
+            Standard::PyMopc2019 => PY_MOPC2019,
         }
     }
 
@@ -654,6 +682,7 @@ impl Standard {
             Standard::DkVejregler2023 => "vejregler-2023",
             Standard::CaBcMoti2019 => "bc-moti-2019",
             Standard::KeRdm2025 => "rdm-1.3-2025",
+            Standard::PyMopc2019 => "mopc-2019",
         }
     }
 

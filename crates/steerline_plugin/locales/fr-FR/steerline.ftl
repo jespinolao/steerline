@@ -198,6 +198,7 @@ standard =
     .dk-vejregler-2023 = Vejregler 2023 (Danemark)
     .ca-bc-moti-2019 = BC MoTI 2019 (Canada)
     .ke-rdm-2025 = RDM 1.3 (Kenya)
+    .py-mopc-2019 = MOPC 2019 (Paraguay)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -221,6 +222,7 @@ standard =
     .dk-vejregler-2023-short = Vejregler 2023
     .ca-bc-moti-2019-short = BC MoTI 2019
     .ke-rdm-2025-short = RDM 1.3
+    .py-mopc-2019-short = MOPC 2019
     .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
 ## STLN LIBRARY : la boîte de la bibliothèque de véhicules

@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/img/barrido-2d.png">
-    <img src="docs/readme/img/barrido-2d.gif" alt="A 12 m city bus turns left at a T-junction on a street plan. Steerline draws its swept path, its wheel tracks and its outline at the start and at each click." width="100%">
-  </picture>
+  <img src="docs/readme/img/calle-3d.png" alt="A street junction drawn in 3D in Open CAD Studio: an articulated bus turns left from an avenue with a planted median, and its swept path lies in red on the road." width="100%">
 </p>
 
 ## Overview
@@ -31,21 +28,48 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 
 ## Highlights
 
-- **More than 250 vehicles** — design vehicles from published standards (AASHTO, REDEVU, DG-2018, Spain's Norma 3.1-IC, Japan's 道路構造令 (Kozorei), Korea's 도로구조규칙 (Gujo Gyuchik), China's JTG D20, Mexico's SCT road design manual, the urban road design manual of Brazil's DNIT, the design vehicles guide of Australia's Austroads, New Zealand's on-road tracking curves (RTS 18), Sweden's VGU, the intersection guide of Finland's Väylävirasto, Poland's WR-D-31-1, Norway's N100, Taiwan's 公路路線設計規範 (MOTC), Denmark's Vejregler, British Columbia's supplement to Canada's TAC guide (BC MoTI), Hong Kong's TPDM and Kenya's RDM 1.3) and commercial vehicles, buses, trucks and machinery with the manufacturer's data, plus your own **custom vehicles**.
+- **More than 250 vehicles** — design vehicles from the standards of more than 20 countries and regions, and cars, buses, trucks, motorcycles and machinery with the manufacturer's data, plus your own **custom vehicles**.
 - **Every dimension has a source** — each value names the document it comes from.
 - **Trailers and articulated vehicles** — tractor-semitrailers, doubles and articulated buses, with the poses beyond the articulation limit drawn in red.
 - **Rear-axle and frame steering** — counter-phase rear steering, rear-wheel steering (forklifts, reach stackers), centre-articulated loaders and dumpers, motor graders that steer their front wheels and bend their frame, and skid steering.
 - **Drive modes** — free, fixed-radius arc and straight, forwards or in reverse, plus standard turn templates and corner turns.
-- **Simulation and speed profile** — simulate a path at a speed, a lock-to-lock steering time, superelevation and side friction, and draw the operating speed along it. The side friction comes from a table chosen per drawing, based on the MOP Manual de Carreteras (Chile), AASHTO's A Policy on Geometric Design of Highways and Streets, 2018 (USA), Norma 3.1-IC (Spain), the DM 5 novembre 2001 (Italy), the commentaries on Japan's 道路構造令 (Kozorei) and Korea's 도로구조규칙 (Gujo Gyuchik), the CJJ 37-2012 (China), the NOM-004-SEDATU-2023 and the SCT's Manual de Proyecto Geométrico de Carreteras, 2018 (Mexico), the MTC's Manual de Carreteras: Diseño Geométrico DG-2018 (Peru), the DNER's Manual de projeto geométrico de rodovias rurais, 1999 (Brazil), the Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design, 2026 (Western Australia), Austroads' Guide to Road Design Part 3: Geometric Design, 2026 (Australia), Trafikverket's VGU, 2024 (Sweden), Liikennevirasto's Tien suuntauksen suunnittelu, 2013 (Finland), the street guidelines WR-D-24-2, 2026 (Poland), Statens vegvesen's Premisser for geometrisk utforming av veger (N-V120), 2022 (Norway), the MOTC's 公路路線設計規範, 2026 (Taiwan), Vejdirektoratet's Vejregler, 2023 (Denmark), the BC Supplement to TAC Geometric Design Guide, 2019 (British Columbia, Canada), the Road Design Manual RDM 1.3, 2025 (Kenya) or, derived from its minimum radii, Sétra 2006 (France).
+- **Simulation and speed profile** — simulate a path at a speed, a lock-to-lock steering time, superelevation and side friction, and draw the operating speed along it. The side friction comes from the table of the standard chosen for the drawing.
 - **Plan, side view and 3D** — a vehicle sheet with its plan, side view and dimensions, and 3D models placed along the path.
 - **Units per drawing** — taken from the drawing or chosen for it among the units OCS offers (millimetres, centimetres, metres, kilometres, inches, feet, miles and yards).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/img/barrido-3d.png">
-    <img src="docs/readme/img/barrido-3d.gif" alt="The same turn in 3D: the bus model drives through the street and leaves its swept band on the road, over the kerb at the inside of the corner." width="100%">
-  </picture>
+  <img src="docs/readme/img/curva-3d.png" alt="A wide road bend with a metal barrier and a gabion wall, drawn in 3D: a logging truck and its trailer take the bend, and their swept path, in red, stays in their lane." width="100%">
 </p>
+
+## Countries and standards
+
+| Country or region | Standard | Design vehicles | Side friction table |
+|---|---|---:|---|
+| USA | AASHTO | 19 | AASHTO |
+| Canada (British Columbia) | BC MoTI | 7 | BC MoTI 2019 |
+| Mexico | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Chile | REDEVU | 8 | MOP |
+| Peru | DG-2018 | 9 | DG-2018 |
+| Paraguay | AASHTO | 15 | MOPC 2019 |
+| Brazil | DNIT | 9 | DNER 1999 |
+| Spain | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| France | — | — | Sétra 2006 |
+| Italy | — | — | DM 2001 |
+| Denmark | Vejregler | 13 | Vejregler 2023 |
+| Sweden | VGU | 18 | VGU 2024 |
+| Norway | N100 | 6 | N-V120 |
+| Finland | Väylävirasto | 6 | LO 30/2013 |
+| Poland | WR-D-31-1 | 9 | WR-D-24-2 |
+| China | JTG D20 | 3 | CJJ 37-2012 |
+| Hong Kong | TPDM | 11 | — |
+| Taiwan | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| Japan | 道路構造令 (Kozorei) | 4 | Kozorei |
+| Korea | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Western Australia) |
+| New Zealand | RTS 18 | 4 | — |
+| Kenya | RDM 1.3 | 9 | RDM 1.3 |
+
+Another 87 vehicles carry their manufacturer's data: cars, vans, buses, trucks, motorcycles, emergency vehicles and machinery.
 
 ## How it works
 
@@ -67,7 +91,9 @@ Steerline needs **OCS 2026.52** (plugin API 81) on Windows, Linux or macOS, on x
 
 ## Languages
 
-Steerline speaks the language chosen in OCS: Spanish, English, French, German, Italian, simplified Chinese, Japanese, Korean, Brazilian Portuguese, Polish or Finnish. Any Portuguese, European Portuguese included, shows Brazilian Portuguese; any other language, traditional Chinese included, shows English. In Chinese, Japanese and Korean, the texts Steerline draws (the vehicle sheet, the speed profile and the template labels) are in English, because drawing fonts may lack their characters; the names you give your own vehicles are drawn as you wrote them. A language change reaches Steerline without restarting OCS: since OCS 2026.49 (OCS PR #3852), OCS restarts its plugins with the new language. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
+Steerline comes in **eleven languages** and uses the one chosen in OCS: Spanish, English, French, German, Italian, simplified Chinese, Japanese, Korean, Brazilian Portuguese, Polish or Finnish. With any Portuguese it shows Brazilian Portuguese, and with any other language, English.
+
+In Chinese, Japanese and Korean, the texts Steerline draws are in English, because drawing fonts may lack their characters. The user guide is in English, [docs/guide.md](docs/guide.md), and in Spanish, [docs/guia.md](docs/guia.md).
 
 ## Contributing
 

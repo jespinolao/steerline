@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="12 m 시내버스가 도로 평면도의 T자형 교차로에서 좌회전합니다. Steerline은 휩쓸린 영역, 바퀴 궤적, 그리고 출발할 때와 클릭할 때마다의 차량 윤곽을 그립니다." width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="Open CAD Studio에서 3D로 그린 교차로: 굴절버스가 나무를 심은 중앙분리대가 있는 대로에서 좌회전하고, 휩쓸린 영역이 차도 위에 빨간색으로 표시됩니다." width="100%">
 </p>
 
 ## 개요
@@ -31,21 +28,48 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 
 ## 주요 특징
 
-- **250종이 넘는 차량**: 공표된 기준의 설계기준자동차(AASHTO, REDEVU, DG-2018, 스페인의 Norma 3.1-IC, 일본의 道路構造令(Kozorei), 한국의 도로구조규칙(Gujo Gyuchik), 중국의 JTG D20, 멕시코 SCT의 도로 기하구조 설계 매뉴얼, 브라질 DNIT의 도시 통과도로 설계 매뉴얼, 호주 Austroads의 설계기준자동차 지침, 뉴질랜드 RTS 18의 회전궤적, 스웨덴의 VGU, 핀란드 Väylävirasto의 평면교차로 지침, 폴란드의 WR-D-31-1, 노르웨이의 N100, 대만의 公路路線設計規範(MOTC), 덴마크의 Vejregler, 캐나다 브리티시컬럼비아주의 TAC 지침 보충서(BC MoTI), 홍콩의 TPDM, 케냐의 RDM 1.3)과 제작사 데이터를 쓴 시판 차량, 버스, 트럭, 작업 기계. 직접 만드는 **사용자 차량**도 쓸 수 있습니다.
+- **250종이 넘는 차량**: 20개가 넘는 국가와 지역의 기준에 나오는 설계기준자동차와, 제작사 데이터를 쓴 승용차, 버스, 트럭, 이륜자동차, 작업 기계. 직접 만드는 **사용자 차량**도 쓸 수 있습니다.
 - **모든 치수에 출처**: 각 값마다 그 값을 가져온 문서를 밝힙니다.
 - **트레일러와 연결차량**: 세미트레일러, 더블 트레일러, 굴절버스를 지원하며, 굴절각의 한계를 넘는 자세는 빨간색으로 그립니다.
 - **뒷바퀴 조향과 차체 굴절**: 역위상 뒷바퀴 조향, 뒷바퀴만의 조향(지게차, 리치 스태커), 중앙 굴절식 로더와 덤퍼, 앞바퀴를 조향하고 차체를 굴절시키는 모터 그레이더, 스키드 스티어.
 - **주행 모드**: 자유, 고정 반경 원호, 직진을 전진 또는 후진으로 쓸 수 있으며, 표준 회전 템플릿과 코너 회전도 있습니다.
-- **시뮬레이션과 속도 프로파일**: 속도, 조향 록투록 시간, 편경사, 횡방향미끄럼마찰계수를 주어 궤적을 시뮬레이션하고, 궤적을 따라 운영속도를 그립니다. 횡방향미끄럼마찰계수는 도면마다 고르는 표에서 가져옵니다. 이 표는 MOP의 Manual de Carreteras(칠레), AASHTO의 A Policy on Geometric Design of Highways and Streets, 2018(미국), Norma 3.1-IC(스페인), DM 5 novembre 2001(이탈리아), 일본 道路構造令(Kozorei)과 한국 도로구조규칙(Gujo Gyuchik)의 해설, CJJ 37-2012(중국), NOM-004-SEDATU-2023과 SCT의 Manual de Proyecto Geométrico de Carreteras, 2018(멕시코), MTC의 Manual de Carreteras: Diseño Geométrico DG-2018(페루), DNER의 Manual de projeto geométrico de rodovias rurais, 1999(브라질), Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design, 2026(서오스트레일리아주), Austroads의 Guide to Road Design Part 3: Geometric Design, 2026(오스트레일리아), Trafikverket의 VGU, 2024(스웨덴), Liikennevirasto의 Tien suuntauksen suunnittelu, 2013(핀란드), 가로 설계 지침 WR-D-24-2, 2026(폴란드), Statens vegvesen의 Premisser for geometrisk utforming av veger (N-V120), 2022(노르웨이), MOTC의 公路路線設計規範, 2026(대만), Vejdirektoratet의 Vejregler, 2023(덴마크), BC Supplement to TAC Geometric Design Guide, 2019(캐나다 브리티시컬럼비아주), Road Design Manual RDM 1.3, 2025(케냐), 또는 그 최소 곡선반경에서 유도한 Sétra 2006(프랑스)을 바탕으로 합니다.
+- **시뮬레이션과 속도 프로파일**: 속도, 조향 록투록 시간, 편경사, 횡방향미끄럼마찰계수를 주어 궤적을 시뮬레이션하고, 궤적을 따라 운영속도를 그립니다. 횡방향미끄럼마찰계수는 도면에 고른 기준의 표에서 가져옵니다.
 - **평면도, 측면도, 3D**: 평면도, 측면도, 치수를 담은 차량 제원표와 궤적을 따라 배치하는 3D 모델.
 - **도면별 단위**: 도면의 단위를 쓰거나, OCS가 제공하는 단위(밀리미터, 센티미터, 미터, 킬로미터, 인치, 피트, 마일, 야드) 가운데 도면마다 고를 수 있습니다.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="같은 회전의 3D 화면: 버스 모델이 도로를 지나가며 노면과 모퉁이 안쪽의 연석 위에 휩쓸린 띠를 남깁니다." width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="금속 방호울타리와 돌망태 옹벽이 있는 도로의 큰 굽이를 3D로 그린 그림: 통나무를 실은 트럭과 트레일러가 굽이를 돌고, 빨간색으로 표시된 휩쓸린 영역은 자기 차로 안에 들어갑니다." width="100%">
 </p>
+
+## 국가·지역과 기준
+
+| 국가 또는 지역 | 기준 | 설계기준자동차 | 횡방향미끄럼마찰계수 표 |
+|---|---|---:|---|
+| 미국 | AASHTO | 19 | AASHTO |
+| 캐나다(브리티시컬럼비아주) | BC MoTI | 7 | BC MoTI 2019 |
+| 멕시코 | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| 칠레 | REDEVU | 8 | MOP |
+| 페루 | DG-2018 | 9 | DG-2018 |
+| 파라과이 | AASHTO | 15 | MOPC 2019 |
+| 브라질 | DNIT | 9 | DNER 1999 |
+| 스페인 | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| 프랑스 | — | — | Sétra 2006 |
+| 이탈리아 | — | — | DM 2001 |
+| 덴마크 | Vejregler | 13 | Vejregler 2023 |
+| 스웨덴 | VGU | 18 | VGU 2024 |
+| 노르웨이 | N100 | 6 | N-V120 |
+| 핀란드 | Väylävirasto | 6 | LO 30/2013 |
+| 폴란드 | WR-D-31-1 | 9 | WR-D-24-2 |
+| 중국 | JTG D20 | 3 | CJJ 37-2012 |
+| 홍콩 | TPDM | 11 | — |
+| 대만 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| 일본 | 道路構造令 (Kozorei) | 4 | Kozorei |
+| 한국 | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| 호주 | Austroads | 12 | Austroads 2026, MRWA 2026 (서오스트레일리아주) |
+| 뉴질랜드 | RTS 18 | 4 | — |
+| 케냐 | RDM 1.3 | 9 | RDM 1.3 |
+
+이 밖에 제작사 데이터를 쓴 차량이 87종 있습니다. 승용차, 밴, 버스, 트럭, 이륜자동차, 긴급자동차, 작업 기계입니다.
 
 ## 사용 방법
 
@@ -67,7 +91,9 @@ Steerline에는 Windows, Linux, macOS(x86_64 또는 ARM)의 **OCS 2026.52**(플�
 
 ## 언어
 
-Steerline은 OCS에서 선택한 언어로 표시됩니다. 스페인어, 영어, 프랑스어, 독일어, 이탈리아어, 중국어(간체), 일본어, 한국어, 브라질 포르투갈어, 폴란드어, 핀란드어입니다. 포르투갈어는 유럽 포르투갈어를 포함해 브라질 포르투갈어로 표시됩니다. 그 밖의 언어는 중국어(번체)를 포함해 영어로 표시됩니다. 중국어, 일본어, 한국어에서는 Steerline이 도면에 그리는 글자(차량 제원표, 속도 프로파일, 템플릿 표기)가 영어로 그려집니다. 도면 글꼴에 이 언어들의 글자가 없을 수 있기 때문입니다. 다만 직접 만든 차량에 붙인 이름은 입력한 그대로 그려집니다. 언어를 바꾸면 OCS를 다시 시작하지 않아도 Steerline에 반영됩니다. OCS 2026.49(OCS PR #3852)부터 OCS가 새 언어로 플러그인을 다시 시작하기 때문입니다. 사용자 가이드는 영어판 [docs/guide.md](../guide.md)와 스페인어판 [docs/guia.md](../guia.md)가 있습니다.
+Steerline은 **11개 언어**를 지원하며 OCS에서 선택한 언어로 표시됩니다. 스페인어, 영어, 프랑스어, 독일어, 이탈리아어, 중국어(간체), 일본어, 한국어, 브라질 포르투갈어, 폴란드어, 핀란드어입니다. 포르투갈어는 모두 브라질 포르투갈어로, 그 밖의 언어는 영어로 표시됩니다.
+
+중국어, 일본어, 한국어에서는 Steerline이 도면에 그리는 글자가 영어로 그려집니다. 도면 글꼴에 이 언어들의 글자가 없을 수 있기 때문입니다. 사용자 가이드는 영어판 [docs/guide.md](../guide.md)와 스페인어판 [docs/guia.md](../guia.md)가 있습니다.
 
 ## 기여
 

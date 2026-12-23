@@ -110,6 +110,7 @@ Paths below are inside `crates/steerline_engine/`, except those that start with 
 6. **The documents.**
    - Describe the vehicle and its sources in the matching `docs/fuentes-*.md`, or in the matching file under `docs/fichas-*/` when its family already has its sources there.
    - Add its height to `docs/alturas-vehiculos.md`.
+   - Update the number of design vehicles, or the number of manufacturers' vehicles, in the countries and standards section of `README.md` and its ten translations in `docs/readme/`.
    - Add its lock-to-lock time to `docs/fuentes-tope-a-tope.md`. A maker's lock-to-lock time, or the one a standard gives for its own vehicles, also goes in `BY_ID` in `src/lock_to_lock.rs`; the other design vehicles go there with `STANDARD`.
 
 For example, registering a copy of a car under a new id, and changing nothing else, made `cargo test --workspace` fail in these tests:
@@ -134,7 +135,7 @@ Each failure names what is missing. Fill it in from the vehicle's sources; never
 Development tools, not part of the plugin. The Python renderers need Python 3 with Pillow (`render_barrido_3d.py` also numpy); each script's header has its usage.
 
 - `crates/steerline_engine/examples/dump_views_2d.rs`, with `tools/render_vistas_2d.py`: writes the aligned plan view and the side view of library vehicles to JSON, and draws review images of them.
-- `crates/steerline_engine/examples/demo_barrido.rs`, with `tools/render_barrido_2d.py`, `tools/render_barrido_3d.py` and `tools/plano_dxf.py`: the pipeline behind the README images. The example drives a vehicle through a list of clicks and writes what the engine computes to JSON; the two renderers animate it over a DXF street plan in 2D and 3D. `plano_dxf.py` is not run on its own: it is the module the renderers import to read the plan (standard library only). The renderers take the plan as an input; no plan is in the repository.
+- `crates/steerline_engine/examples/demo_barrido.rs`, with `tools/render_barrido_2d.py`, `tools/render_barrido_3d.py` and `tools/plano_dxf.py`: the pipeline of the animated demos `docs/readme/img/barrido-2d.gif` and `barrido-3d.gif`, which the announcement in the OCS forum shows. The example drives a vehicle through a list of clicks and writes what the engine computes to JSON; the two renderers animate it over a DXF street plan in 2D and 3D. `plano_dxf.py` is not run on its own: it is the module the renderers import to read the plan (standard library only). The renderers take the plan as an input; no plan is in the repository.
 - `tools/avisos_terceros.py`: writes a release's third-party licence notices, `target/THIRD-PARTY-NOTICES.md` and `target/THIRD-PARTY-NOTICES-rust-std.html`, from the crates the compiled plugin links. Standard library only (Python 3.10 or later). `docs/guia.md` lists what a release package holds.
 
 ## Interface text

@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="Ein 12 m langer Stadtbus biegt an einer T-Kreuzung auf einem Straßenplan links ab. Steerline zeichnet seine Schleppkurve, die Spuren seiner Räder und seinen Umriss am Start und bei jedem Klick." width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="Eine in Open CAD Studio in 3D gezeichnete Kreuzung: Ein Gelenkbus biegt von einer Allee mit begrüntem Mittelstreifen links ab, und seine Schleppkurve liegt rot auf der Fahrbahn." width="100%">
 </p>
 
 ## Überblick
@@ -31,21 +28,48 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Mehr als 250 Fahrzeuge**: Bemessungsfahrzeuge aus veröffentlichten Normen (AASHTO, REDEVU, DG-2018, die spanische Norma 3.1-IC, das japanische 道路構造令 (Kozorei), die koreanische 도로구조규칙 (Gujo Gyuchik), die chinesische JTG D20, das mexikanische Straßenentwurfshandbuch der SCT, das brasilianische Handbuch des DNIT für Ortsdurchfahrten, der australische Leitfaden für Bemessungsfahrzeuge von Austroads, die neuseeländischen Schleppkurven der RTS 18, die schwedische VGU, der finnische Knotenpunktleitfaden von Väylävirasto, die polnische WR-D-31-1, die norwegische N100, die taiwanische 公路路線設計規範 (MOTC), die dänischen Vejregler, die Ergänzung der Provinz British Columbia zum kanadischen TAC-Leitfaden (BC MoTI), das TPDM aus Hongkong und das kenianische RDM 1.3) sowie Serienfahrzeuge, Busse, Lkw und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Mehr als 250 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 20 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
 - **Fahrmodi**: frei, Bogen mit festem Radius und geradeaus, vorwärts oder rückwärts, dazu Schleppkurvenschablonen und Abbiegevorgänge an Ecken.
-- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus einer Tabelle, die je Zeichnung gewählt wird, nach dem Manual de Carreteras des MOP (Chile), A Policy on Geometric Design of Highways and Streets der AASHTO, 2018 (USA), der Norma 3.1-IC (Spanien), dem DM 5 novembre 2001 (Italien), den Kommentaren zum 道路構造令 (Kozorei, Japan) und zur 도로구조규칙 (Gujo Gyuchik, Korea), der CJJ 37-2012 (China), der NOM-004-SEDATU-2023 und dem Manual de Proyecto Geométrico de Carreteras der SCT, 2018 (Mexiko), dem Manual de Carreteras: Diseño Geométrico DG-2018 des MTC (Peru), dem Manual de projeto geométrico de rodovias rurais des DNER, 1999 (Brasilien), dem Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design, 2026 (Westaustralien), dem Guide to Road Design Part 3: Geometric Design von Austroads, 2026 (Australien), der VGU von Trafikverket, 2024 (Schweden), Tien suuntauksen suunnittelu von Liikennevirasto, 2013 (Finnland), der Stadtstraßenrichtlinie WR-D-24-2, 2026 (Polen), Premisser for geometrisk utforming av veger (N-V120) von Statens vegvesen, 2022 (Norwegen), der 公路路線設計規範 des MOTC, 2026 (Taiwan), den Vejregler von Vejdirektoratet, 2023 (Dänemark), dem BC Supplement to TAC Geometric Design Guide, 2019 (British Columbia, Kanada), dem Road Design Manual RDM 1.3, 2025 (Kenia) oder, aus seinen Mindestradien abgeleitet, dem Sétra-Bericht 2006 (Frankreich).
+- **Simulation und Geschwindigkeitsprofil**: Simulieren Sie eine Schleppkurve mit einer Geschwindigkeit, einer Lenkzeit von Anschlag zu Anschlag, Querneigung und Seitenreibung, und zeichnen Sie die gefahrene Geschwindigkeit entlang der Strecke. Der Seitenreibungsbeiwert stammt aus der Tabelle der Norm, die für die Zeichnung gewählt wird.
 - **Draufsicht, Seitenansicht und 3D**: ein Fahrzeugdatenblatt mit Draufsicht, Seitenansicht und Maßen sowie 3D-Modelle entlang der Schleppkurve.
 - **Einheiten je Zeichnung**: aus der Zeichnung übernommen oder für sie aus den Einheiten von OCS gewählt (Millimeter, Zentimeter, Meter, Kilometer, Zoll, Fuß, Meilen und Yards).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="Dieselbe Kurve in 3D: Das Busmodell fährt durch die Straße und hinterlässt seine Schleppkurve auf der Fahrbahn und auf dem Gehweg an der Innenseite der Ecke." width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="Eine weite Straßenkurve mit Schutzplanke und Gabionenmauer, in 3D gezeichnet: Ein Holztransporter mit Anhänger durchfährt die Kurve, und seine Schleppkurve, in Rot, bleibt in seinem Fahrstreifen." width="100%">
 </p>
+
+## Länder und Normen
+
+| Land oder Region | Norm | Bemessungsfahrzeuge | Tabelle der Seitenreibungsbeiwerte |
+|---|---|---:|---|
+| USA | AASHTO | 19 | AASHTO |
+| Kanada (British Columbia) | BC MoTI | 7 | BC MoTI 2019 |
+| Mexiko | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Chile | REDEVU | 8 | MOP |
+| Peru | DG-2018 | 9 | DG-2018 |
+| Paraguay | AASHTO | 15 | MOPC 2019 |
+| Brasilien | DNIT | 9 | DNER 1999 |
+| Spanien | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| Frankreich | — | — | Sétra 2006 |
+| Italien | — | — | DM 2001 |
+| Dänemark | Vejregler | 13 | Vejregler 2023 |
+| Schweden | VGU | 18 | VGU 2024 |
+| Norwegen | N100 | 6 | N-V120 |
+| Finnland | Väylävirasto | 6 | LO 30/2013 |
+| Polen | WR-D-31-1 | 9 | WR-D-24-2 |
+| China | JTG D20 | 3 | CJJ 37-2012 |
+| Hongkong | TPDM | 11 | — |
+| Taiwan | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| Japan | 道路構造令 (Kozorei) | 4 | Kozorei |
+| Korea | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| Australien | Austroads | 12 | Austroads 2026, MRWA 2026 (Westaustralien) |
+| Neuseeland | RTS 18 | 4 | — |
+| Kenia | RDM 1.3 | 9 | RDM 1.3 |
+
+Weitere 87 Fahrzeuge tragen die Daten ihres Herstellers: Pkw, Kastenwagen, Busse, Lkw, Motorräder, Rettungs- und Feuerwehrfahrzeuge sowie Maschinen.
 
 ## So funktioniert es
 
@@ -67,7 +91,9 @@ Steerline benötigt **OCS 2026.52** (Plugin-API 81) unter Windows, Linux oder ma
 
 ## Sprachen
 
-Steerline spricht die in OCS gewählte Sprache: Spanisch, Englisch, Französisch, Deutsch, Italienisch, vereinfachtes Chinesisch, Japanisch, Koreanisch, brasilianisches Portugiesisch, Polnisch oder Finnisch. Jedes Portugiesisch, auch das europäische, zeigt brasilianisches Portugiesisch; jede andere Sprache, auch traditionelles Chinesisch, zeigt Englisch. Auf Chinesisch, Japanisch und Koreanisch sind die Texte, die Steerline zeichnet (das Fahrzeugdatenblatt, das Geschwindigkeitsprofil und die Beschriftungen der Schablonen), auf Englisch, weil Zeichnungsschriften ihre Schriftzeichen nicht immer enthalten; die Namen, die Sie Ihren eigenen Fahrzeugen geben, werden so gezeichnet, wie Sie sie geschrieben haben. Ein Sprachwechsel erreicht Steerline ohne Neustart von OCS: Seit OCS 2026.49 (OCS-PR #3852) startet OCS seine Plugins mit der neuen Sprache neu. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
+Steerline gibt es in **elf Sprachen**, und es verwendet die in OCS gewählte: Spanisch, Englisch, Französisch, Deutsch, Italienisch, vereinfachtes Chinesisch, Japanisch, Koreanisch, brasilianisches Portugiesisch, Polnisch oder Finnisch. Bei jedem Portugiesisch zeigt es brasilianisches Portugiesisch, bei jeder anderen Sprache Englisch.
+
+Auf Chinesisch, Japanisch und Koreanisch sind die Texte, die Steerline zeichnet, auf Englisch, weil Zeichnungsschriften ihre Schriftzeichen nicht immer enthalten. Die Bedienungsanleitung gibt es auf Englisch, [docs/guide.md](../guide.md), und auf Spanisch, [docs/guia.md](../guia.md).
 
 ## Mitwirken
 

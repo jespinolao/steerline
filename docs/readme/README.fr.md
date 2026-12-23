@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="Un bus urbain de 12 m tourne à gauche dans un carrefour en T sur un plan de rues. Steerline dessine son épure de giration, les traces de ses roues et sa silhouette au départ et à chaque clic." width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="Un carrefour dessiné en 3D dans Open CAD Studio : un bus articulé tourne à gauche depuis une avenue à terre-plein planté, et son épure de giration apparaît en rouge sur la chaussée." width="100%">
 </p>
 
 ## Présentation
@@ -31,21 +28,48 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 
 ## Points forts
 
-- **Plus de 250 véhicules** : véhicules de référence des normes publiées (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC espagnole, le 道路構造令 japonais (Kozorei), le 도로구조규칙 coréen (Gujo Gyuchik), la JTG D20 chinoise, le manuel de conception routière de la SCT mexicaine, le manuel des traversées urbaines du DNIT brésilien, le guide des véhicules de référence de l'Austroads australien, les épures de giration de la RTS 18 néo-zélandaise, la VGU suédoise, le guide des carrefours de Väylävirasto, en Finlande, la WR-D-31-1 polonaise, la N100 norvégienne, la 公路路線設計規範 de Taïwan (MOTC), les Vejregler danoises, le supplément de la Colombie-Britannique au guide canadien de l'ATC (BC MoTI), le TPDM de Hong Kong et le RDM 1.3 du Kenya) et véhicules de série, bus, camions et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
+- **Plus de 250 véhicules** : véhicules de référence des normes de plus de 20 pays et régions, et voitures, bus, camions, motos et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
 - **Chaque dimension a sa source** : chaque valeur indique le document dont elle provient.
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.
 - **Modes de conduite** : libre, arc de rayon fixe et tout droit, en marche avant ou arrière, plus des gabarits de giration et des girations en carrefour.
-- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient d'une table choisie pour chaque dessin, d'après le Manual de Carreteras du MOP (Chili), A Policy on Geometric Design of Highways and Streets de l'AASHTO, 2018 (États-Unis), la Norma 3.1-IC (Espagne), le DM 5 novembre 2001 (Italie), les commentaires du 道路構造令 (Kozorei, Japon) et du 도로구조규칙 (Gujo Gyuchik, Corée), la CJJ 37-2012 (Chine), la NOM-004-SEDATU-2023 et le Manual de Proyecto Geométrico de Carreteras de la SCT, 2018 (Mexique), le Manual de Carreteras: Diseño Geométrico DG-2018 du MTC (Pérou), le Manual de projeto geométrico de rodovias rurais du DNER, 1999 (Brésil), le Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design, 2026 (Australie-Occidentale), le Guide to Road Design Part 3: Geometric Design d'Austroads, 2026 (Australie), la VGU de Trafikverket, 2024 (Suède), Tien suuntauksen suunnittelu de Liikennevirasto, 2013 (Finlande), les directives de conception des rues WR-D-24-2, 2026 (Pologne), Premisser for geometrisk utforming av veger (N-V120) de Statens vegvesen, 2022 (Norvège), la 公路路線設計規範 du MOTC, 2026 (Taïwan), les Vejregler de Vejdirektoratet, 2023 (Danemark), le BC Supplement to TAC Geometric Design Guide, 2019 (Colombie-Britannique, Canada), le Road Design Manual RDM 1.3, 2025 (Kenya) ou, déduite de ses rayons minimaux, le rapport Sétra 2006 (France).
+- **Simulation et profil de vitesse** : simulez une trajectoire à une vitesse, avec un temps de butée à butée du volant, un dévers et un frottement transversal, et dessinez la vitesse pratiquée le long de celle-ci. Le frottement transversal provient de la table de la norme choisie pour le dessin.
 - **Plan, vue de côté et 3D** : une fiche du véhicule avec son plan, sa vue de côté et ses cotes, et des modèles 3D le long de la trajectoire.
 - **Unités par dessin** : celles du dessin, ou choisies pour lui parmi les unités qu'offre OCS (millimètres, centimètres, mètres, kilomètres, pouces, pieds, milles et yards).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="La même giration en 3D : le modèle du bus parcourt la rue et laisse son épure sur la chaussée, et sur le trottoir à l'intérieur du virage." width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="Un large virage de route avec une glissière métallique et un mur de gabions, dessiné en 3D : un camion grumier et sa remorque prennent le virage, et leur épure de giration, en rouge, reste dans leur voie." width="100%">
 </p>
+
+## Pays et normes
+
+| Pays ou région | Norme | Véhicules de référence | Table de frottement transversal |
+|---|---|---:|---|
+| États-Unis | AASHTO | 19 | AASHTO |
+| Canada (Colombie-Britannique) | BC MoTI | 7 | BC MoTI 2019 |
+| Mexique | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Chili | REDEVU | 8 | MOP |
+| Pérou | DG-2018 | 9 | DG-2018 |
+| Paraguay | AASHTO | 15 | MOPC 2019 |
+| Brésil | DNIT | 9 | DNER 1999 |
+| Espagne | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| France | — | — | Sétra 2006 |
+| Italie | — | — | DM 2001 |
+| Danemark | Vejregler | 13 | Vejregler 2023 |
+| Suède | VGU | 18 | VGU 2024 |
+| Norvège | N100 | 6 | N-V120 |
+| Finlande | Väylävirasto | 6 | LO 30/2013 |
+| Pologne | WR-D-31-1 | 9 | WR-D-24-2 |
+| Chine | JTG D20 | 3 | CJJ 37-2012 |
+| Hong Kong | TPDM | 11 | — |
+| Taïwan | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| Japon | 道路構造令 (Kozorei) | 4 | Kozorei |
+| Corée | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| Australie | Austroads | 12 | Austroads 2026, MRWA 2026 (Australie-Occidentale) |
+| Nouvelle-Zélande | RTS 18 | 4 | — |
+| Kenya | RDM 1.3 | 9 | RDM 1.3 |
+
+87 autres véhicules portent les données de leur constructeur : voitures, fourgons, bus, camions, motos, véhicules de secours et engins.
 
 ## Fonctionnement
 
@@ -67,7 +91,9 @@ Steerline nécessite **OCS 2026.52** (API d'extensions 81) sous Windows, Linux o
 
 ## Langues
 
-Steerline parle la langue choisie dans OCS : espagnol, anglais, français, allemand, italien, chinois simplifié, japonais, coréen, portugais du Brésil, polonais ou finnois. Tout portugais, y compris celui du Portugal, affiche le portugais du Brésil ; toute autre langue, y compris le chinois traditionnel, affiche l'anglais. En chinois, en japonais et en coréen, les textes que Steerline dessine (la fiche du véhicule, le profil de vitesse et les étiquettes des gabarits) sont en anglais, car les polices du dessin peuvent ne pas en avoir les caractères ; les noms que vous donnez à vos propres véhicules sont dessinés tels que vous les avez écrits. Un changement de langue atteint Steerline sans redémarrer OCS : depuis OCS 2026.49 (PR #3852 d'OCS), OCS redémarre ses extensions dans la nouvelle langue. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
+Steerline existe en **onze langues** et utilise celle choisie dans OCS : espagnol, anglais, français, allemand, italien, chinois simplifié, japonais, coréen, portugais du Brésil, polonais ou finnois. Avec tout portugais, il affiche celui du Brésil ; avec toute autre langue, l'anglais.
+
+En chinois, en japonais et en coréen, les textes que Steerline dessine sont en anglais, car les polices du dessin peuvent ne pas en avoir les caractères. Le guide d'utilisation existe en anglais, [docs/guide.md](../guide.md), et en espagnol, [docs/guia.md](../guia.md).
 
 ## Contribuer
 

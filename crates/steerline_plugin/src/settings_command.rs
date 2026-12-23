@@ -495,7 +495,8 @@ mod tests {
                 "MOTC 2026 (Taiwán)",
                 "Vejregler 2023 (Dinamarca)",
                 "BC MoTI 2019 (Canadá)",
-                "RDM 1.3 (Kenia)"
+                "RDM 1.3 (Kenia)",
+                "MOPC 2019 (Paraguay)"
             ]
         );
         assert_eq!(index, 0);

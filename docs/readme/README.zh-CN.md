@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="一辆 12 m 城市公交车在街道平面图上的丁字路口左转。Steerline 绘制它的扫掠范围、车轮轨迹，以及起点和每次单击处的车辆轮廓。" width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="在 Open CAD Studio 中绘制的路口三维图形：铰接客车从带绿化分隔带的主干道左转，红色的扫掠范围位于车行道上。" width="100%">
 </p>
 
 ## 概述
@@ -31,21 +28,48 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 
 ## 主要特点
 
-- **250 多种车辆**：已发布标准中的设计车辆（AASHTO、REDEVU、DG-2018、西班牙的 Norma 3.1-IC、日本的《道路構造令》（Kozorei）、韩国的《도로구조규칙》（Gujo Gyuchik）、中国的《公路路线设计规范》（JTG D20）、墨西哥 SCT 的公路几何设计手册、巴西 DNIT 的城镇过境道路设计手册、澳大利亚 Austroads 的设计车辆指南、新西兰 RTS 18 的车辆转向行驶轨迹、瑞典的 VGU、芬兰 Väylävirasto 的平面交叉口指南、波兰的 WR-D-31-1、挪威的 N100、台湾 MOTC 的《公路路線設計規範》、丹麦的 Vejregler、加拿大不列颠哥伦比亚省对 TAC 指南的补充规定（BC MoTI）、香港的 TPDM 和肯尼亚的 RDM 1.3），以及采用制造商数据的市售车辆、客车、货车和工程机械，另外还可以创建自己的**自定义车辆**。
+- **250 多种车辆**：20 多个国家和地区标准中的设计车辆，以及采用制造商数据的轿车、客车、货车、摩托车和工程机械，另外还可以创建自己的**自定义车辆**。
 - **每个尺寸都有来源**：每个数值都注明其来源文件。
 - **挂车和铰接车辆**：铰接列车、双挂列车和铰接客车，超出铰接角极限的姿态以红色绘制。
 - **后轴转向和铰接转向**：后轮反相转向、仅后轴转向（叉车、正面吊）、中央铰接式装载机和自卸车、前轮转向加车架铰接的平地机，以及滑移转向。
 - **驾驶模式**：自由、固定半径的圆弧和直行，可前进或倒车，另有标准转弯模板和街角转弯。
-- **模拟和速度曲线**：以给定的车速、转向盘全程转动时间、超高和横向力系数 f 模拟轨迹，并沿轨迹绘制运行速度。横向力系数 f 取自每个图形选定的取值表，其依据为 MOP 的《Manual de Carreteras》（智利）、AASHTO 的《A Policy on Geometric Design of Highways and Streets》（2018 年，美国）、Norma 3.1-IC（西班牙）、DM 5 novembre 2001（意大利）、日本《道路構造令》（Kozorei）和韩国《도로구조규칙》（Gujo Gyuchik）的解说、CJJ 37-2012（中国）、NOM-004-SEDATU-2023 和 SCT 的《Manual de Proyecto Geométrico de Carreteras》（2018 年，墨西哥）、MTC 的《Manual de Carreteras: Diseño Geométrico》DG-2018（秘鲁）、DNER 的《Manual de projeto geométrico de rodovias rurais》（1999 年，巴西）、《Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design》（2026 年，西澳大利亚州）、Austroads 的《Guide to Road Design Part 3: Geometric Design》（2026 年，澳大利亚）、Trafikverket 的 VGU（2024 年，瑞典）、Liikennevirasto 的《Tien suuntauksen suunnittelu》（2013 年，芬兰）、城市道路指南 WR-D-24-2（2026 年，波兰）、Statens vegvesen 的《Premisser for geometrisk utforming av veger》（N-V120，2022 年，挪威）、MOTC 的《公路路線設計規範》（2026 年，台湾）、Vejdirektoratet 的 Vejregler（2023 年，丹麦）、《BC Supplement to TAC Geometric Design Guide》（2019 年，加拿大不列颠哥伦比亚省）、《Road Design Manual》RDM 1.3（2025 年，肯尼亚），或由其最小圆曲线半径推导的 Sétra 2006（法国）。
+- **模拟和速度曲线**：以给定的车速、转向盘全程转动时间、超高和横向力系数 f 模拟轨迹，并沿轨迹绘制运行速度。横向力系数 f 取自为图形选定的标准的取值表。
 - **平面图、侧视图和三维**：车辆参数表，包含平面图、侧视图和尺寸标注，以及沿轨迹放置的三维模型。
 - **按图形设置单位**：采用图形的单位，或从 OCS 提供的单位中为图形选择（毫米、厘米、米、公里、英寸、英尺、英里和码）。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="同一转弯的三维视图：公交车模型驶过街道，在路面上留下扫掠带，扫掠带在转角内侧越过路缘石。" width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="带金属护栏和石笼挡墙的公路大弯道，三维绘制：运输原木的货车和挂车通过弯道，红色的扫掠范围保持在本车道内。" width="100%">
 </p>
+
+## 国家、地区和标准
+
+| 国家或地区 | 标准 | 设计车辆 | 横向力系数 f 的取值表 |
+|---|---|---:|---|
+| 美国 | AASHTO | 19 | AASHTO |
+| 加拿大（不列颠哥伦比亚省） | BC MoTI | 7 | BC MoTI 2019 |
+| 墨西哥 | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| 智利 | REDEVU | 8 | MOP |
+| 秘鲁 | DG-2018 | 9 | DG-2018 |
+| 巴拉圭 | AASHTO | 15 | MOPC 2019 |
+| 巴西 | DNIT | 9 | DNER 1999 |
+| 西班牙 | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| 法国 | — | — | Sétra 2006 |
+| 意大利 | — | — | DM 2001 |
+| 丹麦 | Vejregler | 13 | Vejregler 2023 |
+| 瑞典 | VGU | 18 | VGU 2024 |
+| 挪威 | N100 | 6 | N-V120 |
+| 芬兰 | Väylävirasto | 6 | LO 30/2013 |
+| 波兰 | WR-D-31-1 | 9 | WR-D-24-2 |
+| 中国 | JTG D20 | 3 | CJJ 37-2012 |
+| 香港 | TPDM | 11 | — |
+| 台湾 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| 日本 | 道路構造令 (Kozorei) | 4 | Kozorei |
+| 韩国 | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| 澳大利亚 | Austroads | 12 | Austroads 2026, MRWA 2026（西澳大利亚州） |
+| 新西兰 | RTS 18 | 4 | — |
+| 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |
+
+另有 87 种车辆采用制造商数据：轿车、厢式车、客车、货车、摩托车、应急车辆和工程机械。
 
 ## 工作原理
 
@@ -67,7 +91,9 @@ Steerline 需要 Windows、Linux 或 macOS（x86_64 或 ARM）上的 **OCS 2026.
 
 ## 语言
 
-Steerline 使用 OCS 中选择的语言：西班牙语、英语、法语、德语、意大利语、简体中文、日语、韩语、巴西葡萄牙语、波兰语或芬兰语。任何葡萄牙语（包括欧洲葡萄牙语）都显示巴西葡萄牙语；其他任何语言（包括繁体中文）都显示英语。使用中文、日语或韩语界面时，Steerline 绘制到图形中的文字（车辆参数表、速度曲线和模板标注）使用英语，因为图形字体可能没有这些语言的字符；您为自己的车辆起的名称按输入的原样绘制。更改语言后，Steerline 无需重新启动 OCS 即可切换：自 OCS 2026.49 起（OCS PR #3852），OCS 会以新语言重新启动其插件。用户指南有英语版 [docs/guide.md](../guide.md) 和西班牙语版 [docs/guia.md](../guia.md)。
+Steerline 提供**十一种语言**，并使用 OCS 中选择的语言：西班牙语、英语、法语、德语、意大利语、简体中文、日语、韩语、巴西葡萄牙语、波兰语或芬兰语。任何葡萄牙语都显示巴西葡萄牙语，其他任何语言都显示英语。
+
+使用中文、日语或韩语界面时，Steerline 绘制到图形中的文字使用英语，因为图形字体可能没有这些语言的字符。用户指南有英语版 [docs/guide.md](../guide.md) 和西班牙语版 [docs/guia.md](../guia.md)。
 
 ## 参与贡献
 

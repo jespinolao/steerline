@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="Un bus urbano de 12 m gira a la izquierda en un cruce en T sobre un plano de calles. Steerline dibuja su huella, las trazas de sus ruedas y su silueta al inicio y en cada clic." width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="Un cruce dibujado en 3D en Open CAD Studio: un bus articulado dobla a la izquierda desde una avenida con bandejón arbolado, y su huella queda en rojo sobre la calzada." width="100%">
 </p>
 
 ## Descripción general
@@ -31,21 +28,48 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 
 ## Características destacadas
 
-- **Más de 250 vehículos**: vehículos de diseño de normas publicadas (AASHTO, REDEVU, DG-2018, la Norma 3.1-IC española, el 道路構造令 japonés (Kozorei), el 도로구조규칙 coreano (Gujo Gyuchik), la JTG D20 china, el manual de proyecto geométrico de la SCT mexicana, el manual de travesías urbanas del DNIT brasileño, la guía de vehículos de diseño de Austroads, de Australia, las curvas de giro de la RTS 18 neozelandesa, la VGU sueca, la guía de intersecciones de Väylävirasto, de Finlandia, la WR-D-31-1 polaca, la N100 noruega, la 公路路線設計規範 de Taiwán (MOTC), las Vejregler danesas, el suplemento de Columbia Británica a la guía canadiense de la TAC (BC MoTI), el TPDM de Hong Kong y el RDM 1.3 de Kenia) y vehículos comerciales, buses, camiones y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
+- **Más de 250 vehículos**: vehículos de diseño de las normas de más de 20 países y regiones, y automóviles, buses, camiones, motocicletas y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
 - **Cada medida tiene su fuente**: cada valor dice de qué documento viene.
 - **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
 - **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.
 - **Modos de conducción**: libre, arco de radio fijo y recto, hacia adelante o en marcha atrás, además de plantillas de giro y giros en esquina.
-- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de una tabla que se elige en cada dibujo, basada en el Manual de Carreteras del MOP (Chile), en A Policy on Geometric Design of Highways and Streets de AASHTO, 2018 (EE. UU.), en la Norma 3.1-IC (España), en el DM 5 novembre 2001 (Italia), en los comentarios del 道路構造令 (Kozorei, Japón) y del 도로구조규칙 (Gujo Gyuchik, Corea), en la CJJ 37-2012 (China), en la NOM-004-SEDATU-2023 y en el Manual de Proyecto Geométrico de Carreteras de la SCT, 2018 (México), en el Manual de Carreteras: Diseño Geométrico DG-2018 del MTC (Perú), en el Manual de projeto geométrico de rodovias rurais del DNER, 1999 (Brasil), en el Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design, 2026 (Australia Occidental), en la Guide to Road Design Part 3: Geometric Design de Austroads, 2026 (Australia), en la VGU de Trafikverket, 2024 (Suecia), en Tien suuntauksen suunnittelu de Liikennevirasto, 2013 (Finlandia), en la directriz de calles WR-D-24-2, 2026 (Polonia), en Premisser for geometrisk utforming av veger (N-V120) de Statens vegvesen, 2022 (Noruega), en la 公路路線設計規範 del MOTC, 2026 (Taiwán), en las Vejregler de Vejdirektoratet, 2023 (Dinamarca), en el BC Supplement to TAC Geometric Design Guide, 2019 (Columbia Británica, Canadá), en el Road Design Manual RDM 1.3, 2025 (Kenia) o, derivada de sus radios mínimos, en el Sétra 2006 (Francia).
+- **Simulación y perfil de velocidad**: simule una trayectoria con una velocidad, un tiempo de tope a tope del volante, peralte y fricción lateral, y dibuje la velocidad de operación a lo largo de ella. La fricción lateral sale de la tabla de la norma que se elige en cada dibujo.
 - **Planta, vista lateral y 3D**: una ficha del vehículo con su planta, su vista lateral y sus cotas, y modelos 3D a lo largo de la trayectoria.
 - **Unidades por dibujo**: según el dibujo o elegidas para él entre las unidades que ofrece OCS (milímetros, centímetros, metros, kilómetros, pulgadas, pies, millas y yardas).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="El mismo giro en 3D: el modelo del bus recorre la calle y deja su huella sobre la calzada, y sobre la vereda en el lado interior de la esquina." width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="Una curva amplia de carretera con barrera metálica y muro de gaviones, dibujada en 3D: un camión con troncos y su remolque toman la curva, y su huella, en rojo, cabe en su pista." width="100%">
 </p>
+
+## Países y normas
+
+| País o región | Norma | Vehículos de diseño | Tabla de fricción lateral |
+|---|---|---:|---|
+| EE. UU. | AASHTO | 19 | AASHTO |
+| Canadá (Columbia Británica) | BC MoTI | 7 | BC MoTI 2019 |
+| México | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Chile | REDEVU | 8 | MOP |
+| Perú | DG-2018 | 9 | DG-2018 |
+| Paraguay | AASHTO | 15 | MOPC 2019 |
+| Brasil | DNIT | 9 | DNER 1999 |
+| España | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| Francia | — | — | Sétra 2006 |
+| Italia | — | — | DM 2001 |
+| Dinamarca | Vejregler | 13 | Vejregler 2023 |
+| Suecia | VGU | 18 | VGU 2024 |
+| Noruega | N100 | 6 | N-V120 |
+| Finlandia | Väylävirasto | 6 | LO 30/2013 |
+| Polonia | WR-D-31-1 | 9 | WR-D-24-2 |
+| China | JTG D20 | 3 | CJJ 37-2012 |
+| Hong Kong | TPDM | 11 | — |
+| Taiwán | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| Japón | 道路構造令 (Kozorei) | 4 | Kozorei |
+| Corea | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Australia Occidental) |
+| Nueva Zelanda | RTS 18 | 4 | — |
+| Kenia | RDM 1.3 | 9 | RDM 1.3 |
+
+Otros 87 vehículos llevan los datos de su fabricante: automóviles, furgones, buses, camiones, motocicletas, vehículos de emergencia y maquinaria.
 
 ## Cómo funciona
 
@@ -67,7 +91,9 @@ Steerline necesita **OCS 2026.52** (API de complementos 81) en Windows, Linux o 
 
 ## Idiomas
 
-Steerline habla el idioma elegido en OCS: español, inglés, francés, alemán, italiano, chino simplificado, japonés, coreano, portugués de Brasil, polaco o finlandés. Cualquier portugués, también el de Portugal, muestra el de Brasil; cualquier otro idioma, también el chino tradicional, muestra inglés. En chino, japonés y coreano, los textos que Steerline dibuja (la ficha del vehículo, el perfil de velocidad y los rótulos de las plantillas) van en inglés, porque las fuentes del dibujo pueden no tener sus caracteres; los nombres que da a sus propios vehículos se dibujan como los escribió. Un cambio de idioma llega a Steerline sin reiniciar OCS: desde OCS 2026.49 (PR #3852 de OCS), OCS reinicia sus complementos con el idioma nuevo. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
+Steerline viene en **once idiomas** y usa el elegido en OCS: español, inglés, francés, alemán, italiano, chino simplificado, japonés, coreano, portugués de Brasil, polaco o finlandés. Con cualquier portugués muestra el de Brasil, y con cualquier otro idioma, inglés.
+
+En chino, japonés y coreano, los textos que Steerline dibuja van en inglés, porque las fuentes del dibujo pueden no tener sus caracteres. La guía de uso está en español, [docs/guia.md](../guia.md), y en inglés, [docs/guide.md](../guide.md).
 
 ## Cómo aportar
 

@@ -42,12 +42,12 @@ use steerline_engine::Vehicle;
 /// las de Suecia, Finlandia y Polonia (`Standard::SeVgu2024`,
 /// `Standard::FiLo30` y `Standard::PlWrd24`), las de Noruega y Taiwán
 /// (`Standard::NoV120` y `Standard::TwMotc2026`) y las de Dinamarca, Columbia
-/// Británica y Kenia (`Standard::DkVejregler2023`, `Standard::CaBcMoti2019` y
-/// `Standard::KeRdm2025`), la lanza telescópica de los remolques madereros
-/// (`RearSteering::Reach`) y los ejes que giran con la articulación
-/// (`RearSteering::ByArticulation`), que el formato 21 no conoce. Un Steerline
-/// anterior rechaza un formato más nuevo en vez de dejar caer esos campos o de
-/// tomar el registro por dañado.
+/// Británica, Kenia y el Paraguay (`Standard::DkVejregler2023`,
+/// `Standard::CaBcMoti2019`, `Standard::KeRdm2025` y `Standard::PyMopc2019`),
+/// la lanza telescópica de los remolques madereros (`RearSteering::Reach`) y los
+/// ejes que giran con la articulación (`RearSteering::ByArticulation`), que el
+/// formato 21 no conoce. Un Steerline anterior rechaza un formato más nuevo en
+/// vez de dejar caer esos campos o de tomar el registro por dañado.
 pub const FORMAT_VERSION: u32 = 22;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -1381,12 +1381,12 @@ mod tests {
 
     /// Las dos tablas de Australia, la de Australia Occidental y la de
     /// Austroads, las de Suecia, Finlandia y Polonia, las de Noruega y Taiwán,
-    /// y las de Dinamarca, Columbia Británica y Kenia llegaron con el formato
-    /// 22: un registro que guarda una, en la simulación o en el perfil, dice
+    /// y las de Dinamarca, Columbia Británica, Kenia y el Paraguay llegaron con
+    /// el formato 22: un registro que guarda una, en la simulación o en el perfil, dice
     /// 22 o más, que un Steerline del formato 21 rechaza como más nuevo, en
     /// vez de tomar por dañada la norma que no conoce.
     #[test]
-    fn the_tables_from_australia_to_kenya_are_written_as_format_22() {
+    fn the_tables_from_australia_to_paraguay_are_written_as_format_22() {
         use steerline_engine::side_friction::Standard;
         const _: () = assert!(FORMAT_VERSION >= 22);
         for (standard, id) in [
@@ -1400,6 +1400,7 @@ mod tests {
             (Standard::DkVejregler2023, "vejregler-2023"),
             (Standard::CaBcMoti2019, "bc-moti-2019"),
             (Standard::KeRdm2025, "rdm-1.3-2025"),
+            (Standard::PyMopc2019, "mopc-2019"),
         ] {
             let mut t = trajectory("T-35", 2);
             t.simulation = Some(FreeSteer {

@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="12 m の路線バスが、街路の平面図上の T 字路で左折します。Steerline は、その通過範囲、車輪の軌跡、そして出発時とクリックごとの車両の輪郭を描きます。" width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="Open CAD Studio で 3D で描いた交差点: 連節バスが、植栽のある中央分離帯を持つ大通りから左折し、その通過範囲が車道に赤で示されます。" width="100%">
 </p>
 
 ## 概要
@@ -31,21 +28,48 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 
 ## 主な特長
 
-- **250 台を超える車両**: 公表された基準の設計車両 (AASHTO、REDEVU、DG-2018、スペインの Norma 3.1-IC、日本の道路構造令 (Kozorei)、韓国の도로구조규칙 (Gujo Gyuchik)、中国の JTG D20、メキシコ SCT の道路幾何設計マニュアル、ブラジル DNIT の都市部通過道路設計マニュアル、オーストラリア Austroads の設計車両ガイド、ニュージーランドの RTS 18 の走行軌跡図、スウェーデンの VGU、フィンランド Väylävirasto の平面交差点ガイド、ポーランドの WR-D-31-1、ノルウェーの N100、台湾の公路路線設計規範 (MOTC)、デンマークの Vejregler、カナダのブリティッシュコロンビア州による TAC 指針の補足 (BC MoTI)、香港の TPDM、ケニアの RDM 1.3) と、メーカーのデータによる市販車、バス、トラック、作業機械。独自の**カスタム車両**も作れます。
+- **250 台を超える車両**: 20 を超える国と地域の基準の設計車両と、メーカーのデータによる乗用車、バス、トラック、二輪車、作業機械。独自の**カスタム車両**も作れます。
 - **すべての寸法に出典**: 各値に、その出典となる文書を明記しています。
 - **トレーラと連結車両**: セミトレーラ連結車、ダブル連結車、連節バスに対応し、屈折角の限界を超える姿勢は赤で描きます。
 - **後輪かじ取と車体屈折**: 逆位相の後輪かじ取、後輪だけのかじ取 (フォークリフト、リーチスタッカ)、車体屈折式のローダとダンプ、前輪をかじ取りしフレームを屈折させるモーターグレーダ、そしてスキッドステア。
 - **走行モード**: フリー、半径一定の円弧、直進を、前進でも後退でも使えます。標準の旋回テンプレートとコーナー旋回もあります。
-- **シミュレーションと速度プロファイル**: 速度、ステアリングのロックトゥロック時間、片勾配、横すべり摩擦係数を与えて軌跡をシミュレーションし、その軌跡に沿った走行速度を描きます。横すべり摩擦係数は図面ごとに選ぶ表から取ります。その表は、MOP の Manual de Carreteras (チリ)、AASHTO の A Policy on Geometric Design of Highways and Streets、2018 年 (米国)、Norma 3.1-IC (スペイン)、DM 5 novembre 2001 (イタリア)、日本の道路構造令 (Kozorei) と韓国の도로구조규칙 (Gujo Gyuchik) の解説、CJJ 37-2012 (中国)、NOM-004-SEDATU-2023 と SCT の Manual de Proyecto Geométrico de Carreteras、2018 年 (メキシコ)、MTC の Manual de Carreteras: Diseño Geométrico DG-2018 (ペルー)、DNER の Manual de projeto geométrico de rodovias rurais、1999 年 (ブラジル)、Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design、2026 年 (西オーストラリア州)、Austroads の Guide to Road Design Part 3: Geometric Design、2026 年 (オーストラリア)、Trafikverket の VGU、2024 年 (スウェーデン)、Liikennevirasto の Tien suuntauksen suunnittelu、2013 年 (フィンランド)、街路の指針 WR-D-24-2、2026 年 (ポーランド)、Statens vegvesen の Premisser for geometrisk utforming av veger (N-V120)、2022 年 (ノルウェー)、MOTC の公路路線設計規範、2026 年 (台湾)、Vejdirektoratet の Vejregler、2023 年 (デンマーク)、BC Supplement to TAC Geometric Design Guide、2019 年 (カナダ、ブリティッシュコロンビア州)、Road Design Manual RDM 1.3、2025 年 (ケニア)、またはその最小曲線半径から導いた Sétra 2006 (フランス) にもとづきます。
+- **シミュレーションと速度プロファイル**: 速度、ステアリングのロックトゥロック時間、片勾配、横すべり摩擦係数を与えて軌跡をシミュレーションし、その軌跡に沿った走行速度を描きます。横すべり摩擦係数は、図面に選んだ基準の表から取ります。
 - **平面図、側面図、3D**: 平面図、側面図、寸法を載せた車両の諸元表と、軌跡に沿って配置する 3D モデル。
 - **図面ごとの単位**: 図面の単位を使うか、OCS が提供する単位 (ミリメートル、センチメートル、メートル、キロメートル、インチ、フィート、マイル、ヤード) から図面ごとに選べます。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="同じ旋回の 3D 表示: バスのモデルが街路を走り、路面と、コーナー内側の縁石の上に通過範囲の帯を残します。" width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="金属製の防護柵とかご工の擁壁がある道路の大きなカーブを 3D で描いた図: 丸太を運ぶトラックとトレーラがカーブを曲がり、赤い通過範囲は自分の車線に収まります。" width="100%">
 </p>
+
+## 国・地域と基準
+
+| 国・地域 | 基準 | 設計車両 | 横すべり摩擦係数の表 |
+|---|---|---:|---|
+| 米国 | AASHTO | 19 | AASHTO |
+| カナダ (ブリティッシュコロンビア州) | BC MoTI | 7 | BC MoTI 2019 |
+| メキシコ | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| チリ | REDEVU | 8 | MOP |
+| ペルー | DG-2018 | 9 | DG-2018 |
+| パラグアイ | AASHTO | 15 | MOPC 2019 |
+| ブラジル | DNIT | 9 | DNER 1999 |
+| スペイン | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| フランス | — | — | Sétra 2006 |
+| イタリア | — | — | DM 2001 |
+| デンマーク | Vejregler | 13 | Vejregler 2023 |
+| スウェーデン | VGU | 18 | VGU 2024 |
+| ノルウェー | N100 | 6 | N-V120 |
+| フィンランド | Väylävirasto | 6 | LO 30/2013 |
+| ポーランド | WR-D-31-1 | 9 | WR-D-24-2 |
+| 中国 | JTG D20 | 3 | CJJ 37-2012 |
+| 香港 | TPDM | 11 | — |
+| 台湾 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| 日本 | 道路構造令 (Kozorei) | 4 | Kozorei |
+| 韓国 | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| オーストラリア | Austroads | 12 | Austroads 2026, MRWA 2026 (西オーストラリア州) |
+| ニュージーランド | RTS 18 | 4 | — |
+| ケニア | RDM 1.3 | 9 | RDM 1.3 |
+
+このほかに、メーカーのデータによる車両が 87 台あります。乗用車、バン、バス、トラック、二輪車、緊急車両、作業機械です。
 
 ## 使い方
 
@@ -67,7 +91,9 @@ Steerline には、Windows、Linux、macOS (x86_64 または ARM) 上の **OCS 2
 
 ## 言語
 
-Steerline は OCS で選んだ言語で表示されます。スペイン語、英語、フランス語、ドイツ語、イタリア語、簡体字中国語、日本語、韓国語、ブラジル・ポルトガル語、ポーランド語、フィンランド語です。ポルトガル語は、ヨーロッパのポルトガル語も含め、ブラジル・ポルトガル語で表示されます。そのほかの言語では、繁体字中国語も含め、英語で表示されます。中国語、日本語、韓国語では、Steerline が図面に描く文字 (車両の諸元表、速度プロファイル、テンプレートの注記) は英語になります。図面のフォントに、これらの言語の文字がない場合があるためです。ただし、ご自身の車両に付けた名前は、入力したとおりに描かれます。言語の変更は、OCS を再起動しなくても Steerline に反映されます。OCS 2026.49 (OCS PR #3852) から、OCS が新しい言語でプラグインを再起動するためです。ユーザーガイドには英語版 [docs/guide.md](../guide.md) とスペイン語版 [docs/guia.md](../guia.md) があります。
+Steerline は **11 の言語**に対応し、OCS で選んだ言語で表示されます。スペイン語、英語、フランス語、ドイツ語、イタリア語、簡体字中国語、日本語、韓国語、ブラジル・ポルトガル語、ポーランド語、フィンランド語です。ポルトガル語はすべてブラジル・ポルトガル語で、そのほかの言語では英語で表示されます。
+
+中国語、日本語、韓国語では、Steerline が図面に描く文字は英語になります。図面のフォントに、これらの言語の文字がない場合があるためです。ユーザーガイドには英語版 [docs/guide.md](../guide.md) とスペイン語版 [docs/guia.md](../guia.md) があります。
 
 ## 貢献
 

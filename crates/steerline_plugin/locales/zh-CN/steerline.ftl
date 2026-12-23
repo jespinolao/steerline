@@ -196,6 +196,7 @@ standard =
     .dk-vejregler-2023 = Vejregler 2023 (丹麦)
     .ca-bc-moti-2019 = BC MoTI 2019 (加拿大)
     .ke-rdm-2025 = RDM 1.3 (肯尼亚)
+    .py-mopc-2019 = MOPC 2019 (巴拉圭)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -219,6 +220,7 @@ standard =
     .dk-vejregler-2023-short = Vejregler 2023
     .ca-bc-moti-2019-short = BC MoTI 2019
     .ke-rdm-2025-short = RDM 1.3
+    .py-mopc-2019-short = MOPC 2019
     .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
 ## STLN LIBRARY：车辆库对话框

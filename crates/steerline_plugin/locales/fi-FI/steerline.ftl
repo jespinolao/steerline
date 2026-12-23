@@ -205,6 +205,7 @@ standard =
     .dk-vejregler-2023 = Vejregler 2023 (Tanska)
     .ca-bc-moti-2019 = BC MoTI 2019 (Kanada)
     .ke-rdm-2025 = RDM 1.3 (Kenia)
+    .py-mopc-2019 = MOPC 2019 (Paraguay)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -228,6 +229,7 @@ standard =
     .dk-vejregler-2023-short = Vejregler 2023
     .ca-bc-moti-2019-short = BC MoTI 2019
     .ke-rdm-2025-short = RDM 1.3
+    .py-mopc-2019-short = MOPC 2019
     .newer = Piirustuksen sivukitkataulukko on tallennettu uudemmalla Steerlinella.
 
 ## STLN LIBRARY: ajoneuvokirjaston valintaikkuna

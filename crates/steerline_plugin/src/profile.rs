@@ -1313,6 +1313,7 @@ mod tests {
                 "Fricción: según la tabla BC MoTI 2019",
             ),
             (Standard::KeRdm2025, "Fricción: según la tabla RDM 1.3"),
+            (Standard::PyMopc2019, "Fricción: según la tabla MOPC 2019"),
         ] {
             let settings = SpeedSettings {
                 standard,

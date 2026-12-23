@@ -148,7 +148,7 @@ pub fn write_default(path: &Path, standard: Standard) -> std::io::Result<()> {
 /// Occidental)», «Austroads 2026 (Australia)», «VGU 2024 (Suecia)»,
 /// «LO 30/2013 (Finlandia)», «WR-D-24-2 (Polonia)», «N-V120 (Noruega)»,
 /// «MOTC 2026 (Taiwán)», «Vejregler 2023 (Dinamarca)», «BC MoTI 2019
-/// (Canadá)» o «RDM 1.3 (Kenia)».
+/// (Canadá)», «RDM 1.3 (Kenia)» o «MOPC 2019 (Paraguay)».
 pub fn option_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop"),
@@ -174,6 +174,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::DkVejregler2023 => tr!("standard", "dk-vejregler-2023"),
         Standard::CaBcMoti2019 => tr!("standard", "ca-bc-moti-2019"),
         Standard::KeRdm2025 => tr!("standard", "ke-rdm-2025"),
+        Standard::PyMopc2019 => tr!("standard", "py-mopc-2019"),
     }
 }
 
@@ -182,7 +183,7 @@ pub fn option_name(standard: Standard) -> String {
 /// «DM 2001 urbane», «Kozorei», «Gujo Gyuchik», «CJJ 37-2012»,
 /// «NOM-004-SEDATU-2023», «SCT 2018», «DG-2018», «DNER 1999», «MRWA 2026»,
 /// «Austroads 2026», «VGU 2024», «LO 30/2013», «WR-D-24-2», «N-V120»,
-/// «MOTC 2026», «Vejregler 2023», «BC MoTI 2019» o «RDM 1.3».
+/// «MOTC 2026», «Vejregler 2023», «BC MoTI 2019», «RDM 1.3» o «MOPC 2019».
 pub fn short_name(standard: Standard) -> String {
     match standard {
         Standard::Mop => tr!("standard", "mop-short"),
@@ -208,6 +209,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::DkVejregler2023 => tr!("standard", "dk-vejregler-2023-short"),
         Standard::CaBcMoti2019 => tr!("standard", "ca-bc-moti-2019-short"),
         Standard::KeRdm2025 => tr!("standard", "ke-rdm-2025-short"),
+        Standard::PyMopc2019 => tr!("standard", "py-mopc-2019-short"),
     }
 }
 
@@ -372,7 +374,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 23]| {
+        let named = |options: [&str; 24]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -397,8 +399,9 @@ mod tests {
                 "Vejregler 2023",
                 "BC MoTI 2019",
                 "RDM 1.3",
+                "MOPC 2019",
             ];
-            std::array::from_fn::<_, 23, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 24, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -426,6 +429,7 @@ mod tests {
                 "Vejregler 2023 (Dinamarca)",
                 "BC MoTI 2019 (Canadá)",
                 "RDM 1.3 (Kenia)",
+                "MOPC 2019 (Paraguay)",
             ])
         );
         assert_eq!(
@@ -454,6 +458,7 @@ mod tests {
                 "Vejregler 2023 (Denmark)",
                 "BC MoTI 2019 (Canada)",
                 "RDM 1.3 (Kenya)",
+                "MOPC 2019 (Paraguay)",
             ])
         );
         assert_eq!(
@@ -482,6 +487,7 @@ mod tests {
                 "Vejregler 2023 (Danemark)",
                 "BC MoTI 2019 (Canada)",
                 "RDM 1.3 (Kenya)",
+                "MOPC 2019 (Paraguay)",
             ])
         );
         assert_eq!(
@@ -510,6 +516,7 @@ mod tests {
                 "Vejregler 2023 (Dänemark)",
                 "BC MoTI 2019 (Kanada)",
                 "RDM 1.3 (Kenia)",
+                "MOPC 2019 (Paraguay)",
             ])
         );
         assert_eq!(
@@ -538,6 +545,7 @@ mod tests {
                 "Vejregler 2023 (Danimarca)",
                 "BC MoTI 2019 (Canada)",
                 "RDM 1.3 (Kenya)",
+                "MOPC 2019 (Paraguay)",
             ])
         );
         assert_eq!(
@@ -566,6 +574,7 @@ mod tests {
                 "Vejregler 2023 (丹麦)",
                 "BC MoTI 2019 (加拿大)",
                 "RDM 1.3 (肯尼亚)",
+                "MOPC 2019 (巴拉圭)",
             ])
         );
         assert_eq!(
@@ -594,6 +603,7 @@ mod tests {
                 "Vejregler 2023 (デンマーク)",
                 "BC MoTI 2019 (カナダ)",
                 "RDM 1.3 (ケニア)",
+                "MOPC 2019 (パラグアイ)",
             ])
         );
         assert_eq!(
@@ -622,6 +632,7 @@ mod tests {
                 "Vejregler 2023 (덴마크)",
                 "BC MoTI 2019 (캐나다)",
                 "RDM 1.3 (케냐)",
+                "MOPC 2019 (파라과이)",
             ])
         );
         assert_eq!(
@@ -650,6 +661,7 @@ mod tests {
                 "Vejregler 2023 (Dinamarca)",
                 "BC MoTI 2019 (Canadá)",
                 "RDM 1.3 (Quênia)",
+                "MOPC 2019 (Paraguai)",
             ])
         );
         assert_eq!(
@@ -678,6 +690,7 @@ mod tests {
                 "Vejregler 2023 (Dania)",
                 "BC MoTI 2019 (Kanada)",
                 "RDM 1.3 (Kenia)",
+                "MOPC 2019 (Paragwaj)",
             ])
         );
         assert_eq!(
@@ -706,6 +719,7 @@ mod tests {
                 "Vejregler 2023 (Tanska)",
                 "BC MoTI 2019 (Kanada)",
                 "RDM 1.3 (Kenia)",
+                "MOPC 2019 (Paraguay)",
             ])
         );
     }

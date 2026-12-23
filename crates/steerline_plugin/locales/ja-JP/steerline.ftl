@@ -197,6 +197,7 @@ standard =
     .dk-vejregler-2023 = Vejregler 2023 (デンマーク)
     .ca-bc-moti-2019 = BC MoTI 2019 (カナダ)
     .ke-rdm-2025 = RDM 1.3 (ケニア)
+    .py-mopc-2019 = MOPC 2019 (パラグアイ)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -220,6 +221,7 @@ standard =
     .dk-vejregler-2023-short = Vejregler 2023
     .ca-bc-moti-2019-short = BC MoTI 2019
     .ke-rdm-2025-short = RDM 1.3
+    .py-mopc-2019-short = MOPC 2019
     .newer = 図面の横すべり摩擦係数の表はより新しい Steerline で保存されています。
 
 ## STLN LIBRARY: 車両ライブラリのダイアログ

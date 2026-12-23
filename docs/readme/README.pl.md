@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-2d.png">
-    <img src="img/barrido-2d.gif" alt="Autobus miejski o długości 12 m skręca w lewo na skrzyżowaniu trójwlotowym na planie ulic. Steerline rysuje jego korytarz ruchu, ślady kół oraz obrys na początku i przy każdym kliknięciu." width="100%">
-  </picture>
+  <img src="img/calle-3d.png" alt="Skrzyżowanie narysowane w 3D w Open CAD Studio: autobus przegubowy skręca w lewo z alei z zadrzewionym pasem dzielącym, a jego korytarz ruchu jest zaznaczony na jezdni na czerwono." width="100%">
 </p>
 
 ## Opis
@@ -31,21 +28,48 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 
 ## Najważniejsze funkcje
 
-- **Ponad 250 pojazdów**: pojazdy miarodajne z opublikowanych norm i wytycznych (AASHTO, REDEVU, DG-2018, hiszpańska Norma 3.1-IC, japońskie 道路構造令 (Kozorei), koreańskie 도로구조규칙 (Gujo Gyuchik), chińska JTG D20, podręcznik projektowania geometrycznego dróg meksykańskiej SCT, podręcznik brazylijskiego DNIT dotyczący przejść dróg przez miejscowości, przewodnik po pojazdach miarodajnych australijskiej organizacji Austroads, nowozelandzkie szablony skrętu RTS 18, szwedzkie VGU, wytyczne projektowania skrzyżowań fińskiej Väylävirasto, polskie WR-D-31-1, norweska N100, tajwańska 公路路線設計規範 (MOTC), duńskie Vejregler, suplement Kolumbii Brytyjskiej do kanadyjskiego przewodnika TAC (BC MoTI), hongkoński TPDM i kenijski RDM 1.3) oraz pojazdy seryjne, autobusy, samochody ciężarowe i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
+- **Ponad 250 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 20 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
 - **Każdy wymiar ma swoje źródło**: przy każdej wartości podano dokument, z którego pochodzi.
 - **Przyczepy, naczepy i pojazdy przegubowe**: ciągniki siodłowe z jedną lub dwiema naczepami i autobusy przegubowe; położenia, w których kąt w przegubie przekracza wartość maksymalną, są rysowane na czerwono.
 - **Skręt osi tylnej i przegub ramy**: koła tylne skręcające przeciwnie do przednich, skręt samą osią tylną (wózki widłowe, reach stackery), ładowarki i wozidła z przegubem środkowym, równiarki z kierowanymi kołami przednimi i przegubem ramy oraz sterowanie burtowe.
 - **Tryby jazdy**: swobodny, łuk o stałym promieniu i na wprost, w jeździe do przodu i podczas cofania, a także szablony skrętu i skręty na skrzyżowaniach.
-- **Symulacja i profil prędkości**: symulacja jazdy po trajektorii z podaną prędkością, czasem obrotu kierownicy od oporu do oporu, pochyleniem poprzecznym i tarciem poprzecznym oraz wykres prędkości przejazdu wzdłuż trajektorii. Tarcie poprzeczne pochodzi z tabeli wybieranej dla każdego rysunku; tabele opracowano według: Manual de Carreteras MOP (Chile), A Policy on Geometric Design of Highways and Streets AASHTO, 2018 (USA), Norma 3.1-IC (Hiszpania), DM 5 novembre 2001 (Włochy), komentarzy do 道路構造令 (Kozorei, Japonia) i 도로구조규칙 (Gujo Gyuchik, Korea), CJJ 37-2012 (Chiny), NOM-004-SEDATU-2023 i Manual de Proyecto Geométrico de Carreteras SCT, 2018 (Meksyk), Manual de Carreteras: Diseño Geométrico DG-2018 MTC (Peru), Manual de projeto geométrico de rodovias rurais DNER, 1999 (Brazylia), Main Roads Supplement to the Austroads Guide to Road Design – Part 3: Geometric Design, 2026 (Australia Zachodnia), Guide to Road Design Part 3: Geometric Design Austroads, 2026 (Australia), VGU Trafikverket, 2024 (Szwecja), Tien suuntauksen suunnittelu Liikennevirasto, 2013 (Finlandia), wytycznych projektowania ulic WR-D-24-2, 2026 (Polska), Premisser for geometrisk utforming av veger (N-V120) Statens vegvesen, 2022 (Norwegia), 公路路線設計規範 MOTC, 2026 (Tajwan), Vejregler Vejdirektoratet, 2023 (Dania), BC Supplement to TAC Geometric Design Guide, 2019 (Kolumbia Brytyjska, Kanada), Road Design Manual RDM 1.3, 2025 (Kenia) oraz Sétra 2006 (Francja), dla której tarcie wyprowadzono z promieni minimalnych.
+- **Symulacja i profil prędkości**: symulacja jazdy po trajektorii z podaną prędkością, czasem obrotu kierownicy od oporu do oporu, pochyleniem poprzecznym i tarciem poprzecznym oraz wykres prędkości przejazdu wzdłuż trajektorii. Tarcie poprzeczne pochodzi z tabeli normy wybranej dla rysunku.
 - **Widok z góry, widok z boku i 3D**: tabela z danymi pojazdu, jego widokami z góry i z boku oraz wymiarami, a także modele 3D ustawione wzdłuż trajektorii.
 - **Jednostki dla każdego rysunku**: przejęte z rysunku lub wybrane dla niego spośród jednostek dostępnych w OCS (milimetry, centymetry, metry, kilometry, cale, stopy, mile i jardy).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="img/barrido-3d.png">
-    <img src="img/barrido-3d.gif" alt="Ten sam skręt w 3D: model autobusu przejeżdża ulicą i zostawia na jezdni swój korytarz ruchu, który po wewnętrznej stronie skrętu wchodzi za krawężnik, na chodnik." width="100%">
-  </picture>
+  <img src="img/curva-3d.png" alt="Szeroki łuk drogi z barierą metalową i murem gabionowym, narysowany w 3D: samochód ciężarowy z kłodami i przyczepą pokonuje łuk, a jego korytarz ruchu, zaznaczony na czerwono, mieści się na jego pasie." width="100%">
 </p>
+
+## Kraje i normy
+
+| Kraj lub region | Norma | Pojazdy miarodajne | Tabela tarcia poprzecznego |
+|---|---|---:|---|
+| USA | AASHTO | 19 | AASHTO |
+| Kanada (Kolumbia Brytyjska) | BC MoTI | 7 | BC MoTI 2019 |
+| Meksyk | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Chile | REDEVU | 8 | MOP |
+| Peru | DG-2018 | 9 | DG-2018 |
+| Paragwaj | AASHTO | 15 | MOPC 2019 |
+| Brazylia | DNIT | 9 | DNER 1999 |
+| Hiszpania | Norma 3.1-IC | 7 | Norma 3.1-IC |
+| Francja | — | — | Sétra 2006 |
+| Włochy | — | — | DM 2001 |
+| Dania | Vejregler | 13 | Vejregler 2023 |
+| Szwecja | VGU | 18 | VGU 2024 |
+| Norwegia | N100 | 6 | N-V120 |
+| Finlandia | Väylävirasto | 6 | LO 30/2013 |
+| Polska | WR-D-31-1 | 9 | WR-D-24-2 |
+| Chiny | JTG D20 | 3 | CJJ 37-2012 |
+| Hongkong | TPDM | 11 | — |
+| Tajwan | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
+| Japonia | 道路構造令 (Kozorei) | 4 | Kozorei |
+| Korea | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Australia Zachodnia) |
+| Nowa Zelandia | RTS 18 | 4 | — |
+| Kenia | RDM 1.3 | 9 | RDM 1.3 |
+
+Kolejnych 87 pojazdów ma dane producentów: samochody osobowe, furgony, autobusy, samochody ciężarowe, motocykle, pojazdy ratownicze i maszyny.
 
 ## Jak to działa
 
@@ -67,7 +91,9 @@ Steerline wymaga **OCS 2026.52** (API wtyczek 81) w systemie Windows, Linux lub 
 
 ## Języki
 
-Steerline działa w języku wybranym w OCS: hiszpańskim, angielskim, francuskim, niemieckim, włoskim, chińskim uproszczonym, japońskim, koreańskim, portugalskim brazylijskim, polskim lub fińskim. Przy dowolnej odmianie portugalskiego, także europejskiej, wyświetla portugalski brazylijski; przy każdym innym języku, także chińskim tradycyjnym, wyświetla angielski. W języku chińskim, japońskim i koreańskim teksty rysowane przez Steerline (dane pojazdu, profil prędkości i opisy szablonów) są po angielsku, ponieważ czcionki rysunkowe mogą nie mieć ich znaków; nazwy nadane pojazdom własnym są rysowane tak, jak je zapisano. Zmiana języka działa także w Steerline bez ponownego uruchamiania OCS: od wersji OCS 2026.49 (PR #3852 w OCS) OCS uruchamia swoje wtyczki ponownie w nowym języku. Podręcznik użytkownika jest po angielsku, [docs/guide.md](../guide.md), i po hiszpańsku, [docs/guia.md](../guia.md).
+Steerline ma **jedenaście wersji językowych** i używa języka wybranego w OCS: hiszpańskiego, angielskiego, francuskiego, niemieckiego, włoskiego, chińskiego uproszczonego, japońskiego, koreańskiego, portugalskiego brazylijskiego, polskiego lub fińskiego. Przy każdej odmianie portugalskiego wyświetla brazylijską, a przy każdym innym języku angielski.
+
+W języku chińskim, japońskim i koreańskim teksty rysowane przez Steerline są po angielsku, ponieważ czcionki rysunkowe mogą nie mieć ich znaków. Podręcznik użytkownika jest po angielsku, [docs/guide.md](../guide.md), i po hiszpańsku, [docs/guia.md](../guia.md).
 
 ## Współpraca
 
