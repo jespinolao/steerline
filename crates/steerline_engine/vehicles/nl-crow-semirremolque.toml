@@ -1,0 +1,80 @@
+# Tracto con semirremolque 16,50 m (CROW): el «Trekker Oplegger» de los
+# vehículos de referencia neerlandeses, un tracto de tres ejes con un
+# semirremolque de tres. Medidas provisionales, del pedido n.º 28, sin cotejar
+# con la norma.
+id = "nl-crow-semirremolque"
+name = "Tracto con semirremolque 16,50 m (CROW)"
+class = "Trekker Oplegger"
+# 22,6°, redondeado hacia abajo.
+max_steer = 0.394444410950
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "semirremolque"
+
+[[units]]
+length = 7.250
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el semirremolque de cortinas Krone Profi Liner, 4,000 m, el mismo del de las directrices polacas en la biblioteca. En el tracto se aplica también el alto del conjunto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.550
+rear_overhang = 1.300
+corner_chamfer = 0.0
+hitch_from_rear_axle = -1.050
+
+[units.steer_axle]
+position = 1.550
+track = 2.130
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.950
+track = 2.130
+tyre_width = 0.30
+
+[[units]]
+length = 13.600
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el semirremolque de cortinas Krone Profi Liner, 4,000 m, el mismo del de las directrices polacas en la biblioteca" }
+front_overhang = 2.000
+rear_overhang = 4.570
+corner_chamfer = 0.0
+towed_from_hitch = 7.030
+
+[units.rear_axle]
+position = 9.030
+track = 2.130
+tyre_width = 0.30
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Trekker Oplegger» (tractor + semitrailer), «CROW 2012 (NL)»: «overall length» 16,50 m; «Tractor: pin-ahead, width 2,60», «kingpin offset 2,30/1,05», «spacing 1,55/4,40», «2 rear axles»; «Semitrailer», «width 2,60, 3 rear axles», «kingpin-to-axles 2,00/7,03, semitrailer length 13,60»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las distancias a cada grupo de ejes se leen a su centro, donde va el eje equivalente. El pivote va 1,05 m delante del centro de los ejes traseros del tracto («pin-ahead»), a 1,55 + 4,40 − 1,05 = 4,90 m del frente, y el semirremolque empieza 2,00 m delante de él. Así cierra el largo total: 4,90 − 2,00 + 13,60 = 16,50 m. Los 2,30 m se leen como el largo de la cabina, que deja 0,60 m hasta el frente del semirremolque. Voladizo trasero del semirremolque = 13,60 − 2,00 − 7,03 = 4,57 m. El pedido no da el final del tracto: se supone 1,30 m detrás del centro de sus dos ejes, 0,65 m detrás del último, y su largo, 1,55 + 4,40 + 1,30 = 7,25 m; en recto queda bajo el semirremolque. Los ejes se dibujan a 1,30 m en el tracto y a 1,31 m en el semirremolque, distancias que el pedido tampoco da"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Trekker Oplegger» (tractor + semitrailer), «CROW 2012 (NL)»: «1 front axle track 2,43, 2 rear axles track 2,43» en el tracto y «track 2,43» en el semirremolque"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,43 − 0,30 = 2,130 m en todos los ejes"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Trekker Oplegger» (tractor + semitrailer), «CROW 2012 (NL)»: «Steering lock (°)» 22,6"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,58 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,28 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Trekker Oplegger» (tractor + semitrailer), «CROW 2012 (NL)»: «articulating angle 70°»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "El pedido da 70° de articulación máxima, redondeados hacia abajo. Su otro ángulo («pitch 20°») es el de cabeceo, que la planta no usa"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Trekker Oplegger» (tractor + semitrailer), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

@@ -1,0 +1,63 @@
+# Ambulancia 6,95 m (CROW): la «Ambulance» de los vehículos de referencia
+# neerlandeses. Medidas provisionales, del pedido n.º 28, sin cotejar con la
+# norma, salvo el ancho: los 2,24 m que CROW imprime, y no los 1,80 m del
+# pedido, menos que los de cualquier ambulancia de hoy.
+id = "nl-crow-ambulancia"
+name = "Ambulancia 6,95 m (CROW)"
+class = "Ambulance"
+# 42,9°, redondeado hacia abajo.
+max_steer = 0.748746249105
+silueta = "camion"
+
+[[units]]
+length = 6.950
+width = 2.240
+height = { metres = 2.960, basis = "reference", document = "Mercedes-Benz Argentina · Sprinter Furgón, ficha técnica", locator = "p. 2, Dimensiones exteriores, Sprinter 414 CDI con techo elevado y distancia entre ejes de 4325 mm, 4,1 t: «Alto Max» 2806 – 2808 mm (3,5 t y 5 t: 2803 – 2807 mm; techo normal 2418 – 2518 mm)", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma la ambulancia sobre Sprinter de la biblioteca, 2,960 m con su barra de balizas, mayor que los 2,95 m que CROW imprime" }
+front_overhang = 1.100
+rear_overhang = 2.380
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.100
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.570
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Ambulance», «CROW 2012 (NL)»: «Length (m)» 6,95, «Width (m)» 1,80, «Front axles» 1, «Rear axles» 1, «Axle spacing (m)» 1,10 / 3,47 / 0,00"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las tres cifras de «Axle spacing» son, según el pedido, el voladizo delantero, la batalla y el voladizo trasero, que deja en cero: es largo − voladizo delantero − batalla = 6,95 − 1,10 − 3,47 = 2,38 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Ambulance», «CROW 2012 (NL)»: «Track (m)» 1,80"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Ambulance», «CROW 2012 (NL)»: «Steering lock (°)» 42,9"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 5,79 m del centro de giro, y la esquina delantera exterior de la carrocería, a 6,67 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Ambulance», «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"
+
+[[sources]]
+document = "CROW (Países Bajos) · Karakteristieken van voertuigen en mensen (publicación 279), página abierta en línea (consultada el 23-12-2026)"
+locator = "tabla 10.1, «Ambulance»: «breedte (m)» 2,24, con «lengte (m)» 6,27, «hoogte (m)» 2,95 y «wielbasis (m)» 3,47; «De vermelde voertuigbreedte is een schatting»"
+variant = "Standard"
+fields = ["width"]
+derived = "CROW da otro tamaño a la ambulancia que el pedido, con la misma batalla. De cada medida se toma la mayor (lado seguro): el largo del pedido, 6,95 m, y el ancho de CROW, 2,24 m, que CROW presenta como una estimación"

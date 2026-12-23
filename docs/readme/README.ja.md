@@ -55,6 +55,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | スペイン | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | フランス | — | — | Sétra 2006 |
 | イタリア | — | — | DM 2001 |
+| オランダ | CROW ¹ | 17 | — |
 | デンマーク | Vejregler | 13 | Vejregler 2023 |
 | スウェーデン | VGU | 18 | VGU 2024 |
 | ノルウェー | N100 | 6 | N-V120 |
@@ -68,6 +69,8 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | オーストラリア | Austroads | 12 | Austroads 2026, MRWA 2026 (西オーストラリア州) |
 | ニュージーランド | RTS 18 | 4 | — |
 | ケニア | RDM 1.3 | 9 | RDM 1.3 |
+
+¹ 寸法は、利用者から寄せられた要望に記載された値です。CROW の数値と照合済みなのは、いまのところ乗用車とトラックだけです。
 
 このほかに、メーカーのデータによる車両が 87 台あります。乗用車、バン、バス、トラック、二輪車、緊急車両、作業機械です。
 

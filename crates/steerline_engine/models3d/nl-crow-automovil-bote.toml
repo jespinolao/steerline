@@ -1,0 +1,436 @@
+# Automóvil con remolque de bote 12,88 m (CROW): ficha de forma del modelo
+# 3D. Vehículo de diseño de los Países Bajos: el automóvil es el de CROW solo
+# (su ficha), a las medidas de su archivo; el bote es una lancha de 6,80 m de
+# largo y 2,40 m de manga, de casco en V con su proa aguzada (la de su planta),
+# con su bañera abierta, sus asientos, su parabrisas y su motor fuera de
+# borda, sobre un remolque galvanizado de un eje. La manga llega a u = 0,941:
+# los 2,55 m de la unidad son los de sus ruedas, que asoman apenas del casco
+# con sus guardabarros. La bañera, el parabrisas y el motor van donde los
+# dibuja la planta. x en fracciones del largo de cada unidad desde su frente,
+# z de la altura y u del semiancho; radios y retiros en metros. Forma
+# ilustrativa dentro de la envolvente de cálculo.
+base = "nl-crow-automovil"
+vehicles = ["nl-crow-automovil-bote"]
+style = "suv"
+doors = 4
+
+[heavy.colors]
+cargo = [238, 238, 234]
+cargo_note = "casco del bote blanco, con una franja del color del automóvil (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# El casco, en tres partes una sobre otra con los mismos perfiles, para que
+# su franja rodee la proa y el espejo sin cortes: en la borda sigue la planta
+# del bote; bajo ella el fondo se angosta en V hasta la quilla, con un canto
+# vivo en el pantoque, la proa se recoge hacia atrás y el espejo se inclina.
+[[heavy.shells]]
+unit = 1
+name = "casco"
+color = "cargo"
+outline = 0
+z = [0.25, 0.585]
+front = [[0.25, 1.50], [0.40, 0.66], [0.55, 0.20], [0.66, 0.03], [0.70, 0.0], [0.712, 0.0]]
+rear = [[0.25, 0.16], [0.70, 0.0], [0.712, 0.0]]
+width = [[0.25, 0.05], [0.31, 0.425], [0.37, 0.80], [0.3745, 0.85], [0.385, 0.852], [0.50, 0.915], [0.60, 0.967], [0.66, 0.99], [0.70, 1.0], [0.712, 1.0]]
+open = true
+floor = true
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "franja del casco"
+color = "paint"
+outline = 0
+z = [0.585, 0.635]
+front = [[0.25, 1.50], [0.40, 0.66], [0.55, 0.20], [0.66, 0.03], [0.70, 0.0], [0.712, 0.0]]
+rear = [[0.25, 0.16], [0.70, 0.0], [0.712, 0.0]]
+width = [[0.25, 0.05], [0.31, 0.425], [0.37, 0.80], [0.3745, 0.85], [0.385, 0.852], [0.50, 0.915], [0.60, 0.967], [0.66, 0.99], [0.70, 1.0], [0.712, 1.0]]
+open = true
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "casco, bajo la borda"
+color = "cargo"
+outline = 0
+z = [0.635, 0.712]
+shoulder = 0.70
+front = [[0.25, 1.50], [0.40, 0.66], [0.55, 0.20], [0.66, 0.03], [0.70, 0.0], [0.712, 0.0]]
+rear = [[0.25, 0.16], [0.70, 0.0], [0.712, 0.0]]
+width = [[0.25, 0.05], [0.31, 0.425], [0.37, 0.80], [0.3745, 0.85], [0.385, 0.852], [0.50, 0.915], [0.60, 0.967], [0.66, 0.99], [0.70, 1.0], [0.712, 1.0]]
+open = true
+edges = false
+
+# El cintón de goma rodea la borda y, sobre él, las cubiertas de proa, algo
+# bombeada, y de popa.
+[[heavy.shells]]
+unit = 1
+name = "cintón"
+color = "trim"
+outline = 0
+z = [0.712, 0.732]
+open = true
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "cubierta de proa"
+color = "cargo"
+outline = 0
+x = [0.0, 0.43]
+z = [0.732, 0.76]
+crown = 0.02
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "cubierta de popa"
+color = "cargo"
+outline = 0
+x = [0.93, 1.0]
+z = [0.732, 0.75]
+edges = false
+
+# Motor fuera de borda: su capota, en tres partes con los mismos perfiles, por
+# su franja; su pie y su soporte van más abajo.
+[[heavy.shells]]
+unit = 1
+name = "base de la capota del motor"
+color = "trim"
+x = [0.935, 0.995]
+half = 0.122353
+corners = [0.06, 0.09]
+z = [0.80, 0.87]
+front = [[0.80, 0.03], [0.83, 0.0], [0.92, 0.0], [0.96, 0.015], [0.99, 0.05]]
+rear = [[0.80, 0.02], [0.83, 0.0], [0.90, 0.01], [0.96, 0.05], [0.99, 0.11]]
+width = [[0.80, 0.86], [0.83, 1.0], [0.92, 1.0], [0.96, 0.94], [0.99, 0.78]]
+open = true
+floor = true
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "franja de la capota del motor"
+color = "metal"
+x = [0.935, 0.995]
+half = 0.122353
+corners = [0.06, 0.09]
+z = [0.87, 0.895]
+front = [[0.80, 0.03], [0.83, 0.0], [0.92, 0.0], [0.96, 0.015], [0.99, 0.05]]
+rear = [[0.80, 0.02], [0.83, 0.0], [0.90, 0.01], [0.96, 0.05], [0.99, 0.11]]
+width = [[0.80, 0.86], [0.83, 1.0], [0.92, 1.0], [0.96, 0.94], [0.99, 0.78]]
+open = true
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "capota del motor"
+color = "trim"
+x = [0.935, 0.995]
+half = 0.122353
+corners = [0.06, 0.09]
+z = [0.895, 1.0]
+front = [[0.80, 0.03], [0.83, 0.0], [0.92, 0.0], [0.96, 0.015], [0.99, 0.05]]
+rear = [[0.80, 0.02], [0.83, 0.0], [0.90, 0.01], [0.96, 0.05], [0.99, 0.11]]
+width = [[0.80, 0.86], [0.83, 1.0], [0.92, 1.0], [0.96, 0.94], [0.99, 0.78]]
+crown = 0.02
+edges = false
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "pie del motor"
+color = "trim"
+x = [0.95, 0.985]
+u = [-0.05, 0.05]
+z = [0.70, 0.80]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "soporte del motor"
+color = "metal"
+x = [0.945, 0.99]
+u = [-0.10, 0.10]
+z = [0.75, 0.772]
+
+# La bañera, hundida entre las bordas: su piso, sus costados y los mamparos de
+# proa y de popa.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "bordas"
+color = "cargo"
+x = [0.43, 0.93]
+u = [0.752941, 0.941176]
+z = [0.732, 0.75]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "bañera"
+color = "trim"
+x = [0.43, 0.93]
+u = [-0.752941, 0.752941]
+z = [0.50, 0.515]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "costados de la bañera"
+color = "cargo"
+x = [0.43, 0.93]
+u = [0.752941, 0.80]
+z = [0.50, 0.733]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "mamparo de proa"
+color = "cargo"
+x = [0.42, 0.43]
+u = [-0.752941, 0.752941]
+z = [0.50, 0.733]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "mamparo de popa"
+color = "cargo"
+x = [0.93, 0.94]
+u = [-0.752941, 0.752941]
+z = [0.50, 0.733]
+
+# La consola con su volante, a la derecha, los dos asientos con sus respaldos,
+# que asoman de la borda, y el banco de popa.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "consola"
+color = "cargo"
+x = [0.43, 0.465]
+u = [-0.62, -0.14]
+z = [0.62, 0.765]
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "volante"
+color = "trim"
+axis = "x"
+center = [-0.355, 0.705]
+span = [0.465, 0.471]
+radius = 0.17
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "asientos"
+color = "metal"
+x = [0.545, 0.615]
+u = [0.16, 0.55]
+z = [0.515, 0.66]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "respaldos"
+color = "metal"
+x = [0.607, 0.628]
+u = [0.16, 0.55]
+z = [0.66, 0.80]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "banco de popa"
+color = "metal"
+x = [0.85, 0.93]
+u = [-0.752941, 0.752941]
+z = [0.515, 0.65]
+
+# Parabrisas envolvente sobre la cubierta, delante de la bañera: curvo en
+# planta, llega de lado a sus extremos y se inclina hacia la bañera, con su
+# marco y sus parantes.
+[[heavy.parts]]
+unit = 1
+kind = "parabrisas"
+x = [0.385, 0.47]
+u = 0.790588
+z = [0.75, 0.96]
+rake = [0.30, 0.12]
+
+# Remolque: los largueros de su bastidor, con los rodillos en que descansa la
+# quilla y las cunas que sujetan el fondo a cada lado.
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+color = "metal"
+x = [0.0, 0.86]
+z = [0.17, 0.22]
+half = 0.655
+web = 0.08
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "rodillo delantero de la quilla"
+color = "trim"
+axis = "y"
+center = [0.2882, 0.2301]
+span = [-0.06, 0.06]
+radius = 0.042
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "rodillo del medio de la quilla"
+color = "trim"
+axis = "y"
+center = [0.572, 0.2301]
+span = [-0.06, 0.06]
+radius = 0.042
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "rodillo trasero de la quilla"
+color = "trim"
+axis = "y"
+center = [0.854, 0.2301]
+span = [-0.06, 0.06]
+radius = 0.042
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "cunas"
+color = "trim"
+x = [0.50, 0.87]
+u = [0.40, 0.48]
+z = [0.292, 0.32]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "postes delanteros de las cunas"
+color = "metal"
+x = [0.546, 0.556]
+u = [0.452, 0.48]
+z = [0.22, 0.292]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "postes traseros de las cunas"
+color = "metal"
+x = [0.826, 0.836]
+u = [0.452, 0.48]
+z = [0.22, 0.292]
+pair = true
+
+# Poste del cabrestante, con el tope en que se apoya la proa.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "poste del cabrestante"
+color = "metal"
+x = [0.0044, 0.0147]
+u = [-0.0314, 0.0314]
+z = [0.205, 0.475]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "brazo del tope de proa"
+color = "metal"
+x = [0.0147, 0.058]
+u = [-0.0314, 0.0314]
+z = [0.45, 0.475]
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "tope de proa"
+color = "trim"
+axis = "y"
+center = [0.0596, 0.462]
+span = [-0.06, 0.06]
+radius = 0.035
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "cabrestante"
+color = "chassis"
+axis = "y"
+center = [0.0221, 0.40]
+span = [-0.05, 0.05]
+radius = 0.05
+
+# Guardabarros en medio círculo, de 4,30 a 5,10 m del frente y hasta el costado
+# de la unidad, con un soporte en cada extremo desde el bastidor: la planta
+# pasa por las puntas de unos y otros.
+[[heavy.parts]]
+unit = 1
+kind = "guardabarros"
+color = "metal"
+width = 0.235
+clear = 0.056
+sweep = 180
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "soportes delanteros de los guardabarros"
+color = "metal"
+x = [0.632352941, 0.6375]
+u = [0.4863, 0.941176471]
+z = [0.172, 0.186]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "soportes traseros de los guardabarros"
+color = "metal"
+x = [0.7449, 0.75]
+u = [0.4863, 0.941176471]
+z = [0.172, 0.186]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje"
+color = "chassis"
+axis = "y"
+center = [0.6912, 0.1579]
+span = [-0.86, 0.86]
+radius = 0.035
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "luces traseras"
+color = "taillamp"
+x = [0.858, 0.8625]
+u = [0.30, 0.42]
+z = [0.176, 0.214]
+pair = true
+
+# Lanza en A hasta el enganche del automóvil, a 1,20 m de la proa, con su gato;
+# su travesaño queda entre los largueros.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+color = "metal"
+x = 0.015
+z = [0.18, 0.215]

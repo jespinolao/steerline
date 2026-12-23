@@ -1,0 +1,257 @@
+# Automóvil con remolque de caja 10,88 m (CROW): ficha de forma del modelo
+# 3D. Vehículo de diseño de los Países Bajos: el automóvil es el de CROW solo
+# (su ficha), a las medidas de su archivo; el remolque es una caja cerrada de
+# aristas vivas, de paneles con sus costuras dentro de un marco de perfiles,
+# con dos puertas traseras y sus barras de cierre, los guardabarros de su
+# tándem por fuera de la caja, que mide 1,80 m de ancho (u = 0,818; los 2,20 m
+# de la unidad son los de sus ruedas), su bastidor y una lanza en A. El piso
+# va a 0,65 m del suelo, y el bastidor, la lanza y los guardabarros, a la
+# altura de las ruedas. x en fracciones del largo de cada unidad desde su
+# frente, z de la altura y u del semiancho; radios y retiros en metros. Forma
+# ilustrativa dentro de la envolvente de cálculo.
+base = "nl-crow-automovil"
+vehicles = ["nl-crow-automovil-remolque"]
+style = "suv"
+doors = 4
+
+[heavy.colors]
+cargo = [208, 223, 233]
+cargo_note = "remolque de caja celeste grisáceo muy claro (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [208, 212, 216]
+
+# El marco del piso sigue la planta de la unidad y lleva los pilotos atrás.
+[[heavy.shells]]
+unit = 1
+name = "marco del piso"
+color = "metal"
+outline = 0
+z = [0.2, 0.2321]
+floor = true
+edges = false
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.5455, 0.7818, 0.2054, 0.2268]
+
+# Los paneles, unos 2 cm dentro del marco, con una costura cada 0,80 m, donde
+# la planta dibuja las costillas del techo.
+[[heavy.shells]]
+unit = 1
+name = "paneles"
+color = "cargo"
+outline = 0
+z = [0.2321, 0.9911]
+front = [[0.2321, 0.022], [0.9911, 0.022]]
+rear = [[0.2321, 0.07], [0.9911, 0.07]]
+width = [[0.2321, 0.975], [0.9911, 0.975]]
+seams = [0.1667, 0.3333, 0.5, 0.6667, 0.8333]
+edges = false
+
+[[heavy.shells.regions]]
+name = "franja"
+color = "paint"
+view = "side"
+rect = [-0.1, 1.1, 0.375, 0.425]
+
+# El marco de perfiles: esquineros, largueros y travesaños del techo. El de
+# atrás, 4,5 cm delante de la cola, deja lugar a las puertas y sus herrajes.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "esquineros delanteros"
+color = "metal"
+x = [0.0, 0.0125]
+u = [0.7636, 0.818181818]
+z = [0.2321, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "esquineros traseros"
+color = "metal"
+x = [0.9781, 0.9906]
+u = [0.7636, 0.818181818]
+z = [0.2321, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "largueros del techo"
+color = "metal"
+x = [0.0125, 0.9781]
+u = [0.7636, 0.818181818]
+z = [0.9714, 1.0]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "travesaño delantero del techo"
+color = "metal"
+x = [0.0, 0.0125]
+u = [-0.7636, 0.7636]
+z = [0.9714, 1.0]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "travesaño trasero del techo"
+color = "metal"
+x = [0.9781, 0.9906]
+u = [-0.7636, 0.7636]
+z = [0.9714, 1.0]
+
+# Las dos puertas traseras: tres bisagras en su canto de fuera y, junto al
+# centro, una barra de cierre en cada una, con sus seguros y su manilla.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "puertas traseras"
+color = "cargo"
+x = [0.9865, 0.9921]
+u = [0.0036, 0.7591]
+z = [0.2375, 0.9686]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "bisagras de abajo"
+color = "metal"
+x = [0.9906, 0.995]
+u = [0.7091, 0.7955]
+z = [0.3321, 0.3607]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "bisagras del medio"
+color = "metal"
+x = [0.9906, 0.995]
+u = [0.7091, 0.7955]
+z = [0.5893, 0.6179]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "bisagras de arriba"
+color = "metal"
+x = [0.9906, 0.995]
+u = [0.7091, 0.7955]
+z = [0.8464, 0.875]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "barras de cierre"
+color = "metal"
+x = [0.9925, 0.9971]
+u = [0.1727, 0.1964]
+z = [0.2321, 0.9875]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "seguros de abajo de las barras"
+color = "metal"
+x = [0.9906, 0.9983]
+u = [0.15, 0.2191]
+z = [0.2321, 0.2464]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "seguros de arriba de las barras"
+color = "metal"
+x = [0.9906, 0.9983]
+u = [0.15, 0.2191]
+z = [0.9768, 0.9911]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "manillas de las barras"
+color = "trim"
+x = [0.9967, 1.0]
+u = [0.1682, 0.4091]
+z = [0.5071, 0.5214]
+pair = true
+
+# Guardabarros planos del tándem, de 2,45 a 3,95 m del frente, entre la caja
+# y el costado de la unidad.
+[[heavy.parts]]
+unit = 1
+kind = "guardabarros"
+color = "metal"
+flat = true
+width = 0.20
+
+# Ejes del tándem, colgados de los largueros del bastidor galvanizado.
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje delantero del tándem"
+color = "chassis"
+axis = "y"
+center = [0.5917, 0.1179]
+span = [-0.8273, 0.8273]
+radius = 0.035
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje trasero del tándem"
+color = "chassis"
+axis = "y"
+center = [0.7417, 0.1179]
+span = [-0.8273, 0.8273]
+radius = 0.035
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "soportes del eje delantero"
+color = "chassis"
+x = [0.5792, 0.6042]
+u = [0.4273, 0.5]
+z = [0.1179, 0.1607]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "soportes del eje trasero"
+color = "chassis"
+x = [0.7292, 0.7542]
+u = [0.4273, 0.5]
+z = [0.1179, 0.1607]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+color = "metal"
+x = [0.0, 0.9937]
+z = [0.1571, 0.2]
+half = 0.57
+web = 0.08
+
+# Lanza en A hasta el enganche del automóvil, a 1,20 m del frente de la caja,
+# con su gato; su travesaño queda entre los largueros.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+color = "metal"
+x = 0.0208
+z = [0.15, 0.1786]

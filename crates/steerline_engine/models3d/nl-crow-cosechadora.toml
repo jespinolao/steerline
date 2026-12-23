@@ -1,0 +1,548 @@
+# Cosechadora de cereales de los Países Bajos («Landbouwvoertuig 2» de CROW,
+# 12,00 × 3,00 m), en orden de viaje, con 3,99 m de alto. Largos en fracciones
+# del largo de la unidad desde su frente (x), alturas en fracciones de su alto
+# (z), anchos en fracciones de su semiancho; radios y retiros en metros.
+vehicles = ["nl-crow-cosechadora"]
+style = "furgon"
+
+[colors]
+paint = [196, 214, 140]
+paint_note = "color de catálogo: verde manzana claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "tractor"
+
+[heavy.colors]
+cargo = [226, 225, 214]
+cargo_note = "tolva, tapa y tubo de descarga en blanco grisáceo (vehículo de diseño, sin catálogo)"
+chassis = [104, 108, 114]
+metal = [214, 208, 188]
+
+# Cabezal plegado, de 0 a 1,90 m: sus siete puntas, con los surcos entre
+# ellas hundidos, y el bastidor que las lleva.
+
+[[heavy.shells]]
+name = "puntas del cabezal"
+x = [0.0, 0.1125]
+half = 1.0
+z = [0.06516, 0.25063]
+front = [[0.06516, 0.0], [0.11028, 0.3], [0.15539, 0.62], [0.2005, 0.96], [0.23559, 1.22], [0.25063, 1.32]]
+
+[[heavy.shells.regions]]
+name = "surco del cabezal"
+color = "trim"
+view = "front"
+outline = [[0.03, 0.02506], [0.03, 0.06516], [0.05308, 0.11028], [0.07769, 0.15539], [0.10385, 0.2005], [0.12513, 0.23559], [0.20821, 0.23559], [0.22949, 0.2005], [0.25564, 0.15539], [0.28026, 0.11028], [0.30333, 0.06516], [0.30333, 0.02506]]
+sharp = true
+inset = 0.12
+
+[[heavy.shells.regions]]
+name = "surco del cabezal"
+color = "trim"
+view = "front"
+outline = [[0.36333, 0.02506], [0.36333, 0.06516], [0.38641, 0.11028], [0.41103, 0.15539], [0.43718, 0.2005], [0.45846, 0.23559], [0.54154, 0.23559], [0.56282, 0.2005], [0.58897, 0.15539], [0.61359, 0.11028], [0.63667, 0.06516], [0.63667, 0.02506]]
+sharp = true
+inset = 0.12
+
+[[heavy.shells.regions]]
+name = "surco del cabezal"
+color = "trim"
+view = "front"
+outline = [[0.69667, 0.02506], [0.69667, 0.06516], [0.71974, 0.11028], [0.74436, 0.15539], [0.77051, 0.2005], [0.79179, 0.23559], [0.87487, 0.23559], [0.89615, 0.2005], [0.92231, 0.15539], [0.94692, 0.11028], [0.97, 0.06516], [0.97, 0.02506]]
+sharp = true
+inset = 0.12
+
+[[heavy.parts]]
+kind = "caja"
+name = "patines del cabezal"
+color = "trim"
+x = [0.00417, 0.1125]
+u = [0.96667, 1.0]
+z = [0.03759, 0.06767]
+pair = true
+
+[[heavy.shells]]
+name = "bastidor del cabezal"
+outline = 0
+x = [0.1125, 0.15833]
+z = [0.07519, 0.33584]
+shoulder = 0.2005
+rear = [[0.07519, 0.22], [0.15038, 0.0], [0.27569, 0.0], [0.33584, 0.1]]
+floor = true
+
+# Embocador inclinado, del cabezal a la carrocería, y su marco de enganche.
+
+[[heavy.shells]]
+name = "embocador"
+x = [0.155, 0.25417]
+half = 0.45333
+z = [0.11028, 0.47619]
+front = [[0.11028, 0.0], [0.24561, 0.0], [0.47619, 0.75]]
+rear = [[0.11028, 0.8], [0.32581, 0.15], [0.47619, 0.0]]
+floor = true
+
+[[heavy.shells]]
+name = "marco del embocador"
+color = "chassis"
+outline = 1
+z = [0.22556, 0.25564]
+floor = true
+edges = false
+
+# Cabina acristalada sobre las ruedas delanteras: su marco, sobre el
+# contorno de la planta, los vidrios y el techo.
+
+[[heavy.shells]]
+name = "marco de la cabina"
+color = "chassis"
+outline = 2
+z = [0.49624, 0.5213]
+floor = true
+edges = false
+
+[[heavy.shells]]
+name = "cabina"
+color = "trim"
+x = [0.21375, 0.35917]
+half = 0.61667
+corners = [0.17, 0.06]
+z = [0.5213, 0.87218]
+front = [[0.5213, 0.0], [0.70175, 0.025], [0.87218, 0.13]]
+width = [[0.5213, 1.0], [0.67669, 0.99], [0.87218, 0.94]]
+floor = true
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.54667, 0.54667, 0.54135, 0.85464]
+round = 0.08
+
+[[heavy.shells.regions]]
+name = "puerta de vidrio"
+color = "glass"
+view = "side"
+rect = [0.23833, 0.30167, 0.54135, 0.85464]
+round = 0.08
+
+[[heavy.shells.regions]]
+name = "vidrio trasero del costado"
+color = "glass"
+view = "side"
+rect = [0.31, 0.34833, 0.59148, 0.85464]
+round = 0.08
+
+[[heavy.shells]]
+name = "techo de la cabina"
+x = [0.21333, 0.36083]
+half = 0.62667
+corners = [0.18, 0.13]
+z = [0.86717, 0.94236]
+round = [0.12, 0.12, 0.1]
+crown = 0.03
+floor = true
+
+[[heavy.shells.regions]]
+name = "focos del techo"
+color = "headlamp"
+view = "front"
+rect = [0.22667, 0.46667, 0.88471, 0.90727]
+round = 0.03
+
+# Carrocería de costados rectos, de 4,30 m a la cola, más angosta, con la
+# tolva de grano y su tapa a dos aguas, y la cubierta del motor y su rejilla.
+
+[[heavy.shells]]
+name = "carrocería"
+outline = 3
+x = [0.35833, 0.79583]
+corners = [0.0, 0.05]
+z = [0.25188, 0.73935]
+shoulder = 0.55138
+width = [[0.25188, 0.89], [0.33835, 0.985], [0.401, 1.0], [0.73935, 1.0]]
+floor = true
+lines = [0.39098]
+arch = 1.13
+
+[[heavy.shells.regions]]
+name = "tapa lateral"
+color = "paint"
+view = "side"
+rect = [0.37667, 0.60833, 0.42607, 0.69674]
+round = 0.18
+frame = 0.014
+
+[[heavy.shells.regions]]
+name = "tapa sobre la rueda"
+color = "paint"
+view = "side"
+rect = [0.62667, 0.7775, 0.42607, 0.69674]
+round = 0.18
+frame = 0.014
+
+[[heavy.shells]]
+name = "cola"
+outline = 3
+x = [0.6375, 1.0]
+z = [0.39098, 0.73183]
+rear = [[0.39098, 0.0], [0.6015, 0.0], [0.64662, 0.14], [0.73183, 1.85]]
+width = [[0.39098, 1.0], [0.39724, 0.985], [0.73183, 0.985]]
+floor = true
+
+[[heavy.shells.regions]]
+name = "rejilla de la cola"
+color = "trim"
+view = "rear"
+rect = [-0.41333, 0.41333, 0.4812, 0.58647]
+round = 0.04
+inset = 0.025
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.48, 0.61333, 0.52632, 0.56642]
+round = 0.02
+
+[[heavy.shells]]
+name = "tolva de grano"
+color = "cargo"
+x = [0.36333, 0.60417]
+half = 0.78667
+z = [0.73434, 0.89724]
+floor = true
+
+[[heavy.shells]]
+name = "tapa de la tolva"
+color = "cargo"
+x = [0.37917, 0.5875]
+half = 0.78667
+z = [0.89724, 1.0]
+width = [[0.89724, 1.0], [1.0, 0.03]]
+floor = true
+
+[[heavy.shells]]
+name = "cubierta del motor"
+x = [0.60417, 0.82917]
+half = 0.78667
+z = [0.7218, 0.85714]
+rear = [[0.7218, 0.0], [0.80201, 0.05], [0.85714, 0.45]]
+floor = true
+
+[[heavy.shells.regions]]
+name = "rejilla lateral del motor"
+color = "trim"
+view = "side"
+rect = [0.63333, 0.76667, 0.75689, 0.83208]
+round = 0.04
+inset = 0.025
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla lateral"
+x = [0.63667, 0.76333]
+u = [0.74667, 0.78267]
+z = [0.77193, 0.77895]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla lateral"
+x = [0.63667, 0.76333]
+u = [0.74667, 0.78267]
+z = [0.79073, 0.79774]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla lateral"
+x = [0.63667, 0.76333]
+u = [0.74667, 0.78267]
+z = [0.80952, 0.81654]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla de la cola"
+x = [0.99583, 0.99942]
+u = [-0.39, 0.39]
+z = [0.49749, 0.50501]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla de la cola"
+x = [0.99583, 0.99942]
+u = [-0.39, 0.39]
+z = [0.5188, 0.52632]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla de la cola"
+x = [0.99583, 0.99942]
+u = [-0.39, 0.39]
+z = [0.5401, 0.54762]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listones de la rejilla de la cola"
+x = [0.99583, 0.99942]
+u = [-0.39, 0.39]
+z = [0.5614, 0.56892]
+
+[[heavy.parts]]
+kind = "caja"
+name = "rejilla del motor"
+color = "trim"
+x = [0.6125, 0.77917]
+u = [-0.63333, 0.63333]
+z = [0.85714, 0.86466]
+
+[[heavy.parts]]
+kind = "caja"
+name = "barras de la rejilla"
+x = [0.63464, 0.63798]
+u = [-0.63333, 0.63333]
+z = [0.86466, 0.86967]
+
+[[heavy.parts]]
+kind = "caja"
+name = "barras de la rejilla"
+x = [0.65845, 0.66179]
+u = [-0.63333, 0.63333]
+z = [0.86466, 0.86967]
+
+[[heavy.parts]]
+kind = "caja"
+name = "barras de la rejilla"
+x = [0.68226, 0.6856]
+u = [-0.63333, 0.63333]
+z = [0.86466, 0.86967]
+
+[[heavy.parts]]
+kind = "caja"
+name = "barras de la rejilla"
+x = [0.70607, 0.7094]
+u = [-0.63333, 0.63333]
+z = [0.86466, 0.86967]
+
+[[heavy.parts]]
+kind = "caja"
+name = "barras de la rejilla"
+x = [0.72988, 0.73321]
+u = [-0.63333, 0.63333]
+z = [0.86466, 0.86967]
+
+[[heavy.parts]]
+kind = "caja"
+name = "barras de la rejilla"
+x = [0.75369, 0.75702]
+u = [-0.63333, 0.63333]
+z = [0.86466, 0.86967]
+
+# Tubo de descarga plegado sobre el costado izquierdo, con su codo.
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "tubo de descarga"
+color = "cargo"
+axis = "x"
+center = [0.89333, 0.77945]
+span = [0.405, 0.91667]
+radius = 0.14
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "codo del tubo"
+color = "cargo"
+axis = "z"
+center = [0.405, 0.89]
+span = [0.73935, 0.82707]
+radius = 0.155
+domed = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "boca del tubo"
+color = "trim"
+axis = "x"
+center = [0.89333, 0.77945]
+span = [0.90833, 0.93333]
+radius = 0.15
+
+[[heavy.parts]]
+kind = "caja"
+name = "apoyo del tubo"
+x = [0.775, 0.78167]
+u = [0.77333, 0.98667]
+z = [0.73684, 0.75689]
+
+# Bajos: el cuerpo bajo la cabina, las cribas, el picador y los ejes.
+
+[[heavy.shells]]
+name = "cuerpo bajo la cabina"
+x = [0.225, 0.36667]
+half = 0.54667
+z = [0.25063, 0.49624]
+floor = true
+
+[[heavy.shells]]
+name = "cribas"
+color = "chassis"
+x = [0.33333, 0.62917]
+half = 0.56
+z = [0.15539, 0.32581]
+front = [[0.15539, 0.35], [0.25063, 0.0], [0.32581, 0.0]]
+rear = [[0.15539, 0.7], [0.27569, 0.1], [0.32581, 0.0]]
+floor = true
+
+[[heavy.shells]]
+name = "picador"
+color = "chassis"
+x = [0.775, 0.9375]
+half = 0.65333
+z = [0.24561, 0.42607]
+front = [[0.24561, 0.2], [0.32581, 0.0], [0.42607, 0.0]]
+rear = [[0.24561, 0.45], [0.35088, 0.0], [0.42607, 0.0]]
+floor = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "eje delantero"
+color = "chassis"
+axis = "y"
+center = [0.26667, 0.23183]
+span = [-0.61333, 0.61333]
+radius = 0.2
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "eje trasero"
+color = "chassis"
+axis = "y"
+center = [0.69917, 0.17544]
+span = [-0.63333, 0.63333]
+radius = 0.11
+
+[[heavy.parts]]
+kind = "caja"
+name = "soporte del eje trasero"
+x = [0.6825, 0.71583]
+u = [-0.23333, 0.23333]
+z = [0.15038, 0.35088]
+
+# Plataforma y escalerilla junto a la cabina, y espejos.
+
+[[heavy.parts]]
+kind = "caja"
+name = "plataforma"
+x = [0.19167, 0.35833]
+u = [0.62667, 0.97333]
+z = [0.48371, 0.49624]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "largueros de la escalerilla"
+x = [0.175, 0.17917]
+u = [0.66667, 0.69333]
+z = [0.13784, 0.48622]
+
+[[heavy.parts]]
+kind = "caja"
+name = "largueros de la escalerilla"
+x = [0.175, 0.17917]
+u = [0.93333, 0.96]
+z = [0.13784, 0.48622]
+
+[[heavy.parts]]
+kind = "caja"
+name = "descanso de la escalerilla"
+x = [0.17167, 0.19167]
+u = [0.66667, 0.96]
+z = [0.48622, 0.49624]
+
+[[heavy.parts]]
+kind = "caja"
+name = "peldaños de la escalerilla"
+x = [0.17, 0.185]
+u = [0.69333, 0.93333]
+z = [0.15038, 0.15915]
+
+[[heavy.parts]]
+kind = "caja"
+name = "peldaños de la escalerilla"
+x = [0.17, 0.185]
+u = [0.69333, 0.93333]
+z = [0.23308, 0.24185]
+
+[[heavy.parts]]
+kind = "caja"
+name = "peldaños de la escalerilla"
+x = [0.17, 0.185]
+u = [0.69333, 0.93333]
+z = [0.31579, 0.32456]
+
+[[heavy.parts]]
+kind = "caja"
+name = "peldaños de la escalerilla"
+x = [0.17, 0.185]
+u = [0.69333, 0.93333]
+z = [0.3985, 0.40727]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "baranda de la plataforma"
+color = "metal"
+axis = "z"
+center = [0.195, 0.95333]
+span = [0.49624, 0.7218]
+radius = 0.016
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "baranda de la plataforma"
+color = "metal"
+axis = "z"
+center = [0.275, 0.95333]
+span = [0.49624, 0.7218]
+radius = 0.016
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "baranda de la plataforma"
+color = "metal"
+axis = "z"
+center = [0.35333, 0.95333]
+span = [0.49624, 0.7218]
+radius = 0.016
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "baranda de la plataforma"
+color = "metal"
+axis = "x"
+center = [0.95333, 0.61404]
+span = [0.195, 0.35333]
+radius = 0.012
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "baranda de la plataforma"
+color = "metal"
+axis = "x"
+center = [0.95333, 0.7218]
+span = [0.1925, 0.35583]
+radius = 0.022
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.22167
+z = 0.68922
+u = 0.94667
+size = [0.06, 0.24, 0.44]
+arm = 0.6

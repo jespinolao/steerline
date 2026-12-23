@@ -970,7 +970,7 @@ pub(super) fn ambulance_sprinter(sketch: &mut Sketch<'_>) {
         Role::Body,
     );
     passenger::windscreen(sketch, 0.130, 0.82, 0.228, 0.78);
-    sketch.rect(0.220, 0.295, -0.76, 0.76);
+    sketch.rect(0.300, 0.342, -0.76, 0.76);
     sketch.rect(0.510, 0.665, -0.46, 0.46);
     sketch.rect(0.930, 0.985, -0.80, 0.80);
     sketch.line(&[(0.985, 0.0), (1.0, 0.0)]);
@@ -1755,6 +1755,10 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
         // Los de dos pisos de Hong Kong, con la forma del Enviro400.
         "hk-tpdm-bus-fleetline" | "hk-tpdm-bus-metro" | "hk-tpdm-bus-12" => None,
+        // Los de línea de los Países Bajos, en cada unidad del articulado.
+        "nl-crow-bus-2-ejes" | "nl-crow-bus-3-ejes" | "nl-crow-bus-articulado" => {
+            Some((0.30, 0.66))
+        }
         _ if interurban => Some((0.38, 0.62)),
         _ => Some((0.35, 0.57)),
     };
@@ -1914,6 +1918,26 @@ pub(super) fn motor_home(sketch: &mut Sketch<'_>) {
     );
 }
 
+/// Casa rodante integral de los Países Bajos: frente plano, como el de un bus,
+/// con las esquinas redondeadas hasta 0,55 m; el parabrisas panorámico, el
+/// borde del techo y, sobre él, dos claraboyas y el climatizador, donde los
+/// pone su modelo 3D.
+pub(super) fn integral_motor_home(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    sketch.shell(
+        &[(0.0, 0.82), (0.55 / l, 1.0), (0.965, 1.0), (1.0, 0.88)],
+        Role::Body,
+    );
+    passenger::windscreen(sketch, 0.022, 0.78, 0.058, 0.80);
+    sketch.shell(
+        &[(0.10, 0.76), (0.14, 0.90), (0.955, 0.90), (0.985, 0.78)],
+        Role::Detail,
+    );
+    for (from, to, half) in [(3.30, 4.00, 0.30), (5.30, 6.30, 0.34), (8.00, 8.70, 0.30)] {
+        sketch.rect(from / l, to / l, -half, half);
+    }
+}
+
 pub(super) fn box_trailer(sketch: &mut Sketch<'_>) {
     roof_box(sketch, 0.0, 1.0);
 }
@@ -2062,9 +2086,10 @@ const BOAT_MOTOR: [f64; 4] = [0.935, 0.995, -0.13, 0.13];
 
 /// Bote sobre su remolque (el P/B y el MH/B de AASHTO): el casco, de proa
 /// aguzada y espejo de popa recto, con su bañera, el parabrisas y el motor
-/// fuera de borda sobre el espejo, como en su modelo 3D. La manga es el
-/// ancho de la unidad.
-pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
+/// fuera de borda sobre el espejo, como en su modelo 3D. La manga es `beam`,
+/// una fracción del ancho de la unidad: todo él, o menos si sus ruedas
+/// asoman del casco.
+pub(super) fn boat_trailer(sketch: &mut Sketch<'_>, beam: f64) {
     // Proa: y = 0,06 + 0,94 (1 − (1 − x / 0,40)²) hasta la manga, en
     // x = 0,40.
     let flank: Vec<Point> = (0..=10)
@@ -2074,6 +2099,7 @@ pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
             (x, 0.06 + 0.94 * (1.0 - s * s))
         })
         .chain([(0.975, 1.0), (1.0, 0.94)])
+        .map(|(x, y)| (x, y * beam))
         .collect();
     sketch.shape(
         flank
@@ -2084,7 +2110,7 @@ pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
         Role::Body,
     );
     // El parabrisas, de su pie a su borde superior, como en la ficha 3D.
-    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5 * beam);
     let [x0, x1] = BOAT_WINDSHIELD_X;
     let glass = boat_windshield(
         [x0 * l, x1 * l],
@@ -2097,12 +2123,12 @@ pub(super) fn boat_trailer(sketch: &mut Sketch<'_>) {
             .iter()
             .map(|&(base, _)| base)
             .chain(glass.iter().rev().map(|&(_, top)| top))
-            .map(|(x, y)| (x / l, y / half)),
+            .map(|(x, y)| (x / l, y / half * beam)),
         true,
         Role::Detail,
     );
     for [x0, x1, u0, u1] in [BOAT_COCKPIT, BOAT_MOTOR] {
-        sketch.rect(x0, x1, u0, u1);
+        sketch.rect(x0, x1, u0 * beam, u1 * beam);
     }
 }
 

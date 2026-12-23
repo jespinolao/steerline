@@ -1,0 +1,751 @@
+# Camión de rescate de los vehículos de referencia neerlandeses (CROW,
+# «Bergingsvoertuig»): camión de tres ejes de 12,00 m, 2,55 m de ancho y 4,00
+# m de alto, con la cabina de los camiones neerlandeses en su versión baja,
+# una grúa articulada plegada detrás de ella, a lo ancho, una plataforma
+# inclinable con su cabrestante, cajoneras a los costados del bastidor y un
+# elevador de ruedas en la cola. Largos en fracciones del largo de la unidad
+# desde su frente (x), alturas en fracciones de su alto (z), anchos en
+# fracciones de su semiancho; radios y retiros en metros.
+vehicles = ["nl-crow-camion-rescate"]
+style = "furgon"
+
+[colors]
+paint = [246, 226, 140]
+paint_note = "color de catálogo: amarillo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "acero"
+inner_duals = true
+
+[heavy.colors]
+cargo = [240, 186, 130]
+cargo_note = "grúa, balizas y elevador de ruedas en naranjo claro (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# Cabina avanzada, hasta 2,42 m del frente: el frente sube recto hasta 1,10 m
+# y desde ahí se tiende hacia el techo, con el parabrisas hasta media cabina,
+# la parrilla en trapecio debajo y los faros en las esquinas.
+[[heavy.shells]]
+name = "cabina"
+outline = 0
+x = [0.0, 0.20167]
+z = [0.09, 0.7375]
+shoulder = 0.2
+front = [[0.09, 0.0], [0.1375, 0.0], [0.275, 0.0], [0.34538, 0.025], [0.41576, 0.07], [0.4962, 0.145], [0.57663, 0.235], [0.64701, 0.33], [0.68723, 0.425], [0.73348, 0.66]]
+width = [[0.09, 1.0], [0.41576, 1.0], [0.7375, 0.94]]
+round = [0.24, 0.12, 0.06]
+crown = 0.015
+arch = 1.3
+flare = 0.06
+
+[[heavy.shells.regions]]
+name = "faja del frente"
+color = "trim"
+view = "front"
+rect = [-1.4, 1.4, -0.2, 0.1375]
+
+[[heavy.shells.regions]]
+name = "faja de los costados"
+color = "trim"
+view = "side"
+rect = [-0.1, 1.1, -0.1, 0.1375]
+
+[[heavy.shells.regions]]
+name = "faja de la espalda"
+color = "trim"
+view = "rear"
+rect = [-1.4, 1.4, -0.1, 0.1375]
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+sharp = true
+frame = 0.035
+outline = [[-0.84491, 0.47238], [-0.84177, 0.45896], [-0.82154, 0.44656], [-0.78649, 0.43656], [-0.74052, 0.43007], [-0.68877, 0.42783], [0.68877, 0.42783], [0.74052, 0.43007], [0.78649, 0.43656], [0.82154, 0.44656], [0.84177, 0.45896], [0.84491, 0.47238], [0.78488, 0.61407], [0.77624, 0.62258], [0.75838, 0.63009], [0.73283, 0.63596], [0.70175, 0.6397], [0.66778, 0.64098], [-0.66778, 0.64098], [-0.70175, 0.6397], [-0.73283, 0.63596], [-0.75838, 0.63009], [-0.77624, 0.62258], [-0.78488, 0.61407]]
+
+[[heavy.shells.regions]]
+name = "moldura de la parrilla"
+color = "chrome"
+view = "front"
+sharp = true
+outline = [[-0.81264, 0.34196], [-0.80688, 0.34006], [-0.79793, 0.33935], [0.79793, 0.33935], [0.80688, 0.34006], [0.81264, 0.34196], [0.82177, 0.3482], [0.81938, 0.35313], [0.80218, 0.35543], [-0.80218, 0.35543], [-0.81938, 0.35313], [-0.82177, 0.3482]]
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+sharp = true
+outline = [[-0.5817, 0.19212], [-0.57216, 0.18717], [-0.55854, 0.1833], [-0.54201, 0.18084], [-0.52396, 0.18], [0.52396, 0.18], [0.54201, 0.18084], [0.55854, 0.1833], [0.57216, 0.18717], [0.5817, 0.19212], [0.77282, 0.32253], [0.77644, 0.32836], [0.76884, 0.33392], [0.75185, 0.33791], [0.72951, 0.33935], [-0.72951, 0.33935], [-0.75185, 0.33791], [-0.76884, 0.33392], [-0.77644, 0.32836], [-0.77282, 0.32253]]
+
+[[heavy.shells.regions]]
+name = "barra de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.69103, 0.69103, 0.30315, 0.31019]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "barra de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.62821, 0.62821, 0.265, 0.27375]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "barra de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.56538, 0.56538, 0.22, 0.22875]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+sharp = true
+frame = 0.018
+inset = 0.006
+outline = [[0.68718, 0.20589], [0.68647, 0.2024], [0.69313, 0.19961], [0.70389, 0.1989], [0.91012, 0.209], [0.9215, 0.21031], [0.93049, 0.21289], [0.93574, 0.21636], [0.94349, 0.22581], [0.94204, 0.2313], [0.93012, 0.23528], [0.91298, 0.23601], [0.71848, 0.22302], [0.71389, 0.22247], [0.71007, 0.22149], [0.70738, 0.22018]]
+
+[[heavy.shells.regions]]
+name = "neblineros"
+color = "headlamp"
+view = "front"
+rect = [0.70673, 0.83237, 0.11, 0.1225]
+round = 0.022
+
+[[heavy.shells.regions]]
+name = "porta patente"
+color = "trim"
+view = "front"
+rect = [-0.21202, 0.21202, 0.1425, 0.17]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.17276, 0.26699, 0.67717, 0.68522]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.58109, 0.67532, 0.67717, 0.68522]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "luneta"
+color = "glass"
+view = "rear"
+rect = [-0.249, 0.249, 0.51228, 0.5891]
+round = 0.05
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla tras la puerta"
+color = "paint"
+view = "side"
+rect = [0.12083, 0.1225, 0.33935, 0.34739]
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+outline = [[0.04458, 0.215], [0.04225, 0.218], [0.04142, 0.2275], [0.04142, 0.275], [0.0435, 0.34538], [0.04725, 0.41576], [0.0535, 0.4962], [0.061, 0.57663], [0.06586, 0.61685], [0.06855, 0.62891], [0.0715, 0.63293], [0.11583, 0.63293], [0.11767, 0.63133], [0.11833, 0.6269], [0.11833, 0.54727], [0.11833, 0.45336], [0.11833, 0.31088], [0.1126, 0.30585], [0.10705, 0.29924], [0.10173, 0.2911], [0.09669, 0.2815], [0.09197, 0.27053], [0.08761, 0.25828], [0.08366, 0.24486], [0.08014, 0.23039], [0.07708, 0.215]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+outline = [[0.05781, 0.4694], [0.05794, 0.46416], [0.05915, 0.45979], [0.0611, 0.45749], [0.06328, 0.45788], [0.10388, 0.49241], [0.10568, 0.49475], [0.10711, 0.49829], [0.10802, 0.50271], [0.10833, 0.50758], [0.10833, 0.59473], [0.1077, 0.60242], [0.10589, 0.60895], [0.10319, 0.61331], [0.1, 0.61484], [0.07505, 0.61484], [0.07309, 0.61402], [0.07136, 0.61168], [0.07006, 0.60807], [0.06933, 0.60362]]
+sharp = true
+frame = 0.022
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "chrome"
+view = "side"
+rect = [0.1, 0.11083, 0.4045, 0.41355]
+round = 0.008
+
+[[heavy.shells.regions]]
+name = "ventana de la litera"
+color = "glass"
+view = "side"
+rect = [0.135, 0.165, 0.51228, 0.59674]
+round = 0.05
+frame = 0.02
+
+# Visera corta sobre el parabrisas.
+[[heavy.shells]]
+name = "visera"
+color = "trim"
+x = [0.01667, 0.04167]
+half = 0.735
+corners = [0.14, 0.0]
+z = [0.65405, 0.6653]
+floor = true
+
+# El bastidor que la planta dibuja bajo la grúa.
+[[heavy.shells]]
+name = "base de la grúa"
+color = "chassis"
+outline = 1
+z = [0.2625, 0.275]
+floor = true
+
+# La plataforma: la planta es la de su cara de arriba, y por debajo su cola va
+# en cuña.
+[[heavy.shells]]
+name = "plataforma"
+color = "metal"
+outline = 2
+z = [0.29, 0.33]
+shoulder = 0.33
+rear = [[0.29, 0.3], [0.33, 0.0]]
+floor = true
+
+[[heavy.shells.regions]]
+name = "canto de la plataforma"
+color = "paint"
+view = "side"
+rect = [-0.1, 1.1, -0.1, 1.1]
+
+[[heavy.shells.regions]]
+name = "frente de la plataforma"
+color = "paint"
+view = "front"
+rect = [-1.1, 1.1, -0.1, 1.1]
+
+[[heavy.shells.regions]]
+name = "cola de la plataforma"
+color = "paint"
+view = "rear"
+rect = [-1.1, 1.1, -0.1, 1.1]
+
+# Cajoneras de herramientas, delante y detrás de las ruedas traseras.
+[[heavy.shells]]
+name = "cajonera delantera"
+color = "metal"
+x = [0.28, 0.56167]
+half = 0.98039
+z = [0.115, 0.285]
+floor = true
+
+[[heavy.shells.regions]]
+name = "puerta de la cajonera"
+color = "chrome"
+view = "side"
+rect = [0.285, 0.37222, 0.1325, 0.27]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "manilla de la cajonera"
+color = "chassis"
+view = "side"
+rect = [0.32111, 0.33611, 0.2425, 0.2525]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "puerta de la cajonera"
+color = "chrome"
+view = "side"
+rect = [0.37722, 0.46444, 0.1325, 0.27]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "manilla de la cajonera"
+color = "chassis"
+view = "side"
+rect = [0.41333, 0.42833, 0.2425, 0.2525]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "puerta de la cajonera"
+color = "chrome"
+view = "side"
+rect = [0.46944, 0.55667, 0.1325, 0.27]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "manilla de la cajonera"
+color = "chassis"
+view = "side"
+rect = [0.50556, 0.52056, 0.2425, 0.2525]
+round = 0.01
+
+[[heavy.shells]]
+name = "cajonera trasera"
+color = "metal"
+x = [0.78667, 0.90333]
+half = 0.98039
+z = [0.115, 0.285]
+floor = true
+
+[[heavy.shells.regions]]
+name = "puerta de la cajonera"
+color = "chrome"
+view = "side"
+rect = [0.79167, 0.89833, 0.1325, 0.27]
+round = 0.03
+
+[[heavy.shells.regions]]
+name = "manilla de la cajonera"
+color = "chassis"
+view = "side"
+rect = [0.8375, 0.8525, 0.2425, 0.2525]
+round = 0.01
+
+# Por dentro de la cabina, delante y detrás de cada paso de rueda: sin estas
+# piezas se vería a través de ella.
+[[heavy.parts]]
+kind = "caja"
+name = "cierre del paso de rueda, delante"
+color = "trim"
+x = [0.07083, 0.0775]
+u = [0.43137, 0.95255]
+z = [0.0925, 0.2925]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "cierre del paso de rueda, detrás"
+color = "trim"
+x = [0.18792, 0.19417]
+u = [0.43137, 0.91727]
+z = [0.0925, 0.2925]
+pair = true
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.03
+z = 0.4825
+u = 1.0
+size = [0.08, 0.07, 0.45]
+arm = 0.85451
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.09917, 0.905]
+z = [0.1875, 0.26]
+half = 0.43
+web = 0.07
+
+# El sobrechasis de la plataforma.
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.29167, 0.89333]
+z = [0.2625, 0.29]
+half = 0.55
+web = 0.08
+
+# Puente de balizas sobre el techo.
+[[heavy.parts]]
+kind = "caja"
+name = "soporte de las balizas"
+color = "trim"
+x = [0.095, 0.115]
+u = [-0.62745, 0.62745]
+z = [0.7325, 0.7475]
+
+[[heavy.parts]]
+kind = "caja"
+name = "baliza"
+color = "cargo"
+x = [0.09, 0.12]
+u = [0.35294, 0.63529]
+z = [0.7475, 0.7825]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "centro del puente de balizas"
+color = "chrome"
+x = [0.09417, 0.11583]
+u = [-0.32941, 0.32941]
+z = [0.7475, 0.7725]
+
+# La grúa, plegada a lo ancho: su pedestal con los estabilizadores, la columna
+# y los dos brazos, uno sobre otro. El de arriba, con sus extensiones, da el
+# alto del vehículo.
+[[heavy.parts]]
+kind = "caja"
+name = "pedestal de la grúa"
+color = "cargo"
+x = [0.22, 0.27167]
+u = [-0.36078, 0.36078]
+z = [0.275, 0.365]
+
+[[heavy.parts]]
+kind = "caja"
+name = "viga de los estabilizadores"
+color = "cargo"
+x = [0.23167, 0.26]
+u = [0.36078, 0.77647]
+z = [0.285, 0.345]
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "estabilizador"
+color = "cargo"
+axis = "z"
+center = [0.24583, 0.84706]
+span = [0.245, 0.48]
+radius = 0.1
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "vástago del estabilizador"
+color = "metal"
+axis = "z"
+center = [0.24583, 0.84706]
+span = [0.115, 0.245]
+radius = 0.06
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "pie del estabilizador"
+color = "chassis"
+axis = "z"
+center = [0.24583, 0.84706]
+span = [0.1025, 0.115]
+radius = 0.12
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "columna de la grúa"
+color = "cargo"
+axis = "z"
+center = [0.24583, 0.0]
+span = [0.365, 0.6]
+radius = 0.24
+
+[[heavy.parts]]
+kind = "caja"
+name = "cabeza de la columna"
+color = "cargo"
+x = [0.22333, 0.26833]
+u = [-0.21176, 0.21176]
+z = [0.59, 0.8]
+
+[[heavy.parts]]
+kind = "caja"
+name = "primer brazo"
+color = "cargo"
+x = [0.23083, 0.26083]
+u = [-0.87843, 0.70588]
+z = [0.8, 0.885]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "codo de la grúa"
+color = "chassis"
+axis = "x"
+center = [-0.76863, 0.9025]
+span = [0.22667, 0.265]
+radius = 0.19
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "cilindro del segundo brazo"
+color = "metal"
+axis = "y"
+center = [0.24583, 0.9025]
+span = [-0.64314, 0.23529]
+radius = 0.05
+
+[[heavy.parts]]
+kind = "caja"
+name = "segundo brazo"
+color = "cargo"
+x = [0.23333, 0.25833]
+u = [-0.87843, 0.51765]
+z = [0.915, 1.0]
+
+[[heavy.parts]]
+kind = "caja"
+name = "extensión del segundo brazo"
+color = "metal"
+x = [0.2375, 0.25417]
+u = [0.51765, 0.70588]
+z = [0.935, 0.9875]
+
+[[heavy.parts]]
+kind = "caja"
+name = "punta del segundo brazo"
+color = "metal"
+x = [0.24083, 0.25083]
+u = [0.70588, 0.87843]
+z = [0.945, 0.9775]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "cilindro del primer brazo"
+color = "metal"
+axis = "y"
+center = [0.24583, 0.755]
+span = [0.20392, 0.59608]
+radius = 0.07
+
+[[heavy.parts]]
+kind = "caja"
+name = "anclaje del cilindro"
+color = "chassis"
+x = [0.23667, 0.255]
+u = [0.58039, 0.6902]
+z = [0.73, 0.8]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "cable del gancho"
+color = "trim"
+axis = "z"
+center = [0.24583, 0.82353]
+span = [0.855, 0.95]
+radius = 0.012
+
+[[heavy.parts]]
+kind = "caja"
+name = "gancho"
+color = "chassis"
+x = [0.24167, 0.25]
+u = [0.78431, 0.86275]
+z = [0.815, 0.855]
+
+# Sobre la plataforma: las barandas, los listones del piso, la reja del frente
+# y el cabrestante, con su cable tendido.
+[[heavy.parts]]
+kind = "caja"
+name = "baranda"
+color = "paint"
+x = [0.2875, 0.925]
+u = [0.91765, 1.0]
+z = [0.33, 0.365]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "listón del piso"
+color = "chassis"
+x = [0.4125, 0.41583]
+u = [-0.91765, 0.91765]
+z = [0.33, 0.33375]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listón del piso"
+color = "chassis"
+x = [0.4975, 0.50083]
+u = [-0.91765, 0.91765]
+z = [0.33, 0.33375]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listón del piso"
+color = "chassis"
+x = [0.5825, 0.58583]
+u = [-0.91765, 0.91765]
+z = [0.33, 0.33375]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listón del piso"
+color = "chassis"
+x = [0.6675, 0.67083]
+u = [-0.91765, 0.91765]
+z = [0.33, 0.33375]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listón del piso"
+color = "chassis"
+x = [0.7525, 0.75583]
+u = [-0.91765, 0.91765]
+z = [0.33, 0.33375]
+
+[[heavy.parts]]
+kind = "caja"
+name = "listón del piso"
+color = "chassis"
+x = [0.8375, 0.84083]
+u = [-0.91765, 0.91765]
+z = [0.33, 0.33375]
+
+[[heavy.parts]]
+kind = "caja"
+name = "poste de la reja"
+color = "paint"
+x = [0.28917, 0.295]
+u = [0.76863, 0.83137]
+z = [0.33, 0.53]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "poste de la reja"
+color = "paint"
+x = [0.28917, 0.295]
+u = [0.25098, 0.31373]
+z = [0.33, 0.5125]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño de la reja"
+color = "paint"
+x = [0.28917, 0.295]
+u = [-0.76863, 0.76863]
+z = [0.5125, 0.53]
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño de la reja"
+color = "paint"
+x = [0.28917, 0.295]
+u = [-0.76863, 0.76863]
+z = [0.42, 0.435]
+
+[[heavy.parts]]
+kind = "caja"
+name = "base del cabrestante"
+color = "chassis"
+x = [0.3, 0.32917]
+u = [-0.35294, 0.35294]
+z = [0.33, 0.34]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "tambor del cabrestante"
+color = "metal"
+axis = "y"
+center = [0.315, 0.3825]
+span = [-0.26667, 0.26667]
+radius = 0.11
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "disco del cabrestante"
+color = "chassis"
+axis = "y"
+center = [0.315, 0.3825]
+span = [0.25098, 0.28235]
+radius = 0.17
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "motor del cabrestante"
+color = "cargo"
+x = [0.305, 0.325]
+u = [0.28235, 0.35294]
+z = [0.34, 0.415]
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "cable del cabrestante"
+color = "trim"
+axis = "x"
+center = [0.0, 0.355]
+span = [0.315, 0.47667]
+radius = 0.012
+
+[[heavy.parts]]
+kind = "caja"
+name = "gancho del cabrestante"
+color = "chassis"
+x = [0.475, 0.48667]
+u = [-0.03922, 0.03922]
+z = [0.33, 0.3625]
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+width = 0.66
+clear = 0.05
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.07
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño de la cola"
+color = "chassis"
+x = [0.90333, 0.92083]
+u = [-0.87843, 0.87843]
+z = [0.185, 0.2625]
+
+[[heavy.parts]]
+kind = "caja"
+name = "pilotos"
+color = "taillamp"
+x = [0.92083, 0.92333]
+u = [0.62745, 0.84706]
+z = [0.2075, 0.2425]
+pair = true
+
+# El elevador de ruedas, plegado: las esquinas de su brazo y de su travesaño
+# son las de la planta, y por eso sus anchos llevan más decimales.
+[[heavy.parts]]
+kind = "caja"
+name = "soporte del elevador"
+color = "chassis"
+x = [0.90333, 0.925]
+u = [-0.23529, 0.23529]
+z = [0.115, 0.185]
+
+[[heavy.parts]]
+kind = "caja"
+name = "brazo del elevador"
+color = "cargo"
+x = [0.925, 0.975]
+u = [-0.1568627451, 0.1568627451]
+z = [0.13, 0.19]
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño del elevador"
+color = "cargo"
+x = [0.975, 1.0]
+u = [-0.7450980392, 0.7450980392]
+z = [0.135, 0.185]
+
+[[heavy.parts]]
+kind = "caja"
+name = "horquilla del elevador"
+color = "cargo"
+x = [0.97667, 0.98333]
+u = [0.61176, 0.72941]
+z = [0.185, 0.31]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "horquilla del elevador"
+color = "cargo"
+x = [0.99167, 0.99833]
+u = [0.61176, 0.72941]
+z = [0.185, 0.31]
+pair = true
+
+[[heavy.parts]]
+kind = "volteo"
+x = [0.92083, 0.96]
+z = [0.245, 0.195]
+radius = 0.05

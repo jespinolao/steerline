@@ -1,6 +1,6 @@
 # Vistas en planta de Steerline
 
-La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 256 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
+La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 273 vehículos incluidos muestra el largo y el ancho en la misma escala. Los modelos propios usan el dibujo de su tipo de carrocería y sus propias cotas (salvo con chaflán, ver abajo). El vehículo sin remolque («{nombre} (sin remolque)») se dibuja con la unidad delantera del vehículo del que sale.
 
 La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
 
@@ -24,6 +24,7 @@ Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de 
 - En el carro de bomberos con plataforma de Hong Kong, el brazo articulado asoma delante de la cabina, y la cesta va en la cola, como en su diagrama. Su huella de cálculo lleva los mismos rectángulos.
 - En el tractor barredor de las Vejregler, el tractor se dibuja con su pala oblicua, el capó angosto y la cabina, y su remolque, con la lanza y la caja, en los dos rectángulos de su huella de cálculo.
 - En el transporte especial de las Vejregler, el semirremolque se dibuja como una plataforma con dos vigas de hormigón; en el bus escolar S-BUS-11 de AASHTO, el capó sale delante del parabrisas.
+- En los vehículos de los Países Bajos, el scooter de movilidad se dibuja con su asiento y su manubrio; la cosechadora, con el cabezal, la cabina y el tubo de descarga plegado; el camión de rescate, con la grúa plegada detrás de la cabina, la plataforma y el elevador de ruedas de la cola; el carro de bomberos, con la escala plegada y la cesta delante de la cabina, y la casa rodante, de frente plano. En los remolques de los automóviles, las ruedas van por fuera de la caja o del bote, en los dos anchos de su huella de cálculo.
 - En el MH y el MH/B de AASHTO, la casa rodante se dibuja con frente de furgón, como en su modelo 3D: la nariz con sus faros, el pie y el borde del parabrisas y, sobre él, el techo, que se abre hasta la caja.
 - En los siete buses japoneses, lo que llevan sobre el techo sigue los planos de sus fabricantes: el climatizador de los diésel, con la escotilla delantera de los Isuzu, y, en el Toyota SORA y el Isuzu Erga EV, la cubierta delantera del techo y sus dos equipos de atrás ([fuentes-buses-japon.md](fuentes-buses-japon.md)).
 - En los tres buses de México, el Volvo Access lleva sobre el techo las tres salidas de emergencia y los tres domos que dibuja su ficha; el Volvo Procity, cuyo dibujo no muestra nada sobre el techo, y el Irizar ie tram 12 m, de techo liso, no llevan nada a la vista ([fuentes-buses-mexico.md](fuentes-buses-mexico.md)).

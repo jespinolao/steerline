@@ -55,6 +55,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Espanja | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | Ranska | — | — | Sétra 2006 |
 | Italia | — | — | DM 2001 |
+| Alankomaat | CROW ¹ | 17 | — |
 | Tanska | Vejregler | 13 | Vejregler 2023 |
 | Ruotsi | VGU | 18 | VGU 2024 |
 | Norja | N100 | 6 | N-V120 |
@@ -68,6 +69,8 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Länsi-Australia) |
 | Uusi-Seelanti | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+
+¹ Mitat ovat peräisin käyttäjän lähettämästä pyynnöstä. Toistaiseksi vain henkilöauton ja kuorma-auton mitat on tarkistettu CROWin tiedoista.
 
 Lisäksi 87 ajoneuvoa perustuu valmistajan tietoihin: mukana on henkilöautoja, pakettiautoja, linja-autoja, kuorma-autoja, moottoripyöriä, hälytysajoneuvoja ja työkoneita.
 

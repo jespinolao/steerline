@@ -394,6 +394,20 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("ke-rdm-semirremolque-15", 1) => &[-0.60, 0.60],
         ("ke-rdm-semirremolque-18" | "ke-rdm-semirremolque-22", 0 | 1)
         | ("ke-rdm-camion-remolque" | "ke-rdm-interlink", 0..=2) => TANDEM,
+        // Vehículos de los Países Bajos (pedido n.º 28): el pedido no da la
+        // distancia entre los ejes de un grupo. Los del camión van a 1,20 m,
+        // la que sale del voladizo trasero que da CROW, desde el último eje
+        // (SWOV, informe R-2014-38), y también los del camión de rescate, de
+        // su mismo largo y su misma batalla. En los demás se suponen: a
+        // 1,30 m los tándems, a 1,31 m los del semirremolque, a 1,50 m los
+        // del remolque agrícola y a 0,72 m los de los remolques de automóvil.
+        ("nl-crow-camion" | "nl-crow-camion-rescate", 0) => &[-0.60, 0.60],
+        ("nl-crow-bus-3-ejes" | "nl-crow-semirremolque" | "nl-crow-camion-remolque", 0) => {
+            &[-0.65, 0.65]
+        }
+        ("nl-crow-semirremolque", 1) => &[-1.31, 0.0, 1.31],
+        ("nl-crow-tractor-agricola", 1) => &[-1.50, 0.0, 1.50],
+        ("nl-crow-automovil-caballos" | "nl-crow-automovil-remolque", 1) => &[-0.36, 0.36],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -430,7 +444,7 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolque del camión, de dos ejes; del doble semirremolque WB18 de Taiwán,
 /// el suyo, de uno; los de los otros dobles de AASHTO y de los tres de
 /// Columbia Británica, y los ejes delanteros direccionales del remolque del
-/// camión de las Vejregler danesas y del de Kenia.
+/// camión de las Vejregler danesas, del de Kenia y del de los Países Bajos.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
     matches!(
         (id, index),
@@ -457,7 +471,10 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("pl-wrd31-camion-remolque", 1)
             | ("pl-wrd31-tractor-agricola", 1 | 3)
             | ("no-n100-camion-remolque", 1)
-            | ("dk-vr-camion-remolque" | "ke-rdm-camion-remolque", 1)
+            | (
+                "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
+                1
+            )
     )
 }
 
@@ -1652,7 +1669,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 256);
+        assert_eq!(vehicles.len(), 273);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

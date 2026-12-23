@@ -156,7 +156,8 @@ impl Style {
             // China, de 2,0 m de alto, y los de las WR-D polacas, de la N100
             // noruega y de las Vejregler danesas, de más de 1,80 m, como el
             // Land Cruiser (sus fichas de forma). El de la VGU, solo o con
-            // su casa rodante, como el Highlander.
+            // su casa rodante, y el de los Países Bajos, solo o con su
+            // remolque, como el Highlander.
             "redevu-auto-579"
             | "br-dnit-vp"
             | "au-austroads-automovil"
@@ -169,6 +170,10 @@ impl Style {
             | "aashto-p"
             | "ke-rdm-utilitario"
             | "dk-vr-automovil"
+            | "nl-crow-automovil"
+            | "nl-crow-automovil-caballos"
+            | "nl-crow-automovil-remolque"
+            | "nl-crow-automovil-bote"
             | "jp-kozorei-turismo"
             | "kr-gujo-turismo"
             | "cn-jtg-d20-turismo" => Self::Suv,

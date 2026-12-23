@@ -1,0 +1,615 @@
+# Scooter de movilidad de cuatro ruedas de los Países Bajos («Scootmobiel» de
+# CROW, 1,32 × 0,72 m), para una persona, con 1,30 m de alto hasta el
+# apoyacabezas. El asiento va a 0,59 m del suelo, con 0,50 m de ancho, 0,47 m
+# de fondo y 0,51 m de respaldo, y el manubrio, a 0,95 m. Largos en fracciones
+# del largo de la unidad desde su frente (x), alturas en fracciones de su alto
+# (z), anchos en fracciones de su semiancho; radios y retiros en metros.
+vehicles = ["nl-crow-scooter-movilidad"]
+style = "furgon"
+
+[colors]
+paint = [228, 170, 174]
+paint_note = "color de catálogo: rojo frambuesa claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [236, 240, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "rayos"
+spokes = 5
+
+[heavy.colors]
+cargo = [158, 164, 174]
+cargo_note = "tapiz gris azulado del asiento (vehículo de diseño, sin catálogo)"
+chassis = [110, 114, 120]
+metal = [206, 208, 210]
+
+# Carenado: la nariz, con su moldura de goma en el contorno de la planta, el
+# piso bajo y plano y la carrocería del motor, que cubre las ruedas traseras
+# hasta el costado y pasa bajo el asiento.
+
+[[heavy.shells]]
+name = "capó de la nariz"
+x = [0.00909, 0.32576]
+half = 0.82778
+corners = [0.1, 0.12]
+z = [0.26923, 0.35769]
+front = [[0.26923, 0.0], [0.3, 0.012], [0.35769, 0.075]]
+rear = [[0.26923, 0.0], [0.35769, 0.045]]
+width = [[0.26923, 1.0], [0.3, 0.96], [0.35769, 0.74]]
+round = [0.055, 0.055, 0.045]
+crown = 0.008
+
+[[heavy.shells.regions]]
+name = "faro"
+color = "headlamp"
+view = "front"
+rect = [-0.19444, 0.19444, 0.28615, 0.31923]
+round = 0.02
+frame = 0.008
+
+[[heavy.shells]]
+name = "moldura de la nariz"
+color = "trim"
+outline = 0
+x = [0.0, 0.34091]
+z = [0.25, 0.27308]
+floor = true
+edges = false
+
+[[heavy.shells]]
+name = "faldón de la nariz"
+x = [0.00909, 0.32576]
+half = 0.625
+corners = [0.08, 0.06]
+z = [0.09231, 0.25385]
+front = [[0.09231, 0.03], [0.13077, 0.0], [0.25385, 0.0]]
+width = [[0.09231, 0.86], [0.13077, 1.0], [0.25385, 1.0]]
+floor = true
+
+[[heavy.shells.regions]]
+name = "parachoques delantero"
+color = "trim"
+view = "front"
+rect = [-0.625, 0.625, 0.12692, 0.16538]
+
+[[heavy.shells]]
+name = "piso"
+outline = 0
+x = [0.25379, 0.68561]
+z = [0.09231, 0.12308]
+floor = true
+edges = false
+
+[[heavy.shells]]
+name = "carrocería del motor"
+outline = 0
+x = [0.65152, 1.0]
+corners = [0.09, 0.0]
+z = [0.1, 0.32692]
+shoulder = 0.22308
+front = [[0.1, 0.0], [0.22308, 0.0], [0.32692, 0.06]]
+rear = [[0.1, 0.02], [0.14615, 0.0], [0.23846, 0.0], [0.32692, 0.09]]
+width = [[0.1, 1.0], [0.23846, 1.0], [0.28462, 0.94], [0.32692, 0.78]]
+round = [0.055, 0.05, 0.05]
+crown = 0.008
+floor = true
+arch = 1.13
+flare = 0.012
+
+[[heavy.shells.regions]]
+name = "parachoques trasero"
+color = "trim"
+view = "rear"
+rect = [-1.0, 1.0, 0.11923, 0.16154]
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.41667, 0.69444, 0.21538, 0.25385]
+round = 0.012
+frame = 0.007
+
+# Bajos: la alfombra del piso, los interiores de los pasos de rueda, el
+# bastidor, los ejes y los guardabarros delanteros.
+
+[[heavy.parts]]
+kind = "caja"
+name = "alfombra del piso"
+color = "trim"
+x = [0.34091, 0.64394]
+u = [-0.55556, 0.55556]
+z = [0.12308, 0.12846]
+
+[[heavy.parts]]
+kind = "caja"
+name = "interior del paso de rueda"
+color = "trim"
+x = [0.93333, 0.9697]
+u = [-0.83333, 0.83333]
+z = [0.10154, 0.23846]
+
+[[heavy.parts]]
+kind = "caja"
+name = "interior del paso de rueda"
+color = "trim"
+x = [0.67045, 0.68939]
+u = [-0.80556, 0.80556]
+z = [0.11923, 0.23846]
+
+[[heavy.parts]]
+kind = "caja"
+name = "bastidor"
+color = "chassis"
+x = [0.27273, 0.69697]
+u = [-0.36111, 0.36111]
+z = [0.06538, 0.09615]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "eje delantero"
+color = "chassis"
+axis = "y"
+center = [0.11364, 0.10769]
+span = [-0.75, 0.75]
+radius = 0.014
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "eje trasero"
+color = "chassis"
+axis = "y"
+center = [0.81061, 0.10769]
+span = [-0.75, 0.75]
+radius = 0.035
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "delanteros"
+color = "paint"
+width = 0.14
+clear = 0.013
+sweep = 122.0
+
+# Columna del manubrio, inclinada hacia el asiento, con su fuelle al pie, su
+# tablero y los puños a la altura de las manos.
+
+[[heavy.shells]]
+name = "columna del manubrio"
+color = "metal"
+x = [0.19848, 0.36742]
+half = 0.08889
+corners = [0.018, 0.018]
+z = [0.33846, 0.71538]
+front = [[0.33846, 0.0], [0.71538, 0.172]]
+rear = [[0.33846, 0.172], [0.71538, 0.0]]
+floor = true
+
+[[heavy.shells]]
+name = "fuelle de la columna"
+color = "trim"
+x = [0.17803, 0.26894]
+half = 0.17222
+corners = [0.03, 0.03]
+z = [0.34231, 0.39615]
+front = [[0.34231, 0.0], [0.39615, 0.036]]
+rear = [[0.34231, 0.0], [0.39615, 0.012]]
+width = [[0.34231, 1.0], [0.39615, 0.75]]
+floor = true
+
+[[heavy.shells]]
+name = "tablero"
+color = "trim"
+x = [0.30682, 0.39773]
+half = 0.29167
+corners = [0.03, 0.02]
+z = [0.69615, 0.77308]
+front = [[0.69615, 0.03], [0.71538, 0.0], [0.77308, 0.012]]
+rear = [[0.69615, 0.045], [0.71154, 0.0], [0.77308, 0.085]]
+round = [0.012, 0.012, 0.0]
+floor = true
+
+[[heavy.shells.regions]]
+name = "pantalla del tablero"
+color = "glass"
+view = "rear"
+rect = [-0.16667, 0.16667, 0.72308, 0.75538]
+inset = 0.004
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "manubrio"
+color = "metal"
+axis = "y"
+center = [0.35455, 0.72692]
+span = [-0.79167, 0.79167]
+radius = 0.011
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "puños del manubrio"
+color = "trim"
+axis = "y"
+center = [0.35455, 0.72692]
+span = [0.48611, 0.80556]
+radius = 0.017
+pair = true
+domed = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "palancas del manubrio"
+color = "trim"
+axis = "y"
+center = [0.38258, 0.71923]
+span = [0.33333, 0.69444]
+radius = 0.006
+pair = true
+domed = true
+
+# Canasto de alambre delante de la columna.
+
+[[heavy.parts]]
+kind = "caja"
+name = "fondo del canasto"
+color = "trim"
+x = [0.02273, 0.20455]
+u = [-0.47222, 0.47222]
+z = [0.46154, 0.46615]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "borde del canasto"
+color = "trim"
+axis = "x"
+center = [0.45556, 0.60308]
+span = [0.02273, 0.20455]
+radius = 0.006
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "borde del canasto"
+color = "trim"
+axis = "y"
+center = [0.02727, 0.60308]
+span = [-0.47222, 0.47222]
+radius = 0.006
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "borde del canasto"
+color = "trim"
+axis = "y"
+center = [0.2, 0.60308]
+span = [-0.47222, 0.47222]
+radius = 0.006
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.20455]
+u = [0.46111, 0.47222]
+z = [0.5, 0.50308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [-0.47222, 0.47222]
+z = [0.5, 0.50308]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [-0.47222, 0.47222]
+z = [0.5, 0.50308]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.20455]
+u = [0.46111, 0.47222]
+z = [0.53846, 0.54154]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [-0.47222, 0.47222]
+z = [0.53846, 0.54154]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [-0.47222, 0.47222]
+z = [0.53846, 0.54154]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.20455]
+u = [0.46111, 0.47222]
+z = [0.57308, 0.57615]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [-0.47222, 0.47222]
+z = [0.57308, 0.57615]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [-0.47222, 0.47222]
+z = [0.57308, 0.57615]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [-0.00556, 0.00556]
+z = [0.46154, 0.60308]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [0.15278, 0.16389]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [0.30556, 0.31667]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.02273, 0.02576]
+u = [0.46111, 0.47222]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [-0.00556, 0.00556]
+z = [0.46154, 0.60308]
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [0.15278, 0.16389]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [0.30556, 0.31667]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.20152, 0.20455]
+u = [0.46111, 0.47222]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.05909, 0.06212]
+u = [0.46111, 0.47222]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.09545, 0.09848]
+u = [0.46111, 0.47222]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.13182, 0.13485]
+u = [0.46111, 0.47222]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "alambres del canasto"
+color = "trim"
+x = [0.16818, 0.17121]
+u = [0.46111, 0.47222]
+z = [0.46154, 0.60308]
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "soporte del canasto"
+color = "trim"
+x = [0.19848, 0.28182]
+u = [-0.05556, 0.05556]
+z = [0.53846, 0.55769]
+
+# Asiento: el poste y su base sobre la carrocería del motor; el cojín, de
+# borde delantero redondeado, entre dos refuerzos laterales; el respaldo,
+# inclinado hacia atrás, que avanza en la zona lumbar y se angosta arriba, con
+# sus refuerzos; el apoyacabezas, pegado a él, y los apoyabrazos.
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "poste del asiento"
+color = "metal"
+axis = "z"
+center = [0.7197, 0.0]
+span = [0.30769, 0.37308]
+radius = 0.03
+
+[[heavy.parts]]
+kind = "caja"
+name = "base del asiento"
+color = "trim"
+x = [0.54545, 0.83333]
+u = [-0.55556, 0.55556]
+z = [0.36769, 0.38923]
+round = 0.01
+
+[[heavy.shells]]
+name = "cojín del asiento"
+color = "cargo"
+x = [0.49621, 0.84848]
+half = 0.59722
+corners = [0.07, 0.03]
+z = [0.38692, 0.45231]
+front = [[0.38692, 0.022], [0.4, 0.006], [0.41538, 0.0], [0.45231, 0.0]]
+rear = [[0.38692, 0.0], [0.45231, 0.0]]
+round = [0.036, 0.012, 0.012]
+crown = 0.004
+floor = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "refuerzos del cojín"
+color = "cargo"
+axis = "x"
+center = [0.6, 0.43231]
+span = [0.53409, 0.81818]
+radius = 0.036
+pair = true
+domed = true
+
+[[heavy.shells]]
+name = "respaldo"
+color = "cargo"
+x = [0.79167, 0.93561]
+half = 0.65278
+corners = [0.032, 0.032]
+z = [0.44231, 0.84231]
+front = [[0.44231, 0.02], [0.47692, 0.006], [0.52308, 0.0], [0.56923, 0.006], [0.63077, 0.026], [0.70769, 0.054], [0.78462, 0.08], [0.84231, 0.1]]
+rear = [[0.44231, 0.098], [0.52308, 0.088], [0.61538, 0.066], [0.70769, 0.038], [0.78462, 0.014], [0.84231, 0.0]]
+width = [[0.44231, 0.84], [0.49231, 0.95], [0.55385, 1.0], [0.69231, 1.0], [0.76923, 0.93], [0.81538, 0.84], [0.84231, 0.74]]
+round = [0.018, 0.022, 0.018]
+floor = true
+
+[[heavy.shells.regions]]
+name = "costura del respaldo"
+view = "front"
+rect = [-0.375, 0.375, 0.48846, 0.79231]
+round = 0.05
+
+[[heavy.shells.regions]]
+name = "tapa del respaldo"
+color = "trim"
+view = "rear"
+rect = [-0.47222, 0.47222, 0.47692, 0.78462]
+round = 0.05
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "vástagos del apoyacabezas"
+color = "metal"
+axis = "z"
+center = [0.89621, 0.15278]
+span = [0.82308, 0.89231]
+radius = 0.007
+pair = true
+
+[[heavy.shells]]
+name = "apoyacabezas"
+color = "cargo"
+x = [0.85227, 0.94697]
+half = 0.375
+corners = [0.03, 0.03]
+z = [0.87538, 1.0]
+front = [[0.87538, 0.012], [0.9, 0.0], [0.94615, 0.002], [1.0, 0.016]]
+rear = [[0.87538, 0.022], [0.93846, 0.012], [1.0, 0.014]]
+width = [[0.87538, 0.9], [0.9, 1.0], [0.96923, 1.0], [1.0, 0.9]]
+round = [0.024, 0.03, 0.024]
+floor = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "apoyabrazos"
+color = "trim"
+axis = "x"
+center = [0.75556, 0.62462]
+span = [0.5947, 0.82955]
+radius = 0.021
+pair = true
+domed = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "base de los apoyabrazos"
+color = "trim"
+x = [0.60606, 0.82197]
+u = [0.7, 0.81111]
+z = [0.60308, 0.62]
+round = 0.006
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "soportes de los apoyabrazos"
+color = "metal"
+axis = "z"
+center = [0.78409, 0.75556]
+span = [0.37846, 0.61538]
+radius = 0.011
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "soportes de los apoyabrazos"
+color = "metal"
+axis = "y"
+center = [0.78409, 0.37846]
+span = [0.41667, 0.78056]
+radius = 0.011
+pair = true

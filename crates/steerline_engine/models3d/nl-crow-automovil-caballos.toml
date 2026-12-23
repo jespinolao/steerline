@@ -1,0 +1,232 @@
+# Automóvil con remolque para caballos 8,38 m (CROW): ficha de forma del
+# modelo 3D. Vehículo de diseño de los Países Bajos: el automóvil es el de
+# CROW solo (su ficha), a las medidas de su archivo; el remolque, alto, de
+# frente redondeado y techo curvo, lleva una rampa trasera de una pieza con
+# sus bisagras y sus cierres, una puerta de servicio a la izquierda, cerca
+# del frente, ventanillas alargadas arriba en los costados y los guardabarros
+# de su tándem por fuera de la caja, que mide 1,80 m de ancho (u = 0,818): los
+# 2,20 m de la unidad son los de sus ruedas. El piso, el bastidor, la lanza y
+# los guardabarros van a la altura de las ruedas. x en fracciones del largo
+# de cada unidad desde su frente, z de la altura y u del semiancho; radios y
+# retiros en metros. Forma ilustrativa dentro de la envolvente de cálculo.
+base = "nl-crow-automovil"
+vehicles = ["nl-crow-automovil-caballos"]
+style = "suv"
+doors = 4
+
+[heavy.colors]
+cargo = [236, 234, 226]
+cargo_note = "remolque para caballos blanco hueso, con el paño inferior y la rampa del color del automóvil (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# La caja, en tres cascos uno sobre otro que siguen la planta de la unidad:
+# el zócalo del piso, el paño inferior y el superior, con el techo. Sobre el
+# zócalo, la cola se retira 4 cm: ahí van la rampa y sus herrajes.
+[[heavy.shells]]
+unit = 1
+name = "zócalo"
+color = "metal"
+outline = 0
+z = [0.1537, 0.1807]
+floor = true
+edges = false
+
+[[heavy.shells]]
+unit = 1
+name = "paño inferior"
+color = "paint"
+outline = 0
+z = [0.1807, 0.473]
+rear = [[0.1807, 0.04], [0.473, 0.04]]
+open = true
+edges = false
+
+# La puerta de servicio sigue en el paño superior: cada parte pasa de largo
+# la unión de los dos, para que su contorno no lleve línea ahí.
+[[heavy.shells.regions]]
+name = "puerta de servicio, abajo"
+view = "side"
+side = "izquierda"
+rect = [0.1667, 0.36, 0.1943, 0.5743]
+
+[[heavy.shells.regions]]
+name = "bisagra de abajo de la puerta"
+color = "metal"
+view = "side"
+side = "izquierda"
+rect = [0.145, 0.1717, 0.2635, 0.2838]
+
+[[heavy.shells.regions]]
+name = "manilla de la puerta"
+color = "trim"
+view = "side"
+side = "izquierda"
+rect = [0.3167, 0.3467, 0.4189, 0.4358]
+inset = 0.006
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.7182, 0.8, 0.2027, 0.2905]
+round = 0.01
+
+# El frente sube recto y se curva hacia atrás hasta el techo; los costados se
+# recogen en arco sobre la moldura, a 2,42 m.
+[[heavy.shells]]
+unit = 1
+name = "paño superior y techo"
+color = "cargo"
+outline = 0
+z = [0.473, 1.0]
+front = [[0.473, 0.0], [0.6419, 0.0], [0.7264, 0.02], [0.7939, 0.07], [0.8514, 0.15], [0.8986, 0.26], [0.9392, 0.41], [0.9662, 0.57], [0.9797, 0.69]]
+rear = [[0.473, 0.04], [0.8615, 0.04], [0.9291, 0.055], [0.9797, 0.085]]
+width = [[0.473, 1.0], [0.8277, 1.0], [0.8615, 0.985], [0.8953, 0.95], [0.9257, 0.895], [0.9493, 0.825], [0.9662, 0.745], [0.9797, 0.64]]
+crown = 0.06
+edges = false
+lines = [0.8176]
+
+[[heavy.shells.regions]]
+name = "puerta de servicio, arriba"
+view = "side"
+side = "izquierda"
+rect = [0.1667, 0.36, 0.3716, 0.7635]
+
+[[heavy.shells.regions]]
+name = "bisagra de arriba de la puerta"
+color = "metal"
+view = "side"
+side = "izquierda"
+rect = [0.145, 0.1717, 0.6757, 0.6959]
+
+[[heavy.shells.regions]]
+name = "ventanilla delantera"
+color = "glass"
+view = "side"
+rect = [0.4, 0.62, 0.6824, 0.7703]
+round = 0.06
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventanilla trasera"
+color = "glass"
+view = "side"
+rect = [0.68, 0.9, 0.6824, 0.7703]
+round = 0.06
+frame = 0.015
+
+# Guardabarros del tándem, de 1,15 a 2,65 m del frente y hasta el costado de
+# la unidad: un casco a todo el ancho, con sus extremos inclinados y un paso
+# sobre cada rueda, que atraviesa la caja por dentro y asoma a sus lados.
+[[heavy.shells]]
+unit = 1
+name = "guardabarros"
+color = "metal"
+outline = 2
+z = [0.1537, 0.2686]
+front = [[0.1537, 0.0], [0.1926, 0.0], [0.2686, 0.10]]
+rear = [[0.1537, 0.0], [0.1926, 0.0], [0.2686, 0.10]]
+arch = 1.10
+edges = false
+
+# Su pestaña contra la caja, sobre el zócalo: la planta pasa por sus puntas.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "pestaña de los guardabarros"
+color = "metal"
+x = [0.383333333, 0.883333333]
+u = [0.818181818, 0.8218]
+z = [0.1537, 0.1807]
+pair = true
+
+# Rampa trasera de una pieza, sobre su burlete: se abate sobre las bisagras
+# de su pie y cierra arriba con un pestillo a cada lado.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "burlete de la rampa"
+color = "trim"
+x = [0.985, 0.989]
+u = [-0.6955, 0.6955]
+z = [0.1882, 0.7922]
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "rampa trasera"
+color = "paint"
+x = [0.985, 0.9953]
+u = [-0.68, 0.68]
+z = [0.1943, 0.7861]
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "bisagras de la rampa"
+color = "metal"
+axis = "y"
+center = [0.9933, 0.1875]
+span = [0.4182, 0.6182]
+radius = 0.018
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "pletinas de las bisagras"
+color = "metal"
+x = [0.9947, 0.9983]
+u = [0.4909, 0.5455]
+z = [0.1875, 0.2905]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "cierres de la rampa"
+color = "metal"
+x = [0.9883, 1.0]
+u = [0.6182, 0.7545]
+z = [0.6689, 0.6892]
+pair = true
+
+# Ejes del tándem y bastidor galvanizado bajo el zócalo.
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje delantero del tándem"
+color = "chassis"
+axis = "y"
+center = [0.5133, 0.1115]
+span = [-0.8273, 0.8273]
+radius = 0.035
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje trasero del tándem"
+color = "chassis"
+axis = "y"
+center = [0.7533, 0.1115]
+span = [-0.8273, 0.8273]
+radius = 0.035
+
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+color = "metal"
+x = [0.02, 0.985]
+z = [0.1233, 0.1537]
+half = 0.625
+web = 0.07
+
+# Lanza en A hasta el enganche del automóvil, a 0,50 m del frente de la caja,
+# con su gato; su travesaño queda entre los largueros.
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+color = "metal"
+x = 0.0333
+z = [0.1284, 0.1537]

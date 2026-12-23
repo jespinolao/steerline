@@ -55,6 +55,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Hiszpania | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | Francja | — | — | Sétra 2006 |
 | Włochy | — | — | DM 2001 |
+| Niderlandy | CROW ¹ | 17 | — |
 | Dania | Vejregler | 13 | Vejregler 2023 |
 | Szwecja | VGU | 18 | VGU 2024 |
 | Norwegia | N100 | 6 | N-V120 |
@@ -68,6 +69,8 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Australia Zachodnia) |
 | Nowa Zelandia | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+
+¹ Wymiary ze zgłoszenia użytkownika. Na razie z danymi CROW sprawdzono tylko wymiary samochodu osobowego i ciężarowego.
 
 Kolejnych 87 pojazdów ma dane producentów: samochody osobowe, furgony, autobusy, samochody ciężarowe, motocykle, pojazdy ratownicze i maszyny.
 

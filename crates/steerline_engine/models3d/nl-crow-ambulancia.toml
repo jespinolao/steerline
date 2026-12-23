@@ -1,0 +1,199 @@
+# Ambulancia 6,95 m (CROW): ficha de forma del modelo 3D. Vehículo de diseño
+# de los Países Bajos: la forma de la ambulancia sobre furgón de techo alto de
+# la biblioteca, a las medidas de su archivo: 2,24 m de ancho y 3,47 m entre
+# ejes, con la cola más larga. Cambian los colores, el amarillo de las
+# ambulancias neerlandesas con dos líneas delgadas, una roja y otra azul, sin
+# textos, y el frente, a plomo hasta el capó. Las ruedas quedan 0,22 m dentro
+# de la carrocería, como manda su trocha. x en fracciones del largo desde el
+# frente, z en fracciones de la altura total y u en fracciones del semiancho
+# del vehículo.
+base = "ficha-ambulancia-sprinter-419"
+vehicles = ["nl-crow-ambulancia"]
+style = "furgón ambulancia techo alto"
+doors = 3
+
+[colors]
+paint = [246, 232, 150]
+paint_note = "color de catálogo: amarillo RAL 1016 de las ambulancias neerlandesas, en un tono suave"
+livery = [132, 154, 204]
+taillamp = [214, 112, 108]
+
+# Perfil del furgón, con el frente a plomo desde el parachoques hasta el capó
+# (la parrilla y los faros van en esa tapa, entre dos filas de ella) y la
+# barra de balizas delantera a la altura total. Desde los faros, el bajo y el
+# hombro siguen rectos hasta la cola: el zócalo termina en una fila de la
+# sección y la línea roja nace en el hombro.
+[profile]
+upper = [
+    [0.0, 0.385], [0.0045, 0.400], [0.0120, 0.414], [0.034, 0.439], [0.0534, 0.455],
+    [0.0729, 0.470], [0.0923, 0.487], [0.1118, 0.5045], [0.1283, 0.529], [0.1506, 0.5964],
+    [0.1701, 0.646], [0.1954, 0.7206], [0.2167, 0.770], [0.240, 0.820], [0.2653, 0.8697],
+    [0.2789, 0.8944], [0.2964, 0.9192], [0.308, 0.9318], [0.3207, 0.939], [0.3353, 0.944],
+    [0.36, 0.945], [0.965, 0.945], [0.982, 0.940], [0.994, 0.925], [1.0, 0.905],
+]
+belt = [
+    [0.0, 0.365], [0.0045, 0.382], [0.0120, 0.397], [0.034, 0.415], [0.06, 0.43],
+    [0.09, 0.448], [0.1118, 0.468], [0.1283, 0.488], [0.15, 0.49], [0.18, 0.492],
+    [0.22, 0.50], [0.27, 0.508], [0.327, 0.517], [0.36, 0.52], [0.53, 0.52],
+    [0.70, 0.552], [0.85, 0.595], [1.0, 0.638],
+]
+lower = [[0.0, 0.135], [0.012, 0.115], [0.0583, 0.10], [1.0, 0.10]]
+shoulder = [
+    [0.0, 0.30], [0.03, 0.320], [0.045, 0.334], [0.0583, 0.350], [0.0717, 0.367],
+    [0.085, 0.382], [0.0983, 0.389], [1.0, 0.389],
+]
+
+# Techo de bordes suaves, sin su línea: así no cruza el parabrisas.
+[shell]
+roof_line = false
+
+# Pasos de rueda de 12 tramos, uno cada 15°.
+[section]
+arch_step = 0.12
+
+# Bajos oscuros: faldón del parachoques delantero, zócalo y parachoques
+# trasero, una sola pieza.
+[[regions]]
+name = "zócalo y parachoques"
+color = "trim"
+sharp = true
+side = [
+    [-0.1, -0.1], [1.1, -0.1], [1.1, 0.2217], [0.071667, 0.2217], [0.058333, 0.17],
+    [-0.1, 0.17],
+]
+
+# Banda a media altura del costado, del guardabarros delantero a los pilotos:
+# dos líneas delgadas y paralelas, una roja y otra azul.
+[[regions]]
+name = "línea roja"
+color = "taillamp"
+band = "lower"
+sharp = true
+side = [[0.098332, 0.389], [0.985001, 0.389], [0.985001, 0.411], [0.098332, 0.411]]
+
+[[regions]]
+name = "línea azul"
+color = "livery"
+band = "lower"
+sharp = true
+side = [[0.098332, 0.352], [0.985001, 0.352], [0.985001, 0.374], [0.098332, 0.374]]
+
+# Frente: la parrilla y los faros, que doblan la esquina y suben hacia atrás.
+[[regions]]
+name = "parrilla"
+color = "trim"
+cap = true
+sharp = true
+stripes = 3
+front = [[-0.1, 0.2195], [0.50425, 0.2195], [0.50425, 0.3358], [-0.1, 0.3358]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+sharp = true
+frame = 0.02
+splits = [0.572, -0.572, 0.5535, -0.5535]
+front = [[0.571, 0.2632], [1.05, 0.2632], [1.05, 0.3358], [0.571, 0.3358]]
+side = [[-0.1, 0.2632], [0.0150, 0.2632], [0.0375, 0.3358], [-0.1, 0.3358]]
+
+# Costuras: puertas de la cabina y puerta corrediza (a la derecha).
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.128596, 0.2145]
+rail_clear = 0.045
+frame = 0.025
+
+[[regions]]
+name = "vidrio de la puerta"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.035
+frame = 0.02
+side = [[0.161151, 0.45], [0.325, 0.45], [0.325, 0.755], [0.161151, 0.755]]
+
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+side = [[0.183, -0.1], [0.334, -0.1], [0.334, 0.70], [0.183, 0.70]]
+
+[[regions]]
+name = "pilar B"
+band = "side"
+sharp = true
+side = [[0.334, 0.3], [1.2, 0.3], [1.2, 1.2], [0.334, 1.2]]
+
+[[regions]]
+name = "puerta corrediza"
+sides = "right"
+sharp = true
+side = [[0.334, -0.1], [0.530, -0.1], [0.530, 0.9025], [0.334, 0.9025]]
+
+[[regions]]
+name = "ventanas del módulo sanitario"
+color = "glass"
+band = "side"
+sharp = true
+round = 0.04
+frame = 0.02
+side = [[0.352, 0.56], [0.518, 0.56], [0.518, 0.80], [0.352, 0.80]]
+
+# Puertas traseras, sobre el parachoques, y sus vidrios, entre dos filas de la
+# tapa (la cintura sube hacia la cola): esquinas limpias.
+[[regions]]
+name = "puertas traseras"
+cap = true
+sharp = true
+splits = [0.0]
+rear = [
+    [-0.1, 0.236], [0.7391, 0.236], [0.7486, 0.3125], [0.7525, 0.389],
+    [0.7525, 0.885], [-0.1, 0.885],
+]
+
+[[regions]]
+name = "vidrios traseros"
+color = "glass"
+cap = true
+sharp = true
+round = 0.04
+frame = 0.02
+splits = [0.0715, -0.0715]
+rear = [[0.07, 0.526], [0.5645, 0.526], [0.5645, 0.754], [0.07, 0.754]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, 0.470], [0.0718, 0.470], [0.0718, 0.492], [-0.1, 0.492]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.985, 1.0]
+sharp = true
+splits = [0.8625, -0.8625]
+rear = [[0.86, 0.3124], [1.05, 0.3124], [1.05, 0.526], [0.86, 0.526]]
+
+[[steps]]
+name = "manilla de la puerta de la cabina"
+x = [0.284, 0.307]
+u = [0.96, 0.998]
+z = [0.472, 0.486]
+
+[[steps]]
+name = "pisadera de la puerta corrediza"
+x = [0.348, 0.522]
+u = [0.80, 0.96]
+z = [0.105, 0.14]
+sides = "right"
+
+[[steps]]
+name = "peldaño trasero"
+x = [0.976, 0.999]
+u = [-0.40, 0.40]
+z = [0.09, 0.14]
+sides = "left"

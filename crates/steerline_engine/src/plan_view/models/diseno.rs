@@ -5,7 +5,9 @@
 //! agrícola y sus remolques; de las Vejregler danesas, el tractor barredor con
 //! su remolque y la plataforma del transporte especial; de Columbia Británica,
 //! los troncos y el «jeep» de sus madereros; de Hong Kong, el carro de
-//! bomberos con plataforma, y de AASHTO, el bus escolar con capó. Sus medidas
+//! bomberos con plataforma; de AASHTO, el bus escolar con capó, y de los
+//! Países Bajos, el scooter de movilidad, la cosechadora, el camión de rescate,
+//! el carro con escala y los remolques de los automóviles. Sus medidas
 //! van en metros desde el frente de la unidad, y cada contorno (`Role::Body`)
 //! lo sigue un casco o una pieza de su ficha 3D.
 
@@ -174,13 +176,13 @@ pub(super) fn farm_tipper(sketch: &mut Sketch<'_>) {
     }
 }
 
-/// Remolque de plataforma de los del tractor de las WR-D, cargado: las rejas
-/// de los extremos y seis pacas de 2,33 × 1,20 m, con sus hilos.
-pub(super) fn bale_trailer(sketch: &mut Sketch<'_>) {
+/// Remolque de plataforma de un tractor agrícola, cargado: las rejas de los
+/// extremos y dos hileras de `row` pacas de 2,33 × 1,20 m, con sus hilos.
+pub(super) fn bale_trailer(sketch: &mut Sketch<'_>, row: u32) {
     let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
     let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
-    let bales: Vec<[f64; 2]> = (0..3)
-        .map(|k| x(0.12 + f64::from(k) * (l - 0.24) / 3.0))
+    let bales: Vec<[f64; 2]> = (0..row)
+        .map(|k| x(0.12 + f64::from(k) * (l - 0.24) / f64::from(row)))
         .map(|a| [a, a + x(BALE[0])])
         .collect();
     let (inner, outer) = (y(0.01), y(0.01 + BALE[1]));
@@ -457,4 +459,230 @@ pub(super) fn school_bus(sketch: &mut Sketch<'_>) {
         sketch.rect(x(at), x(at + 0.60), -0.26, 0.26);
     }
     sketch.pair(&[(x(2.60), 0.88), (x(l - 0.25), 0.88)]);
+}
+
+/// Remolque de un automóvil de los Países Bajos, en los tres rectángulos de su
+/// planta de cálculo: la caja, con el borde de su techo, y los guardabarros de
+/// sus ruedas, que van por fuera de ella. El de caballos (`horses`) tiene el
+/// frente redondeado, su rampa trasera de una pieza y el mamparo del frente; el
+/// de caja, las costillas de su techo y sus dos puertas traseras.
+pub(super) fn car_trailer(sketch: &mut Sketch<'_>, horses: bool) {
+    let l = sketch.unit.length;
+    let [ahead, _, _] = sketch.unit.body.as_slice() else {
+        sketch.shell(&[(0.0, 1.0), (1.0, 1.0)], Role::Body);
+        return;
+    };
+    let half = ahead.width / sketch.unit.width;
+    let x = |metres: f64| metres / l;
+    if horses {
+        sketch.shell(
+            &[(0.0, half * 0.60), (x(0.42), half), (1.0, half)],
+            Role::Body,
+        );
+        sketch.shell(
+            &[
+                (x(0.09), half * 0.54),
+                (x(0.48), half * 0.92),
+                (x(l - 0.07), half * 0.92),
+            ],
+            Role::Detail,
+        );
+        sketch.line(&[(x(0.75), -half), (x(0.75), half)]);
+    } else {
+        sketch.shell(&[(0.0, half), (1.0, half)], Role::Body);
+        sketch.rect(x(0.06), x(l - 0.06), -half * 0.94, half * 0.94);
+        for k in 1..6 {
+            let rib = x(f64::from(k) * l / 6.0);
+            sketch.line(&[(rib, -half * 0.94), (rib, half * 0.94)]);
+        }
+        sketch.line(&[(x(l - 0.06), 0.0), (1.0, 0.0)]);
+    }
+    wheel_guards(sketch);
+}
+
+/// Los guardabarros de las ruedas de un remolque que asoman de su carrocería:
+/// entre ella y el costado de la unidad, en el rectángulo del medio de su
+/// planta de cálculo.
+pub(super) fn wheel_guards(sketch: &mut Sketch<'_>) {
+    let l = sketch.unit.length;
+    let [ahead, wheels, _] = sketch.unit.body.as_slice() else {
+        return;
+    };
+    let half = ahead.width / sketch.unit.width;
+    let (from, to) = (wheels.from / l, wheels.to / l);
+    for side in [-1.0, 1.0] {
+        sketch.shape(
+            [
+                (from, side * half),
+                (from, side),
+                (to, side),
+                (to, side * half),
+            ],
+            true,
+            Role::Body,
+        );
+    }
+}
+
+/// Scooter de movilidad de cuatro ruedas, a las medidas de su unidad: la nariz
+/// con su canasto, el piso, la carrocería del motor bajo el asiento, que cubre
+/// las ruedas traseras hasta el costado, el asiento con su respaldo y sus
+/// apoyabrazos, y el manubrio.
+pub(super) fn mobility_scooter(sketch: &mut Sketch<'_>) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    sketch.shell(
+        &[
+            (0.0, y(0.20)),
+            (x(0.10), y(0.31)),
+            (x(0.34), y(0.31)),
+            (x(0.44), y(0.23)),
+            (x(0.70), y(0.23)),
+            (x(0.84), y(0.36)),
+            (x(l - 0.08), y(0.36)),
+            (1.0, y(0.28)),
+        ],
+        Role::Body,
+    );
+    // El canasto, el manubrio, el asiento, su respaldo y los apoyabrazos.
+    sketch.rect(x(0.03), x(0.27), y(-0.17), y(0.17));
+    sketch.rect(x(0.45), x(0.49), y(-0.29), y(0.29));
+    sketch.rect(x(0.655), x(1.12), y(-0.25), y(0.25));
+    sketch.rect(x(1.045), x(1.235), y(-0.235), y(0.235));
+    for side in [-1.0, 1.0] {
+        sketch.rect(x(0.785), x(1.095), side * y(0.25), side * y(0.295));
+    }
+}
+
+/// Cosechadora de los Países Bajos, en orden de viaje: el cabezal plegado del
+/// frente, su embocador, la cabina, la tolva de grano con su tapa, el motor y
+/// el picador de la cola, y el tubo de descarga plegado a la izquierda.
+pub(super) fn combine_harvester(sketch: &mut Sketch<'_>) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    sketch.shape(
+        [(0.0, -1.0), (x(1.90), -1.0), (x(1.90), 1.0), (0.0, 1.0)],
+        true,
+        Role::Body,
+    );
+    for divider in [0.0, 0.5, 1.0] {
+        sketch.pair(&[(0.0, y(divider)), (x(1.35), y(divider))]);
+    }
+    sketch.line(&[(x(1.35), -1.0), (x(1.35), 1.0)]);
+    sketch.shape(
+        [
+            (x(1.90), y(-0.72)),
+            (x(2.75), y(-0.62)),
+            (x(2.75), y(0.62)),
+            (x(1.90), y(0.72)),
+        ],
+        true,
+        Role::Body,
+    );
+    sketch.shell(
+        &[
+            (x(2.55), y(0.80)),
+            (x(2.75), y(0.93)),
+            (x(4.20), y(0.95)),
+            (x(4.30), y(0.95)),
+        ],
+        Role::Body,
+    );
+    sketch.shell(
+        &[
+            (x(4.30), y(1.42)),
+            (x(9.60), y(1.42)),
+            (x(10.40), y(1.20)),
+            (x(11.60), y(1.10)),
+            (1.0, y(1.00)),
+        ],
+        Role::Body,
+    );
+    // Techo de la cabina, tapa de la tolva, rejilla del motor y picador.
+    sketch.rect(x(2.80), x(4.15), y(-0.80), y(0.80));
+    sketch.rect(x(4.55), x(7.05), y(-1.18), y(1.18));
+    sketch.line(&[(x(4.55), 0.0), (x(7.05), 0.0)]);
+    sketch.rect(x(7.35), x(9.35), y(-0.95), y(0.95));
+    sketch.line(&[(x(10.60), y(-1.12)), (x(10.60), y(1.12))]);
+    // El tubo de descarga, plegado sobre el costado izquierdo.
+    sketch.rect(x(4.70), x(11.20), y(1.20), y(1.48));
+}
+
+/// Camión de rescate: la cabina, la grúa plegada detrás de ella, la
+/// plataforma con sus barandas y su cabrestante, y el elevador de ruedas de la
+/// cola.
+pub(super) fn recovery_truck(sketch: &mut Sketch<'_>) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let axle = sketch.unit.steer_axle.as_ref().map_or(1.60, |a| a.position);
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    cab_from(sketch, 0.0, x(axle + 0.82), 0.98, false);
+    // El bastidor, bajo la grúa, de la cabina a la plataforma.
+    sketch.shape(
+        [
+            (x(axle + 0.82), y(-0.42)),
+            (x(3.45), y(-0.42)),
+            (x(3.45), y(0.42)),
+            (x(axle + 0.82), y(0.42)),
+        ],
+        true,
+        Role::Body,
+    );
+    // La grúa: su columna y sus brazos, plegados a lo ancho.
+    sketch.rect(x(2.60), x(3.30), y(-1.20), y(1.20));
+    sketch.rect(x(2.75), x(3.15), y(-1.12), y(0.90));
+    manhole(sketch, (2.95, 0.0), 0.24);
+    // La plataforma, sus barandas y su cabrestante.
+    sketch.shell(&[(x(3.45), 1.0), (x(11.10), 1.0)], Role::Body);
+    sketch.rect(x(3.45), x(3.95), y(-0.45), y(0.45));
+    sketch.pair(&[(x(3.45), y(1.17)), (x(11.10), y(1.17))]);
+    for k in 1..7 {
+        let at = x(3.95 + f64::from(k) * 1.02);
+        sketch.line(&[(at, y(-1.17)), (at, y(1.17))]);
+    }
+    // El elevador de ruedas: su brazo y su travesaño.
+    sketch.shape(
+        [
+            (x(11.10), y(-0.20)),
+            (x(11.70), y(-0.20)),
+            (x(11.70), y(-0.95)),
+            (1.0, y(-0.95)),
+            (1.0, y(0.95)),
+            (x(11.70), y(0.95)),
+            (x(11.70), y(0.20)),
+            (x(11.10), y(0.20)),
+        ],
+        true,
+        Role::Body,
+    );
+}
+
+/// Carro de bomberos con escala giratoria de los Países Bajos: la cesta, que
+/// asoma delante de la cabina, la cabina doble, la caja de equipos hasta la
+/// cola y, encima, la escala plegada sobre su torreta trasera.
+pub(super) fn turntable_ladder(sketch: &mut Sketch<'_>) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    sketch.shape(
+        [
+            (0.0, y(-0.95)),
+            (x(0.72), y(-0.95)),
+            (x(0.72), y(0.95)),
+            (0.0, y(0.95)),
+        ],
+        true,
+        Role::Body,
+    );
+    cab_from(sketch, x(0.72), x(3.25), 0.98, false);
+    sketch.shell(
+        &[(x(3.32), 1.0), (x(l - 0.20), 1.0), (1.0, 0.94)],
+        Role::Body,
+    );
+    // La cesta, la escala con sus peldaños y la torreta.
+    sketch.rect(x(0.06), x(1.10), y(-0.88), y(0.88));
+    sketch.rect(x(1.10), x(11.55), y(-0.45), y(0.45));
+    for k in 0..12 {
+        let rung = x(1.65 + f64::from(k) * 0.68);
+        sketch.line(&[(rung, y(-0.40)), (rung, y(0.40))]);
+    }
+    sketch.rect(x(9.20), x(11.00), y(-0.90), y(0.90));
 }

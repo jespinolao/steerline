@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 172] = [
+const BUILTIN_FILES: [(&str, &str); 189] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -846,6 +846,74 @@ const BUILTIN_FILES: [(&str, &str); 172] = [
     (
         "ke-rdm-semirremolque-22.toml",
         include_str!("../vehicles/ke-rdm-semirremolque-22.toml"),
+    ),
+    (
+        "nl-crow-scooter-movilidad.toml",
+        include_str!("../vehicles/nl-crow-scooter-movilidad.toml"),
+    ),
+    (
+        "nl-crow-automovil.toml",
+        include_str!("../vehicles/nl-crow-automovil.toml"),
+    ),
+    (
+        "nl-crow-ambulancia.toml",
+        include_str!("../vehicles/nl-crow-ambulancia.toml"),
+    ),
+    (
+        "nl-crow-casa-rodante.toml",
+        include_str!("../vehicles/nl-crow-casa-rodante.toml"),
+    ),
+    (
+        "nl-crow-camion.toml",
+        include_str!("../vehicles/nl-crow-camion.toml"),
+    ),
+    (
+        "nl-crow-cosechadora.toml",
+        include_str!("../vehicles/nl-crow-cosechadora.toml"),
+    ),
+    (
+        "nl-crow-camion-rescate.toml",
+        include_str!("../vehicles/nl-crow-camion-rescate.toml"),
+    ),
+    (
+        "nl-crow-bomberos.toml",
+        include_str!("../vehicles/nl-crow-bomberos.toml"),
+    ),
+    (
+        "nl-crow-bus-2-ejes.toml",
+        include_str!("../vehicles/nl-crow-bus-2-ejes.toml"),
+    ),
+    (
+        "nl-crow-bus-3-ejes.toml",
+        include_str!("../vehicles/nl-crow-bus-3-ejes.toml"),
+    ),
+    (
+        "nl-crow-automovil-caballos.toml",
+        include_str!("../vehicles/nl-crow-automovil-caballos.toml"),
+    ),
+    (
+        "nl-crow-automovil-remolque.toml",
+        include_str!("../vehicles/nl-crow-automovil-remolque.toml"),
+    ),
+    (
+        "nl-crow-automovil-bote.toml",
+        include_str!("../vehicles/nl-crow-automovil-bote.toml"),
+    ),
+    (
+        "nl-crow-semirremolque.toml",
+        include_str!("../vehicles/nl-crow-semirremolque.toml"),
+    ),
+    (
+        "nl-crow-tractor-agricola.toml",
+        include_str!("../vehicles/nl-crow-tractor-agricola.toml"),
+    ),
+    (
+        "nl-crow-bus-articulado.toml",
+        include_str!("../vehicles/nl-crow-bus-articulado.toml"),
+    ),
+    (
+        "nl-crow-camion-remolque.toml",
+        include_str!("../vehicles/nl-crow-camion-remolque.toml"),
     ),
 ];
 

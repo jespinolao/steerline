@@ -1,0 +1,55 @@
+# Casa rodante 10,00 m (CROW): el «Camper» de los vehículos de referencia
+# neerlandeses. Medidas provisionales, del pedido n.º 28, sin cotejar con la
+# norma.
+id = "nl-crow-casa-rodante"
+name = "Casa rodante 10,00 m (CROW)"
+class = "Camper"
+# 37,8°, redondeado hacia abajo.
+max_steer = 0.659734457253
+silueta = "bus"
+
+[[units]]
+length = 10.000
+width = 2.500
+height = { metres = 3.3, basis = "reference", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.2 «Typekøretøjer», p. 41: «Højden for autocampere kan variere mellem 1,8 m og 3,3 m afhængig af køretøjets planlagte brug / formål»", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Sin una ficha legible de una casa rodante de su largo, se toma el que imprimen las reglas danesas de trazado para la suya, el mayor de su rango: 3,30 m" }
+front_overhang = 1.600
+rear_overhang = 4.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.600
+track = 1.700
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.000
+track = 1.700
+tyre_width = 0.30
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Camper», «CROW 2012 (NL)»: «Length (m)» 10,00, «Width (m)» 2,50, «Front axles» 1, «Rear axles» 1, «Axle spacing (m)» 1,60 / 4,40 / 0,00"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las tres cifras de «Axle spacing» son, según el pedido, el voladizo delantero, la batalla y el voladizo trasero, que deja en cero: es largo − voladizo delantero − batalla = 10,00 − 1,60 − 4,40 = 4,00 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Camper», «CROW 2012 (NL)»: «Track (m)» 2,00"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,00 − 0,30 = 1,700 m en los dos ejes"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Camper», «CROW 2012 (NL)»: «Steering lock (°)» 37,8"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 7,99 m del centro de giro, y la esquina delantera exterior de la carrocería, a 9,16 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Camper», «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

@@ -1247,6 +1247,7 @@ impl Body {
                 "ficha-furgon-iveco-daily-42s-3520-2026"
                 | "ficha-furgon-iveco-daily-42s-4100-2026"
                 | "ficha-ambulancia-sprinter-419"
+                | "nl-crow-ambulancia"
                 | "es31ic-furgon"
                 | "jp-kozorei-vehiculo-pequeno"
                 | "kr-gujo-vehiculo-pequeno" => return Self::Van,
@@ -1275,6 +1276,10 @@ impl Body {
                 | "ficha-moto-honda-pcx160"
                 | "ficha-moto-honda-crf250l"
                 | "ficha-triciclo-honda-gyro-canopy" => return Self::Motocicleta,
+                // El scooter de movilidad no es un automóvil, aunque lleve su
+                // silueta: sigue los cascos y las piezas de su ficha, como
+                // los vehículos pesados.
+                "nl-crow-scooter-movilidad" => return Self::Truck,
                 _ => {}
             }
             if vehicle.silhouette_kind() == Silhouette::Auto
@@ -2201,7 +2206,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 256);
+        assert_eq!(vehicles.len(), 273);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3050,7 +3055,8 @@ mod tests {
     /// (`Unit::body`) sale de ella: ni sus vértices ni el interior de sus
     /// caras, muestreado en cada una (una cara que cruza un escalón de la
     /// planta saldría de ella aunque sus vértices no salgan). Solo las ruedas
-    /// salen del ancho, dentro del rectángulo de su neumático en planta.
+    /// salen del ancho, dentro del rectángulo de su neumático en planta, y la
+    /// lanza de un remolque, del frente (`drawbar_room`).
     #[test]
     fn no_face_leaves_its_body_plan() {
         let planned: Vec<Vehicle> = catalogue_and_custom()
@@ -3063,6 +3069,7 @@ mod tests {
             let plan = PlanView::new(&v);
             for (index, (unit, meshes)) in v.units.iter().zip(&model.units).enumerate() {
                 let front = unit.rear_axle.position;
+                let room = drawbar_room(&v, index);
                 let tyres: Vec<Wheel> = plan
                     .unit_paths(index)
                     .iter()
@@ -3095,7 +3102,10 @@ mod tests {
                                             && p[1] >= t.left - e
                                             && p[1] <= t.right + e
                                     });
-                                    if out > worst.0 && !tyre {
+                                    let drawbar = room.is_some_and(|(reach, half)| {
+                                        (-reach - e..=e).contains(&local) && p[1].abs() <= half + e
+                                    });
+                                    if out > worst.0 && !tyre && !drawbar {
                                         worst = (out, p);
                                     }
                                 }
@@ -3411,7 +3421,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 32);
+        assert_eq!(checked, 36);
     }
 
     /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los

@@ -1,0 +1,101 @@
+# Automóvil con remolque para caballos 8,38 m (CROW): el «Personenauto» con
+# «paardentrailer» de los vehículos de referencia neerlandeses. Medidas
+# provisionales, del pedido n.º 28, sin cotejar con la norma.
+id = "nl-crow-automovil-caballos"
+name = "Automóvil con remolque para caballos 8,38 m (CROW)"
+class = "Personenauto + Paardentrailer"
+# 22,4°, redondeado hacia abajo.
+max_steer = 0.390953752446
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "auto"
+
+[[units]]
+length = 4.880
+width = 1.830
+height = { metres = 1.73, basis = "design", document = "SWOV (Países Bajos) · Maatgevende normen in de Nederlandse richtlijnen voor wegontwerp (informe R-2014-38, 2014)", locator = "tablas 3.5 (p. 22) y 3.9 (pp. 25 y 26): «hoogte (m)» 1,73, de la ASVV 2012 (CROW, publicación 723, figura 5.2/12, p. 185) y de la publicación 279 de CROW (tabla 12)", derived = "El pedido no da el alto. Es el que CROW da a su automóvil, el percentil 95 de los neerlandeses" }
+front_overhang = 0.900
+rear_overhang = 1.210
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.210
+
+[units.steer_axle]
+position = 0.900
+track = 1.560
+tyre_width = 0.18
+
+[units.rear_axle]
+position = 3.670
+track = 1.560
+tyre_width = 0.18
+
+[[units]]
+length = 3.000
+width = 2.200
+height = { metres = 2.96, basis = "reference", document = "Humbaur · Overview Humbaur Horse Trailers, cuadro en inglés (03/2023, art. 009.00134)", locator = "p. 5, Pegasus 2400: «Overall dimension (LxWxH)» 4592 x 2235 x 2960, con «Internal dimension» 3460 x 1710 x 2370", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el Pegasus 2400 de Humbaur, el más alto de los remolques para caballos de dos ejes y caja de cerca de 3 m cuyas fichas se pudieron leer: 2960 mm, 2,960 m. Lo siguen, del mismo fabricante, el Maximus 2700, de 2930 mm, y el Xanthos 2400, de 2875 mm, y el Champion C de Böckmann, de 2730 mm" }
+front_overhang = -0.500
+rear_overhang = 1.100
+corner_chamfer = 0.0
+towed_from_hitch = 2.400
+
+[[units.body]]
+from = 0.000
+to = 1.150
+width = 1.800
+
+[[units.body]]
+from = 1.150
+to = 2.650
+width = 2.200
+
+[[units.body]]
+from = 2.650
+to = 3.000
+width = 1.800
+
+[units.rear_axle]
+position = 1.900
+track = 2.000
+tyre_width = 0.20
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Paardentrailer» (car + horse trailer), «CROW 2012 (NL)»: «overall length» 8,38 m; «Tractor: length 4,88, width 1,83», «spacing 0,90/2,77/1,21»; «Trailer: hitch», «width 1,80», «2 rear axles», «track 2,20», «spacing 0,50/3,00/2,40»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Automóvil: 0,90 + 2,77 + 1,21 = 4,88 m, con el enganche en su cola, a 1,21 m del eje trasero. Remolque: sus tres cifras se leen como la lanza, del enganche al frente de la caja; el largo de la caja, y la distancia del enganche al centro de sus ejes. Así cierra el largo total: 4,88 + 0,50 + 3,00 = 8,38 m. Voladizo trasero = 0,50 + 3,00 − 2,40 = 1,10 m. Las ruedas del remolque van por fuera de la caja, así que el ancho de la unidad es el de sus ruedas, 2,20 m. El pedido no da la distancia entre los dos ejes del remolque, y se dibujan a 0,72 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Paardentrailer» (car + horse trailer), «CROW 2012 (NL)»: «width 1,80», «track 2,20»"
+variant = "Standard"
+fields = ["body"]
+derived = "La planta escalona el remolque: la caja, de 1,80 m de ancho, y, junto a sus ruedas, los 2,20 m de su trocha exterior. El pedido no da el largo de ese tramo: se supone de 1,50 m, centrado en sus ejes, el que ocupan sus neumáticos y sus guardabarros"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Paardentrailer» (car + horse trailer), «CROW 2012 (NL)»: «track 1,74» en el automóvil y «track 2,20» en el remolque"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. En el automóvil, la vía entre centros es la que CROW le da («spoorbreedte» de 1,56 m: SWOV, informe R-2014-38), y el neumático, lo que le falta: 1,74 − 1,56 = 0,18 m. En el remolque se supone de 0,20 m, que son los que caben entre la caja y el borde exterior de la trocha: vía = 2,20 − 0,20 = 2,000 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Paardentrailer» (car + horse trailer), «CROW 2012 (NL)»: «Steering lock (°)» 22,4"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 8,08 m del centro de giro, y la esquina delantera exterior de la carrocería, a 8,47 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Paardentrailer» (car + horse trailer), «CROW 2012 (NL)»: «articulating angle 70°»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "El pedido da 70° de articulación máxima, redondeados hacia abajo. Su otro ángulo («pitch 20°») es el de cabeceo, que la planta no usa"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Paardentrailer» (car + horse trailer), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

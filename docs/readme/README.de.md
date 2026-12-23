@@ -55,6 +55,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Spanien | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | Frankreich | — | — | Sétra 2006 |
 | Italien | — | — | DM 2001 |
+| Niederlande | CROW ¹ | 17 | — |
 | Dänemark | Vejregler | 13 | Vejregler 2023 |
 | Schweden | VGU | 18 | VGU 2024 |
 | Norwegen | N100 | 6 | N-V120 |
@@ -68,6 +69,8 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Australien | Austroads | 12 | Austroads 2026, MRWA 2026 (Westaustralien) |
 | Neuseeland | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+
+¹ Maße aus der Anfrage eines Nutzers. Bisher sind nur die des Pkw und des Lkw mit den Angaben von CROW abgeglichen.
 
 Weitere 87 Fahrzeuge tragen die Daten ihres Herstellers: Pkw, Kastenwagen, Busse, Lkw, Motorräder, Rettungs- und Feuerwehrfahrzeuge sowie Maschinen.
 

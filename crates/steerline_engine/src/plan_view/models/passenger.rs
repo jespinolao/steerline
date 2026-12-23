@@ -258,10 +258,15 @@ fn profile(id: &str) -> &'static Profile {
         "ficha-sedan-toyota-camry-2002" => &CAMRY,
         "ficha-suv-toyota-chr-2024" => &CHR,
         // El automóvil de la VGU, de 4,90 × 1,90 × 1,70 m, casi las medidas
-        // del Highlander, toma su forma, solo o con la casa rodante.
+        // del Highlander, toma su forma, solo o con la casa rodante, y el de
+        // los Países Bajos, de 4,88 × 1,83 × 1,73 m, solo o con su remolque.
         "ficha-suv-toyota-highlander-2021"
         | "se-vgu-automovil"
-        | "se-vgu-automovil-casa-rodante" => &HIGHLANDER,
+        | "se-vgu-automovil-casa-rodante"
+        | "nl-crow-automovil"
+        | "nl-crow-automovil-caballos"
+        | "nl-crow-automovil-remolque"
+        | "nl-crow-automovil-bote" => &HIGHLANDER,
         // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
         // alto, y los de las WR-D polacas, de la N100 noruega y de las
         // Vejregler danesas, de más de 1,80 m, se modelan con la forma del

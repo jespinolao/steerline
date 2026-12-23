@@ -1,0 +1,95 @@
+# Camión con remolque 19,25 m (CROW): el «Vrachtauto + Aanhanger» de los
+# vehículos de referencia neerlandeses, un camión de tres ejes con un remolque
+# de dos, el delantero con su lanza. Medidas provisionales, del pedido n.º 28,
+# sin cotejar con la norma.
+id = "nl-crow-camion-remolque"
+name = "Camión con remolque 19,25 m (CROW)"
+class = "Vrachtauto + Aanhanger"
+# 29,4°, redondeado hacia abajo.
+max_steer = 0.513126800086
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "camion"
+
+[[units]]
+length = 10.200
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el furgón de Schmitz Cargobull para camión y remolque, hasta 4,000 m, el mismo del camión con remolque de las directrices polacas en la biblioteca" }
+front_overhang = 1.600
+rear_overhang = 3.020
+corner_chamfer = 0.0
+hitch_from_rear_axle = 3.020
+
+[units.steer_axle]
+position = 1.600
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.180
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 3.210
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el pedido no da el alto de esta unidad, el eje delantero direccional del remolque con su lanza. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.510
+corner_chamfer = 0.0
+towed_from_hitch = 2.700
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.700
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 7.870
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el furgón de Schmitz Cargobull para camión y remolque, hasta 4,000 m, el mismo del camión con remolque de las directrices polacas en la biblioteca" }
+front_overhang = 1.520
+rear_overhang = 2.160
+corner_chamfer = 0.0
+towed_from_hitch = 4.190
+
+[units.rear_axle]
+position = 5.710
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto + Aanhanger» (truck + full trailer), «CROW 2012 (NL)»: «overall length» 19,25 m; «Tractor: length 10,20, width 2,60, 1 front/2 rear axles», «spacing 1,60/5,58/3,02»; «Full trailer», «width 2,60, front axle group 1 axle», «drawbar offset 7,87/2,70», «rear axle group 1 axle», «spacing 1,52/4,19»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Camión: 1,60 + 5,58 + 3,02 = 10,20 m, con la batalla hasta el centro de sus dos ejes traseros, que se dibujan a 1,30 m, distancia que el pedido no da, y el enganche en su cola. Remolque: los 7,87 m se leen como el largo de su caja y los 2,70 m, como su lanza, del enganche a su eje delantero; la caja empieza 1,52 m delante de ese eje, y el trasero va 4,19 m detrás de él. Así cierra el largo total: 10,20 + 2,70 − 1,52 + 7,87 = 19,25 m. Voladizo trasero = 7,87 − 1,52 − 4,19 = 2,16 m. El eje delantero del remolque, con su lanza, es una unidad propia: 2,70 m del enganche al eje y 0,51 m más hasta el borde de su neumático, como los antetrenes de la biblioteca. El pedido dice a la vez que los dos ejes del remolque giran y que su dirección es «rear-fixed»: el trasero se toma fijo, como en los demás remolques de la biblioteca, que barre más (lado seguro)"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto + Aanhanger» (truck + full trailer), «CROW 2012 (NL)»: «track 2,55» en el camión y en los dos ejes del remolque"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto + Aanhanger» (truck + full trailer), «CROW 2012 (NL)»: «Steering lock (°)» 29,4"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,49 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,31 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto + Aanhanger» (truck + full trailer), «CROW 2012 (NL)»: «articulating angle 70°»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "El pedido da 70° de articulación máxima, redondeados hacia abajo"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto + Aanhanger» (truck + full trailer), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

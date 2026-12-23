@@ -35,6 +35,7 @@ pub enum Category {
     CaBcMoti,
     HkTpdm,
     KeRdm,
+    NlCrow,
     Car,
     Suv,
     Pickup,
@@ -55,7 +56,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 40] = [
+const CATEGORIES: [Category; 41] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -78,6 +79,7 @@ const CATEGORIES: [Category; 40] = [
     Category::CaBcMoti,
     Category::HkTpdm,
     Category::KeRdm,
+    Category::NlCrow,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -124,6 +126,7 @@ impl Category {
             Category::CaBcMoti => tr!("category", "ca-bc-moti"),
             Category::HkTpdm => tr!("category", "hk-tpdm"),
             Category::KeRdm => tr!("category", "ke-rdm"),
+            Category::NlCrow => tr!("category", "nl-crow"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -206,6 +209,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::HkTpdm
     } else if v.id.starts_with("ke-rdm-") {
         Category::KeRdm
+    } else if v.id.starts_with("nl-crow-") {
+        Category::NlCrow
     } else if v.id.starts_with("ficha-automovil") || v.id.starts_with("ficha-sedan") {
         Category::Car
     } else if v.id.starts_with("ficha-suv") {
@@ -315,6 +320,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::CaBcMoti => " (BC MoTI)",
         Category::HkTpdm => " (TPDM)",
         Category::KeRdm => " (RDM 1.3)",
+        Category::NlCrow => " (CROW)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1055,6 +1061,8 @@ mod tests {
             "Tracto con semirremolque portacontenedor 16,00 m"
         );
         assert_eq!(label("ke-rdm-utilitario"), "Utilitario 4×4 DV1 5,80 m");
+        assert_eq!(label("nl-crow-automovil"), "Automóvil 4,88 m");
+        assert_eq!(label("nl-crow-camion"), "Camión 12,00 m (CROW)");
         assert_eq!(
             label("se-vgu-bomberos-escala"),
             "Bomberos con escala 14,30 m"
@@ -1093,6 +1101,7 @@ mod tests {
             assert!(categories.contains(&"Canada — BC MoTI".to_string()));
             assert!(categories.contains(&"Hong Kong — TPDM".to_string()));
             assert!(categories.contains(&"Kenya — RDM 1.3".to_string()));
+            assert!(categories.contains(&"Netherlands — CROW".to_string()));
             let (names, index) = choice(&def, "vehicle");
             assert_eq!(names[index], "Toyota Auris T2");
             assert!(card_rows(&def, "dimensions").contains(&("Overall length", "4.22 m")));
@@ -1320,6 +1329,7 @@ mod tests {
             "ca-bc-mio",
             "hk-tpdm-mio",
             "ke-rdm-mio",
+            "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",
         ] {

@@ -1,0 +1,101 @@
+# Automóvil con remolque de bote 12,88 m (CROW): el «Personenauto» con
+# «boottrailer» de los vehículos de referencia neerlandeses. Medidas
+# provisionales, del pedido n.º 28, sin cotejar con la norma.
+id = "nl-crow-automovil-bote"
+name = "Automóvil con remolque de bote 12,88 m (CROW)"
+class = "Personenauto + Boottrailer"
+# 17,6°, redondeado hacia abajo.
+max_steer = 0.307177948351
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "auto"
+
+[[units]]
+length = 4.880
+width = 1.830
+height = { metres = 1.73, basis = "design", document = "SWOV (Países Bajos) · Maatgevende normen in de Nederlandse richtlijnen voor wegontwerp (informe R-2014-38, 2014)", locator = "tablas 3.5 (p. 22) y 3.9 (pp. 25 y 26): «hoogte (m)» 1,73, de la ASVV 2012 (CROW, publicación 723, figura 5.2/12, p. 185) y de la publicación 279 de CROW (tabla 12)", derived = "El pedido no da el alto. Es el que CROW da a su automóvil, el percentil 95 de los neerlandeses" }
+front_overhang = 0.900
+rear_overhang = 1.210
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.210
+
+[units.steer_axle]
+position = 0.900
+track = 1.560
+tyre_width = 0.18
+
+[units.rear_axle]
+position = 3.670
+track = 1.560
+tyre_width = 0.18
+
+[[units]]
+length = 6.800
+width = 2.550
+height = { metres = 2.09, basis = "reference", document = "AASHTO, A Policy on Geometric Design of Highways and Streets, 7.ª edición (2018)", locator = "Figura 2-31 «Minimum Turning Path for Passenger Car and Boat Trailer (P/B) Design Vehicle», p. 2-84, vista lateral acotada con su largo total de 42,0 ft [12,80 m]; Figura 2-32 «Minimum Turning Path for Motor Home and Boat Trailer (MH/B) Design Vehicle», p. 2-85, vista lateral acotada con su largo total de 53,0 ft [16,15 m]; la Tabla 2-4b «Design Vehicle Dimensions (Metric Units)», p. 2-57, no da el alto de la fila P/B («—»)", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el del remolque de bote del P/B de AASHTO en la biblioteca, medido a escala en la vista lateral de la norma: 2,090 m" }
+front_overhang = -1.200
+rear_overhang = 2.100
+corner_chamfer = 0.0
+towed_from_hitch = 5.900
+
+[[units.body]]
+from = 0.000
+to = 4.300
+width = 2.400
+
+[[units.body]]
+from = 4.300
+to = 5.100
+width = 2.550
+
+[[units.body]]
+from = 5.100
+to = 6.800
+width = 2.400
+
+[units.rear_axle]
+position = 4.700
+track = 2.350
+tyre_width = 0.20
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Boottrailer» (car + boat trailer), «CROW 2012 (NL)»: «overall length» 12,88 m; «Tractor: length 4,88, width 1,83», «spacing 0,90/2,77/1,21»; «Trailer: hitch», «width 2,40», «1 rear axle», «track 2,55», «spacing 1,20/6,80/5,90»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Automóvil: 0,90 + 2,77 + 1,21 = 4,88 m, con el enganche en su cola, a 1,21 m del eje trasero. Remolque: sus tres cifras se leen como la lanza, del enganche al frente de la caja; el largo de la caja, y la distancia del enganche al centro de su eje. Así cierra el largo total: 4,88 + 1,20 + 6,80 = 12,88 m. Voladizo trasero = 1,20 + 6,80 − 5,90 = 2,10 m. Las ruedas del remolque asoman del bote, así que el ancho de la unidad es el de sus ruedas, 2,55 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Boottrailer» (car + boat trailer), «CROW 2012 (NL)»: «width 2,40», «track 2,55»"
+variant = "Standard"
+fields = ["body"]
+derived = "La planta escalona el remolque: la caja, de 2,40 m de ancho, y, junto a sus ruedas, los 2,55 m de su trocha exterior. El pedido no da el largo de ese tramo: se supone de 0,80 m, centrado en su eje, el que ocupan sus neumáticos y sus guardabarros"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Boottrailer» (car + boat trailer), «CROW 2012 (NL)»: «track 1,74» en el automóvil y «track 2,55» en el remolque"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. En el automóvil, la vía entre centros es la que CROW le da («spoorbreedte» de 1,56 m: SWOV, informe R-2014-38), y el neumático, lo que le falta: 1,74 − 1,56 = 0,18 m. En el remolque se supone de 0,20 m: vía = 2,55 − 0,20 = 2,350 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Boottrailer» (car + boat trailer), «CROW 2012 (NL)»: «Steering lock (°)» 17,6"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 9,99 m del centro de giro, y la esquina delantera exterior de la carrocería, a 10,32 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Boottrailer» (car + boat trailer), «CROW 2012 (NL)»: «articulating angle 70°»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "El pedido da 70° de articulación máxima, redondeados hacia abajo. Su otro ángulo («pitch 20°») es el de cabeceo, que la planta no usa"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto + Boottrailer» (car + boat trailer), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

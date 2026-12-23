@@ -3253,21 +3253,21 @@ mod tests {
     }
 
     /// El corte exacto corre solo donde el de siempre no sigue el contorno:
-    /// 558 veces en los 108 vehículos con cascos de regiones (374 en los 81 de
-    /// antes de los de Dinamarca, Columbia Británica, Hong Kong, Kenia y los
-    /// últimos de AASHTO). El tope deja lugar para fichas nuevas, no para que
+    /// 729 veces en los 119 vehículos con cascos de regiones (558 en los 108
+    /// de antes de los de los Países Bajos, cuya cabina de camión lleva más
+    /// bordes curvos). El tope deja lugar para fichas nuevas, no para que
     /// corra en cada celda (hay miles).
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 108);
+        assert_eq!(vehicles.len(), 119);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();
         }
         let cuts = EXACT.with(|e| *e.borrow());
-        eprintln!("cortes exactos en los 108 vehículos pesados: {cuts}");
-        assert!((1..=600).contains(&cuts), "{cuts} cortes exactos");
+        eprintln!("cortes exactos en los 119 vehículos pesados: {cuts}");
+        assert!((1..=800).contains(&cuts), "{cuts} cortes exactos");
     }
 
     /// Los modelos de los vehículos con cascos de regiones se arman, en

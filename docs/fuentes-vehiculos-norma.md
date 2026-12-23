@@ -1,4 +1,4 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto, WR-D-31-1, N100, 公路路線設計規範, Vejregler, BC MoTI, TPDM y RDM 1.3)
+# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto, WR-D-31-1, N100, 公路路線設計規範, Vejregler, BC MoTI, TPDM, RDM 1.3 y CROW)
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -1382,6 +1382,67 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
 - `crates/steerline_engine/tests/rdm13.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Y los otros dos radios que la Figure 3.6 imprime para el bus: la esquina delantera pasa a 14,15 m, frente a los 14,1 m impresos, y el costado interior, a 7,70 m, **0,30 m por fuera de los 7,4 m**. Los tres radios de la figura no salen de un mismo ángulo, y rige el menor, el del radio de giro. La prueba deja esa diferencia a la vista (`BUS_INNER_UNREACHED`).
+
+## Vehículos de referencia de los Países Bajos (CROW), provisionales
+
+Agregados el 2026-12-23, por decisión del mantenedor, **sin haber leído la norma completa**. Sus medidas vienen del pedido n.º 28 del repositorio (2026-12-11). Quien lo hizo las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW: «CROW 2012 (NL)» y, la del scooter, «CROW 2021 (NL)». CROW es la fundación neerlandesa que publica la ASVV (*Aanbevelingen voor verkeersvoorzieningen binnen de bebouwde kom*), de donde deberían salir. Por eso:
+- **dos están cotejados,** el automóvil y el camión: el informe R-2014-38 de SWOV (*Maatgevende normen in de Nederlandse richtlijnen voor wegontwerp*, 2014, tablas 3.5, 3.7, 3.9 y 3.12), el instituto neerlandés de investigación de la seguridad vial, reproduce sus cifras en la ASVV 2012 (figuras 5.2/12 y 5.2/14), y son las del pedido, salvo el ancho del camión: 2,55 m, y los 2,60 m del pedido, solo en los refrigerados;
+- en los demás, el documento de la primera fuente, que el sello dibuja en el plano, termina en «medidas sin cotejar con la norma», y la prueba `every_file_says_it_is_unchecked`, en `crates/steerline_engine/tests/crow.rs`, lo mantiene ahí;
+- se publican con ese aviso, también por decisión del mantenedor, hasta que se pueda cotejar cada medida con la publicación de CROW.
+
+Se agregan los diecisiete del pedido, con «(CROW)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Rueda exterior | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `nl-crow-scooter-movilidad` | Scootmobiel | 0,72 | 1,32 | 1,30 | 0,15 | 0,92 | — | 0,25 | 3,10 | 19,5° |
+| `nl-crow-automovil` | Personenauto | 1,83 | 4,88 | 1,73 | 0,90 | 2,77 | — | 1,21 | 5,79 | 33,3° |
+| `nl-crow-ambulancia` | Ambulance | 2,24 | 6,95 | 2,96 | 1,10 | 3,47 | — | 2,38 | 5,79 | 42,9° |
+| `nl-crow-casa-rodante` | Camper | 2,50 | 10,00 | 3,30 | 1,60 | 4,40 | — | 4,00 | 7,99 | 37,8° |
+| `nl-crow-camion` | Vrachtauto | 2,60 | 12,00 | 4,00 | 1,60 | 6,45 | — | 3,95 | 12,31 | 34,8° |
+| `nl-crow-cosechadora` | Landbouwvoertuig 2 | 3,00 | 12,00 | 3,99 | 3,20 | 5,19 | — | 3,61 | — | 31,3° |
+| `nl-crow-camion-rescate` | Bergingsvoertuig | 2,55 | 12,00 | 4,00 | 1,60 | 6,45 | — | 3,95 | 12,34 | 34,7° |
+| `nl-crow-bomberos` | Brandweerauto | 2,55 | 12,00 | 4,00 | 2,10 | 6,50 | — | 3,40 | 12,00 | 36,2° |
+| `nl-crow-bus-2-ejes` | Autobus 1 | 2,55 | 13,50 | 3,60 | 2,72 | 7,28 | — | 3,50 | 11,00 | 45,7° |
+| `nl-crow-bus-3-ejes` | Autobus 2 | 2,55 | 15,00 | 3,40 | 2,72 | 7,51 | — | 4,77 | 10,99 | 47,5° |
+| `nl-crow-automovil-caballos` | Personenauto + Paardentrailer | 1,83 / 2,20 | 8,38 | 1,73 / 2,96 | 0,90 | 2,77 + 2,40 | +1,21 | 1,10 | 8,08 | 22,4° |
+| `nl-crow-automovil-remolque` | Personenauto + Aanhanger | 1,83 / 2,20 | 10,88 | 1,73 / 2,80 | 0,90 | 2,77 + 4,40 | +1,21 | 1,60 | 8,96 | 19,9° |
+| `nl-crow-automovil-bote` | Personenauto + Boottrailer | 1,83 / 2,55 | 12,88 | 1,73 / 2,09 | 0,90 | 2,77 + 5,90 | +1,21 | 2,10 | 9,99 | 17,6° |
+| `nl-crow-semirremolque` | Trekker Oplegger | 2,60 | 16,50 | 4,00 | 1,55 | 4,40 + 7,03 | −1,05 | 4,57 | 12,58 | 22,6° |
+| `nl-crow-tractor-agricola` | Landbouwvoertuig 1 | 3,00 | 18,00 | 3,61 / 4,00 | 1,25 | 3,75 + 6,75 | +1,00 | 5,25 | 12,41 | 19,1° |
+| `nl-crow-bus-articulado` | Gelede Bus | 2,55 | 18,75 | 3,60 | 2,72 | 5,80 + 6,00 | +1,80 | 2,43 | 10,99 | 35,3° |
+| `nl-crow-camion-remolque` | Vrachtauto + Aanhanger | 2,60 | 19,25 | 4,00 / 1,25 | 1,60 | 5,58 + 2,70 + 4,19 | +3,02 y 0 | 2,16 | 12,49 | 29,4° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. «Rueda exterior» es el radio, calculado, en que gira el borde exterior de la rueda delantera exterior; la cosechadora gira con las traseras.
+
+### Cómo se leyó el pedido
+
+El pedido da números sin decir entre qué puntos los mide. Se leyeron así:
+- **El ángulo («Steering lock»),** en el centro del eje directriz, y **la trocha («Track»),** entre los bordes exteriores de los neumáticos. Con las dos lecturas salen círculos que el pedido no menciona: la esquina delantera exterior de los tres camiones rígidos, del camión con remolque, del tracto y del tractor agrícola gira a 13,30 m, con menos de 3 cm de diferencia, y ese es el «draaicirkel» que CROW imprime para su carro de bomberos (*Karakteristieken van voertuigen en mensen*, publicación 279, tabla 10.2); la rueda delantera exterior de los tres buses gira a 11,00 m, y la del automóvil, a 5,79 m, la mitad de los 11,58 m de «draaicirkel» de la ASVV 2012. La trocha se comprueba también con la de CROW («spoorbreedte»), que va entre centros: 1,56 m en el automóvil y 2,15 m en el camión, 0,18 y 0,26 m menos que la del pedido, el ancho de un neumático. La prueba `the_front_of_each_vehicle_turns_on_a_known_circle` lo comprueba.
+- **Las distancias a un grupo de ejes,** al centro del grupo. Lo confirma el camión: CROW le da 1,60 m de voladizo delantero, 6,45 m de batalla y 3,35 m de voladizo trasero (SWOV, tablas 3.7 y 3.12), que solo suman sus 12,00 m si los 6,45 m van al centro de los dos ejes traseros y los 3,35 m salen del último, 0,60 m más atrás.
+- **El remolque del camión:** el pedido dice a la vez que sus dos ejes giran y que su dirección es «rear-fixed». El trasero se toma fijo, como en los demás remolques de la biblioteca: barre más (lado seguro).
+- **Las cifras de los conjuntos,** de la única forma en que cierran con su largo total. Los siete cierran al centímetro; el cálculo de cada uno está en su ficha.
+
+### Lo que la biblioteca supone
+
+- **El final del tracto del semirremolque,** que el pedido no da: 1,30 m detrás del centro de sus dos ejes. En recto queda bajo el semirremolque.
+- **La distancia entre los ejes de un grupo,** solo para dibujarlos: 1,30 m en los demás tándems, 1,31 m en el semirremolque, 1,50 m en el remolque agrícola y 0,72 m en los remolques de automóvil. La del camión no se supone, sale de su voladizo trasero (arriba): 1,20 m, y la misma en el de rescate, de su mismo largo y su misma batalla.
+- **Los neumáticos:** de 0,30 m de ancho, como en los demás vehículos de diseño, salvo en el automóvil (0,18 m) y en los tres camiones rígidos (0,26 m), que salen de la trocha de CROW, en el scooter (0,10 m), en los remolques de automóvil (0,20 m), en el tractor (0,55 y 0,65 m) y su remolque (0,50 m) y en la cosechadora (0,60 m).
+- **Los remolques de los automóviles:** sus ruedas asoman de la caja o del bote, así que la planta los escalona, y el ancho de la unidad es el de las ruedas.
+- **Alturas:** el pedido no las da. Siguen la regla de los vehículos de diseño sin alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)), salvo cuatro, que toman el que CROW imprime: 1,73 m el automóvil, el percentil 95 de los neerlandeses; 1,30 m el scooter, el extremo superior de su rango, y 4,00 m el camión y el carro de bomberos. A los buses y a los vehículos agrícolas CROW les da el máximo legal, 4,00 m, y no el alto de un vehículo: por eso siguen la regla. Los tres buses toman el de los buses de línea más altos de los comunes en el registro neerlandés de matrículas (RDW).
+- **Tiempo de tope a tope:** los 6 s del pedido, que son también los de los demás vehículos de diseño.
+- **Esquinas:** vivas (chaflán 0).
+
+### Lo que hay que cotejar con la norma
+
+Algunas páginas de CROW se leen sin suscripción, y no siempre dicen lo mismo que el pedido:
+- **La ambulancia:** CROW imprime 6,27 × 2,24 m, con la misma batalla, 3,47 m, y 2,95 m de alto (publicación 279, tabla 10.1). Dice que su ancho es una estimación. La ficha toma la mayor de cada medida: los 6,95 m de largo del pedido y los 2,24 m de ancho de CROW, en vez de 1,80 m, menos que cualquier ambulancia de hoy.
+- **El scooter:** CROW da rangos (ASVV 2021, tabla 5.2/4): 1,18 a 1,50 m de largo, 0,58 a 1,10 m de ancho, 1,00 a 1,30 m de alto y 2,60 a 3,00 m de «draaicirkel». Con los 19,5° del pedido, el modelo gira a 3,10 m de radio, más del doble que uno real: el Orion PRO de Invacare, casi de sus medidas, gira en 2,75 m de diámetro. El ángulo parece haber tomado el círculo por radio.
+- **El bus de dos ejes:** la figura 5.2/17 de la ASVV 2021 le daría 5,80 m de batalla con los mismos voladizos, 2,72 y 3,50 m, que no suman 13,50 m; los 7,28 m del pedido sí.
+- **El ancho de los camiones:** CROW les da 2,55 m, y 2,60 m solo a los refrigerados; las del camión, el tracto y el camión con remolque toman 2,60 m, el mayor. El camión con remolque mediría 18,75 m, y 19,25 m solo en casos excepcionales (publicación 327).
+- **La batalla del camión:** la publicación 327 dice medirla hasta el último eje (figura 5, nota 4), pero así las cifras de CROW suman 11,40 m y no 12,00. Se lee hasta el centro de los dos ejes traseros, que barre más (lado seguro).
+- **Dónde se mide el «draaicirkel»:** el ángulo del pedido pone los 13,30 m en la esquina de la carrocería. Si CROW lo mide en la rueda delantera, el ángulo de los camiones sería menor.
+- **La casa rodante** parece usar el mayor valor de cada rango de CROW, y no su vehículo de referencia.
+- **Los ángulos y los remolques de automóvil:** no aparecen en ninguna página de CROW que se haya podido leer.
 
 ## Fricción lateral
 

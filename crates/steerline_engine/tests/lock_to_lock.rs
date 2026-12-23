@@ -39,6 +39,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(BC MoTI)",
         "(TPDM)",
         "(RDM 1.3)",
+        "(CROW)",
     ]
     .iter()
     .any(|norm| v.name.ends_with(norm))
@@ -159,8 +160,8 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 /// DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, la guía
 /// finlandesa de intersecciones, la WR-D-31-1 polaca, la N100 noruega, la
 /// norma de carreteras de Taiwán, el suplemento de Columbia Británica, el TPDM
-/// de Hong Kong y el RDM 1.3 de Kenia) toman la norma: los 6 s de Austroads
-/// AP-G34-23, §3.5. De la VGU sueca, solo los autos y el tractor agrícola: sus
+/// de Hong Kong, el RDM 1.3 de Kenia y los de los Países Bajos) toman la
+/// norma: los 6 s de Austroads AP-G34-23, §3.5. De la VGU sueca, solo los autos y el tractor agrícola: sus
 /// camiones y buses tienen el tiempo de ella, y los vehículos tipo daneses, el
 /// de la guía de los suyos.
 #[test]

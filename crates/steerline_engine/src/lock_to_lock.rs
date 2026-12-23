@@ -23,8 +23,8 @@
 //!   el tractor agrícola de la VGU, la guía finlandesa de intersecciones, la
 //!   WR-D-31-1 polaca, la N100 noruega, la norma de diseño geométrico de
 //!   carreteras de Taiwán, el suplemento de Columbia Británica, el TPDM de
-//!   Hong Kong, el RDM 1.3 de Kenia y el manual del Paraguay) toman el de la
-//!   norma.
+//!   Hong Kong, el RDM 1.3 de Kenia, el manual del Paraguay y los de los
+//!   Países Bajos) toman el de la norma.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
@@ -181,7 +181,7 @@ const VEJREGLER: LockToLock = LockToLock {
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 170] = [
+const BY_ID: [(&str, LockToLock); 187] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -352,6 +352,23 @@ const BY_ID: [(&str, LockToLock); 170] = [
     ("ke-rdm-camion-remolque", STANDARD),
     ("ke-rdm-interlink", STANDARD),
     ("ke-rdm-semirremolque-22", STANDARD),
+    ("nl-crow-scooter-movilidad", STANDARD),
+    ("nl-crow-automovil", STANDARD),
+    ("nl-crow-ambulancia", STANDARD),
+    ("nl-crow-casa-rodante", STANDARD),
+    ("nl-crow-camion", STANDARD),
+    ("nl-crow-cosechadora", STANDARD),
+    ("nl-crow-camion-rescate", STANDARD),
+    ("nl-crow-bomberos", STANDARD),
+    ("nl-crow-bus-2-ejes", STANDARD),
+    ("nl-crow-bus-3-ejes", STANDARD),
+    ("nl-crow-automovil-caballos", STANDARD),
+    ("nl-crow-automovil-remolque", STANDARD),
+    ("nl-crow-automovil-bote", STANDARD),
+    ("nl-crow-semirremolque", STANDARD),
+    ("nl-crow-tractor-agricola", STANDARD),
+    ("nl-crow-bus-articulado", STANDARD),
+    ("nl-crow-camion-remolque", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

@@ -1,0 +1,79 @@
+# Tractor agrícola con remolque 18,00 m (CROW): el «Landbouwvoertuig 1» de los
+# vehículos de referencia neerlandeses, un tractor con un remolque de tres ejes.
+# Medidas provisionales, del pedido n.º 28, sin cotejar con la norma.
+id = "nl-crow-tractor-agricola"
+name = "Tractor agrícola con remolque 18,00 m (CROW)"
+class = "Landbouwvoertuig 1"
+# 19,1°, redondeado hacia abajo.
+max_steer = 0.333357887130
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "camion"
+
+[[units]]
+length = 6.000
+width = 3.000
+height = { metres = 3.61, basis = "reference", document = "AGCO GmbH, Fendt · Fendt 1000 Vario, folleto en alemán (DE/1902)", locator = "p. 39, «Technische Daten», «Abmessungen», 1042, 1046 y 1050 Vario: «Gesamthöhe Fahrerkabine bei Serienbereifung mit VarioGuide» 3606 mm (3570 sin él), con «Radstand» 3300, «Gesamtlänge» 6350 y «Gesamtbreite bei Serienbereifung» 2750", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el Fendt 1000 Vario, el más alto de los tractores corrientes de ese tamaño, de ruedas delanteras menores, cuya ficha se pudo leer: 3606 mm, redondeado a 3,610 m. El XERION de CLAAS, más alto (hasta 3990 mm), es un portaimplementos de cuatro ruedas iguales, y el pedido da al suyo una trocha delantera de 2,00 m y una trasera de 3,00 m. CROW da 4,00 m, el máximo legal, y no el alto de un vehículo" }
+front_overhang = 1.250
+rear_overhang = 1.000
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.000
+
+[units.steer_axle]
+position = 1.250
+track = 1.450
+tyre_width = 0.55
+
+[units.rear_axle]
+position = 5.000
+track = 2.350
+tyre_width = 0.65
+
+[[units]]
+length = 10.500
+width = 3.000
+height = { metres = 4.0, basis = "reference", document = "Schuitemaker · RAPIDE Opraap-/Dubbeldoelwagen, folleto en neerlandés (SCHU170472)", locator = "pp. 4 y 5, Rapide 7800: «Afmeting standaard (lxbxh) cm 1067x299x400»", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase, de la ficha oficial de su fabricante o carrocero, redondeado hacia arriba al centímetro y sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Se toma el Rapide 7800 de Schuitemaker, un remolque forrajero de tres ejes casi del largo y del ancho del pedido, 10,67 × 2,99 m: 400 cm, 4,000 m, también el máximo legal. El pedido no dice qué remolque es: el modelo 3D lo dibuja como plataforma de pacas. CROW da 4,00 m, el máximo legal, y no el alto de un vehículo" }
+front_overhang = -1.500
+rear_overhang = 5.250
+corner_chamfer = 0.0
+towed_from_hitch = 6.750
+
+[units.rear_axle]
+position = 5.250
+track = 1.500
+tyre_width = 0.50
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 1» (tractor + farm trailer), «CROW 2012 (NL)»: «overall length» 18,00 m; «Tractor: pin-behind, width 3,00», «spacing 1,25/3,75», «pin offset 6,00/1,00»; «Trailer: hitch», «width 3,00, 3 axles», «spacing 1,50/10,50/6,75»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Los 6,00 m del «pin offset» se leen como el largo del tractor, 1,25 + 3,75 + 1,00, y el 1,00 m, como la distancia de su eje trasero al enganche («pin-behind»), que queda en su cola. Remolque: 1,50 m de lanza, 10,50 m de caja y 6,75 m del enganche al centro de sus tres ejes. Así cierra el largo total: 6,00 + 1,50 + 10,50 = 18,00 m. Voladizo trasero = 1,50 + 10,50 − 6,75 = 5,25 m. El pedido no da la distancia entre los tres ejes del remolque, y se dibujan a 1,50 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 1» (tractor + farm trailer), «CROW 2012 (NL)»: «front axle track 2,00, rear axle track 3,00» en el tractor y «track 2,00» en el remolque"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. Los neumáticos se suponen de 0,55 m delante y 0,65 m detrás en el tractor y de 0,50 m en el remolque, anchos corrientes en tractores de ese tamaño: vía = 2,00 − 0,55 = 1,450 m, 3,00 − 0,65 = 2,350 m y 2,00 − 0,50 = 1,500 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 1» (tractor + farm trailer), «CROW 2012 (NL)»: «Steering lock (°)» 19,1"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,41 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,30 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 1» (tractor + farm trailer), «CROW 2012 (NL)»: «articulating angle 70°»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "El pedido da 70° de articulación máxima, redondeados hacia abajo. Su otro ángulo («pitch 20°») es el de cabeceo, que la planta no usa"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 1» (tractor + farm trailer), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

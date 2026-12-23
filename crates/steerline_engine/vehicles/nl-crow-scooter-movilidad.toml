@@ -1,0 +1,55 @@
+# Scooter de movilidad 1,32 m (CROW): el «Scootmobiel» de los vehículos de
+# referencia neerlandeses, con cuatro ruedas. Medidas provisionales, del pedido
+# n.º 28, sin cotejar con la norma.
+id = "nl-crow-scooter-movilidad"
+name = "Scooter de movilidad 1,32 m (CROW)"
+class = "Scootmobiel"
+# 19,5°, redondeado hacia abajo.
+max_steer = 0.340339204138
+silueta = "auto"
+
+[[units]]
+length = 1.320
+width = 0.720
+height = { metres = 1.30, basis = "design", document = "CROW (Países Bajos) · ASVV 2021, página abierta en línea (consultada el 23-12-2026)", locator = "tabla 5.2/4, scootmobiel: alto de 1,00 a 1,30 m", derived = "El pedido no da el alto. CROW da un rango, y se toma su extremo superior (lado seguro): 1,30 m. El Ceres SE de Vermeiren, de 1300 mm de largo, mide 1280 mm (Scootmobielen, folleto en neerlandés, 06/2024, p. 7)" }
+front_overhang = 0.150
+rear_overhang = 0.250
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.150
+track = 0.620
+tyre_width = 0.10
+
+[units.rear_axle]
+position = 1.070
+track = 0.620
+tyre_width = 0.10
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Scootmobiel», «CROW 2021 (NL)»: «Length (m)» 1,32, «Width (m)» 0,72, «Front axles» 1, «Rear axles» 1, «Axle spacing (m)» 0,15 / 0,92 / 0,00"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las tres cifras de «Axle spacing» son, según el pedido, el voladizo delantero, la batalla y el voladizo trasero, que deja en cero: es largo − voladizo delantero − batalla = 1,32 − 0,15 − 0,92 = 0,25 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Scootmobiel», «CROW 2021 (NL)»: «Track (m)» 0,72"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,10 m: vía = 0,72 − 0,10 = 0,620 m en los dos ejes"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Scootmobiel», «CROW 2021 (NL)»: «Steering lock (°)» 19,5"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 3,10 m del centro de giro, y la esquina delantera exterior de la carrocería, a 3,15 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Scootmobiel», «CROW 2021 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

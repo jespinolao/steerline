@@ -55,6 +55,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 스페인 | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | 프랑스 | — | — | Sétra 2006 |
 | 이탈리아 | — | — | DM 2001 |
+| 네덜란드 | CROW ¹ | 17 | — |
 | 덴마크 | Vejregler | 13 | Vejregler 2023 |
 | 스웨덴 | VGU | 18 | VGU 2024 |
 | 노르웨이 | N100 | 6 | N-V120 |
@@ -68,6 +69,8 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 호주 | Austroads | 12 | Austroads 2026, MRWA 2026 (서오스트레일리아주) |
 | 뉴질랜드 | RTS 18 | 4 | — |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |
+
+¹ 치수는 사용자가 요청에 적어 준 값입니다. 지금까지 CROW 수치와 대조한 것은 승용차와 트럭뿐입니다.
 
 이 밖에 제작사 데이터를 쓴 차량이 87종 있습니다. 승용차, 밴, 버스, 트럭, 이륜자동차, 긴급자동차, 작업 기계입니다.
 

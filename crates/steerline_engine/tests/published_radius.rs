@@ -1394,7 +1394,7 @@ const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutsla
 /// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
 /// radius on or outside it, never inside; the printed radius of the others is
 /// that of another turn (`OWN_TEST`), or they have none (`NO_RADIUS`).
-const DESIGN_ANGLE: [(&str, f64, &str, bool); 31] = [
+const DESIGN_ANGLE: [(&str, f64, &str, bool); 48] = [
     ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
     ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),
     ("se-vgu-camion-cisterna", 42.5, RIGID_ANGLE, false),
@@ -1445,13 +1445,93 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 31] = [
         "hjuldrejning 11,1/16,7 og 50 gon",
         true,
     ),
+    // The Netherlands' vehicles, with the angle request no. 28 gives them,
+    // unchecked against CROW's publication (tests/crow.rs).
+    (
+        "nl-crow-scooter-movilidad",
+        19.5,
+        "«Steering lock (°)» 19,5",
+        true,
+    ),
+    ("nl-crow-automovil", 33.3, "«Steering lock (°)» 33,3", true),
+    ("nl-crow-ambulancia", 42.9, "«Steering lock (°)» 42,9", true),
+    (
+        "nl-crow-casa-rodante",
+        37.8,
+        "«Steering lock (°)» 37,8",
+        true,
+    ),
+    ("nl-crow-camion", 34.8, "«Steering lock (°)» 34,8", true),
+    (
+        "nl-crow-cosechadora",
+        31.3,
+        "«Steering lock (°)» 31,3",
+        true,
+    ),
+    (
+        "nl-crow-camion-rescate",
+        34.7,
+        "«Steering lock (°)» 34,7",
+        true,
+    ),
+    ("nl-crow-bomberos", 36.2, "«Steering lock (°)» 36,2", true),
+    ("nl-crow-bus-2-ejes", 45.7, "«Steering lock (°)» 45,7", true),
+    ("nl-crow-bus-3-ejes", 47.5, "«Steering lock (°)» 47,5", true),
+    (
+        "nl-crow-automovil-caballos",
+        22.4,
+        "«Steering lock (°)» 22,4",
+        true,
+    ),
+    (
+        "nl-crow-automovil-remolque",
+        19.9,
+        "«Steering lock (°)» 19,9",
+        true,
+    ),
+    (
+        "nl-crow-automovil-bote",
+        17.6,
+        "«Steering lock (°)» 17,6",
+        true,
+    ),
+    (
+        "nl-crow-semirremolque",
+        22.6,
+        "«Steering lock (°)» 22,6",
+        true,
+    ),
+    (
+        "nl-crow-tractor-agricola",
+        19.1,
+        "«Steering lock (°)» 19,1",
+        true,
+    ),
+    (
+        "nl-crow-bus-articulado",
+        35.3,
+        "«Steering lock (°)» 35,3",
+        true,
+    ),
+    (
+        "nl-crow-camion-remolque",
+        29.4,
+        "«Steering lock (°)» 29,4",
+        true,
+    ),
 ];
 
 /// Design vehicles whose standard prints no radius, only the angle of their
 /// front wheels, which governs them (`DESIGN_ANGLE`): they are in no list of
 /// radii. The circles of Denmark's, read on the plates of their tracking
-/// curves, are in tests/vejregler.rs.
-const NO_RADIUS: [&str; 13] = [
+/// curves, are in tests/vejregler.rs. The Netherlands' take the angle of
+/// request no. 28, which gives no radius. CROW's turning circles read so far,
+/// the car's 11,58 m across and the 13,30 m of the truck and the fire truck,
+/// do not say where they are measured: `CIRCLES`, in tests/crow.rs, checks
+/// that the angle puts the car's outer front wheel and the trucks' outer
+/// front corner on them. The scooter's, 2,60 to 3,00 m across, is less than
+/// half the one its angle gives.
+const NO_RADIUS: [&str; 30] = [
     "dk-vr-tractor-barredor",
     "dk-vr-automovil",
     "dk-vr-bus-12",
@@ -1465,6 +1545,23 @@ const NO_RADIUS: [&str; 13] = [
     "dk-vr-semirremolque",
     "dk-vr-tren-modular",
     "dk-vr-transporte-especial",
+    "nl-crow-scooter-movilidad",
+    "nl-crow-automovil",
+    "nl-crow-ambulancia",
+    "nl-crow-casa-rodante",
+    "nl-crow-camion",
+    "nl-crow-cosechadora",
+    "nl-crow-camion-rescate",
+    "nl-crow-bomberos",
+    "nl-crow-bus-2-ejes",
+    "nl-crow-bus-3-ejes",
+    "nl-crow-automovil-caballos",
+    "nl-crow-automovil-remolque",
+    "nl-crow-automovil-bote",
+    "nl-crow-semirremolque",
+    "nl-crow-tractor-agricola",
+    "nl-crow-bus-articulado",
+    "nl-crow-camion-remolque",
 ];
 
 /// Design vehicles whose printed radius is not that of their outermost front

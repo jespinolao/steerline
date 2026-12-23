@@ -285,6 +285,7 @@ category =
     .ca-bc-moti = Canadá — BC MoTI
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
+    .nl-crow = Países Bajos — CROW
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

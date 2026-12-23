@@ -1,0 +1,12 @@
+# Automóvil 4,88 m (CROW): ficha de forma del modelo 3D. Vehículo de
+# referencia de los Países Bajos, de 1,73 m de alto: la forma del SUV Toyota
+# Highlander de la biblioteca, a las medidas de su archivo. Solo cambia el
+# color.
+base = "ficha-suv-toyota-highlander-2021"
+vehicles = ["nl-crow-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [156, 184, 190]
+paint_note = "color de catálogo: verde azulado claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

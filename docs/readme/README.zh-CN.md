@@ -55,6 +55,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 西班牙 | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | 法国 | — | — | Sétra 2006 |
 | 意大利 | — | — | DM 2001 |
+| 荷兰 | CROW ¹ | 17 | — |
 | 丹麦 | Vejregler | 13 | Vejregler 2023 |
 | 瑞典 | VGU | 18 | VGU 2024 |
 | 挪威 | N100 | 6 | N-V120 |
@@ -68,6 +69,8 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 澳大利亚 | Austroads | 12 | Austroads 2026, MRWA 2026（西澳大利亚州） |
 | 新西兰 | RTS 18 | 4 | — |
 | 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |
+
+¹ 尺寸来自用户的请求。目前仅小客车和载重汽车的尺寸已与 CROW 的数据核对。
 
 另有 87 种车辆采用制造商数据：轿车、厢式车、客车、货车、摩托车、应急车辆和工程机械。
 

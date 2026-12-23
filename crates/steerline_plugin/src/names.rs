@@ -169,7 +169,7 @@ mod tests {
     /// Las normas de los vehículos de diseño, como cierran su nombre. El de
     /// la española, «3.1-IC», y el de la keniana, «RDM 1.3», llevan un punto
     /// que no es decimal.
-    const STANDARDS: [&str; 20] = [
+    const STANDARDS: [&str; 21] = [
         "(AASHTO)",
         "(REDEVU)",
         "(DG-2018)",
@@ -190,6 +190,7 @@ mod tests {
         "(BC MoTI)",
         "(TPDM)",
         "(RDM 1.3)",
+        "(CROW)",
     ];
 
     /// Los idiomas que traducen los nombres: todos menos el castellano.

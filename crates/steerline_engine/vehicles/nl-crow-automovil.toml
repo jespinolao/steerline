@@ -1,0 +1,63 @@
+# Automóvil 4,88 m (CROW): el «Personenauto» de los vehículos de referencia
+# neerlandeses. Medidas del pedido n.º 28, cotejadas con la ASVV 2012, que
+# reproduce un informe de SWOV; del pedido son el voladizo delantero, el ancho
+# de los neumáticos, que sale de su trocha, y el ángulo de las ruedas.
+id = "nl-crow-automovil"
+name = "Automóvil 4,88 m (CROW)"
+class = "Personenauto"
+# 33,3°, redondeado hacia abajo.
+max_steer = 0.581194640914
+silueta = "auto"
+
+[[units]]
+length = 4.880
+width = 1.830
+height = { metres = 1.73, basis = "design", document = "SWOV (Países Bajos) · Maatgevende normen in de Nederlandse richtlijnen voor wegontwerp (informe R-2014-38, 2014)", locator = "tablas 3.5 (p. 22) y 3.9 (pp. 25 y 26): «hoogte (m)» 1,73, de la ASVV 2012 (CROW, publicación 723, figura 5.2/12, p. 185) y de la publicación 279 de CROW (tabla 12)", derived = "El pedido no da el alto. Es el que CROW da a su automóvil, el percentil 95 de los neerlandeses" }
+front_overhang = 0.900
+rear_overhang = 1.210
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.560
+tyre_width = 0.18
+
+[units.rear_axle]
+position = 3.670
+track = 1.560
+tyre_width = 0.18
+
+[[sources]]
+document = "SWOV (Países Bajos) · Maatgevende normen in de Nederlandse richtlijnen voor wegontwerp (informe R-2014-38, 2014)"
+locator = "tablas 3.5 (p. 22) y 3.9 (pp. 25 y 26), que recogen la ASVV 2012 (CROW, publicación 723, figura 5.2/12, p. 185) y la publicación 279 de CROW (tabla 12): «Lengte (m)» 4,88, «breedte (m)» 1,83, «hoogte (m)» 1,73, «wielbasis (m)» 2,77, «spoorbreedte (m)» 1,56 y «draaicirkel (m)» 11,58"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "track"]
+derived = "Son las del pedido n.º 28, que así quedan cotejadas. CROW toma el percentil 95 de los automóviles neerlandeses"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto», «CROW 2012 (NL)»: «Length (m)» 4,88, «Width (m)» 1,83, «Front axles» 1, «Rear axles» 1, «Axle spacing (m)» 0,90 / 2,77 / 0,00"
+variant = "Standard"
+fields = ["front_overhang", "rear_overhang"]
+derived = "El voladizo delantero es la primera cifra de «Axle spacing»: 0,90 m, sin cotejar con la norma. El trasero es largo − voladizo delantero − batalla = 4,88 − 0,90 − 2,77 = 1,21 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto», «CROW 2012 (NL)»: «Track (m)» 1,74"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. La vía entre centros es la «spoorbreedte» de CROW, 1,56 m, y el neumático, lo que le falta para la trocha exterior del pedido: 1,74 − 1,56 = 0,18 m"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto», «CROW 2012 (NL)»: «Steering lock (°)» 33,3"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 5,79 m del centro de giro, y la esquina delantera exterior de la carrocería, a 6,31 m. Son los 11,58 m de diámetro que CROW le imprime («draaicirkel»)"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Personenauto», «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de las carrocerías"

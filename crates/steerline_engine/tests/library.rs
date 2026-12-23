@@ -127,8 +127,10 @@ fn only_the_sources_of_a_body_plan_name_it() {
 /// Legacy profiles and commercial dual-tyre profiles reach the body side, unless
 /// their sheet gives the width over the rear wheels: the O 500 U's rear view gives
 /// 2 464 mm over them, narrower than the 2 515 mm of its front view; Sweden's VGU
-/// prints the 2,6 m of the plough truck, narrower than its 3,7 m blade; and
-/// Taiwan's MOTC draws the car's wheels 0,15 m inside each side of its body.
+/// prints the 2,6 m of the plough truck, narrower than its 3,7 m blade;
+/// Taiwan's MOTC draws the car's wheels 0,15 m inside each side of its body; and
+/// request no. 28 gives the outer width of the wheels of the Netherlands'
+/// vehicles.
 #[test]
 fn rear_wheel_traces_match_the_documented_width() {
     const WIDTH_OVER_THE_REAR_WHEELS: [&str; 3] = [
@@ -156,6 +158,7 @@ fn rear_wheel_traces_match_the_documented_width() {
         let has_documented_wheel_envelope = (v.id.starts_with("ficha-")
             && !matches!(v.class.as_str(), "Bus" | "Camión"))
             || unit.rear_axle.track == 0.0
+            || v.id.starts_with("nl-crow-")
             || WIDTH_OVER_THE_REAR_WHEELS.contains(&v.id.as_str());
         let half = if has_documented_wheel_envelope {
             (unit.rear_axle.track + unit.rear_axle.tyre_width) / 2.0
@@ -230,10 +233,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 256);
+    assert_eq!(ids.len(), 273);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 256);
+    assert_eq!(ids.len(), 273);
 }
 
 #[test]
@@ -373,6 +376,11 @@ fn every_builtin_names_its_silhouette() {
             | "hk-tpdm-automovil"
             | "hk-tpdm-automovil-grande"
             | "ke-rdm-utilitario"
+            | "nl-crow-scooter-movilidad"
+            | "nl-crow-automovil"
+            | "nl-crow-automovil-caballos"
+            | "nl-crow-automovil-remolque"
+            | "nl-crow-automovil-bote"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -412,6 +420,9 @@ fn every_builtin_names_its_silhouette() {
             | "hk-tpdm-bus-metro"
             | "hk-tpdm-bus-12"
             | "ke-rdm-bus"
+            | "nl-crow-casa-rodante"
+            | "nl-crow-bus-2-ejes"
+            | "nl-crow-bus-3-ejes"
             | "aashto-bus-14"
             | "aashto-city-bus"
             | "aashto-s-bus-12" => Bus,
@@ -460,6 +471,13 @@ fn every_builtin_names_its_silhouette() {
             | "hk-tpdm-bomberos"
             | "ke-rdm-camion"
             | "ke-rdm-camion-remolque"
+            | "nl-crow-ambulancia"
+            | "nl-crow-camion"
+            | "nl-crow-cosechadora"
+            | "nl-crow-camion-rescate"
+            | "nl-crow-bomberos"
+            | "nl-crow-tractor-agricola"
+            | "nl-crow-camion-remolque"
             | "aashto-su-9"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
@@ -512,6 +530,7 @@ fn every_builtin_names_its_silhouette() {
             | "ke-rdm-semirremolque-18"
             | "ke-rdm-semirremolque-22"
             | "ke-rdm-interlink"
+            | "nl-crow-semirremolque"
             | "aashto-wb-28d"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
@@ -523,6 +542,7 @@ fn every_builtin_names_its_silhouette() {
             | "pl-wrd31-bus-articulado"
             | "dk-vr-bus-biarticulado"
             | "ke-rdm-bus-articulado"
+            | "nl-crow-bus-articulado"
             | "aashto-a-bus" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
