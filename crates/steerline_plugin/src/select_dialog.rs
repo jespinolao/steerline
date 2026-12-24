@@ -60,6 +60,7 @@ pub enum Category {
     Laos,
     Lithuania,
     Ethiopia,
+    Uganda,
     Car,
     Suv,
     Pickup,
@@ -80,7 +81,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 65] = [
+const CATEGORIES: [Category; 66] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -128,6 +129,7 @@ const CATEGORIES: [Category; 65] = [
     Category::Laos,
     Category::Lithuania,
     Category::Ethiopia,
+    Category::Uganda,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -199,6 +201,7 @@ impl Category {
             Category::Laos => tr!("category", "la-rdm"),
             Category::Lithuania => tr!("category", "lt-r3601"),
             Category::Ethiopia => tr!("category", "et-era"),
+            Category::Uganda => tr!("category", "ug-urdm"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -375,6 +378,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Lithuania
     } else if v.id.starts_with("et-era-") {
         Category::Ethiopia
+    } else if v.id.starts_with("ug-urdm-") {
+        Category::Uganda
     } else {
         Category::Custom
     }
@@ -465,6 +470,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Laos => " (RDM Laos)",
         Category::Lithuania => " (R 36-01)",
         Category::Ethiopia => " (ERA)",
+        Category::Uganda => " (URDM)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1511,6 +1517,7 @@ mod tests {
             "la-rdm-mio",
             "lt-r3601-mio",
             "et-era-mio",
+            "ug-urdm-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

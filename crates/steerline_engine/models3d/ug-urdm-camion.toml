@@ -1,0 +1,15 @@
+# Camión DV-2 9,10 m (URDM): ficha de forma del modelo 3D. Vehículo de
+# diseño de Uganda (URDM, 2023): la forma del camión CO del DNIT brasileño,
+# que tiene su misma planta, a las medidas de su archivo. Cambian los
+# colores.
+base = "br-dnit-co"
+vehicles = ["ug-urdm-camion"]
+style = "furgon"
+
+[colors]
+paint = [168, 206, 190]
+paint_note = "color de catálogo: verde menta claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [231, 231, 226]
+cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"

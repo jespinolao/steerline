@@ -87,6 +87,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | ガーナ | RDG | 7 | RDG 2023 |
 | ナイジェリア | FMW | 4 | AASHTO |
 | エチオピア | ERA | 4 | ERA 2013 |
+| ウガンダ | URDM | 6 | — |
 | ケニア | RDM 1.3 | 9 | RDM 1.3 |
 | タンザニア | RGDM | 5 | RGDM 2011 |
 | マラウイ | LVRM | 3 | LVRM 2020 |

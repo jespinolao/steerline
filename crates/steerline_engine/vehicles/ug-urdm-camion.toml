@@ -1,0 +1,55 @@
+# Camión DV-2 9,10 m (URDM): el «Single unit truck», camión de dos ejes,
+# vehículo de diseño de Uganda, Road Design Manual, volumen VI: Urban Roads
+# (URDM, 2023), Table 2.25, DV-2.
+id = "ug-urdm-camion"
+name = "Camión DV-2 9,10 m (URDM)"
+class = "Single unit truck"
+# atan(6.10 / (sqrt(12.80² - 6.10²) - 1.30)) = 31.503°
+max_steer = 0.549836
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)", locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit truck» (DV-2), columna «Height»: 4,1" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit truck» (DV-2): largo 9,1, ancho 2,6, voladizos 1,2 y 1,8 y batalla 6,1 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 1,80 = 9,10 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit truck» (DV-2): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit truck» (DV-2): «Minimum design turning radius (m)», 12,8, y «Minimum inside radius (m)», 8,5"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo se miden los radios de la tabla. El de giro se lee en el borde exterior de la rueda delantera exterior, puesta en el costado de la carrocería. Ahí lo mide el manual brasileño del DNIT (IPR 740, 2010, p. 179), que da los mismos 12,8 m a un camión de las mismas cotas, el CO de la biblioteca, y ahí lo dibuja el Road Design Manual de Kenia, país vecino (volumen 1, parte 3, 2025, pp. 27 y 28). Y de las tres lecturas que se probaron, es la que más se acerca al radio interior de la tabla. δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 12,80 m: atan(6,10 / (√(12,80² − 6,10²) − 1,30)) = 31,503°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el costado interior pasa así a 8,67 m del centro; con ese radio en la esquina delantera pasaría a 7,94 m, y en el centro del eje delantero, a 9,96 m, frente a los 8,5 impresos (prueba crates/steerline_engine/tests/urdm.rs). Son 0,17 m por fuera, y en un giro sostenido, 0,15: por dentro barre menos que lo impreso. Los dos radios no salen de un mismo ángulo con las ruedas dentro del ancho: para dar los dos, tendrían que asomar 0,08 m de cada costado. Rige el de giro, que da el ángulo menor. La esquina delantera exterior pasa a 13,41 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit truck» (DV-2): la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

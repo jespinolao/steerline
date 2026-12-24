@@ -1,0 +1,55 @@
+# Automóvil 4,80 m (URDM): el «DESIGN VEHICLE» de los estacionamientos,
+# vehículo de diseño de Uganda, Road Design Manual, volumen VI: Urban Roads
+# (URDM, 2023), parte 2, plano PA-05.
+id = "ug-urdm-automovil"
+name = "Automóvil 4,80 m (URDM)"
+class = "DESIGN VEHICLE"
+# atan(2.85 / (sqrt(5.85² - 2.85²) - 0.90)) = 34.104°
+max_steer = 0.595225
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.800
+height = { metres = 2.0, basis = "design", document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 2: Standard Drawings (URDM, julio de 2023)", locator = "plano PA-05 «Standard Parking Details» (p. 71 del PDF), «DESIGN VEHICLE», símbolo «h», «OVERALL HEIGTH»: 2,00 m" }
+front_overhang = 0.750
+rear_overhang = 1.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.750
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.600
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 2: Standard Drawings (URDM, julio de 2023)"
+locator = "plano PA-05 «Standard Parking Details» (p. 71 del PDF), «DESIGN VEHICLE»: «OVERALL LENGTH», 4,80 m; «OVERALL WIDTH», 1,80 m; «WHEEL BASE», 2,85 m; «FRONT OVERHANG», 0,75 m, y «REAR OVERHANG», 1,20 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,75 + 2,85 + 1,20 = 4,80 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 2: Standard Drawings (URDM, julio de 2023)"
+locator = "plano PA-05 «Standard Parking Details» (p. 71 del PDF), «DESIGN VEHICLE»: da el ancho, 1,80 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el plano no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 2: Standard Drawings (URDM, julio de 2023)"
+locator = "plano PA-05 «Standard Parking Details» (p. 71 del PDF), «DESIGN VEHICLE», «MINIMUM TURNING RADII»: «OUTSIDE FRONT WHEEL», 5,85 m, el del círculo «KERB-TO-KERB»; «OUTSIDE POINT, FRONT BUMPER», 6,20 m, el del círculo «WALL-TO-WALL», e «INSIDE REAR WHEEL», 3,10 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El plano da dos radios del frente: el de la rueda delantera exterior y el del punto exterior del parachoques. Se calcula el ángulo con cada uno y se toma el menor (lado seguro), el de la rueda, puesta en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 2,85 m, w = 1,80 m y R = 5,85 m: atan(2,85 / (√(5,85² − 2,85²) − 0,90)) = 34,104°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con los 6,20 m en la esquina delantera, los que una tabla de la parte 1 (p. 1-86) da a un «Passenger vehicle» sin decir dónde los mide, saldrían 34,494°. Los tres radios del plano no salen de un mismo ángulo con esta batalla: con el de la rueda, la esquina pasa a 6,25 m del centro, 0,05 m por fuera de los 6,20, y el costado interior, a 3,31 m, 0,21 m por fuera de los 3,10: por dentro barre menos que lo impreso. El radio interior corresponde a una batalla mayor: con los 3,10 m que da a su automóvil la guía sudafricana que el plano cita como fuente saldría a 3,16 m (prueba crates/steerline_engine/tests/urdm.rs)"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 2: Standard Drawings (URDM, julio de 2023)"
+locator = "plano PA-05 «Standard Parking Details» (p. 71 del PDF), «DESIGN VEHICLE»: dibuja el automóvil en planta con las esquinas redondeadas, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

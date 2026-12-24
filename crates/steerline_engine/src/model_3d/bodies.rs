@@ -198,6 +198,8 @@ impl Style {
             | "mw-lvrm-automovil"
             | "lt-r3601-automovil"
             | "et-era-utilitario"
+            | "ug-urdm-utilitario"
+            | "ug-urdm-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

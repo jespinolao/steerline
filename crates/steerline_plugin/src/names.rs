@@ -197,7 +197,7 @@ mod tests {
     /// Las normas de los vehículos de diseño, como cierran su nombre. El de
     /// la española, «3.1-IC», el de la keniana, «RDM 1.3», y el de la
     /// ucraniana, «HBN V.2.3-555», llevan puntos que no son decimales.
-    const STANDARDS: [&str; 45] = [
+    const STANDARDS: [&str; 46] = [
         "(AASHTO)",
         "(REDEVU)",
         "(DG-2018)",
@@ -242,6 +242,7 @@ mod tests {
         "(RDM Laos)",
         "(R 36-01)",
         "(ERA)",
+        "(URDM)",
         "(CROW)",
     ];
 

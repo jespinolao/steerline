@@ -1,0 +1,62 @@
+# Bus DV-3 12,10 m (URDM): el «Single unit bus», bus de dos ejes, vehículo de
+# diseño de Uganda, Road Design Manual, volumen VI: Urban Roads (URDM, 2023),
+# Table 2.25, DV-3.
+id = "ug-urdm-bus"
+name = "Bus DV-3 12,10 m (URDM)"
+class = "Single unit bus"
+# atan(7.60 / (sqrt(12.80² - 7.60²) - 1.30)) = 40.181°
+max_steer = 0.701286
+silueta = "bus"
+
+[[units]]
+length = 12.100
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)", locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit bus» (DV-3), columna «Height»: 4,1" }
+front_overhang = 2.100
+rear_overhang = 2.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit bus» (DV-3): largo 12,1, ancho 2,6, voladizos 2,1 y 2,4 y batalla 7,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,10 + 7,60 + 2,40 = 12,10 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit bus» (DV-3): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit bus» (DV-3): «Minimum design turning radius (m)», 12,8, y «Minimum inside radius (m)», 7,4"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo se miden los radios de la tabla. El de giro se lee en el borde exterior de la rueda delantera exterior, puesta en el costado de la carrocería. Ahí lo dibuja el Geometric Design Manual de Etiopía (2013, pp. 5-6 y 5-7), que imprime los mismos dos radios para un bus de las mismas cotas, y también el Road Design Manual de Kenia, país vecino (volumen 1, parte 3, 2025, pp. 27 y 28), en uno con 0,20 m más de cola. Y de las tres lecturas que se probaron, es la que más se acerca al radio interior de la tabla. δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 12,80 m: atan(7,60 / (√(12,80² − 7,60²) − 1,30)) = 40,181°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el costado interior pasa así a 7,79 m del centro; con ese radio en la esquina delantera pasaría a 5,97 m, y en el centro del eje delantero, a 9,05 m, frente a los 7,4 impresos (prueba crates/steerline_engine/tests/urdm.rs). Son 0,39 m por fuera, y en un giro sostenido, 0,30: por dentro barre menos que lo impreso. Los dos radios no salen de un mismo ángulo con las ruedas dentro del ancho: para dar los dos, tendrían que asomar 0,15 m de cada costado. Rige el de giro, que da el ángulo menor, como en esos dos buses. La esquina delantera exterior pasa a 14,15 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 1.19 «Minimum Turning Radii», p. 1-86, «Single Unit Bus»: 13.1m; «Source: CSIR Chapter 7 Volume II Roads»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "No rige, y es una excepción a la regla de la biblioteca, que entre dos radios toma el que da el ángulo menor. La tabla copia los radios de una guía sudafricana (CSIR, Guidelines for Human Settlement Planning and Design, 2000, capítulo 7, pp. 4 y 5), cuyo bus lleva la misma batalla, el mismo ancho y el mismo voladizo delantero, y 0,20 m más de cola. El del DV-3 es el de la tabla de sus medidas, a la que el manual remite para el diseño geométrico (pp. 2-81 y 2-196). Con 13,1 m en la rueda, el ángulo sería de 39,045°, 1,14° menos, y en un giro sostenido el costado interior pasaría a 8,07 m, 0,67 m por fuera de los 7,4 que la fila del DV-3 imprime, y no a 0,30 (prueba crates/steerline_engine/tests/urdm.rs). Esta tabla tampoco dice dónde mide. Los 6,2 m que da al automóvil son los que el plano PA-05 de la parte 2 pone en el parachoques, y leídos así, en la esquina delantera, los 13,1 pedirían un ángulo mayor, 45,362°"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Single unit bus» (DV-3): la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

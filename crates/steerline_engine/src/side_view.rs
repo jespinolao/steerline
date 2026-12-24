@@ -1862,7 +1862,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 431);
+        assert_eq!(vehicles.len(), 437);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

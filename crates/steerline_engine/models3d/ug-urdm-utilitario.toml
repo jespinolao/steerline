@@ -1,0 +1,12 @@
+# Utilitario 4×4 DV-1 5,80 m (URDM): ficha de forma del modelo 3D. Vehículo
+# de diseño de Uganda (URDM, 2023), de 2,33 m de alto, los del Land Cruiser
+# 78 con su parrilla de techo: la forma del 4×4 de Mozambique, igual en
+# todas sus medidas, la de la serie 70 de la marca. Solo cambia el color.
+base = "mz-ane-utilitario"
+vehicles = ["ug-urdm-utilitario"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [236, 236, 231]
+paint_note = "color de catálogo: blanco, el que pide un pliego público para los 4×4 de una unidad de investigación en Uganda (UK SBS, PS17096, 2017), en un tono suave"

@@ -3299,7 +3299,7 @@ mod tests {
     #[test]
     fn exact_cuts_stay_few() {
         let vehicles = heavy();
-        assert_eq!(vehicles.len(), 207);
+        assert_eq!(vehicles.len(), 210);
         EXACT.with(|e| *e.borrow_mut() = 0);
         for v in &vehicles {
             VehicleModel::new(v).unwrap();

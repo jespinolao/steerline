@@ -3080,6 +3080,83 @@ En metros. «Interior» es lo más cerca del centro que pasa la rueda trasera in
 - **La calzada de una curva de retorno para un solo DV4,** de 6 a 14 m de radio (p. 8-19), sale de superponer la figura del vehículo, que gira más cerrado que la tabla: a giro máximo, la esquina delantera pasa 0,17 m por fuera de su borde (`OVER_THE_SWITCHBACK`). El manual de las carreteras de bajo volumen de 2016 pide más, 13 m en el eje y 8 de ancho (p. B-104), y ahí cabe, con 1,64 m libres por dentro.
 - **Ramales de giro (Table 11-7).** Cada vehículo cabe en la calzada de su condición de tránsito (A, el 4×4; B, el camión y el bus; C, el tracto con semirremolque), en los ocho radios de la tabla, con un carril y sin espacio para pasar a un vehículo detenido (caso 1). El que menos espacio deja es el bus, 0,40 m con 15 m de radio interior.
 
+## Vehículos de diseño de Uganda (URDM)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Works and Transport de Uganda, *Road Design Manual*, volumen VI: *Urban Roads* (URDM), julio de 2023, el manual de las vías urbanas, en dos partes:
+- parte 1, *Design Manual and Appendices*: Table 2.25 «Dimensions of Design Vehicles», p. 2-80, con el alto, el ancho, el largo, los voladizos, la batalla, el radio mínimo de giro y el radio interior mínimo de sus cinco vehículos, los que manda usar en el trazado (p. 2-81), y Tables 2.16 a 2.20, pp. 2-56 a 2-58, con las medidas de las rotondas y, en el texto, el vehículo que cada clase debe admitir;
+- parte 2, *Standard Drawings*: plano PA-05, con las medidas y tres radios de giro del automóvil de los estacionamientos, y planos VT-01 y VT-02, con las vueltas al final de una calle.
+
+Se agregan los seis, con «(URDM)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ug-urdm-utilitario` | 4X4 Passenger car | 2,10 | 5,80 | 2,33 | 0,90 | 3,40 | — | 1,50 | 7,3 | 32,149° |
+| `ug-urdm-camion` | Single unit truck | 2,60 | 9,10 | 4,10 | 1,20 | 6,10 | — | 1,80 | 12,8 | 31,503° |
+| `ug-urdm-bus` | Single unit bus | 2,60 | 12,10 | 4,10 | 2,10 | 7,60 | — | 2,40 | 12,8 | 40,181° |
+| `ug-urdm-semirremolque-17` | Semitrailer combination large | 2,60 | 16,70 | 4,10 | 0,90 | 6,10 + 9,10 | 0 | 0,60 | 13,7 | 29,083° |
+| `ug-urdm-semirremolque-21` | Interstate Semitrailer | 2,60 | 21,00 | 4,10 | 1,20 | 6,10 + 12,80 | 0 | 0,90 | 13,7 | 29,083° |
+| `ug-urdm-automovil` | DESIGN VEHICLE | 1,80 | 4,80 | 2,00 | 0,75 | 2,85 | — | 1,20 | 5,85 | 34,104° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote a su eje. «Enganches» da dónde va el pivote: sobre el eje trasero del tracto. El voladizo trasero es el de la última unidad.
+
+Algunas filas repiten vehículos que la biblioteca ya trae de otras normas. El DV-1 tiene las cotas y el radio del DV1 de Kenia, y el DV-2, la planta y el radio del CO de Brasil. El DV-3 es el bus DV3 de Etiopía, cota por cota, y el de Kenia con 0,20 m menos de cola. El DV-4 es el WB-15 de AASHTO, el de la lámina chilena de REDEVU (`redevu-tracto-semirremolque`), que lo acota con pares de ejes, y el DV-5, el DV9 de Kenia con 1,00 m menos. Se agregan igual, porque quien proyecta en Uganda los busca entre los de su país.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio de giro, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. El manual no dice en qué punto del vehículo mide los radios de la Table 2.25. Se lee ahí porque ahí lo miden otras normas en vehículos con las mismas cotas. Kenia, país vecino, y Brasil dan los mismos 7,3 m a uno igual al DV-1, y Brasil, los mismos 12,8 m a uno igual al DV-2. Etiopía dibuja un bus igual al DV-3, con los mismos 12,8 m en esa rueda y 7,4 por dentro, y la lámina chilena del WB-15, igual al DV-4, rotula 13,62 m en ella y 5,87 en la línea interior. Se probaron además tres lecturas, en la rueda, en la esquina delantera y en el centro del eje delantero: la de la rueda es la que más se acerca al radio interior de la tabla en los cuatro primeros. En el DV-5, la del eje queda 4 cm más cerca, pero barrería menos que lo impreso.
+- **El bus gira con los 12,8 m de su fila,** y no con los 13,1 que la Table 1.19 (p. 1-86) da a un «Single Unit Bus». Es una excepción a la regla de la biblioteca, que entre dos radios toma el que da el ángulo menor: con 13,1 m en la rueda serían 39,045°, y no 40,181. La Table 1.19 copia los radios de una guía sudafricana (CSIR, *Guidelines for Human Settlement Planning and Design*, 2000, el «Red Book»), cuyo bus tiene 0,20 m más de cola, y el manual manda trazar con la 2.25 (pp. 2-81 y 2-196). Con ese radio, el costado interior pasaría todavía más lejos del que imprime la fila del DV-3. La Table 1.19 tampoco dice dónde mide: los 6,2 m que da al automóvil son los que el plano PA-05 pone en el parachoques, y leídos así, en la esquina delantera, los 13,1 pedirían un ángulo mayor, 45,362°.
+- **El automóvil gira con los 5,85 m de la rueda,** que dan un ángulo menor que los 6,20 m del parachoques.
+- **Un solo eje detrás en cada unidad de los dos conjuntos.** La tabla da una batalla a cada una («6.1 & 9.1» y «6.1 & 12.8»), sin decir cuántos ejes lleva, y se toma entera hasta un eje simple, con el que barre más que con pares de ejes. La guía de Alberta, en Canadá, dibuja un vehículo con las cotas del DV-4 y pares de ejes separados 1,20 m, en que la batalla llega al último de cada par (*Highway Geometric Design Guide*, figura D-5a, p. D-40). Los centros quedan entonces a 5,50 y a 9,10 m, como en la lámina chilena, y el manual de Kenia dibuja también así el semirremolque de su DV5 (Figure 3.7, p. 28). Leído así, el DV-4 barrería menos que lo impreso.
+- **Lo que el manual no acota en los conjuntos:** el pivote, sobre el eje trasero del tracto, como en los de AASHTO; el frente del semirremolque, 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje, como en el WB-12 y el WB-20.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla, 4,1 m, en el camión, el bus y los dos conjuntos, con un solo alto por conjunto, y la del plano, 2,00 m, en el automóvil. El 4×4 toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla. Un tracto con un contenedor alto puede pasar de los 4,1 impresos, hasta los 4,3 que admite la ley regional (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0).
+- **Dibujos:** el 4×4 toma la forma del de Mozambique, que tiene sus mismas medidas: la de la serie 70 de Toyota, con el neumático de la hoja del Land Cruiser 78 (225/95 R16). El camión toma la del CO de Brasil, que tiene su misma planta. El bus es uno urbano eléctrico, del tipo del Kayoola EVS que se fabrica en Uganda, con los colores del servicio E-Bus Xpress, blanco, gris oscuro y verde lima, y dos puertas a la izquierda, porque allá se circula por ese lado. Su techo va a 3,73 m, y el climatizador completa los 4,1 de la norma. El automóvil es un utilitario deportivo, con la forma del Toyota Land Cruiser: el plano lo dibuja como un sedán, pero le da 2,00 m de alto. Los dos conjuntos llevan la forma común de los tractos de la biblioteca, con una plataforma tras la cabina, por su batalla de 6,10 m.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera, y comprueba que la esquina delantera del automóvil no quede por dentro de los 6,20 m del parachoques: pasa a 6,25.
+- `crates/steerline_engine/tests/urdm.rs` comprueba el nombre, la clase, que es su fila de la tabla o el rótulo del plano, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los pivotes y las ruedas. Comprueba también que ninguno es más bajo que lo que imprime la norma, que solo el 4×4 es más alto (`HIGHER_THAN_PRINTED`), que el 4×4, el camión y el bus tienen la planta y el ángulo de los de Kenia, Brasil y Etiopía (`TWINS`), y que con pares de ejes el DV-4 es el de la lámina chilena. Y compara cada vehículo con lo demás que imprime el manual.
+
+**El radio interior,** lo más cerca del centro que pasa el costado interior:
+
+| Vehículo | Impreso | Modelo, giro de 180° | Diferencia | Modelo, giro sostenido |
+|---|---|---|---|---|
+| 4×4 DV-1 | 4,2 | 4,37 | +0,17 | 4,36 |
+| Camión DV-2 | 8,5 | 8,67 | +0,17 | 8,65 |
+| Bus DV-3 | 7,4 | 7,79 | +0,39 | 7,70 |
+| Tracto con semirremolque DV-4 | 5,8 | 5,71 | −0,09 | 4,82 |
+| Tracto con semirremolque DV-5 | 2,9 | 1,89 | −1,01 | — |
+| Automóvil del plano PA-05 | 3,10 | 3,32 | +0,22 | 3,31 |
+
+- **En cuatro vehículos pasa por fuera del impreso:** por dentro barren menos que lo que dice la norma (`PRINTED_INNER_UNREACHED`). Sus dos radios no salen de un mismo ángulo con las ruedas dentro del ancho, y rige el de giro, que da el menor. En el 4×4, el camión y el bus, para dar los dos, las ruedas tendrían que asomar 0,08, 0,08 y 0,15 m de cada costado. En el automóvil, el radio interior corresponde a una batalla mayor: con los 3,10 m que le da el «Red Book», la fuente que cita el plano, saldría a 3,16 m.
+- **El giro de 180° de esta tabla** lleva el centro del eje delantero por su círculo mínimo desde el comienzo. Con la rueda exterior en su radio desde el comienzo, como en la figura del manual de Etiopía, el costado interior del bus pasa a 7,75 m, 0,35 por fuera: lo mismo que da la prueba del bus de ese país (`IN_THE_TURN_OF_ETHIOPIAS_FIGURE`).
+- **En los dos conjuntos pasa por dentro:** barren más que lo que dice la norma (lado seguro).
+- **El DV-5 no sostiene el círculo de su radio.** Es el de un giro corto: en uno más largo, el semirremolque se cerraría hacia el centro. El DV-4 sí lo sostiene, y se cierra hasta 4,82 m.
+- **Con los 13,1 m de la Table 1.19,** el costado interior del bus pasaría en un giro sostenido a 8,07 m, 0,67 m por fuera de los 7,4 de su fila, y no a 0,30 (`OTHER_BUS_RADIUS`).
+
+**Las rotondas.** El manual no imprime anchos barridos, pero dice qué vehículo debe admitir cada clase. Con la esquina delantera en el círculo inscrito, en un giro sostenido, cada uno ocupa lo que sigue. El ancho disponible es el de la calzada más ancha de la tabla con el delantal más ancho de su isla:
+
+| Rotonda | Círculo inscrito | Ancho disponible | Vehículos | Ocupan |
+|---|---|---|---|---|
+| Compacta (Table 2.17), la mayor | 30 | 7,0 | camión DV-2 y bus DV-3 | 4,50 y 6,16 |
+| De un carril (Table 2.18), la mayor | 45 | 7,4 | DV-4 y DV-5 | 5,90 y 8,45 |
+| De dos carriles (Table 2.19), la menor | 55 | 9,1 | DV-4 y DV-5 | 5,20 y 7,08 |
+| De zona industrial (Table 2.20), la mayor | 45 | 8,5 | DV-4 y DV-5 | 5,90 y 8,45 |
+
+- **El DV-5 no cabe en las de un carril:** le falta 1,05 m en la mayor. El manual pide que esas y las de dos carriles admitan «a semi-trailer vehicle», sin decir cuál de los dos. En las industriales, que son para los pesados más comunes de la zona, cabe solo desde un círculo inscrito de 44,8 m.
+- **El DV-4 cabe en las de un carril desde unos 34 m,** y la clase empieza en 30.
+- **Las compactas más chicas piden girar más cerrado que la Table 2.25.** A giro máximo, la esquina delantera del camión necesita un círculo inscrito de 26,8 m, y la del bus, uno de 28,3; la clase empieza en 25. En las minirrotondas (Table 2.16), de 13 a 25 m, el camión no puede dar la vuelta entera, aunque su isla suele ser montable.
+
+**Las vueltas al final de una calle.** En la de los buses (VT-01), de 13 m de radio hasta el borde del asfalto, la rueda delantera exterior del bus pasa a 0,20 m del borde, y su esquina delantera lo sobrepasa en 1,14 m. En la de las zonas comerciales e industriales (VT-02), de 16 m, los cuatro pesados giran con toda la carrocería por dentro.
+
+### Lo que no se agregó
+
+- **Otros vehículos que el manual nombra sin dar sus medidas:** el «12.6m urban bus» de los cruces donde giran más de 12 buses por hora (p. 1-36), el «8.8M SERVICE VEHICLE» del plano VT-01, el «Single unit + trailer» de la Table 1.19, con 14 m de radio, y el camión recolector de la p. 1-79, con 12,5 m de radio, cuya figura imprime sus cifras cortadas.
+- **Su tabla de fricción lateral,** la Table 2.32 (p. 2-90): contradice los radios mínimos que ella misma imprime, y con ella Steerline admitiría más velocidad que esos radios. Las cifras están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md), en «Lo que falta».
+- **El volumen de trazado del mismo manual,** *Volume I: Geometric Design* (enero de 2010), al que este remite, no se halló. Podría decir dónde se miden los radios y cuántos ejes llevan los conjuntos.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

@@ -2213,7 +2213,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 431);
+        assert_eq!(vehicles.len(), 437);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3428,7 +3428,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 56);
+        assert_eq!(checked, 58);
     }
 
     /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los

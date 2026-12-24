@@ -1,0 +1,56 @@
+# Utilitario 4×4 DV-1 5,80 m (URDM): el «4X4 Passenger car», automóvil o
+# utilitario 4×4, vehículo de diseño de Uganda, Road Design Manual, volumen
+# VI: Urban Roads (URDM, 2023), Table 2.25, DV-1. Su alto es el de un Toyota
+# Land Cruiser 78 con parrilla de techo, y no los 1,3 m del manual.
+id = "ug-urdm-utilitario"
+name = "Utilitario 4×4 DV-1 5,80 m (URDM)"
+class = "4X4 Passenger car"
+# atan(3.40 / (sqrt(7.30² - 3.40²) - 1.05)) = 32.149°
+max_steer = 0.561098
+silueta = "auto"
+
+[[units]]
+length = 5.800
+width = 2.100
+height = { metres = 2.33, basis = "reference", document = "Toyota · Land Cruiser 70 Series, Hard Top, Technical Characteristics (hoja en inglés, 2025)", locator = "p. 1, «Dimensions (Lxwxh) in mm», columnas «2.8L GD Hard Top 6-AT 4x4», 5235 x 1800 x 2330, y «2.8L GD Hard Top 5-MT 4x4», 5130 x 1800 x 2330; «Roof rack», de serie", derived = "El manual imprime 1,3 m, el alto del automóvil P de AASHTO, que no es el de un 4×4. Se toma, como en el 4×4 de Kenia, el del Toyota Land Cruiser 78, con la parrilla de techo que trae de serie: 2,330 m. El modelo se usa en Uganda: UK Shared Business Services pidió once, con el volante a la derecha, para la unidad de investigación del Medical Research Council en Entebbe (pliego PS17096, agosto de 2017, pp. 7 y 8: «4wd Hard Top HZJ78R-RJMRS»). Por su código, los de ese pedido son los de motor más antiguo, que miden 2080 mm en la misma hoja: se toma la mayor (lado seguro)" }
+front_overhang = 0.900
+rear_overhang = 1.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.300
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «4X4 Passenger car» (DV-1): largo 5,8, ancho 2,1, voladizos 0,9 y 1,5 y batalla 3,4 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,40 + 1,50 = 5,80 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «4X4 Passenger car» (DV-1): la tabla da el ancho, 2,1 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,10 − 0,30 = 1,800 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «4X4 Passenger car» (DV-1): «Minimum design turning radius (m)», 7,3, y «Minimum inside radius (m)», 4,2"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo se miden los radios de la tabla. El de giro se lee en el borde exterior de la rueda delantera exterior, puesta en el costado de la carrocería. Ahí lo miden el Road Design Manual de Kenia, país vecino (volumen 1, parte 3, 2025, pp. 27 y 28), y el manual brasileño del DNIT (IPR 740, 2010, p. 179), que dan los mismos 7,3 m a un vehículo de las mismas cotas: el DV1 y el VP de la biblioteca. Y de las tres lecturas que se probaron, es la que más se acerca al radio interior de la tabla. δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,40 m, w = 2,10 m y R = 7,30 m: atan(3,40 / (√(7,30² − 3,40²) − 1,05)) = 32,149°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el costado interior pasa así a 4,37 m del centro; con ese radio en la esquina delantera pasaría a 3,82 m, y en el centro del eje delantero, a 5,41 m, frente a los 4,2 impresos (prueba crates/steerline_engine/tests/urdm.rs). Son 0,17 m por fuera, y en un giro sostenido, 0,16: por dentro barre menos que lo impreso. Los dos radios no salen de un mismo ángulo con las ruedas dentro del ancho: para dar los dos, tendrían que asomar 0,08 m de cada costado. Rige el de giro, que da el ángulo menor. La esquina delantera exterior pasa a 7,76 m"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «4X4 Passenger car» (DV-1): la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

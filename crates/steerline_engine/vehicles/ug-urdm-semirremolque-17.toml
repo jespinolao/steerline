@@ -1,0 +1,70 @@
+# Tracto con semirremolque DV-4 16,70 m (URDM): el «Semitrailer combination
+# large», tracto con semirremolque, vehículo de diseño de Uganda, Road Design
+# Manual, volumen VI: Urban Roads (URDM, 2023), Table 2.25, DV-4.
+id = "ug-urdm-semirremolque-17"
+name = "Tracto con semirremolque DV-4 16,70 m (URDM)"
+class = "Semitrailer combination large"
+# atan(6.10 / (sqrt(13.70² - 6.10²) - 1.30)) = 29.083°
+max_steer = 0.507600
+silueta = "semirremolque"
+
+[[units]]
+length = 8.350
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)", locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Semitrailer combination large» (DV-4), columna «Height»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los de Kenia" }
+front_overhang = 0.900
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.900
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.000
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.610
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)", locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Semitrailer combination large» (DV-4), columna «Height»: 4,1" }
+front_overhang = 0.910
+rear_overhang = 0.600
+corner_chamfer = 0.0
+towed_from_hitch = 9.100
+
+[units.rear_axle]
+position = 10.010
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Semitrailer combination large» (DV-4): largo 16,7, ancho 2,6, voladizos 0,9 y 0,6 y batallas «6.1 & 9.1» m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 0,90 + 6,10 + 9,10 + 0,60 = 16,70 m. La tabla da una sola batalla a cada unidad, sin decir cuántos ejes lleva detrás: se toma entera hasta un eje simple, con el que el conjunto barre más que con pares de ejes (lado seguro). Son las cotas del vehículo que la guía de Alberta, en Canadá, llama WB15 y dibuja con pares de ejes separados 1,20 m (Highway Geometric Design Guide, capítulo D, figura D-5a, p. D-40, hoja de abril de 1995): ahí los 6,10 y los 9,10 m llegan al último eje de cada par, y los centros de los pares van a 5,50 m del eje delantero y a 9,10 m uno del otro, donde los acota también la norma urbana de Chile (el tracto con semirremolque REDEVU de la biblioteca). Con esos pares, el costado interior pasaría en el giro de 180° a 6,03 m del centro, 0,23 m por fuera de los 5,8 que imprime este manual (prueba crates/steerline_engine/tests/urdm.rs); con ejes simples pasa por dentro (ver la fuente de max_steer). El pivote, que el manual no acota, va sobre el eje trasero del tracto, como en los de AASHTO de la biblioteca; algo más adelante, el conjunto barrería más. El frente del semirremolque, que el manual tampoco acota, va 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje trasero, como en el WB-12 y el WB-20 de AASHTO"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Semitrailer combination large» (DV-4): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Semitrailer combination large» (DV-4): «Minimum design turning radius (m)», 13,7, y «Minimum inside radius (m)», 5,8"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo se miden los radios de la tabla. El de giro se lee en el borde exterior de la rueda delantera exterior, puesta en el costado de la carrocería. Ahí lo rotula la norma urbana de Chile (REDEVU, 2009, lámina 2.02.402G, p. 35) en un vehículo con las mismas cotas, el WB-15 de AASHTO: 13,62 m en esa rueda y 5,87 en la línea interior. Ahí lo dibuja también el Road Design Manual de Kenia, país vecino (volumen 1, parte 3, 2025, pp. 27 y 28), que da los mismos 13,7 m a los suyos. Y de las tres lecturas que se probaron, es la que más se acerca al radio interior de la tabla. δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 13,70 m: atan(6,10 / (√(13,70² − 6,10²) − 1,30)) = 29,083°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, el costado interior del semirremolque pasa así a 5,71 m del centro, 0,09 m por dentro de los 5,8 impresos: barre algo más (lado seguro). Con ese radio en la esquina delantera pasaría a 5,07 m, y en el centro del eje delantero, a 7,39 m (prueba crates/steerline_engine/tests/urdm.rs). En un giro sostenido, más largo, el semirremolque se cerraría hasta 4,82 m. La esquina delantera exterior pasa a 14,12 m. El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Works and Transport (Uganda) · Road Design Manual, volumen VI: Urban Roads, parte 1 (URDM, julio de 2023)"
+locator = "Table 2.25 «Dimensions of Design Vehicles», p. 2-80, «Semitrailer combination large» (DV-4): la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

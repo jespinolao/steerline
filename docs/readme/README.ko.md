@@ -87,6 +87,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 가나 | RDG | 7 | RDG 2023 |
 | 나이지리아 | FMW | 4 | AASHTO |
 | 에티오피아 | ERA | 4 | ERA 2013 |
+| 우간다 | URDM | 6 | — |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |
 | 탄자니아 | RGDM | 5 | RGDM 2011 |
 | 말라위 | LVRM | 3 | LVRM 2020 |
