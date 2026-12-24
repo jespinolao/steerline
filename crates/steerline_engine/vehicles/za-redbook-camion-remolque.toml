@@ -13,7 +13,7 @@ silueta = "camion"
 [[units]]
 length = 9.700
 width = 2.500
-height = { metres = 4.3, basis = "reference", document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010)", locator = "Table 2.1 «Maximum Overall Legal Dimensions», p. 2-1, fila «Other combinations of vehicles»: «Overall Height (m)» 4,3, con un conjunto de dos cajas dibujado en ese gálibo; apartado 2.4.1, p. 2-3 (Regulation 224)", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. No se halló una hoja de fabricante o carrocero sudafricano con el alto total del vehículo con su caja, y se toma el máximo legal que este documento da en Sudáfrica a su clase, 4,3 m. Se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+height = { metres = 4.3, basis = "reference", document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010)", locator = "Table 2.1 «Maximum Overall Legal Dimensions», p. 2-1, fila «Other combinations of vehicles»: «Overall Height (m)» 4,3, con un conjunto de dos cajas dibujado en ese gálibo; apartado 2.4.1, p. 2-3 (Regulation 224)", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. No se halló una hoja de fabricante o carrocero sudafricano con el alto total del vehículo con su caja, y se toma el máximo legal que este documento da en Sudáfrica a su clase, 4,3 m. Se aplica también a la unidad que tira (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
 front_overhang = 1.200
 rear_overhang = 1.800
 corner_chamfer = 0.0
@@ -70,7 +70,7 @@ document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Se
 locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit + trailer (SU+T)»: la tabla da el ancho, 2,5 m, pero no vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, y la UTG 1 (1986, pp. 13 y 14) toma en sus plantillas el ancho del vehículo como vía, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, y la UTG 1 (1986, pp. 13 y 14) toma en sus plantillas el ancho del vehículo como vía, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"

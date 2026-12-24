@@ -39,7 +39,7 @@ document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · 
 locator = "gráfico 2.4, p. 39: «רוחב 2.55 מ'»; la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"

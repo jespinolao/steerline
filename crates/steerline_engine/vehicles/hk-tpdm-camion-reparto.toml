@@ -38,7 +38,7 @@ document = "Transport Department (Hong Kong) · Transport Planning and Design Ma
 locator = "Diagram 2.2.3.3 «Recommended Minimum Standards of Turning Circle and Turntable for Goods Vehicles»: la planta marca cada eje con una línea de lado a lado, sin vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,44 − 0,30 = 2,140 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,44 − 0,30 = 2,140 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Transport Department (Hong Kong) · Transport Planning and Design Manual, volumen 2, capítulo 2 (edición de agosto de 2026)"

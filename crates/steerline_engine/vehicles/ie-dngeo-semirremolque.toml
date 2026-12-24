@@ -13,7 +13,7 @@ silueta = "semirremolque"
 [[units]]
 length = 6.160
 width = 2.550
-height = { metres = 3.87, basis = "design", document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)", locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Articulated Vehicle (1998)»: «Overall Body Height», 3,870 m, desde el suelo, como lo dibuja la lámina, a escala", derived = "La lámina da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+height = { metres = 3.87, basis = "design", document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)", locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Articulated Vehicle (1998)»: «Overall Body Height», 3,870 m, desde el suelo, como lo dibuja la lámina, a escala", derived = "La lámina da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
 front_overhang = 1.360
 rear_overhang = 1.000
 corner_chamfer = 0.0

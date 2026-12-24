@@ -15,7 +15,7 @@ silueta = "camion"
 [[units]]
 length = 10.700
 width = 2.600
-height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Höjd» 4,5 m", derived = "La norma da un solo alto para todo el conjunto, y se aplica también al camión, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+height = { metres = 4.5, basis = "design", document = "Trafikverket (Suecia) · VGU, Vägars och gators utformning: Krav, Grundvärden (publicación 2024:148, revisada el 16-12-2026)", locator = "apartado 3.2.1.15 «Lastbil med släpvagn av modultyp Lmodf, förlängd», p. 27 del PDF, Figur 3.20: «Höjd» 4,5 m", derived = "La norma da un solo alto para todo el conjunto, y se aplica también al camión, como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
 front_overhang = 1.400
 rear_overhang = 3.600
 corner_chamfer = 0.0

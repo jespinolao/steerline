@@ -55,7 +55,7 @@ document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vien
 locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Autobuss (Posmainais, L=18.00m)»: «Platums (bez spoguļiem)» 2,55 m; B.9. attēls, p. 115: la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos (su planta dibuja la cara exterior de cada rueda en el costado), así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos (su planta dibuja la cara exterior de cada rueda en el costado), así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"

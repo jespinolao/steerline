@@ -11,7 +11,7 @@ silueta = "semirremolque"
 [[units]]
 length = 7.350
 width = 2.600
-height = { metres = 4.1, basis = "design", document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)", locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, columna «Height (m)»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca" }
+height = { metres = 4.1, basis = "design", document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)", locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, columna «Height (m)»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en la mayoría de los de la biblioteca" }
 front_overhang = 1.200
 rear_overhang = 1.350
 corner_chamfer = 0.0
@@ -53,7 +53,7 @@ document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (201
 locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, «Truck + semi-trailer»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos; la Figure 5-3 dibuja las ruedas a ras del costado, sin acotarlas"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"

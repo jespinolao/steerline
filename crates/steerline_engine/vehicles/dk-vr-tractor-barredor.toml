@@ -65,7 +65,7 @@ document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af
 locator = "apartado 6.1.2 «Typekøretøjer», p. 38, «Traktor med anhænger og kost» (T): la planta dibuja las ruedas junto al costado, sin acotar vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,43 − 0,30 = 1,130 m en el tractor y 1,27 − 0,30 = 0,970 m en el remolque"
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de su unidad (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 1,43 − 0,30 = 1,130 m en el tractor y 1,27 − 0,30 = 0,970 m en el remolque"
 
 [[sources]]
 document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)"

@@ -61,7 +61,7 @@ document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/201
 locator = "Príloha 6, p. 52, «kategória M3 – kĺbový autobus»: «rozchod - náprava 1» 2,040 m; no da la de los otros dos ejes; el estudio no da los neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,550 − 2,040 = 0,510 m delante; en los otros dos ejes, cuya vía no da, el neumático de 0,30 m de los demás vehículos de diseño, con una vía de 2,550 − 0,300 = 2,250 m. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en la mayoría de los vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,550 − 2,040 = 0,510 m delante; en los otros dos ejes, cuya vía no da, el neumático de 0,30 m de los demás vehículos de diseño, con una vía de 2,550 − 0,300 = 2,250 m. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"

@@ -101,7 +101,7 @@ document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Ve
 locator = "Figure A-2 «LCV Profile and Template», p. A-1: «Tractor Track» y «Trailer Track», 2,60 m, el ancho de cada unidad; la planta dibuja las ruedas en el costado, sin dar neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "La vía impresa es igual al ancho: se lee entre las caras exteriores de los neumáticos, que la planta dibuja en el costado, porque entre centros asomarían de la carrocería. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
+derived = "La vía impresa es igual al ancho: se lee entre las caras exteriores de los neumáticos, que la planta dibuja en el costado, porque entre centros asomarían de la carrocería. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
 
 [[sources]]
 document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"

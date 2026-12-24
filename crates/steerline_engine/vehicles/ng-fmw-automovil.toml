@@ -39,7 +39,7 @@ document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volu
 locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Passenger car (P)»: la tabla da el ancho, 1,8 m, pero no vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"

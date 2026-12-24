@@ -38,7 +38,7 @@ document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volum
 locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Single unit truck» (DV4): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)"

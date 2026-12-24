@@ -38,7 +38,7 @@ document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/201
 locator = "Príloha 3, p. 28, «kategória N1»: «rozchod - náprava 1» 1,720 y «rozchod - náprava 2» 1,710 m; el estudio no da los neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,000 − 1,720 = 0,280 m delante; 2,000 − 1,710 = 0,290 m detrás. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en la mayoría de los vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,000 − 1,720 = 0,280 m delante; 2,000 − 1,710 = 0,290 m detrás. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"

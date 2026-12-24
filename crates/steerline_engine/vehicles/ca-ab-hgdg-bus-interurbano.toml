@@ -39,7 +39,7 @@ document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, 
 locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Intercity Bus», I-BUS: no da vías ni neumáticos; Figure D-5g «Turning Templates», p. D-49: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
 
 [[sources]]
 document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"

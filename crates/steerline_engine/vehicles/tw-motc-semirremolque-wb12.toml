@@ -13,7 +13,7 @@ silueta = "semirremolque"
 [[units]]
 length = 5.740
 width = 2.500
-height = { metres = 4.1, basis = "design", document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)", locator = "tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «中型半聯結車» (WB12), columna 全高 (H): 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+height = { metres = 4.1, basis = "design", document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)", locator = "tabla 1.5.1 «設計車種各部尺寸», p. 1-5, fila «中型半聯結車» (WB12), columna 全高 (H): 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
 front_overhang = 1.200
 rear_overhang = 0.640
 corner_chamfer = 0.0
@@ -55,7 +55,7 @@ document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜�
 locator = "figura 1.5.4 «中型半聯結車最小轉向軌跡», p. 1-9: planta del vehículo a escala 1:300, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no da los neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "La lámina dibuja las ruedas, sencillas en el eje delantero y gemelas en los demás, con la cara exterior de cada una en el costado, pero no da su ancho, y su escala no deja leerlo. Supuesto del complemento, del lado seguro, como en los demás vehículos de diseño de la biblioteca: un neumático de 0,30 m con su borde exterior en el costado: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "La lámina dibuja las ruedas, sencillas en el eje delantero y gemelas en los demás, con la cara exterior de cada una en el costado, pero no da su ancho, y su escala no deja leerlo. Supuesto del complemento, del lado seguro, como en la mayoría de los vehículos de diseño de la biblioteca: un neumático de 0,30 m con su borde exterior en el costado: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"

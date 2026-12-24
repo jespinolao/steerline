@@ -16,7 +16,7 @@ silueta = "semirremolque"
 [[units]]
 length = 7.280
 width = 2.600
-height = { metres = 4.4, basis = "design", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kapp+p)»: «Korkeus» 4,4 m", derived = "La guía da un solo alto para todo el conjunto, y se aplica también al tracto, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+height = { metres = 4.4, basis = "design", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Perävaunullinen kuorma-auto (Kapp+p)»: «Korkeus» 4,4 m", derived = "La guía da un solo alto para todo el conjunto, y se aplica también al tracto, como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
 front_overhang = 1.400
 rear_overhang = 1.780
 corner_chamfer = 0.0

@@ -13,7 +13,7 @@ silueta = "semirremolque"
 [[units]]
 length = 7.200
 width = 2.510
-height = { metres = 4.2, basis = "reference", document = "República de Indonesia · Undang-Undang Nomor 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan", locator = "Pasal 19, ayat (2), huruf a, caminos de clase I: «ukuran paling tinggi 4.200 (empat ribu dua ratus) milimeter»", derived = "La guía imprime 3,10 m, que no es el alto del conjunto cargado: la cabina de un tracto solo ya mide 3,115 m. Se toma el máximo legal, porque el vehículo común más alto de su clase lo alcanza: el folleto de los tractos Isuzu Giga GVR y GXZ (Isuzu Astra Motor Indonesia, junio de 2025, p. 2, dibujo «Container 20 ft») lo dibuja a 4,26 m, con el alto acotado de su cabina, 3,115 m, como escala. Se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+height = { metres = 4.2, basis = "reference", document = "República de Indonesia · Undang-Undang Nomor 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan", locator = "Pasal 19, ayat (2), huruf a, caminos de clase I: «ukuran paling tinggi 4.200 (empat ribu dua ratus) milimeter»", derived = "La guía imprime 3,10 m, que no es el alto del conjunto cargado: la cabina de un tracto solo ya mide 3,115 m. Se toma el máximo legal, porque el vehículo común más alto de su clase lo alcanza: el folleto de los tractos Isuzu Giga GVR y GXZ (Isuzu Astra Motor Indonesia, junio de 2025, p. 2, dibujo «Container 20 ft») lo dibuja a 4,26 m, con el alto acotado de su cabina, 3,115 m, como escala. Se aplica también al tracto (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
 front_overhang = 1.700
 rear_overhang = 1.200
 corner_chamfer = 0.0
@@ -55,7 +55,7 @@ document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometr
 locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 16, «Truk Gandengan Hino 4 sumbu (T1.2+2.2)»: la tabla da el ancho, 2,51 m, pero no vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,51 − 0,30 = 2,210 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,51 − 0,30 = 2,210 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"

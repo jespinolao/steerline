@@ -54,7 +54,7 @@ document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pr
 locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Návěsová souprava» (NS): la tabla da el ancho, 2,50 m, pero no vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: el documento no da vías ni neumáticos, y la Obr. 9 dibuja la cara exterior de las ruedas en el costado, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: el documento no da vías ni neumáticos, y la Obr. 9 dibuja la cara exterior de las ruedas en el costado, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"

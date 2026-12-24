@@ -45,7 +45,7 @@ document = "CROW (Países Bajos) · vehículos de referencia, medidas sin coteja
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Autobus 1», «CROW 2012 (NL)»: «Track (m)» 2,29"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,29 − 0,30 = 1,990 m en los dos ejes"
+derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,29 − 0,30 = 1,990 m en los dos ejes"
 
 [[sources]]
 document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"

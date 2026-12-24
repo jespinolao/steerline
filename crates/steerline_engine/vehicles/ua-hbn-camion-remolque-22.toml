@@ -72,7 +72,7 @@ document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2
 locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Автопоїзд середній (з напівпричепом) (АПс)»: la norma da el ancho, 2,6 m, pero no vías ni neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"

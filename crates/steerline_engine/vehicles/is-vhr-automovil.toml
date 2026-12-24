@@ -39,7 +39,7 @@ document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos d
 locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 1, «1 FB - fólksbifreið»: «Track: 1.75» y «Width: 1.80»; «Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.3 «Fólksbifreið, FB», p. 1-9: planta de la lámina de giro, a escala 1:250"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma en los camiones y en los buses; la de este vehículo los pone al ras, y se toma la cota de la guía. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 1,75 − 0,30 = 1,450 m en los dos ejes"
+derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma en los camiones y en los buses; la de este vehículo los pone al ras, y se toma la cota de la guía. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 1,75 − 0,30 = 1,450 m en los dos ejes"
 
 [[sources]]
 document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"

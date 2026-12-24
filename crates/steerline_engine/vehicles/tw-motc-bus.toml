@@ -39,7 +39,7 @@ document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜�
 locator = "figura 1.5.3 «大客車最小轉向軌跡», p. 1-8: planta del vehículo a escala 1:300, con sus ruedas dibujadas y la cara exterior de cada una en el costado; la norma no da los neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "La lámina dibuja las ruedas, sencillas en los dos ejes, con la cara exterior de cada una en el costado, pero no da su ancho, y su escala no deja leerlo. Supuesto del complemento, del lado seguro, como en los demás vehículos de diseño de la biblioteca: un neumático de 0,30 m con su borde exterior en el costado: vía = 2,50 − 0,30 = 2,200 m en ambos. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+derived = "La lámina dibuja las ruedas, sencillas en los dos ejes, con la cara exterior de cada una en el costado, pero no da su ancho, y su escala no deja leerlo. Supuesto del complemento, del lado seguro, como en la mayoría de los vehículos de diseño de la biblioteca: un neumático de 0,30 m con su borde exterior en el costado: vía = 2,50 − 0,30 = 2,200 m en ambos. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
 
 [[sources]]
 document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"

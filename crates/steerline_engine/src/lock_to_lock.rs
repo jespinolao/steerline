@@ -234,12 +234,10 @@ const MTO_LCV: LockToLock = LockToLock {
 };
 
 /// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
-/// láminas, por id: la Cat 745, con el de su fabricante; el doble de
-/// Ontario, los de
-/// California e Irlanda, los camiones y buses
-/// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
-/// de diseño, con el de la norma (su clase, como «automóvil» o
-/// «semirremolque», podría darles el de Auckland Transport).
+/// láminas, por id: la Cat 745, con el de su fabricante; los de diseño cuya
+/// norma lo da, con el de ella; y los demás de diseño, con los 6 s de
+/// Austroads (su clase, como «automóvil» o «semirremolque», podría darles el
+/// de Auckland Transport).
 static BY_ID: [(&str, LockToLock); 351] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),

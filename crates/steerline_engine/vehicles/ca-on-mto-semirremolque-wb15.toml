@@ -69,7 +69,7 @@ document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design St
 locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-15 DESIGN VEHICLE»: planta con las ruedas en el costado, sin vías ni neumáticos acotados"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "El manual no acota vías ni neumáticos, pero dibuja la cara exterior de las ruedas en el costado de la carrocería: vía + ancho de neumático = ancho. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
+derived = "El manual no acota vías ni neumáticos, pero dibuja la cara exterior de las ruedas en el costado de la carrocería: vía + ancho de neumático = ancho. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
 
 [[sources]]
 document = "Ministry of Transportation, Ontario (Canadá) · MTO Design Supplement for TAC Geometric Design Guide (noviembre de 2026)"
