@@ -1,0 +1,13 @@
+# Automóvil 4,80 m (Red Book 2000): ficha de forma del modelo 3D. Vehículo
+# de diseño de Sudáfrica («Red Book», 2000), de 2,00 m de alto: la forma del
+# utilitario deportivo de techo alto Toyota Land Cruiser de la biblioteca, a
+# las medidas de su archivo y con los bajos a la altura de los neumáticos de
+# su clase, como en el automóvil de la WR-D-31-1. Cambia el color.
+base = "pl-wrd31-automovil"
+vehicles = ["za-redbook-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [198, 210, 222]
+paint_note = "color de catálogo: azul grisáceo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

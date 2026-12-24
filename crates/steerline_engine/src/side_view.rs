@@ -502,6 +502,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("pl-wrd31-tractor-agricola", 1 | 3)
             | ("lv-lvc-camion-remolque", 1)
             | ("il-hanchayot-camion-remolque", 1)
+            | ("za-redbook-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1701,7 +1702,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 315);
+        assert_eq!(vehicles.len(), 320);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

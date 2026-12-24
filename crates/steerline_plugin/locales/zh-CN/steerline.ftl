@@ -203,6 +203,7 @@ standard =
     .py-mopc-2019 = MOPC 2019 (巴拉圭)
     .id-pdgj-2021 = PDGJ 2021 (印度尼西亚)
     .il-hanchayot-2020 = Hanchayot 2020 (以色列)
+    .za-red-book-2000 = Red Book 2000 (南非)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -229,6 +230,7 @@ standard =
     .py-mopc-2019-short = MOPC 2019
     .id-pdgj-2021-short = PDGJ 2021
     .il-hanchayot-2020-short = Hanchayot 2020
+    .za-red-book-2000-short = Red Book 2000
     .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
 ## STLN LIBRARY：车辆库对话框
@@ -299,6 +301,7 @@ category =
     .hk-tpdm = 香港 — TPDM
     .ke-rdm = 肯尼亚 — RDM 1.3
     .nl-crow = 荷兰 — CROW
+    .za-redbook = 南非 — Red Book 2000
     .il-hanchayot = 以色列 — Hanchayot
     .lv-lvc = 拉脱维亚 — LVC
     .ie-dngeo = 爱尔兰 — DN-GEO-03060
@@ -648,6 +651,11 @@ vehicle =
     .tw-motc-semirremolque-wb15 = 铰接列车 WB15 16.50 m (MOTC)
     .yutong-e12 = Yutong E12 (ZK6128BEVG)
     .yutong-e9 = Yutong E9 (ZK6890BEVG)
+    .za-redbook-automovil = 小客车 4.80 m (Red Book 2000)
+    .za-redbook-bus = 客车 12.30 m (Red Book 2000)
+    .za-redbook-camion = 载重汽车 9.10 m (Red Book 2000)
+    .za-redbook-camion-remolque = 全挂汽车列车 19.20 m (Red Book 2000)
+    .za-redbook-semirremolque = 铰接列车 WB-15 17.00 m (Red Book 2000)
 
 ## 车辆文件的市场，按其西班牙语名称的小写形式，去掉重音，用连字符
 ## （“Reino Unido”为 reino-unido）

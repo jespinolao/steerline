@@ -73,6 +73,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 호주 | Austroads | 12 | Austroads 2026, MRWA 2026 (서오스트레일리아주) |
 | 뉴질랜드 | RTS 18 | 4 | — |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |
+| 남아프리카공화국 | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ 치수는 사용자가 요청에 적어 준 값입니다. 지금까지 17종 가운데 5종을 CROW 수치와 대조했습니다.
 

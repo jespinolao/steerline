@@ -44,6 +44,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(DN-GEO-03060)",
         "(LVC)",
         "(Hanchayot)",
+        "(Red Book 2000)",
         "(CROW)",
     ]
     .iter()

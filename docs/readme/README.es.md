@@ -73,6 +73,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 | Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Australia Occidental) |
 | Nueva Zelanda | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+| Sudáfrica | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ Medidas del pedido de un usuario. Por ahora, cinco de los 17 vehículos están cotejados con las cifras de CROW.
 

@@ -206,6 +206,7 @@ standard =
     .py-mopc-2019 = MOPC 2019 (파라과이)
     .id-pdgj-2021 = PDGJ 2021 (인도네시아)
     .il-hanchayot-2020 = Hanchayot 2020 (이스라엘)
+    .za-red-book-2000 = Red Book 2000 (남아프리카공화국)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -232,6 +233,7 @@ standard =
     .py-mopc-2019-short = MOPC 2019
     .id-pdgj-2021-short = PDGJ 2021
     .il-hanchayot-2020-short = Hanchayot 2020
+    .za-red-book-2000-short = Red Book 2000
     .newer = 도면의 횡방향미끄럼마찰계수 표가 더 새로운 Steerline으로 저장되었습니다.
 
 ## STLN LIBRARY: 차량 라이브러리 대화상자
@@ -303,6 +305,7 @@ category =
     .hk-tpdm = 홍콩 — TPDM
     .ke-rdm = 케냐 — RDM 1.3
     .nl-crow = 네덜란드 — CROW
+    .za-redbook = 남아프리카공화국 — Red Book 2000
     .il-hanchayot = 이스라엘 — Hanchayot
     .lv-lvc = 라트비아 — LVC
     .ie-dngeo = 아일랜드 — DN-GEO-03060
@@ -653,6 +656,11 @@ vehicle =
     .tw-motc-semirremolque-wb15 = 세미트레일러 WB15 16.50 m (MOTC)
     .yutong-e12 = Yutong E12 (ZK6128BEVG)
     .yutong-e9 = Yutong E9 (ZK6890BEVG)
+    .za-redbook-automovil = 승용차 4.80 m (Red Book 2000)
+    .za-redbook-bus = 버스 12.30 m (Red Book 2000)
+    .za-redbook-camion = 트럭 9.10 m (Red Book 2000)
+    .za-redbook-camion-remolque = 풀트레일러 연결자동차 19.20 m (Red Book 2000)
+    .za-redbook-semirremolque = 세미트레일러 WB-15 17.00 m (Red Book 2000)
 
 ## 차량 파일의 시장. 스페인어 이름을 소문자로 하고 악센트를 빼고
 ## 하이픈으로 이은 것("Reino Unido"는 reino-unido)

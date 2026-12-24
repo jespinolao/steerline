@@ -219,6 +219,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **MOPC 2019 (Paraguay)**: basada en la Tabla 3.1_18 del *Manual de Carreteras del Paraguay* (MOPC, revisión 2019), la de los radios mínimos; de 30 a 120 km/h. En las intersecciones canalizadas, la Tabla 3.1_51 del manual admite más, de 0,31 a 25 km/h a 0,16 a 65 km/h: escriba ese valor en la casilla **Fricción lateral**.
 - **PDGJ 2021 (Indonesia)**: basada en la Tabel 5-18 de la *Pedoman Desain Geometrik Jalan* de Bina Marga (Pedoman No. 13/P/BM/2021), la de los radios mínimos; de 20 a 120 km/h. En los ramales de giro de una intersección, la guía de intersecciones de 2024, de la misma dirección, admite más, de 0,34 a 20 km/h a 0,16 a 80 km/h: escriba ese valor en la casilla **Fricción lateral**.
 - **Hanchayot 2020 (Israel)**: basada en dos directrices de Israel: hasta 50 km/h, la tabla 4.4 de las de calles urbanas (*Hanchayot le-tichnun rechovot be-arim*, 2020), y desde 60 km/h, la tabla 5.1 de las de carreteras interurbanas (Netivei Israel, 2018); de 30 a 120 km/h.
+- **Red Book 2000 (Sudáfrica)**: basada en la Table 7.12 de las *Guidelines for Human Settlement Planning and Design*, el «Red Book» (volumen 2, capítulo 7, 2000), la de los radios mínimos de las vías urbanas; de 30 a 120 km/h. La guía que reemplazó esa edición en 2019 no trae fricción lateral.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9, 17,5 y 17,5 km/h, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
@@ -766,6 +767,16 @@ Y nueve vehículos de diseño de Israel, los de las directrices de calles urbana
 | `il-hanchayot-semirremolque-wb12` | Tracto con semirremolque WB-12, 14,10 m | רכב משא מורכב (WB-12) |
 | `il-hanchayot-semirremolque-wb15` | Tracto con semirremolque WB-15, 17,60 m | רכב משא מורכב ארוך (WB-15) |
 | `il-hanchayot-camion-remolque` | Camión con remolque WB-15, 18,75 m | רכב משא מחובר (WB-15) |
+
+Y cinco vehículos de diseño de Sudáfrica, los de las *Guidelines for Human Settlement Planning and Design*, el «Red Book» (volumen 2, capítulo 7, 2000): un automóvil, un camión, un bus, un camión con remolque y un tracto con semirremolque. Una guía de 2019 reemplazó esa edición, pero no da medidas de vehículos: por eso los nombres llevan el año. La tabla da sus medidas y su radio mínimo, que se pone en la rueda delantera exterior, la lectura que gira más abierto. La guía solo da los altos que usa para la distancia de visibilidad, 1,3 y 2,6 m: el automóvil mide 2,00 m, los de un plano de la Johannesburg Roads Agency; el bus, 3,90 m, los de un autocar que se vende allá, y el camión y los conjuntos, 4,30 m, el máximo legal. El enganche del camión con remolque es un supuesto. Ese conjunto barre menos que en las trazas de una guía de 1986, que toma el camión y la lanza como una sola pieza. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `za-redbook-automovil` | Automóvil, 4,80 m | Passenger car (P) |
+| `za-redbook-camion` | Camión, 9,10 m | Single unit (SU) |
+| `za-redbook-bus` | Bus, 12,30 m | Single unit bus (BUS) |
+| `za-redbook-camion-remolque` | Camión con remolque, 19,20 m | Single unit + trailer (SU+T) |
+| `za-redbook-semirremolque` | Tracto con semirremolque WB-15, 17,00 m | Semi-trailer (WB-15) |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

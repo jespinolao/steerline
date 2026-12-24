@@ -73,6 +73,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | オーストラリア | Austroads | 12 | Austroads 2026, MRWA 2026 (西オーストラリア州) |
 | ニュージーランド | RTS 18 | 4 | — |
 | ケニア | RDM 1.3 | 9 | RDM 1.3 |
+| 南アフリカ | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ 寸法は、利用者から寄せられた要望に記載された値です。CROW の数値と照合済みなのは、いまのところ 17 台のうち 5 台です。
 

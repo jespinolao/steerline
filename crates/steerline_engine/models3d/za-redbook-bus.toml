@@ -1,0 +1,15 @@
+# Bus 12,30 m (Red Book 2000): ficha de forma del modelo 3D. Vehículo de
+# diseño de Sudáfrica («Red Book», 2000), de dos ejes y 3,90 m de alto, los
+# de un autocar: la forma del autocar de piso alto del BUS-12 de AASHTO, con
+# la puerta a la izquierda, a las medidas de su archivo. Cambian los
+# colores.
+base = "aashto-bus-12"
+vehicles = ["za-redbook-bus"]
+style = "bus interurbano de piso alto"
+doors = 1
+flipped = true
+
+[colors]
+paint = [238, 240, 242]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en azul suave, sin logos"
+livery = [138, 164, 206]

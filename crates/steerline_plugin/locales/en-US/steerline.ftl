@@ -199,6 +199,7 @@ standard =
     .py-mopc-2019 = MOPC 2019 (Paraguay)
     .id-pdgj-2021 = PDGJ 2021 (Indonesia)
     .il-hanchayot-2020 = Hanchayot 2020 (Israel)
+    .za-red-book-2000 = Red Book 2000 (South Africa)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -225,6 +226,7 @@ standard =
     .py-mopc-2019-short = MOPC 2019
     .id-pdgj-2021-short = PDGJ 2021
     .il-hanchayot-2020-short = Hanchayot 2020
+    .za-red-book-2000-short = Red Book 2000
     .newer = The drawing's side friction table was saved by a newer Steerline.
 
 ## STLN LIBRARY: the vehicle library dialog
@@ -295,6 +297,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenya — RDM 1.3
     .nl-crow = Netherlands — CROW
+    .za-redbook = South Africa — Red Book 2000
     .il-hanchayot = Israel — Hanchayot
     .lv-lvc = Latvia — LVC
     .ie-dngeo = Ireland — DN-GEO-03060
@@ -645,6 +648,11 @@ vehicle =
     .tw-motc-semirremolque-wb15 = Tractor-semitrailer WB15 16.50 m (MOTC)
     .yutong-e12 = Yutong E12 (ZK6128BEVG)
     .yutong-e9 = Yutong E9 (ZK6890BEVG)
+    .za-redbook-automovil = Passenger car 4.80 m (Red Book 2000)
+    .za-redbook-bus = Bus 12.30 m (Red Book 2000)
+    .za-redbook-camion = Truck 9.10 m (Red Book 2000)
+    .za-redbook-camion-remolque = Truck with trailer 19.20 m (Red Book 2000)
+    .za-redbook-semirremolque = Tractor-semitrailer WB-15 17.00 m (Red Book 2000)
 
 ## The markets of the vehicle files, by their Spanish name in lower case,
 ## without accents and with dashes ("Reino Unido" is reino-unido)

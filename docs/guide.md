@@ -219,6 +219,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **MOPC 2019 (Paraguay)**: based on Table 3.1_18 of the *Manual de Carreteras del Paraguay* (MOPC, 2019 revision), the one of minimum radii; from 30 to 120 km/h. At channelized intersections, the manual's Table 3.1_51 allows more, from 0.31 at 25 km/h to 0.16 at 65 km/h: write that value in the **Side friction** field.
 - **PDGJ 2021 (Indonesia)**: based on Tabel 5-18 of Bina Marga's *Pedoman Desain Geometrik Jalan* (Pedoman No. 13/P/BM/2021), the one of the minimum radii; from 20 to 120 km/h. On the turning roadways of an intersection, the intersection guide of 2024, by the same directorate, allows more, from 0.34 at 20 km/h to 0.16 at 80 km/h: write that value in the **Side friction** field.
 - **Hanchayot 2020 (Israel)**: based on two guidelines of Israel: up to 50 km/h, Table 4.4 of those for urban streets (*Hanchayot le-tichnun rechovot be-arim*, 2020), and from 60 km/h, Table 5.1 of those for interurban roads (Netivei Israel, 2018); from 30 to 120 km/h.
+- **Red Book 2000 (South Africa)**: based on Table 7.12 of the *Guidelines for Human Settlement Planning and Design*, the "Red Book" (volume 2, chapter 7, 2000), the one of the minimum radii of urban roads; from 30 to 120 km/h. The guide that replaced that edition in 2019 gives no side friction.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road: at maneuvering speed they are the lowest. In a 15 m curve without superelevation they give 16.9, 17.5 and 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
@@ -766,6 +767,16 @@ And nine design vehicles of Israel, those of the guidelines for urban streets of
 | `il-hanchayot-semirremolque-wb12` | Tractor-semitrailer WB-12, 14.10 m | רכב משא מורכב (WB-12) |
 | `il-hanchayot-semirremolque-wb15` | Tractor-semitrailer WB-15, 17.60 m | רכב משא מורכב ארוך (WB-15) |
 | `il-hanchayot-camion-remolque` | Truck with trailer WB-15, 18.75 m | רכב משא מחובר (WB-15) |
+
+And five design vehicles of South Africa, those of the *Guidelines for Human Settlement Planning and Design*, the "Red Book" (volume 2, chapter 7, 2000): a passenger car, a truck, a bus, a truck with trailer and a tractor-semitrailer. A guide of 2019 replaced that edition, but it gives no vehicle dimensions: that is why the names carry the year. The table gives their dimensions and their minimum radius, which is put at the outer front wheel, the reading that turns widest. The guide only gives the heights it uses for sight distance, 1.3 and 2.6 m: the car is 2.00 m high, as on a drawing of the Johannesburg Roads Agency; the bus, 3.90 m, like a coach sold there; and the truck and the combinations, 4.30 m, the legal maximum. The hitch of the truck with trailer is an assumption. That combination sweeps less than in the wheel tracks of a guide of 1986, which takes the truck and the drawbar as one rigid piece. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `za-redbook-automovil` | Passenger car, 4.80 m | Passenger car (P) |
+| `za-redbook-camion` | Truck, 9.10 m | Single unit (SU) |
+| `za-redbook-bus` | Bus, 12.30 m | Single unit bus (BUS) |
+| `za-redbook-camion-remolque` | Truck with trailer, 19.20 m | Single unit + trailer (SU+T) |
+| `za-redbook-semirremolque` | Tractor-semitrailer WB-15, 17.00 m | Semi-trailer (WB-15) |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

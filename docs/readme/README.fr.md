@@ -73,6 +73,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Australie | Austroads | 12 | Austroads 2026, MRWA 2026 (Australie-Occidentale) |
 | Nouvelle-Zélande | RTS 18 | 4 | — |
 | Kenya | RDM 1.3 | 9 | RDM 1.3 |
+| Afrique du Sud | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ Dimensions tirées de la demande d'un utilisateur. Pour l'instant, cinq des 17 véhicules sont vérifiés avec les chiffres du CROW.
 

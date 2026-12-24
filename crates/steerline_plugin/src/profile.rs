@@ -1319,6 +1319,10 @@ mod tests {
                 Standard::IlHanchayot2020,
                 "Fricción: según la tabla Hanchayot 2020",
             ),
+            (
+                Standard::ZaRedBook2000,
+                "Fricción: según la tabla Red Book 2000",
+            ),
         ] {
             let settings = SpeedSettings {
                 standard,

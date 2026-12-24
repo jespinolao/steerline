@@ -180,6 +180,7 @@ impl Style {
             | "ie-dngeo-automovil"
             | "lv-lvc-automovil"
             | "il-hanchayot-automovil"
+            | "za-redbook-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

@@ -73,6 +73,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 澳大利亚 | Austroads | 12 | Austroads 2026, MRWA 2026（西澳大利亚州） |
 | 新西兰 | RTS 18 | 4 | — |
 | 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |
+| 南非 | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ 尺寸来自用户的请求。目前 17 种车辆中有 5 种已与 CROW 的数据核对。
 

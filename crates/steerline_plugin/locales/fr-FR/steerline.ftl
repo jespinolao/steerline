@@ -205,6 +205,7 @@ standard =
     .py-mopc-2019 = MOPC 2019 (Paraguay)
     .id-pdgj-2021 = PDGJ 2021 (Indonésie)
     .il-hanchayot-2020 = Hanchayot 2020 (Israël)
+    .za-red-book-2000 = Red Book 2000 (Afrique du Sud)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -231,6 +232,7 @@ standard =
     .py-mopc-2019-short = MOPC 2019
     .id-pdgj-2021-short = PDGJ 2021
     .il-hanchayot-2020-short = Hanchayot 2020
+    .za-red-book-2000-short = Red Book 2000
     .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
 ## STLN LIBRARY : la boîte de la bibliothèque de véhicules
@@ -302,6 +304,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenya — RDM 1.3
     .nl-crow = Pays-Bas — CROW
+    .za-redbook = Afrique du Sud — Red Book 2000
     .il-hanchayot = Israël — Hanchayot
     .lv-lvc = Lettonie — LVC
     .ie-dngeo = Irlande — DN-GEO-03060
@@ -653,6 +656,11 @@ vehicle =
     .tw-motc-semirremolque-wb15 = Tracteur routier avec semi-remorque WB15 16,50 m (MOTC)
     .yutong-e12 = Yutong E12 (ZK6128BEVG)
     .yutong-e9 = Yutong E9 (ZK6890BEVG)
+    .za-redbook-automovil = Voiture particulière 4,80 m (Red Book 2000)
+    .za-redbook-bus = Autobus 12,30 m (Red Book 2000)
+    .za-redbook-camion = Camion 9,10 m (Red Book 2000)
+    .za-redbook-camion-remolque = Camion avec remorque 19,20 m (Red Book 2000)
+    .za-redbook-semirremolque = Tracteur routier avec semi-remorque WB-15 17,00 m (Red Book 2000)
 
 ## Les marchés des fichiers de véhicules, par leur nom espagnol en
 ## minuscules, sans accents et avec des tirets (« Reino Unido » donne

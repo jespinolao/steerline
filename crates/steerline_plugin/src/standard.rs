@@ -169,6 +169,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::PyMopc2019 => tr!("standard", "py-mopc-2019"),
         Standard::IdPdgj2021 => tr!("standard", "id-pdgj-2021"),
         Standard::IlHanchayot2020 => tr!("standard", "il-hanchayot-2020"),
+        Standard::ZaRedBook2000 => tr!("standard", "za-red-book-2000"),
     }
 }
 
@@ -202,6 +203,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::PyMopc2019 => tr!("standard", "py-mopc-2019-short"),
         Standard::IdPdgj2021 => tr!("standard", "id-pdgj-2021-short"),
         Standard::IlHanchayot2020 => tr!("standard", "il-hanchayot-2020-short"),
+        Standard::ZaRedBook2000 => tr!("standard", "za-red-book-2000-short"),
     }
 }
 
@@ -366,7 +368,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 26]| {
+        let named = |options: [&str; 27]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -394,8 +396,9 @@ mod tests {
                 "MOPC 2019",
                 "PDGJ 2021",
                 "Hanchayot 2020",
+                "Red Book 2000",
             ];
-            std::array::from_fn::<_, 26, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 27, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -426,6 +429,7 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
+                "Red Book 2000 (Sudáfrica)",
             ])
         );
         assert_eq!(
@@ -457,6 +461,7 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
+                "Red Book 2000 (South Africa)",
             ])
         );
         assert_eq!(
@@ -488,6 +493,7 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonésie)",
                 "Hanchayot 2020 (Israël)",
+                "Red Book 2000 (Afrique du Sud)",
             ])
         );
         assert_eq!(
@@ -519,6 +525,7 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonesien)",
                 "Hanchayot 2020 (Israel)",
+                "Red Book 2000 (Südafrika)",
             ])
         );
         assert_eq!(
@@ -550,6 +557,7 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israele)",
+                "Red Book 2000 (Sudafrica)",
             ])
         );
         assert_eq!(
@@ -581,6 +589,7 @@ mod tests {
                 "MOPC 2019 (巴拉圭)",
                 "PDGJ 2021 (印度尼西亚)",
                 "Hanchayot 2020 (以色列)",
+                "Red Book 2000 (南非)",
             ])
         );
         assert_eq!(
@@ -612,6 +621,7 @@ mod tests {
                 "MOPC 2019 (パラグアイ)",
                 "PDGJ 2021 (インドネシア)",
                 "Hanchayot 2020 (イスラエル)",
+                "Red Book 2000 (南アフリカ)",
             ])
         );
         assert_eq!(
@@ -643,6 +653,7 @@ mod tests {
                 "MOPC 2019 (파라과이)",
                 "PDGJ 2021 (인도네시아)",
                 "Hanchayot 2020 (이스라엘)",
+                "Red Book 2000 (남아프리카공화국)",
             ])
         );
         assert_eq!(
@@ -674,6 +685,7 @@ mod tests {
                 "MOPC 2019 (Paraguai)",
                 "PDGJ 2021 (Indonésia)",
                 "Hanchayot 2020 (Israel)",
+                "Red Book 2000 (África do Sul)",
             ])
         );
         assert_eq!(
@@ -705,6 +717,7 @@ mod tests {
                 "MOPC 2019 (Paragwaj)",
                 "PDGJ 2021 (Indonezja)",
                 "Hanchayot 2020 (Izrael)",
+                "Red Book 2000 (Republika Południowej Afryki)",
             ])
         );
         assert_eq!(
@@ -736,6 +749,7 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
+                "Red Book 2000 (Etelä-Afrikka)",
             ])
         );
     }

@@ -236,10 +236,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 315);
+    assert_eq!(ids.len(), 320);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 315);
+    assert_eq!(ids.len(), 320);
 }
 
 #[test]
@@ -388,6 +388,7 @@ fn every_builtin_names_its_silhouette() {
             | "ie-dngeo-automovil"
             | "lv-lvc-automovil"
             | "il-hanchayot-automovil"
+            | "za-redbook-automovil"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -444,6 +445,7 @@ fn every_builtin_names_its_silhouette() {
             | "lv-lvc-bus-13"
             | "lv-lvc-bus-15"
             | "il-hanchayot-bus"
+            | "za-redbook-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -514,6 +516,8 @@ fn every_builtin_names_its_silhouette() {
             | "il-hanchayot-vehiculo-servicio"
             | "il-hanchayot-camion"
             | "il-hanchayot-camion-remolque"
+            | "za-redbook-camion"
+            | "za-redbook-camion-remolque"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -573,6 +577,7 @@ fn every_builtin_names_its_silhouette() {
             | "lv-lvc-semirremolque"
             | "il-hanchayot-semirremolque-wb12"
             | "il-hanchayot-semirremolque-wb15"
+            | "za-redbook-semirremolque"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

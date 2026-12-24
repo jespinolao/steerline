@@ -1,0 +1,77 @@
+# Tracto con semirremolque WB-15 17,00 m (Red Book 2000): el «Semi-trailer
+# (WB-15)», tracto con semirremolque, vehículo de diseño de Sudáfrica,
+# Guidelines for Human Settlement Planning and Design (Red Book, 2000), Table
+# 7.2.
+id = "za-redbook-semirremolque"
+name = "Tracto con semirremolque WB-15 17,00 m (Red Book 2000)"
+class = "Semi-trailer (WB-15)"
+# atan(6.10 / (sqrt(13.70² - 6.10²) - 1.25)) = 28.973°
+max_steer = 0.505670
+silueta = "semirremolque"
+
+[[units]]
+length = 8.350
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010)", locator = "Table 2.1 «Maximum Overall Legal Dimensions», p. 2-1, fila «Articulated vehicle»: «Overall Height (m)» 4,3, con un tracto con semirremolque furgón dibujado en ese gálibo; apartado 2.4.1, p. 2-3 (Regulation 224)", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. No se halló una hoja de fabricante o carrocero sudafricano con el alto total del vehículo con su caja, y se toma el máximo legal que este documento da en Sudáfrica a su clase, 4,3 m. Se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.900
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.900
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.000
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 10.910
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010)", locator = "Table 2.1 «Maximum Overall Legal Dimensions», p. 2-1, fila «Articulated vehicle»: «Overall Height (m)» 4,3, con un tracto con semirremolque furgón dibujado en ese gálibo; apartado 2.4.1, p. 2-3 (Regulation 224)", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. No se halló una hoja de fabricante o carrocero sudafricano con el alto total del vehículo con su caja, y se toma el máximo legal que este documento da en Sudáfrica a su clase, 4,3 m" }
+front_overhang = 0.910
+rear_overhang = 0.600
+corner_chamfer = 0.0
+towed_from_hitch = 9.400
+
+[units.rear_axle]
+position = 10.310
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Semi-trailer (WB-15)»: batallas 6,1 y 9,4 m, voladizos 0,9 y 0,6 y ancho 2,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 0,90 + 6,10 + 9,40 + 0,60 = 17,00 m. Da una sola batalla a cada unidad, sin decir cuántos ejes lleva detrás: se toma entera hasta un eje simple, como los dibuja la UTG 1 (1986, p. 14). Con un grupo de ejes que terminara ahí, el eje equivalente iría más adelante y el conjunto barrería menos (lado seguro). El pivote, que la tabla no acota, va sobre el eje trasero del tracto, donde también lo dibuja la UTG 1. El frente del semirremolque, que tampoco acota, va 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje trasero, como en el WB-12 de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Semi-trailer (WB-15)»: la tabla da el ancho, 2,5 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, y la UTG 1 (1986, pp. 13 y 14) toma en sus plantillas el ancho del vehículo como vía, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.3 «Minimum turning radii», p. 5, «Semi-trailer (WB-15)»: «Min radius (m)», 13,7; p. 4: es el del costado exterior del vehículo («for the outer side of the vehicle»), a paso de maniobra"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio se pone en el borde exterior de la rueda delantera exterior, en el costado de la carrocería, donde lo mide el reglamento sudafricano (abajo): δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,50 m y R = 13,70 m: atan(6,10 / (√(13,70² − 6,10²) − 1,25)) = 28,973°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 30,091°: se toma el menor (lado seguro). La esquina delantera exterior pasa entonces a 14,12 m, y la UTG 1 (1986) da 14,08 m a la carrocería de un tracto de esta misma batalla, con 0,92 m de voladizo: los 13,7 m son los de la rueda (prueba crates/steerline_engine/tests/red_book.rs). La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010) · Committee of Urban Transport Authorities (Sudáfrica) · UTG 1, Geometric design of urban arterial roads (borrador, 1986)"
+locator = "TRH 11, definición «Turning radius», p. xiii, tomada del reglamento nacional de tránsito, y Figure 2.3, p. 2-6: el radio de giro es el de la rueda directriz exterior, medido en el borde exterior de su huella · UTG 1, Table 3.2 «Minimum turning radii», p. 12, «Semi-trailer»: 14,08 m, el radio de la carrocería («for the outer side of the vehicle body»)"
+variant = "Standard"
+fields = ["max_steer"]
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Semi-trailer (WB-15)»: la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

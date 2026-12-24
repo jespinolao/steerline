@@ -1,0 +1,62 @@
+# Automóvil 4,80 m (Red Book 2000): el «Passenger car (P)», vehículo de diseño
+# de Sudáfrica, Guidelines for Human Settlement Planning and Design (Red Book,
+# 2000), Table 7.2. Un plano del manual de la Johannesburg Roads Agency (2015)
+# da el alto de uno del mismo largo y ancho.
+id = "za-redbook-automovil"
+name = "Automóvil 4,80 m (Red Book 2000)"
+class = "Passenger car (P)"
+# atan(3.10 / (sqrt(6.20² - 3.10²) - 0.90)) = 34.746°
+max_steer = 0.606425
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.800
+height = { metres = 2.0, basis = "design", document = "Johannesburg Roads Agency (Sudáfrica) · Roads & Stormwater Manual, volumen 2, parte 1: Roads (junio de 2015)", locator = "plano JRA-SD-RD-110 «Parking Details (Sheet 1 of 3)», 27-11-2014, «Proposed South African Design Vehicle, from the 'Red Book'», símbolo «h», «Overall heigth»: 2,00 m", derived = "El Red Book da 1,3 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. Se toma el que da al automóvil de diseño sudafricano, del mismo largo y ancho, el plano de estacionamientos de la Johannesburg Roads Agency" }
+front_overhang = 0.700
+rear_overhang = 1.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.700
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.800
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Passenger car (P)»: batalla 3,1, voladizos 0,7 y 1,0 y ancho 1,8 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 0,70 + 3,10 + 1,00 = 4,80 m, el mismo que el plano JRA-SD-RD-110 de la Johannesburg Roads Agency da al suyo. El plano reparte de otro modo los ejes, con 2,85 m de batalla y voladizos de 0,75 y 1,20 m, los de la UTG 1 (1986, p. 11): se siguen los de la tabla, cuya batalla, mayor, barre más (lado seguro)"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Passenger car (P)»: la tabla da el ancho, 1,8 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, y la UTG 1 (1986, pp. 13 y 14) toma en sus plantillas el ancho del vehículo como vía, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.3 «Minimum turning radii», p. 5, «Passenger car (P)»: «Min radius (m)», 6,2; p. 4: es el del costado exterior del vehículo («for the outer side of the vehicle»), a paso de maniobra"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía no dice en qué punto del costado se miden los 6,2 m. Se ponen, como los de los demás vehículos de su tabla, en el borde exterior de la rueda delantera exterior, en el costado de la carrocería, donde mide el radio el reglamento sudafricano y donde los pone el manual de Malaui (abajo): δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,10 m, w = 1,80 m y R = 6,20 m: atan(3,10 / (√(6,20² − 3,10²) − 0,90)) = 34,746°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Una guía anterior, la UTG 1 (1986, p. 12), y el plano de Johannesburgo (abajo) ponen esa misma cifra en la carrocería. El ángulo sería mayor, 37,783° con ella en la esquina delantera y 37,356° con los 5,85 m que el plano da a la rueda: se toma el menor (lado seguro). La esquina delantera pasa entonces a 6,58 m del centro, 0,38 m por fuera de los 6,20 del plano, y el costado interior, a 3,57 m, 0,47 m por fuera de sus 3,10 (prueba crates/steerline_engine/tests/red_book.rs)"
+
+[[sources]]
+document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010) · Johannesburg Roads Agency (Sudáfrica) · Roads & Stormwater Manual, volumen 2, parte 1: Roads (junio de 2015) · Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "TRH 11, definición «Turning radius», p. xiii, tomada del reglamento nacional de tránsito, y Figure 2.3, p. 2-6: el radio de giro es el de la rueda directriz exterior, medido en el borde exterior de su huella · plano JRA-SD-RD-110 «Parking Details (Sheet 1 of 3)», 27-11-2014, «Proposed South African Design Vehicle, from the 'Red Book'»: «Outside front wheel», 5,85 m; «Outside point, front bumper», 6,20 m; «Inside rear wheel», 3,10 m, los de un automóvil de 2,85 m de batalla · Low Volume Roads Manual, Table 3-2 «Minimum turning circle radii at crawl speed (m)», p. B 3-6, «Passenger car (P)»: «Minimum Turning Radius Outer Wheel Path», 6.2 m, con este mismo automóvil"
+variant = "Standard"
+fields = ["max_steer"]
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Passenger car (P)»: la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

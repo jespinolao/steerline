@@ -1175,6 +1175,50 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Sudáfrica: el «Red Book» de 2000, Table 7.12, p. 14. Los radios de la misma
+/// tabla salen con esa f, redondeados a los 5 m de arriba, como dice la página.
+/// Tres van al múltiplo más cercano, hasta 0,8 m por debajo.
+#[test]
+fn red_book_2000_is_its_table_7_12() {
+    // (km/h, f, radios impresos en m, del menor al mayor peralte): a 100 y
+    // 120 km/h, la tabla no da los del −2 ni los del 0 %.
+    let rows: [(f64, f64, &[f64]); 8] = [
+        (30.0, 0.19, &[45.0, 40.0, 35.0, 30.0, 30.0, 30.0]),
+        (40.0, 0.18, &[80.0, 70.0, 65.0, 60.0, 55.0, 50.0]),
+        (50.0, 0.17, &[135.0, 115.0, 105.0, 95.0, 85.0, 80.0]),
+        (60.0, 0.16, &[205.0, 180.0, 160.0, 145.0, 130.0, 120.0]),
+        (70.0, 0.15, &[300.0, 260.0, 230.0, 205.0, 185.0, 170.0]),
+        (80.0, 0.14, &[420.0, 360.0, 315.0, 280.0, 255.0, 230.0]),
+        (100.0, 0.13, &[525.0, 465.0, 415.0, 375.0]),
+        (120.0, 0.11, &[875.0, 760.0, 670.0, 600.0]),
+    ];
+    assert_eq!(
+        Standard::ZaRedBook2000.table(),
+        &rows.map(|(v, f, _)| (v, f))
+    );
+    // No imprime 90 ni 110 km/h: ahí va el punto medio de las dos filas vecinas.
+    for (v, f) in [(90.0, 0.135), (110.0, 0.12)] {
+        let (between, beyond) = table_friction(Standard::ZaRedBook2000, v);
+        assert!(
+            (between - f).abs() < 1e-12 && !beyond,
+            "{v} km/h: {between}"
+        );
+    }
+    let slopes = [-0.02, 0.0, 0.02, 0.04, 0.06, 0.08];
+    let mut below = Vec::new();
+    for (v, f, radii) in rows {
+        for (&r, &e) in radii.iter().zip(&slopes[slopes.len() - radii.len()..]) {
+            let model = min_radius(v, e, f);
+            if r == (model / 5.0).ceil() * 5.0 {
+                continue;
+            }
+            assert!((0.0..0.85).contains(&(model - r)), "{v} km/h, {e}: {model}");
+            below.push((v, e));
+        }
+    }
+    assert_eq!(below, [(30.0, 0.04), (50.0, 0.0), (50.0, 0.06)]);
+}
+
 /// Israel: hasta 50 km/h, la tabla 4.4 de las directrices de calles urbanas de
 /// 2020, p. 102, y desde 60 km/h, la tabla 5.1 de las de carreteras interurbanas
 /// de 2018, p. 5-3. Los radios mínimos que imprimen las dos salen con esa f, a
@@ -1502,7 +1546,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::KeRdm2025,
             Standard::PyMopc2019,
             Standard::IdPdgj2021,
-            Standard::IlHanchayot2020
+            Standard::IlHanchayot2020,
+            Standard::ZaRedBook2000
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1527,6 +1572,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::PyMopc2019.id(), "mopc-2019");
     assert_eq!(Standard::IdPdgj2021.id(), "pdgj-2021");
     assert_eq!(Standard::IlHanchayot2020.id(), "hanchayot-2020");
+    assert_eq!(Standard::ZaRedBook2000.id(), "red-book-2000");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

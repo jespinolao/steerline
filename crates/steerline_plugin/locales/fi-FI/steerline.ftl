@@ -212,6 +212,7 @@ standard =
     .py-mopc-2019 = MOPC 2019 (Paraguay)
     .id-pdgj-2021 = PDGJ 2021 (Indonesia)
     .il-hanchayot-2020 = Hanchayot 2020 (Israel)
+    .za-red-book-2000 = Red Book 2000 (Etelä-Afrikka)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -238,6 +239,7 @@ standard =
     .py-mopc-2019-short = MOPC 2019
     .id-pdgj-2021-short = PDGJ 2021
     .il-hanchayot-2020-short = Hanchayot 2020
+    .za-red-book-2000-short = Red Book 2000
     .newer = Piirustuksen sivukitkataulukko on tallennettu uudemmalla Steerlinella.
 
 ## STLN LIBRARY: ajoneuvokirjaston valintaikkuna
@@ -308,6 +310,7 @@ category =
     .hk-tpdm = Hongkong – TPDM
     .ke-rdm = Kenia – RDM 1.3
     .nl-crow = Alankomaat – CROW
+    .za-redbook = Etelä-Afrikka – Red Book 2000
     .il-hanchayot = Israel – Hanchayot
     .lv-lvc = Latvia – LVC
     .ie-dngeo = Irlanti – DN-GEO-03060
@@ -659,6 +662,11 @@ vehicle =
     .tw-motc-semirremolque-wb15 = Puoliperävaunuyhdistelmä WB15 16,50 m (MOTC)
     .yutong-e12 = Yutong E12 (ZK6128BEVG)
     .yutong-e9 = Yutong E9 (ZK6890BEVG)
+    .za-redbook-automovil = Henkilöauto 4,80 m (Red Book 2000)
+    .za-redbook-bus = Linja-auto 12,30 m (Red Book 2000)
+    .za-redbook-camion = Kuorma-auto 9,10 m (Red Book 2000)
+    .za-redbook-camion-remolque = Kuorma-auto ja perävaunu 19,20 m (Red Book 2000)
+    .za-redbook-semirremolque = Puoliperävaunuyhdistelmä WB-15 17,00 m (Red Book 2000)
 
 ## Ajoneuvotiedostojen markkina-alueet espanjankielisen nimen mukaan, pienin
 ## kirjaimin, ilman aksentteja ja väliviivoin (”Reino Unido” on reino-unido)

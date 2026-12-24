@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 286] = [
+const PUBLISHED: [(&str, f64, &str); 291] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1101,6 +1101,15 @@ const PUBLISHED: [(&str, f64, &str); 286] = [
         12.5,
         "«רדיוס סיבוב חיצוני מרבי», 12,50",
     ),
+    // South Africa's Red Book (2000), Table 7.3: the minimum turning radius,
+    // read at the outer edge of the outer front wheel (tests/red_book.rs). A
+    // drawing of the Johannesburg Roads Agency puts the car's 6,2 m at the front
+    // bumper (CLEARANCE).
+    ("za-redbook-automovil", 6.2, "«Min radius (m)», 6,2"),
+    ("za-redbook-camion", 12.8, "«Min radius (m)», 12,8"),
+    ("za-redbook-bus", 13.1, "«Min radius (m)», 13,1"),
+    ("za-redbook-camion-remolque", 14.0, "«Min radius (m)», 14,0"),
+    ("za-redbook-semirremolque", 13.7, "«Min radius (m)», 13,7"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1255,7 +1264,7 @@ const WALL: [(&str, f64, &str); 8] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 49] = [
+const CLEARANCE: [(&str, f64, &str); 50] = [
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (
@@ -1470,6 +1479,14 @@ const CLEARANCE: [(&str, f64, &str); 49] = [
     ("hk-tpdm-bus-fleetline", 10.78, "«10780»"),
     ("hk-tpdm-bus-metro", 12.34, "«12340»"),
     ("ke-rdm-bus", 14.1, "«14.1 m Maximum»"),
+    // The front bumper of South Africa's car, on a drawing that puts there the
+    // 6,2 m of its standard: read at the wheel, they govern, and the square
+    // corner passes 0,38 m outside the bumper's.
+    (
+        "za-redbook-automovil",
+        6.2,
+        "«Outside point, front bumper», 6,20 m",
+    ),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a

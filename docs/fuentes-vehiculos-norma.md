@@ -1715,6 +1715,54 @@ Los 5,30 m no son el radio interior de esos seis vehículos, sino el mínimo leg
 - **El bus interurbano** con que las directrices de carreteras interurbanas (Netivei Israel, tomo 1, abril de 2018, p. 5-20) calculan el ensanche de las curvas: 12,2 m de largo, 2,55 de ancho, 6,10 entre ejes y 2,75 de voladizo delantero. No dan su radio de giro.
 - **El tomo 2 de esas directrices,** el de las intersecciones, no se leyó: no se sabe si trae otros vehículos u otros radios.
 
+## Vehículos de diseño de Sudáfrica (Red Book 2000)
+
+Recopilado el 2026-12-24. Fuente: Department of Housing y CSIR de Sudáfrica, *Guidelines for Human Settlement Planning and Design*, el «Red Book», volumen 2, capítulo 7, *Roads: Geometric design and layout planning* (2000, reimpresión de 2005):
+- Table 7.2 «Dimensions of design vehicles (m)», p. 4: la batalla, los voladizos y el ancho de sus cinco vehículos, los percentiles 95 del parque sudafricano;
+- Table 7.3 «Minimum turning radii», p. 5: el radio mínimo de giro de cada uno.
+
+**No es la edición vigente.** En 2019 la reemplazó *The Neighbourhood Planning and Design Guide*, del Department of Human Settlements. Esa guía recomienda también un automóvil y un bus como vehículos de diseño (p. I.32), pero no da sus medidas. Por eso los nombres llevan el año. La norma de Ciudad del Cabo (*Standards and Guidelines for Roads & Stormwater*, versión 3.0, febrero de 2022, Table 3-17, p. 36) todavía elige entre vehículos con esos nombres: SU, BUS y WB15. El manual nacional de estudios de tránsito (TMH 16, volumen 2, COTO, 2012, Table 3, p. 6) toma, en cambio, los de AASHTO (2004) para todos menos el automóvil.
+
+Se agregan los cinco, con «(Red Book 2000)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `za-redbook-automovil` | Passenger car (P) | 1,80 | 4,80 | 2,00 | 0,70 | 3,10 | — | 1,00 | 6,2 | 34,746° |
+| `za-redbook-camion` | Single unit (SU) | 2,50 | 9,10 | 4,30 | 1,20 | 6,10 | — | 1,80 | 12,8 | 31,376° |
+| `za-redbook-bus` | Single unit bus (BUS) | 2,60 | 12,30 | 3,90 | 2,10 | 7,60 | — | 2,60 | 13,1 | 39,045° |
+| `za-redbook-camion-remolque` | Single unit + trailer (SU+T) | 2,50 | 19,20 | 4,30 / 1,25 | 1,20 | 6,70 + 2,22 + 6,10 | +1,18 y 0 | 1,80 | 14,0 | 31,247° |
+| `za-redbook-semirremolque` | Semi-trailer (WB-15) | 2,50 | 17,00 | 4,30 | 0,90 | 6,10 + 9,40 | 0 | 0,60 | 13,7 | 28,973° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en cada unidad arrastrada, de su pivote o su enganche a su eje. «Enganches» da dónde va cada uno, desde el eje trasero de la unidad que tira: sobre él (0) o por detrás (+). El voladizo trasero es el de la última unidad. El radio es el de la Table 7.3.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. La guía solo dice que es el del costado exterior del vehículo («for the outer side of the vehicle», p. 4). Otros tres documentos lo aclaran:
+  - la UTG 1 (*Geometric design of urban arterial roads*, borrador, 1986, Table 3.2, p. 12), una guía anterior con el mismo camión y casi los mismos conjuntos, da a su carrocería 13,38, 14,50 y 14,08 m, más que los 12,8, 14,0 y 13,7 m del Red Book;
+  - el reglamento de tránsito mide el radio de giro en esa rueda, y su máximo, 13,1 m, es el radio que la guía da al bus (TRH 11, 2010, pp. xiii y 2-6);
+  - el manual de caminos de Malaui (*Low Volume Roads Manual*, volumen 2, 2020, p. B 3-6), que toma el mismo automóvil, el mismo camión y el mismo bus, pone en ella los 6,2, los 12,8 y los 13,1 m.
+
+  Leídos en la esquina delantera, los ángulos de los cuatro vehículos grandes serían de 1,1° a 6,3° mayores, y el del automóvil, 3,0°: se toma el menor (lado seguro).
+- **El automóvil.** Dos documentos sudafricanos ponen esa misma cifra, 6,20 m, en la carrocería: la UTG 1 (Table 3.2, p. 12) y un plano de la Johannesburg Roads Agency (JRA-SD-RD-110, 2014, en su *Roads & Stormwater Manual*, volumen 2, parte 1, 2015), que da además 5,85 m a la rueda delantera exterior. El ángulo sería de 37,783° con la primera y de 37,356° con la segunda, en vez de 34,746°: se toma el menor (lado seguro). El plano cita al «Red Book», pero su automóvil lleva la batalla de la UTG 1, 2,85 m, y no 3,10: con ella, sus 5,85 m dan 34,1°.
+- **Los largos** no están en la tabla: son la suma de sus cotas.
+- **El camión con remolque.** La tabla da 3,4 m de las ruedas traseras del camión a las delanteras del remolque, y no dice dónde va el enganche. Se reparten como en el camión con remolque de la N100 noruega: 1,18 m del eje al enganche y 2,22 m de lanza. La caja del remolque empieza 0,81 m delante de su eje delantero, con la misma proporción.
+- **El semirremolque.** La tabla da una sola batalla a cada unidad, que se toma hasta un eje simple, como los dibuja la UTG 1 (p. 14). El pivote va sobre el eje trasero del tracto, también como en ella. El frente del semirremolque, 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje, son los del WB-12 de AASHTO.
+- **Los 14,0 y los 13,7 m** de los dos conjuntos pasan del máximo legal, 13,1 m. Se toman los de la guía, con los que giran menos (lado seguro).
+- **El ancho** es el de la tabla, 2,50 m en los camiones. El reglamento admite 2,60 m a los de 12 t o más (TRH 11, 2010, p. 2-2).
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la guía solo da las que usa para la distancia de visibilidad, 1,3 y 2,6 m, y no las del vehículo. El automóvil toma los 2,00 m del plano de Johannesburgo; el bus, los 3,90 m de un autocar que se vende allá, y el camión y los conjuntos, 4,30 m, que son también el máximo legal (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads.
+- **Esquinas:** vivas (chaflán 0).
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/red_book.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Compara también el modelo con los documentos que aclaran los radios:
+  - en el automóvil, la esquina delantera pasa 0,38 m por fuera de los 6,20 m del plano de Johannesburgo, y el costado interior, **0,47 m por fuera de sus 3,10 m**: gira más abierto que el del plano, que mide los 6,20 m en el parachoques (`CAR_CORNER_OUTSIDE` y `CAR_INNER_UNREACHED`);
+  - en el camión y en los dos conjuntos, la esquina delantera pasa de 3 a 11 cm por fuera del radio que la UTG 1 da a la carrocería;
+  - en las trazas de las ruedas de la UTG 1 (Figures 3.1 y 3.2, pp. 13 y 14), con la rueda delantera exterior en cada uno de sus cinco radios, el costado interior del camión sigue la rueda interior, con hasta 8 cm por dentro, y el del semirremolque pasa de 0,10 a 0,43 m por dentro. Su batalla es 0,25 m mayor que la de la figura, y con la de ella pasaría de 0,05 a 0,26 m: la fórmula de la figura es aproximada, porque suma las batallas en el costado exterior de cada unidad, y no en su centro;
+  - el costado interior del camión con remolque pasa **de 0,63 a 2,10 m por fuera** de esas trazas: el modelo barre menos. La UTG 1 toma el camión y la lanza como una sola pieza de 10,10 m, y en el modelo la lanza gira en su enganche, como en un remolque real. El Red Book no trae esas figuras. La prueba deja la diferencia a la vista (`TRAILER_INNER_UNREACHED`).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

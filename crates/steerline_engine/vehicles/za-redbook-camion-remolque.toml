@@ -1,0 +1,93 @@
+# Camión con remolque 19,20 m (Red Book 2000): el «Single unit + trailer
+# (SU+T)», camión de dos ejes con un remolque de lanza, que se modela con dos
+# unidades, como gira: su eje delantero con la lanza y la caja sobre él,
+# vehículo de diseño de Sudáfrica, Guidelines for Human Settlement Planning
+# and Design (Red Book, 2000), Table 7.2.
+id = "za-redbook-camion-remolque"
+name = "Camión con remolque 19,20 m (Red Book 2000)"
+class = "Single unit + trailer (SU+T)"
+# atan(6.70 / (sqrt(14.00² - 6.70²) - 1.25)) = 31.247°
+max_steer = 0.545358
+silueta = "camion"
+
+[[units]]
+length = 9.700
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010)", locator = "Table 2.1 «Maximum Overall Legal Dimensions», p. 2-1, fila «Other combinations of vehicles»: «Overall Height (m)» 4,3, con un conjunto de dos cajas dibujado en ese gálibo; apartado 2.4.1, p. 2-3 (Regulation 224)", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. No se halló una hoja de fabricante o carrocero sudafricano con el alto total del vehículo con su caja, y se toma el máximo legal que este documento da en Sudáfrica a su clase, 4,3 m. Se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.180
+
+[units.steer_axle]
+position = 1.200
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.900
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 2.770
+width = 2.500
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la guía no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.550
+corner_chamfer = 0.0
+towed_from_hitch = 2.220
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.220
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 8.710
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010)", locator = "Table 2.1 «Maximum Overall Legal Dimensions», p. 2-1, fila «Other combinations of vehicles»: «Overall Height (m)» 4,3, con un conjunto de dos cajas dibujado en ese gálibo; apartado 2.4.1, p. 2-3 (Regulation 224)", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. No se halló una hoja de fabricante o carrocero sudafricano con el alto total del vehículo con su caja, y se toma el máximo legal que este documento da en Sudáfrica a su clase, 4,3 m" }
+front_overhang = 0.810
+rear_overhang = 1.800
+corner_chamfer = 0.0
+towed_from_hitch = 6.100
+
+[units.rear_axle]
+position = 6.910
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit + trailer (SU+T)»: batallas 6,7, 3,4 y 6,1 m, voladizos 1,2 y 1,8 y ancho 2,5 m; los 3,4 m van de las ruedas traseras del camión a las delanteras del remolque"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 1,20 + 6,70 + 3,40 + 6,10 + 1,80 = 19,20 m, ni dice dónde va el enganche. Supuesto del complemento: los 3,40 m entre el camión y el eje delantero del remolque se reparten como en el camión con remolque de la N100 noruega, donde 2,2 m del eje al enganche y 4,1 m de lanza suman 6,3: 3,40 × 2,2 / 6,3 = 1,187 m, que se toman como 1,18 m, y 2,22 m de lanza (lado seguro: un enganche más adelante hace entrar más el remolque). La caja del remolque empieza 0,81 m delante de su eje delantero, con la misma proporción, y la cola del camión va a 1,80 m de su eje trasero, como en el «Single unit (SU)» de la misma tabla. La unidad del eje delantero del remolque llega 0,55 m detrás de él, como el antetren del WB-20D de AASHTO en la biblioteca. La UTG 1 (1986, p. 14) traza las plantillas de este conjunto como si el camión y la lanza fueran una sola pieza de 10,10 m, y así barre más. Aquí la lanza se articula en el enganche, como en un remolque real, y con la rueda delantera exterior en el radio de la plantilla el costado interior pasa de 0,63 a 2,10 m por fuera del suyo (prueba crates/steerline_engine/tests/red_book.rs)"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit + trailer (SU+T)»: la tabla da el ancho, 2,5 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, y la UTG 1 (1986, pp. 13 y 14) toma en sus plantillas el ancho del vehículo como vía, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.3 «Minimum turning radii», p. 5, «Single unit + trailer (SU+T)»: «Min radius (m)», 14,0; p. 4: es el del costado exterior del vehículo («for the outer side of the vehicle»), a paso de maniobra"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio se pone en el borde exterior de la rueda delantera exterior, en el costado de la carrocería, donde lo mide el reglamento sudafricano (abajo): δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,70 m, w = 2,50 m y R = 14,00 m: atan(6,70 / (√(14,00² − 6,70²) − 1,25)) = 31,247°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 33,023°: se toma el menor (lado seguro). La esquina delantera exterior pasa entonces a 14,61 m, y la UTG 1 (1986) da 14,50 m a la carrocería, con 0,50 m añadidos por el voladizo: los 14,0 m son los de la rueda (prueba crates/steerline_engine/tests/red_book.rs). La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010) · Committee of Urban Transport Authorities (Sudáfrica) · UTG 1, Geometric design of urban arterial roads (borrador, 1986)"
+locator = "TRH 11, definición «Turning radius», p. xiii, tomada del reglamento nacional de tránsito, y Figure 2.3, p. 2-6: el radio de giro es el de la rueda directriz exterior, medido en el borde exterior de su huella · UTG 1, Table 3.2 «Minimum turning radii», p. 12, «Single unit plus trailer»: 14,50 m, con la nota «Adjusted 0,50 m for body overhang»"
+variant = "Standard"
+fields = ["max_steer"]
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit + trailer (SU+T)»: la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -119,6 +119,10 @@ pub enum Standard {
     /// las de carreteras interurbanas (2018) de Israel.
     #[serde(rename = "hanchayot-2020")]
     IlHanchayot2020,
+    /// Basada en el «Red Book» de Sudáfrica (2000): su tabla de los radios
+    /// mínimos de las vías urbanas.
+    #[serde(rename = "red-book-2000")]
+    ZaRedBook2000,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -648,9 +652,27 @@ const IL_HANCHAYOT2020: &[(f64, f64)] = &[
     (120.0, 0.09),
 ];
 
+/// La del «Red Book» de Sudáfrica, *Guidelines for Human Settlement Planning and
+/// Design*, volumen 2, capítulo 7, del Department of Housing y el CSIR (2000,
+/// reimpresión de 2005): Table 7.12 «Minimum radii for horizontal curves (m)»,
+/// p. 14, columna «Side friction factor (f)», por velocidad de proyecto, para vías
+/// urbanas. La guía usa la fórmula de Steerline, y de esta f salen los radios de la
+/// misma tabla. La guía de 2019 que reemplazó esa edición no trae fricción lateral.
+/// No da filas a 90 ni a 110 km/h, y no cubre sobre 120 km/h ni bajo 30 km/h.
+const ZA_RED_BOOK2000: &[(f64, f64)] = &[
+    (30.0, 0.19),
+    (40.0, 0.18),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.15),
+    (80.0, 0.14),
+    (100.0, 0.13),
+    (120.0, 0.11),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 26] = [
+    pub const ALL: [Standard; 27] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -677,6 +699,7 @@ impl Standard {
         Standard::PyMopc2019,
         Standard::IdPdgj2021,
         Standard::IlHanchayot2020,
+        Standard::ZaRedBook2000,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -708,6 +731,7 @@ impl Standard {
             Standard::PyMopc2019 => PY_MOPC2019,
             Standard::IdPdgj2021 => ID_PDGJ2021,
             Standard::IlHanchayot2020 => IL_HANCHAYOT2020,
+            Standard::ZaRedBook2000 => ZA_RED_BOOK2000,
         }
     }
 
@@ -740,6 +764,7 @@ impl Standard {
             Standard::PyMopc2019 => "mopc-2019",
             Standard::IdPdgj2021 => "pdgj-2021",
             Standard::IlHanchayot2020 => "hanchayot-2020",
+            Standard::ZaRedBook2000 => "red-book-2000",
         }
     }
 

@@ -478,6 +478,22 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|
 | f | 0,195 | 0,17 | 0,16 | 0,13 | 0,13 | 0,11 | 0,10 | 0,09 | 0,09 |
 
+## Red Book 2000 (Sudáfrica)
+
+**Basada en** las *Guidelines for Human Settlement Planning and Design*, el «Red Book», volumen 2, capítulo 7, *Roads: Geometric design and layout planning*, del Department of Housing y el CSIR de Sudáfrica (2000, reimpresión de 2005): la Table 7.12 «Minimum radii for horizontal curves (m)», p. 14, columna «Side friction factor (f)», por velocidad de proyecto, de 30 a 120 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «Red Book 2000», como llaman en Sudáfrica a esta guía, y el año de su edición.
+- **No es la edición vigente.** En 2019 la reemplazó *The Neighbourhood Planning and Design Guide*, del Department of Human Settlements, que no trae fricción lateral.
+- **Para vías urbanas.** La tabla no da filas a 90 ni a 110 km/h. Steerline toma ahí el punto medio entre las dos vecinas: 0,135 y 0,12.
+- **Los radios de la tabla.** La guía usa la fórmula de Steerline. Con esa f salen los 44 radios de la misma tabla: 41, redondeados a los 5 m de arriba, como dice la página, y tres, al múltiplo más cercano, hasta 0,8 m por debajo (prueba `red_book_2000_is_its_table_7_12`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **La tabla anterior.** La UTG 1, *Geometric design of urban arterial roads* (borrador, 1986, Table 9.1, p. 39), da 0,01 menos a 50 y a 60 km/h, y 0,13 a 90 km/h. Se toma la del Red Book, que es posterior y es la misma guía de los vehículos.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,19, por su regla general. En una curva de 15 m sin peralte da 19,0 km/h (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,11, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 100 | 120 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,19 | 0,18 | 0,17 | 0,16 | 0,15 | 0,14 | 0,13 | 0,11 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

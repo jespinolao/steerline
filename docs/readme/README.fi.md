@@ -73,6 +73,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Länsi-Australia) |
 | Uusi-Seelanti | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+| Etelä-Afrikka | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ Mitat ovat peräisin käyttäjän lähettämästä pyynnöstä. Toistaiseksi 17 ajoneuvosta viiden mitat on tarkistettu CROWin tiedoista.
 

@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 231] = [
+const BUILTIN_FILES: [(&str, &str); 236] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1082,6 +1082,26 @@ const BUILTIN_FILES: [(&str, &str); 231] = [
     (
         "il-hanchayot-camion-remolque.toml",
         include_str!("../vehicles/il-hanchayot-camion-remolque.toml"),
+    ),
+    (
+        "za-redbook-automovil.toml",
+        include_str!("../vehicles/za-redbook-automovil.toml"),
+    ),
+    (
+        "za-redbook-camion.toml",
+        include_str!("../vehicles/za-redbook-camion.toml"),
+    ),
+    (
+        "za-redbook-bus.toml",
+        include_str!("../vehicles/za-redbook-bus.toml"),
+    ),
+    (
+        "za-redbook-camion-remolque.toml",
+        include_str!("../vehicles/za-redbook-camion-remolque.toml"),
+    ),
+    (
+        "za-redbook-semirremolque.toml",
+        include_str!("../vehicles/za-redbook-semirremolque.toml"),
     ),
 ];
 

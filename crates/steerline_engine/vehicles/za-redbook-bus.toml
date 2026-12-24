@@ -1,0 +1,61 @@
+# Bus 12,30 m (Red Book 2000): el «Single unit bus (BUS)», bus de dos ejes,
+# vehículo de diseño de Sudáfrica, Guidelines for Human Settlement Planning
+# and Design (Red Book, 2000), Table 7.2.
+id = "za-redbook-bus"
+name = "Bus 12,30 m (Red Book 2000)"
+class = "Single unit bus (BUS)"
+# atan(7.60 / (sqrt(13.10² - 7.60²) - 1.30)) = 39.045°
+max_steer = 0.681469
+silueta = "bus"
+
+[[units]]
+length = 12.300
+width = 2.600
+height = { metres = 3.9, basis = "reference", document = "Irizar · Irizar i6S, Technical Specifications (catálogo técnico en inglés)", locator = "p. 5, «Dimensions»: «Height», «3.7 m - 3.9 m including climate-control equipment»; «Length», «10.8 (2 axles) to 14.9 m (3 axles)»", derived = "El Red Book adopta 2,6 m (p. 4), el percentil 5 que usa para la distancia de visibilidad de adelantamiento, no el alto del vehículo. Se toma el del bus de un piso y dos ejes más alto de los que se venden en Sudáfrica, entre las hojas que se pudieron leer: el del autocar i6S, que ofrece la filial sudafricana de la marca, con su equipo de climatización, 3,9 m. El máximo legal es de 4,3 m (TRH 11, 2010, p. 2-3)" }
+front_overhang = 2.100
+rear_overhang = 2.600
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit bus (BUS)»: batalla 7,6, voladizos 2,1 y 2,6 y ancho 2,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 2,10 + 7,60 + 2,60 = 12,30 m"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit bus (BUS)»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, y la UTG 1 (1986, pp. 13 y 14) toma en sus plantillas el ancho del vehículo como vía, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.3 «Minimum turning radii», p. 5, «Single unit bus (BUS)»: «Min radius (m)», 13,1; p. 4: es el del costado exterior del vehículo («for the outer side of the vehicle»), a paso de maniobra"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio se pone en el borde exterior de la rueda delantera exterior, en el costado de la carrocería, donde lo mide el reglamento sudafricano (abajo): δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 13,10 m: atan(7,60 / (√(13,10² − 7,60²) − 1,30)) = 39,045°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 45,362°: se toma el menor (lado seguro). Los 13,1 m son además el máximo legal del radio de giro en Sudáfrica, que se mide en la rueda, y en la rueda exterior los pone el manual de Malaui (2020), que toma este bus. La esquina delantera exterior pasa a 14,42 m, y el costado interior, a 8,07 m"
+
+[[sources]]
+document = "Committee of Transport Officials, COTO (Sudáfrica) · TRH 11, Dimensional and Mass Limitations and Other Requirements for Abnormal Load Vehicles (8.ª edición, marzo de 2010) · Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "TRH 11, definición «Turning radius», p. xiii, tomada del reglamento nacional de tránsito, y Figure 2.3, p. 2-6: el radio de giro es el de la rueda directriz exterior, medido en el borde exterior de su huella; apartado 2.8.1, p. 2-6 (Regulation 225): el máximo legal es de 13,1 m · Low Volume Roads Manual, Table 3-2 «Minimum turning circle radii at crawl speed (m)», p. B 3-6, «Single unit bus (BUS)»: «Minimum Turning Radius Outer Wheel Path», 13.1 m, con este mismo bus"
+variant = "Standard"
+fields = ["max_steer"]
+
+[[sources]]
+document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
+locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit bus (BUS)»: la tabla no describe la forma de la carrocería"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"
