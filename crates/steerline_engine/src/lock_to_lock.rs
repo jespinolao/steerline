@@ -240,7 +240,7 @@ const MTO_LCV: LockToLock = LockToLock {
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-static BY_ID: [(&str, LockToLock); 309] = [
+static BY_ID: [(&str, LockToLock); 314] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -550,6 +550,11 @@ static BY_ID: [(&str, LockToLock); 309] = [
     ("ca-on-mto-semirremolque-wb175", STANDARD),
     ("ca-on-mto-semirremolque-wb205", STANDARD),
     ("ca-on-mto-doble-lcv", MTO_LCV),
+    ("tz-rgdm-automovil", STANDARD),
+    ("tz-rgdm-camion", STANDARD),
+    ("tz-rgdm-bus", STANDARD),
+    ("tz-rgdm-camion-remolque", STANDARD),
+    ("tz-rgdm-semirremolque", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

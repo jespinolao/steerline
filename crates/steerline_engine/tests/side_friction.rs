@@ -1175,6 +1175,48 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Tanzania: el RGDM de 2011, Table 6-4, p. 6.9. Con esa f, los radios mínimos
+/// absolutos de su Table 6-5, p. 6.10, salen a 0,6 m o menos, su redondeo al
+/// metro; con un 6 % de peralte, a 100 y a 120 km/h, la tabla los sube a la
+/// decena. De 30 a 120 km/h es, valor por valor, la de Indonesia y la del Perú.
+#[test]
+fn rgdm_2011_is_its_table_6_4() {
+    // (km/h, f, radios impresos en m con un 8 y un 6 % de peralte).
+    let rows = [
+        (30.0, 0.17, [28.0, 31.0]),
+        (40.0, 0.17, [50.0, 55.0]),
+        (50.0, 0.16, [82.0, 90.0]),
+        (60.0, 0.15, [123.0, 135.0]),
+        (70.0, 0.14, [175.0, 193.0]),
+        (80.0, 0.14, [229.0, 252.0]),
+        (90.0, 0.13, [304.0, 336.0]),
+        (100.0, 0.12, [394.0, 440.0]),
+        (110.0, 0.11, [501.0, 560.0]),
+        (120.0, 0.09, [667.0, 760.0]),
+    ];
+    let table = Standard::TzRgdm2011.table();
+    assert_eq!(table, &rows.map(|(v, f, _)| (v, f)));
+    let mut raised = Vec::new();
+    for (v, f, radii) in rows {
+        for (e, printed) in [0.08, 0.06].into_iter().zip(radii) {
+            let model = min_radius(v, e, f);
+            if (printed - model).abs() <= 0.6 {
+                continue;
+            }
+            assert_eq!(
+                printed,
+                (model / 10.0).ceil() * 10.0,
+                "{v} km/h, {e}: {model}"
+            );
+            raised.push((v, e));
+        }
+    }
+    assert_eq!(raised, [(100.0, 0.06), (120.0, 0.06)]);
+    for (same, from) in [(Standard::IdPdgj2021, 1), (Standard::PeDg2018, 0)] {
+        assert_eq!(&same.table()[from..from + table.len()], table, "{same:?}");
+    }
+}
+
 /// California: el *Highway Design Manual* de Caltrans (capítulo 200, septiembre
 /// de 2023), Figure 202.2, p. 200-18, en millas por hora, que Steerline pasa a
 /// km/h, a la décima. Con ella salen los radios mínimos impresos en las Tables
@@ -1674,7 +1716,8 @@ fn pdgj_2021_is_its_table_5_18() {
 /// Corea: dan la menor velocidad de todas. En una curva de 15 m sin peralte,
 /// 16,9 km/h con la japonesa y la de Ghana, y 17,5 km/h con la coreana y
 /// la china; las demás van de 18,0 km/h con la
-/// DG-2018, la LO 30/2013 y la BC MoTI 2019 a 24,7 km/h con la SCT.
+/// DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011 a 24,7 km/h con la
+/// SCT.
 #[test]
 fn japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
@@ -1692,6 +1735,7 @@ fn japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((17.95..18.05).contains(&at(Standard::PeDg2018)));
     assert!((at(Standard::FiLo30) - at(Standard::PeDg2018)).abs() < 1e-6);
     assert!((at(Standard::CaBcMoti2019) - at(Standard::PeDg2018)).abs() < 1e-6);
+    assert!((at(Standard::TzRgdm2011) - at(Standard::PeDg2018)).abs() < 1e-6);
     assert!((18.1..18.2).contains(&at(Standard::PlWrd24)));
     assert!((18.45..18.55).contains(&at(Standard::Es31Ic)));
     assert!((at(Standard::TwMotc2026) - at(Standard::Es31Ic)).abs() < 1e-6);
@@ -1913,7 +1957,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::HnSoptravi1996,
             Standard::AmHhshn2022,
             Standard::MzAne2019,
-            Standard::UsCaHdm2023
+            Standard::UsCaHdm2023,
+            Standard::TzRgdm2011
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1944,6 +1989,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::AmHhshn2022.id(), "hhshn-32-01-2022");
     assert_eq!(Standard::MzAne2019.id(), "ane-2019");
     assert_eq!(Standard::UsCaHdm2023.id(), "hdm-2023");
+    assert_eq!(Standard::TzRgdm2011.id(), "rgdm-2011");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

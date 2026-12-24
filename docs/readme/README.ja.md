@@ -84,6 +84,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | ニュージーランド | RTS 18 | 4 | — |
 | ガーナ | RDG | 7 | RDG 2023 |
 | ケニア | RDM 1.3 | 9 | RDM 1.3 |
+| タンザニア | RGDM | 5 | RGDM 2011 |
 | モザンビーク | ANE | 4 | ANE 2019 |
 | 南アフリカ | Red Book 2000 | 5 | Red Book 2000 |
 

@@ -2631,6 +2631,73 @@ En metros: lo más cerca del centro de giro que pasa el borde interior.
 - **La combinación larga en tren B** (B-Train): la guía no da sus ejes, y dice que al girar rinde más o menos lo mismo que la que se agregó (p. 9).
 - **Una tabla de fricción lateral.** El suplemento no la imprime. La que da sus radios mínimos, a 7 m o menos, es **BC MoTI 2019**, que ya está en la biblioteca (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
+## Vehículos de diseño de Tanzania (RGDM)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Works de Tanzania, *Road Geometric Design Manual* (RGDM), edición de 2011 (prefacio de mayo de 2012):
+- Table 4-1 «Dimensions of Design Vehicle», p. 4.2: la distancia entre ejes, los voladizos y el ancho de sus cinco vehículos, los percentiles 95 del parque;
+- Table 4-2 «Minimum turning radii», p. 4.5: el radio mínimo de giro de cuatro clases, a paso de maniobra;
+- Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3, y Figure 4-2 «Turning path for articulated vehicles», p. 4.4: cómo se trazan las plantillas de giro, con el radio de la rueda delantera exterior para cuatro bordillos;
+- Figures 7-25 a 7-27, pp. 7.32 y 7.33: la calzada y la isla central de las rotondas de un carril.
+
+El manual toma los vehículos y los radios de un código de la SATCC, la comisión de transportes de África austral (*Code of Practice for the Geometric Design of Trunk Roads*), que no se leyó.
+
+Se agregan los cinco, con «(RGDM)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `tz-rgdm-automovil` | Passenger car (P) | 1,80 | 4,80 | 2,12 | 0,70 | 3,10 | — | 1,00 | 6,8 | 31,034° |
+| `tz-rgdm-camion` | Single unit (SU) | 2,50 | 9,10 | 4,30 | 1,20 | 6,10 | — | 1,80 | 10,0 | 42,427° |
+| `tz-rgdm-bus` | Single unit bus (BUS) | 2,60 | 12,30 | 4,00 | 2,10 | 7,60 | — | 2,60 | 11,5 | 46,033° |
+| `tz-rgdm-camion-remolque` | Single unit + trailer (SU + T) | 2,50 | 19,20 | 4,30 / 1,25 | 1,20 | 6,70 + 2,22 + 6,10 | +1,18 y 0 | 1,80 | 11,0 | 41,874° |
+| `tz-rgdm-semirremolque` | Semi-trailer (WB-15) | 2,50 | 17,40 | 4,30 | 0,90 | 6,50 + 9,40 | 0 | 0,60 | 11,0 | 40,449° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en cada unidad arrastrada, de su pivote o su enganche a su eje. «Enganches» da dónde va cada uno, desde el eje trasero de la unidad que tira: sobre él (0) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. El manual solo dice que es el del costado exterior del vehículo («for the outer side of the vehicle», p. 4.5). Se lee ahí por tres razones:
+  - sus propias plantillas miden el radio exterior en la traza de esa rueda (pp. 4.2 a 4.4), y la vía que les dan, entre bordes exteriores, es el ancho del vehículo;
+  - el manual de Nigeria (*Highway Manual*, parte 1, volumen I, 2013, pp. 2-11 y 2-12) imprime los mismos cuatro radios con la misma frase, y dice que ese arco lo recorre la rueda delantera exterior; el de Malaui (*Low Volume Roads Manual*, volumen 2, 2020, p. B 3-6), que cita el mismo código de la SATCC, pone los suyos, otros (abajo), en la trayectoria de la rueda exterior;
+  - el Land Cruiser 78 de Toyota Tanzania, de casi las mismas cotas que el automóvil, da 6,8 m en el neumático y 7,1 m en la carrocería (folleto de abril de 2025, p. 18 del PDF), y la esquina del modelo pasa a 7,15 m.
+
+  Leídos en la esquina delantera, los ángulos serían mayores, de 2,2° en el automóvil a 11,3° en el bus: se toma el menor (lado seguro).
+- **Otros documentos dan otros radios a los mismos vehículos.** El Red Book de Sudáfrica (2000, Table 7.3, p. 5), con las mismas cotas salvo los 6,5 m del tracto, imprime 6,2 m al automóvil, 12,8 al camión, 13,1 al bus, 14,0 al camión con remolque y 13,7 al semirremolque; el manual de Malaui repite los tres primeros y los atribuye al código de la SATCC. Rigen los que imprime el manual tanzano: los cuatro vehículos grandes giran así más cerrado que los de Sudáfrica, y el automóvil, más abierto.
+- **El camión con remolque no tiene radio propio** en la Table 4-2. Toma los 11,0 m del «Articulated vehicle (ARCTIC)», porque el manual lo dibuja entre los vehículos articulados, en la Figure 4-2. Su ángulo sale casi igual al del camión solo, 42,427°, y algo menor. No es el lado seguro frente al Red Book: con sus 14,0 m, el ángulo sería de 31,247°. El manual de Nigeria, que trae el mismo conjunto, solo da esos 11,0 m al semirremolque.
+- **Los largos** no están en la tabla: son la suma de sus cotas.
+- **El enganche del camión con remolque es un supuesto.** La tabla da 3,4 m de las ruedas traseras del camión a las delanteras del remolque, y no dice dónde va el enganche. Se reparten como en el camión con remolque de la N100 noruega: 1,18 m del eje al enganche y 2,22 m de lanza. Queda a 0,35 de esa distancia, algo más adelante que en el conjunto de los mismos cuatro ejes que dibuja el reglamento de dimensiones de la Comunidad de África Oriental (2018, p. 9), a unos 0,39: con el enganche más adelante, el remolque entra más (lado seguro). La caja del remolque empieza 0,81 m delante de su eje delantero, con la misma proporción, y la cola del camión va a 1,80 m de su eje, como en el camión solo. El remolque se modela con dos unidades, como gira: su eje delantero, con la lanza, y la caja sobre él.
+- **El semirremolque.** La tabla da una sola distancia entre ejes a cada unidad, que se toma hasta un eje simple, como los dibuja la Figure 4-2. El pivote va sobre el eje trasero del tracto, también como en ella. El frente del semirremolque, 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje, son los del WB-12 de AASHTO.
+- **Los 6,5 m entre ejes del tracto** pueden ser una errata: la Figure 4-2 y los manuales de Nigeria y de Sudáfrica, con el mismo conjunto, dan 6,1 m. Se toman los de la tabla, con los que barre más (lado seguro).
+- **El tracto con semirremolque no sostiene el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el semirremolque se cerraría hacia el centro. Los otros cuatro sí sostienen el suyo.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** el manual solo da las que usa para la distancia de adelantamiento, 1,3 m el automóvil y 2,6 m los demás, los percentiles 5 del parque (p. 4.2), y no las de los vehículos. El automóvil toma 2,12 m, los del Toyota Land Cruiser 78 sin su parrilla de techo; el bus, 4,00 m, los de un autocar que se ofrece allá, y los otros tres, 4,30 m, que son también el máximo legal de la Comunidad de África Oriental. El eje delantero del remolque toma los 1,25 m de los demás antetrenes (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads.
+- **Esquinas:** vivas (chaflán 0), como las dibujan sus figuras.
+- **Dibujos:** el automóvil es un 4×4 con la forma de la serie 70 de Toyota, porque el manual dice que en el parque del país abundan los 4×4 (p. 4.1). El bus es un autocar de piso alto, en el azul de los buses rápidos de Dar es Salaam (DART), con las dos puertas del Irizar i8 a la izquierda, porque en Tanzania se circula por ese lado. Los camiones y el tracto llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/rgdm.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y las cotas de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y que solo el tracto con semirremolque no sostiene su círculo. Y compara los vehículos con las figuras del manual, en un giro en régimen si no se dice otra cosa:
+  - **Plantillas de giro (Figures 4-1 y 4-2).** Con la rueda delantera exterior en el radio que dan a cada bordillo, el costado interior de cuatro de los cinco va por dentro de la rueda trasera interior de la figura: barren lo mismo o más. **El camión con remolque barre de 0,63 a 1,52 m menos.** Su figura toma el camión y la lanza como una sola pieza rígida de 10,60 m, y en el modelo la lanza gira en el enganche, como en un remolque real. En un giro de 90°, como el de un cruce, los otros cuatro siguen barriendo lo mismo o más, y a él le faltan hasta 1,61 m, con el bordillo de 15 m, porque el remolque no alcanza a cerrarse del todo. La prueba deja las dos diferencias a la vista (`TRAILER_INNER_UNREACHED` y `TRAILER_INNER_UNREACHED_IN_A_CORNER`).
+  - **Las plantillas se trazaron con otras distancias entre ejes** en todos menos el camión, y rige la Table 4-1, que es la que define los vehículos. Con las de cada figura, el modelo sigue sus trazas, con hasta 0,12 m por dentro, y hasta 0,26 en el semirremolque. La entrada y la salida de la curva no se comparan: el manual une los dos tramos de la rueda interior con una parábola de la que solo da los extremos (4.2.2, p. 4.2), y el modelo, con el camino que recorre.
+  - **Rotondas de un carril (Figures 7-26 y 7-27),** que el manual diseña para un vehículo articulado (p. 7.31). Con la esquina delantera en el borde de la calzada, los cinco caben. En las normales, el costado interior del tracto con semirremolque pasa de 0,22 a 1,16 m por fuera de la isla central. En las chicas, de hasta 10 m de isla, los dos conjuntos se comprueban con la isla interior, porque el manual deja que los vehículos largos pisen con sus ruedas traseras la franja montable que la rodea (p. 7.33): el del semirremolque pasa de 0,35 a 1,21 m por fuera de ella. Los otros tres no pisan la franja: el del bus pasa de 0,50 a 0,75 m por fuera de la isla entera.
+  - **Ancho mínimo de la calzada anular (Figure 7-25),** de 30 a 60 m de diámetro. El camión y el bus barren el de su curva o menos, con 1 cm de más en el bus a 50 y a 60 m, menos que el error de lectura. **El tracto con semirremolque necesita de 0,33 a 1,06 m más** que el de la curva «Articulated truck». En su primer diámetro, 25 m, el gráfico da 7,5 m de calzada al bus y 10,5 m al articulado, pero los de la tabla no caben: a giro máximo, la esquina del bus pasa a 12,98 m del centro, y el semirremolque no sostiene un círculo tan chico. El gráfico es de la administración noruega de carreteras, y el manual no da las medidas de sus vehículos. La prueba lo deja a la vista (`FREE_WIDTH` y `BUS_PAST_THE_SMALLEST`).
+
+La tabla da, en régimen, cuánto pasa el costado interior de cada vehículo por fuera (+) o por dentro (−) de la rueda trasera interior de su plantilla, por el radio del bordillo:
+
+| Vehículo | Entre ejes, Table 4-1 | Entre ejes, figura | 15 m | 20 m | 30 m | 45 m |
+|---|---|---|---|---|---|---|
+| Passenger car (P) | 3,1 | 2,85 | −0,11 | −0,06 | −0,09 | −0,05 |
+| Single unit (SU) | 6,1 | 6,10 | −0,07 | −0,07 | −0,05 | −0,08 |
+| Single unit bus (BUS) | 7,6 | 6,00 | −0,68 | −0,56 | −0,41 | −0,24 |
+| Single unit + trailer (SU + T) | 6,7 + 3,4 + 6,1 | 10,60 + 6,10 | **+1,52** | **+1,20** | **+0,86** | **+0,63** |
+| Semi-trailer (WB-15) | 6,5 + 9,4 | 6,10 + 9,15 | −0,54 | −0,34 | −0,25 | −0,15 |
+
+### Lo que no se agregó
+
+- **El bus articulado de la Figure 4-2,** con 5,49 y 7,32 m entre ejes y 2,6 m de ancho: no está en la Table 4-1, y el manual no da sus voladizos.
+- **El manual de caminos de bajo tránsito del ministerio,** el *Low Volume Roads Manual* (2016), no trae una tabla de vehículos de diseño en lo que se leyó de él, de la p. 9-6 en adelante: solo dice que el vehículo típico de esos caminos mide unos 13 m (p. 9-15).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

@@ -1,0 +1,62 @@
+# Camión 9,10 m (RGDM): el «Single unit (SU)», camión de dos ejes, vehículo de
+# diseño de Tanzania, Ministry of Works, Road Geometric Design Manual (RGDM,
+# 2011), Table 4-1.
+id = "tz-rgdm-camion"
+name = "Camión 9,10 m (RGDM)"
+class = "Single unit (SU)"
+# atan(6.10 / (sqrt(10.00² - 6.10²) - 1.25)) = 42.427°
+max_steer = 0.740492
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)", locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3): «Height (m)», 4,3, con 9,1 m de largo, 6,1 m de batalla y voladizos de 1,2 y 1,8 m", derived = "El manual adopta 2,6 m para todos los vehículos menos el automóvil, el percentil 5 que usa para la distancia de visibilidad de adelantamiento, y no el alto del vehículo. No se halló una hoja de un fabricante o carrocero que venda en Tanzania con el alto total de un camión con su caja. Se toma el que el manual de Malaui, país vecino, da a un camión de este mismo largo, con la misma batalla y los mismos voladizos: 4,3 m. Es también el que el manual de Kenia, otro vecino, da a su camión de 11,00 m, y el máximo legal en la red troncal regional de la Comunidad de África Oriental, de la que Tanzania es parte (Vehicle Load Control Act, 2016, Fourth Schedule, p. 36); el manual tanzano, anterior a esa ley, da 4,6 m como máximo (apartado 5.2.1)" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Single unit (SU)»: batalla 6,1, voladizos 1,2 y 1,8 y ancho 2,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 1,20 + 6,10 + 1,80 = 9,10 m. La Figure 4-1 traza sus plantillas con la misma batalla, 6,10 m"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Single unit (SU)»: ancho, 2,5 m; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: la vía («Track width») se mide entre los bordes exteriores de las ruedas, y es de 2,5 m para «SINGLE UNIT TRUCK»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da neumáticos. La vía de sus plantillas, entre bordes exteriores, es igual al ancho del vehículo en la tabla: el borde exterior de cada rueda va en el costado (vía + ancho de neumático = ancho). Supuesto del complemento: un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca. Vía entre centros: 2,50 − 0,30 = 2,200 m en los dos ejes"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-2 «Minimum turning radii», p. 4.5, fila «Single unit truck (SU)»: «Radius», 10,0, a paso de maniobra; el texto lo da «for the outer side of the vehicle»; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: «Outer front track radius», dibujado desde el borde exterior de la rueda delantera exterior; apartado 4.2.2, p. 4.2, sobre las plantillas: «the outside front wheel follows either a straight or a circular path»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El texto da el radio del costado exterior del vehículo, sin decir en qué punto. Se lee donde las plantillas del manual miden el suyo: en la traza de la rueda delantera exterior, en su borde exterior, que va en el costado: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,50 m y R = 10,00 m: atan(6,10 / (√(10,00² − 6,10²) − 1,25)) = 42,427°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 47,526°: se toma el menor (lado seguro). La esquina delantera exterior pasa entonces a 10,77 m, y el costado interior, a 5,42 m. Con la rueda delantera exterior en los cuatro radios de la Figure 4-1, el costado interior sigue la rueda interior de la figura, de 5 a 8 cm por dentro (prueba crates/steerline_engine/tests/rgdm.rs)"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Single Unit (SU)»: «Radius (m)», 10,0, con este mismo vehículo; apartado 2.2.2, letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Comprobación del punto de medida. El manual de Nigeria trae este mismo radio, con la misma frase sobre el costado exterior del vehículo, y aclara que el arco del radio mínimo lo recorre la rueda delantera exterior"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Single unit (SU)»; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: la planta dibuja cada vehículo como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

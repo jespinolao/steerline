@@ -206,6 +206,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("ca-ab-hgdg-bitren-wb23" | "ca-ab-hgdg-doble-wb28" | "ca-ab-hgdg-doble-wb36", 0) => {
             return commercial::cabover_tractor(sketch, 2.75)
         }
+        ("tz-rgdm-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -279,6 +280,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "tz-rgdm-camion"
+            | "tz-rgdm-camion-remolque"
             | "ua-hbn-camion"
             | "ua-hbn-camion-remolque-22"
             | "ua-hbn-camion-remolque-25"
@@ -624,6 +627,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // El automóvil de Alberta se dibuja como la camioneta de la que toma
         // el alto, la Toyota Tundra, con sus neumáticos 265/70R18.
         "ca-ab-hgdg-automovil" | "ca-ab-hgdg-automovil-casa-rodante" => tyre(265., 70., 18.),
+        // El automóvil de Tanzania, cuyo manual no da el neumático: el que la hoja
+        // de Toyota que cita el 4×4 de Kenia da al Land Cruiser 78.
+        "tz-rgdm-automovil" => tyre(225., 95., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

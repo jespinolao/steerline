@@ -1,0 +1,196 @@
+# Automóvil 4,80 m (RGDM): ficha de forma del modelo 3D. Vehículo de diseño
+# de Tanzania (RGDM, 2011), de 2,12 m de alto: un 4×4 con la forma de la
+# serie 70 de Toyota, a las medidas de su archivo, con las cuatro puertas
+# del Land Cruiser 76 y el techo alto del 78, los dos de la gama de Toyota
+# Tanzania. El frente es cuadrado, con los faros en las esquinas de una
+# máscara negra; el capó, plano; el parabrisas, casi vertical, y los
+# parachoques, negros. El techo sube del parabrisas al centro. x en
+# fracciones del largo desde el frente, z en fracciones de la altura total,
+# t en fracciones del semiancho del contorno en planta y u en fracciones del
+# semiancho del vehículo.
+vehicles = ["tz-rgdm-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [236, 236, 230]
+paint_note = "color de catálogo: blanco, uno de los dos en que Toyota Tanzania ofrece el Land Cruiser 78, en un tono suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [206, 210, 214]
+headlamp = [232, 238, 242]
+taillamp = [214, 112, 106]
+
+[profile]
+upper = [[0.0, 0.311321], [0.000833, 0.330189], [0.004167, 0.340566], [0.011458, 0.346698], [0.01375, 0.372642], [0.015833, 0.448113], [0.018333, 0.514151], [0.021875, 0.544811], [0.029167, 0.563679], [0.052083, 0.576415], [0.104167, 0.588208], [0.1875, 0.601415], [0.258333, 0.612264], [0.279167, 0.618868], [0.295833, 0.660377], [0.31875, 0.733491], [0.341667, 0.808962], [0.358333, 0.865566], [0.370833, 0.898585], [0.383333, 0.921226], [0.402083, 0.937264], [0.433333, 0.949528], [0.489583, 0.966981], [0.552083, 0.983491], [0.614583, 0.99434], [0.677083, 1.0], [0.870833, 1.0], [0.9125, 0.99717], [0.935417, 0.988208], [0.948958, 0.971698], [0.957292, 0.941038], [0.961458, 0.903302], [0.963542, 0.872642], [0.967083, 0.773585], [0.970729, 0.641509], [0.971875, 0.589623], [0.973958, 0.471698], [0.976042, 0.377358], [0.979167, 0.346698], [0.989583, 0.339623], [0.997917, 0.330189], [1.0, 0.311321]]
+lower = [[0.0, 0.221698], [0.00625, 0.209906], [0.025, 0.200472], [0.0625, 0.195755], [0.145833, 0.195755], [0.270833, 0.20283], [0.645833, 0.20283], [0.791667, 0.195755], [0.916667, 0.198113], [0.96875, 0.207547], [1.0, 0.226415]]
+shoulder = [[0.0, 0.292453], [0.0125, 0.330189], [0.020833, 0.448113], [0.0625, 0.481132], [0.166667, 0.490566], [0.375, 0.495283], [0.916667, 0.495283], [0.9625, 0.485849], [0.975, 0.358491], [1.0, 0.292453]]
+belt = [[0.0, 0.306604], [0.000833, 0.325472], [0.004167, 0.335849], [0.011458, 0.341981], [0.01375, 0.365566], [0.015833, 0.438679], [0.018333, 0.5], [0.021875, 0.528302], [0.029167, 0.54717], [0.052083, 0.559906], [0.104167, 0.571698], [0.1875, 0.584906], [0.258333, 0.59434], [0.279167, 0.596698], [0.316667, 0.595283], [0.416667, 0.59434], [0.9375, 0.59434], [0.9625, 0.591981], [0.971146, 0.589623], [0.971875, 0.575472], [0.973958, 0.462264], [0.976042, 0.372642], [0.979167, 0.341981], [0.989583, 0.334906], [0.997917, 0.325472], [1.0, 0.306604]]
+rail = [[0.291667, 0.606132], [0.30625, 0.648585], [0.322917, 0.698113], [0.339583, 0.75], [0.354167, 0.799528], [0.366667, 0.839623], [0.378125, 0.867925], [0.391667, 0.885849], [0.408333, 0.89717], [0.4375, 0.906604], [0.489583, 0.918868], [0.552083, 0.933019], [0.614583, 0.942453], [0.677083, 0.948113], [0.870833, 0.948113], [0.9125, 0.945283], [0.935417, 0.936321], [0.948958, 0.920755], [0.957292, 0.896226], [0.961458, 0.867925], [0.963542, 0.841981], [0.967083, 0.757075], [0.970729, 0.627358], [0.971354, 0.599057]]
+
+[plan]
+belt = [[0.0, 0.955], [0.0125, 0.95], [0.0625, 0.955], [0.1875, 0.95], [0.295833, 0.965], [0.458333, 0.975], [0.708333, 0.97], [0.895833, 0.97], [0.96875, 0.96], [1.0, 0.96]]
+rail = [[0.291667, 0.965], [0.333333, 0.952], [0.370833, 0.938], [0.427083, 0.925], [0.541667, 0.918], [0.875, 0.912], [0.9375, 0.915], [0.971354, 0.94]]
+
+[section]
+rocker = 0.94
+tuck = 0.04
+lower_inset = 0.015
+shoulder_crease = false
+crown = 4.0
+arch = 1.22
+arch_lip = 0.045
+
+[wheels]
+rim = "acero"
+spokes = 8
+
+# Espejos negros, al pie del pilar A.
+[mirror]
+x = 0.314583
+z = 0.617925
+length = 0.029167
+height = 0.122642
+color = "trim"
+
+# Vidrios laterales, de una sola pieza hundida, con su burlete oscuro, y
+# sobre ellos los pilares B y C, del color de la carrocería.
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+sharp = true
+band = "side"
+rail_clear = 0.05
+frame = 0.02
+side = [[0.275, 0.622642], [0.916667, 0.622642], [0.916667, 0.891509], [0.275, 0.891509]]
+
+[[regions]]
+name = "pilar B"
+color = "paint"
+sharp = true
+band = "side"
+side = [[0.485417, 0.566038], [0.5125, 0.566038], [0.5125, 0.891509], [0.485417, 0.891509]]
+
+[[regions]]
+name = "pilar C"
+color = "paint"
+sharp = true
+band = "side"
+side = [[0.66875, 0.566038], [0.7, 0.566038], [0.7, 0.891509], [0.66875, 0.891509]]
+
+[[regions]]
+name = "base del espejo"
+color = "trim"
+sharp = true
+side = [[0.310417, 0.575472], [0.345833, 0.575472], [0.341667, 0.641509], [0.316667, 0.641509]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+x = [0.28542, 0.37917]
+band = "top"
+rail_clear = 0.04
+round = 0.05
+frame = 0.02
+
+# Cola: dos hojas casi verticales, cada una con su vidrio, y los pilotos en
+# las esquinas.
+[[regions]]
+name = "puertas traseras"
+x = [0.95625, 0.97812]
+sharp = true
+rear = [[-0.6, 0.367925], [0.9, 0.367925], [0.9, 0.910377], [-0.6, 0.910377]]
+
+[[regions]]
+name = "vidrios de las puertas traseras"
+color = "glass"
+x = [0.96354, 0.97073]
+band = "top"
+rail_clear = 0.12
+
+[[regions]]
+name = "poste entre los vidrios"
+color = "paint"
+x = [0.95625, 0.97135]
+sharp = true
+rear = [[-0.1, 0.566038], [0.035, 0.566038], [0.035, 0.896226], [-0.1, 0.896226]]
+
+[[regions]]
+name = "cierre de las puertas traseras"
+x = [0.97073, 0.97812]
+sharp = true
+rear = [[-0.1, 0.367925], [0.035, 0.367925], [0.035, 0.660377], [-0.1, 0.660377]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+rear = [[0.9, 0.386792], [1.1, 0.386792], [1.1, 0.537736], [0.9, 0.537736]]
+side = [[0.95, 0.386792], [2.875, 0.386792], [2.875, 0.537736], [0.95, 0.537736]]
+
+# Frente: la máscara negra de lado a lado y los faros en las esquinas.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+x = [0.01042, 0.02813]
+sharp = true
+front = [[-0.1, 0.372642], [1.1, 0.372642], [1.1, 0.528302], [-0.1, 0.528302]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.01042, 0.02813]
+sharp = true
+front = [[0.6, 0.396226], [1.1, 0.396226], [1.1, 0.504717], [0.6, 0.504717]]
+
+# Parachoques negros, de acero, y estribos.
+[[regions]]
+name = "parachoques delantero"
+color = "trim"
+sharp = true
+side = [[-1.875, -4.245283], [0.035417, -4.245283], [0.035417, 0.346698], [-1.875, 0.346698]]
+
+[[regions]]
+name = "parachoques trasero"
+color = "trim"
+sharp = true
+side = [[0.925, -4.245283], [2.875, -4.245283], [2.875, 0.346698], [0.925, 0.346698]]
+
+[[regions]]
+name = "estribos"
+color = "trim"
+x = [0.2625, 0.675]
+band = "rocker"
+arch_clear = true
+
+# Costuras: el capó y las puertas; la de atrás baja hasta el labio del paso
+# de la rueda trasera. Las manillas van en la línea de la sección que corre
+# entre el hombro y la cintura: fuera de ella no se verían.
+[[regions]]
+name = "capó"
+band = "top"
+side = [[-0.125, 0.0], [-0.125, 1.179245], [0.2625, 1.179245], [0.2625, 0.490566], [0.4375, 0.0]]
+
+[[regions]]
+name = "puerta delantera"
+sharp = true
+band = "lower"
+arch_clear = true
+side = [[0.291667, -0.09434], [0.498958, -0.09434], [0.498958, 0.849057], [0.291667, 0.849057]]
+
+[[regions]]
+name = "costado trasero"
+sharp = true
+band = "lower"
+arch_clear = true
+side = [[0.672917, -0.09434], [1.125, -0.09434], [1.125, 0.849057], [0.672917, 0.849057]]
+
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.47875, 0.561321], [0.480875, 0.558019], [0.48125, 0.549528], [0.480875, 0.541038], [0.47875, 0.537736], [0.448333, 0.537736], [0.446208, 0.541038], [0.445833, 0.549528], [0.446208, 0.558019], [0.448333, 0.561321]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+side = [[0.662083, 0.561321], [0.664208, 0.558019], [0.664583, 0.549528], [0.664208, 0.541038], [0.662083, 0.537736], [0.631667, 0.537736], [0.629542, 0.541038], [0.629167, 0.549528], [0.629542, 0.558019], [0.631667, 0.561321]]

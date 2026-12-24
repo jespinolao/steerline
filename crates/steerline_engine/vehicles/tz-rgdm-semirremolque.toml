@@ -1,0 +1,77 @@
+# Tracto con semirremolque WB-15 17,40 m (RGDM): el «Semi-trailer (WB-15)»,
+# tracto con semirremolque, vehículo de diseño de Tanzania, Ministry of Works,
+# Road Geometric Design Manual (RGDM, 2011), Table 4-1.
+id = "tz-rgdm-semirremolque"
+name = "Tracto con semirremolque WB-15 17,40 m (RGDM)"
+class = "Semi-trailer (WB-15)"
+# atan(6.50 / (sqrt(11.00² - 6.50²) - 1.25)) = 40.449°
+max_steer = 0.705976
+silueta = "semirremolque"
+
+[[units]]
+length = 8.750
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Truck + semi-trailer» (DV5): «Height (m)», 4,3", derived = "El manual adopta 2,6 m para todos los vehículos menos el automóvil, el percentil 5 que usa para la distancia de visibilidad de adelantamiento, y no el alto del vehículo. No se halló una hoja de un fabricante o carrocero que venda en Tanzania con el alto total de un tracto con semirremolque. Se toma el que el manual de Kenia, país vecino, da a su conjunto de 15,00 m: 4,3 m. Es también el máximo legal en la red troncal regional de la Comunidad de África Oriental, de la que Tanzania es parte (Vehicle Load Control Act, 2016, Fourth Schedule, p. 36); al de 18,50 m, el manual de Kenia le da 4,6 m, más que ese máximo. Se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.900
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.900
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.400
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 10.910
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Ministry of Roads and Transport (Kenia) · Road Design Manual, volumen 1, parte 3: Geometric Design of Highways, Rural and Urban Roads (RDM 1.3, 2025)", locator = "Table 3.3 «Design Vehicle Characteristics», p. 27, «Truck + semi-trailer» (DV5): «Height (m)», 4,3", derived = "El manual adopta 2,6 m para todos los vehículos menos el automóvil, el percentil 5 que usa para la distancia de visibilidad de adelantamiento, y no el alto del vehículo. No se halló una hoja de un fabricante o carrocero que venda en Tanzania con el alto total de un tracto con semirremolque. Se toma el que el manual de Kenia, país vecino, da a su conjunto de 15,00 m: 4,3 m. Es también el máximo legal en la red troncal regional de la Comunidad de África Oriental, de la que Tanzania es parte (Vehicle Load Control Act, 2016, Fourth Schedule, p. 36); al de 18,50 m, el manual de Kenia le da 4,6 m, más que ese máximo" }
+front_overhang = 0.910
+rear_overhang = 0.600
+corner_chamfer = 0.0
+towed_from_hitch = 9.400
+
+[units.rear_axle]
+position = 10.310
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Semi-trailer (WB-15)»: batallas 6,5 y 9,4 m, voladizos 0,9 y 0,6 y ancho 2,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 0,90 + 6,50 + 9,40 + 0,60 = 17,40 m, el largo máximo que la ley de cargas de la Comunidad de África Oriental da a un vehículo articulado (Vehicle Load Control Act, 2016, Fourth Schedule, p. 36). Da una sola batalla a cada unidad, sin decir cuántos ejes lleva detrás: se toma entera hasta un eje simple, como los dibuja la Figure 4-2. Con un grupo de ejes que terminara ahí, el eje equivalente iría más adelante y el conjunto barrería menos (lado seguro). El pivote, que la tabla no acota, va sobre el eje trasero del tracto, donde lo dibuja la figura y donde lo supone su fórmula. El frente del semirremolque, que tampoco acota, va 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje trasero, como en el WB-12 de AASHTO de la biblioteca. La Figure 4-2 traza sus plantillas con batallas menores, 6,10 y 9,15 m, y el manual de Nigeria, que trae el mismo conjunto, da 6,1 m al tracto, así que los 6,5 pueden ser una errata: se toman las de la tabla, con las que barre más (lado seguro)"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Semi-trailer (WB-15)»: ancho, 2,5 m; Figure 4-2 «Turning path for articulated vehicles», p. 4.4: la vía («Track width») se mide entre los bordes exteriores de las ruedas, y es de 2,5 m para «SEMI - TRAILER W 15»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da neumáticos. La vía de sus plantillas, entre bordes exteriores, es igual al ancho del vehículo en la tabla: el borde exterior de cada rueda va en el costado (vía + ancho de neumático = ancho). Supuesto del complemento: un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca. Vía entre centros: 2,50 − 0,30 = 2,200 m en todos los ejes"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-2 «Minimum turning radii», p. 4.5, fila «Articulated vehicle (ARCTIC)»: «Radius», 11,0, a paso de maniobra; el texto lo da «for the outer side of the vehicle»; Figure 4-2 «Turning path for articulated vehicles», p. 4.4: «Outer front track radius», dibujado desde el borde exterior de la rueda delantera exterior; apartado 4.2.2, p. 4.2, sobre las plantillas: «the outside front wheel follows either a straight or a circular path»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El texto da el radio del costado exterior del vehículo, sin decir en qué punto. Se lee donde las plantillas del manual miden el suyo: en la traza de la rueda delantera exterior, en su borde exterior, que va en el costado: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,50 m, w = 2,50 m y R = 11,00 m: atan(6,50 / (√(11,00² − 6,50²) − 1,25)) = 40,449°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 43,337°: se toma el menor (lado seguro). La esquina delantera exterior pasa entonces a 11,55 m, y el costado interior de la unidad que tira, a 6,37 m. A giro máximo no puede sostener el círculo de su radio: el eje trasero del tracto gira a 7,62 m, menos que los 9,40 m del pivote al eje del semirremolque, que en un giro largo se cerraría hacia el centro. Es el radio de un giro corto. Con la rueda delantera exterior en los cuatro radios de la Figure 4-2, el costado interior pasa de 0,15 a 0,54 m por dentro de la rueda interior de la figura: barre más (prueba crates/steerline_engine/tests/rgdm.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Semi-Trailer (WB – 15)»: «Radius (m)», 11,0, con este mismo semirremolque y un tracto de 6,1 m de batalla (Table 3, p. 2-11); apartado 2.2.2, letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Comprobación del punto de medida. El manual de Nigeria trae este mismo radio, con la misma frase sobre el costado exterior del vehículo, y aclara que el arco del radio mínimo lo recorre la rueda delantera exterior"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Semi-trailer (WB-15)»; Figure 4-2 «Turning path for articulated vehicles», p. 4.4: la planta dibuja las unidades como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

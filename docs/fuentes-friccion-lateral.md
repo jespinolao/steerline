@@ -576,9 +576,25 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 | km/h | 32,2 | 48,3 | 64,4 | 80,5 | 88,5 | 96,6 | 104,6 | 112,7 | 120,7 | 128,7 |
 | f | 0,27 | 0,20 | 0,16 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 | 0,09 | 0,08 |
 
+## RGDM 2011 (Tanzania)
+
+**Basada en** el *Road Geometric Design Manual* (RGDM) del Ministry of Works de Tanzania, edición de 2011 (prefacio de mayo de 2012): la Table 6-4 «Side friction factors for different design speeds», p. 6.9, columna «Limiting value of f», por velocidad de proyecto, de 30 a 120 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «RGDM 2011», la sigla del manual y el año de su edición.
+- **De dónde sale.** El manual la toma del de Uganda («Source: UGDM»). De 30 a 120 km/h es igual, valor por valor, a la PDGJ 2021 de Indonesia, que agrega 20 km/h, y a la DG-2018 del Perú, que agrega 130 km/h.
+- **Los radios del manual.** La fórmula es la de Steerline (p. 6.9). Con esta f salen a 0,6 m o menos 18 de los 20 radios mínimos absolutos de su Table 6-5 (p. 6.10), los de las carreteras con capa bituminosa con un 8 y un 6 % de peralte. Los otros dos, con un 6 %, a 100 y a 120 km/h, la tabla los sube a la decena: imprime 440 y 760 m, y salen 437,4 y 755,9 (prueba `rgdm_2011_is_its_table_6_4`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Los ramales de los enlaces** toman los mismos radios mínimos (apartado 8.8.4, p. 8.24).
+- **El ripio.** El manual le da un peralte máximo, 6 % (p. 6.10), pero no una fricción. En un camino así, la casilla **Fricción lateral** acepta el valor que fije el proyecto.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,17, por su regla general. En una curva de 15 m sin peralte da 18,0 km/h, como la DG-2018 (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,09, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,17 | 0,17 | 0,16 | 0,15 | 0,14 | 0,14 | 0,13 | 0,12 | 0,11 | 0,09 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

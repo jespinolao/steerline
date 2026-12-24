@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 366] = [
+const PUBLISHED: [(&str, f64, &str); 371] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1309,6 +1309,15 @@ const PUBLISHED: [(&str, f64, &str); 366] = [
         "«12.7 m centreline radius»",
     ),
     ("ca-on-mto-doble-lcv", 9.65, "«Turning Radius: 9.65m»"),
+    // Tanzania's RGDM (2011), Table 4-2: the minimum turning radius «for the
+    // outer side of the vehicle», read at the outer edge of the outer front wheel,
+    // where Figures 4-1 and 4-2 measure that of their templates. The truck with
+    // trailer takes that of the articulated vehicles.
+    ("tz-rgdm-automovil", 6.8, "«Radius», 6,8"),
+    ("tz-rgdm-camion", 10.0, "«Radius», 10,0"),
+    ("tz-rgdm-bus", 11.5, "«Radius», 11,5"),
+    ("tz-rgdm-camion-remolque", 11.0, "«Radius», 11,0"),
+    ("tz-rgdm-semirremolque", 11.0, "«Radius», 11,0"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (

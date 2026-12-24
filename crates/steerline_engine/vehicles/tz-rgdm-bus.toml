@@ -1,0 +1,62 @@
+# Bus 12,30 m (RGDM): el «Single unit bus (BUS)», bus de dos ejes, vehículo de
+# diseño de Tanzania, Ministry of Works, Road Geometric Design Manual (RGDM,
+# 2011), Table 4-1.
+id = "tz-rgdm-bus"
+name = "Bus 12,30 m (RGDM)"
+class = "Single unit bus (BUS)"
+# atan(7.60 / (sqrt(11.50² - 7.60²) - 1.30)) = 46.033°
+max_steer = 0.803428
+silueta = "bus"
+
+[[units]]
+length = 12.300
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Scania · Scania Irizar i6, i6S & i8, especificación técnica en inglés (22MC081, edición 2022.06)", locator = "p. 3 del PDF, «Dimensions»: «Height» «i8: 4.0 m», con largos desde 12,4 m; «Axles and suspensions»: «Configurations: 2-axle, 3-axle with tag axle»", derived = "El manual adopta 2,6 m para todos los vehículos menos el automóvil, el percentil 5 que usa para la distancia de visibilidad de adelantamiento, y no el alto del vehículo. Se toma el alto del autocar de un piso más alto de los que se ofrecen en Tanzania, entre las fichas que se pudieron leer: el Irizar i8, de la gama de Scania Tanzania, 4,0 m. Le siguen dos autocares de la gama de Yutong para Tanzania: el D14, de 13,25 m, con 3,96 m de alto, y el D12, de 12,00 m, con 3,82 m. Los manuales de Kenia y de Malaui, países vecinos, dan 4,1 y 4,3 m a un bus de estas mismas cotas; se prefiere la hoja de un fabricante que ofrece sus autocares en Tanzania. El máximo legal es de 4,3 m en la red troncal regional de la Comunidad de África Oriental, de la que Tanzania es parte (Vehicle Load Control Act, 2016, Fourth Schedule, p. 36)" }
+front_overhang = 2.100
+rear_overhang = 2.600
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Single unit bus (BUS)»: batalla 7,6, voladizos 2,1 y 2,6 y ancho 2,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 2,10 + 7,60 + 2,60 = 12,30 m. La Figure 4-1 traza las plantillas de un bus más corto entre ejes, con 6,00 m de batalla: se toma la de la tabla, la mayor, con la que barre más (lado seguro)"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Single unit bus (BUS)»: ancho, 2,6 m; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: la vía («Track width») se mide entre los bordes exteriores de las ruedas, y es de 2,6 m para «BUS»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da neumáticos. La vía de sus plantillas, entre bordes exteriores, es igual al ancho del vehículo en la tabla: el borde exterior de cada rueda va en el costado (vía + ancho de neumático = ancho). Supuesto del complemento: un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca. Vía entre centros: 2,60 − 0,30 = 2,300 m en los dos ejes"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-2 «Minimum turning radii», p. 4.5, fila «Bus (B)»: «Radius», 11,5, a paso de maniobra; el texto lo da «for the outer side of the vehicle»; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: «Outer front track radius», dibujado desde el borde exterior de la rueda delantera exterior; apartado 4.2.2, p. 4.2, sobre las plantillas: «the outside front wheel follows either a straight or a circular path»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El texto da el radio del costado exterior del vehículo, sin decir en qué punto. Se lee donde las plantillas del manual miden el suyo: en la traza de la rueda delantera exterior, en su borde exterior, que va en el costado: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 11,50 m: atan(7,60 / (√(11,50² − 7,60²) − 1,30)) = 46,033°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 57,309°: se toma el menor (lado seguro). La esquina delantera exterior pasa entonces a 12,98 m, y el costado interior, a 6,03 m"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Bus (B)»: «Radius (m)», 11,5, con este mismo vehículo; apartado 2.2.2, letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Comprobación del punto de medida. El manual de Nigeria trae este mismo radio, con la misma frase sobre el costado exterior del vehículo, y aclara que el arco del radio mínimo lo recorre la rueda delantera exterior"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Single unit bus (BUS)»; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: la planta dibuja cada vehículo como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

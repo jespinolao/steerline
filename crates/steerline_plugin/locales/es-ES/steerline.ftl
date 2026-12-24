@@ -204,6 +204,7 @@ standard =
     .am-hhshn-2022 = HHShN 32-01 (Armenia)
     .mz-ane-2019 = ANE 2019 (Mozambique)
     .us-ca-hdm-2023 = HDM 2023 (California)
+    .tz-rgdm-2011 = RGDM 2011 (Tanzania)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -236,6 +237,7 @@ standard =
     .am-hhshn-2022-short = HHShN 32-01
     .mz-ane-2019-short = ANE 2019
     .us-ca-hdm-2023-short = HDM 2023
+    .tz-rgdm-2011-short = RGDM 2011
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -306,6 +308,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .tz-rgdm = Tanzania — RGDM
     .ca-on-mto = Canadá (Ontario) — MTO
     .ca-ab-hgdg = Canadá (Alberta) — HGDG
     .us-ca-hdm = EE. UU. (California) — HDM

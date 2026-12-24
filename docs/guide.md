@@ -225,8 +225,9 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **HHShN 32-01 (Armenia)**: based on Table 7 of Armenia's construction norms for roads (*Avtomobilayin chanaparhner*, HHShN 32-01-2022); from 40 to 150 km/h. It applies outside towns and villages: on streets, the Armenian rules (HHKN 30-101-2025, Table 9) give 0.01 less from 40 to 60 km/h; write that value in the **Side friction** field.
 - **ANE 2019 (Mozambique)**: based on the *Manual de Dimensionamento Geométrico* of the Administração Nacional de Estradas (2019), the smaller of its two tables for paved roads, Tabela 4-3 and Tabela 5-1; from 30 to 120 km/h. On unpaved roads the manual gives less: write that value in the **Side friction** field.
 - **HDM 2023 (California)**: based on Figure 202.2 of Caltrans's *Highway Design Manual* (chapter 200, September 2023), with its speeds, in miles per hour, converted to km/h; from 32 to 129 km/h. It is AASHTO's table in miles per hour: from 32 km/h up, **AASHTO (USA)**, the same one in km/h, differs from it by 0.007 at most.
+- **RGDM 2011 (Tanzania)**: based on Table 6-4 of the *Road Geometric Design Manual* of the Ministry of Works (2011 edition); from 30 to 120 km/h. From it the manual works out the minimum radii of roads with a bituminous surface; it gives no values for gravel.
 
-The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
+The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013, the BC MoTI 2019 and the RGDM 2011) to 24.7 km/h (the SCT).
 
 The tables and their sources are in [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md). For another standard, type the value that standard calls for in the **Side friction** box.
 
@@ -917,6 +918,16 @@ And five design vehicles of Ontario, Canada, those of its Ministry of Transporta
 | `ca-on-mto-semirremolque-wb175` | Tractor-semitrailer WB-17.5, 19.50 m | WB-17.5 Tractor-Semitrailer |
 | `ca-on-mto-semirremolque-wb205` | Tractor-semitrailer WB-20.5, 22.30 m | WB-20.5 Tractor-Semitrailer |
 | `ca-on-mto-doble-lcv` | Turnpike double LCV, 40.00 m | LCV A-TRAIN |
+
+And five design vehicles of Tanzania, those of the *Road Geometric Design Manual* (RGDM) of its Ministry of Works (2011 edition): a passenger car, a truck, a bus, a truck with trailer and a tractor-semitrailer. One table gives the wheelbases, the overhangs and the width, and another, the minimum turning radius, which is put at the outer front wheel, where the templates of the manual measure theirs. The truck with trailer has no radius of its own: it takes that of the articulated vehicles, among which the manual draws it, and its hitch is an assumption. It sweeps 0.63 to 1.52 m less than its template, and up to 1.61 m less in a 90° turn, because the template takes the truck and the drawbar as one rigid piece. The radius of the tractor-semitrailer is that of a short turn, like the one at an intersection: it cannot hold it in a longer one, where the semitrailer would close in toward the center. The manual only gives the heights it uses for sight distance, 1.3 and 2.6 m: the car is 2.12 m high, like the Toyota Land Cruiser 78; the bus, 4.00 m, like a coach offered there; and the others, 4.30 m. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `tz-rgdm-automovil` | Passenger car, 4.80 m | Passenger car (P) |
+| `tz-rgdm-camion` | Truck, 9.10 m | Single unit (SU) |
+| `tz-rgdm-bus` | Bus, 12.30 m | Single unit bus (BUS) |
+| `tz-rgdm-camion-remolque` | Truck with trailer, 19.20 m | Single unit + trailer (SU + T) |
+| `tz-rgdm-semirremolque` | Tractor-semitrailer WB-15, 17.40 m | Semi-trailer (WB-15) |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

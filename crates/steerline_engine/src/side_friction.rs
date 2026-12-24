@@ -144,6 +144,10 @@ pub enum Standard {
     /// (California, capítulo 200, septiembre de 2023).
     #[serde(rename = "hdm-2023")]
     UsCaHdm2023,
+    /// Basada en el Road Geometric Design Manual de Tanzania (RGDM, 2011): su
+    /// tabla de fricción lateral.
+    #[serde(rename = "rgdm-2011")]
+    TzRgdm2011,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -785,9 +789,31 @@ const US_CA_HDM2023: &[(f64, f64)] = &[
     (128.7, 0.08),
 ];
 
+/// La del *Road Geometric Design Manual* (RGDM) del Ministry of Works de
+/// Tanzania, edición de 2011: Table 6-4 «Side friction factors for different
+/// design speeds», p. 6.9, columna «Limiting value of f», por velocidad de
+/// proyecto. El manual la toma del de Uganda y calcula con la fórmula de
+/// Steerline sus radios mínimos (Table 6-5, p. 6.10); los de los ramales de los
+/// enlaces salen también de ella (p. 8.24). Llana de 30 a 40 km/h y de 70 a
+/// 80 km/h. De 30 a 120 km/h es igual, valor por valor, a la de la PDGJ
+/// indonesia y a la del DG-2018 peruano. No cubre bajo 30 km/h ni sobre
+/// 120 km/h.
+const TZ_RGDM2011: &[(f64, f64)] = &[
+    (30.0, 0.17),
+    (40.0, 0.17),
+    (50.0, 0.16),
+    (60.0, 0.15),
+    (70.0, 0.14),
+    (80.0, 0.14),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (110.0, 0.11),
+    (120.0, 0.09),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 32] = [
+    pub const ALL: [Standard; 33] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -820,6 +846,7 @@ impl Standard {
         Standard::AmHhshn2022,
         Standard::MzAne2019,
         Standard::UsCaHdm2023,
+        Standard::TzRgdm2011,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -857,6 +884,7 @@ impl Standard {
             Standard::AmHhshn2022 => AM_HHSHN2022,
             Standard::MzAne2019 => MZ_ANE2019,
             Standard::UsCaHdm2023 => US_CA_HDM2023,
+            Standard::TzRgdm2011 => TZ_RGDM2011,
         }
     }
 
@@ -895,6 +923,7 @@ impl Standard {
             Standard::AmHhshn2022 => "hhshn-32-01-2022",
             Standard::MzAne2019 => "ane-2019",
             Standard::UsCaHdm2023 => "hdm-2023",
+            Standard::TzRgdm2011 => "rgdm-2011",
         }
     }
 

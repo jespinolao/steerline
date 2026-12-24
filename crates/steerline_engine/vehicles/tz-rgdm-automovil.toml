@@ -1,0 +1,69 @@
+# Automóvil 4,80 m (RGDM): el «Passenger car (P)», automóvil o 4×4, vehículo
+# de diseño de Tanzania, Ministry of Works, Road Geometric Design Manual
+# (RGDM, 2011), Table 4-1.
+id = "tz-rgdm-automovil"
+name = "Automóvil 4,80 m (RGDM)"
+class = "Passenger car (P)"
+# atan(3.10 / (sqrt(6.80² - 3.10²) - 0.90)) = 31.034°
+max_steer = 0.541651
+silueta = "auto"
+
+[[units]]
+length = 4.800
+width = 1.800
+height = { metres = 2.12, basis = "reference", document = "Toyota Tanzania · Land Cruiser 70, folleto en inglés (archivo de abril de 2025)", locator = "p. 17 del PDF, «Dimensions and Capacities», columna «L/C 70 H/T NGO» (Land Cruiser 78): «Overall vehicle height (mm)», 2115; en la p. 16 del PDF, su plano acota 2120", derived = "El manual adopta 1,3 m para el automóvil, el percentil 5 que usa para la distancia de visibilidad de adelantamiento, y no el alto del vehículo. Dice también que en el parque del país abundan los 4×4 de pasajeros y utilitarios, y este es su único vehículo liviano. Se toma el alto del más alto de los 4×4 de Toyota Tanzania cuyas fichas se leyeron, el Land Cruiser 78, de casi las mismas cotas: 2,98 m de batalla, 0,71 m de voladizo delantero y 1,77 m de ancho. Son 2,115 m, redondeados hacia arriba al centímetro. Es el de la carrocería, sin la parrilla de techo que se le ofrece, con la que la hoja de Toyota que cita el 4×4 de Kenia da 2,33 m a ese modelo: la parrilla es de un vehículo de trabajo, y la clase es la del automóvil de pasajeros" }
+front_overhang = 0.700
+rear_overhang = 1.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.700
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.800
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Passenger car (P)»: batalla 3,1, voladizos 0,7 y 1,0 y ancho 1,8 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 0,70 + 3,10 + 1,00 = 4,80 m. La Figure 4-1 traza sus plantillas con otra batalla, 2,85 m: se toma la de la tabla, la mayor, con la que barre más (lado seguro)"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Passenger car (P)»: ancho, 1,8 m; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: la vía («Track width») se mide entre los bordes exteriores de las ruedas, y es de 1,8 m para «PASSENGER CAR»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da neumáticos. La vía de sus plantillas, entre bordes exteriores, es igual al ancho del vehículo en la tabla: el borde exterior de cada rueda va en el costado (vía + ancho de neumático = ancho). Supuesto del complemento: un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca. Vía entre centros: 1,80 − 0,30 = 1,500 m en los dos ejes"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-2 «Minimum turning radii», p. 4.5, fila «Passenger Car (P)»: «Radius», 6,8, a paso de maniobra; el texto lo da «for the outer side of the vehicle»; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: «Outer front track radius», dibujado desde el borde exterior de la rueda delantera exterior; apartado 4.2.2, p. 4.2, sobre las plantillas: «the outside front wheel follows either a straight or a circular path»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El texto da el radio del costado exterior del vehículo, sin decir en qué punto. Se lee donde las plantillas del manual miden el suyo: en la traza de la rueda delantera exterior, en su borde exterior, que va en el costado: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,10 m, w = 1,80 m y R = 6,80 m: atan(3,10 / (√(6,80² − 3,10²) − 0,90)) = 31,034°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído en la esquina delantera, el ángulo sería mayor, 33,190°: se toma el menor (lado seguro). La esquina delantera exterior pasa entonces a 7,15 m, y el costado interior, a 4,25 m"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Passenger car (P)»: «Radius (m)», 6,8, con este mismo vehículo; apartado 2.2.2, letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Comprobación del punto de medida. El manual de Nigeria trae este mismo radio, con la misma frase sobre el costado exterior del vehículo, y aclara que el arco del radio mínimo lo recorre la rueda delantera exterior"
+
+[[sources]]
+document = "Toyota Tanzania · Land Cruiser 70, folleto en inglés (archivo de abril de 2025)"
+locator = "p. 18 del PDF, «LC78 HARD», «Technical»: «Min. turning radius (tyre)», 6,8 m, y «Min. turning radius (body)», 7,1 m; p. 17 del PDF, columna «L/C 70 H/T NGO»: batalla 2,980, voladizo delantero 0,710 y ancho 1,770 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Comprobación del punto de medida. Este 4×4, que se vende en Tanzania y tiene casi las mismas cotas, gira con el mismo radio en el neumático, 6,8 m, y con 7,1 m en la carrocería: la esquina del modelo pasa a 7,15 m"
+
+[[sources]]
+document = "Ministry of Works (Tanzania) · Road Geometric Design Manual (RGDM, edición de 2011)"
+locator = "Table 4-1 «Dimensions of Design Vehicle», p. 4.2, «Passenger car (P)»; Figure 4-1 «Turning path for rigid chassis vehicles», p. 4.3: la planta dibuja cada vehículo como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

@@ -84,6 +84,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 뉴질랜드 | RTS 18 | 4 | — |
 | 가나 | RDG | 7 | RDG 2023 |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |
+| 탄자니아 | RGDM | 5 | RGDM 2011 |
 | 모잠비크 | ANE | 4 | ANE 2019 |
 | 남아프리카공화국 | Red Book 2000 | 5 | Red Book 2000 |
 

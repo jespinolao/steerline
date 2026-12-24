@@ -225,8 +225,9 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **HHShN 32-01 (Armenia)**: basada en la tabla 7 de las normas de construcción de carreteras de Armenia (*Avtomobilayin chanaparhner*, HHShN 32-01-2022); de 40 a 150 km/h. Rige fuera de los poblados: en las calles, las reglas armenias (HHKN 30-101-2025, tabla 9) dan 0,01 menos de 40 a 60 km/h, y ese valor se escribe en la casilla **Fricción lateral**.
 - **ANE 2019 (Mozambique)**: basada en el *Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas (2019), la menor de sus dos tablas de las carreteras pavimentadas, la Tabela 4-3 y la Tabela 5-1; de 30 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
 - **HDM 2023 (California)**: basada en la Figure 202.2 del *Highway Design Manual* de Caltrans (capítulo 200, septiembre de 2023), con sus velocidades, en millas por hora, llevadas a km/h; de 32 a 129 km/h. Es la tabla de AASHTO en millas por hora: desde 32 km/h, **AASHTO (EE. UU.)**, la misma en km/h, no se aparta de ella más de 0,007.
+- **RGDM 2011 (Tanzania)**: basada en la Table 6-4 del *Road Geometric Design Manual* del Ministry of Works (edición de 2011); de 30 a 120 km/h. El manual calcula con ella los radios mínimos de las carreteras con capa bituminosa y no da valores para el ripio.
 
-Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
+Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011) a 24,7 km/h (la SCT).
 
 Las tablas y sus fuentes están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md). Para otra norma, se escribe en la casilla **Fricción lateral** el valor que esa norma pida.
 
@@ -917,6 +918,16 @@ Y cinco vehículos de diseño de Ontario, Canadá, los de su Ministry of Transpo
 | `ca-on-mto-semirremolque-wb175` | Tracto con semirremolque WB-17,5, 19,50 m | WB-17.5 Tractor-Semitrailer |
 | `ca-on-mto-semirremolque-wb205` | Tracto con semirremolque WB-20,5, 22,30 m | WB-20.5 Tractor-Semitrailer |
 | `ca-on-mto-doble-lcv` | Doble Turnpike LCV, 40,00 m | LCV A-TRAIN |
+
+Y cinco vehículos de diseño de Tanzania, los del *Road Geometric Design Manual* (RGDM) de su Ministry of Works (edición de 2011): un automóvil, un camión, un bus, un camión con remolque y un tracto con semirremolque. Una tabla da la distancia entre ejes, los voladizos y el ancho, y otra, el radio mínimo de giro, que se pone en la rueda delantera exterior, donde miden el suyo las plantillas del manual. El camión con remolque no tiene radio propio: toma el de los vehículos articulados, entre los que el manual lo dibuja, y su enganche es un supuesto. Barre de 0,63 a 1,52 m menos que su plantilla, y hasta 1,61 m menos en un giro de 90°, porque ella toma el camión y la lanza como una sola pieza rígida. El radio del tracto con semirremolque es el de un giro corto, como el de un cruce: no lo sostiene en uno más largo, en que el semirremolque se cerraría hacia el centro. El manual solo da los altos que usa para la distancia de visibilidad, 1,3 y 2,6 m: el automóvil mide 2,12 m, los del Toyota Land Cruiser 78; el bus, 4,00 m, los de un autocar que se ofrece allá, y los demás, 4,30 m. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `tz-rgdm-automovil` | Automóvil, 4,80 m | Passenger car (P) |
+| `tz-rgdm-camion` | Camión, 9,10 m | Single unit (SU) |
+| `tz-rgdm-bus` | Bus, 12,30 m | Single unit bus (BUS) |
+| `tz-rgdm-camion-remolque` | Camión con remolque, 19,20 m | Single unit + trailer (SU + T) |
+| `tz-rgdm-semirremolque` | Tracto con semirremolque WB-15, 17,40 m | Semi-trailer (WB-15) |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

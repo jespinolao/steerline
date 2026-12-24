@@ -84,6 +84,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Nowa Zelandia | RTS 18 | 4 | — |
 | Ghana | RDG | 7 | RDG 2023 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+| Tanzania | RGDM | 5 | RGDM 2011 |
 | Mozambik | ANE | 4 | ANE 2019 |
 | Republika Południowej Afryki | Red Book 2000 | 5 | Red Book 2000 |
 

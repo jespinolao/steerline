@@ -504,7 +504,8 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mozambique)",
-                "HDM 2023 (California)"
+                "HDM 2023 (California)",
+                "RGDM 2011 (Tanzania)"
             ]
         );
         assert_eq!(index, 0);
