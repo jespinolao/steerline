@@ -243,11 +243,12 @@ struct Tracks {
 }
 
 /// The truck with trailer is the one that sweeps less than its figure, by 0,63
-/// to 1,52 m, and up to 1,61 m in a turn of 90°: the figure turns the truck and
-/// the drawbar as one rigid piece of 10,60 m, and the drawbar of the model turns
-/// on its hitch, as a real one does. The car, the bus and the semi-trailer sweep
-/// more, because Table 4-1 gives them longer wheelbases, and that table governs.
-/// The gaps stay in sight here.
+/// to 1,52 m, and up to 1,61 m where it comes nearest to the centre of a turn of
+/// 90° and 2,10 m where its tracks join their circle: the figure turns the truck
+/// and the drawbar as one rigid piece of 10,60 m, and the drawbar of the model
+/// turns on its hitch, as a real one does. The car, the bus and the semi-trailer
+/// sweep more, because Table 4-1 gives them longer wheelbases, and that table
+/// governs. The gaps stay in sight here.
 const TRACKS: [Tracks; 5] = [
     Tracks {
         id: "tz-rgdm-automovil",
@@ -296,6 +297,11 @@ const TRACKS: [Tracks; 5] = [
 const TRAILER_INNER_UNREACHED: [f64; 4] = [1.52, 1.20, 0.86, 0.63];
 const TRAILER_INNER_UNREACHED_IN_A_CORNER: [f64; 4] = [1.61, 1.22, 0.86, 0.63];
 
+/// The most that it stays outside the circle of that wheel in the turn of 90°, in
+/// metres: where the tracks join it, from 19,8° into the turn with the smallest kerb
+/// to 8,8° with the largest, when the trailer has hardly begun to cut in.
+const TRAILER_FARTHEST_OUTSIDE: [f64; 4] = [2.10, 1.65, 1.19, 0.85];
+
 /// The radius of the inner rear wheel of the figures, «RIR», for the kerb `k`
 /// and a vehicle as wide as `v`.
 fn inner_track(v: &Vehicle, k: usize) -> f64 {
@@ -313,27 +319,34 @@ fn outside_the_tracks(v: &Vehicle, outer: [f64; 4]) -> [f64; 4] {
     })
 }
 
-/// The same in a turn of 90°: the outer face of the outer front wheel runs
-/// straight, on each of the radii `outer` and straight again, and the outer
-/// faces of the inner rear wheels, as near its centre as they come.
+/// A turn of 90° of `v`: the outer face of its outer front wheel runs straight, on
+/// `outer` about (0, `outer`) and straight again. Where the inner rear wheel of its
+/// last unit goes, with its outer face at the side: the angle round that centre,
+/// from the start of the turn, in radians, and the distance to it, in metres.
+fn inner_rear_wheel_in_a_corner(v: &Vehicle, outer: f64) -> Vec<(f64, f64)> {
+    let straight = 30.0;
+    let path = outer_wheel_path(
+        v,
+        v.units[0].width / 2.0,
+        (-straight, 0.0),
+        |s| ((s - straight) / outer).clamp(0.0, FRAC_PI_2),
+        2.0 * straight + outer * FRAC_PI_2,
+    );
+    let half = v.units.last().unwrap().width / 2.0;
+    simulate(v, &path, 0.02)
+        .iter()
+        .map(|f| f.units.last().unwrap().world_point(0.0, half))
+        .map(|(x, y)| (x.atan2(outer - y), x.hypot(outer - y)))
+        .collect()
+}
+
+/// `outside_the_tracks` in that turn of 90°, on each of the radii `outer`, where the
+/// inner rear wheel comes nearest to its centre.
 fn outside_the_tracks_in_a_corner(v: &Vehicle, outer: [f64; 4]) -> [f64; 4] {
     std::array::from_fn(|k| {
-        let (straight, radius) = (30.0, outer[k]);
-        let path = outer_wheel_path(
-            v,
-            v.units[0].width / 2.0,
-            (-straight, 0.0),
-            |s| ((s - straight) / radius).clamp(0.0, FRAC_PI_2),
-            2.0 * straight + radius * FRAC_PI_2,
-        );
-        let mut inner = f64::INFINITY;
-        for f in &simulate(v, &path, 0.02) {
-            for (u, pose) in v.units.iter().zip(&f.units) {
-                let (x, y) = pose.world_point(0.0, u.width / 2.0);
-                inner = inner.min(x.hypot(y - radius));
-            }
-        }
-        inner - inner_track(v, k)
+        let wheel = inner_rear_wheel_in_a_corner(v, outer[k]);
+        let nearest = wheel.into_iter().map(|p| p.1).fold(f64::INFINITY, f64::min);
+        nearest - inner_track(v, k)
     })
 }
 
@@ -383,6 +396,43 @@ fn each_vehicle_keeps_its_gap_to_the_wheel_tracks_of_the_templates() {
             println!("{}, {turn}: {gaps:.4?}", t.id);
             for (gap, known) in gaps.iter().zip(known) {
                 assert!((gap - known).abs() < 0.01, "{}, {turn}: {gap:.4} m", t.id);
+            }
+        }
+    }
+}
+
+/// The figures put the inner rear wheel on its circle three wheelbases of the last
+/// unit round from the axle ahead of it, which on a combination is the wheelbase of
+/// the first unit behind the start of the turn, and take it off one wheelbase before
+/// the end. On that stretch of a turn of 90°, the truck with trailer is the only one
+/// that passes outside, and the most where the stretch begins.
+#[test]
+fn the_truck_with_trailer_is_farthest_outside_where_its_tracks_join_their_circle() {
+    for t in &TRACKS {
+        let v = vehicle(t.id);
+        let (last, ahead) = t.wheelbases.split_last().unwrap();
+        for (k, outer) in t.outer.into_iter().enumerate() {
+            let joins = (3.0 * last - ahead.iter().sum::<f64>()) / outer;
+            let leaves = FRAC_PI_2 - last / outer;
+            let (gap, angle) = inner_rear_wheel_in_a_corner(&v, outer)
+                .into_iter()
+                .filter(|(angle, _)| (joins..=leaves).contains(angle))
+                .map(|(angle, distance)| (distance - inner_track(&v, k), angle))
+                .max_by(|a, b| a.0.total_cmp(&b.0))
+                .unwrap();
+            let told = format!(
+                "{}, kerb of {} m: {gap:.4} m at {:.2}°, from {:.2}°",
+                t.id,
+                KERBS[k],
+                angle.to_degrees(),
+                joins.to_degrees()
+            );
+            println!("{told}");
+            if t.id == "tz-rgdm-camion-remolque" {
+                assert!((gap - TRAILER_FARTHEST_OUTSIDE[k]).abs() < 0.01, "{told}");
+                assert!((angle - joins).to_degrees() < 0.1, "{told}");
+            } else {
+                assert!(gap < 0.0, "{told}");
             }
         }
     }
