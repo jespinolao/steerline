@@ -1,0 +1,12 @@
+# Furgón 6,84 m (LVC): ficha de forma del modelo 3D. Vehículo de diseño de
+# Letonia (LVC, 2025), que la guía rotula como furgón de hasta 3,5 t y como
+# microbús: la forma del furgón de techo alto IVECO Daily de la biblioteca,
+# a las medidas de su archivo. Solo cambia el color.
+base = "ficha-furgon-iveco-daily-42s-3520-2026"
+vehicles = ["lv-lvc-furgon"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [236, 238, 236]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave"

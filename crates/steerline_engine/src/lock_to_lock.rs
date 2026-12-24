@@ -206,7 +206,7 @@ const DN_GEO_TRUCK_AND_ARTICULATED_BUS: LockToLock = LockToLock {
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 209] = [
+const BY_ID: [(&str, LockToLock); 220] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -416,6 +416,17 @@ const BY_ID: [(&str, LockToLock); 209] = [
     ("ie-dngeo-camion", DN_GEO_TRUCK_AND_ARTICULATED_BUS),
     ("ie-dngeo-semirremolque", DN_GEO_COMBINATIONS),
     ("ie-dngeo-camion-remolque", DN_GEO_COMBINATIONS),
+    ("lv-lvc-automovil", STANDARD),
+    ("lv-lvc-furgon", STANDARD),
+    ("lv-lvc-camion-2-ejes", STANDARD),
+    ("lv-lvc-camion-3-ejes", STANDARD),
+    ("lv-lvc-camion-recolector", STANDARD),
+    ("lv-lvc-bus-12", STANDARD),
+    ("lv-lvc-bus-13", STANDARD),
+    ("lv-lvc-bus-15", STANDARD),
+    ("lv-lvc-bus-articulado", STANDARD),
+    ("lv-lvc-semirremolque", STANDARD),
+    ("lv-lvc-camion-remolque", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

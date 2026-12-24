@@ -1575,6 +1575,80 @@ La prueba deja las dos diferencias a la vista, valor por valor (`SEMITRAILER_CLE
 - **El autocar de 15 m,** «15m 6WS Luxury Coach» (p. 171). La lámina da sus cotas y su radio entre muros, 12,490 m, pero no qué ejes giran: su nombre dice seis ruedas directrices, tres ejes de los cuatro, y el dibujo marca iguales los cuatro. Según qué eje se tome fijo, el ángulo de la dirección va de 52° a 70°.
 - **Una tabla de fricción lateral.** La norma de trazado (*Rural Road Link Design*, DN-GEO-03031, mayo de 2023) da radios mínimos por velocidad y peralte (Table 1.3, p. 10, y Table 9.3, p. 83), y la fuerza lateral que toma el pavimento, de 0,04 a 0,12, según el peralte (Figure 3.1, p. 23). No da una fricción por velocidad.
 
+## Vehículos de diseño de Letonia (LVC)
+
+Recopilado el 2026-12-24. Fuente: VSIA «Latvijas Valsts ceļi» (LVC), la empresa estatal que administra las carreteras de Letonia, *Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli* (recomendaciones para el proyecto de carreteras: intersecciones a nivel), agosto de 2025, anexo B «Aprēķina transportlīdzekļa trajektorija»:
+- B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108: el largo, la distancia entre ejes, los voladizos, el ancho sin espejos, el alto y el radio exterior de giro de sus once vehículos;
+- B.2. a B.11. attēls, pp. 110 a 117: una lámina por vehículo, salvo la primera, que lleva dos. Cada una trae la vista lateral acotada, la planta a escala y las trayectorias de las ruedas y de la carrocería en diez giros, de 18° a 180°. Rotula tres cifras: el radio de la carrocería, que es el de la tabla, el de la rueda delantera exterior y lo que sale la cola.
+
+Se agregan los once, con «(LVC)» en su nombre: la guía no lleva código, y se nombra por las siglas de su editor.
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `lv-lvc-automovil` | Vieglais pasažieru transportlīdzeklis (L=4.88m) | 1,89 | 4,88 | 2,00 | 0,92 | 2,86 | — | 1,10 | 5,85 | 39,096° |
+| `lv-lvc-furgon` | Kravas transportlīdzeklis < 3,5 t (L=6.84m) | 2,07 | 6,84 | 2,75 | 1,01 | 4,33 | — | 1,50 | 7,65 | 44,263° |
+| `lv-lvc-camion-2-ejes` | Kravas transportlīdzeklis > 3,5 t (2-asu, L=9.22m) | 2,30 | 9,22 | 4,00 | 1,36 | 5,17 | — | 2,69 | 9,46 | 42,235° |
+| `lv-lvc-camion-3-ejes` | Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m) | 2,55 | 9,70 | 4,00 | 1,50 | 5,28 | — | 2,92 | 10,30 | 39,179° |
+| `lv-lvc-camion-recolector` | Atkritumu izvešanas transportlīdzeklis (3-asu, L=9.90m) | 2,55 | 9,90 | 3,55 | 1,53 | 4,77 | — | 3,60 | 10,25 | 35,008° |
+| `lv-lvc-bus-12` | Autobuss (2-asu, L=12.00m) | 2,55 | 12,00 | 3,80 | 2,80 | 5,90 | — | 3,30 | 10,50 | 52,035° |
+| `lv-lvc-bus-13` | Autobuss (3-asu, L=13.70m) | 2,55 | 13,70 | 3,80 | 2,87 | 6,35 | — | 4,48 | 11,25 | 50,842° |
+| `lv-lvc-bus-15` | Autobuss (3-asu, L=15.00m) | 2,55 | 14,95 | 3,80 | 2,89 | 7,14 | — | 4,92 | 11,95 | 53,823° |
+| `lv-lvc-bus-articulado` | Autobuss (Posmainais, L=18.00m) | 2,55 | 18,00 | 3,80 | 2,70 | 5,90 + 4,21 | +1,79 | 3,40 | 11,40 | 43,541° |
+| `lv-lvc-semirremolque` | Vilcējs ar puspiekabi (L=16.50m) | 2,55 | 16,50 | 4,00 | 1,43 | 3,95 + 7,60 | −0,73 | 4,25 | 7,90 | 41,213° |
+| `lv-lvc-camion-remolque` | Kravas transportlīdzeklis ar piekabi (L=18.75m) | 2,55 | 18,75 | 4,00 / 1,25 | 1,50 | 5,28 + 2,91 + 4,84 | +2,92 y 0 | 1,30 | 10,30 | 39,179° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, salvo en los buses de tres ejes, donde va al motriz; y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la esquina delantera exterior de la carrocería.** Las láminas llevan el radio de la tabla hasta la línea «Virsbūves pārkares trajektorija», la del voladizo de la carrocería, y rotulan otro más corto hasta la de las ruedas, «Riteņu trajektorija». δ = atan(L / (√(R² − (L + a)²) − w / 2)) (`BODY_ONLY`), con L la distancia entre ejes, a el voladizo delantero y w el ancho.
+- **El radio de la rueda no pide otro ángulo.** Con la esquina en el radio de la tabla, la rueda delantera exterior gira, dentro del círculo, de 0,02 a 0,05 m por dentro del radio que le rotula la lámina. Pero la lámina lo acota en la perpendicular a la salida de 180°, cuando el eje delantero ya salió del círculo y la rueda se abre: ahí, la del modelo pasa por la cifra impresa.
+- **La maniobra de las láminas.** La guía no la describe, y se dedujo de ellas. La dirección va del centro a su tope, a ritmo constante, en 8,33 m de recorrido del eje delantero, y ese eje sale del círculo por la recta tangente. Ese recorrido lo fijan las salidas de cola: las de los buses de tres ejes y la del semirremolque, las más sensibles, piden de 8,28 a 8,36 m. Es lo que se avanza en 3 s a 10 km/h, la mitad de un tope a tope de 6 s; la guía solo recomienda 15 km/h para simular un giro (p. 40), y no dice con qué velocidad ni con qué tiempo trazó los de sus láminas.
+- **Los buses de tres ejes giran sobre el motriz,** el primero de los dos traseros, hasta donde la tabla mide la distancia entre ejes. La lámina acota también el centro de los dos, 0,70 m detrás. Con el giro ahí, la rueda pasaría unos 0,20 m por dentro de su radio, y la cola saldría de 0,21 a 0,24 m menos que lo impreso. El último eje se dibuja 1,40 m detrás del motriz. La guía no dice si es direccional.
+- **Los buses giran muy cerrado:** 52,0° el de 12 m, 50,8 y 53,8° los de tres ejes, y 43,5° el articulado, más que los buses reales de la biblioteca, que llegan a 49,3° los rígidos y a 42,3° los articulados. Son los ángulos que piden los radios de la tabla, y sus láminas los confirman.
+- **La distancia entre ejes del tracto:** la tabla imprime 2,95 m, y la lámina, 3,95 m. Se toman estos: solo con ellos suma el tracto los 6,20 m de su fila, y solo con ellos salen las cifras de la lámina.
+- **Ejes equivalentes:** en el centro de los dos ejes traseros de los camiones, y en el del medio de los tres del semirremolque, donde los toma la tabla.
+- **El bus articulado:** la lámina acota la unión, a 10,39 m del frente, y dibuja el fuelle sin acotarlo, de unos 0,65 m por lado. Se toman 0,60 m, para que las dos carrocerías salgan más largas (lado seguro).
+- **El remolque del camión** lleva dos unidades, como gira: su eje delantero con la lanza y la caja sobre él. La lanza va del enganche, en la cola del camión, al centro de ese eje, y su unidad termina en el borde de los neumáticos, 0,50 m detrás, leídos en la vista lateral.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como lo dibujan las plantas, con un neumático de 0,30 m.
+- **Alturas:** las de la tabla, de 2,00 a 4,00 m (ver [alturas-vehiculos.md](alturas-vehiculos.md)). La tabla marca la de los buses, 3,80 m, con una llamada cuya nota la guía no imprime. El eje delantero del remolque, que la guía no acota, toma los 1,25 m de los demás de la biblioteca.
+- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantas.
+- **Dibujos:** el automóvil toma la forma del Toyota Land Cruiser de la biblioteca, y el furgón, la del IVECO Daily. Los buses son de línea, de entrada baja, y el articulado, de piso bajo. Los cuatro llevan las puertas que dibuja su lámina, el techo a 3,40 m y los equipos encima, hasta los 3,80 m. Los camiones y los dos conjuntos llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en el radio de la tabla, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/lvc.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Y repite el giro de 180° de cada lámina, con ese mismo ángulo:
+
+| Id | Rueda, lámina | Rueda, modelo | Cola, lámina | Cola, modelo | Interior, lámina | Interior, modelo |
+|---|---|---|---|---|---|---|
+| `lv-lvc-automovil` | 5,32 | 5,328 | 0,02 | 0,024 | 2,60 | 2,575 |
+| `lv-lvc-furgon` | 7,00 | 7,013 | 0,04 | 0,045 | 3,40 | 3,408 |
+| `lv-lvc-camion-2-ejes` | 8,60 | 8,606 | 0,21 | 0,206 | 4,55 | 4,545 |
+| `lv-lvc-camion-3-ejes` | 9,40 | 9,410 | 0,24 | 0,236 | 5,24 | 5,204 |
+| `lv-lvc-camion-recolector` | 9,41 | 9,411 | 0,42 | 0,421 | 5,56 | 5,535 |
+| `lv-lvc-bus-12` | 8,37 | 8,379 | 0,42 | 0,421 | 3,37 | 3,329 |
+| `lv-lvc-bus-13` | 9,09 | 9,093 | 0,97 | 0,970 | 3,89 | 3,896 |
+| `lv-lvc-bus-15` | 9,70 | 9,700 | 1,24 | 1,239 | 3,96 | 3,946 |
+| `lv-lvc-bus-articulado` | 9,56 | 9,563 | 0,42 | 0,411 | 3,67 | 3,670 |
+| `lv-lvc-semirremolque` | 7,03 | 7,043 | 0,99 | 0,987 | 2,90 | 2,892 |
+| `lv-lvc-camion-remolque` | 9,40 | 9,410 | 0,24 | 0,241 | 3,13 | 3,149 |
+
+En metros. «Rueda» es el radio de la rueda delantera exterior; «Cola», lo que sale la cola del costado de partida, e «Interior», lo más cerca del centro del círculo que pasa una rueda interior. Las dos primeras cifras de la lámina están impresas; la del interior se leyó sobre su imagen, a un píxel, que mide 0,05 m (0,03 m en la del recolector). La prueba admite 15 mm en la rueda, 1 cm en la cola y 5 cm en el interior.
+
+La misma prueba deja otras tres cosas a la vista:
+- la lanza del remolque, que la biblioteca toma de todo el ancho y la lámina dibuja como una línea, sale 0,28 m, 4 cm más que los 0,24 m impresos (`DRAWBAR_WIDER`), del lado seguro;
+- con los 2,95 m de la tabla, la rueda del tracto pasaría a 7,23 m, y no a 7,03, y la cola del semirremolque saldría 0,67 m, y no 0,99;
+- el tracto con semirremolque no sostiene el círculo de su radio, que es el de un giro corto, como el de una intersección. Los demás sí sostienen el suyo.
+
+Las trazas del modelo se superpusieron además a las diez láminas, en sus diez salidas: la mediana de la diferencia no pasa de un píxel en ninguna. Es una lectura sobre las imágenes, y no una prueba del repositorio.
+
+### Lo que no se agregó
+
+- **Las cuatro primeras filas de la tabla:** el coche de niños, la silla de ruedas, la bicicleta y el ciclomotor o la motocicleta. Solo traen el largo, el ancho y el alto.
+- **Una tabla de fricción lateral.** La guía no la trae. Remite a la norma LVS 190-1 «Ceļa trase», que es de pago y no se leyó.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

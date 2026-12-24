@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 211] = [
+const BUILTIN_FILES: [(&str, &str); 222] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1002,6 +1002,50 @@ const BUILTIN_FILES: [(&str, &str); 211] = [
     (
         "ie-dngeo-camion-remolque.toml",
         include_str!("../vehicles/ie-dngeo-camion-remolque.toml"),
+    ),
+    (
+        "lv-lvc-automovil.toml",
+        include_str!("../vehicles/lv-lvc-automovil.toml"),
+    ),
+    (
+        "lv-lvc-furgon.toml",
+        include_str!("../vehicles/lv-lvc-furgon.toml"),
+    ),
+    (
+        "lv-lvc-camion-2-ejes.toml",
+        include_str!("../vehicles/lv-lvc-camion-2-ejes.toml"),
+    ),
+    (
+        "lv-lvc-camion-3-ejes.toml",
+        include_str!("../vehicles/lv-lvc-camion-3-ejes.toml"),
+    ),
+    (
+        "lv-lvc-camion-recolector.toml",
+        include_str!("../vehicles/lv-lvc-camion-recolector.toml"),
+    ),
+    (
+        "lv-lvc-bus-12.toml",
+        include_str!("../vehicles/lv-lvc-bus-12.toml"),
+    ),
+    (
+        "lv-lvc-bus-13.toml",
+        include_str!("../vehicles/lv-lvc-bus-13.toml"),
+    ),
+    (
+        "lv-lvc-bus-15.toml",
+        include_str!("../vehicles/lv-lvc-bus-15.toml"),
+    ),
+    (
+        "lv-lvc-bus-articulado.toml",
+        include_str!("../vehicles/lv-lvc-bus-articulado.toml"),
+    ),
+    (
+        "lv-lvc-semirremolque.toml",
+        include_str!("../vehicles/lv-lvc-semirremolque.toml"),
+    ),
+    (
+        "lv-lvc-camion-remolque.toml",
+        include_str!("../vehicles/lv-lvc-camion-remolque.toml"),
     ),
 ];
 

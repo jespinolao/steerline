@@ -1,0 +1,58 @@
+# Camión de 3 ejes 9,70 m (LVC): el «Kravas transportlīdzeklis > 3,5 t
+# (3-asu)», camión de tres ejes, vehículo de diseño de las intersecciones a
+# nivel de Letonia, Latvijas Valsts ceļi, Ieteikumi ceļu projektēšanai.
+# Vienlīmeņa ceļu mezgli (agosto de 2025), B.1. tabula y B.4. attēls, p. 111.
+# Su radio exterior de giro, 10,30 m, lo recorre la esquina delantera exterior
+# de la carrocería.
+id = "lv-lvc-camion-3-ejes"
+name = "Camión de 3 ejes 9,70 m (LVC)"
+class = "Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m)"
+# atan(5.28 / (sqrt(10.30² - 6.78²) - 1.275)) = 39.179°
+max_steer = 0.683799
+silueta = "camion"
+
+[[units]]
+length = 9.700
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)", locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m)», columna «Augstums»: 4,00" }
+front_overhang = 1.500
+rear_overhang = 2.920
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.780
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "«Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli», de la VSIA «Latvijas Valsts ceļi»; anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m)»: «Garums» 9,70, «Attālums starp asīm» 5,28 (llamada 3), «Pārkares garums», «Priekšā» 1,50 y «Aizmugurē» 2,92, y «Platums (bez spoguļiem)» 2,55 m; B.4. attēls, p. 111: vista lateral con las mismas cotas y 4,68 y 1,20 m entre los tres ejes, y planta a escala"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 5,28 + 2,92 = 9,70 m. Los dos ejes traseros, a 1,20 m uno de otro, se tratan con uno equivalente en su centro, donde los toma la tabla: 4,68 + 1,20 / 2 = 5,28 m entre ejes. La vista lateral, la planta y el modelo 3D dibujan los dos donde los acota la lámina. La tabla marca su batalla con la llamada 3), cuya nota la guía no imprime: la lámina muestra que llega al centro de los dos ejes traseros"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m)»: «Platums (bez spoguļiem)» 2,55 m; B.4. attēls, p. 111: la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos (su planta dibuja la cara exterior de cada rueda en el costado), así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m)»: «Pagrieziena ārējais rādiuss» 10,30; B.4. attēls, p. 111: «R10.30», hasta la «Virsbūves pārkares trajektorija», «R9.40», hasta la «Riteņu trajektorija», y «0.24 virsb.pārk.», la salida de la cola"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior de giro lo recorre la carrocería, y no la rueda: la lámina lo traza del centro del giro a la línea del voladizo de la carrocería («pārkare»), la de su esquina delantera exterior. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,28 m, a = 1,50 m, w = 2,55 m y R = 10,30 m: atan(5,28 / (√(10,30² − 6,78²) − 1,275)) = 39,179°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con ese ángulo salen también las otras dos cifras de la lámina (prueba crates/steerline_engine/tests/lvc.rs), con una maniobra que la guía no describe y que se dedujo de sus diez láminas: la dirección llega a su tope en 8,33 m de recorrido del eje delantero, y ese eje sale del círculo por la recta tangente. La cola sale entonces 0,24 m del costado de partida, como rotula la lámina. La rueda delantera exterior pasa a 9,41 m del centro, frente a los 9,40 m que rotula la lámina. Ese radio va en la perpendicular a la salida de 180°, con el eje delantero ya fuera del círculo; dentro de él, la rueda gira a 9,38 m, así que el rotulado no pide otro ángulo. En las diez salidas que dibuja la lámina, de 18° a 180°, las trazas de las ruedas del modelo siguen las suyas a menos de 0,05 m, un píxel del dibujo (mediana de cada traza)"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "B.4. attēls, p. 111: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

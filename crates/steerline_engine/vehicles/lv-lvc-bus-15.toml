@@ -1,0 +1,58 @@
+# Bus de tres ejes 14,95 m (LVC): el «Autobuss (3-asu)» rotulado de 15,00 m,
+# bus de tres ejes que gira sobre el primero de los dos traseros, vehículo de
+# diseño de las intersecciones a nivel de Letonia, Latvijas Valsts ceļi,
+# Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli (agosto de 2025), B.1.
+# tabula y B.8. attēls, p. 114. Su radio exterior de giro, 11,95 m, lo recorre
+# la esquina delantera exterior de la carrocería.
+id = "lv-lvc-bus-15"
+name = "Bus de tres ejes 14,95 m (LVC)"
+class = "Autobuss (3-asu, L=15.00m)"
+# atan(7.14 / (sqrt(11.95² - 10.03²) - 1.275)) = 53.823°
+max_steer = 0.939389
+silueta = "bus"
+
+[[units]]
+length = 14.950
+width = 2.550
+height = { metres = 3.8, basis = "design", document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)", locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Autobuss (3-asu, L=15.00m)», columna «Augstums»: 3,80", derived = "La tabla marca este alto con la llamada 4), pero la guía no imprime sus notas al pie. La vista lateral de la lámina, leída con el largo total como escala, dibuja el mismo, a ±0,03 m. El modelo 3D pone el techo a 3,40 m, y los equipos que van sobre él, hasta ese alto" }
+front_overhang = 2.890
+rear_overhang = 4.920
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.890
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.030
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "«Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli», de la VSIA «Latvijas Valsts ceļi»; anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Autobuss (3-asu, L=15.00m)»: «Garums» 14,95, «Attālums starp asīm» 7,14 (llamada 5), «Pārkares garums», «Priekšā» 2,89 y «Aizmugurē» 4,92, y «Platums (bez spoguļiem)» 2,55 m; B.8. attēls, p. 114: vista lateral con 2,89, 7,14 y 1,40 m hasta el tercer eje, y 7,84 y 4,22 m del primero al centro de los dos traseros y de ahí a la cola, y planta a escala"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,89 + 7,14 + 4,92 = 14,95 m, con el último eje dentro del voladizo trasero: 1,40 + 3,52 = 4,92 m. La lámina acota dos batallas, 7,14 m al primero de los dos ejes traseros y 7,84 m al centro de los dos; la tabla da la primera, con la llamada 5), cuya nota la guía no imprime. Sobre ese primer eje gira el bus de la lámina, y ahí va el eje del modelo: con el giro en el centro de los dos, la rueda delantera exterior pasaría a 9,50 m donde la lámina acota 9,70, y la cola saldría 1,03 m, y no 1,24. La vista lateral, la planta y el modelo 3D dibujan los tres ejes donde los acota la lámina. Su nombre redondea a 15,00 m los 14,95 m de largo que dan la tabla y la lámina"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Autobuss (3-asu, L=15.00m)»: «Platums (bez spoguļiem)» 2,55 m; B.8. attēls, p. 114: la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos (su planta dibuja la cara exterior de cada rueda en el costado), así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Autobuss (3-asu, L=15.00m)»: «Pagrieziena ārējais rādiuss» 11,95; B.8. attēls, p. 114: «R11.95», hasta la «Virsbūves pārkares trajektorija», «R9.70», hasta la «Riteņu trajektorija», y «1.24 virsb.pārk.», la salida de la cola"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior de giro lo recorre la carrocería, y no la rueda: la lámina lo traza del centro del giro a la línea del voladizo de la carrocería («pārkare»), la de su esquina delantera exterior. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 7,14 m, a = 2,89 m, w = 2,55 m y R = 11,95 m: atan(7,14 / (√(11,95² − 10,03²) − 1,275)) = 53,823°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con ese ángulo salen también las otras dos cifras de la lámina (prueba crates/steerline_engine/tests/lvc.rs), con una maniobra que la guía no describe y que se dedujo de sus diez láminas: la dirección llega a su tope en 8,33 m de recorrido del eje delantero, y ese eje sale del círculo por la recta tangente. La cola sale entonces 1,24 m del costado de partida, como rotula la lámina. La rueda delantera exterior pasa a 9,70 m del centro, como rotula la lámina. Ese radio va en la perpendicular a la salida de 180°, con el eje delantero ya fuera del círculo; dentro de él, la rueda gira a 9,65 m, así que el rotulado no pide otro ángulo. En las diez salidas que dibuja la lámina, de 18° a 180°, las trazas de las ruedas del modelo siguen las suyas a menos de 0,05 m, un píxel del dibujo (mediana de cada traza)"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "B.8. attēls, p. 114: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

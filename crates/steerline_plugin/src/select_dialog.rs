@@ -38,6 +38,7 @@ pub enum Category {
     NlCrow,
     Indonesia,
     Ireland,
+    Latvia,
     Car,
     Suv,
     Pickup,
@@ -58,7 +59,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 43] = [
+const CATEGORIES: [Category; 44] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -84,6 +85,7 @@ const CATEGORIES: [Category; 43] = [
     Category::NlCrow,
     Category::Indonesia,
     Category::Ireland,
+    Category::Latvia,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -133,6 +135,7 @@ impl Category {
             Category::NlCrow => tr!("category", "nl-crow"),
             Category::Indonesia => tr!("category", "id-pdgj"),
             Category::Ireland => tr!("category", "ie-dngeo"),
+            Category::Latvia => tr!("category", "lv-lvc"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -265,6 +268,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Indonesia
     } else if v.id.starts_with("ie-dngeo-") {
         Category::Ireland
+    } else if v.id.starts_with("lv-lvc-") {
+        Category::Latvia
     } else {
         Category::Custom
     }
@@ -333,6 +338,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::NlCrow => " (CROW)",
         Category::Indonesia => " (PDGJ)",
         Category::Ireland => " (DN-GEO-03060)",
+        Category::Latvia => " (LVC)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1062,7 +1068,10 @@ mod tests {
             "Tren modular B doble 25,25 m"
         );
         assert_eq!(label("tw-motc-bus"), "Bus 12,20 m");
-        assert_eq!(label("dk-vr-bus-13"), "Bus de tres ejes 13,70 m");
+        assert_eq!(
+            label("dk-vr-bus-13"),
+            "Bus de tres ejes 13,70 m (Vejregler)"
+        );
         assert_eq!(label("dk-vr-camion"), "Camión 12,00 m (Vejregler)");
         assert_eq!(
             label("ca-bc-semirremolque-wb15"),
@@ -1073,7 +1082,7 @@ mod tests {
             "Tracto con semirremolque portacontenedor 16,00 m"
         );
         assert_eq!(label("ke-rdm-utilitario"), "Utilitario 4×4 DV1 5,80 m");
-        assert_eq!(label("nl-crow-automovil"), "Automóvil 4,88 m");
+        assert_eq!(label("nl-crow-automovil"), "Automóvil 4,88 m (CROW)");
         assert_eq!(label("nl-crow-camion"), "Camión 12,00 m (CROW)");
         assert_eq!(
             label("se-vgu-bomberos-escala"),
@@ -1343,6 +1352,7 @@ mod tests {
             "ke-rdm-mio",
             "id-pdgj-mio",
             "ie-dngeo-mio",
+            "lv-lvc-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

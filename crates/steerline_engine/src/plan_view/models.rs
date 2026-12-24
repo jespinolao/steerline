@@ -90,13 +90,16 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("id-pdgj-bomberos-3-ejes", 0) => return diseno::pumper(sketch),
         ("ie-dngeo-camion", 0) => return commercial::truck_with_cab(sketch, 2.07),
         ("ie-dngeo-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.185),
+        ("lv-lvc-furgon", 0) => return commercial::van(sketch),
+        ("lv-lvc-camion-recolector", 0) => return diseno::refuse_collector(sketch),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
         // atrás del eje que la del WB-20D, los de los trenes de la VGU, de
-        // Väylävirasto, de las WR-D, de la N100, de las Vejregler, de Kenia y
-        // de los Países Bajos, el del WB18 de Taiwán, de un eje, y los de los
-        // otros dobles de AASHTO y de los de Columbia Británica.
+        // Väylävirasto, de las WR-D, de la N100, de las Vejregler, de Kenia, de
+        // los Países Bajos y de los países agregados desde el 24 de diciembre de
+        // 2026, el del WB18 de Taiwán, de un eje, y los de los otros dobles de
+        // AASHTO y de los de Columbia Británica.
         _ if id != "aashto-wb-20d" && crate::side_view::is_converter_dolly(id, index) => {
             let group = crate::side_view::rear_group(id, index);
             return commercial::tandem_converter_dolly(sketch, group);
@@ -131,6 +134,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("id-pdgj-semirremolque-4-ejes", 0) => return commercial::cabover_tractor(sketch, 2.7),
         ("id-pdgj-semirremolque-6-ejes", 0) => return commercial::cabover_tractor(sketch, 2.35),
         ("ie-dngeo-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        ("lv-lvc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -202,6 +206,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "lv-lvc-camion-2-ejes"
+            | "lv-lvc-camion-3-ejes"
+            | "lv-lvc-camion-remolque"
             | "id-pdgj-camion-9"
             | "id-pdgj-camion-8"
             | "id-pdgj-camion-3-ejes"
@@ -504,6 +511,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "id-pdgj-minibus-6" => tyre(215., 75., 17.5),
         "id-pdgj-bus-7" | "id-pdgj-bus-8" => 0.81,
         "id-pdgj-bus-urbano-7" => tyre(245., 70., 19.5),
+        // El furgón de Letonia, cuya guía no da el neumático: el de los demás
+        // furgones de diseño.
+        "lv-lvc-furgon" => tyre(235., 65., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

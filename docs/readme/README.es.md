@@ -28,7 +28,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 
 ## Características destacadas
 
-- **Más de 250 vehículos**: vehículos de diseño de las normas de más de 20 países y regiones, y automóviles, buses, camiones, motocicletas y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
+- **Más de 300 vehículos**: vehículos de diseño de las normas de más de 20 países y regiones, y automóviles, buses, camiones, motocicletas y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
 - **Cada medida tiene su fuente**: cada valor dice de qué documento viene.
 - **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
 - **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.
@@ -61,6 +61,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 | Suecia | VGU | 18 | VGU 2024 |
 | Noruega | N100 | 6 | N-V120 |
 | Finlandia | Väylävirasto | 6 | LO 30/2013 |
+| Letonia | LVC | 11 | — |
 | Polonia | WR-D-31-1 | 9 | WR-D-24-2 |
 | China | JTG D20 | 3 | CJJ 37-2012 |
 | Hong Kong | TPDM | 11 | — |

@@ -736,6 +736,22 @@ Y seis vehículos de diseño de Irlanda, los de la norma de intersecciones de Tr
 | `ie-dngeo-semirremolque` | Tracto con semirremolque, 16,48 m | FTA Design Articulated Vehicle (1998) |
 | `ie-dngeo-camion-remolque` | Camión con remolque, 18,75 m | FTA Design Drawbar Vehicle (1998) |
 
+Y once vehículos de diseño de Letonia, los de las recomendaciones para intersecciones a nivel de Latvijas Valsts ceļi (LVC), la empresa estatal que administra sus carreteras (*Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli*, 2025): un automóvil, un furgón, dos camiones, un camión recolector, tres buses, un bus articulado, un tracto con semirremolque y un camión con remolque. La tabla da sus medidas y el radio exterior de giro, el de la esquina delantera de la carrocería, y ahí la pone cada vehículo. Con ese mismo ángulo salen las otras dos cifras de sus láminas, el radio de la rueda delantera exterior y lo que sale la cola, a menos de 1,5 cm. La distancia entre ejes del tracto es la de su lámina, 3,95 m, porque con los 2,95 m de la tabla no suma su largo. Las recomendaciones no traen una tabla de fricción lateral. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `lv-lvc-automovil` | Automóvil, 4,88 m | Vieglais pasažieru transportlīdzeklis (L=4.88m) |
+| `lv-lvc-furgon` | Furgón, 6,84 m | Kravas transportlīdzeklis < 3,5 t (L=6.84m) |
+| `lv-lvc-camion-2-ejes` | Camión de 2 ejes, 9,22 m | Kravas transportlīdzeklis > 3,5 t (2-asu, L=9.22m) |
+| `lv-lvc-camion-3-ejes` | Camión de 3 ejes, 9,70 m | Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m) |
+| `lv-lvc-camion-recolector` | Camión recolector, 9,90 m | Atkritumu izvešanas transportlīdzeklis (3-asu, L=9.90m) |
+| `lv-lvc-bus-12` | Bus de dos ejes, 12,00 m | Autobuss (2-asu, L=12.00m) |
+| `lv-lvc-bus-13` | Bus de tres ejes, 13,70 m | Autobuss (3-asu, L=13.70m) |
+| `lv-lvc-bus-15` | Bus de tres ejes, 14,95 m | Autobuss (3-asu, L=15.00m) |
+| `lv-lvc-bus-articulado` | Bus articulado, 18,00 m | Autobuss (Posmainais, L=18.00m) |
+| `lv-lvc-semirremolque` | Tracto con semirremolque, 16,50 m | Vilcējs ar puspiekabi (L=16.50m) |
+| `lv-lvc-camion-remolque` | Camión con remolque, 18,75 m | Kravas transportlīdzeklis ar piekabi (L=18.75m) |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

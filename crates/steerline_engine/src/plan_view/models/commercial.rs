@@ -1765,6 +1765,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "nl-crow-bus-2-ejes" | "nl-crow-bus-3-ejes" | "nl-crow-bus-articulado" => {
             Some((0.30, 0.66))
         }
+        // Los de Letonia, con los mismos equipos, sobre un techo a 3,40 m.
+        _ if id.starts_with("lv-lvc-bus-") => Some((0.30, 0.66)),
         _ if interurban => Some((0.38, 0.62)),
         _ => Some((0.35, 0.57)),
     };

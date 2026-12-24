@@ -736,6 +736,22 @@ And six design vehicles of Ireland, those of the junction standard of Transport 
 | `ie-dngeo-semirremolque` | Tractor-semitrailer, 16.48 m | FTA Design Articulated Vehicle (1998) |
 | `ie-dngeo-camion-remolque` | Truck with trailer, 18.75 m | FTA Design Drawbar Vehicle (1998) |
 
+And eleven design vehicles of Latvia, those of the recommendations for at-grade intersections of Latvijas Valsts ceļi (LVC), the state company that manages its roads (*Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli*, 2025): a passenger car, a van, two trucks, a refuse collector, three buses, an articulated bus, a tractor-semitrailer and a truck with trailer. The table gives their dimensions and the outer turning radius, that of the front corner of the body, and each vehicle puts its corner there. From that same angle come the other two figures of their plates, the radius of the outer front wheel and how far the tail swings out, to within 1.5 cm. The wheelbase of the tractor is that of its plate, 3.95 m, because with the 2.95 m of the table it does not add up to its length. The recommendations give no side friction table. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `lv-lvc-automovil` | Passenger car, 4.88 m | Vieglais pasažieru transportlīdzeklis (L=4.88m) |
+| `lv-lvc-furgon` | Van, 6.84 m | Kravas transportlīdzeklis < 3,5 t (L=6.84m) |
+| `lv-lvc-camion-2-ejes` | 2-axle truck, 9.22 m | Kravas transportlīdzeklis > 3,5 t (2-asu, L=9.22m) |
+| `lv-lvc-camion-3-ejes` | 3-axle truck, 9.70 m | Kravas transportlīdzeklis > 3,5 t (3-asu, L=9.70m) |
+| `lv-lvc-camion-recolector` | Refuse collector, 9.90 m | Atkritumu izvešanas transportlīdzeklis (3-asu, L=9.90m) |
+| `lv-lvc-bus-12` | 2-axle bus, 12.00 m | Autobuss (2-asu, L=12.00m) |
+| `lv-lvc-bus-13` | 3-axle bus, 13.70 m | Autobuss (3-asu, L=13.70m) |
+| `lv-lvc-bus-15` | 3-axle bus, 14.95 m | Autobuss (3-asu, L=15.00m) |
+| `lv-lvc-bus-articulado` | Articulated bus, 18.00 m | Autobuss (Posmainais, L=18.00m) |
+| `lv-lvc-semirremolque` | Tractor-semitrailer, 16.50 m | Vilcējs ar puspiekabi (L=16.50m) |
+| `lv-lvc-camion-remolque` | Truck with trailer, 18.75 m | Kravas transportlīdzeklis ar piekabi (L=18.75m) |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

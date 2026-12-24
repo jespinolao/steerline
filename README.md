@@ -28,7 +28,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 
 ## Highlights
 
-- **More than 250 vehicles** — design vehicles from the standards of more than 20 countries and regions, and cars, buses, trucks, motorcycles and machinery with the manufacturer's data, plus your own **custom vehicles**.
+- **More than 300 vehicles** — design vehicles from the standards of more than 20 countries and regions, and cars, buses, trucks, motorcycles and machinery with the manufacturer's data, plus your own **custom vehicles**.
 - **Every dimension has a source** — each value names the document it comes from.
 - **Trailers and articulated vehicles** — tractor-semitrailers, doubles and articulated buses, with the poses beyond the articulation limit drawn in red.
 - **Rear-axle and frame steering** — counter-phase rear steering, rear-wheel steering (forklifts, reach stackers), centre-articulated loaders and dumpers, motor graders that steer their front wheels and bend their frame, and skid steering.
@@ -61,6 +61,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 | Sweden | VGU | 18 | VGU 2024 |
 | Norway | N100 | 6 | N-V120 |
 | Finland | Väylävirasto | 6 | LO 30/2013 |
+| Latvia | LVC | 11 | — |
 | Poland | WR-D-31-1 | 9 | WR-D-24-2 |
 | China | JTG D20 | 3 | CJJ 37-2012 |
 | Hong Kong | TPDM | 11 | — |

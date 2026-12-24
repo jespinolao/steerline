@@ -292,6 +292,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .lv-lvc = Letonia — LVC
     .ie-dngeo = Irlanda — DN-GEO-03060
     .id-pdgj = Indonesia — PDGJ
     .car = Comercial — Automóvil / Sedán

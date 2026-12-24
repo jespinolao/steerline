@@ -424,6 +424,13 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("ie-dngeo-semirremolque", 1) => &[-1.33, 0.0, 1.33],
         ("ie-dngeo-camion-remolque", 0) => &[-0.688, 0.688],
         ("ie-dngeo-camion-remolque", 1) => &[-0.75, 0.75],
+        // Vehículos de Letonia (LVC, 2025, B.4. a B.11. attēls), con los ejes
+        // donde los acotan sus láminas. Los buses de tres ejes giran sobre el
+        // motriz, el primero de los dos traseros.
+        ("lv-lvc-camion-3-ejes", 0) => &[-0.6, 0.6],
+        ("lv-lvc-camion-recolector", 0) | ("lv-lvc-camion-remolque", 0) => &[-0.7, 0.7],
+        ("lv-lvc-bus-13", 0) | ("lv-lvc-bus-15", 0) => &[0.0, 1.4],
+        ("lv-lvc-semirremolque", 1) => &[-1.4, 0.0, 1.4],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -460,7 +467,8 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolque del camión, de dos ejes; del doble semirremolque WB18 de Taiwán,
 /// el suyo, de uno; los de los otros dobles de AASHTO y de los tres de
 /// Columbia Británica, y los ejes delanteros direccionales del remolque del
-/// camión de las Vejregler danesas, del de Kenia y del de los Países Bajos.
+/// camión de las Vejregler danesas, del de Kenia, de los de los países
+/// agregados desde el 24 de diciembre de 2026 y del de los Países Bajos.
 pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
     matches!(
         (id, index),
@@ -486,6 +494,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("fi-vayla-semirremolque-remolque", 2)
             | ("pl-wrd31-camion-remolque", 1)
             | ("pl-wrd31-tractor-agricola", 1 | 3)
+            | ("lv-lvc-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1685,7 +1694,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 295);
+        assert_eq!(vehicles.len(), 306);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

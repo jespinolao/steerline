@@ -1,0 +1,73 @@
+# Tracto con semirremolque 16,50 m (LVC): el «Vilcējs ar puspiekabi», tracto
+# de dos ejes y semirremolque de tres, vehículo de diseño de las
+# intersecciones a nivel de Letonia, Latvijas Valsts ceļi, Ieteikumi ceļu
+# projektēšanai. Vienlīmeņa ceļu mezgli (agosto de 2025), B.1. tabula y B.11.
+# attēls, p. 117. Su radio exterior de giro, 7,90 m, lo recorre la esquina
+# delantera exterior de la carrocería.
+id = "lv-lvc-semirremolque"
+name = "Tracto con semirremolque 16,50 m (LVC)"
+class = "Vilcējs ar puspiekabi (L=16.50m)"
+# atan(3.95 / (sqrt(7.90² - 5.38²) - 1.275)) = 41.213°
+max_steer = 0.719306
+silueta = "semirremolque"
+
+[[units]]
+length = 6.200
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)", locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Vilcējs ar puspiekabi (L=16.50m)», columna «Augstums»: 4,00", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.430
+rear_overhang = 0.820
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.730
+
+[units.steer_axle]
+position = 1.430
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.380
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 13.590
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)", locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Vilcējs ar puspiekabi (L=16.50m)», columna «Augstums»: 4,00" }
+front_overhang = 1.740
+rear_overhang = 4.250
+corner_chamfer = 0.0
+towed_from_hitch = 7.600
+
+[units.rear_axle]
+position = 9.340
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "«Ieteikumi ceļu projektēšanai. Vienlīmeņa ceļu mezgli», de la VSIA «Latvijas Valsts ceļi»; anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Vilcējs ar puspiekabi (L=16.50m)»: «Garums» 16,50 y «Platums (bez spoguļiem)» 2,55 m; tracto («Vilcējs (2-asu)»), 6,20, 2,95, 1,43 y 0,82 m; semirremolque («Puspiekabe (3-asu)»), 13,59, 7,60 (llamada 3), 1,74 y 4,25 m; B.11. attēls, p. 117: vista lateral con 1,43, 3,95, 5,47, 1,40, 1,40 y 2,85 m, y el pivote a 4,65 m del frente y a 6,20 m del primer eje del semirremolque, y planta a escala"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla imprime 2,95 m de batalla en el tracto, una errata por los 3,95 m que acota la lámina: solo con estos cierran los 6,20 m del tracto, 1,43 + 3,95 + 0,82, y los 16,50 m del conjunto, 1,43 + 3,95 + 5,47 + 1,40 + 1,40 + 2,85, y solo con ellos salen el radio de la rueda y la salida de la cola de la lámina: con 2,95 m, la rueda pasaría a 7,23 m donde la lámina acota 7,03, y la cola saldría 0,67 m, y no 0,99. El pivote queda 1,43 + 3,95 − 4,65 = 0,73 m delante del eje trasero del tracto. Los tres ejes del semirremolque, a 1,40 m uno de otro, se tratan con uno equivalente en el del centro, donde los toma la tabla: 6,20 + 1,40 = 7,60 m del pivote. Semirremolque: 1,74 + 7,60 + 4,25 = 13,59 m, con su frente a 4,65 − 1,74 = 2,91 m del frente del tracto. Cierre: 2,91 + 13,59 = 16,50 m"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Vilcējs ar puspiekabi (L=16.50m)»: «Platums (bez spoguļiem)» 2,55 m; B.11. attēls, p. 117: la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos (su planta dibuja la cara exterior de cada rueda en el costado), así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "anexo B, B.1. tabula «Aprēķina transportlīdzekļu izmēri», p. 108, fila «Vilcējs ar puspiekabi (L=16.50m)»: «Pagrieziena ārējais rādiuss» 7,90; B.11. attēls, p. 117: «R7.90», hasta la «Virsbūves pārkares trajektorija», «R7.03», hasta la «Riteņu trajektorija», y «0.99 virsb.pārk.», la salida de la cola"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio exterior de giro lo recorre la carrocería, y no la rueda: la lámina lo traza del centro del giro a la línea del voladizo de la carrocería («pārkare»), la de su esquina delantera exterior. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,95 m, a = 1,43 m, w = 2,55 m y R = 7,90 m: atan(3,95 / (√(7,90² − 5,38²) − 1,275)) = 41,213°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con ese ángulo salen también las otras dos cifras de la lámina (prueba crates/steerline_engine/tests/lvc.rs), con una maniobra que la guía no describe y que se dedujo de sus diez láminas: la dirección llega a su tope en 8,33 m de recorrido del eje delantero, y ese eje sale del círculo por la recta tangente. La cola sale entonces 0,99 m del costado de partida, como rotula la lámina. La rueda delantera exterior pasa a 7,04 m del centro, frente a los 7,03 m que rotula la lámina. Ese radio va en la perpendicular a la salida de 180°, con el eje delantero ya fuera del círculo; dentro de él, la rueda gira a 7,00 m, así que el rotulado no pide otro ángulo. En las diez salidas que dibuja la lámina, de 18° a 180°, las trazas de las ruedas del modelo siguen las suyas a menos de 0,05 m, un píxel del dibujo (mediana de cada traza). En régimen el conjunto no puede sostener ese círculo: es el de un giro corto, como el de una intersección. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Latvijas Valsts celi (Letonia) · Ieteikumi celu projektesanai: Vienlimena celu mezgli (agosto de 2025)"
+locator = "B.11. attēls, p. 117: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

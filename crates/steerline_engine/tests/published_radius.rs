@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 266] = [
+const PUBLISHED: [(&str, f64, &str); 277] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1008,6 +1008,55 @@ const PUBLISHED: [(&str, f64, &str); 266] = [
         10.0,
         "«Curb to Curb Turning Radius», 10,000 m",
     ),
+    // Latvia's guide (LVC, 2025), B.1. tabula: the outer turning radius,
+    // traced by the outer front corner of the body.
+    (
+        "lv-lvc-automovil",
+        5.85,
+        "«Pagrieziena ārējais rādiuss» 5,85",
+    ),
+    ("lv-lvc-furgon", 7.65, "«Pagrieziena ārējais rādiuss» 7,65"),
+    (
+        "lv-lvc-camion-2-ejes",
+        9.46,
+        "«Pagrieziena ārējais rādiuss» 9,46",
+    ),
+    (
+        "lv-lvc-camion-3-ejes",
+        10.3,
+        "«Pagrieziena ārējais rādiuss» 10,30",
+    ),
+    (
+        "lv-lvc-camion-recolector",
+        10.25,
+        "«Pagrieziena ārējais rādiuss» 10,25",
+    ),
+    ("lv-lvc-bus-12", 10.5, "«Pagrieziena ārējais rādiuss» 10,50"),
+    (
+        "lv-lvc-bus-13",
+        11.25,
+        "«Pagrieziena ārējais rādiuss» 11,25",
+    ),
+    (
+        "lv-lvc-bus-15",
+        11.95,
+        "«Pagrieziena ārējais rādiuss» 11,95",
+    ),
+    (
+        "lv-lvc-bus-articulado",
+        11.4,
+        "«Pagrieziena ārējais rādiuss» 11,40",
+    ),
+    (
+        "lv-lvc-semirremolque",
+        7.9,
+        "«Pagrieziena ārējais rādiuss» 7,90",
+    ),
+    (
+        "lv-lvc-camion-remolque",
+        10.3,
+        "«Pagrieziena ārējais rādiuss» 10,30",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1390,7 +1439,7 @@ const CLEARANCE: [(&str, f64, &str); 49] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 31] = [
+const BODY_ONLY: [&str; 42] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1441,6 +1490,21 @@ const BODY_ONLY: [&str; 31] = [
     // the «Wall to Wall Turning Radius», which the body traces.
     "ie-dngeo-bus",
     "ie-dngeo-camion",
+    // Latvia's design vehicles: the plates of its guide draw the radius of the
+    // table to the path of the body («Virsbūves pārkares trajektorija»), traced
+    // by the outer front corner of a plan with square corners, and a shorter
+    // one to the path of the wheels (tests/lvc.rs).
+    "lv-lvc-automovil",
+    "lv-lvc-furgon",
+    "lv-lvc-camion-2-ejes",
+    "lv-lvc-camion-3-ejes",
+    "lv-lvc-camion-recolector",
+    "lv-lvc-bus-12",
+    "lv-lvc-bus-13",
+    "lv-lvc-bus-15",
+    "lv-lvc-bus-articulado",
+    "lv-lvc-semirremolque",
+    "lv-lvc-camion-remolque",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which

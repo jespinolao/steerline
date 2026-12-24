@@ -28,7 +28,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 
 ## Tärkeimmät ominaisuudet
 
-- **Yli 250 ajoneuvoa**: yli 20 maan ja alueen standardien ja ohjeiden mitoitusajoneuvot sekä henkilöautot, linja-autot, kuorma-autot, moottoripyörät ja työkoneet valmistajien tietojen mukaan, ja lisäksi **omat ajoneuvosi**.
+- **Yli 300 ajoneuvoa**: yli 20 maan ja alueen standardien ja ohjeiden mitoitusajoneuvot sekä henkilöautot, linja-autot, kuorma-autot, moottoripyörät ja työkoneet valmistajien tietojen mukaan, ja lisäksi **omat ajoneuvosi**.
 - **Jokaisella mitalla on lähde**: kunkin arvon kohdalla mainitaan asiakirja, josta se on peräisin.
 - **Perävaunut ja nivelajoneuvot**: puoliperävaunuyhdistelmät, kahden perävaunun yhdistelmät ja nivellinja-autot; asennot, joissa suurin nivelkulma ylittyy, piirretään punaisella.
 - **Takapyörä- ja runko-ohjaus**: nelipyöräohjaus, jossa takapyörät kääntyvät vastakkaiseen suuntaan kuin etupyörät, pelkkä takapyöräohjaus (haarukkatrukit, konttikurottajat), runko-ohjatut kuormaajat ja dumpperit, tiehöylät, joissa on sekä etupyörä- että runko-ohjaus, sekä liukuohjaus.
@@ -61,6 +61,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Ruotsi | VGU | 18 | VGU 2024 |
 | Norja | N100 | 6 | N-V120 |
 | Suomi | Väylävirasto | 6 | LO 30/2013 |
+| Latvia | LVC | 11 | — |
 | Puola | WR-D-31-1 | 9 | WR-D-24-2 |
 | Kiina | JTG D20 | 3 | CJJ 37-2012 |
 | Hongkong | TPDM | 11 | — |
