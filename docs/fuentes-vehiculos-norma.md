@@ -1776,8 +1776,25 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en cada
 - `crates/steerline_engine/tests/red_book.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Compara también el modelo con los documentos que aclaran los radios:
   - en el automóvil, la esquina delantera pasa 0,38 m por fuera de los 6,20 m del plano de Johannesburgo, y el costado interior, **0,47 m por fuera de sus 3,10 m**: gira más abierto que el del plano, que mide los 6,20 m en el parachoques (`CAR_CORNER_OUTSIDE` y `CAR_INNER_UNREACHED`);
   - en el camión y en los dos conjuntos, la esquina delantera pasa de 3 a 11 cm por fuera del radio que la UTG 1 da a la carrocería;
-  - en las trazas de las ruedas de la UTG 1 (Figures 3.1 y 3.2, pp. 13 y 14), con la rueda delantera exterior en cada uno de sus cinco radios, el costado interior del camión sigue la rueda interior, con hasta 8 cm por dentro, y el del semirremolque pasa de 0,10 a 0,43 m por dentro. Su batalla es 0,25 m mayor que la de la figura, y con la de ella pasaría de 0,05 a 0,26 m: la fórmula de la figura es aproximada, porque suma las batallas en el costado exterior de cada unidad, y no en su centro;
-  - el costado interior del camión con remolque pasa **de 0,63 a 2,10 m por fuera** de esas trazas: el modelo barre menos. La UTG 1 toma el camión y la lanza como una sola pieza de 10,10 m, y en el modelo la lanza gira en su enganche, como en un remolque real. El Red Book no trae esas figuras. La prueba deja la diferencia a la vista (`TRAILER_INNER_UNREACHED`).
+  - en las trazas de las ruedas de la UTG 1 (Figures 3.1 y 3.2, pp. 13 y 14), pone la rueda delantera exterior de los cinco en el radio que dan a cada bordillo, de 10 a 45 m de radio, en un giro en régimen y en uno de 90°, como el de un cruce, y mide cuánto pasa el costado interior por fuera o por dentro del círculo de la rueda trasera interior, donde más se acerca al centro (tabla de abajo).
+
+El modelo barre menos que esas trazas, que el Red Book no trae, en tres vehículos:
+- **El camión con remolque, en los dos giros:** su costado interior pasa por fuera de 0,63 a 2,10 m en régimen y **hasta 2,32 m en el de 90°**, con el bordillo de 10 m. La UTG 1 toma el camión y la lanza como una sola pieza de 10,10 m, y en el modelo la lanza gira en su enganche, como en un remolque real; en el giro de 90°, además, el remolque no alcanza a cerrarse. En ese círculo, la mayor diferencia está antes, donde la figura pone la rueda en él, a 25,5° del comienzo: 2,81 m.
+- **El tracto con semirremolque y el camión, solo en el giro de 90° con el bordillo de 10 m:** pasan **0,43 y 0,06 m por fuera**. Ese giro termina antes de que lleguen al círculo del giro en régimen, que es el de las trazas. Ellas mismas apenas lo tocan en un giro tan corto: por las cotas de las figuras, la del semirremolque lo tomaría a los 69,5° y lo dejaría a los 60,2°.
+
+En los demás casos barren lo mismo o más. El camión sigue su traza, con hasta 8 cm por dentro. El semirremolque pasa por dentro porque su batalla es 0,25 m mayor que la de la figura, y porque la fórmula de ella es aproximada: suma las batallas en el costado exterior de cada unidad, y no en su centro. Con la batalla de la figura pasaría, en régimen, de 0,05 a 0,26 m por dentro. El automóvil y el bus barren más porque el Red Book les da más batalla.
+
+La tabla da, en metros, cuánto pasa el costado interior por fuera (+) o por dentro (−) de ese círculo, por el radio del bordillo: en régimen / en el giro de 90°.
+
+| Vehículo | Entre ejes, Table 7.2 | Entre ejes, figura | 10 m | 15 m | 20 m | 30 m | 45 m |
+|---|---|---|---|---|---|---|---|
+| Passenger car (P) | 3,1 | 2,85 | −0,11 / −0,11 | −0,11 / −0,11 | −0,06 / −0,06 | −0,09 / −0,09 | −0,05 / −0,05 |
+| Single unit (SU) | 6,1 | 6,10 | 0,00 / **+0,06** | −0,07 / −0,06 | −0,07 / −0,07 | −0,05 / −0,05 | −0,08 / −0,08 |
+| Single unit bus (BUS) | 7,6 | 6,00 | −0,82 / −0,61 | −0,68 / −0,62 | −0,56 / −0,55 | −0,41 / −0,40 | −0,24 / −0,24 |
+| Single unit + trailer (SU+T) | 6,7 + 3,4 + 6,1 | 10,10 + 6,10 | **+2,10 / +2,32** | **+1,52 / +1,61** | **+1,20 / +1,22** | **+0,86 / +0,86** | **+0,63 / +0,63** |
+| Semi-trailer (WB-15) | 6,1 + 9,4 | 6,10 + 9,15 | −0,43 / **+0,43** | −0,40 / −0,05 | −0,23 / −0,09 | −0,17 / −0,15 | −0,10 / −0,10 |
+
+La entrada y la salida de la curva no se comparan: la guía las dibuja sin dar su forma. La prueba deja a la vista cada diferencia en que el modelo barre menos (`TRAILER_INNER_UNREACHED`, `TRAILER_INNER_UNREACHED_IN_A_CORNER`, `TRAILER_FARTHEST_OUTSIDE`, `SEMITRAILER_INNER_UNREACHED_IN_A_CORNER` y `TRUCK_INNER_UNREACHED_IN_A_CORNER`).
 
 ## Vehículos de diseño de Chequia (Metodika 2015)
 

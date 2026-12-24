@@ -3,9 +3,8 @@
 //! dimensions of its Table 7.2 (p. 4). The minimum turning radii of its Table 7.3
 //! (p. 5) are checked in tests/published_radius.rs, at the outer front wheel.
 //! Here, the other documents that give their radii: the three that a drawing of
-//! the Johannesburg Roads Agency gives the car, and those
-//! of the body and the wheel tracks that an earlier guide, UTG 1 (1986), prints
-//! for the same truck and the same combinations.
+//! the Johannesburg Roads Agency gives the car, and those of the body and of the
+//! wheel tracks that an earlier guide, UTG 1 (1986), prints for the same classes.
 
 mod common;
 
@@ -13,7 +12,10 @@ use common::design::{
     assert_couplings, assert_keeps_its_table, assert_side_view_axles, assert_wheels_at_the_sides,
     Design,
 };
-use common::{steady_radii, vehicle};
+use common::{outer_wheel_path, steady_radii, vehicle};
+use std::f64::consts::FRAC_PI_2;
+use steerline_engine::kinematics::simulate;
+use steerline_engine::Vehicle;
 
 /// Each vehicle as the standard gives it: `row`, its row; the overall length;
 /// the width and the height of each unit; the drawn axles, and the king pins and
@@ -152,61 +154,179 @@ fn the_front_corners_pass_by_the_body_radii_of_utg_1() {
 }
 
 /// The kerb radii of the wheel tracks that UTG 1 draws, «RK» (Figures 3.1 and
-/// 3.2, pp. 13 and 14), in metres. The inner rear wheel runs 1,20 m outside the
-/// kerb: half of what a lane of 3,7 m leaves beside a vehicle of 2,5 m, and
-/// 0,6 m more.
+/// 3.2, pp. 13 and 14), in metres.
 const KERBS: [f64; 5] = [10.0, 15.0, 20.0, 30.0, 45.0];
-const OFF_THE_KERB: f64 = 1.20;
 
-/// The radii of the outer front wheel in those tracks, «ROF», one for each
-/// kerb, in metres.
-const TRUCK_TRACKS: [f64; 5] = [15.0, 19.6, 24.4, 34.2, 49.0];
-const SEMITRAILER_TRACKS: [f64; 5] = [17.6, 21.6, 26.1, 35.4, 49.9];
-const TRAILER_TRACKS: [f64; 5] = [18.4, 22.3, 26.6, 35.8, 50.2];
+/// The circle of the inner rear wheel in those tracks, «RIR», in metres: outside
+/// the kerb, half of what a lane of 3,7 m leaves beside a vehicle as wide as `v`,
+/// and 0,6 m more.
+fn inner_circle(v: &Vehicle, kerb: f64) -> f64 {
+    kerb + (3.7 - v.units[0].width) / 2.0 + 0.6
+}
 
-/// How far outside the inner rear wheel of those tracks the inner side of the
-/// truck with trailer passes, for each kerb, in metres. The figure turns the
-/// truck and the drawbar as one rigid piece of 10,10 m, so that its trailer
-/// cuts in more, and prints 0,1 to 0,3 m more than its own formula gives; the
-/// drawbar of the model turns on its hitch, as a real one does. The Red Book
-/// does not print these figures. The gap stays in sight here.
-const TRAILER_INNER_UNREACHED: [f64; 5] = [2.10, 1.53, 1.20, 0.86, 0.63];
+/// The wheel tracks of one vehicle, one for each kerb, and how it sweeps them, in
+/// metres.
+struct Tracks {
+    id: &'static str,
+    /// The radius of the outer front wheel, «ROF».
+    outer: [f64; 5],
+    /// With its outer front wheel on that radius, how far outside the circle of
+    /// the inner rear wheel the inner side of the vehicle passes in a steady
+    /// turn: inside it, where negative. The vehicle sweeps less than the tracks
+    /// where it is positive.
+    steady: [f64; 5],
+    /// The same in a turn of 90°, like that of an intersection, where that side
+    /// comes nearest to the centre.
+    in_a_corner: [f64; 5],
+}
 
-/// How far outside the inner rear wheel of the tracks of UTG 1 the inner side
-/// of `id` passes, for each kerb, with its outer front wheel on `tracks`.
-fn outside_the_tracks(id: &str, tracks: [f64; 5]) -> [f64; 5] {
-    let v = vehicle(id);
+/// The truck follows the tracks, whose radii are cut to one decimal. The
+/// semi-trailer sweeps more in a steady turn: it is 0,25 m longer than that of the
+/// figure from its king pin to its axle, and the formula of the figure adds the
+/// wheelbases at the outer side of each unit, not at its centre. The car and the
+/// bus sweep more in both turns, because the Red Book gives them longer
+/// wheelbases, 3,1 and 7,6 m, and not 2,85 and 6,00 m. The gaps of those that
+/// sweep less stay in sight below.
+const TRACKS: [Tracks; 5] = [
+    Tracks {
+        id: "za-redbook-automovil",
+        outer: [13.6, 18.5, 23.5, 33.4, 48.4],
+        steady: [-0.11, -0.11, -0.06, -0.09, -0.05],
+        in_a_corner: [-0.11, -0.11, -0.06, -0.09, -0.05],
+    },
+    Tracks {
+        id: "za-redbook-camion",
+        outer: [15.0, 19.6, 24.4, 34.2, 49.0],
+        steady: [0.0, -0.07, -0.07, -0.05, -0.08],
+        in_a_corner: [
+            TRUCK_INNER_UNREACHED_IN_A_CORNER,
+            -0.06,
+            -0.07,
+            -0.05,
+            -0.08,
+        ],
+    },
+    Tracks {
+        id: "za-redbook-bus",
+        outer: [15.0, 19.6, 24.4, 34.2, 49.1],
+        steady: [-0.82, -0.68, -0.56, -0.41, -0.24],
+        in_a_corner: [-0.61, -0.62, -0.55, -0.40, -0.24],
+    },
+    Tracks {
+        id: "za-redbook-camion-remolque",
+        outer: [18.4, 22.3, 26.6, 35.8, 50.2],
+        steady: TRAILER_INNER_UNREACHED,
+        in_a_corner: TRAILER_INNER_UNREACHED_IN_A_CORNER,
+    },
+    Tracks {
+        id: "za-redbook-semirremolque",
+        outer: [17.6, 21.6, 26.1, 35.4, 49.9],
+        steady: [-0.43, -0.40, -0.23, -0.17, -0.10],
+        in_a_corner: [
+            SEMITRAILER_INNER_UNREACHED_IN_A_CORNER,
+            -0.05,
+            -0.09,
+            -0.15,
+            -0.10,
+        ],
+    },
+];
+
+/// The truck with trailer sweeps less than its tracks in both turns. The figure
+/// turns the truck and the drawbar as one rigid piece of 10,10 m, so that its
+/// trailer cuts in more, and prints 0,1 to 0,3 m more than its own formula gives;
+/// the drawbar of the model turns on its hitch, as a real one does. The Red Book
+/// does not print these figures.
+const TRAILER_INNER_UNREACHED: [f64; 5] = [2.10, 1.52, 1.20, 0.86, 0.63];
+const TRAILER_INNER_UNREACHED_IN_A_CORNER: [f64; 5] = [2.32, 1.61, 1.22, 0.86, 0.63];
+
+/// The most that it stays outside that circle, with the smallest kerb, in metres:
+/// where the tracks join it, 25,5° into the turn, when the trailer has hardly begun
+/// to cut in.
+const TRAILER_FARTHEST_OUTSIDE: f64 = 2.81;
+
+/// With the smallest kerb, a turn of 90° ends before the semi-trailer and the truck
+/// get to the circle of a steady turn, which is that of the tracks. The tracks
+/// themselves hardly touch it in so short a turn: by the dimensions of the figures,
+/// those of the semi-trailer would join it at 69,5° and leave it at 60,2°, and
+/// those of the truck, at 69,9° and 66,7°.
+const SEMITRAILER_INNER_UNREACHED_IN_A_CORNER: f64 = 0.43;
+const TRUCK_INNER_UNREACHED_IN_A_CORNER: f64 = 0.06;
+
+/// The nearest that the inner side of `v` comes to the centre of a steady turn with
+/// its outer front wheel on `outer`, in metres.
+fn nearest_in_a_steady_turn(v: &Vehicle, outer: f64) -> f64 {
     let (wheelbase, half) = (v.wheelbase(), v.units[0].width / 2.0);
-    let gaps = std::array::from_fn(|k| {
-        let rear = (tracks[k].powi(2) - wheelbase.powi(2)).sqrt() - half;
-        let (_, inner) = steady_radii(&v, rear.hypot(wheelbase));
-        inner - KERBS[k] - OFF_THE_KERB
-    });
-    println!("{id}: {gaps:.3?}");
-    gaps
+    let rear = (outer.powi(2) - wheelbase.powi(2)).sqrt() - half;
+    steady_radii(v, rear.hypot(wheelbase)).1
 }
 
-/// The truck follows the wheel tracks of UTG 1, whose radii are cut to one
-/// decimal: up to 9 cm inside them. The semi-trailer passes 0,09 to 0,44 m
-/// inside: it is 0,25 m longer than that of the figure from its king pin to its
-/// axle, and the formula of the figure adds the wheelbases at the outer side of
-/// each unit, not at its centre.
+/// A turn of 90° of `v`: the outer face of its outer front wheel runs straight, on
+/// `outer` about (0, `outer`) and straight again. Where the inner rear wheel of its
+/// last unit goes, with its outer face at the side: the angle round that centre,
+/// from the start of the turn, in radians, and the distance to it, in metres.
+fn inner_rear_wheel_in_a_corner(v: &Vehicle, outer: f64) -> Vec<(f64, f64)> {
+    let straight = 40.0;
+    let path = outer_wheel_path(
+        v,
+        v.units[0].width / 2.0,
+        (-straight, 0.0),
+        |s| ((s - straight) / outer).clamp(0.0, FRAC_PI_2),
+        2.0 * straight + outer * FRAC_PI_2,
+    );
+    let half = v.units.last().unwrap().width / 2.0;
+    simulate(v, &path, 0.02)
+        .iter()
+        .map(|f| f.units.last().unwrap().world_point(0.0, half))
+        .map(|(x, y)| (x.atan2(outer - y), x.hypot(outer - y)))
+        .collect()
+}
+
+fn nearest_in_a_corner(v: &Vehicle, outer: f64) -> f64 {
+    let wheel = inner_rear_wheel_in_a_corner(v, outer);
+    wheel.into_iter().map(|p| p.1).fold(f64::INFINITY, f64::min)
+}
+
+/// On the wheel tracks of UTG 1, each vehicle keeps its known gap to the circle of
+/// the inner rear wheel, in a steady turn and in one of 90°.
 #[test]
-fn the_truck_and_the_semi_trailer_sweep_the_wheel_tracks_of_utg_1() {
-    for gap in outside_the_tracks("za-redbook-camion", TRUCK_TRACKS) {
-        assert!((-0.09..=0.01).contains(&gap), "{gap:.3}");
-    }
-    for gap in outside_the_tracks("za-redbook-semirremolque", SEMITRAILER_TRACKS) {
-        assert!((-0.44..=-0.09).contains(&gap), "{gap:.3}");
+fn each_vehicle_keeps_its_gap_to_the_wheel_tracks_of_utg_1() {
+    for t in &TRACKS {
+        let v = vehicle(t.id);
+        for (k, (kerb, outer)) in KERBS.into_iter().zip(t.outer).enumerate() {
+            let circle = inner_circle(&v, kerb);
+            for (turn, nearest, known) in [
+                ("steady", nearest_in_a_steady_turn(&v, outer), t.steady[k]),
+                ("90°", nearest_in_a_corner(&v, outer), t.in_a_corner[k]),
+            ] {
+                let gap = nearest - circle;
+                println!("{}, {turn}, kerb of {kerb} m: {gap:.4} m", t.id);
+                assert!((gap - known).abs() < 0.0075, "{}: {gap:.4}", t.id);
+            }
+        }
     }
 }
 
-/// The truck with trailer sweeps less than the wheel tracks of UTG 1, by
-/// `TRAILER_INNER_UNREACHED`.
+/// Figure 3.2 puts the inner rear wheel of the truck with trailer on its circle
+/// three wheelbases of the trailer, 6,10 m each, round from its front wheels, which
+/// are 10,10 m behind the start of the turn, and takes it off one wheelbase before
+/// the end. On that stretch, the gap is the largest where it begins.
 #[test]
-fn the_truck_with_trailer_keeps_its_gap_to_the_wheel_tracks_of_utg_1() {
-    let gaps = outside_the_tracks("za-redbook-camion-remolque", TRAILER_TRACKS);
-    for (gap, known) in gaps.into_iter().zip(TRAILER_INNER_UNREACHED) {
-        assert!((gap - known).abs() < 0.01, "{gap:.3}, {known}");
-    }
+fn the_truck_with_trailer_is_farthest_outside_where_its_tracks_join_their_circle() {
+    let id = "za-redbook-camion-remolque";
+    let outer = TRACKS.iter().find(|t| t.id == id).unwrap().outer[0];
+    let v = vehicle(id);
+    let joins = (3.0 * 6.10 - 10.10) / outer;
+    let leaves = FRAC_PI_2 - 6.10 / outer;
+    let (gap, angle) = inner_rear_wheel_in_a_corner(&v, outer)
+        .into_iter()
+        .filter(|(angle, _)| (joins..=leaves).contains(angle))
+        .map(|(angle, distance)| (distance - inner_circle(&v, KERBS[0]), angle.to_degrees()))
+        .fold((0.0, 0.0), |most, p| if p.0 > most.0 { p } else { most });
+    println!("{gap:.4} m at {angle:.2}°");
+    assert!(
+        (gap - TRAILER_FARTHEST_OUTSIDE).abs() < 0.0075,
+        "{gap:.4} m"
+    );
+    assert!((angle - 25.5).abs() < 0.1, "{angle:.2}°");
 }

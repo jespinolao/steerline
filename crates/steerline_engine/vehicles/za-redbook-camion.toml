@@ -31,7 +31,7 @@ document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Se
 locator = "Table 7.2 «Dimensions of design vehicles (m)», p. 4, «Single unit (SU)»: batalla 6,1, voladizos 1,2 y 1,8 y ancho 2,5 m"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
-derived = "La tabla no imprime el largo, que es la suma de sus cotas: 1,20 + 6,10 + 1,80 = 9,10 m"
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 1,20 + 6,10 + 1,80 = 9,10 m. Con la rueda delantera exterior en los radios de las plantillas que la UTG 1 (1986, p. 13) da a este mismo camión, el costado interior sigue el suyo, con hasta 0,08 m por dentro. Solo en un giro de 90° con el bordillo de 10 m de radio, que termina antes de que el camión se cierre, pasa 0,06 m por fuera (prueba crates/steerline_engine/tests/red_book.rs)"
 
 [[sources]]
 document = "Department of Housing y CSIR (Sudáfrica) · Guidelines for Human Settlement Planning and Design («Red Book»), volumen 2, capítulo 7: Roads (2000, reimpresión de 2005)"
