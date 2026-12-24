@@ -1,0 +1,14 @@
+# Bus 7,68 m (PDGJ): ficha de forma del modelo 3D. Vehículo de diseño de
+# Indonesia (PDGJ, 2021): el bus mediano sobre un chasis de camión, con la
+# forma del autocar de piso alto del BUS-12 de AASHTO y la puerta a la
+# izquierda, a las medidas de su archivo. Cambian los colores.
+base = "aashto-bus-12"
+vehicles = ["id-pdgj-bus-8"]
+style = "bus interurbano de piso alto"
+doors = 1
+flipped = true
+
+[colors]
+paint = [236, 238, 240]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en naranjo suave, sin logos"
+livery = [230, 184, 140]

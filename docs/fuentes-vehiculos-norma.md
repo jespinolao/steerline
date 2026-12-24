@@ -1446,6 +1446,64 @@ Algunas páginas de CROW se leen sin suscripción, y no siempre dicen lo mismo q
 - **La casa rodante** parece usar el mayor valor de cada rango de CROW, y no su vehículo de referencia.
 - **Los ángulos y los remolques de automóvil:** no aparecen en ninguna página de CROW que se haya podido leer.
 
+## Vehículos de diseño de Indonesia (PDGJ)
+
+Recopilado el 2026-12-24. Fuente: Direktorat Jenderal Bina Marga, la dirección de carreteras del ministerio de obras públicas de Indonesia, *Pedoman Desain Geometrik Jalan* (PDGJ), Pedoman No. 13/P/BM/2021, en vigor por la Surat Edaran No. 20/SE/Db/2021:
+- Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61: el largo, el ancho, el alto, los voladizos, las distancias entre ejes y los radios de giro de sus diecisiete vehículos;
+- Gambar 5-3 a 5-6, pp. 62 a 65: las plantillas de giro de cuatro de ellos, con el ángulo de las ruedas al terminar cada giro («Sudut Kemudi»);
+- p. 59: qué mide cada radio. El RPK es el del centro del eje delantero («radius putar senter as depan kendaraan»).
+
+La guía de intersecciones de la misma dirección, *Perencanaan Teknis Geometrik Simpang* (Pedoman No. 08/P/BM/2024), repite cuatro (Tabel 3, p. 17). La tabla sale de Lawalata y Rahman, *Kendaraan Desain dan Radius Putar untuk Desain Geometrik Jalan di Indonesia* (Jurnal Jalan-Jembatan, vol. 37, n.º 1, 2020), del mismo ministerio, que da las cotas con tres decimales (Tabel 9, p. 56) y con el que se resolvieron las filas que no cierran.
+
+Se agregan dieciséis, con «(PDGJ)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `id-pdgj-automovil` | Toyota Avanza | 1,66 | 4,19 | 1,69 | 0,75 | 2,65 | — | 0,79 | 4,72 | 34,155° |
+| `id-pdgj-minibus-5` | Toyota Hiace | 1,88 | 5,38 | 2,29 | 1,07 | 3,11 | — | 1,20 | 5,61 | 33,667° |
+| `id-pdgj-minibus-6` | Isuzu ELF NLR 55 BLX | 1,84 | 6,17 | 2,59 | 1,11 | 3,36 | — | 1,70 | 6,72 | 30,000° |
+| `id-pdgj-bomberos-2-ejes` | Truk Pemadam Kebakaran 2 | 2,40 | 7,73 | 3,79 | 1,25 | 4,28 | — | 2,20 | 6,66 | 39,989° |
+| `id-pdgj-bus-urbano-7` | Bus Angkutan Masal Sedang | 2,15 | 7,30 | 3,15 | 1,24 | 3,74 | — | 2,32 | 5,81 | 40,070° |
+| `id-pdgj-bus-7` | Bus Mitsubishi Kecil | 2,10 | 7,26 | 3,30 | 1,48 | 3,78 | — | 2,00 | 5,88 | 40,005° |
+| `id-pdgj-bus-8` | Bus Sedang Mitsubishi FE84GBC(4x2) | 2,10 | 7,68 | 3,05 | 1,48 | 3,85 | — | 2,35 | 5,99 | 39,996° |
+| `id-pdgj-camion-9` | Truk Hino 500 Cargo FG 260 JM (T1.2) | 2,49 | 8,85 | 3,79 | 1,28 | 5,08 | — | 2,49 | 7,90 | 40,019° |
+| `id-pdgj-camion-8` | Truk Isuzu Giga FVR 34 S 245 PS (T1.2) | 2,49 | 7,60 | 3,79 | 1,25 | 4,30 | — | 2,05 | 6,69 | 39,997° |
+| `id-pdgj-bomberos-3-ejes` | Truk Pemadam Kebakaran 1 | 2,49 | 9,93 | 3,98 | 1,40 | 5,325 | — | 3,205 | 8,17 | 40,676° |
+| `id-pdgj-bus-urbano-12` | Bus angkutan massal ukuran besar | 2,50 | 11,95 | 3,50 | 2,46 | 6,00 | — | 3,49 | 9,33 | 40,022° |
+| `id-pdgj-camion-3-ejes` | Truk Hino 500 Cargo FL 245 JW (T1.22) | 2,49 | 11,95 | 3,98 | 1,28 | 6,505 | — | 4,165 | 10,06 | 40,287° |
+| `id-pdgj-camion-12` | Truk Isuzu Giga FVR 34 U (T1.2) | 2,49 | 11,95 | 3,79 | 1,25 | 6,60 | — | 4,10 | 10,27 | 39,990° |
+| `id-pdgj-bus-12` | Bus Besar | 2,50 | 12,10 | 3,40 | 2,90 | 5,80 | — | 3,40 | 9,03 | 39,964° |
+| `id-pdgj-semirremolque-4-ejes` | Truk Gandengan Hino 4 sumbu (T1.2+2.2) | 2,51 | 16,20 | 4,20 | 1,70 | 4,30 + 6,05 | −0,20 | 4,35 | 9,81 | 25,997° |
+| `id-pdgj-semirremolque-6-ejes` | Truk Tempelan Hino 6 sumbu (T1.22+222) | 2,50 | 16,40 | 4,20 | 1,20 | 4,00 + 8,73 | −0,13 | 2,60 | 10,24 | 22,993° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en el semirremolque, de su pivote a su eje equivalente. «Enganches» da dónde va el pivote desde el eje equivalente del tracto: por delante (−). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en el centro del eje delantero:** el RPK. Con él salen también los radios interiores del giro de 180° y los ángulos de las ruedas de sus plantillas. El radio de la rueda delantera exterior (RPM) no se usa, aunque daría un ángulo algo menor en quince de los dieciséis: es el de una traza que todavía no llega al giro sostenido, y con él casi todos barrerían por dentro menos que la guía, hasta 0,29 m en el giro de 180°.
+- **Los ángulos de las plantillas no son el tope de la dirección,** sino los que alcanzan las ruedas al terminar los giros de 45°, 90° y 180°.
+- **El bus de 7,26 m:** la tabla imprime 7,05 m de largo, menos de lo que suman sus cotas. Se toma la suma, la mayor.
+- **El carro de bomberos de 3 ejes:** a su fila le faltan 1,45 m para su largo impreso, los mismos en el artículo. Es la separación de un segundo eje trasero, que la fila no imprime: con el par, el radio interior de su giro de 180° sale a 5,02 m, frente a los 5,08 m impresos; con un solo eje, a 5,53.
+- **El semirremolque de 4 ejes:** la tabla cruzó su ancho y sus voladizos con los de la fila anterior. Con los voladizos del artículo, 1,70 y 3,70 m, suma justo los 16,20 m. Del ancho se dejan los 2,51 m de la tabla, por ser el mayor: el artículo le da 2,5. La tabla lo llama camión con remolque («Truk Gandengan»), pero sus ejes son los de un semirremolque, sus autores lo clasifican así (T1.2-22) y solo así llega por dentro a sus radios. La norma no da el pivote: va 0,20 m delante del eje trasero del tracto, donde el modelo da el radio interior impreso del giro de 180°, 5,37 m. Por eso, ese radio no comprueba nada.
+- **El semirremolque de 6 ejes:** la tabla y la figura difieren, 16,40 y 16,20 m de largo y 8,73 y 8,60 m del pivote al centro de los ejes. Mandan las cotas de la tabla, las mayores; de la figura salen el pivote y el frente del semirremolque. Las cotas de la fila suman 16,50 m. Los 0,10 m que sobran salen de la cola, que queda a 1,30 m del último eje y no a los 1,40 impresos. La huella del giro no cambia con eso: la cola solo asoma al entrar en él, y con esos 0,10 m asomaría 1 cm más.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** las de la tabla en el automóvil, el minibús de 5,38 m y los buses. En los camiones y en el minibús de 6,17 m la tabla imprime el alto del chasis con cabina, sin carrocería: toman el de un vehículo carrozado. Los dos semirremolques toman el máximo legal, 4,20 m, al que llegan con un contenedor. Los dos carros de bomberos, sin alto en la tabla, toman el de los camiones con caja, por una excepción declarada (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Esquinas:** vivas (chaflán 0).
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje delantero de cada uno en su RPK, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/pdgj.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los pivotes. Y compara los giros, con el centro del eje delantero en el RPK desde el inicio, con lo que imprime la guía:
+  - en el de 180°, la esquina delantera pasa por el radio máximo (Rmaks) o por fuera: hasta 0,17 m, y 0,26 y 0,35 m en los dos buses de 12 m;
+  - en los de 25°, 45°, 90°, 135° y 180°, la rueda trasera interior llega al mínimo de cada giro (Rmin) o pasa por dentro, salvo 4 cm en el minibús de 5,38 m, a 180°, 2 cm en el bus urbano de 11,95 m, a 90°, y 1 cm en otros cuatro vehículos;
+  - los vehículos rígidos pasan por dentro hasta 0,24 m, a 135°. Los semirremolques barren más que la guía en los giros intermedios: a 90°, 0,43 m más el de 4 ejes y 0,66 m más el de 6, y a 135°, 0,24 y 0,27 m más. El de 6 ejes barre además 0,20 m más a 180°, 0,13 de ellos porque lleva las cotas de la tabla y no las de su figura;
+  - las ruedas de los cuatro con plantilla llegan a los doce ángulos impresos, a 0,1° o menos.
+
+### Lo que no se agregó
+
+- **El n.º 15,** «Truk Gandengan Hino 5 sumbu (T1.22+2.2)», de 16,80 m: sus ejes no corresponden a su código, sus cotas no suman su largo, tampoco en el artículo, y dos vehículos distintos describen sus radios.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

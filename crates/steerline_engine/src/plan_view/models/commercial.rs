@@ -1649,6 +1649,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "ficha-bus-fuso-rosa-swb-22"
             | "ficha-bus-fuso-rosa-lwb-standard"
             | "se-vgu-minibus"
+            | "id-pdgj-minibus-5"
+            | "id-pdgj-minibus-6"
             | "hk-tpdm-bus-ligero"
     );
     let interurban = matches!(
@@ -1674,6 +1676,9 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "dk-vr-bus-15"
             | "hk-tpdm-bus-turismo-austin"
             | "hk-tpdm-bus-turismo-bedford"
+            | "id-pdgj-bus-7"
+            | "id-pdgj-bus-8"
+            | "id-pdgj-bus-12"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {

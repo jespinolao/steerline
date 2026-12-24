@@ -1,0 +1,55 @@
+# Camión de 2 ejes 7,60 m (PDGJ): el «Truk Isuzu Giga FVR 34 S 245 PS (T1.2)»,
+# vehículo de diseño de Indonesia, Pedoman Desain Geometrik Jalan (PDGJ,
+# 2021), Tabel 5-9, n.º 9.
+id = "id-pdgj-camion-8"
+name = "Camión de 2 ejes 7,60 m (PDGJ)"
+class = "Truk Isuzu Giga FVR 34 S 245 PS (T1.2)"
+# asin(4.30 / 6.69) = 39.997°
+max_steer = 0.698083
+silueta = "camion"
+
+[[units]]
+length = 7.600
+width = 2.490
+height = { metres = 3.79, basis = "reference", document = "Isuzu Astra Motor Indonesia · Isuzu Giga FVR, folleto de la gama (mayo de 2025)", locator = "p. 2, «Aplikasi», dibujo «Wing box», con el alto acotado de la cabina como escala: «Tinggi / Overall Height [OH]» 2,930 mm", derived = "La guía imprime 2,97 m, que es el alto del chasis con cabina, y no el del camión carrozado: así lo acotan los fabricantes, sobre el chasis sin caja (2,930 m en los Isuzu Giga FVR, 2,965 m en los FVM y de 2,745 a 2,775 m en los Hino 500 de dos y de tres ejes de su catálogo Cargo). La propia guía dibuja la caja más alta que la cabina (Gambar 5-4 y 5-5, pp. 63 y 64), pero con un mismo dibujo para dos camiones de distinto largo, que no respeta la escala que lleva impresa. Se toma el del camión de dos ejes más alto entre los comunes que se venden en Indonesia, el del furgón de alas que dibuja este folleto, medido a escala en su dibujo vectorial: 3,786 m, redondeado hacia arriba al centímetro. El catálogo de los Hino 500 dibuja el suyo algo más bajo. No se toma el portamotos que dibuja el mismo folleto: su estructura es más baja, de unos 3,6 m, y los 4,24 m a los que llega son los de las motos de su piso alto, una carga que cambia con lo que lleve, mientras que la caja es la carrocería misma. Tampoco el portavehículos del catálogo Hino, un bastidor abierto con postes de unos 4,0 m, que no es la carrocería común. El máximo legal es de 4,20 m (Undang-Undang No. 22/2009, Pasal 19)" }
+front_overhang = 1.250
+rear_overhang = 2.050
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.250
+track = 2.190
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.550
+track = 2.190
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 9, «Truk Isuzu Giga FVR 34 S 245 PS (T1.2)»: «Panjang» 7,60, «Lebar» 2,49, «Jarak Antar Sumbu» 4,30, «Julur» «Depan» 1,25 y «Belakang» 2,05 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,25 + 4,30 + 2,05 = 7,60 m"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 9, «Truk Isuzu Giga FVR 34 S 245 PS (T1.2)»: la tabla da el ancho, 2,49 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,49 − 0,30 = 2,190 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 9, «Truk Isuzu Giga FVR 34 S 245 PS (T1.2)»: «RPK» 6,69, «RPM» 7,69, «Rmaks» 8,38 y «Rmin» 3,92 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 4,30 m y R = 6,69 m: asen(4,30 / 6,69) = 39,997°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 8,45 m, frente a los 8,38 m del Rmaks, y la rueda trasera interior, a 3,93 m, frente a los 3,92 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 7,69 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 7,94 m al entrar en el giro a 7,69 m a tope: no es el de un giro a tope, y no se usa"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 9, «Truk Isuzu Giga FVR 34 S 245 PS (T1.2)»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

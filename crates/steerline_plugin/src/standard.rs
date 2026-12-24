@@ -167,6 +167,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::CaBcMoti2019 => tr!("standard", "ca-bc-moti-2019"),
         Standard::KeRdm2025 => tr!("standard", "ke-rdm-2025"),
         Standard::PyMopc2019 => tr!("standard", "py-mopc-2019"),
+        Standard::IdPdgj2021 => tr!("standard", "id-pdgj-2021"),
     }
 }
 
@@ -198,6 +199,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::CaBcMoti2019 => tr!("standard", "ca-bc-moti-2019-short"),
         Standard::KeRdm2025 => tr!("standard", "ke-rdm-2025-short"),
         Standard::PyMopc2019 => tr!("standard", "py-mopc-2019-short"),
+        Standard::IdPdgj2021 => tr!("standard", "id-pdgj-2021-short"),
     }
 }
 
@@ -362,7 +364,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 24]| {
+        let named = |options: [&str; 25]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -388,8 +390,9 @@ mod tests {
                 "BC MoTI 2019",
                 "RDM 1.3",
                 "MOPC 2019",
+                "PDGJ 2021",
             ];
-            std::array::from_fn::<_, 24, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 25, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -418,6 +421,7 @@ mod tests {
                 "BC MoTI 2019 (Canadá)",
                 "RDM 1.3 (Kenia)",
                 "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonesia)",
             ])
         );
         assert_eq!(
@@ -447,6 +451,7 @@ mod tests {
                 "BC MoTI 2019 (Canada)",
                 "RDM 1.3 (Kenya)",
                 "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonesia)",
             ])
         );
         assert_eq!(
@@ -476,6 +481,7 @@ mod tests {
                 "BC MoTI 2019 (Canada)",
                 "RDM 1.3 (Kenya)",
                 "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonésie)",
             ])
         );
         assert_eq!(
@@ -505,6 +511,7 @@ mod tests {
                 "BC MoTI 2019 (Kanada)",
                 "RDM 1.3 (Kenia)",
                 "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonesien)",
             ])
         );
         assert_eq!(
@@ -534,6 +541,7 @@ mod tests {
                 "BC MoTI 2019 (Canada)",
                 "RDM 1.3 (Kenya)",
                 "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonesia)",
             ])
         );
         assert_eq!(
@@ -563,6 +571,7 @@ mod tests {
                 "BC MoTI 2019 (加拿大)",
                 "RDM 1.3 (肯尼亚)",
                 "MOPC 2019 (巴拉圭)",
+                "PDGJ 2021 (印度尼西亚)",
             ])
         );
         assert_eq!(
@@ -592,6 +601,7 @@ mod tests {
                 "BC MoTI 2019 (カナダ)",
                 "RDM 1.3 (ケニア)",
                 "MOPC 2019 (パラグアイ)",
+                "PDGJ 2021 (インドネシア)",
             ])
         );
         assert_eq!(
@@ -621,6 +631,7 @@ mod tests {
                 "BC MoTI 2019 (캐나다)",
                 "RDM 1.3 (케냐)",
                 "MOPC 2019 (파라과이)",
+                "PDGJ 2021 (인도네시아)",
             ])
         );
         assert_eq!(
@@ -650,6 +661,7 @@ mod tests {
                 "BC MoTI 2019 (Canadá)",
                 "RDM 1.3 (Quênia)",
                 "MOPC 2019 (Paraguai)",
+                "PDGJ 2021 (Indonésia)",
             ])
         );
         assert_eq!(
@@ -679,6 +691,7 @@ mod tests {
                 "BC MoTI 2019 (Kanada)",
                 "RDM 1.3 (Kenia)",
                 "MOPC 2019 (Paragwaj)",
+                "PDGJ 2021 (Indonezja)",
             ])
         );
         assert_eq!(
@@ -708,6 +721,7 @@ mod tests {
                 "BC MoTI 2019 (Kanada)",
                 "RDM 1.3 (Kenia)",
                 "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonesia)",
             ])
         );
     }

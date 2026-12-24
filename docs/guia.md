@@ -217,6 +217,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **BC MoTI 2019 (Canadá)**: basada en el suplemento de Columbia Británica a la guía de la TAC, *BC Supplement to TAC Geometric Design Guide* (abril de 2019), con la fricción con que calcula sus radios y sus peraltes (Table 330.B); de 40 a 130 km/h.
 - **RDM 1.3 (Kenia)**: basada en la Table 3.14 del *Road Design Manual*, volumen 1, parte 3 (2025), fila de las carreteras pavimentadas; de 25 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
 - **MOPC 2019 (Paraguay)**: basada en la Tabla 3.1_18 del *Manual de Carreteras del Paraguay* (MOPC, revisión 2019), la de los radios mínimos; de 30 a 120 km/h. En las intersecciones canalizadas, la Tabla 3.1_51 del manual admite más, de 0,31 a 25 km/h a 0,16 a 65 km/h: escriba ese valor en la casilla **Fricción lateral**.
+- **PDGJ 2021 (Indonesia)**: basada en la Tabel 5-18 de la *Pedoman Desain Geometrik Jalan* de Bina Marga (Pedoman No. 13/P/BM/2021), la de los radios mínimos; de 20 a 120 km/h. En los ramales de giro de una intersección, la guía de intersecciones de 2024, de la misma dirección, admite más, de 0,34 a 20 km/h a 0,16 a 80 km/h: escriba ese valor en la casilla **Fricción lateral**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9, 17,5 y 17,5 km/h, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
@@ -702,6 +703,27 @@ Y diecisiete vehículos de referencia de los Países Bajos, los que se atribuyen
 | `nl-crow-tractor-agricola` | Tractor agrícola con remolque, 18,00 m | Landbouwvoertuig 1 |
 | `nl-crow-bus-articulado` | Bus articulado, 18,75 m | Gelede Bus |
 | `nl-crow-camion-remolque` | Camión con remolque, 19,25 m | Vrachtauto + Aanhanger |
+
+Y dieciséis vehículos de diseño de Indonesia, los de la *Pedoman Desain Geometrik Jalan* (PDGJ) de Bina Marga, su dirección de carreteras (Pedoman No. 13/P/BM/2021): un automóvil, dos minibuses, cinco buses, cuatro camiones, dos carros de bomberos y dos tractos con semirremolque. La tabla da sus medidas y el radio del centro del eje delantero, y ahí lo pone cada vehículo; con él salen también los radios interiores del giro de 180° y los ángulos de las ruedas que imprimen las plantillas. El alto de los camiones y del minibús de 6,17 m es el de uno carrozado, porque la tabla imprime el del chasis con cabina. Los dos carros de bomberos, que la tabla deja sin alto, toman el de los camiones, y los dos conjuntos, el máximo legal, 4,20 m. Queda fuera uno de los diecisiete, el camión con remolque de 16,80 m, cuyas cotas no concuerdan. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `id-pdgj-automovil` | Automóvil, 4,19 m | Toyota Avanza |
+| `id-pdgj-minibus-5` | Minibús, 5,38 m | Toyota Hiace |
+| `id-pdgj-minibus-6` | Minibús, 6,17 m | Isuzu ELF NLR 55 BLX |
+| `id-pdgj-bomberos-2-ejes` | Carro de bomberos, 7,73 m | Truk Pemadam Kebakaran 2 |
+| `id-pdgj-bus-urbano-7` | Bus urbano, 7,30 m | Bus Angkutan Masal Sedang |
+| `id-pdgj-bus-7` | Bus, 7,26 m | Bus Mitsubishi Kecil |
+| `id-pdgj-bus-8` | Bus, 7,68 m | Bus Sedang Mitsubishi FE84GBC(4x2) |
+| `id-pdgj-camion-9` | Camión de 2 ejes, 8,85 m | Truk Hino 500 Cargo FG 260 JM (T1.2) |
+| `id-pdgj-camion-8` | Camión de 2 ejes, 7,60 m | Truk Isuzu Giga FVR 34 S 245 PS (T1.2) |
+| `id-pdgj-bomberos-3-ejes` | Carro de bomberos, 9,93 m | Truk Pemadam Kebakaran 1 |
+| `id-pdgj-bus-urbano-12` | Bus urbano, 11,95 m | Bus angkutan massal ukuran besar |
+| `id-pdgj-camion-3-ejes` | Camión de 3 ejes, 11,95 m | Truk Hino 500 Cargo FL 245 JW (T1.22) |
+| `id-pdgj-camion-12` | Camión de 2 ejes, 11,95 m | Truk Isuzu Giga FVR 34 U (T1.2) |
+| `id-pdgj-bus-12` | Bus, 12,10 m | Bus Besar |
+| `id-pdgj-semirremolque-4-ejes` | Tracto con semirremolque de 4 ejes, 16,20 m | Truk Gandengan Hino 4 sumbu (T1.2+2.2) |
+| `id-pdgj-semirremolque-6-ejes` | Tracto con semirremolque de 6 ejes, 16,40 m | Truk Tempelan Hino 6 sumbu (T1.22+222) |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

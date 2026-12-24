@@ -111,6 +111,10 @@ pub enum Standard {
     /// tabla de los radios mínimos de las carreteras.
     #[serde(rename = "mopc-2019")]
     PyMopc2019,
+    /// Basada en la Pedoman Desain Geometrik Jalan de Bina Marga (Indonesia,
+    /// 2021): su tabla de los radios mínimos.
+    #[serde(rename = "pdgj-2021")]
+    IdPdgj2021,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -596,9 +600,30 @@ const PY_MOPC2019: &[(f64, f64)] = &[
     (120.0, 0.087),
 ];
 
+/// La de Bina Marga, la dirección de carreteras de Indonesia, *Pedoman Desain
+/// Geometrik Jalan* (PDGJ), Pedoman No. 13/P/BM/2021: Tabel 5-18, p. 96, columna
+/// «Kekesatan samping (f)», por velocidad de proyecto, la f con que calcula sus
+/// radios mínimos. Bajo 80 km/h es la menor de las que da la guía: la curva de su
+/// Gambar 5-17 va más arriba, y su texto dice 0,15 a 70 km/h. Entre 90 y 110 km/h
+/// la curva pasa algo por debajo, con unos 0,115 a 100 km/h y 0,10 a 110, y rige la
+/// tabla. No cubre sobre 120 km/h ni bajo 20 km/h.
+const ID_PDGJ2021: &[(f64, f64)] = &[
+    (20.0, 0.18),
+    (30.0, 0.17),
+    (40.0, 0.17),
+    (50.0, 0.16),
+    (60.0, 0.15),
+    (70.0, 0.14),
+    (80.0, 0.14),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (110.0, 0.11),
+    (120.0, 0.09),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 24] = [
+    pub const ALL: [Standard; 25] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -623,6 +648,7 @@ impl Standard {
         Standard::CaBcMoti2019,
         Standard::KeRdm2025,
         Standard::PyMopc2019,
+        Standard::IdPdgj2021,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -652,6 +678,7 @@ impl Standard {
             Standard::CaBcMoti2019 => CA_BC_MOTI2019,
             Standard::KeRdm2025 => KE_RDM2025,
             Standard::PyMopc2019 => PY_MOPC2019,
+            Standard::IdPdgj2021 => ID_PDGJ2021,
         }
     }
 
@@ -682,6 +709,7 @@ impl Standard {
             Standard::CaBcMoti2019 => "bc-moti-2019",
             Standard::KeRdm2025 => "rdm-1.3-2025",
             Standard::PyMopc2019 => "mopc-2019",
+            Standard::IdPdgj2021 => "pdgj-2021",
         }
     }
 

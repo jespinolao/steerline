@@ -1314,6 +1314,7 @@ mod tests {
             ),
             (Standard::KeRdm2025, "Fricción: según la tabla RDM 1.3"),
             (Standard::PyMopc2019, "Fricción: según la tabla MOPC 2019"),
+            (Standard::IdPdgj2021, "Fricción: según la tabla PDGJ 2021"),
         ] {
             let settings = SpeedSettings {
                 standard,

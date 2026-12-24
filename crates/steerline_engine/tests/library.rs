@@ -233,10 +233,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 273);
+    assert_eq!(ids.len(), 289);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 273);
+    assert_eq!(ids.len(), 289);
 }
 
 #[test]
@@ -381,6 +381,7 @@ fn every_builtin_names_its_silhouette() {
             | "nl-crow-automovil-caballos"
             | "nl-crow-automovil-remolque"
             | "nl-crow-automovil-bote"
+            | "id-pdgj-automovil"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -425,6 +426,13 @@ fn every_builtin_names_its_silhouette() {
             | "nl-crow-bus-3-ejes"
             | "aashto-bus-14"
             | "aashto-city-bus"
+            | "id-pdgj-minibus-5"
+            | "id-pdgj-minibus-6"
+            | "id-pdgj-bus-urbano-7"
+            | "id-pdgj-bus-7"
+            | "id-pdgj-bus-8"
+            | "id-pdgj-bus-urbano-12"
+            | "id-pdgj-bus-12"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -479,6 +487,12 @@ fn every_builtin_names_its_silhouette() {
             | "nl-crow-tractor-agricola"
             | "nl-crow-camion-remolque"
             | "aashto-su-9"
+            | "id-pdgj-bomberos-2-ejes"
+            | "id-pdgj-camion-9"
+            | "id-pdgj-camion-8"
+            | "id-pdgj-bomberos-3-ejes"
+            | "id-pdgj-camion-3-ejes"
+            | "id-pdgj-camion-12"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -532,6 +546,8 @@ fn every_builtin_names_its_silhouette() {
             | "ke-rdm-interlink"
             | "nl-crow-semirremolque"
             | "aashto-wb-28d"
+            | "id-pdgj-semirremolque-4-ejes"
+            | "id-pdgj-semirremolque-6-ejes"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

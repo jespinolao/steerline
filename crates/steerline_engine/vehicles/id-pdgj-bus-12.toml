@@ -1,0 +1,55 @@
+# Bus 12,10 m (PDGJ): el «Bus Besar», bus grande de dos ejes, vehículo de
+# diseño de Indonesia, Pedoman Desain Geometrik Jalan (PDGJ, 2021), Tabel 5-9,
+# n.º 14.
+id = "id-pdgj-bus-12"
+name = "Bus 12,10 m (PDGJ)"
+class = "Bus Besar"
+# asin(5.80 / 9.03) = 39.964°
+max_steer = 0.697499
+silueta = "bus"
+
+[[units]]
+length = 12.100
+width = 2.500
+height = { metres = 3.4, basis = "design", document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021", locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 14, «Bus Besar», columna «Tinggi»: 3,40 m" }
+front_overhang = 2.900
+rear_overhang = 3.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.900
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.700
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 14, «Bus Besar»: «Panjang» 12,10, «Lebar» 2,50, «Jarak Antar Sumbu» 5,80, «Julur» «Depan» 2,90 y «Belakang» 3,40 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,90 + 5,80 + 3,40 = 12,10 m"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 14, «Bus Besar»: la tabla da el ancho, 2,50 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 14, «Bus Besar»: «RPK» 9,03, «RPM» 10,23, «Rmaks» 11,57 y «Rmin» 5,74 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 5,80 m y R = 9,03 m: asen(5,80 / 9,03) = 39,964°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 11,92 m, frente a los 11,57 m del Rmaks, y la rueda trasera interior, a 5,74 m, frente a los 5,74 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 10,23 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 10,28 m al entrar en el giro a 10,02 m a tope: no es el de un giro a tope, y no se usa"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 14, «Bus Besar»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

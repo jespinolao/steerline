@@ -1175,6 +1175,35 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Indonesia: la PDGJ de 2021, Tabel 5-18, p. 96. Los radios mínimos de la misma
+/// tabla, con el 4, el 6 y el 8 % de peralte, salen con esa f a 2,5 m o menos.
+#[test]
+fn pdgj_2021_is_its_table_5_18() {
+    // (km/h, f, radios impresos en m con un 4, 6 y 8 % de peralte): a 110 km/h y
+    // más, la tabla no admite el 4 %.
+    let rows: [(f64, f64, &[f64]); 11] = [
+        (20.0, 0.18, &[15.0, 15.0, 10.0]),
+        (30.0, 0.17, &[35.0, 30.0, 30.0]),
+        (40.0, 0.17, &[60.0, 55.0, 50.0]),
+        (50.0, 0.16, &[100.0, 90.0, 80.0]),
+        (60.0, 0.15, &[150.0, 135.0, 125.0]),
+        (70.0, 0.14, &[215.0, 195.0, 175.0]),
+        (80.0, 0.14, &[280.0, 250.0, 230.0]),
+        (90.0, 0.13, &[375.0, 335.0, 305.0]),
+        (100.0, 0.12, &[490.0, 435.0, 395.0]),
+        (110.0, 0.11, &[560.0, 500.0]),
+        (120.0, 0.09, &[755.0, 665.0]),
+    ];
+    assert_eq!(Standard::IdPdgj2021.table(), &rows.map(|(v, f, _)| (v, f)));
+    for (v, f, radii) in rows {
+        let slopes = [0.04, 0.06, 0.08];
+        for (&r, e) in radii.iter().zip(&slopes[3 - radii.len()..]) {
+            let model = min_radius(v, *e, f);
+            assert!((model - r).abs() <= 2.5, "{v} km/h, {e}: {model} / {r}");
+        }
+    }
+}
+
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
@@ -1409,7 +1438,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::DkVejregler2023,
             Standard::CaBcMoti2019,
             Standard::KeRdm2025,
-            Standard::PyMopc2019
+            Standard::PyMopc2019,
+            Standard::IdPdgj2021
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1432,6 +1462,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::CaBcMoti2019.id(), "bc-moti-2019");
     assert_eq!(Standard::KeRdm2025.id(), "rdm-1.3-2025");
     assert_eq!(Standard::PyMopc2019.id(), "mopc-2019");
+    assert_eq!(Standard::IdPdgj2021.id(), "pdgj-2021");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

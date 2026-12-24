@@ -1,0 +1,55 @@
+# Minibús 6,17 m (PDGJ): el «Isuzu ELF NLR 55 BLX», chasis de minibús de
+# cabina avanzada, vehículo de diseño de Indonesia, Pedoman Desain Geometrik
+# Jalan (PDGJ, 2021), Tabel 5-9, n.º 3.
+id = "id-pdgj-minibus-6"
+name = "Minibús 6,17 m (PDGJ)"
+class = "Isuzu ELF NLR 55 BLX"
+# asin(3.36 / 6.72) = 30.000°
+max_steer = 0.523598
+silueta = "bus"
+
+[[units]]
+length = 6.170
+width = 1.840
+height = { metres = 2.59, basis = "reference", document = "Isuzu Astra Motor Indonesia · Isuzu Elf NLR Microbus, folleto de la gama (agosto de 2023)", locator = "p. 2, «Dimensi / Dimension», columna «NLR B L»: «Tinggi / Overall Height [OH]» 2,590 mm, con «Jarak Sumbu / Wheelbase [WB]» 3,360 mm, «Julur Depan / Front Overhang [FOH]» 1,110 mm y «Lebar / Overall Width [OW]» 1,835 mm", derived = "La guía imprime 2,17 m, que es el alto del chasis con cabina, y no el del minibús terminado: el camión del mismo chasis, sin carrocería, mide 2,205 m en su folleto (Isuzu Elf NLR L, marzo de 2023, p. 4). Se toma el del mismo modelo ya carrozado, el Elf NLR B L de 19 pasajeros, con la misma batalla, el mismo voladizo delantero y el mismo ancho: 2,590 m" }
+front_overhang = 1.110
+rear_overhang = 1.700
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.110
+track = 1.540
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.470
+track = 1.540
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 3, «Isuzu ELF NLR 55 BLX»: «Panjang» 6,17, «Lebar» 1,84, «Jarak Antar Sumbu» 3,36, «Julur» «Depan» 1,11 y «Belakang» 1,70 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,11 + 3,36 + 1,70 = 6,17 m"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 3, «Isuzu ELF NLR 55 BLX»: la tabla da el ancho, 1,84 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,84 − 0,30 = 1,540 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 3, «Isuzu ELF NLR 55 BLX»: «RPK» 6,72, «RPM» 7,41, «Rmaks» 7,92 y «Rmin» 4,94 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 3,36 m y R = 6,72 m: asen(3,36 / 6,72) = 30,000°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 8,09 m, frente a los 7,92 m del Rmaks, y la rueda trasera interior, a 4,91 m, frente a los 4,94 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 7,41 m, el de la rueda delantera exterior, queda por dentro de su traza en el modelo, que baja de 7,64 m al entrar en el giro a 7,53 m a tope (lado seguro)"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 3, «Isuzu ELF NLR 55 BLX»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

@@ -1,0 +1,56 @@
+# Automóvil 4,19 m (PDGJ): el «Toyota Avanza», monovolumen compacto, vehículo
+# de diseño de Indonesia, Pedoman Desain Geometrik Jalan (PDGJ, 2021), Tabel
+# 5-9, n.º 1. La guía de intersecciones de 2024 lo adopta como automóvil de
+# diseño («Mobil penumpang»).
+id = "id-pdgj-automovil"
+name = "Automóvil 4,19 m (PDGJ)"
+class = "Toyota Avanza"
+# asin(2.65 / 4.72) = 34.155°
+max_steer = 0.596125
+silueta = "auto"
+
+[[units]]
+length = 4.190
+width = 1.660
+height = { metres = 1.69, basis = "design", document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021", locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 1, «Toyota Avanza», columna «Tinggi»: 1,69 m" }
+front_overhang = 0.750
+rear_overhang = 0.790
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.750
+track = 1.360
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.400
+track = 1.360
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 1, «Toyota Avanza»: «Panjang» 4,19, «Lebar» 1,66, «Jarak Antar Sumbu» 2,65, «Julur» «Depan» 0,75 y «Belakang» 0,79 m; Gambar 5-3, p. 62, con las mismas cotas; la guía de intersecciones de 2024 (Pedoman No. 08/P/BM/2024), Tabel 3, p. 17, repite la fila con el nombre «Mobil penumpang»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,75 + 2,65 + 0,79 = 4,19 m"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 1, «Toyota Avanza»: la tabla da el ancho, 1,66 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,66 − 0,30 = 1,360 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 1, «Toyota Avanza»: «RPK» 4,72, «RPM» 5,49, «Rmaks» 5,82 y «Rmin» 3,10 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»; Gambar 5-3, p. 62: «RPK adalah Radius Putaran Kendaraan Pada Poros Roda Depan» y los ángulos «Sudut Kemudi» de los giros de 45°, 90° y 180°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 2,65 m y R = 4,72 m: asen(2,65 / 4,72) = 34,155°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 5,83 m, frente a los 5,82 m del Rmaks, y la rueda trasera interior, a 3,09 m, frente a los 3,10 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 5,49 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 5,55 m al entrar en el giro a 5,43 m a tope: no es el de un giro a tope, y no se usa. Los ángulos que imprime la figura no son el tope de la dirección, sino los que alcanzan las ruedas al terminar los giros de 45°, 90° y 180°: 24,5°, 31,2° y 33,9°, los mismos del modelo"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 1, «Toyota Avanza»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

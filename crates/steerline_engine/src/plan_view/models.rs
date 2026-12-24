@@ -86,6 +86,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         // La de los Países Bajos, de 10 m, es integral, como las europeas de
         // su largo: de frente plano y sin trompa.
         ("nl-crow-casa-rodante", 0) => return commercial::integral_motor_home(sketch),
+        ("id-pdgj-bomberos-2-ejes", 0) => return diseno::pumper(sketch),
+        ("id-pdgj-bomberos-3-ejes", 0) => return diseno::pumper(sketch),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -124,6 +126,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-interlink",
             0,
         ) => return commercial::cabover_tractor(sketch, 2.35),
+        ("id-pdgj-semirremolque-4-ejes", 0) => return commercial::cabover_tractor(sketch, 2.7),
+        ("id-pdgj-semirremolque-6-ejes", 0) => return commercial::cabover_tractor(sketch, 2.35),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -194,7 +198,11 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion"
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
-            | "nl-crow-camion-remolque",
+            | "nl-crow-camion-remolque"
+            | "id-pdgj-camion-9"
+            | "id-pdgj-camion-8"
+            | "id-pdgj-camion-3-ejes"
+            | "id-pdgj-camion-12",
             0,
         ) => {
             let axle = sketch.unit.steer_axle.as_ref().map_or(1.22, |a| a.position);
@@ -486,6 +494,13 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // quiebra una ventana.
         | "se-vgu-minibus" => tyre(205., 85., 16.),
         "hk-tpdm-bus-ligero" => tyre(225., 75., 16.),
+        // Los minibuses y los buses chicos de Indonesia, cuya norma no da el
+        // neumático: tamaños corrientes en vehículos de su porte, y en los dos
+        // minibuses, uno con el que el paso de rueda no quiebra las ventanas.
+        "id-pdgj-minibus-5" => tyre(215., 70., 15.),
+        "id-pdgj-minibus-6" => tyre(215., 75., 17.5),
+        "id-pdgj-bus-7" | "id-pdgj-bus-8" => 0.81,
+        "id-pdgj-bus-urbano-7" => tyre(245., 70., 19.5),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

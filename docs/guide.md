@@ -217,6 +217,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **BC MoTI 2019 (Canada)**: based on British Columbia's supplement to the TAC guide, *BC Supplement to TAC Geometric Design Guide* (April 2019), with the friction it computes its radii and superelevations with (Table 330.B); from 40 to 130 km/h.
 - **RDM 1.3 (Kenya)**: based on Table 3.14 of the *Road Design Manual*, volume 1, part 3 (2025), the row for paved roads; from 25 to 120 km/h. On unpaved roads the manual gives less: write that value in the **Side friction** field.
 - **MOPC 2019 (Paraguay)**: based on Table 3.1_18 of the *Manual de Carreteras del Paraguay* (MOPC, 2019 revision), the one of minimum radii; from 30 to 120 km/h. At channelized intersections, the manual's Table 3.1_51 allows more, from 0.31 at 25 km/h to 0.16 at 65 km/h: write that value in the **Side friction** field.
+- **PDGJ 2021 (Indonesia)**: based on Tabel 5-18 of Bina Marga's *Pedoman Desain Geometrik Jalan* (Pedoman No. 13/P/BM/2021), the one of the minimum radii; from 20 to 120 km/h. On the turning roadways of an intersection, the intersection guide of 2024, by the same directorate, allows more, from 0.34 at 20 km/h to 0.16 at 80 km/h: write that value in the **Side friction** field.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road: at maneuvering speed they are the lowest. In a 15 m curve without superelevation they give 16.9, 17.5 and 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
@@ -702,6 +703,27 @@ And seventeen reference vehicles of the Netherlands, those attributed to the ASV
 | `nl-crow-tractor-agricola` | Farm tractor with trailer, 18.00 m | Landbouwvoertuig 1 |
 | `nl-crow-bus-articulado` | Articulated bus, 18.75 m | Gelede Bus |
 | `nl-crow-camion-remolque` | Truck with trailer, 19.25 m | Vrachtauto + Aanhanger |
+
+And sixteen design vehicles of Indonesia, those of the *Pedoman Desain Geometrik Jalan* (PDGJ) of Bina Marga, its directorate of highways (Pedoman No. 13/P/BM/2021): a passenger car, two minibuses, five buses, four trucks, two fire trucks and two tractor-semitrailers. The table gives their dimensions and the radius of the center of the front axle, and each vehicle puts it there; from it also come the inner radii of the 180° turn and the wheel angles that the templates print. The height of the trucks and of the 6.17 m minibus is that of one with its body, because the table prints that of the chassis with its cab. The two fire trucks, for which the table prints none, take that of the trucks, and the two combinations, the legal maximum, 4.20 m. One of the seventeen is left out, the 16.80 m truck with trailer, whose dimensions do not agree. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `id-pdgj-automovil` | Passenger car, 4.19 m | Toyota Avanza |
+| `id-pdgj-minibus-5` | Minibus, 5.38 m | Toyota Hiace |
+| `id-pdgj-minibus-6` | Minibus, 6.17 m | Isuzu ELF NLR 55 BLX |
+| `id-pdgj-bomberos-2-ejes` | Fire truck, 7.73 m | Truk Pemadam Kebakaran 2 |
+| `id-pdgj-bus-urbano-7` | City bus, 7.30 m | Bus Angkutan Masal Sedang |
+| `id-pdgj-bus-7` | Bus, 7.26 m | Bus Mitsubishi Kecil |
+| `id-pdgj-bus-8` | Bus, 7.68 m | Bus Sedang Mitsubishi FE84GBC(4x2) |
+| `id-pdgj-camion-9` | 2-axle truck, 8.85 m | Truk Hino 500 Cargo FG 260 JM (T1.2) |
+| `id-pdgj-camion-8` | 2-axle truck, 7.60 m | Truk Isuzu Giga FVR 34 S 245 PS (T1.2) |
+| `id-pdgj-bomberos-3-ejes` | Fire truck, 9.93 m | Truk Pemadam Kebakaran 1 |
+| `id-pdgj-bus-urbano-12` | City bus, 11.95 m | Bus angkutan massal ukuran besar |
+| `id-pdgj-camion-3-ejes` | 3-axle truck, 11.95 m | Truk Hino 500 Cargo FL 245 JW (T1.22) |
+| `id-pdgj-camion-12` | 2-axle truck, 11.95 m | Truk Isuzu Giga FVR 34 U (T1.2) |
+| `id-pdgj-bus-12` | Bus, 12.10 m | Bus Besar |
+| `id-pdgj-semirremolque-4-ejes` | 4-axle tractor-semitrailer, 16.20 m | Truk Gandengan Hino 4 sumbu (T1.2+2.2) |
+| `id-pdgj-semirremolque-6-ejes` | 6-axle tractor-semitrailer, 16.40 m | Truk Tempelan Hino 6 sumbu (T1.22+222) |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

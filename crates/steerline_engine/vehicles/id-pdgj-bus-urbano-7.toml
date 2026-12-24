@@ -1,0 +1,55 @@
+# Bus urbano 7,30 m (PDGJ): el «Bus Angkutan Masal Sedang», bus mediano de
+# transporte masivo, vehículo de diseño de Indonesia, Pedoman Desain Geometrik
+# Jalan (PDGJ, 2021), Tabel 5-9, n.º 5.
+id = "id-pdgj-bus-urbano-7"
+name = "Bus urbano 7,30 m (PDGJ)"
+class = "Bus Angkutan Masal Sedang"
+# asin(3.74 / 5.81) = 40.070°
+max_steer = 0.699346
+silueta = "bus"
+
+[[units]]
+length = 7.300
+width = 2.150
+height = { metres = 3.15, basis = "design", document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021", locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 5, «Bus Angkutan Masal Sedang», columna «Tinggi»: 3,15 m" }
+front_overhang = 1.240
+rear_overhang = 2.320
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.240
+track = 1.850
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.980
+track = 1.850
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 5, «Bus Angkutan Masal Sedang»: «Panjang» 7,30, «Lebar» 2,15, «Jarak Antar Sumbu» 3,74, «Julur» «Depan» 1,24 y «Belakang» 2,33 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Voladizo trasero: 7,30 − 1,24 − 3,74 = 2,32 m; la tabla imprime 2,33 m, por el redondeo, y se cierra el largo impreso"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 5, «Bus Angkutan Masal Sedang»: la tabla da el ancho, 2,15 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,15 − 0,30 = 1,850 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 5, «Bus Angkutan Masal Sedang»: «RPK» 5,81, «RPM» 6,80, «Rmaks» 7,35 y «Rmin» 3,41 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 3,74 m y R = 5,81 m: asen(3,74 / 5,81) = 40,070°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 7,43 m, frente a los 7,35 m del Rmaks, y la rueda trasera interior, a 3,42 m, frente a los 3,41 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 6,80 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 6,88 m al entrar en el giro a 6,67 m a tope: no es el de un giro a tope, y no se usa"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 5, «Bus Angkutan Masal Sedang»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

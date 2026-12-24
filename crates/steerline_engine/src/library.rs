@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 189] = [
+const BUILTIN_FILES: [(&str, &str); 205] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -914,6 +914,70 @@ const BUILTIN_FILES: [(&str, &str); 189] = [
     (
         "nl-crow-camion-remolque.toml",
         include_str!("../vehicles/nl-crow-camion-remolque.toml"),
+    ),
+    (
+        "id-pdgj-automovil.toml",
+        include_str!("../vehicles/id-pdgj-automovil.toml"),
+    ),
+    (
+        "id-pdgj-minibus-5.toml",
+        include_str!("../vehicles/id-pdgj-minibus-5.toml"),
+    ),
+    (
+        "id-pdgj-minibus-6.toml",
+        include_str!("../vehicles/id-pdgj-minibus-6.toml"),
+    ),
+    (
+        "id-pdgj-bomberos-2-ejes.toml",
+        include_str!("../vehicles/id-pdgj-bomberos-2-ejes.toml"),
+    ),
+    (
+        "id-pdgj-bus-urbano-7.toml",
+        include_str!("../vehicles/id-pdgj-bus-urbano-7.toml"),
+    ),
+    (
+        "id-pdgj-bus-7.toml",
+        include_str!("../vehicles/id-pdgj-bus-7.toml"),
+    ),
+    (
+        "id-pdgj-bus-8.toml",
+        include_str!("../vehicles/id-pdgj-bus-8.toml"),
+    ),
+    (
+        "id-pdgj-camion-9.toml",
+        include_str!("../vehicles/id-pdgj-camion-9.toml"),
+    ),
+    (
+        "id-pdgj-camion-8.toml",
+        include_str!("../vehicles/id-pdgj-camion-8.toml"),
+    ),
+    (
+        "id-pdgj-bomberos-3-ejes.toml",
+        include_str!("../vehicles/id-pdgj-bomberos-3-ejes.toml"),
+    ),
+    (
+        "id-pdgj-bus-urbano-12.toml",
+        include_str!("../vehicles/id-pdgj-bus-urbano-12.toml"),
+    ),
+    (
+        "id-pdgj-camion-3-ejes.toml",
+        include_str!("../vehicles/id-pdgj-camion-3-ejes.toml"),
+    ),
+    (
+        "id-pdgj-camion-12.toml",
+        include_str!("../vehicles/id-pdgj-camion-12.toml"),
+    ),
+    (
+        "id-pdgj-bus-12.toml",
+        include_str!("../vehicles/id-pdgj-bus-12.toml"),
+    ),
+    (
+        "id-pdgj-semirremolque-4-ejes.toml",
+        include_str!("../vehicles/id-pdgj-semirremolque-4-ejes.toml"),
+    ),
+    (
+        "id-pdgj-semirremolque-6-ejes.toml",
+        include_str!("../vehicles/id-pdgj-semirremolque-6-ejes.toml"),
     ),
 ];
 

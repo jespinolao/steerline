@@ -1,0 +1,72 @@
+# Tracto con semirremolque de 6 ejes 16,40 m (PDGJ): el «Truk Tempelan Hino 6
+# sumbu (T1.22+222)», tracto de tres ejes y semirremolque de tres, vehículo de
+# diseño de Indonesia, Pedoman Desain Geometrik Jalan (PDGJ, 2021), Tabel 5-9,
+# n.º 17. La guía de intersecciones de 2024 lo adopta para los caminos de
+# clase I («Truk 6 sumbu (T1.22+222)»).
+id = "id-pdgj-semirremolque-6-ejes"
+name = "Tracto con semirremolque de 6 ejes 16,40 m (PDGJ)"
+class = "Truk Tempelan Hino 6 sumbu (T1.22+222)"
+# asin(4.00 / 10.24) = 22.993°
+max_steer = 0.401310
+silueta = "semirremolque"
+
+[[units]]
+length = 6.800
+width = 2.500
+height = { metres = 4.2, basis = "reference", document = "República de Indonesia · Undang-Undang Nomor 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan", locator = "Pasal 19, ayat (2), huruf a, caminos de clase I: «ukuran paling tinggi 4.200 (empat ribu dua ratus) milimeter»", derived = "La guía imprime 3,20 m, que no es el alto del conjunto cargado: la guía dibuja la caja muy por encima de la cabina (Gambar 5-6, p. 65), y la de un tracto solo ya mide 3,115 m. Se toma el máximo legal, porque el vehículo común más alto de su clase lo alcanza: el folleto de los tractos Isuzu Giga GVR y GXZ (Isuzu Astra Motor Indonesia, junio de 2025, p. 2, dibujo «Container 40 ft») lo dibuja a 4,44 m, con el alto acotado de su cabina, 3,115 m, como escala. Se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.200
+rear_overhang = 1.600
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.130
+
+[units.steer_axle]
+position = 1.200
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.200
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 12.930
+width = 2.500
+height = { metres = 4.2, basis = "reference", document = "República de Indonesia · Undang-Undang Nomor 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan", locator = "Pasal 19, ayat (2), huruf a, caminos de clase I: «ukuran paling tinggi 4.200 (empat ribu dua ratus) milimeter»", derived = "La guía imprime 3,20 m, que no es el alto del conjunto cargado: la guía dibuja la caja muy por encima de la cabina (Gambar 5-6, p. 65), y la de un tracto solo ya mide 3,115 m. Se toma el máximo legal, porque el vehículo común más alto de su clase lo alcanza: el folleto de los tractos Isuzu Giga GVR y GXZ (Isuzu Astra Motor Indonesia, junio de 2025, p. 2, dibujo «Container 40 ft») lo dibuja a 4,44 m, con el alto acotado de su cabina, 3,115 m, como escala" }
+front_overhang = 1.600
+rear_overhang = 2.600
+corner_chamfer = 0.0
+towed_from_hitch = 8.730
+
+[units.rear_axle]
+position = 10.330
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 17, «Truk Tempelan Hino 6 sumbu (T1.22+222)»: «Panjang» 16,40, «Lebar» 2,50, «Jarak Antar Sumbu» «3,40-1,20-6,70-1,30-1,30», «Julur» «Depan» 1,20 y «Belakang» 1,40 m; Gambar 5-6, p. 65: 1.20, 3.87, 8.60 y 2.53 m, con 16.20 m de largo total, el semirremolque de 12.73 m, su frente 1.60 m delante del pivote y este 0.13 m delante del centro del par del tracto; la guía de intersecciones de 2024 (Pedoman No. 08/P/BM/2024), Tabel 3, p. 17, repite la fila con el nombre «Truk 6 sumbu (T1.22+222)»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla y la figura no dan lo mismo: 16,40 y 16,20 m de largo, y 8,73 y 8,60 m del pivote al centro de los tres ejes traseros. Se toman las cotas de la tabla, las mayores (lado seguro); de la figura salen el pivote, 0,13 m delante del centro del par del tracto, y el frente del semirremolque, 1,60 m delante del pivote. Cada grupo de ejes se trata con uno equivalente en su centro. Tracto: 3,40 + 1,20 / 2 = 4,00 m de batalla. Semirremolque: 0,13 + 1,20 / 2 + 6,70 + 1,30 = 8,73 m del pivote a su eje equivalente. Las cotas de la fila, redondeadas al decímetro, suman más que el largo impreso: 1,20 + 3,40 + 1,20 + 6,70 + 1,30 + 1,30 + 1,40 = 16,50 m. Mandan los 16,40 m, que repite la guía de intersecciones de 2024, y los 0,10 m que sobran salen de la cola: queda a 1,30 m del último eje, y no a los 1,40 impresos, es decir, a 16,40 − 1,20 − 4,00 + 0,13 − 8,73 = 2,60 m del eje equivalente, más que los 2,53 m de la figura. La huella del giro no cambia con eso: la cola solo asoma por fuera al entrar en él, 6 cm en el giro más cerrado, y con esos 0,10 m asomaría 7. En los giros de 90°, 135° y 180°, la rueda interior pasa 0,66, 0,27 y 0,20 m más adentro que el Rmin de la tabla (lado seguro). La cola del tracto, que la figura no acota, se lee en ella con el largo total como escala: 1,60 m detrás del centro de su par"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 17, «Truk Tempelan Hino 6 sumbu (T1.22+222)»: la tabla da el ancho, 2,50 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 17, «Truk Tempelan Hino 6 sumbu (T1.22+222)»: «RPK» 10,24, «RPM» 11,47, «Rmaks» 11,84 y «Rmin» 4,01 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»; Gambar 5-6, p. 65: «RPK adalah Radius Putaran Kendaraan Pada Poros Roda Depan» y los ángulos «Sudut Kemudi» de los giros de 45°, 90° y 180°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 4,00 m y R = 10,24 m: asen(4,00 / 10,24) = 22,993°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 11,88 m, frente a los 11,84 m del Rmaks, y la rueda trasera interior, a 3,81 m, frente a los 4,01 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 11,47 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 11,49 m al entrar en el giro a 11,40 m a tope: no es el de un giro a tope, y no se usa. Los ángulos que imprime la figura no son el tope de la dirección, sino los que alcanzan las ruedas al terminar los giros de 45°, 90° y 180°: 19,6°, 22,5° y 23,0°, los mismos del modelo. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 17, «Truk Tempelan Hino 6 sumbu (T1.22+222)»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

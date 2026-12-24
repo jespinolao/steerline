@@ -1,0 +1,15 @@
+# Bus urbano 7,30 m (PDGJ): ficha de forma del modelo 3D. Vehículo de diseño
+# de Indonesia (PDGJ, 2021): el bus mediano del transporte masivo, con la
+# forma del bus de línea de dos ejes de los Países Bajos y las puertas a la
+# izquierda, a las medidas de su archivo. Cambian los colores.
+base = "nl-crow-bus-2-ejes"
+vehicles = ["id-pdgj-bus-urbano-7"]
+style = "bus urbano de entrada baja"
+doors = 2
+flipped = true
+
+[colors]
+paint = [166, 194, 222]
+paint_note = "color de catálogo: azul claro, el del transporte masivo de Yakarta (vehículo de diseño, sin catálogo), en un tono suave, sin logos"
+livery = [166, 194, 222]
+glass = [96, 106, 118]

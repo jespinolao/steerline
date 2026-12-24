@@ -196,6 +196,7 @@ standard =
     .ca-bc-moti-2019 = BC MoTI 2019 (Canadá)
     .ke-rdm-2025 = RDM 1.3 (Kenia)
     .py-mopc-2019 = MOPC 2019 (Paraguay)
+    .id-pdgj-2021 = PDGJ 2021 (Indonesia)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -220,6 +221,7 @@ standard =
     .ca-bc-moti-2019-short = BC MoTI 2019
     .ke-rdm-2025-short = RDM 1.3
     .py-mopc-2019-short = MOPC 2019
+    .id-pdgj-2021-short = PDGJ 2021
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -290,6 +292,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .id-pdgj = Indonesia — PDGJ
     .car = Comercial — Automóvil / Sedán
     .suv = Comercial — SUV
     .pickup = Comercial — Pickup / Camioneta

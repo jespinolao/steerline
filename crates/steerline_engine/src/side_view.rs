@@ -408,6 +408,14 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("nl-crow-semirremolque", 1) => &[-1.31, 0.0, 1.31],
         ("nl-crow-tractor-agricola", 1) => &[-1.50, 0.0, 1.50],
         ("nl-crow-automovil-caballos" | "nl-crow-automovil-remolque", 1) => &[-0.36, 0.36],
+        // Vehículos de Indonesia (PDGJ, 2021, Tabel 5-9): los del carro de
+        // bomberos, a los 1,45 m que le faltan a su fila para su largo, y los
+        // demás, a la separación que imprime la tabla.
+        ("id-pdgj-bomberos-3-ejes", 0) => &[-0.725, 0.725],
+        ("id-pdgj-camion-3-ejes", 0) => &[-0.675, 0.675],
+        ("id-pdgj-semirremolque-4-ejes", 1) => &[-0.65, 0.65],
+        ("id-pdgj-semirremolque-6-ejes", 0) => &[-0.6, 0.6],
+        ("id-pdgj-semirremolque-6-ejes", 1) => &[-1.3, 0.0, 1.3],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1669,7 +1677,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 273);
+        assert_eq!(vehicles.len(), 289);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

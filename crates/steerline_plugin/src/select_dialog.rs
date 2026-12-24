@@ -36,6 +36,7 @@ pub enum Category {
     HkTpdm,
     KeRdm,
     NlCrow,
+    Indonesia,
     Car,
     Suv,
     Pickup,
@@ -56,7 +57,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 41] = [
+const CATEGORIES: [Category; 42] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -80,6 +81,7 @@ const CATEGORIES: [Category; 41] = [
     Category::HkTpdm,
     Category::KeRdm,
     Category::NlCrow,
+    Category::Indonesia,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -127,6 +129,7 @@ impl Category {
             Category::HkTpdm => tr!("category", "hk-tpdm"),
             Category::KeRdm => tr!("category", "ke-rdm"),
             Category::NlCrow => tr!("category", "nl-crow"),
+            Category::Indonesia => tr!("category", "id-pdgj"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -255,6 +258,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Construction
     } else if v.id.starts_with("ficha-") {
         Category::Commercial
+    } else if v.id.starts_with("id-pdgj-") {
+        Category::Indonesia
     } else {
         Category::Custom
     }
@@ -321,6 +326,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::HkTpdm => " (TPDM)",
         Category::KeRdm => " (RDM 1.3)",
         Category::NlCrow => " (CROW)",
+        Category::Indonesia => " (PDGJ)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1329,6 +1335,7 @@ mod tests {
             "ca-bc-mio",
             "hk-tpdm-mio",
             "ke-rdm-mio",
+            "id-pdgj-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

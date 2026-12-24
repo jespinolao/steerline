@@ -66,6 +66,7 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 | Taiwan | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |
 | Giappone | 道路構造令 (Kozorei) | 4 | Kozorei |
 | Corea | 도로구조규칙 (Gujo Gyuchik) | 4 | Gujo Gyuchik |
+| Indonesia | PDGJ | 16 | PDGJ 2021 |
 | Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Australia Occidentale) |
 | Nuova Zelanda | RTS 18 | 4 | — |
 | Kenya | RDM 1.3 | 9 | RDM 1.3 |

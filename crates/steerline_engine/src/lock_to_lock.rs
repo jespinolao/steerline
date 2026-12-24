@@ -175,7 +175,7 @@ const VEJREGLER: LockToLock = LockToLock {
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 187] = [
+const BY_ID: [(&str, LockToLock); 203] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -363,6 +363,22 @@ const BY_ID: [(&str, LockToLock); 187] = [
     ("nl-crow-tractor-agricola", STANDARD),
     ("nl-crow-bus-articulado", STANDARD),
     ("nl-crow-camion-remolque", STANDARD),
+    ("id-pdgj-automovil", STANDARD),
+    ("id-pdgj-minibus-5", STANDARD),
+    ("id-pdgj-minibus-6", STANDARD),
+    ("id-pdgj-bomberos-2-ejes", STANDARD),
+    ("id-pdgj-bus-urbano-7", STANDARD),
+    ("id-pdgj-bus-7", STANDARD),
+    ("id-pdgj-bus-8", STANDARD),
+    ("id-pdgj-camion-9", STANDARD),
+    ("id-pdgj-camion-8", STANDARD),
+    ("id-pdgj-bomberos-3-ejes", STANDARD),
+    ("id-pdgj-bus-urbano-12", STANDARD),
+    ("id-pdgj-camion-3-ejes", STANDARD),
+    ("id-pdgj-camion-12", STANDARD),
+    ("id-pdgj-bus-12", STANDARD),
+    ("id-pdgj-semirremolque-4-ejes", STANDARD),
+    ("id-pdgj-semirremolque-6-ejes", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

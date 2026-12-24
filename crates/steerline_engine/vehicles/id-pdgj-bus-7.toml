@@ -1,0 +1,55 @@
+# Bus 7,26 m (PDGJ): el «Bus Mitsubishi Kecil», bus pequeño, vehículo de
+# diseño de Indonesia, Pedoman Desain Geometrik Jalan (PDGJ, 2021), Tabel 5-9,
+# n.º 6. La tabla imprime 7,05 m de largo, menos de lo que suman sus cotas.
+id = "id-pdgj-bus-7"
+name = "Bus 7,26 m (PDGJ)"
+class = "Bus Mitsubishi Kecil"
+# asin(3.78 / 5.88) = 40.005°
+max_steer = 0.698222
+silueta = "bus"
+
+[[units]]
+length = 7.260
+width = 2.100
+height = { metres = 3.3, basis = "design", document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021", locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 6, «Bus Mitsubishi Kecil», columna «Tinggi»: 3,30 m" }
+front_overhang = 1.480
+rear_overhang = 2.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.480
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.260
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 6, «Bus Mitsubishi Kecil»: «Panjang» 7,05, «Lebar» 2,10, «Jarak Antar Sumbu» 3,78, «Julur» «Depan» 1,48 y «Belakang» 2,00 m; el artículo que la tabla cita como fuente (Lawalata y Rahman, Jurnal Jalan-Jembatan, vol. 37, n.º 1, 2020), Tabel 9, p. 56, n.º 6: 7,045 m de largo, con los mismos 1,480, 3,780 y 2,000 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La fila no cierra: sus cotas suman más que el largo impreso, 1,48 + 3,78 + 2,00 = 7,26 m frente a 7,05 m, y lo mismo pasa en el artículo de donde sale la tabla. Se toman las tres cotas y su suma, la mayor (lado seguro)"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 6, «Bus Mitsubishi Kecil»: la tabla da el ancho, 2,10 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,10 − 0,30 = 1,800 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 6, «Bus Mitsubishi Kecil»: «RPK» 5,88, «RPM» 6,86, «Rmaks» 7,52 y «Rmin» 3,50 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 3,78 m y R = 5,88 m: asen(3,78 / 5,88) = 40,005°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 7,64 m, frente a los 7,52 m del Rmaks, y la rueda trasera interior, a 3,50 m, frente a los 3,50 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 6,86 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 6,93 m al entrar en el giro a 6,72 m a tope: no es el de un giro a tope, y no se usa"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 6, «Bus Mitsubishi Kecil»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

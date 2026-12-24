@@ -1,0 +1,13 @@
+# Minibús 5,38 m (PDGJ): ficha de forma del modelo 3D. Vehículo de diseño de
+# Indonesia (PDGJ, 2021): el furgón de pasajeros de techo alto, con la forma
+# del minibús Mitsubishi Fuso Rosa de la biblioteca, que lleva la puerta a
+# la izquierda, a las medidas de su archivo. Cambian los colores.
+base = "ficha-bus-fuso-rosa-swb-22"
+vehicles = ["id-pdgj-minibus-5"]
+style = "minibús"
+doors = 2
+
+[colors]
+paint = [236, 236, 232]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en azul suave, sin logos"
+livery = [160, 184, 210]

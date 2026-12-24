@@ -1,0 +1,56 @@
+# Bus urbano 11,95 m (PDGJ): el «Bus angkutan massal ukuran besar», bus grande
+# de transporte masivo, vehículo de diseño de Indonesia, Pedoman Desain
+# Geometrik Jalan (PDGJ, 2021), Tabel 5-9, n.º 11. La guía de intersecciones
+# de 2024 también lo adopta.
+id = "id-pdgj-bus-urbano-12"
+name = "Bus urbano 11,95 m (PDGJ)"
+class = "Bus angkutan massal ukuran besar"
+# asin(6.00 / 9.33) = 40.022°
+max_steer = 0.698522
+silueta = "bus"
+
+[[units]]
+length = 11.950
+width = 2.500
+height = { metres = 3.5, basis = "design", document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021", locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 11, «Bus angkutan massal ukuran besar», columna «Tinggi»: 3,50 m" }
+front_overhang = 2.460
+rear_overhang = 3.490
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.460
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.460
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 11, «Bus angkutan massal ukuran besar»: «Panjang» 11,95, «Lebar» 2,50, «Jarak Antar Sumbu» 6,00, «Julur» «Depan» 2,46 y «Belakang» 3,48 m; la guía de intersecciones de 2024 (Pedoman No. 08/P/BM/2024), Tabel 3, p. 17, repite la fila con el nombre «Bus angkutan massal ukuran besar»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Voladizo trasero: 11,95 − 2,46 − 6,00 = 3,49 m; la tabla imprime 3,48 m, por el redondeo, y se cierra el largo impreso"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 11, «Bus angkutan massal ukuran besar»: la tabla da el ancho, 2,50 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 11, «Bus angkutan massal ukuran besar»: «RPK» 9,33, «RPM» 10,53, «Rmaks» 11,65 y «Rmin» 5,99 m en el giro de 180°; p. 59: «radius putar senter as depan kendaraan, RPK», y nota de la tabla: «Radius putar pusat sumbu depan kendaraan»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía mide el RPK en el centro del eje delantero: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R), con L = 6,00 m y R = 9,33 m: asen(6,00 / 9,33) = 40,022°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, con ese centro en el RPK desde el inicio, la esquina delantera exterior de la carrocería pasa a 11,91 m, frente a los 11,65 m del Rmaks, y la rueda trasera interior, a 5,97 m, frente a los 5,99 m del Rmin (prueba crates/steerline_engine/tests/pdgj.rs). El RPM, 10,53 m, es el de la traza de la rueda delantera exterior, que en el modelo baja de 10,58 m al entrar en el giro a 10,32 m a tope: no es el de un giro a tope, y no se usa"
+
+[[sources]]
+document = "Direktorat Jenderal Bina Marga (Indonesia) · Pedoman Desain Geometrik Jalan (PDGJ), Pedoman No. 13/P/BM/2021"
+locator = "Tabel 5-9 «Dimensi dan Radius putar kendaraan desain sesuai Kelas Penggunaan Jalan», p. 61, fila 11, «Bus angkutan massal ukuran besar»; Gambar 5-3 a 5-6, pp. 62 a 65: dibujan las plantas de sus vehículos como rectángulos, con las ruedas junto a los costados"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las figuras"

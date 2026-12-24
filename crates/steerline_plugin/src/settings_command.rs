@@ -496,7 +496,8 @@ mod tests {
                 "Vejregler 2023 (Dinamarca)",
                 "BC MoTI 2019 (Canadá)",
                 "RDM 1.3 (Kenia)",
-                "MOPC 2019 (Paraguay)"
+                "MOPC 2019 (Paraguay)",
+                "PDGJ 2021 (Indonesia)"
             ]
         );
         assert_eq!(index, 0);

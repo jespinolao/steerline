@@ -1,0 +1,13 @@
+# Automóvil 4,19 m (PDGJ): ficha de forma del modelo 3D. Vehículo de diseño
+# de Indonesia (PDGJ, 2021): el monovolumen compacto de siete plazas más
+# común allá, con la forma del Toyota Highlander de la biblioteca, de techo
+# largo y tres ventanas por lado, a las medidas de su archivo. Cambia el
+# color.
+base = "ficha-suv-toyota-highlander-2021"
+vehicles = ["id-pdgj-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [206, 212, 216]
+paint_note = "color de catálogo: plateado claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

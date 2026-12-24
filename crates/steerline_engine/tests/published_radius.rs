@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 243] = [
+const PUBLISHED: [(&str, f64, &str); 259] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -949,6 +949,24 @@ const PUBLISHED: [(&str, f64, &str); 243] = [
         13.7,
         "«Minimum turning radius (m)», 13,7",
     ),
+    // Indonesia's PDGJ (2021), Tabel 5-9: the RPK, the radius of the centre
+    // of the front axle.
+    ("id-pdgj-automovil", 4.72, "«RPK» 4,72"),
+    ("id-pdgj-minibus-5", 5.61, "«RPK» 5,61"),
+    ("id-pdgj-minibus-6", 6.72, "«RPK» 6,72"),
+    ("id-pdgj-bomberos-2-ejes", 6.66, "«RPK» 6,66"),
+    ("id-pdgj-bus-urbano-7", 5.81, "«RPK» 5,81"),
+    ("id-pdgj-bus-7", 5.88, "«RPK» 5,88"),
+    ("id-pdgj-bus-8", 5.99, "«RPK» 5,99"),
+    ("id-pdgj-camion-9", 7.9, "«RPK» 7,90"),
+    ("id-pdgj-camion-8", 6.69, "«RPK» 6,69"),
+    ("id-pdgj-bomberos-3-ejes", 8.17, "«RPK» 8,17"),
+    ("id-pdgj-bus-urbano-12", 9.33, "«RPK» 9,33"),
+    ("id-pdgj-camion-3-ejes", 10.06, "«RPK» 10,06"),
+    ("id-pdgj-camion-12", 10.27, "«RPK» 10,27"),
+    ("id-pdgj-bus-12", 9.03, "«RPK» 9,03"),
+    ("id-pdgj-semirremolque-4-ejes", 9.81, "«RPK» 9,81"),
+    ("id-pdgj-semirremolque-6-ejes", 10.24, "«RPK» 10,24"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1831,7 +1849,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 20] = [
+const AT_STEER_AXLE_CENTRE: [&str; 36] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -1861,6 +1879,24 @@ const AT_STEER_AXLE_CENTRE: [&str; 20] = [
     "ca-bc-doble-rmd31",
     "ca-bc-doble-rmd32",
     "ca-bc-doble-tpd41",
+    // Indonesia's design vehicles: the RPK of the PDGJ's Tabel 5-9 is that
+    // «senter as depan kendaraan», of the centre of the front axle.
+    "id-pdgj-automovil",
+    "id-pdgj-minibus-5",
+    "id-pdgj-minibus-6",
+    "id-pdgj-bomberos-2-ejes",
+    "id-pdgj-bus-urbano-7",
+    "id-pdgj-bus-7",
+    "id-pdgj-bus-8",
+    "id-pdgj-camion-9",
+    "id-pdgj-camion-8",
+    "id-pdgj-bomberos-3-ejes",
+    "id-pdgj-bus-urbano-12",
+    "id-pdgj-camion-3-ejes",
+    "id-pdgj-camion-12",
+    "id-pdgj-bus-12",
+    "id-pdgj-semirremolque-4-ejes",
+    "id-pdgj-semirremolque-6-ejes",
 ];
 
 /// A figure traced by the body alone, or checked in a test of its own, is
