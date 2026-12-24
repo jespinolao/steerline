@@ -675,6 +675,8 @@ pub(super) struct Hull {
     pub offset: f64,
     /// Costuras verticales en los costados (x, m): los paneles de una caja.
     pub seams: Vec<f64>,
+    /// Las esquinas ceden en los niveles donde no caben (`squeezed`).
+    pub yields: bool,
 }
 
 impl Hull {
@@ -701,6 +703,7 @@ impl Hull {
             corner_step: 15f64.to_radians(),
             offset: 0.0,
             seams: Vec::new(),
+            yields: false,
         }
     }
 
@@ -745,6 +748,9 @@ impl Hull {
         let s = Self::profile(&self.width, z, 1.0).clamp(0.0, 1.0);
         let [rf, rs, rr] = self.round;
         let (i_f, i_s, i_r) = (self.inset(rf, z), self.inset(rs, z), self.inset(rr, z));
+        if let Some([x, y]) = self.squeezed(a, [df, dr, s], [i_f, i_s, i_r]) {
+            return [x, y, z];
+        }
         let p = match zone_of(a) {
             Zone::Front => [h.x0 + df + i_f, a * h.y0 * s],
             Zone::FrontCorner => match &h.front {
@@ -776,6 +782,41 @@ impl Hull {
             Zone::Rear => [h.x1 - dr - i_r, (5.0 - a).max(0.0) * h.y1 * s],
         };
         [p[0], p[1].max(0.0), z]
+    }
+
+    /// Punto de un nivel que se cruzaría consigo mismo: sus caras dejan menos
+    /// largo que sus esquinas (la punta de un deflector), o el borde del techo
+    /// se redondea en un extremo sin esquina. Cada una pide su radio o, si es
+    /// mayor, ese redondeo, y las dos se acortan en x por igual hasta caber.
+    /// `None` si caben o si el casco no cede: el nivel queda como estaba.
+    fn squeezed(&self, a: f64, [df, dr, s]: [f64; 3], [i_f, i_s, i_r]: [f64; 3]) -> Option<P2> {
+        let h = &self.half;
+        let (front, rear) = (h.x0 + df, h.x1 - dr);
+        let (rf, rr) = (h.xs0 - h.x0, h.x1 - h.xs1);
+        let bare = |r: f64, i: f64| r < 1e-6 && i.min(i_s) > 1e-9;
+        let fits = rf + rr <= rear - front + 1e-9 && !bare(rf, i_f) && !bare(rr, i_r);
+        if !self.yields || fits {
+            return None;
+        }
+        let (rf, rr) = (rf.max(i_f), rr.max(i_r));
+        let k = ((rear - front) / (rf + rr)).clamp(0.0, 1.0);
+        let (x0, x1) = (front + i_f * k, rear - i_r * k);
+        // Donde se tocan, un mismo punto: la malla queda unida.
+        let xs0 = front + rf * k;
+        let xs1 = if k < 1.0 { xs0 } else { rear - rr };
+        let w = h.w * s - i_s;
+        let (y0, y1) = ((h.y0 * s).min(w), (h.y1 * s).min(w));
+        let corner = |x: f64, y: f64, side: f64, t: f64| {
+            let (sin, cos) = (t * FRAC_PI_2).sin_cos();
+            [side + (x - side) * cos, w - (w - y) * (1.0 - sin)]
+        };
+        Some(match zone_of(a) {
+            Zone::Front => [x0, a * y0],
+            Zone::FrontCorner => corner(x0, y0, xs0, a - 1.0),
+            Zone::Side => [xs0 + (xs1 - xs0) * (a - 2.0), w],
+            Zone::RearCorner => corner(x1, y1, xs1, 4.0 - a),
+            Zone::Rear => [x1, (5.0 - a).max(0.0) * y1],
+        })
     }
 
     /// Punto de una esquina de polilínea: corrida `shift` en x, con el
@@ -3415,5 +3456,84 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// El medio contorno de un nivel, de la cara delantera a la trasera, se
+    /// cruza consigo mismo a más de una micra o va al revés.
+    fn crosses(line: &[P2]) -> bool {
+        // `c` y `d` quedan a uno y otro lado de la recta `a`–`b`.
+        let parted = |a: P2, b: P2, c: P2, d: P2| {
+            let l = (b[0] - a[0]).hypot(b[1] - a[1]).max(1e-12);
+            let (u, v) = (cross_2d(a, b, c) / l, cross_2d(a, b, d) / l);
+            u * v < 0.0 && u.abs().min(v.abs()) > 1e-6
+        };
+        let n = line.len() - 1;
+        line[n][0] < line[0][0] - 1e-6
+            || (0..n).any(|i| {
+                let (a, b) = (line[i], line[i + 1]);
+                (i + 2..n).any(|j| {
+                    let (c, d) = (line[j], line[j + 1]);
+                    parted(a, b, c, d) && parted(c, d, a, b)
+                })
+            })
+    }
+
+    /// Se pliega 3 mm en su cumbre, y no por falta de largo: el borde de su
+    /// techo es más redondo que su esquina.
+    const FOLDED: (&str, &str) = ("dg2018-t2s1", "deflector y techo de la litera");
+
+    /// Ningún nivel de una pieza con rectángulo propio y remate detrás (una
+    /// esquina o un borde redondeado) se cruza consigo mismo: la punta de un
+    /// deflector de techo no deja picos ni muescas. No entran las que siguen
+    /// el contorno de la planta ni las cortadas detrás (capós, parachoques),
+    /// que meten su esquina en la pieza que sigue; un deflector, siempre.
+    #[test]
+    fn finished_shells_never_cross_themselves() {
+        let mut crossed = Vec::new();
+        for v in heavy() {
+            let spec = super::super::spec::for_vehicle(v.catalogue_id()).unwrap();
+            let shells = &spec.heavy.as_ref().unwrap().shells;
+            let shells: Vec<_> = (0..v.units.len())
+                .flat_map(|unit| shells.iter().filter(move |s| s.unit == unit))
+                .collect();
+            // Los cascos de la ficha, en su orden: solo las cajas redondeadas
+            // de las piezas redondean su base.
+            let hulls: Vec<Hull> = hulls_of(|| {
+                VehicleModel::new(&v).unwrap();
+            })
+            .into_iter()
+            .filter(|h| h.round_bottom == 0.0)
+            .collect();
+            assert_eq!(hulls.len(), shells.len(), "{}", v.id);
+            for (hull, s) in hulls.iter().zip(shells) {
+                let cut = s.corners[1] == 0.0 && s.round[2] == 0.0;
+                if (s.outline.is_some() || cut) && !s.name.contains("deflector")
+                    || (v.id.as_str(), s.name.as_str()) == FOLDED
+                {
+                    continue;
+                }
+                let columns = hull.columns();
+                let levels = hull.levels();
+                let bad = levels
+                    .iter()
+                    .filter(|&&z| {
+                        let at = |&a: &f64| -> P2 {
+                            let p = hull.at(a, z);
+                            [p[0], p[1]]
+                        };
+                        crosses(&columns.iter().map(at).collect::<Vec<P2>>())
+                    })
+                    .count();
+                if bad > 0 {
+                    crossed.push(format!(
+                        "{}, «{}»: {bad} de {} niveles",
+                        v.id,
+                        s.name,
+                        levels.len()
+                    ));
+                }
+            }
+        }
+        assert!(crossed.is_empty(), "se cruzan:\n{}", crossed.join("\n"));
     }
 }

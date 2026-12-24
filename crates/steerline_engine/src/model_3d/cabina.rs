@@ -108,6 +108,9 @@ fn hull(c: &Ctx, s: &Shell, palette: &Palette) -> Option<Hull> {
     hull.rear = s.rear.iter().map(|q| [q[0] * h, q[1]]).collect();
     hull.width = s.width.iter().map(|q| [q[0] * h, q[1]]).collect();
     hull.round = s.round;
+    // Un rectángulo propio rematado detrás (esquina o borde redondeado) muestra
+    // su punta, como un deflector; un capó mete su esquina en la cabina.
+    hull.yields = s.outline.is_none() && (s.corners[1] > 0.0 || s.round[2] > 0.0);
     hull.crown = s.crown;
     hull.open = s.open;
     hull.floor = s.floor;
