@@ -60,6 +60,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Dänemark | Vejregler | 13 | Vejregler 2023 |
 | Schweden | VGU | 18 | VGU 2024 |
 | Norwegen | N100 | 6 | N-V120 |
+| Island | Veghönnunarreglur | 9 | — |
 | Finnland | Väylävirasto | 6 | LO 30/2013 |
 | Lettland | LVC | 11 | — |
 | Polen | WR-D-31-1 | 9 | WR-D-24-2 |

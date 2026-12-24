@@ -1891,6 +1891,75 @@ La misma prueba lleva el tracto con semirremolque por la trayectoria del Obrázo
 - **El tracto con semirremolque del estudio** (Príloha 8, p. 68): no da su pivote ni rotula un radio, y la norma vigente ya da el de su clase.
 - **Las cinco plantillas del TP 007** (2004, anexo 1, pp. 36 a 40): sin ancho ni alto, y con dibujos que no miden lo que dicen sus cotas.
 
+## Vehículos de diseño de Islandia (Veghönnunarreglur)
+
+Recopilado el 2026-12-24. Fuente: Vegagerðin, la administración de caminos y costas de Islandia, *Veghönnunarreglur* (reglas de diseño de carreteras), parte 01 «Grunnatriði», edición del 1 de agosto de 2010, la que publica hoy:
+- apartado 1.5.1 «Almennt», p. 1-8: sus nueve vehículos, siete con las medidas del reglamento de tamaño y peso de los vehículos (n.º 155/2007) y dos que ella agrega, el automóvil y el camión pequeño, y el anillo de giro de 12,50 y 5,30 m;
+- apartado 1.5.2 «Hæð og breidd ökutækja», p. 1-8: el ancho y el alto máximos;
+- apartados 1.5.3 a 1.5.11, pp. 1-9 a 1-17, uno por vehículo: la vista lateral acotada, el ancho y una lámina de giro a escala, de hasta 200 gon (180°), con dos radios impresos, el exterior y el interior.
+
+Y la guía de configuración de esos nueve vehículos, *Leiðbeiningar við uppsetningu á hönnunarökutækjum…* (archivo de mayo de 2009, sin fecha impresa), de la misma administración, una página por vehículo. Repite las cotas y da lo que las reglas no dan: la trocha, el diámetro de los neumáticos, el ángulo de las ruedas a tope, la articulación máxima y el tiempo de tope a tope.
+
+Se agregan los nueve, con «(Veghönnunarreglur)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `is-vhr-automovil` | Fólksbifreið, FB | 1,80 | 4,80 | 2,01 | 0,90 | 2,80 | — | 1,10 | 5,97 | 36,491° |
+| `is-vhr-camion-pequeno` | Lítil vöru- og flutningabifreið, LVB | 2,60 | 8,00 | 4,20 | 1,40 | 4,50 | — | 2,10 | 9,98 | 30,522° |
+| `is-vhr-camion` | Vöru- og flutningabifreið, VB | 2,60 | 12,00 | 4,50 | 1,50 | 6,60 | — | 3,90 | 12,48 | 35,313° |
+| `is-vhr-bus-3-ejes` | Hópbifreið, HB | 2,55 | 15,00 | 3,80 | 2,50 | 7,70 | — | 4,80 | 12,50 | 41,850° |
+| `is-vhr-bus-articulado` | Liðvagn, LV | 2,55 | 18,00 | 3,65 | 2,80 | 5,10 + 5,00 | +2,20 | 2,90 | 12,50 | 26,650° |
+| `is-vhr-semirremolque-16` | Ökutæki með festivagni, ÖF | 2,60 | 16,50 | 4,50 | 1,60 | 3,20 + 8,80 | −0,45 | 3,35 | 12,45 | 16,567° |
+| `is-vhr-semirremolque-18` | Ökutæki með festivagni, undantekning, ÖFU | 2,60 | 18,75 | 4,50 | 1,60 | 5,45 + 9,20 | −0,45 | 2,95 | 12,48 | 28,706° |
+| `is-vhr-camion-remolque-22` | Ökutæki með tengivagni, ÖT | 2,60 | 22,00 | 4,50 / 1,25 | 1,60 | 6,20 + 3,60 + 6,20 | +2,20 y 0 | 2,20 | 12,50 | 32,913° |
+| `is-vhr-camion-remolque-25` | Ökutæki með tengivagni, undantekning, ÖTU | 2,60 | 25,25 | 4,50 / 1,25 | 1,60 | 6,30 + 2,95 + 8,35 | +3,75 y 0 | 2,30 | 12,49 | 33,524° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, donde lo dibuja la lámina.** Su flecha termina en la traza de la rueda delantera exterior, la de la cara exterior del neumático. La curva que va más afuera es la de la esquina de la carrocería. En el automóvil la lámina dibuja una sola curva exterior, la de la carrocería, y la flecha termina en ella (`BODY_ONLY`).
+- **Dos ángulos, y rige el menor.** El tope de la guía es siempre mayor que el ángulo del radio impreso: de 0,25° más en el bus articulado a 11,3° más en el tracto de 18,75 m (`DESIGN_ANGLE`). Se toma el del radio, también en los articulados.
+- **Seis láminas se trazaron con el tope de la guía:** las de los dos camiones, la del autocar, las de los dos camiones con remolque y la del bus articulado. Con él, el modelo repite las dos curvas de las cinco primeras a 7 cm o menos; la del bus articulado dibuja otro bus (abajo). Acotan el radio exterior al comienzo del giro, antes de que las ruedas lleguen al tope, y por eso el borde interior de esas cinco pasa más adentro que el del modelo. Las otras tres láminas se trazaron con un ángulo menor que el de la guía.
+- **Donde la planta de una lámina no sigue las cotas, rigen las cotas,** que la guía repite:
+  - la del bus articulado dibuja el tercer eje a 14,00 m del frente, y no a 15,10: es otro bus, y con él y el tope de la guía el modelo repite la lámina a 3 cm o menos;
+  - la del tracto de 16,50 m dibuja tres ejes en el semirremolque, a 8,70 m del pivote, y no dos, a 8,80;
+  - las del autocar y del bus articulado los dibujan de 2,60 m de ancho, y no de 2,55.
+- **El camión con remolque de 22,00 m:** su vista lateral rotula «10,00 m.» la caja del remolque, y así le faltan 0,60 m a su largo. Las demás cotas, la guía y la lámina dan 10,60 m.
+- **Ejes en grupo:** el equivalente, en su centro, donde lo acota la norma, también en el autocar de tres ejes. Se dibujan a 1,35 m uno de otro, el mínimo que la norma imprime («≥1,35 m.») y el valor de la guía.
+- **La cola de los tractos,** que la norma no acota: 1,56 m detrás del centro de su tándem, leídos en la vista lateral con esos 1,35 m como escala. La planta la dibuja más corta, y se toma el mayor.
+- **El remolque de un camión** se modela con dos unidades, como gira: su eje delantero con la lanza, que termina en el borde de su neumático, y la caja sobre él.
+- **Trocha y neumáticos:** la trocha de la guía se lee entre las caras exteriores de los neumáticos, que quedan 2,5 cm por dentro de cada costado, como los dibujan las láminas, salvo la del automóvil, que los pone al ras. El ancho del neumático no está acotado: se suponen 0,30 m, sin mover su cara exterior. Los de la primera unidad se dibujan con el diámetro de la guía, de 0,66 a 1,118 m.
+- **Alturas.** La norma da una sola, la mayor de un vehículo, 4,50 m, y la acota en un camión con caja: la toman el camión de 12,00 m y los conjuntos, aunque el máximo legal es de 4,20 m. Las vistas laterales no guardan una sola escala, y no sirven para leer el alto. Las demás salen de otros documentos, y la del camión pequeño queda en ese máximo legal (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación máxima:** los 70° de la guía. En los camiones con remolque da uno solo, y se aplica a sus dos uniones.
+- **Tiempo de tope a tope:** los 6 s de la guía (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
+- **Esquinas:** vivas (chaflán 0), como las dibujan las láminas.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, o la esquina delantera en el automóvil, con hasta 1 mm por fuera. Y comprueba que ninguno pasa del ángulo de la guía.
+- `crates/steerline_engine/tests/veghonnunarreglur.rs` comprueba el nombre, la clase, que es el título de su apartado, el largo, los anchos, las alturas, los ejes de la vista lateral, los enganches, la articulación máxima y el diámetro de las ruedas. Y compara el giro de 180° con el de cada lámina:
+
+| Id | Interior impreso | Interior del modelo | Diferencia | Barrido de la lámina | Barrido del modelo |
+|---|---|---|---|---|---|
+| `is-vhr-automovil` | 2,96 | 2,90 | −0,06 | 3,06 | 3,06 |
+| `is-vhr-camion-pequeno` | 6,23 | 6,34 | +0,11 | 4,39 | 4,36 |
+| `is-vhr-camion` | 7,89 | 8,05 | +0,16 | 5,33 | 5,30 |
+| `is-vhr-bus-3-ejes` | 7,14 | 7,44 | +0,30 | 6,84 | 6,74 |
+| `is-vhr-bus-articulado` | 8,16 | 7,82 | −0,34 | 5,66 | 6,08 |
+| `is-vhr-semirremolque-16` | 5,55 | 5,51 | −0,04 | 7,39 | 7,47 |
+| `is-vhr-semirremolque-18` | 4,05 | 4,20 | +0,15 | 9,14 | 9,08 |
+| `is-vhr-camion-remolque-22` | 5,57 | 5,76 | +0,19 | 7,69 | 7,62 |
+| `is-vhr-camion-remolque-25` | 4,41 | 4,65 | +0,24 | 8,85 | 8,74 |
+
+En metros. El radio interior está impreso. El barrido, del borde interior a la curva de la esquina delantera exterior, se midió en el dibujo vectorial de la lámina, con 5 cm de precisión.
+
+- **Seis pasan por fuera del radio interior impreso,** hasta 0,30 m, porque giran con el ángulo de su radio impreso, menor que el de su lámina. Barren hasta 0,11 m menos que ella. La prueba deja cada diferencia a la vista (`INNER_PATH_OUTSIDE`) y admite hasta 0,12 m menos de barrido (`NARROWER`).
+- **El bus articulado barre 0,42 m más** que su lámina, que dibuja otro bus (`ARTICULATED_BUS_INSIDE`). Su cola, en cambio, sale 0,17 m al entrar al giro, y no los 0,37 m de la lámina, porque su voladizo es de 2,90 m y no de 4,00.
+- **La cola de los demás** sale lo que en su lámina, a 4 cm o menos.
+- **La esquina delantera exterior** de cada modelo pasa por la curva de su lámina o por fuera de ella, salvo la del automóvil. Esa pasa a 5,97 m, el radio impreso, y la de su lámina sigue abriéndose después de la flecha, hasta unos 6,02 m, 5 cm más afuera (`CAR_CORNER_INSIDE`). El automóvil barre el mismo ancho, porque su borde interior pasa 6 cm más adentro.
+- **El anillo de la norma.** Dice que todos, menos las dos excepciones, el tracto de 18,75 m y el camión con remolque de 25,25 m, giran entre 12,50 y 5,30 m de radio (p. 1-8). Se cumple con el radio exterior medido en la rueda, como en las láminas: la esquina de la carrocería de los grandes pasa a 13 o 14 m.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

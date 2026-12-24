@@ -102,6 +102,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("sk-ssc-camion-2-ejes", 0) => return commercial::truck_with_cab(sketch, 2.18),
         ("sk-ssc-camion-3-ejes", 0) => return commercial::truck_with_cab(sketch, 2.12),
         ("sk-ssc-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.12),
+        ("is-vhr-camion-pequeno", 0) => return commercial::truck_with_cab(sketch, 2.22),
+        ("is-vhr-camion", 0) => return commercial::truck_with_cab(sketch, 2.32),
+        ("is-vhr-camion-remolque-22", 0) => return commercial::truck_with_cab(sketch, 2.42),
+        ("is-vhr-camion-remolque-25", 0) => return commercial::truck_with_cab(sketch, 2.42),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -150,6 +154,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("za-redbook-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         ("cz-metodika-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.39),
         ("sk-ssc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.4),
+        ("is-vhr-semirremolque-16", 0) => return commercial::cabover_tractor(sketch, 2.27),
+        ("is-vhr-semirremolque-18", 0) => return commercial::cabover_tractor(sketch, 2.8),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -538,6 +544,13 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // el de los ejes traseros.
         "sk-ssc-bus" => tyre(285., 70., 19.5),
         "sk-ssc-bus-articulado" => tyre(275., 70., 22.5),
+        // Los de Islandia, del diámetro que da su guía de configuración
+        // («Tire Size»).
+        "is-vhr-automovil" => 0.686,
+        "is-vhr-camion-pequeno" => 0.660,
+        "is-vhr-camion" | "is-vhr-bus-3-ejes" | "is-vhr-bus-articulado" | "is-vhr-semirremolque-16" => 1.016,
+        "is-vhr-semirremolque-18" => 1.118,
+        "is-vhr-camion-remolque-22" | "is-vhr-camion-remolque-25" => 1.076,
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

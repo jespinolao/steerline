@@ -43,6 +43,7 @@ pub enum Category {
     SouthAfrica,
     Czechia,
     Slovakia,
+    Iceland,
     Car,
     Suv,
     Pickup,
@@ -63,7 +64,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 48] = [
+const CATEGORIES: [Category; 49] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -94,6 +95,7 @@ const CATEGORIES: [Category; 48] = [
     Category::SouthAfrica,
     Category::Czechia,
     Category::Slovakia,
+    Category::Iceland,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -148,6 +150,7 @@ impl Category {
             Category::SouthAfrica => tr!("category", "za-redbook"),
             Category::Czechia => tr!("category", "cz-metodika"),
             Category::Slovakia => tr!("category", "sk-ssc"),
+            Category::Iceland => tr!("category", "is-vhr"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -290,6 +293,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Czechia
     } else if v.id.starts_with("sk-ssc-") {
         Category::Slovakia
+    } else if v.id.starts_with("is-vhr-") {
+        Category::Iceland
     } else {
         Category::Custom
     }
@@ -363,6 +368,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::SouthAfrica => " (Red Book 2000)",
         Category::Czechia => " (Metodika 2015)",
         Category::Slovakia => " (SSC)",
+        Category::Iceland => " (Veghönnunarreglur)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1169,7 +1175,7 @@ mod tests {
                 label("pl-wrd31-tractor-agricola"),
                 "Farm tractor with two trailers 22.00 m"
             );
-            assert_eq!(label("no-n100-camion-pequeno"), "Small truck 8.00 m");
+            assert_eq!(label("no-n100-camion-pequeno"), "Small truck 8.00 m (N100)");
             assert_eq!(
                 label("tw-motc-doble-semirremolque-wb18"),
                 "Double semitrailer WB18 20.00 m"
@@ -1381,6 +1387,7 @@ mod tests {
             "za-redbook-mio",
             "cz-metodika-mio",
             "sk-ssc-mio",
+            "is-vhr-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

@@ -1,0 +1,94 @@
+# Bus articulado 18,00 m (Veghönnunarreglur): el «Liðvagn (LV)», bus de dos
+# cuerpos y tres ejes, vehículo de diseño de los caminos de Islandia,
+# Vegagerdin, Veghönnunarreglur, parte 01 (2010), p. 1-13. Su radio de giro,
+# 12,50 m, lo recorre la rueda delantera exterior.
+id = "is-vhr-bus-articulado"
+name = "Bus articulado 18,00 m (Veghönnunarreglur)"
+class = "Liðvagn, LV"
+# atan(5.10 / (sqrt(12.50² - 5.10²) - 1.250)) = 26.650°
+max_steer = 0.465131
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.290
+width = 2.550
+height = { metres = 3.65, basis = "reference", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "La norma no da el alto de este vehículo: solo da uno para todos, el mayor, 4,50 m («Mesta hæð ökutækis er 4,50 m», p. 1-8). Sin la hoja de un bus articulado que circule en Islandia, se toma el que da un documento de diseño de la región. La política de uso de las propias reglas islandesas (Vegagerdin, adición de enero de 2011) manda acudir, en lo que ellas no tratan, a las noruegas, las alemanas y, después, las suecas y las danesas. Las noruegas no tienen un bus articulado de diseño, y las alemanas no se consultaron; las suecas (VGU, 2024:148) imprimen 3,2 m para el suyo, de las mismas cotas, y las danesas dan de 3,00 a 3,65 m a sus buses, según lleven o no banderas: se toma el mayor (lado seguro). La vista lateral de la norma, un dibujo que no guarda una sola escala, da unos 3,0 m si se mide con su largo total, menos que esto" }
+front_overhang = 2.800
+rear_overhang = 1.390
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.200
+
+[units.steer_axle]
+position = 2.800
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.900
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 7.090
+width = 2.550
+height = { metres = 3.65, basis = "reference", document = "Vejdirektoratet (Dinamarca) · Vejregler: Grundlag for udformning af trafikarealer (septiembre de 2023, corregido en diciembre de 2025)", locator = "apartado 6.1.4 «Køretøjshøjde», p. 45: «Bussers højde er normalt: Med lukket taglem: 3,00-3,30 m. Med åben taglem: 3,10-3,40 m. Med flag: 3,35-3,65 m»", derived = "La norma no da el alto de este vehículo: solo da uno para todos, el mayor, 4,50 m («Mesta hæð ökutækis er 4,50 m», p. 1-8). Sin la hoja de un bus articulado que circule en Islandia, se toma el que da un documento de diseño de la región. La política de uso de las propias reglas islandesas (Vegagerdin, adición de enero de 2011) manda acudir, en lo que ellas no tratan, a las noruegas, las alemanas y, después, las suecas y las danesas. Las noruegas no tienen un bus articulado de diseño, y las alemanas no se consultaron; las suecas (VGU, 2024:148) imprimen 3,2 m para el suyo, de las mismas cotas, y las danesas dan de 3,00 a 3,65 m a sus buses, según lleven o no banderas: se toma el mayor (lado seguro). La vista lateral de la norma, un dibujo que no guarda una sola escala, da unos 3,0 m si se mide con su largo total, menos que esto" }
+front_overhang = -0.810
+rear_overhang = 2.900
+corner_chamfer = 0.0
+towed_from_hitch = 5.000
+
+[units.rear_axle]
+position = 4.190
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.7 «Liðvagn, LV», p. 1-13: vista lateral acotada, 2,80, 5,10, 7,20 (hasta el tercer eje) y 2,90 m, 18,00 m de largo; la articulación, a 2,20 m del segundo eje; 9,29 m el cuerpo delantero, 0,81 m de él a la articulación y 7,09 m el trasero; «Breidd 2,55 m.»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 2,80 + 5,10 + 7,20 + 2,90 = 18,00 m. La articulación va a 2,80 + 5,10 + 2,20 = 9,29 + 0,81 = 10,10 m del frente, y de ella al tercer eje hay 7,20 − 2,20 = 5,00 m. Voladizo trasero del primer cuerpo: 9,29 − 2,80 − 5,10 = 1,39 m. El segundo empieza 0,81 m detrás de la articulación: −0,81 + 5,00 + 2,90 = 7,09 m. Entre los dos va el fuelle"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 5, «5 LV - Liðvagn»: las mismas cotas, con «5.00» m de la articulación al tercer eje y «2.90» m de voladizo trasero"
+variant = "Standard"
+fields = ["towed_from_hitch", "unit2.rear_overhang"]
+derived = "La planta de la lámina de giro dibuja otro bus: el tercer eje, a 14,00 m del frente y no a 15,10, y 2,60 m de ancho. Rigen las cotas de la vista lateral, que la guía repite"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 5, «5 LV - Liðvagn»: «Track: 2.50» y «Width: 2.55»; «Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.7 «Liðvagn, LV», p. 1-13: planta de la lámina de giro, a escala 1:250"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 2,50 − 0,30 = 2,200 m en todos los ejes"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.7 «Liðvagn, LV», p. 1-13: lámina de giro a escala 1:250, con los radios «12.50 m» y «8.16 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La flecha del radio exterior llega a la traza de la rueda delantera exterior, la de dentro de las dos curvas exteriores de la lámina; la de fuera es la de la esquina de la carrocería. Esa traza arranca en la cara exterior del neumático, a 2,50 / 2 = 1,250 m del eje del vehículo: δ = atan(L / (√(R² − L²) − d)), con L = 5,10 m, d = 1,250 m y R = 12,50 m: atan(5,10 / (√(12,50² − 5,10²) − 1,250)) = 26,650°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos que dan los documentos de la norma (lado seguro): el tope de la guía es mayor (abajo). Con él (prueba crates/steerline_engine/tests/veghonnunarreglur.rs), la esquina delantera exterior de la carrocería pasa a 13,90 m, y en el giro de 200 gon, 180°, el borde interior pasa a 7,82 m del centro, frente a los 8,16 m impresos, y el conjunto barre 6,08 m, frente a los 5,66 m que se miden en la lámina. La diferencia viene de la lámina, que dibuja el tercer eje a 3,90 m de la articulación, y no a los 5,00 m de las cotas: con el bus de su planta y el tope de la guía, el modelo repite sus curvas a 3 cm o menos. Con las cotas barre más por dentro (lado seguro), y la cola, con 2,90 m de voladizo en vez de los 4,00 m de la planta, sale 0,17 m al entrar al giro, y no los 0,37 m de la lámina"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 5, «5 LV - Liðvagn»: «Steering Lock Angle», «26.9 deg.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía da el ángulo de las ruedas a tope: 26,9°. Pide un giro más cerrado que el radio de la lámina, así que no rige: el del archivo, 26,650°, no lo pasa"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 5, «5 LV - Liðvagn»: «Articulating Angle», «70.0 deg.»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "La guía da 70° de articulación máxima: 1,221730 rad, redondeado hacia abajo"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.7 «Liðvagn, LV», p. 1-13: la planta de la lámina dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

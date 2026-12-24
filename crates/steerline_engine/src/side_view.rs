@@ -448,6 +448,19 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         // semirremolque, a los 1,33 m del dibujo del TP 73 6102 (2024).
         ("sk-ssc-camion-3-ejes", 0) | ("sk-ssc-camion-remolque", 0) => &[-0.7, 0.7],
         ("sk-ssc-semirremolque", 1) => &[-1.33, 0.0, 1.33],
+        // Vehículos de Islandia (Veghönnunarreglur 01, 2010, pp. 1-11 a 1-17): los
+        // de cada grupo, a los 1,35 m que la norma imprime como mínimo y que da su
+        // guía de configuración.
+        ("is-vhr-camion", 0)
+        | ("is-vhr-bus-3-ejes", 0)
+        | ("is-vhr-semirremolque-16", 0)
+        | ("is-vhr-semirremolque-16", 1)
+        | ("is-vhr-semirremolque-18", 0)
+        | ("is-vhr-camion-remolque-22", 0)
+        | ("is-vhr-camion-remolque-22", 2)
+        | ("is-vhr-camion-remolque-25", 0)
+        | ("is-vhr-camion-remolque-25", 2) => &[-0.675, 0.675],
+        ("is-vhr-semirremolque-18", 1) => &[-1.35, 0.0, 1.35],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -481,7 +494,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolques, todos de dos ejes; de las WR-D polacas, los ejes delanteros
 /// direccionales, con su lanza, del remolque del camión y de los dos del
 /// tractor agrícola; de la N100 noruega, el bogie delantero, con su lanza, del
-/// remolque del camión, de dos ejes; del doble semirremolque WB18 de Taiwán,
+/// remolque del camión, de dos ejes; de las reglas islandesas, el eje
+/// delantero, con su lanza, de los remolques de sus dos camiones; del doble
+/// semirremolque WB18 de Taiwán,
 /// el suyo, de uno; los de los otros dobles de AASHTO y de los tres de
 /// Columbia Británica, y los ejes delanteros direccionales del remolque del
 /// camión de las Vejregler danesas, del de Kenia, de los de los países
@@ -515,6 +530,8 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("il-hanchayot-camion-remolque", 1)
             | ("za-redbook-camion-remolque", 1)
             | ("sk-ssc-camion-remolque", 1)
+            | ("is-vhr-camion-remolque-22", 1)
+            | ("is-vhr-camion-remolque-25", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1714,7 +1731,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 332);
+        assert_eq!(vehicles.len(), 341);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

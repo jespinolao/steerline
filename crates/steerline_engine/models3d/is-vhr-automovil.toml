@@ -1,0 +1,27 @@
+# Automóvil 4,80 m (Veghönnunarreglur): ficha de forma del modelo 3D.
+# Vehículo de diseño de Islandia (Veghönnunarreglur, 2010), que reúne el
+# automóvil, el todoterreno y la furgoneta pequeña: la forma del SUV de
+# techo alto Toyota Land Cruiser de la biblioteca, a las medidas de su
+# archivo y con los bajos a la altura de sus neumáticos, como en el
+# automóvil de la WR-D-31-1. Cambian el color y un punto del techo.
+base = "pl-wrd31-automovil"
+vehicles = ["is-vhr-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [190, 204, 184]
+paint_note = "color de catálogo: verde musgo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+# El techo de esa forma, con un punto de su caída, el de 0,9239, 0,8 mm más
+# alto: así la vista lateral llega a los 2,01 m.
+[profile]
+upper = [
+    [0.0, 0.5168], [0.0061, 0.5199], [0.0106, 0.5271], [0.013, 0.5685], [0.0158, 0.6072],
+    [0.0203, 0.6279], [0.0284, 0.6408], [0.0447, 0.6491], [0.0812, 0.6625], [0.1421, 0.678],
+    [0.203, 0.6873], [0.2538, 0.6925], [0.2843, 0.6951], [0.2985, 0.6987], [0.3147, 0.7261],
+    [0.3452, 0.8], [0.3756, 0.8744], [0.4, 0.9344], [0.4162, 0.9716], [0.4305, 0.9912],
+    [0.4508, 0.999], [0.4873, 1.0], [0.6904, 1.0], [0.9137, 1.0], [0.9239, 0.9999],
+    [0.932, 0.9948], [0.9391, 0.9742], [0.9462, 0.9302], [0.9584, 0.8475], [0.9706, 0.77],
+    [0.9807, 0.6977], [0.9878, 0.6408], [0.9929, 0.584], [0.9965, 0.5323], [1.0, 0.4755],
+]

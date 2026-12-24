@@ -296,6 +296,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .is-vhr = Islandia — Veghönnunarreglur
     .sk-ssc = Eslovaquia — SSC
     .cz-metodika = Chequia — Metodika 2015
     .za-redbook = Sudáfrica — Red Book 2000

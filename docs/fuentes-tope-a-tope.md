@@ -5,13 +5,13 @@ Recopilado entre el 2026-11-30 y el 2026-12-24. El tiempo de tope a tope es lo q
 Los valores están en el código (`crates/steerline_engine/src/lock_to_lock.rs`), en una tabla por id de vehículo y otra por clase, cada uno con su fuente. No van en los archivos de los vehículos, así que el formato de los vehículos y de las trayectorias no cambia. El orden es este:
 
 1. la norma, la opción por defecto;
-2. el valor del vehículo: el que publica su fabricante; en un vehículo de diseño de la norma irlandesa, en un camión o un bus de diseño de la VGU sueca y en un vehículo tipo de las Vejregler danesas, el que da su propia norma, o, si no hay ninguno de los dos, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
+2. el valor del vehículo: el que publica su fabricante; en un vehículo de diseño de la norma irlandesa, en un vehículo de diseño de Islandia, en un camión o un bus de diseño de la VGU sueca y en un vehículo tipo de las Vejregler danesas, el que da su propia norma, o, si no hay ninguno de los dos, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
 
 ## 1. La norma: Austroads AP-G34-23, §3.5
 
 Austroads, *Design Vehicles and Turning Path Templates Guide*, AP-G34-23, ed. 4.0 (mayo de 2023), §3.5 «Software Parameters», p. 14. Dice que el tiempo de tope a tope (lo que tarda el conductor en llevar la dirección de un tope al otro en un solo movimiento continuo) se fija en **6 s**, para todos los vehículos. Según §3.1, los giros se trazan a **5 km/h**, la velocidad inicial de **Simular**.
 
-La guía danesa de las curvas de giro recomienda el mismo, 6,0 s, para todos los suyos (abajo). La norma irlandesa imprime uno por vehículo, de 3 a 6 s (abajo). La VGU sueca da uno para los camiones y buses rígidos y otro para los articulados (abajo), y las demás normas consultadas no fijan ninguno:
+La guía danesa de las curvas de giro recomienda el mismo, 6,0 s, para todos los suyos (abajo). La guía islandesa da también 6 s a los nueve de sus reglas (abajo). La norma irlandesa imprime uno por vehículo, de 3 a 6 s (abajo). La VGU sueca da uno para los camiones y buses rígidos y otro para los articulados (abajo), y las demás normas consultadas no fijan ninguno:
 
 - el Manual de Carreteras, Vol. 3 (MOP, 2020), y REDEVU (MINVU, 2009) dimensionan la clotoide por la tasa de aceleración transversal, no por el volante;
 - AASHTO (Green Book, 2011) y Caltrans (Highway Design Manual, cap. 400) no fijan un valor;
@@ -66,6 +66,12 @@ Transport Infrastructure Ireland, *Geometric Design of Junctions* (DN-GEO-03060,
 | `ie-dngeo-camion-remolque` | FTA Design Drawbar Vehicle (1998), p. 170 | 3,00 s |
 
 Lo toman los seis, por su id, y también el tracto y el camión de los dos conjuntos sin su remolque. La norma no dice de dónde salen los tiempos. Pide comprobar las trayectorias a no menos de 5 km/h en los accesos directos y de 15 km/h en las intersecciones con prioridad, y en las demás, a su velocidad de diseño (4.3, p. 30). Con 3 o 4 s la dirección gira más rápido que con los 6 s de Austroads, y la curva sale más cerrada. **Norma** sigue siendo la opción por defecto, como en los demás vehículos, y **Vehículo** ofrece el de su lámina.
+
+### De su norma: la guía islandesa (2009)
+
+Vegagerðin, la administración de caminos y costas de Islandia, *Leiðbeiningar við uppsetningu á hönnunarökutækjum…* (guía de configuración de los vehículos de diseño), archivo de mayo de 2009, sin fecha impresa, pp. 1 a 9, una por vehículo. Da **6 s** a los nueve: «Lock to Lock Time», «6 sec.».
+
+Lo toman los nueve vehículos de Islandia de la biblioteca, por su id, y también su camión o su tracto sin remolques. Es el mismo tiempo que fija Austroads: en ellos, **Norma** y **Vehículo** dan lo mismo.
 
 ### De su clase: Auckland Transport (2024)
 
@@ -141,10 +147,10 @@ Además de los 28 de la tabla anterior, estos vehículos de la biblioteca no tie
 
 ### Vehículos propios y del usuario
 
-- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante, de la DN-GEO-03060, de la VGU, de las Vejregler o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
+- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante, de la DN-GEO-03060, de la VGU, de las Vejregler, de la guía islandesa o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
 - El valor de una clase se juzga por el tipo y el largo de la propia copia: un Yaris alargado a 5,2 m ya no cabe en los autos, y un Hino 300 alargado a 9 m cabe en los camiones.
 - Un vehículo del usuario que no es copia toma el de su clase si cabe en ella, por su tipo y su largo (la clase, sin distinguir mayúsculas). Si no, no tiene tiempo publicado.
-- Un vehículo **(sin remolque)** toma el del fabricante, el de la DN-GEO-03060, el de las Vejregler o el de la norma del completo, y uno de la VGU, los 7,4 s de sus rígidos; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
+- Un vehículo **(sin remolque)** toma el del fabricante, el de la DN-GEO-03060, el de las Vejregler, el de la guía islandesa o el de la norma del completo, y uno de la VGU, los 7,4 s de sus rígidos; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
 
 ## Lo que queda abierto
 

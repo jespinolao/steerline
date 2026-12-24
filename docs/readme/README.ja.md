@@ -60,6 +60,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | デンマーク | Vejregler | 13 | Vejregler 2023 |
 | スウェーデン | VGU | 18 | VGU 2024 |
 | ノルウェー | N100 | 6 | N-V120 |
+| アイスランド | Veghönnunarreglur | 9 | — |
 | フィンランド | Väylävirasto | 6 | LO 30/2013 |
 | ラトビア | LVC | 11 | — |
 | ポーランド | WR-D-31-1 | 9 | WR-D-24-2 |

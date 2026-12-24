@@ -1,0 +1,95 @@
+# Tracto con semirremolque 18,75 m (Veghönnunarreglur): el «Ökutæki með
+# festivagni, undantekning (ÖFU)», tracto largo de tres ejes y semirremolque
+# de tres, la excepción que solo circula por caminos autorizados, vehículo de
+# diseño de los caminos de Islandia, Vegagerdin, Veghönnunarreglur, parte 01
+# (2010), p. 1-15. Su radio de giro, 12,48 m, lo recorre la rueda delantera
+# exterior.
+id = "is-vhr-semirremolque-18"
+name = "Tracto con semirremolque 18,75 m (Veghönnunarreglur)"
+class = "Ökutæki með festivagni, undantekning, ÖFU"
+# atan(5.45 / (sqrt(12.48² - 5.45²) - 1.275)) = 28.706°
+max_steer = 0.501016
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "semirremolque"
+
+[[units]]
+length = 8.610
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)", locator = "apartado 1.5.2 «Hæð og breidd ökutækja», p. 1-8: «Mesta hæð ökutækis er 4,50 m»; su figura, la vista de frente de un camión, acota la caja: «4,50 m.» de alto y «2,60 m.» de ancho", derived = "La norma da un solo alto, el mayor de un vehículo, 4,50 m, y lo acota en un camión cuya caja mide 2,60 m de ancho, como la de este. Supera el máximo legal de Islandia, 4,20 m (reglamento n.º 155/2007 de tamaño y peso de los vehículos, art. 9): se toma el de la norma, el mayor de los dos (lado seguro). Se aplica también al tracto, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto. La vista lateral de la norma, un dibujo que no guarda una sola escala, daría unos 5,2 m si se mide con su largo total, y esa lectura no se toma: la misma norma dice que ningún vehículo pasa de 4,50 m" }
+front_overhang = 1.600
+rear_overhang = 1.560
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.450
+
+[units.steer_axle]
+position = 1.600
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.050
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 13.300
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)", locator = "apartado 1.5.2 «Hæð og breidd ökutækja», p. 1-8: «Mesta hæð ökutækis er 4,50 m»; su figura, la vista de frente de un camión, acota la caja: «4,50 m.» de alto y «2,60 m.» de ancho", derived = "La norma da un solo alto, el mayor de un vehículo, 4,50 m, y lo acota en un camión cuya caja mide 2,60 m de ancho, como la de este. Supera el máximo legal de Islandia, 4,20 m (reglamento n.º 155/2007 de tamaño y peso de los vehículos, art. 9): se toma el de la norma, el mayor de los dos (lado seguro). La vista lateral de la norma, un dibujo que no guarda una sola escala, daría unos 5,2 m si se mide con su largo total, y esa lectura no se toma: la misma norma dice que ningún vehículo pasa de 4,50 m" }
+front_overhang = 1.150
+rear_overhang = 2.950
+corner_chamfer = 0.0
+towed_from_hitch = 9.200
+
+[units.rear_axle]
+position = 10.350
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.9 «Ökutæki með festivagni, undantekning, ÖFU», p. 1-15: vista lateral acotada, 1,60 y 5,45 m (hasta el centro del tándem del tracto), con el pivote 0,45 m delante de ese centro; semirremolque de «≤13,30 m.», con el pivote a 1,15 m de su frente y 9,20 m de él a su eje central; «≥1,35 m.» entre ejes; 18,75 m de largo; «Breidd 2,60 m.»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Pivote: 1,60 + 5,45 − 0,45 = 6,60 m del frente. El semirremolque empieza en 6,60 − 1,15 = 5,45 m, y 5,45 + 13,30 = 18,75 m cierran el largo total. Voladizo trasero: 13,30 − 1,15 − 9,20 = 2,95 m. Cada grupo de ejes se trata con uno equivalente en su centro, donde lo acota la vista lateral. La norma no acota dónde termina el bastidor del tracto: leído en la vista lateral, con los 1,35 m entre sus dos ejes traseros como escala, 1,54 m detrás de su centro, y se toman los 1,56 m del tracto del ÖF, que es el mismo dibujo. La planta de la lámina lo termina antes, entre las ruedas del último eje: se toma el mayor, y de todo el ancho (lado seguro): 1,60 + 5,45 + 1,56 = 8,61 m"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 7, «7 ÖFU - ÖF, undantekning»: las mismas cotas, con «2.95» m de voladizo trasero del semirremolque, tres ejes en él y «1350 mm» entre ellos"
+variant = "Standard"
+fields = ["towed_from_hitch", "unit2.rear_overhang"]
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 7, «7 ÖFU - ÖF, undantekning»: «Track: 2.55» y «Width: 2.60»; «Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.9 «Ökutæki með festivagni, undantekning, ÖFU», p. 1-15: planta de la lámina de giro, a escala 1:250"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 2,55 − 0,30 = 2,250 m en todos los ejes"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.9 «Ökutæki með festivagni, undantekning, ÖFU», p. 1-15: lámina de giro a escala 1:250, con los radios «12.48 m» y «4.05 m»; p. 1-8: «ÖFU ... við ytri radíus 12,50 m er innri radíus þess um 4,05 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La flecha del radio exterior llega a la traza de la rueda delantera exterior, la de dentro de las dos curvas exteriores de la lámina; la de fuera es la de la esquina de la carrocería. Esa traza arranca en la cara exterior del neumático, a 2,55 / 2 = 1,275 m del eje del vehículo: δ = atan(L / (√(R² − L²) − d)), con L = 5,45 m, d = 1,275 m y R = 12,48 m: atan(5,45 / (√(12,48² − 5,45²) − 1,275)) = 28,706°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos que dan los documentos de la norma (lado seguro): el tope de la guía es mayor (abajo). Con él (prueba crates/steerline_engine/tests/veghonnunarreglur.rs), la esquina delantera exterior de la carrocería pasa a 13,28 m, y en el giro de 200 gon, 180°, el borde interior pasa a 4,20 m del centro, frente a los 4,05 m impresos, y el conjunto barre 9,08 m, frente a los 9,14 m que se miden en la lámina. En la lámina la rueda se cierra unos 6 cm después de la flecha: de ahí la diferencia. Al tope de la guía, 40,0°, el conjunto no podría sostener el círculo"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 7, «7 ÖFU - ÖF, undantekning»: «Steering Lock Angle», «40.0 deg.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía da el ángulo de las ruedas a tope: 40,0°. Pide un giro más cerrado que el radio de la lámina, así que no rige: el del archivo, 28,706°, no lo pasa"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 7, «7 ÖFU - ÖF, undantekning»: «Articulating Angle», «70.0 deg.»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "La guía da 70° de articulación máxima: 1,221730 rad, redondeado hacia abajo"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.9 «Ökutæki með festivagni, undantekning, ÖFU», p. 1-15: la planta de la lámina dibuja cada unidad como un rectángulo de todo el ancho, y el bastidor del tracto, más angosto"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

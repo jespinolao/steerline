@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 248] = [
+const BUILTIN_FILES: [(&str, &str); 257] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1150,6 +1150,42 @@ const BUILTIN_FILES: [(&str, &str); 248] = [
     (
         "sk-ssc-semirremolque.toml",
         include_str!("../vehicles/sk-ssc-semirremolque.toml"),
+    ),
+    (
+        "is-vhr-automovil.toml",
+        include_str!("../vehicles/is-vhr-automovil.toml"),
+    ),
+    (
+        "is-vhr-camion-pequeno.toml",
+        include_str!("../vehicles/is-vhr-camion-pequeno.toml"),
+    ),
+    (
+        "is-vhr-camion.toml",
+        include_str!("../vehicles/is-vhr-camion.toml"),
+    ),
+    (
+        "is-vhr-bus-3-ejes.toml",
+        include_str!("../vehicles/is-vhr-bus-3-ejes.toml"),
+    ),
+    (
+        "is-vhr-bus-articulado.toml",
+        include_str!("../vehicles/is-vhr-bus-articulado.toml"),
+    ),
+    (
+        "is-vhr-semirremolque-16.toml",
+        include_str!("../vehicles/is-vhr-semirremolque-16.toml"),
+    ),
+    (
+        "is-vhr-semirremolque-18.toml",
+        include_str!("../vehicles/is-vhr-semirremolque-18.toml"),
+    ),
+    (
+        "is-vhr-camion-remolque-22.toml",
+        include_str!("../vehicles/is-vhr-camion-remolque-22.toml"),
+    ),
+    (
+        "is-vhr-camion-remolque-25.toml",
+        include_str!("../vehicles/is-vhr-camion-remolque-25.toml"),
     ),
 ];
 

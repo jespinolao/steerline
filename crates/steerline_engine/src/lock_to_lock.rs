@@ -16,6 +16,8 @@
 //! - en un vehículo de diseño de la DN-GEO-03060 irlandesa, el que imprime su
 //!   lámina: 3 s los dos conjuntos, 4 s el automóvil y el bus, y 6 s el camión y
 //!   el bus articulado;
+//! - en uno de las reglas islandesas (Veghönnunarreglur), los 6 s de su guía de
+//!   configuración;
 //! - si no hay ninguno de esos, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
@@ -26,7 +28,8 @@
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
 //! hereda el valor del fabricante, el de la DN-GEO-03060,
-//! el de la VGU, el de las Vejregler o el de
+//! el de la VGU, el de las Vejregler, el de
+//! la guía islandesa o el de
 //! la norma; el de una clase de las láminas se juzga por el tipo y el largo
 //! de la copia. Los valores van en estas tablas, por id y por clase, y no en
 //! los archivos de los vehículos, así que el formato de los vehículos y de las
@@ -200,13 +203,21 @@ const DN_GEO_TRUCK_AND_ARTICULATED_BUS: LockToLock = LockToLock {
     locator: "Appendix A «Design Vehicles», láminas «11m (Large) Rigid Truck (12.5m min. radius)», p. 170, y «Bendi-Bus», p. 171: «Lock to Lock Time», 6,00 s",
 };
 
+/// Los vehículos de diseño de las reglas islandesas (Veghönnunarreglur).
+const VEGAGERDIN: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)",
+    locator: "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», pp. 1 a 9, una por vehículo: «Lock to Lock Time», «6 sec.», en los nueve",
+};
+
 /// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
 /// láminas, por id: la Cat 745, con el de su fabricante; los de
 /// Irlanda, los camiones y buses
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 246] = [
+const BY_ID: [(&str, LockToLock); 255] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -453,6 +464,15 @@ const BY_ID: [(&str, LockToLock); 246] = [
     ("sk-ssc-bus-articulado", STANDARD),
     ("sk-ssc-camion-remolque", STANDARD),
     ("sk-ssc-semirremolque", STANDARD),
+    ("is-vhr-automovil", VEGAGERDIN),
+    ("is-vhr-camion-pequeno", VEGAGERDIN),
+    ("is-vhr-camion", VEGAGERDIN),
+    ("is-vhr-bus-3-ejes", VEGAGERDIN),
+    ("is-vhr-bus-articulado", VEGAGERDIN),
+    ("is-vhr-semirremolque-16", VEGAGERDIN),
+    ("is-vhr-semirremolque-18", VEGAGERDIN),
+    ("is-vhr-camion-remolque-22", VEGAGERDIN),
+    ("is-vhr-camion-remolque-25", VEGAGERDIN),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

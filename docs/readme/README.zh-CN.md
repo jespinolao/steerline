@@ -60,6 +60,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 丹麦 | Vejregler | 13 | Vejregler 2023 |
 | 瑞典 | VGU | 18 | VGU 2024 |
 | 挪威 | N100 | 6 | N-V120 |
+| 冰岛 | Veghönnunarreglur | 9 | — |
 | 芬兰 | Väylävirasto | 6 | LO 30/2013 |
 | 拉脱维亚 | LVC | 11 | — |
 | 波兰 | WR-D-31-1 | 9 | WR-D-24-2 |

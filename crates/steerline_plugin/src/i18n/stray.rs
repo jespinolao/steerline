@@ -20,6 +20,7 @@ const ALLOWED: &[&str] = &[
     "Chile",
     " (Gujo Gyuchik)",
     " (Väylävirasto)",
+    " (Veghönnunarreglur)",
     " (Red Book 2000)",
 ];
 

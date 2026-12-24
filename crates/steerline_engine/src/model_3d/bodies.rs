@@ -183,6 +183,7 @@ impl Style {
             | "za-redbook-automovil"
             | "cz-metodika-automovil"
             | "sk-ssc-automovil"
+            | "is-vhr-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

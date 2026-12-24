@@ -271,7 +271,7 @@ fn profile(id: &str) -> &'static Profile {
         | "nl-crow-automovil-bote" => &HIGHLANDER,
         // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
         // alto, y los de las WR-D polacas, de la N100 noruega y de las
-        // Vejregler danesas, de más de 1,80 m, se modelan con la forma del
+        // Vejregler danesas y de Islandia, de más de 1,80 m, se modelan con la forma del
         // Land Cruiser (sus fichas de forma).
         "ficha-suv-toyota-land-cruiser-48v-2026"
         | "pl-wrd31-automovil"
@@ -279,6 +279,7 @@ fn profile(id: &str) -> &'static Profile {
         | "ie-dngeo-automovil"
         | "no-n100-automovil"
         | "dk-vr-automovil"
+        | "is-vhr-automovil"
         | "jp-kozorei-turismo"
         | "kr-gujo-turismo"
         | "lv-lvc-automovil"

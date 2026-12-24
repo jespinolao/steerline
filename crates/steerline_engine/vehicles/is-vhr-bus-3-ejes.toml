@@ -1,0 +1,64 @@
+# Bus de tres ejes 15,00 m (Veghönnunarreglur): el «Hópbifreið (HB)», autocar
+# grande, vehículo de diseño de los caminos de Islandia, Vegagerdin,
+# Veghönnunarreglur, parte 01 (2010), p. 1-12. Su radio de giro, 12,50 m, lo
+# recorre la rueda delantera exterior. Gira sobre el centro de sus dos ejes
+# traseros, como en la norma.
+id = "is-vhr-bus-3-ejes"
+name = "Bus de tres ejes 15,00 m (Veghönnunarreglur)"
+class = "Hópbifreið, HB"
+# atan(7.70 / (sqrt(12.50² - 7.70²) - 1.250)) = 41.850°
+max_steer = 0.730422
+silueta = "bus"
+
+[[units]]
+length = 15.000
+width = 2.550
+height = { metres = 3.8, basis = "reference", document = "Scania · New Generation Scania Touring, technical specifications (26MC149, edición 2026.10)", locator = "p. 2, «General»: «Height: 3.8 m» y «Width: 2.5 m, 2.55 m»; «Wheel configuration: 2-axle (4x2), 3-axle with steered tag axle (6x2*4)»", derived = "La norma no da el alto de este vehículo: solo da uno para todos, el mayor, 4,50 m («Mesta hæð ökutækis er 4,50 m», p. 1-8). Se toma el del autocar de un piso más alto de los comunes en Islandia, de las hojas que se pudieron leer: el Scania Touring, de dos o tres ejes, que está en la flota de Icelandia, un operador de autocares del país: 3,8 m, 3,800 m. Los autocares de dos pisos son otra clase, que la norma no dibuja. La vista lateral de la norma, un dibujo que no guarda una sola escala, da unos 3,7 m si se mide con su largo total, menos que esto" }
+front_overhang = 2.500
+rear_overhang = 4.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.500
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.200
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.6 «Hópbifreið, HB», p. 1-12: vista lateral acotada, 2,50, 7,70 (hasta el centro de los dos ejes traseros) y 4,80 m, 15,00 m de largo, con «≥1,35 m.» entre esos ejes; «Breidd 2,55 m.»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,50 + 7,70 + 4,80 = 15,00 m. Los dos ejes traseros, a 1,35 m uno de otro («≥1,35 m.»), se tratan con uno equivalente en su centro, donde lo acota la vista lateral y lo marca la planta de la lámina. La planta dibuja el bus de 2,60 m de ancho, y no de los 2,55 m que imprimen la norma y su guía, que son también el máximo legal de un bus: se toman estos"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 4, «4 HB - Hópbifreið»: «Track: 2.50» y «Width: 2.55»; «Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.6 «Hópbifreið, HB», p. 1-12: planta de la lámina de giro, a escala 1:250"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 2,50 − 0,30 = 2,200 m en los dos ejes"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.6 «Hópbifreið, HB», p. 1-12: lámina de giro a escala 1:250, con los radios «12.50 m» y «7.14 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La flecha del radio exterior llega a la traza de la rueda delantera exterior, la de dentro de las dos curvas exteriores de la lámina; la de fuera es la de la esquina de la carrocería. Esa traza arranca en la cara exterior del neumático, a 2,50 / 2 = 1,250 m del eje del vehículo: δ = atan(L / (√(R² − L²) − d)), con L = 7,70 m, d = 1,250 m y R = 12,50 m: atan(7,70 / (√(12,50² − 7,70²) − 1,250)) = 41,850°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos que dan los documentos de la norma (lado seguro): el tope de la guía es mayor (abajo). Con él (prueba crates/steerline_engine/tests/veghonnunarreglur.rs), la esquina delantera exterior de la carrocería pasa a 14,19 m, y en el giro de 200 gon, 180°, el borde interior pasa a 7,44 m del centro, frente a los 7,14 m impresos, y el vehículo barre 6,74 m, frente a los 6,84 m que se miden en la lámina. La lámina se trazó con el tope de la guía, al que las ruedas llegan después de la flecha del radio exterior, y por eso se cierra algo más: a 42,8°, el borde interior del modelo pasaría a 7,18 m. Además, dibuja el bus 5 cm más ancho"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 4, «4 HB - Hópbifreið»: «Steering Lock Angle», «42.8 deg.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía da el ángulo de las ruedas a tope: 42,8°. Pide un giro más cerrado que el radio de la lámina, así que no rige: el del archivo, 41,850°, no lo pasa"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.6 «Hópbifreið, HB», p. 1-12: la planta de la lámina dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

@@ -1,0 +1,64 @@
+# Camión pequeño 8,00 m (Veghönnunarreglur): el «Lítil vöru- og
+# flutningabifreið (LVB)», camión pequeño o furgón grande, de dos ejes,
+# vehículo de diseño de los caminos de Islandia, Vegagerdin,
+# Veghönnunarreglur, parte 01 (2010), p. 1-10. Su radio de giro, 9,98 m, lo
+# recorre la rueda delantera exterior.
+id = "is-vhr-camion-pequeno"
+name = "Camión pequeño 8,00 m (Veghönnunarreglur)"
+class = "Lítil vöru- og flutningabifreið, LVB"
+# atan(4.50 / (sqrt(9.98² - 4.50²) - 1.275)) = 30.522°
+max_steer = 0.532703
+silueta = "camion"
+
+[[units]]
+length = 8.000
+width = 2.600
+height = { metres = 4.2, basis = "reference", document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)", locator = "Kuva 2 «Liittymäsuunnittelun mitoitusajoneuvot», p. 16, fila «Kuorma-auto (Ka)»: «Korkeus» 4,4 m, con «Pituus» 8,0 m y «Leveys» 2,6 m; el máximo legal de Islandia, reglamento n.º 155/2007, art. 9: «Leyfileg hæð ökutækis er 4,20 m»", derived = "La norma no da el alto de este vehículo: solo da uno para todos, el mayor, 4,50 m («Mesta hæð ökutækis er 4,50 m», p. 1-8). No se halló la hoja, de un fabricante o de un carrocero, de un camión con caja de su tamaño que se venda en Islandia: el Volkswagen Crafter con caja que se vende allá, de 3,40 m de alto, es más chico, de 7,20 m de largo y 2,30 m de ancho. Por eso se toma el alto que imprime una guía de diseño de la región para un camión de su mismo largo y ancho, la finlandesa de intersecciones: 4,4 m, más que los 4,00 m que el manual danés da a la caja de un camión (lado seguro). Como pasa del máximo legal de Islandia, queda en él: 4,20 m (reglamento n.º 155/2007 de tamaño y peso de los vehículos, art. 9). La vista lateral de la norma, un dibujo que no guarda una sola escala, da unos 3,3 m si se mide con su largo total, menos que esto" }
+front_overhang = 1.400
+rear_overhang = 2.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.400
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.900
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.4 «Lítil vöru- og flutningabifreið, LVB», p. 1-10: vista lateral acotada, 1,40, 4,50 y 2,10 m, 8,00 m de largo; «Breidd 2,60 m.»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,40 + 4,50 + 2,10 = 8,00 m"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 2, «2 LVB - Lítil vörubifreið»: «Track: 2.55» y «Width: 2.60»; «Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.4 «Lítil vöru- og flutningabifreið, LVB», p. 1-10: planta de la lámina de giro, a escala 1:250"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 2,55 − 0,30 = 2,250 m en los dos ejes"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.4 «Lítil vöru- og flutningabifreið, LVB», p. 1-10: lámina de giro a escala 1:250, con los radios «9.98 m» y «6.23 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La flecha del radio exterior llega a la traza de la rueda delantera exterior, la de dentro de las dos curvas exteriores de la lámina; la de fuera es la de la esquina de la carrocería. Esa traza arranca en la cara exterior del neumático, a 2,55 / 2 = 1,275 m del eje del vehículo: δ = atan(L / (√(R² − L²) − d)), con L = 4,50 m, d = 1,275 m y R = 9,98 m: atan(4,50 / (√(9,98² − 4,50²) − 1,275)) = 30,522°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos que dan los documentos de la norma (lado seguro): el tope de la guía es mayor (abajo). Con él (prueba crates/steerline_engine/tests/veghonnunarreglur.rs), la esquina delantera exterior de la carrocería pasa a 10,71 m, y en el giro de 200 gon, 180°, el borde interior pasa a 6,34 m del centro, frente a los 6,23 m impresos, y el vehículo barre 4,36 m, frente a los 4,39 m que se miden en la lámina. La lámina se trazó con el tope de la guía, al que las ruedas llegan después de la flecha del radio exterior, y por eso se cierra algo más: a 31,0°, el borde interior del modelo pasaría a 6,20 m"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 2, «2 LVB - Lítil vörubifreið»: «Steering Lock Angle», «31.0 deg.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía da el ángulo de las ruedas a tope: 31,0°. Pide un giro más cerrado que el radio de la lámina, así que no rige: el del archivo, 30,522°, no lo pasa"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.4 «Lítil vöru- og flutningabifreið, LVB», p. 1-10: la planta de la lámina dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

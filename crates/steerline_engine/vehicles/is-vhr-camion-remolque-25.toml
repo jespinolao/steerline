@@ -1,0 +1,112 @@
+# Camión con remolque 25,25 m (Veghönnunarreglur): el «Ökutæki með tengivagni,
+# undantekning (ÖTU)», camión de tres ejes con un remolque de tres, la
+# excepción que solo circula por caminos autorizados, vehículo de diseño de
+# los caminos de Islandia, Vegagerdin, Veghönnunarreglur, parte 01 (2010), p.
+# 1-17. El remolque se modela con dos unidades, como gira: su eje delantero
+# con la lanza y la caja sobre él. Su radio de giro, 12,49 m, lo recorre la
+# rueda delantera exterior.
+id = "is-vhr-camion-remolque-25"
+name = "Camión con remolque 25,25 m (Veghönnunarreglur)"
+class = "Ökutæki með tengivagni, undantekning, ÖTU"
+# atan(6.30 / (sqrt(12.49² - 6.30²) - 1.275)) = 33.524°
+max_steer = 0.585098
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "camion"
+
+[[units]]
+length = 11.650
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)", locator = "apartado 1.5.2 «Hæð og breidd ökutækja», p. 1-8: «Mesta hæð ökutækis er 4,50 m»; su figura, la vista de frente de un camión, acota la caja: «4,50 m.» de alto y «2,60 m.» de ancho", derived = "La norma da un solo alto, el mayor de un vehículo, 4,50 m, y lo acota en un camión cuya caja mide 2,60 m de ancho, como la de este. Supera el máximo legal de Islandia, 4,20 m (reglamento n.º 155/2007 de tamaño y peso de los vehículos, art. 9): se toma el de la norma, el mayor de los dos (lado seguro). La vista lateral de la norma, un dibujo que no guarda una sola escala, daría unos 4,7 m si se mide con su largo total, y esa lectura no se toma: la misma norma dice que ningún vehículo pasa de 4,50 m" }
+front_overhang = 1.600
+rear_overhang = 3.750
+corner_chamfer = 0.0
+hitch_from_rear_axle = 3.750
+
+[units.steer_axle]
+position = 1.600
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.900
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 3.490
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la norma no da el alto de esta unidad, el eje delantero del remolque con su lanza. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.540
+corner_chamfer = 0.0
+towed_from_hitch = 2.950
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.950
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 12.200
+width = 2.600
+height = { metres = 4.5, basis = "design", document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)", locator = "apartado 1.5.2 «Hæð og breidd ökutækja», p. 1-8: «Mesta hæð ökutækis er 4,50 m»; su figura, la vista de frente de un camión, acota la caja: «4,50 m.» de alto y «2,60 m.» de ancho", derived = "La norma da un solo alto, el mayor de un vehículo, 4,50 m, y lo acota en un camión cuya caja mide 2,60 m de ancho, como la de este. Supera el máximo legal de Islandia, 4,20 m (reglamento n.º 155/2007 de tamaño y peso de los vehículos, art. 9): se toma el de la norma, el mayor de los dos (lado seguro). La vista lateral de la norma, un dibujo que no guarda una sola escala, daría unos 4,7 m si se mide con su largo total, y esa lectura no se toma: la misma norma dice que ningún vehículo pasa de 4,50 m" }
+front_overhang = 1.550
+rear_overhang = 2.300
+corner_chamfer = 0.0
+towed_from_hitch = 8.350
+
+[units.rear_axle]
+position = 9.900
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.11 «Ökutæki með tengivagni, undantekning, ÖTU», p. 1-17: vista lateral acotada, 1,60, 6,30 (hasta el centro del tándem del camión), 3,75 (hasta el enganche), 2,95 (hasta el eje delantero del remolque), 8,35 (hasta el centro de su tándem) y 2,30 m, 25,25 m de largo; 11,65 m el camión, 1,40 m entre cajas y 12,20 m la del remolque, con 1,55 m de su frente a su eje delantero; «Breidd 2,60 m.»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,60 + 6,30 + 3,75 + 2,95 + 8,35 + 2,30 = 11,65 + 1,40 + 12,20 = 25,25 m, con el enganche en la cola del camión, a 11,65 m del frente. Caja del remolque: 1,55 + 8,35 + 2,30 = 12,20 m. Cada tándem se trata con uno equivalente en su centro, donde lo acota la vista lateral"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 9, «9 ÖTU - ÖT, undantekning»: las mismas cotas; «Tire Size: 1076 mm»"
+variant = "Standard"
+fields = ["unit2.length", "unit2.rear_overhang"]
+derived = "El eje delantero del remolque, con su lanza, es una unidad propia, como gira: 2,95 m del enganche al eje y 0,54 m más, hasta el borde de su neumático, de 1076 mm de diámetro: 2,95 + 0,54 = 3,49 m"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 9, «9 ÖTU - ÖT, undantekning»: «Track: 2.55» y «Width: 2.60»; «Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.11 «Ökutæki með tengivagni, undantekning, ÖTU», p. 1-17: planta de la lámina de giro, a escala 1:250"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La trocha de la guía se lee entre las caras exteriores de los neumáticos, 2,5 cm por dentro de cada costado: así los dibujan las plantas de la norma. Su ancho no se acota, y las plantas los dibujan como símbolos, de un cuarto de su diámetro: se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca, sin mover la cara exterior: vía = 2,55 − 0,30 = 2,250 m en todos los ejes"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.11 «Ökutæki með tengivagni, undantekning, ÖTU», p. 1-17: lámina de giro a escala 1:250, con los radios «12.49 m» y «4.41 m»; p. 1-8: «ÖTU ... við ytri radíus 12,50 m er innri radíus þess um 4,41 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La flecha del radio exterior llega a la traza de la rueda delantera exterior, la de dentro de las dos curvas exteriores de la lámina; la de fuera es la de la esquina de la carrocería. Esa traza arranca en la cara exterior del neumático, a 2,55 / 2 = 1,275 m del eje del vehículo: δ = atan(L / (√(R² − L²) − d)), con L = 6,30 m, d = 1,275 m y R = 12,49 m: atan(6,30 / (√(12,49² − 6,30²) − 1,275)) = 33,524°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el menor de los dos ángulos que dan los documentos de la norma (lado seguro): el tope de la guía es mayor (abajo). Con él (prueba crates/steerline_engine/tests/veghonnunarreglur.rs), la esquina delantera exterior de la carrocería pasa a 13,39 m, y en el giro de 200 gon, 180°, el borde interior pasa a 4,65 m del centro, frente a los 4,41 m impresos, y el conjunto barre 8,74 m, frente a los 8,85 m que se miden en la lámina. La lámina se trazó con el tope de la guía, al que las ruedas llegan después de la flecha del radio exterior, y por eso se cierra algo más: a 33,9°, el borde interior del modelo pasaría a 4,48 m"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 9, «9 ÖTU - ÖT, undantekning»: «Steering Lock Angle», «33.9 deg.»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía da el ángulo de las ruedas a tope: 33,9°. Pide un giro más cerrado que el radio de la lámina, así que no rige: el del archivo, 33,524°, no lo pasa"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Guía de configuración de los vehículos de diseño (archivo de mayo de 2009)"
+locator = "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», p. 9, «9 ÖTU - ÖT, undantekning»: «Articulating Angle», «70.0 deg.»"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "La guía da 70° de articulación máxima: 1,221730 rad, redondeado hacia abajo. Da uno solo para el remolque: se aplica a sus dos uniones, la del enganche y la de la caja con su eje delantero"
+
+[[sources]]
+document = "Vegagerdin (Islandia) · Veghönnunarreglur, parte 01 Grunnatridi (edición del 1 de agosto de 2010)"
+locator = "«Veghönnunarreglur - 01 Grunnatriði», útgáfa 01.08.2010, apartado 1.5.11 «Ökutæki með tengivagni, undantekning, ÖTU», p. 1-17: la planta de la lámina dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

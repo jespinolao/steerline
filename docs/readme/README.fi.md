@@ -60,6 +60,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Tanska | Vejregler | 13 | Vejregler 2023 |
 | Ruotsi | VGU | 18 | VGU 2024 |
 | Norja | N100 | 6 | N-V120 |
+| Islanti | Veghönnunarreglur | 9 | — |
 | Suomi | Väylävirasto | 6 | LO 30/2013 |
 | Latvia | LVC | 11 | — |
 | Puola | WR-D-31-1 | 9 | WR-D-24-2 |

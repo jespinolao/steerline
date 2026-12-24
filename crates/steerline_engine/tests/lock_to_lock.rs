@@ -3,6 +3,7 @@
 //! diseño de las normas, la norma (Austroads AP-G34-23, §3.5), salvo los
 //! camiones y buses de la VGU sueca y los vehículos tipo daneses, cuyas
 //! normas dan el suyo. Los demás no tienen un tiempo publicado.
+//! También lo da la guía de los de Islandia.
 //! También dan el de cada uno las láminas de la norma irlandesa.
 
 use steerline_engine::library::{builtin, origin};
@@ -47,6 +48,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(Red Book 2000)",
         "(Metodika 2015)",
         "(SSC)",
+        "(Veghönnunarreglur)",
         "(CROW)",
     ]
     .iter()
@@ -167,6 +169,7 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 /// para los suyos, toman la norma: los 6 s de la AP-G34-23, §3.5. De la VGU, solo los
 /// autos y el tractor agrícola: sus camiones y buses, el de ella, y los vehículos tipo
 /// daneses, el de la guía de los suyos.
+/// Los de Islandia, el de la suya.
 /// Los de Irlanda, el de su lámina.
 #[test]
 fn design_vehicles_take_the_standard() {
@@ -176,6 +179,7 @@ fn design_vehicles_take_the_standard() {
         .filter(|v| {
             VGU.iter().all(|&(id, _)| id != v.id)
                 && !v.id.starts_with("dk-vr-")
+                && !v.id.starts_with("is-vhr-")
                 && !v.id.starts_with("ie-dngeo-")
         })
         .collect();
@@ -240,6 +244,27 @@ fn the_irish_vehicles_take_the_times_of_their_sheets() {
         .into_iter()
         .filter(|v| v.id.starts_with("ie-dngeo-"));
     assert_eq!(irish.count(), times.len());
+}
+
+/// La guía de configuración de los vehículos de diseño de Islandia (Vegagerðin,
+/// archivo de mayo de 2009, pp. 1 a 9) da 6 s de tope a tope a los nueve: los
+/// toman, también sin sus remolques.
+#[test]
+fn the_icelandic_vehicles_take_the_time_of_their_guide() {
+    let icelandic: Vec<Vehicle> = builtin()
+        .into_iter()
+        .filter(|v| v.id.starts_with("is-vhr-"))
+        .collect();
+    assert_eq!(icelandic.len(), 9);
+    for v in icelandic {
+        let t = for_vehicle(&v).unwrap_or_else(|| panic!("{} sin tiempo", v.id));
+        assert_eq!((t.seconds, t.basis), (6.0, Basis::Class), "{}", v.id);
+        assert!(t.document.starts_with("Vegagerdin"), "{}", t.document);
+        assert!(t.locator.contains("«6 sec.»"), "{}", t.locator);
+        if let Some(alone) = v.without_trailers() {
+            assert_eq!(for_vehicle(&alone), Some(t), "{}", alone.id);
+        }
+    }
 }
 
 /// La Tabell 3.4 de la VGU sueca (p. 16 del PDF) da, para los programas de

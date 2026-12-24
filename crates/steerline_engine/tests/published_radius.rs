@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 303] = [
+const PUBLISHED: [(&str, f64, &str); 312] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1157,6 +1157,18 @@ const PUBLISHED: [(&str, f64, &str); 303] = [
         8.3,
         "8,3 m de radio, leídos a escala",
     ),
+    // Iceland's Veghönnunarreglur, part 01 (2010), the turning plates of pp. 1-9
+    // to 1-17: the arrow of the outer radius ends on the path of the outer front
+    // wheel's outer face or, on the car's plate, on that of its front corner.
+    ("is-vhr-automovil", 5.97, "«5.97 m»"),
+    ("is-vhr-camion-pequeno", 9.98, "«9.98 m»"),
+    ("is-vhr-camion", 12.48, "«12.48 m»"),
+    ("is-vhr-bus-3-ejes", 12.5, "«12.50 m»"),
+    ("is-vhr-bus-articulado", 12.5, "«12.50 m»"),
+    ("is-vhr-semirremolque-16", 12.45, "«12.45 m»"),
+    ("is-vhr-semirremolque-18", 12.48, "«12.48 m»"),
+    ("is-vhr-camion-remolque-22", 12.5, "«12.50 m»"),
+    ("is-vhr-camion-remolque-25", 12.49, "«12.49 m»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1547,7 +1559,7 @@ const CLEARANCE: [(&str, f64, &str); 50] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 62] = [
+const BODY_ONLY: [&str; 63] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1646,6 +1658,9 @@ const BODY_ONLY: [&str; 62] = [
     "sk-ssc-bus",
     "sk-ssc-bus-articulado",
     "sk-ssc-camion-remolque",
+    // Iceland's car: its plate draws one outer curve, that of the body, and
+    // the arrow of the radius ends on it.
+    "is-vhr-automovil",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which
@@ -1658,11 +1673,12 @@ const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutsla
 /// turns are computed with (vehicle id, that angle in degrees, how a source
 /// locator quotes it, whether it governs). A rigid one takes the smaller of
 /// that angle and the one its printed radius asks for; an articulated one,
-/// the standard's angle. Where it governs, `max_steer` is that angle rounded
+/// the standard's angle, but for Iceland's, which take the smaller too. Where
+/// it governs, `max_steer` is that angle rounded
 /// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
 /// radius on or outside it, never inside; the printed radius of the others is
 /// that of another turn (`OWN_TEST`), or they have none (`NO_RADIUS`).
-const DESIGN_ANGLE: [(&str, f64, &str, bool); 47] = [
+const DESIGN_ANGLE: [(&str, f64, &str, bool); 56] = [
     ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
     ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),
     ("se-vgu-camion-cisterna", 42.5, RIGID_ANGLE, false),
@@ -1782,6 +1798,18 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 47] = [
         "«Steering lock (°)» 29,4",
         true,
     ),
+    // Iceland's, with the «Steering Lock Angle» of their setup guide (2009).
+    // It is always larger than the angle of the printed radius, and the
+    // smaller of the two governs, on the articulated ones too.
+    ("is-vhr-automovil", 38.0, "«38.0 deg.»", false),
+    ("is-vhr-camion-pequeno", 31.0, "«31.0 deg.»", false),
+    ("is-vhr-camion", 35.8, "«35.8 deg.»", false),
+    ("is-vhr-bus-3-ejes", 42.8, "«42.8 deg.»", false),
+    ("is-vhr-bus-articulado", 26.9, "«26.9 deg.»", false),
+    ("is-vhr-semirremolque-16", 18.7, "«18.7 deg.»", false),
+    ("is-vhr-semirremolque-18", 40.0, "«40.0 deg.»", false),
+    ("is-vhr-camion-remolque-22", 33.3, "«33.3 deg.»", false),
+    ("is-vhr-camion-remolque-25", 33.9, "«33.9 deg.»", false),
 ];
 
 /// Design vehicles whose standard prints no radius, only the angle of their

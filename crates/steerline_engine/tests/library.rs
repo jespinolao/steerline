@@ -130,6 +130,7 @@ fn only_the_sources_of_a_body_plan_name_it() {
 /// prints the 2,6 m of the plough truck, narrower than its 3,7 m blade;
 /// Ireland's DN-GEO-03060 prints the track of each vehicle, up to 0,10 m inside
 /// each side of its body;
+/// Iceland's guide gives the track of its vehicles, 2,5 cm inside each side;
 /// Taiwan's MOTC draws the car's wheels 0,15 m inside each side of its body; and
 /// request no. 28 gives the outer width of the wheels of the Netherlands'
 /// vehicles.
@@ -161,6 +162,7 @@ fn rear_wheel_traces_match_the_documented_width() {
             && !matches!(v.class.as_str(), "Bus" | "Camión"))
             || unit.rear_axle.track == 0.0
             || v.id.starts_with("nl-crow-")
+            || v.id.starts_with("is-vhr-")
             || v.id.starts_with("ie-dngeo-")
             || WIDTH_OVER_THE_REAR_WHEELS.contains(&v.id.as_str());
         let half = if has_documented_wheel_envelope {
@@ -236,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 332);
+    assert_eq!(ids.len(), 341);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 332);
+    assert_eq!(ids.len(), 341);
 }
 
 #[test]
@@ -391,6 +393,7 @@ fn every_builtin_names_its_silhouette() {
             | "za-redbook-automovil"
             | "cz-metodika-automovil"
             | "sk-ssc-automovil"
+            | "is-vhr-automovil"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -450,6 +453,7 @@ fn every_builtin_names_its_silhouette() {
             | "za-redbook-bus"
             | "cz-metodika-bus-3-ejes"
             | "sk-ssc-bus"
+            | "is-vhr-bus-3-ejes"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -527,6 +531,10 @@ fn every_builtin_names_its_silhouette() {
             | "sk-ssc-camion-2-ejes"
             | "sk-ssc-camion-3-ejes"
             | "sk-ssc-camion-remolque"
+            | "is-vhr-camion-pequeno"
+            | "is-vhr-camion"
+            | "is-vhr-camion-remolque-22"
+            | "is-vhr-camion-remolque-25"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -589,6 +597,8 @@ fn every_builtin_names_its_silhouette() {
             | "za-redbook-semirremolque"
             | "cz-metodika-semirremolque"
             | "sk-ssc-semirremolque"
+            | "is-vhr-semirremolque-16"
+            | "is-vhr-semirremolque-18"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
@@ -605,6 +615,7 @@ fn every_builtin_names_its_silhouette() {
             | "il-hanchayot-bus-articulado"
             | "il-hanchayot-bus-articulado-largo"
             | "sk-ssc-bus-articulado"
+            | "is-vhr-bus-articulado"
             | "aashto-a-bus" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),
