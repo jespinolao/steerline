@@ -28,7 +28,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 
 ## Points forts
 
-- **Plus de 300 véhicules** : véhicules de référence des normes de plus de 30 pays et régions, et voitures, bus, camions, motos et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
+- **Plus de 350 véhicules** : véhicules de référence des normes de plus de 30 pays et régions, et voitures, bus, camions, motos et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
 - **Chaque dimension a sa source** : chaque valeur indique le document dont elle provient.
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.
@@ -48,6 +48,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | États-Unis | AASHTO | 19 | AASHTO |
 | Canada (Colombie-Britannique) | BC MoTI | 7 | BC MoTI 2019 |
 | Mexique | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chili | REDEVU | 8 | MOP |
 | Pérou | DG-2018 | 9 | DG-2018 |
 | Paraguay | AASHTO | 15 | MOPC 2019 |

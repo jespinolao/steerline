@@ -221,6 +221,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **Hanchayot 2020 (Israel)**: based on two guidelines of Israel: up to 50 km/h, Table 4.4 of those for urban streets (*Hanchayot le-tichnun rechovot be-arim*, 2020), and from 60 km/h, Table 5.1 of those for interurban roads (Netivei Israel, 2018); from 30 to 120 km/h.
 - **Red Book 2000 (South Africa)**: based on Table 7.12 of the *Guidelines for Human Settlement Planning and Design*, the "Red Book" (volume 2, chapter 7, 2000), the one of the minimum radii of urban roads; from 30 to 120 km/h. The guide that replaced that edition in 2019 gives no side friction.
 - **RDG 2023 (Ghana)**: based on Table 7.2 of the *Ghana Road Design Guide 2023* of the Ministry of Roads and Highways, the side friction that it recommends for design; from 20 to 120 km/h. It is the same as the Japanese one, value by value. On the ramps of interchanges, the guide allows tighter curves, without saying with what friction: there, the **Side friction** field accepts another value.
+- **SOPTRAVI 1996 (Honduras)**: based on Tabla 3-I-6 of SOPTRAVI's *Manual de Carreteras*, volume 3, *Instrucciones de Diseño* (December 1996), the one of the absolute minimum radii, which gives the same friction with any superelevation; from 30 to 100 km/h. On the curves of an intersection, the manual says that a higher friction is accepted, and gives no figures.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
@@ -826,6 +827,15 @@ And seven design vehicles of Ghana, those of the *Ghana Road Design Guide 2023* 
 | `gh-rdg-bus-12` | Bus L-12, 12.10 m | Large Vehicle Type 2 (Heavy truck/ large Bus) |
 | `gh-rdg-semirremolque-17` | Tractor-semitrailer T-17, 16.50 m | Trailer Type 1 (Light semi-trailer truck) |
 | `gh-rdg-semirremolque-21` | Tractor-semitrailer T-21, 21.00 m | Trailer Type 2 (Heavy semi-trailer truck) |
+
+And four design vehicles of Honduras, those of the *Manual de Carreteras* of its Secretaría de Obras Públicas, Transporte y Vivienda (SOPTRAVI), volume 3, *Instrucciones de Diseño* (December 1996): a passenger car, a bus and two tractor-semitrailers, with four and five axles. A plate gives the dimensions of each one and three radii of its turn, without saying where it measures them: the turning radius is read at the outer front wheel; the largest one, at the front corner, and the smallest one, at the inner side. Each vehicle takes the smaller of the angles that the first two ask for: that of the corner on the passenger car and the T3-S2, and that of the wheel on the bus and the T2-S2. With it, the inner side of the car passes 0.22 m outside that of its plate, and that of the bus, 0.17 m, because those three radii do not come from one angle. The T2-S2 sweeps more than its own plate, which draws a shorter tractor than the one it labels. The manual gives no heights: the car is 1.94 m high, like the 250 series Toyota Prado sold there; the bus, 3.74 m, like an Irizar i6S coach, and the two combinations, 4.12 m, like the common dry vans of North America. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `hn-soptravi-automovil` | Passenger car Ap, 5.80 m | vehículo tipo Ap |
+| `hn-soptravi-bus` | Bus B, 9.10 m | vehículo tipo B (Bus) |
+| `hn-soptravi-semirremolque-t2-s2` | Tractor-semitrailer T2-S2, 16.00 m | vehículo tipo T2-S2 |
+| `hn-soptravi-semirremolque-t3-s2` | Tractor-semitrailer T3-S2, 17.90 m | vehículo tipo T3-S2 |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

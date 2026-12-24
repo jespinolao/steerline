@@ -45,6 +45,7 @@ pub enum Category {
     Slovakia,
     Iceland,
     Ghana,
+    Honduras,
     Car,
     Suv,
     Pickup,
@@ -65,7 +66,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 50] = [
+const CATEGORIES: [Category; 51] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -98,6 +99,7 @@ const CATEGORIES: [Category; 50] = [
     Category::Slovakia,
     Category::Iceland,
     Category::Ghana,
+    Category::Honduras,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -154,6 +156,7 @@ impl Category {
             Category::Slovakia => tr!("category", "sk-ssc"),
             Category::Iceland => tr!("category", "is-vhr"),
             Category::Ghana => tr!("category", "gh-rdg"),
+            Category::Honduras => tr!("category", "hn-soptravi"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -300,6 +303,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Iceland
     } else if v.id.starts_with("gh-rdg-") {
         Category::Ghana
+    } else if v.id.starts_with("hn-soptravi-") {
+        Category::Honduras
     } else {
         Category::Custom
     }
@@ -375,6 +380,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Slovakia => " (SSC)",
         Category::Iceland => " (Veghönnunarreglur)",
         Category::Ghana => " (RDG)",
+        Category::Honduras => " (SOPTRAVI)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1395,6 +1401,7 @@ mod tests {
             "sk-ssc-mio",
             "is-vhr-mio",
             "gh-rdg-mio",
+            "hn-soptravi-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

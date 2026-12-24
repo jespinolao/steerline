@@ -1,0 +1,72 @@
+# Tracto con semirremolque T3-S2 17,90 m (SOPTRAVI): el «vehículo tipo T3-S2»,
+# tracto de tres ejes y semirremolque de dos, vehículo de diseño de las
+# carreteras de Honduras, SOPTRAVI, Manual de Carreteras, tomo 3:
+# Instrucciones de Diseño (diciembre de 1996), capítulo I, p. 37, gráfico
+# 3-I-16.
+id = "hn-soptravi-semirremolque-t3-s2"
+name = "Tracto con semirremolque T3-S2 17,90 m (SOPTRAVI)"
+class = "vehículo tipo T3-S2"
+# atan(5.50 / (sqrt(14.10² - 6.40²) - 1.30)) = 26.026°
+max_steer = 0.454234
+silueta = "semirremolque"
+
+[[units]]
+length = 7.750
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "El manual no da el alto de sus vehículos. Se toma el de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. Lo mismo da un contenedor de 9 pies y 6 pulgadas, 2,896 m, de los que recibe la terminal de Puerto Cortés (Operadora Portuaria Centroamericana, Condiciones Comerciales Generales, p. 1), sobre un chasis de 40 pies con el piso a 48 pulgadas, 1,219 m (Triton, hoja del 40ft Gooseneck Chassis, p. 2): 2,896 + 1,219 = 4,115 m. El manual centroamericano de diseño geométrico de carreteras (SIECA, 2011, cuadro de dimensiones de la p. 38) imprime 4,10 m en sus conjuntos. El máximo legal es de 4,15 m (Acuerdo Centroamericano sobre Circulación por Carreteras, versión 2014, artículo 13, p. 14). Se aplica también al tracto (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.900
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.180
+
+[units.steer_axle]
+position = 0.900
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.400
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 12.590
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "El manual no da el alto de sus vehículos. Se toma el de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. Lo mismo da un contenedor de 9 pies y 6 pulgadas, 2,896 m, de los que recibe la terminal de Puerto Cortés (Operadora Portuaria Centroamericana, Condiciones Comerciales Generales, p. 1), sobre un chasis de 40 pies con el piso a 48 pulgadas, 1,219 m (Triton, hoja del 40ft Gooseneck Chassis, p. 2): 2,896 + 1,219 = 4,115 m. El manual centroamericano de diseño geométrico de carreteras (SIECA, 2011, cuadro de dimensiones de la p. 38) imprime 4,10 m en sus conjuntos. El máximo legal es de 4,15 m (Acuerdo Centroamericano sobre Circulación por Carreteras, versión 2014, artículo 13, p. 14)" }
+front_overhang = 0.910
+rear_overhang = 2.400
+corner_chamfer = 0.0
+towed_from_hitch = 9.280
+
+[units.rear_axle]
+position = 10.190
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-16 «Radio mínimo de giro para un vehículo tipo T3-S2», capítulo I, p. 37, «vehículo tipo T3-S2»: planta acotada: «1.8», «1.2», «7.9», «1.2», «4.9» y «0.9», «15.2» entre ejes extremos, «17.9» de largo y «2.6» de ancho; Gráfico 3-I-12 «Vehículos de transporte automotor autorizados por la Dirección General de Transporte para circular en Honduras», capítulo I, p. 33: vista lateral, con la quinta rueda"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 0,90 + 4,90 + 1,20 + 7,90 + 1,20 + 1,80 = 17,90 m, con 4,90 + 1,20 + 7,90 + 1,20 = 15,20 m entre ejes extremos. Cada par de ejes se trata con uno equivalente en su centro: 4,90 + 1,20 / 2 = 5,50 m de batalla del tracto; 1,20 / 2 + 7,90 + 1,20 / 2 = 9,10 m de un centro al otro, y 1,20 / 2 + 1,80 = 2,40 m de voladizo trasero. El manual no acota el pivote: va 0,18 m delante del centro del par del tracto, donde el modelo pasa por el radio interior impreso en el giro de 180°. Es casi donde lo dibuja el Gráfico 3-I-12, a unos 0,15 m, leídos con los 1,20 m de ese par como escala. Del pivote al eje equivalente hay entonces 9,10 + 0,18 = 9,28 m. Tampoco acota la cola del tracto, que va 1,35 m detrás del centro de su par, ni el frente del semirremolque, 0,91 m delante del pivote, como en el WB-12 de AASHTO de la biblioteca: 0,91 + 9,28 + 2,40 = 12,59 m de semirremolque. La planta dibuja una línea a unos 1,2 m de ese centro, que puede ser la cola: se toma la mayor (lado seguro)"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-16 «Radio mínimo de giro para un vehículo tipo T3-S2», capítulo I, p. 37: dibuja las ruedas con la cara exterior en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da vías ni neumáticos, y dibuja cada rueda con su cara exterior en el costado de la carrocería. Ahí se pone (vía + ancho de neumático = ancho), con un neumático de 0,30 m, supuesto, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales (lado seguro)"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-16 «Radio mínimo de giro para un vehículo tipo T3-S2», capítulo I, p. 37: «13.7 Radio de giro», «14.1 m Máx.» y «5.9 m Mín.»; capítulo I, p. 30: los gráficos «indican el radio mínimo de giro para cuatro tipos de vehículos»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice dónde mide sus radios. El de giro se lee en la cara exterior de la rueda delantera exterior, en el costado de la carrocería, donde la dibuja el gráfico: es la lectura con que sale también, a 4 cm o menos, el máximo, el de la esquina delantera exterior; en el centro del neumático o del eje, la esquina pasaría por fuera de él. δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,50 m, w = 2,60 m y R = 13,70 m: atan(5,50 / (√(13,70² − 5,50²) − 1,30)) = 26,058°. Leído en la esquina, el máximo pide un ángulo algo menor, y rige (lado seguro): δ = atan(L / (√(Re² − (L + a)²) − w / 2)), con a = 0,90 m y Re = 14,10 m: atan(5,50 / (√(14,10² − 6,40²) − 1,30)) = 26,026°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La cara exterior de la rueda pasa entonces a 13,71 m, frente a los 13,7 m impresos. En el giro de 180°, la esquina pasa a 14,10 m y el costado interior del semirremolque, a 5,90 m, frente a los 14,1 y los 5,9 m impresos (prueba crates/steerline_engine/tests/soptravi.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-16 «Radio mínimo de giro para un vehículo tipo T3-S2», capítulo I, p. 37: la planta acotada dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta acotada"

@@ -1,0 +1,14 @@
+# Automóvil Ap 5,80 m (SOPTRAVI): ficha de forma del modelo 3D. Vehículo de
+# diseño de Honduras (SOPTRAVI, 1996), de 1,94 m de alto, los de un
+# utilitario deportivo: la forma de la Chevrolet Suburban del automóvil 5,79
+# m de REDEVU, que tiene casi sus cotas, a las medidas de su archivo. La
+# ficha solo cambia el color; las ruedas son más grandes, del tamaño de las
+# del Toyota Prado.
+base = "redevu-auto-579"
+vehicles = ["hn-soptravi-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [234, 236, 236]
+paint_note = "color de catálogo: Super White 2, el blanco del Toyota Land Cruiser 300 que vende Toyota Honduras, en un tono suave"

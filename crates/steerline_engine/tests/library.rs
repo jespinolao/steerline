@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 348);
+    assert_eq!(ids.len(), 352);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 348);
+    assert_eq!(ids.len(), 352);
 }
 
 #[test]
@@ -395,6 +395,7 @@ fn every_builtin_names_its_silhouette() {
             | "sk-ssc-automovil"
             | "is-vhr-automovil"
             | "gh-rdg-automovil"
+            | "hn-soptravi-automovil"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -456,6 +457,7 @@ fn every_builtin_names_its_silhouette() {
             | "sk-ssc-bus"
             | "is-vhr-bus-3-ejes"
             | "gh-rdg-bus-12"
+            | "hn-soptravi-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -606,6 +608,8 @@ fn every_builtin_names_its_silhouette() {
             | "is-vhr-semirremolque-18"
             | "gh-rdg-semirremolque-17"
             | "gh-rdg-semirremolque-21"
+            | "hn-soptravi-semirremolque-t2-s2"
+            | "hn-soptravi-semirremolque-t3-s2"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

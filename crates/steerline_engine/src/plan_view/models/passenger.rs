@@ -295,6 +295,7 @@ fn profile(id: &str) -> &'static Profile {
         | "au-austroads-automovil-remolque"
         | "tw-motc-automovil"
         | "ke-rdm-utilitario"
+        | "hn-soptravi-automovil"
         | "aashto-p" => &DESIGN_LARGE,
         _ => &DESIGN_CAR,
     }

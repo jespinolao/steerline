@@ -28,7 +28,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 
 ## Tärkeimmät ominaisuudet
 
-- **Yli 300 ajoneuvoa**: yli 30 maan ja alueen standardien ja ohjeiden mitoitusajoneuvot sekä henkilöautot, linja-autot, kuorma-autot, moottoripyörät ja työkoneet valmistajien tietojen mukaan, ja lisäksi **omat ajoneuvosi**.
+- **Yli 350 ajoneuvoa**: yli 30 maan ja alueen standardien ja ohjeiden mitoitusajoneuvot sekä henkilöautot, linja-autot, kuorma-autot, moottoripyörät ja työkoneet valmistajien tietojen mukaan, ja lisäksi **omat ajoneuvosi**.
 - **Jokaisella mitalla on lähde**: kunkin arvon kohdalla mainitaan asiakirja, josta se on peräisin.
 - **Perävaunut ja nivelajoneuvot**: puoliperävaunuyhdistelmät, kahden perävaunun yhdistelmät ja nivellinja-autot; asennot, joissa suurin nivelkulma ylittyy, piirretään punaisella.
 - **Takapyörä- ja runko-ohjaus**: nelipyöräohjaus, jossa takapyörät kääntyvät vastakkaiseen suuntaan kuin etupyörät, pelkkä takapyöräohjaus (haarukkatrukit, konttikurottajat), runko-ohjatut kuormaajat ja dumpperit, tiehöylät, joissa on sekä etupyörä- että runko-ohjaus, sekä liukuohjaus.
@@ -48,6 +48,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | USA | AASHTO | 19 | AASHTO |
 | Kanada (Brittiläinen Kolumbia) | BC MoTI | 7 | BC MoTI 2019 |
 | Meksiko | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |
 | Peru | DG-2018 | 9 | DG-2018 |
 | Paraguay | AASHTO | 15 | MOPC 2019 |

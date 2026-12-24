@@ -500,7 +500,8 @@ mod tests {
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (Sudáfrica)",
-                "RDG 2023 (Ghana)"
+                "RDG 2023 (Ghana)",
+                "SOPTRAVI 1996 (Honduras)"
             ]
         );
         assert_eq!(index, 0);

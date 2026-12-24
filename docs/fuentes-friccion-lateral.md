@@ -511,6 +511,22 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|
 | f | 0,15 | 0,15 | 0,15 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
 
+## SOPTRAVI 1996 (Honduras)
+
+**Basada en** el *Manual de Carreteras* de Honduras, tomo 3, *Instrucciones de Diseño*, de la Secretaría de Obras Públicas, Transporte y Vivienda (SOPTRAVI), diciembre de 1996: la Tabla 3-I-6 «Radios mínimos absolutos», capítulo I, p. 11, fila «Fricción Lateral», por velocidad directriz, de 30 a 100 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «SOPTRAVI 1996», la sigla de la secretaría que publicó el manual y el año de su edición.
+- **A 90 km/h** la tabla imprime «13», sin el cero ni el punto. Es 0,13: con ese valor salen los nueve radios de su columna, y con 0,12 o 0,14 se apartarían más de 11 m.
+- **Los radios de la tabla.** El manual usa la fórmula de Steerline (p. 8) y la misma f con sus nueve peraltes, de 2 a 10 %. Con ella salen sus 72 radios, a 0,5 m o menos (prueba `soptravi_1996_is_its_table_3_i_6`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Son máximos.** El manual recomienda usar valores menores (p. 8), y en sus radios deseables pide menos de la mitad (p. 12).
+- **Las intersecciones.** El manual dice que en ellas los conductores aceptan una fricción mayor que en un tramo de ruta con el mismo radio (p. 111), y no da cifras.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,18, por su regla general. En una curva de 15 m sin peralte da 18,5 km/h, como la Norma 3.1-IC.
+- **Sobre 100 km/h** Steerline aplica la última fila, 0,13, y la nota del cuadro nombra los 100 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,18 | 0,17 | 0,16 | 0,15 | 0,15 | 0,14 | 0,13 | 0,13 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

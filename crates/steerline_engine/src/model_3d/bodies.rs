@@ -150,7 +150,7 @@ impl Style {
             // cabina simple (su ficha de forma).
             "ficha-pickup-ford-f150-xl-2024" | "aashto-p-t" | "aashto-p-b" => Self::SingleCab,
             // Los automóviles de diseño de 5,79 m (REDEVU y AASHTO), de 5,80 m
-            // (DNIT y Kenia), de 5,20 m (Austroads), este solo o con su
+            // (DNIT, Kenia y Honduras), de 5,20 m (Austroads), este solo o con su
             // remolque, y de 5,50 m (Taiwán) se modelan como una Chevrolet
             // Suburban, y los turismos de diseño de Japón, de Corea y de
             // China, de 2,0 m de alto, y los de las WR-D polacas, de la N100
@@ -185,6 +185,7 @@ impl Style {
             | "sk-ssc-automovil"
             | "is-vhr-automovil"
             | "gh-rdg-automovil"
+            | "hn-soptravi-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

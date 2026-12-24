@@ -28,7 +28,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Mehr als 300 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 30 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Mehr als 350 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 30 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
@@ -48,6 +48,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | USA | AASHTO | 19 | AASHTO |
 | Kanada (British Columbia) | BC MoTI | 7 | BC MoTI 2019 |
 | Mexiko | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |
 | Peru | DG-2018 | 9 | DG-2018 |
 | Paraguay | AASHTO | 15 | MOPC 2019 |

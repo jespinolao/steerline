@@ -2043,6 +2043,64 @@ El primer canal del tráiler es la excepción: el T-17 pide 0,11 m más. En los 
 - **El vehículo de 10 m** con que la guía calcula los recortes de las esquinas en las vías de los barrios residenciales (Table 8.20, p. 8-86): 2,5 m de ancho, 1,5 m de voladizo delantero, 5,0 m entre ejes y 9,0 m de radio mínimo de giro. No está entre sus vehículos de diseño, y no le da nombre ni alto.
 - **Los cuatro vehículos del *Manual for Low Volume Roads*** del mismo ministerio (Part A, 2019, Table A.5.2, p. 40), el de los caminos de poco tránsito. Se basan en los de AASHTO, y la tabla no alcanza para construirlos todos: las cotas del automóvil suman 4,85 m, y no los 4,7 de su largo, y el semirremolque trae una sola distancia entre ejes, de 12,2 m, y un radio de giro de 5,8 m, menor que el del automóvil. Su camión y su bus tienen el largo, los voladizos, la batalla y el radio de giro del L-9 y del bus de la guía.
 
+## Vehículos de diseño de Honduras (SOPTRAVI)
+
+Recopilado el 2026-12-24. Fuente: Secretaría de Obras Públicas, Transporte y Vivienda de Honduras (SOPTRAVI), *Manual de Carreteras*, tomo 3, *Instrucciones de Diseño*, diciembre de 1996, capítulo I:
+- Gráficos 3-I-13 a 3-I-16, pp. 34 a 37: una lámina por vehículo, con su planta acotada, sus giros de 30° a 180° y tres radios rotulados: «Radio de giro», «Máx.» y «Mín.»;
+- Gráfico 3-I-12, p. 33: las vistas laterales, sin cotas, de los camiones y los conjuntos autorizados a circular en el país.
+
+El manual sigue en uso: el Tribunal Superior de Cuentas de Honduras lo pone, sin distinguir tomos, en la base legal de un informe de febrero de 2026 (02-IT-2026-DEP-GSP, p. 2), sobre una obra de la Secretaría de Infraestructura y Transporte, hoy a cargo de las carreteras. El manual centroamericano de diseño geométrico de la SIECA es más nuevo (3.ª edición, 2011) y toma los vehículos de AASHTO (p. 38), que la biblioteca trae de su edición de 2018 (`aashto-…`).
+
+Se agregan los cuatro, con «(SOPTRAVI)» en su nombre: el manual no lleva código, y se nombra por la sigla de la secretaría que lo publicó.
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `hn-soptravi-automovil` | vehículo tipo Ap | 2,10 | 5,80 | 1,94 | 0,90 | 3,40 | — | 1,50 | 7,3 | 31,922° |
+| `hn-soptravi-bus` | vehículo tipo B (Bus) | 2,60 | 9,10 | 3,74 | 1,20 | 6,10 | — | 1,80 | 12,8 | 31,503° |
+| `hn-soptravi-semirremolque-t2-s2` | vehículo tipo T2-S2 | 2,60 | 16,00 | 4,12 | 1,20 | 4,80 + 7,78 | −0,18 | 2,40 | 12,2 | 25,830° |
+| `hn-soptravi-semirremolque-t3-s2` | vehículo tipo T3-S2 | 2,60 | 17,90 | 4,12 | 0,90 | 5,50 + 9,28 | −0,18 | 2,40 | 13,7 | 26,026° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su par, y, en el semirremolque, del pivote al centro del suyo. «Enganches» da dónde va el pivote: por delante (−) del centro de los ejes traseros del tracto. El voladizo trasero es el de la última unidad. El radio es el «Radio de giro», el de la rueda.
+
+### Lo que la biblioteca deriva o supone
+
+- **Dónde se miden los radios.** El manual no lo dice. El «Radio de giro» se lee en la cara exterior de la rueda delantera exterior, en el costado de la carrocería, donde la dibujan las láminas. Con esa lectura, la esquina delantera exterior pasa por el «Máx.», a 4 cm o menos, en tres de los cuatro. En esos tres, con el radio en el centro del neumático pasaría de 0,09 a 0,14 m por fuera, y en el del eje delantero, de 0,85 a 1,16 m.
+- **Entre la rueda y la esquina rige el ángulo menor:** el de la esquina en el automóvil Ap y en el T3-S2, y el de la rueda en el bus B y en el T2-S2. En la rueda, δ = atan(L / (√(R² − L²) − w / 2)); en la esquina, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L la distancia entre ejes, a el voladizo delantero y w el ancho.
+- **El tracto del T2-S2.** Su lámina rotula 4,8 m entre ejes y dibuja unos 4,1, a la escala del largo impreso. Sus tres radios son casi los de un tracto de 4,0 m. Rigen las cotas rotuladas, que suman los 13,0 y los 16,0 m de la misma lámina, y el conjunto barre más que ella (lado seguro).
+- **El pivote,** que el manual no acota, va 0,18 m delante del centro de los ejes traseros del tracto. Ahí el T3-S2 pasa por el radio interior de su lámina, y casi ahí dibuja el Gráfico 3-I-12 la quinta rueda, a unos 0,15 m. El T2-S2 lleva el mismo: el radio interior de la suya no sirve para ubicarlo, porque es el de otro tracto.
+- **La cola del tracto y el frente del semirremolque,** que tampoco acota: 1,35 m detrás de ese centro y 0,91 m delante del pivote, como en el WB-12 de AASHTO.
+- **Ejes:** los dos de cada par, a los 1,2 m que acotan las láminas, con un eje equivalente en su centro.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, donde lo dibujan las láminas, con un neumático de 0,30 m. La única vía impresa, los 1,8 m del automóvil, se lee entre los centros de los neumáticos, y así ese borde cae también en el costado.
+- **El largo** es el de las láminas. Para la distancia de visibilidad en un cruce, el manual toma otros, en metros enteros: 6 m el Ap y 17 m el T3-S2 (p. 100), menos que los 17,9 de su lámina.
+- **Alturas:** el manual no las da. El automóvil toma 1,94 m, los de un utilitario deportivo, el Toyota Prado de la serie 250; el bus, 3,74 m, los de un autocar, el Irizar i6S, y los dos conjuntos, 4,12 m, los de los furgones corrientes de Norteamérica (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, que toman los vehículos cuya norma no da uno.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantas acotadas.
+- **Dibujos:** el automóvil lleva la forma de la Chevrolet Suburban del P de AASHTO, de casi las mismas cotas, con ruedas del tamaño de las del Prado (265/65R18). El bus es un autocar de piso alto, con la puerta a la derecha y detrás de la rueda delantera, porque delante, con 1,20 m de voladizo, no cabe. Los dos tractos son de capó, como los dibuja el Gráfico 3-I-12: el T2-S2, con cabina diurna y un furgón, y el T3-S2, con camarote y un contenedor de 40 pies sobre su chasis.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior del bus y del T2-S2 en su «Radio de giro», y la esquina delantera exterior del automóvil y del T3-S2 en su «Máx.», con hasta 1 mm por fuera. El otro radio de cada uno queda por fuera del impreso: la rueda del automóvil, 4 cm (`CAR_WHEEL_OUTSIDE`, en la prueba que sigue), y la del T3-S2, 1,5; la esquina del bus, 1 cm, y la del T2-S2, 12.
+- `crates/steerline_engine/tests/soptravi.rs` comprueba el nombre, la clase, que es el rótulo de su lámina, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, el pivote y las ruedas, y hace el giro de 180° de cada lámina, con el centro del eje delantero en su círculo desde el inicio:
+
+| Vehículo | «Radio de giro» | Modelo | «Máx.» | Modelo | «Mín.» | Modelo |
+|---|---|---|---|---|---|---|
+| Ap | 7,3 | 7,34 | 7,8 | 7,80 | 4,2 | 4,42 |
+| B | 12,8 | 12,80 | 13,4 | 13,41 | 8,5 | 8,67 |
+| T2-S2 | 12,2 | 12,20 | 12,6 | 12,72 | 5,8 | 5,37 |
+| T3-S2 | 13,7 | 13,71 | 14,1 | 14,10 | 5,9 | 5,90 |
+
+- **El automóvil y el bus barren menos por dentro que su lámina,** 0,22 y 0,17 m: sus tres radios no salen de un mismo ángulo, y rige el menor, como en el bus de Kenia. La prueba deja las dos diferencias a la vista (`INNER_UNREACHED`). Las cotas del Ap son las del P de AASHTO, y la batalla y los voladizos del B, los de su camión SU. La edición de AASHTO de 2004 les da 4,40 y 8,60 m de radio interior, a 2 y 7 cm de los del modelo (los reproduce el manual centroamericano de diseño geométrico de la SIECA, 2011, cuadro de radios mínimos de la p. 39).
+- **El T2-S2 barre más que la suya:** 0,43 m por dentro, y 0,12 m por fuera en la esquina (`T2_S2_INSIDE` y `T2_S2_CORNER`). Con un tracto de 4,0 m entre ejes, esas diferencias bajan a 7 y 4 cm, como muestra la misma prueba.
+- **El radio interior del T3-S2 no comprueba nada,** porque su pivote se puso donde lo da. Con el pivote sobre el centro del par, sería de 6,05 m.
+- **En un círculo completo,** los dos conjuntos se acercan más al centro que en el giro de 180° de su lámina: hasta 4,85 m el T2-S2 y 5,09 m el T3-S2.
+
+Las láminas dibujan también los giros de 30° a 150°, sin rotular sus radios y sin una escala común entre sus líneas: no se comparan.
+
+### Lo que no se agregó
+
+- **El camión C-2** de las tablas de bordes de las intersecciones (pp. 88 a 91). El manual no da sus cotas ni una lámina de su giro; solo 9 m de largo (p. 100). Para un camión así está el `aashto-su-9`.
+- **Los demás camiones y conjuntos del Gráfico 3-I-12,** que los dibuja sin cotas.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

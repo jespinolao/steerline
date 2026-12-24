@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 319] = [
+const PUBLISHED: [(&str, f64, &str); 323] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1178,6 +1178,21 @@ const PUBLISHED: [(&str, f64, &str); 319] = [
     ("gh-rdg-bus-12", 11.5, "«CTR = 11.5m»"),
     ("gh-rdg-semirremolque-17", 12.5, "«CTR = 12.50m»"),
     ("gh-rdg-semirremolque-21", 12.5, "«CTR = 12.50m»"),
+    // Honduras's manual (SOPTRAVI, 1996), Gráficos 3-I-13 to 3-I-16: the
+    // «Radio de giro», read at the outer face of the outer front wheel, which the
+    // plates draw at the side of the body.
+    ("hn-soptravi-automovil", 7.3, "«7.3 m» «Radio de giro»"),
+    ("hn-soptravi-bus", 12.8, "«12.8 m Radio de giro»"),
+    (
+        "hn-soptravi-semirremolque-t2-s2",
+        12.2,
+        "«12.2 m Radio de giro»",
+    ),
+    (
+        "hn-soptravi-semirremolque-t3-s2",
+        13.7,
+        "«13.7 Radio de giro»",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1266,7 +1281,12 @@ const PUBLISHED: [(&str, f64, &str); 319] = [
 /// outermost front point passes on it: the arc of the front corners of a
 /// vehicle in `FRONT_CORNERS`, else the plan's square corner. The wheel
 /// passes on or outside its kerb radius.
-const WALL: [(&str, f64, &str); 8] = [
+const WALL: [(&str, f64, &str); 10] = [
+    // The largest radius of two of Honduras's plates («Máx.»), read at the
+    // outer front corner: its angle is 0,23° smaller than that of the wheel on
+    // the car, and 0,03° on the T3-S2. Their wheels pass at 7,342 and 13,715 m.
+    ("hn-soptravi-automovil", 7.8, "«7.8 m Max.»"),
+    ("hn-soptravi-semirremolque-t3-s2", 14.1, "«14.1 m Máx.»"),
     // The outer circle of Hong Kong's Austin bus, read at the front corner:
     // with the wheel on the middle circle, that corner would pass 1 mm inside
     // it. And that of its container vehicle, 12,80 m, less the 600 mm that its
@@ -1332,7 +1352,12 @@ const WALL: [(&str, f64, &str); 8] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 50] = [
+const CLEARANCE: [(&str, f64, &str); 52] = [
+    // The same radius on Honduras's bus and T2-S2, where the wheel governs: the
+    // square corner passes 1 cm outside it, and 12 cm on the T2-S2, whose plate
+    // draws a shorter tractor than it labels (tests/soptravi.rs).
+    ("hn-soptravi-bus", 13.4, "«13.4 m Max.»"),
+    ("hn-soptravi-semirremolque-t2-s2", 12.6, "«12.6 m Máx.»"),
     // Their kerb-to-kerb circles, read at the tyre's centre, govern: the
     // corner passes outside the wall-to-wall ones.
     (

@@ -221,6 +221,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **Hanchayot 2020 (Israel)**: basada en dos directrices de Israel: hasta 50 km/h, la tabla 4.4 de las de calles urbanas (*Hanchayot le-tichnun rechovot be-arim*, 2020), y desde 60 km/h, la tabla 5.1 de las de carreteras interurbanas (Netivei Israel, 2018); de 30 a 120 km/h.
 - **Red Book 2000 (Sudáfrica)**: basada en la Table 7.12 de las *Guidelines for Human Settlement Planning and Design*, el «Red Book» (volumen 2, capítulo 7, 2000), la de los radios mínimos de las vías urbanas; de 30 a 120 km/h. La guía que reemplazó esa edición en 2019 no trae fricción lateral.
 - **RDG 2023 (Ghana)**: basada en la Table 7.2 de la *Ghana Road Design Guide 2023* del Ministry of Roads and Highways, la de la fricción que recomienda para el diseño; de 20 a 120 km/h. Es la misma que la japonesa, valor por valor. En los ramales de los enlaces, la guía admite curvas más cerradas, sin decir con qué fricción: en ellos, la casilla **Fricción lateral** acepta otro valor.
+- **SOPTRAVI 1996 (Honduras)**: basada en la Tabla 3-I-6 del *Manual de Carreteras* de la SOPTRAVI, tomo 3, *Instrucciones de Diseño* (diciembre de 1996), la de los radios mínimos absolutos, que da la misma fricción con cualquier peralte; de 30 a 100 km/h. En las curvas de una intersección, el manual dice que se acepta una fricción mayor, y no da cifras.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
@@ -826,6 +827,15 @@ Y siete vehículos de diseño de Ghana, los de la *Ghana Road Design Guide 2023*
 | `gh-rdg-bus-12` | Bus L-12, 12,10 m | Large Vehicle Type 2 (Heavy truck/ large Bus) |
 | `gh-rdg-semirremolque-17` | Tracto con semirremolque T-17, 16,50 m | Trailer Type 1 (Light semi-trailer truck) |
 | `gh-rdg-semirremolque-21` | Tracto con semirremolque T-21, 21,00 m | Trailer Type 2 (Heavy semi-trailer truck) |
+
+Y cuatro vehículos de diseño de Honduras, los del *Manual de Carreteras* de su Secretaría de Obras Públicas, Transporte y Vivienda (SOPTRAVI), tomo 3, *Instrucciones de Diseño* (diciembre de 1996): un automóvil, un bus y dos tractos con semirremolque, de cuatro y de cinco ejes. Una lámina da las cotas de cada uno y tres radios de su giro, sin decir dónde los mide: el de giro se lee en la rueda delantera exterior; el máximo, en la esquina delantera, y el mínimo, en el costado interior. Cada vehículo toma el menor de los ángulos que piden los dos primeros: el de la esquina en el automóvil y en el T3-S2, y el de la rueda en el bus y en el T2-S2. Con él, el costado interior del automóvil pasa 0,22 m por fuera del de su lámina, y el del bus, 0,17 m, porque esos tres radios no salen de un mismo ángulo. El T2-S2 barre más que la suya, que dibuja un tracto más corto que el que rotula. El manual no da las alturas: el automóvil mide 1,94 m, los del Toyota Prado de la serie 250 que se vende allá; el bus, 3,74 m, los de un autocar Irizar i6S, y los dos conjuntos, 4,12 m, los de los furgones corrientes de Norteamérica. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `hn-soptravi-automovil` | Automóvil Ap, 5,80 m | vehículo tipo Ap |
+| `hn-soptravi-bus` | Bus B, 9,10 m | vehículo tipo B (Bus) |
+| `hn-soptravi-semirremolque-t2-s2` | Tracto con semirremolque T2-S2, 16,00 m | vehículo tipo T2-S2 |
+| `hn-soptravi-semirremolque-t3-s2` | Tracto con semirremolque T3-S2, 17,90 m | vehículo tipo T3-S2 |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

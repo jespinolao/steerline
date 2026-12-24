@@ -28,7 +28,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 
 ## Najważniejsze funkcje
 
-- **Ponad 300 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 30 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
+- **Ponad 350 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 30 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
 - **Każdy wymiar ma swoje źródło**: przy każdej wartości podano dokument, z którego pochodzi.
 - **Przyczepy, naczepy i pojazdy przegubowe**: ciągniki siodłowe z jedną lub dwiema naczepami i autobusy przegubowe; położenia, w których kąt w przegubie przekracza wartość maksymalną, są rysowane na czerwono.
 - **Skręt osi tylnej i przegub ramy**: koła tylne skręcające przeciwnie do przednich, skręt samą osią tylną (wózki widłowe, reach stackery), ładowarki i wozidła z przegubem środkowym, równiarki z kierowanymi kołami przednimi i przegubem ramy oraz sterowanie burtowe.
@@ -48,6 +48,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | USA | AASHTO | 19 | AASHTO |
 | Kanada (Kolumbia Brytyjska) | BC MoTI | 7 | BC MoTI 2019 |
 | Meksyk | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |
 | Peru | DG-2018 | 9 | DG-2018 |
 | Paragwaj | AASHTO | 15 | MOPC 2019 |

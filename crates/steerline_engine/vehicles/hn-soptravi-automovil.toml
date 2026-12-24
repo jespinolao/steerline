@@ -1,0 +1,56 @@
+# Automóvil Ap 5,80 m (SOPTRAVI): el «vehículo tipo Ap», vehículo de diseño de
+# las carreteras de Honduras, SOPTRAVI, Manual de Carreteras, tomo 3:
+# Instrucciones de Diseño (diciembre de 1996), capítulo I, p. 34, gráfico
+# 3-I-13.
+id = "hn-soptravi-automovil"
+name = "Automóvil Ap 5,80 m (SOPTRAVI)"
+class = "vehículo tipo Ap"
+# atan(3.40 / (sqrt(7.80² - 4.30²) - 1.05)) = 31.922°
+max_steer = 0.557141
+silueta = "auto"
+
+[[units]]
+length = 5.800
+width = 2.100
+height = { metres = 1.94, basis = "reference", document = "Toyota Ireland · Land Cruiser, guía del modelo en inglés («Product Guide», 05/2026/LANDCRUISER/IRE)", locator = "p. 9 del PDF, «Performance and efficiency», vista lateral acotada: «1925-1935 mm» de alto, con «4925 mm» de largo", derived = "El manual no da el alto de sus vehículos. El único que imprime para un automóvil, 1,30 m, es el de uno bajo, el del objeto que hay que ver para rebasar (capítulo I, p. 44), y su clase de automóviles incluye «todos los vehículos livianos de dimensiones similares» (capítulo II, p. 19). Se toma, como en el automóvil P de AASHTO, de casi las mismas cotas, el alto de un utilitario deportivo: el Toyota Prado de la serie 250, el más alto de los que vende allá Toyota Honduras cuyo alto se pudo leer. Su ficha en línea de allá no lo trae: se toma el de la guía irlandesa del mismo modelo, que en Irlanda se vende como Land Cruiser, hasta 1935 mm, 1,935 m, que se redondean a 1,940 m. El Land Cruiser 300 mide 1,905 m en la de Toyota Honduras (consultada el 24-12-2026). Para contar el tránsito, el manual pone en la clase «Turismo» a los «busitos que transportan pasajeros» (capítulo II, p. 21): uno más alto, como la Toyota Hiace de techo alto, de 5,915 m de largo y 2,280 m de alto (Toyota del Perú, catálogo de la Hiace, COM0500-1125, 2025, p. 9), va en un vehículo propio, con el alto de su ficha. El máximo legal es de 4,15 m (Acuerdo Centroamericano sobre Circulación por Carreteras, versión 2014, artículo 13, p. 14)" }
+front_overhang = 0.900
+rear_overhang = 1.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.300
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-13 «Radio mínimo de giro para un vehículo tipo Ap», capítulo I, p. 34, «vehículo tipo Ap»: planta acotada: «1.5 m», «3.4 m», «0.9 m», «5.8 m» y «2.1 m» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,40 + 1,50 = 5,80 m"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-13 «Radio mínimo de giro para un vehículo tipo Ap», capítulo I, p. 34: acota la vía, «1.8 m», y el ancho, «2.1 m», y dibuja las ruedas con la cara exterior en el costado"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La vía impresa, 1,80 m, se lee entre los centros de los neumáticos: el gráfico dibuja las ruedas con la cara exterior en el costado, y sus centros quedan a unos 1,85 m, leídos con el ancho como escala. El manual no da el neumático: con el de 0,30 m, supuesto, de la mayoría de los vehículos de diseño de la biblioteca, la cara exterior cae justo en el costado, 1,80 + 0,30 = 2,10 m. Si los 1,80 m fueran entre las caras exteriores, la esquina pasaría a 7,89 m, y no a los 7,8 m impresos"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-13 «Radio mínimo de giro para un vehículo tipo Ap», capítulo I, p. 34: «7.3 m» «Radio de giro», «7.8 m Max.» y «4.2 m Min.»; capítulo I, p. 30: los gráficos «indican el radio mínimo de giro para cuatro tipos de vehículos»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice dónde mide sus radios. El de giro se lee en la cara exterior de la rueda delantera exterior, en el costado de la carrocería, donde la dibuja el gráfico: es la lectura con que sale también, a 4 cm o menos, el máximo, el de la esquina delantera exterior; en el centro del neumático o del eje, la esquina pasaría por fuera de él. δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,40 m, w = 2,10 m y R = 7,30 m: atan(3,40 / (√(7,30² − 3,40²) − 1,05)) = 32,149°. Leído en la esquina, el máximo pide un ángulo algo menor, y rige (lado seguro): δ = atan(L / (√(Re² − (L + a)²) − w / 2)), con a = 0,90 m y Re = 7,80 m: atan(3,40 / (√(7,80² − 4,30²) − 1,05)) = 31,922°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La cara exterior de la rueda pasa entonces a 7,34 m, frente a los 7,3 m impresos. En el giro de 180°, el costado interior pasa a 4,42 m, 0,22 m por fuera del mínimo impreso, 4,2 m (prueba crates/steerline_engine/tests/soptravi.rs): las tres cifras no salen de un mismo ángulo, y rige el menor. Las cotas y el radio de giro son los del automóvil P de AASHTO, cuya edición de 2004 imprime 4,40 m de radio interior, a 2 cm del que da el modelo (lo reproduce el manual centroamericano de diseño geométrico de carreteras de la SIECA, 2011, cuadro de radios mínimos de la p. 39)"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-13 «Radio mínimo de giro para un vehículo tipo Ap», capítulo I, p. 34: la planta acotada dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta acotada"

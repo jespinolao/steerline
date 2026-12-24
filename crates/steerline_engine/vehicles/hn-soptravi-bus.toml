@@ -1,0 +1,56 @@
+# Bus B 9,10 m (SOPTRAVI): el «vehículo tipo B (Bus)», bus de dos ejes,
+# vehículo de diseño de las carreteras de Honduras, SOPTRAVI, Manual de
+# Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996), capítulo I,
+# p. 35, gráfico 3-I-14.
+id = "hn-soptravi-bus"
+name = "Bus B 9,10 m (SOPTRAVI)"
+class = "vehículo tipo B (Bus)"
+# atan(6.10 / (sqrt(12.80² - 6.10²) - 1.30)) = 31.503°
+max_steer = 0.549836
+silueta = "bus"
+
+[[units]]
+length = 9.100
+width = 2.600
+height = { metres = 3.74, basis = "reference", document = "Irizar · Irizar i6S, especificaciones técnicas (catálogo en español, sin fecha impresa; archivo de mayo de 2017)", locator = "p. 4, «Datos generales (vehículo integral)», columna «10,8m»: «Altura» 3.731mm, con «Longitud» 10.780mm y «Anchura» 2.550mm", derived = "El manual no da el alto de sus vehículos. Se toma el de un modelo de autocar que, según la prensa, cubre una ruta del país sobre un chasis más largo, el Irizar i6S, en su versión más corta, de dos ejes y 10,78 m, la más parecida a los 9,10 m de este bus: 3,731 m con el aire acondicionado, redondeado hacia arriba al centímetro. La ficha del i6S Efficient (una página, sin fecha impresa; archivo de octubre de 2026) da 3,73 m al mismo largo; las versiones de 12,20 m o más llegan a 3,931 m. El manual centroamericano de diseño geométrico de carreteras (SIECA, 2011, cuadro de dimensiones de la p. 38) imprime 3,70 m en su bus. El máximo legal es de 4,15 m (Acuerdo Centroamericano sobre Circulación por Carreteras, versión 2014, artículo 13, p. 14)" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-14 «Radio mínimo de giro para un vehículo tipo B (Bus)», capítulo I, p. 35, «vehículo tipo B (Bus)»: planta acotada: «1.8 m», «6.1 m», «1.2 m», «9.1 m» y «2.6 m» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 1,80 = 9,10 m"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-14 «Radio mínimo de giro para un vehículo tipo B (Bus)», capítulo I, p. 35: dibuja las ruedas con la cara exterior en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da vías ni neumáticos, y dibuja cada rueda con su cara exterior en el costado de la carrocería. Ahí se pone (vía + ancho de neumático = ancho), con un neumático de 0,30 m, supuesto, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales (lado seguro)"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-14 «Radio mínimo de giro para un vehículo tipo B (Bus)», capítulo I, p. 35: «12.8 m Radio de giro», «13.4 m Max.» y «8.5 m Min.»; capítulo I, p. 30: los gráficos «indican el radio mínimo de giro para cuatro tipos de vehículos»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice dónde mide sus radios. El de giro se lee en la cara exterior de la rueda delantera exterior, en el costado de la carrocería, donde la dibuja el gráfico: es la lectura con que sale también, a 4 cm o menos, el máximo, el de la esquina delantera exterior; en el centro del neumático o del eje, la esquina pasaría por fuera de él. δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 12,80 m: atan(6,10 / (√(12,80² − 6,10²) − 1,30)) = 31,503°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La esquina pasa entonces a 13,41 m, frente a los 13,4 m impresos. En el giro de 180°, el costado interior pasa a 8,67 m, 0,17 m por fuera del mínimo impreso, 8,5 m (prueba crates/steerline_engine/tests/soptravi.rs): las tres cifras no salen de un mismo ángulo, y rige el menor. La batalla, los voladizos y el radio de giro son los del camión SU de AASHTO, cuya edición de 2004 imprime 8,60 m de radio interior, a 7 cm del que da el modelo (lo reproduce el manual centroamericano de diseño geométrico de carreteras de la SIECA, 2011, cuadro de radios mínimos de la p. 39)"
+
+[[sources]]
+document = "Secretaría de Obras Públicas, Transporte y Vivienda, SOPTRAVI (Honduras) · Manual de Carreteras, tomo 3: Instrucciones de Diseño (diciembre de 1996)"
+locator = "Gráfico 3-I-14 «Radio mínimo de giro para un vehículo tipo B (Bus)», capítulo I, p. 35: la planta acotada dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta acotada"

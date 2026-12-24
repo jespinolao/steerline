@@ -1175,6 +1175,89 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Honduras: la Tabla 3-I-6 del Manual de Carreteras de la SOPTRAVI (1996,
+/// capítulo I, p. 11). Los 72 radios mínimos de la misma tabla, con peraltes de 2
+/// a 10 %, salen con esa f, a 0,5 m o menos. A 90 km/h la tabla imprime «13», por
+/// 0,13: con 0,12 o con 0,14, los radios de esa columna saldrían a más de 11 m.
+#[test]
+fn soptravi_1996_is_its_table_3_i_6() {
+    // (km/h, f, radios impresos en m con un 2, 3, … y 10 % de peralte).
+    let rows: [(f64, f64, [f64; 9]); 8] = [
+        (
+            30.0,
+            0.18,
+            [35.0, 34.0, 32.0, 31.0, 30.0, 28.0, 27.0, 26.0, 25.0],
+        ),
+        (
+            40.0,
+            0.17,
+            [66.0, 63.0, 60.0, 57.0, 55.0, 52.0, 50.0, 48.0, 47.0],
+        ),
+        (
+            50.0,
+            0.16,
+            [109.0, 104.0, 98.0, 94.0, 89.0, 86.0, 82.0, 79.0, 76.0],
+        ),
+        (
+            60.0,
+            0.15,
+            [
+                166.66, 157.4, 149.12, 141.66, 134.91, 128.78, 123.18, 118.05, 113.33,
+            ],
+        ),
+        (
+            70.0,
+            0.15,
+            [
+                226.84, 214.24, 202.96, 192.82, 183.63, 175.29, 167.67, 160.68, 154.25,
+            ],
+        ),
+        (
+            80.0,
+            0.14,
+            [
+                314.8, 296.28, 279.82, 265.09, 251.84, 239.85, 228.95, 218.99, 209.87,
+            ],
+        ),
+        (
+            90.0,
+            0.13,
+            [
+                425.0, 398.4, 375.0, 354.2, 335.5, 318.7, 303.6, 289.8, 277.2,
+            ],
+        ),
+        (
+            100.0,
+            0.13,
+            [
+                524.67, 491.88, 462.94, 437.22, 414.21, 393.5, 374.76, 357.73, 342.17,
+            ],
+        ),
+    ];
+    assert_eq!(
+        Standard::HnSoptravi1996.table(),
+        &rows.map(|(v, f, _)| (v, f))
+    );
+    for (v, f, radii) in rows {
+        for (r, percent) in radii.into_iter().zip(2..) {
+            let e = f64::from(percent) / 100.0;
+            let model = min_radius(v, e, f);
+            assert!(
+                (model - r).abs() <= 0.5,
+                "{v} km/h, {percent} %: {model} / {r}"
+            );
+            if v == 90.0 {
+                for other in [0.12, 0.14] {
+                    assert!(
+                        (min_radius(v, e, other) - r).abs() > 11.0,
+                        "{other}, {percent} %"
+                    );
+                }
+            }
+        }
+    }
+}
+
 /// Ghana: la Road Design Guide de 2023, Table 7.2, p. 7-17. Es la misma tabla
 /// que la japonesa. Los radios mínimos absolutos de su Table 7.1 (p. 7-16),
 /// con un 9 % de peralte, salen a menos de 5 m con la f que ella les da: hasta
@@ -1588,7 +1671,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::IdPdgj2021,
             Standard::IlHanchayot2020,
             Standard::ZaRedBook2000,
-            Standard::GhRdg2023
+            Standard::GhRdg2023,
+            Standard::HnSoptravi1996
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1615,6 +1699,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::IlHanchayot2020.id(), "hanchayot-2020");
     assert_eq!(Standard::ZaRedBook2000.id(), "red-book-2000");
     assert_eq!(Standard::GhRdg2023.id(), "rdg-2023");
+    assert_eq!(Standard::HnSoptravi1996.id(), "soptravi-1996");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

@@ -127,6 +127,10 @@ pub enum Standard {
     /// fricción de diseño.
     #[serde(rename = "rdg-2023")]
     GhRdg2023,
+    /// Basada en el Manual de Carreteras de la SOPTRAVI (Honduras, 1996): su
+    /// tabla de los radios mínimos absolutos.
+    #[serde(rename = "soptravi-1996")]
+    HnSoptravi1996,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -693,9 +697,26 @@ const GH_RDG2023: &[(f64, f64)] = &[
     (120.0, 0.1),
 ];
 
+/// La de la Secretaría de Obras Públicas, Transporte y Vivienda de Honduras
+/// (SOPTRAVI), *Manual de Carreteras*, tomo 3, *Instrucciones de Diseño*
+/// (diciembre de 1996): Tabla 3-I-6, capítulo I, p. 11, fila «Fricción Lateral»,
+/// por velocidad directriz, la f con que calcula sus radios mínimos absolutos, la
+/// misma con cualquier peralte. A 90 km/h imprime «13», por 0,13: es el valor con
+/// que salen los radios de esa columna. No cubre bajo 30 km/h ni sobre 100 km/h.
+const HN_SOPTRAVI1996: &[(f64, f64)] = &[
+    (30.0, 0.18),
+    (40.0, 0.17),
+    (50.0, 0.16),
+    (60.0, 0.15),
+    (70.0, 0.15),
+    (80.0, 0.14),
+    (90.0, 0.13),
+    (100.0, 0.13),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 28] = [
+    pub const ALL: [Standard; 29] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -724,6 +745,7 @@ impl Standard {
         Standard::IlHanchayot2020,
         Standard::ZaRedBook2000,
         Standard::GhRdg2023,
+        Standard::HnSoptravi1996,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -757,6 +779,7 @@ impl Standard {
             Standard::IlHanchayot2020 => IL_HANCHAYOT2020,
             Standard::ZaRedBook2000 => ZA_RED_BOOK2000,
             Standard::GhRdg2023 => GH_RDG2023,
+            Standard::HnSoptravi1996 => HN_SOPTRAVI1996,
         }
     }
 
@@ -791,6 +814,7 @@ impl Standard {
             Standard::IlHanchayot2020 => "hanchayot-2020",
             Standard::ZaRedBook2000 => "red-book-2000",
             Standard::GhRdg2023 => "rdg-2023",
+            Standard::HnSoptravi1996 => "soptravi-1996",
         }
     }
 

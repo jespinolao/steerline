@@ -466,6 +466,11 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("gh-rdg-camion-12", 0) => &[-0.565, 0.565],
         ("gh-rdg-semirremolque-17", 1) => &[-0.65, 0.65],
         ("gh-rdg-semirremolque-21", 0) | ("gh-rdg-semirremolque-21", 1) => &[-0.66, 0.66],
+        // Los conjuntos de Honduras (SOPTRAVI, 1996, gráficos 3-I-15 y 3-I-16): los
+        // dos ejes de cada par, a los 1,2 m que acotan sus plantas.
+        ("hn-soptravi-semirremolque-t2-s2", 1)
+        | ("hn-soptravi-semirremolque-t3-s2", 0)
+        | ("hn-soptravi-semirremolque-t3-s2", 1) => &[-0.6, 0.6],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1736,7 +1741,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 348);
+        assert_eq!(vehicles.len(), 352);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

@@ -28,7 +28,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 
 ## Destaques
 
-- **Mais de 300 veículos**: veículos de projeto das normas de mais de 30 países e regiões, e automóveis, ônibus, caminhões, motocicletas e máquinas com os dados do fabricante, além dos seus **veículos personalizados**.
+- **Mais de 350 veículos**: veículos de projeto das normas de mais de 30 países e regiões, e automóveis, ônibus, caminhões, motocicletas e máquinas com os dados do fabricante, além dos seus **veículos personalizados**.
 - **Cada medida tem a sua fonte**: cada valor diz de que documento vem.
 - **Reboques e veículos articulados**: caminhões-tratores com semirreboque, combinações de dois semirreboques e ônibus articulados, com as posições que passam do limite de articulação em vermelho.
 - **Direção traseira e articulação do chassi**: direção traseira em contrafase, direção somente traseira (empilhadeiras, reach stackers), carregadeiras e caminhões articulados no centro, motoniveladoras que esterçam as rodas dianteiras e articulam o chassi, e giro por deslizamento.
@@ -48,6 +48,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 | EUA | AASHTO | 19 | AASHTO |
 | Canadá (Colúmbia Britânica) | BC MoTI | 7 | BC MoTI 2019 |
 | México | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
+| Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |
 | Peru | DG-2018 | 9 | DG-2018 |
 | Paraguai | AASHTO | 15 | MOPC 2019 |
