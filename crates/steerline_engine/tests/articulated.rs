@@ -347,28 +347,34 @@ fn each_axle_turns_on_the_radius_of_the_real_machine() {
 
 #[test]
 fn the_drawn_footprint_contains_both_real_frames() {
-    for m in [CAT_745, ST14, CAT_950GC] {
-        for (joint, label) in [(false, "a media batalla"), (true, "con su unión")] {
-            let model = m.model(joint);
-            let (_, _, inner, _) = steady(&model);
-            let edge = (m.track + m.tyre) / 2.0;
-            let g = m.articulation.to_radians();
-            let real_inner = (m.a + m.b * g.cos()) / g.sin() - edge;
-            let worst: Vec<(&str, f64)> = paths(&m)
-                .iter()
-                .map(|(name, path)| (*name, narrower(&m, &model, path)))
-                .collect();
-            eprintln!(
-                "{} {label}: rueda interior {:.3} m (real {:.3} m); fuera de la huella {:?}",
-                m.name, inner, real_inner, worst
-            );
-            if joint {
-                for (name, out) in worst {
-                    assert!(out < 1e-3, "{} {name}: {out}", m.name);
-                }
+    let one = |m: Machine, joint: bool, label: &str| {
+        let model = m.model(joint);
+        let (_, _, inner, _) = steady(&model);
+        let edge = (m.track + m.tyre) / 2.0;
+        let g = m.articulation.to_radians();
+        let real_inner = (m.a + m.b * g.cos()) / g.sin() - edge;
+        let worst: Vec<(&str, f64)> = paths(&m)
+            .iter()
+            .map(|(name, path)| (*name, narrower(&m, &model, path)))
+            .collect();
+        eprintln!(
+            "{} {label}: rueda interior {:.3} m (real {:.3} m); fuera de la huella {:?}",
+            m.name, inner, real_inner, worst
+        );
+        if joint {
+            for (name, out) in worst {
+                assert!(out < 1e-3, "{} {name}: {out}", m.name);
             }
         }
-    }
+    };
+    // Cada máquina, en su hilo: es la prueba más larga del archivo.
+    std::thread::scope(|scope| {
+        for m in [CAT_745, ST14, CAT_950GC] {
+            for (joint, label) in [(false, "a media batalla"), (true, "con su unión")] {
+                scope.spawn(move || one(m, joint, label));
+            }
+        }
+    });
 }
 
 /// Avanzando y en marcha atrás, los dos bastidores siguen unidos en la

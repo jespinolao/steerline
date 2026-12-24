@@ -1388,15 +1388,20 @@ fn toml_error(text: &str, error: &toml::de::Error) -> FileProblem {
     FileProblem::Toml { line, what }
 }
 
-/// Vehículos incluidos. Uno inválido se omite en vez de abortar; una prueba
-/// comprueba que todos son válidos.
+/// Vehículos incluidos, leídos y validados una sola vez: son cientos de
+/// archivos. Uno inválido se omite en vez de abortar; una prueba comprueba que
+/// todos son válidos.
 pub fn builtin() -> Vec<Vehicle> {
-    BUILTIN_FILES
-        .iter()
-        .chain(&COMMERCIAL_FILES)
-        .chain(&SPECIAL_FILES)
-        .filter_map(|(name, text)| parse(name, text).ok())
-        .collect()
+    static VEHICLES: OnceLock<Vec<Vehicle>> = OnceLock::new();
+    let read = || {
+        BUILTIN_FILES
+            .iter()
+            .chain(&COMMERCIAL_FILES)
+            .chain(&SPECIAL_FILES)
+            .filter_map(|(name, text)| parse(name, text).ok())
+            .collect()
+    };
+    VEHICLES.get_or_init(read).clone()
 }
 
 /// Un vehículo incluido: su id, su nombre y el largo de cada unidad (m).

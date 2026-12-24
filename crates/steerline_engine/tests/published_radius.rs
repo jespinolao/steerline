@@ -52,7 +52,7 @@ use common::front_corners::{farthest, front_corner, FRONT_CORNERS};
 use steerline_engine::kinematics::{simulate, UnitPose};
 use steerline_engine::library::builtin;
 use steerline_engine::path::{Path, Pose, Segment};
-use steerline_engine::sweep::{sweep, unit_outline};
+use steerline_engine::sweep::{preview, sweep, unit_outline};
 use steerline_engine::Vehicle;
 
 /// Slack, in metres, on the safe side only: how far outside the published
@@ -2425,7 +2425,9 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
             }],
         };
         let frames = simulate(&v, &path, 0.01);
-        let sw = sweep(&v, &frames, 5.0);
+        // Only the trace of a wheel is read: `preview` gives it as `sweep` does,
+        // without the outline of the whole swept path, which is what takes time.
+        let sw = preview(&v, &frames, 5.0);
         let from_centre = |p: &(f64, f64)| p.0.hypot(p.1 - radius);
         let from = frames
             .iter()

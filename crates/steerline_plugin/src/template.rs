@@ -1767,47 +1767,61 @@ mod tests {
         assert!((arcs[0] - 3f64.to_radians()).abs() < 1e-9, "{arcs:?}");
     }
 
+    /// En un giro cerrado, con cada vehículo de la biblioteca y hacia cada lado,
+    /// los rótulos se leen, no tocan la huella ni se montan entre sí. Son
+    /// cientos de plantillas: se reparten entre los hilos del equipo.
     #[test]
     fn a_tight_turn_keeps_every_label_legible_clear_and_apart() {
-        for vehicle in vehicles() {
-            for angle in [180u16] {
-                for side in [Side::Left, Side::Right] {
-                    let r = run_with(&vehicle.id, corner(angle, side, None, 12.0, 12.0));
-                    let found = texts(r.labels(1.0));
-                    let name = format!("{} {angle} {side:?}", vehicle.id);
-                    let rects: Vec<Rect> = found
-                        .iter()
-                        .map(|t| {
-                            text_rect(
-                                (t.alignment_point.unwrap().x, t.alignment_point.unwrap().y),
-                                (t.rotation, t.horizontal_alignment, t.vertical_alignment),
-                                t.height,
-                                CHAR_WIDTH * t.height * t.value.chars().count() as f64,
-                            )
-                        })
-                        .collect();
-                    for (i, t) in found.iter().enumerate() {
-                        assert!(
-                            t.height >= MIN_SHRINK * TEXT_HEIGHT - 1e-9,
-                            "{name}: «{}» {}",
-                            t.value,
-                            t.height
-                        );
-                        assert!(
-                            !rects[i].iter().any(|&p| on_the_band(&r.sweep.body, p, 0.1)),
-                            "{name}: «{}» on the footprint",
-                            t.value
-                        );
-                        for (j, other) in rects.iter().enumerate().skip(i + 1) {
-                            assert!(
-                                !rects_overlap(&rects[i], other),
-                                "{name}: «{}» over «{}»",
-                                t.value,
-                                found[j].value
-                            );
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let (all, next) = (vehicles(), AtomicUsize::new(0));
+        let workers = std::thread::available_parallelism().map_or(2, |n| n.get());
+        std::thread::scope(|scope| {
+            for _ in 0..workers {
+                scope.spawn(|| {
+                    while let Some(vehicle) = all.get(next.fetch_add(1, Ordering::Relaxed)) {
+                        for side in [Side::Left, Side::Right] {
+                            labels_stay_legible_clear_and_apart(&vehicle.id, side);
                         }
                     }
-                }
+                });
+            }
+        });
+    }
+
+    fn labels_stay_legible_clear_and_apart(id: &str, side: Side) {
+        let r = run_with(id, corner(180, side, None, 12.0, 12.0));
+        let found = texts(r.labels(1.0));
+        let name = format!("{id} 180 {side:?}");
+        let rects: Vec<Rect> = found
+            .iter()
+            .map(|t| {
+                text_rect(
+                    (t.alignment_point.unwrap().x, t.alignment_point.unwrap().y),
+                    (t.rotation, t.horizontal_alignment, t.vertical_alignment),
+                    t.height,
+                    CHAR_WIDTH * t.height * t.value.chars().count() as f64,
+                )
+            })
+            .collect();
+        for (i, t) in found.iter().enumerate() {
+            assert!(
+                t.height >= MIN_SHRINK * TEXT_HEIGHT - 1e-9,
+                "{name}: «{}» {}",
+                t.value,
+                t.height
+            );
+            assert!(
+                !rects[i].iter().any(|&p| on_the_band(&r.sweep.body, p, 0.1)),
+                "{name}: «{}» on the footprint",
+                t.value
+            );
+            for (j, other) in rects.iter().enumerate().skip(i + 1) {
+                assert!(
+                    !rects_overlap(&rects[i], other),
+                    "{name}: «{}» over «{}»",
+                    t.value,
+                    found[j].value
+                );
             }
         }
     }
