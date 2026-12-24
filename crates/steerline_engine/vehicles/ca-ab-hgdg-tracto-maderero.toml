@@ -1,0 +1,106 @@
+# Tracto maderero con dolly jeep y remolque de poste LOG 30,50 m (HGDG): el
+# «Log Haul Truck», tracto con un semirremolque corto («jeep») y un remolque
+# de poste, con troncos largos apoyados en los dos, vehículo de diseño de las
+# carreteras de Alberta (Canadá), Alberta Infrastructure, Highway Geometric
+# Design Guide, Chapter D (agosto de 1999), Table D.5, Log. Tiene cuatro
+# unidades: el tracto, el jeep, los troncos, que pivotan sobre él, y, bajo su
+# otro soporte, el remolque de poste, cuyos ejes apuntan al enganche de una
+# lanza telescópica.
+id = "ca-ab-hgdg-tracto-maderero"
+name = "Tracto maderero con dolly jeep y remolque de poste LOG 30,50 m (HGDG)"
+class = "Log Haul Truck"
+# atan(6.15 / (sqrt(15.00² - 6.15²) - 1.30)) = 26.414°
+max_steer = 0.461018
+silueta = "semirremolque"
+
+[[units]]
+length = 8.850
+width = 2.600
+height = { metres = 3.82, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5l «Turning Templates (Log Haul Truck)», p. D-54, «Tandem-Jeep/Pole-Trailer Log Haul Truck»: vista lateral, con los 30,5 m de largo acotados", derived = "La guía da un solo alto, 4,80 m, el de la carga. El tracto llega hasta su tubo de escape, a 3,819 m (la antena de la cabina, una línea fina hasta 4,39 m, no se cuenta), leído en la vista lateral con el largo total como escala y redondeado hacia arriba al centímetro (lado seguro: con los 2,1 m acotados del capó como escala sale algo menos)" }
+front_overhang = 1.000
+rear_overhang = 1.700
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.000
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.150
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 9.200
+width = 2.600
+height = { metres = 1.76, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5l «Turning Templates (Log Haul Truck)», p. D-54, «Tandem-Jeep/Pole-Trailer Log Haul Truck»: vista lateral, con los 30,5 m de largo acotados", derived = "La guía da un solo alto, 4,80 m, el de la carga. El jeep llega hasta el soporte en que se apoyan los troncos, a 1,759 m, leído en la vista lateral con el largo total como escala y redondeado hacia arriba al centímetro (lado seguro: con los 2,1 m acotados del capó como escala sale algo menos)" }
+front_overhang = 0.400
+rear_overhang = 1.900
+corner_chamfer = 0.0
+towed_from_hitch = 6.900
+hitch_from_rear_axle = -3.730
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 24.870
+width = 3.200
+height = { metres = 4.8, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Alberta Log Haul Truck»: 4,80 m de alto, con la nota «6.10m under special permit»", derived = "Es el alto de la carga que acota la figura, aunque la dibuja más alta, a unos 5,8 m con el largo como escala: manda la cota. Con un permiso especial la carga puede llegar a 6,10 m: quien necesite ese alto crea un vehículo propio" }
+front_overhang = 4.690
+rear_overhang = 9.700
+corner_chamfer = 0.0
+towed_from_hitch = 10.480
+hitch_from_rear_axle = 0.000
+rear_steering = { kind = "reach", hitch = 5.63 }
+
+[units.rear_axle]
+position = 15.170
+track = 0.000
+tyre_width = 0.00
+
+[[units]]
+length = 2.940
+width = 2.600
+height = { metres = 1.61, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5l «Turning Templates (Log Haul Truck)», p. D-54, «Tandem-Jeep/Pole-Trailer Log Haul Truck»: vista lateral, con los 30,5 m de largo acotados", derived = "La guía da un solo alto, 4,80 m, el de la carga. El remolque llega hasta el soporte en que se apoyan los troncos, a 1,609 m, leído en la vista lateral con el largo total como escala y redondeado hacia arriba al centímetro (lado seguro: con los 2,1 m acotados del capó como escala sale algo menos)" }
+front_overhang = 1.240
+rear_overhang = 1.700
+corner_chamfer = 0.0
+towed_from_hitch = 0.000
+
+[units.rear_axle]
+position = 1.240
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5l «Turning Templates (Log Haul Truck)», p. D-54, «Tandem-Jeep/Pole-Trailer Log Haul Truck»: vista lateral acotada: «30.5m (maximum)»; tracto 1,0, 6,15 y 1,7 m; jeep 0,4 m delante del pivote, 6,9 m hasta el centro de sus ejes y 1,9 m hasta el enganche de la lanza; remolque de poste, 4,85 m del enganche al soporte de los troncos, 5,55 m al último eje y 1,0 m de cola; troncos, 3,1 m delante del soporte del jeep y «9.0m (maximum)» detrás del último eje; planta acotada, con las mismas medidas, 2,6 m de ancho el tracto y 3,2 m la carga; Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Alberta Log Haul Truck»: 30,5 m de largo y «Load width 3.2m»; p. D-62, la lanza: «a pole trailer that utilizes a telescoping mechanism»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch", "unit3.rear_steering.hitch"]
+derived = "Sus cotas cierran el largo total: 1,00 + 6,15 + 6,90 + 1,90 + 5,55 + 9,00 = 30,50 m. Los pares de ejes se tratan con uno equivalente en su centro, donde los acota la figura; los del remolque de poste van a 0,70 m de su centro (5,55 − 4,85), donde está el soporte de los troncos. En los dibujos, los dos ejes del tracto y los dos del jeep van a 1,24 m uno de otro, leídos en la planta. Los troncos van sobre dos soportes giratorios, uno en el jeep y otro en el remolque. El del jeep no se acota: leído en la vista lateral, con el largo total como escala, va 3,73 m delante del centro de sus ejes, así que entre los dos hay 3,73 + 1,90 + 4,85 = 10,48 m. La lanza se engancha 3,73 + 1,90 = 5,63 m detrás del soporte del jeep: se alarga y se acorta para que los soportes sigan a 10,48 m, y los ejes del remolque apuntan siempre a su enganche. La punta de los troncos va 3,10 m delante de ese soporte en la vista lateral y, en la planta, leída con sus cotas como escala, 1,52 m delante del pivote, es decir, 6,90 + 1,52 − 3,73 = 4,69 m delante del soporte: se toma la mayor (lado seguro). La cola va 0,70 + 9,00 = 9,70 m detrás del otro soporte. Largo de los troncos: 4,69 + 10,48 + 9,70 = 24,87 m. Del remolque de poste se toma el bastidor con sus ruedas, sin la lanza, que es angosta: de 1,24 m delante del centro de sus ejes, el borde de sus neumáticos, a 0,70 + 1,00 = 1,70 m detrás"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Log Haul Truck», Log: no da vías ni neumáticos; Figure D-5l «Turning Templates», p. D-54: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. Los troncos no llevan ruedas: las llevan el jeep y el remolque, y su vía y su neumático valen 0"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Log Haul Truck», Log: «Turning Radius», «Minimum», 15,0 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5l «Turning Templates», p. D-54: «Radius = 15 m (low-speed turn)» y la nota «based on a combination of the worst outswing and offtracking»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,15 m, w = 2,60 m y R = 15,00 m: atan(6,15 / (√(15,00² − 6,15²) − 1,30)) = 26,414°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada; el texto, para el WB-15 y el WB-12, y las plantillas de los demás vehículos los miden en la rueda delantera exterior, y la de este pone sobre el radio el costado del tracto. Su plantilla no es la de un solo vehículo: junta lo peor de las configuraciones madereras corrientes de la provincia. Se compara con ella con la rueda delantera exterior sobre su línea; las medidas de la plantilla salen de su dibujo vectorial, a 0,08 m. La salida de la cola es la de este vehículo: en el giro de 90°, los troncos salen 3,47 m por fuera del costado que llevaban en la recta, como en ella. El borde interior es el de otra configuración, que arrastra más: en el giro de 90° pasa a 6,67 m del centro, y el modelo, con el costado de los troncos, a 8,24 m; en el de 180°, a 3,45 y 7,03 m. Por delante, el borde exterior de la plantilla llega a 16,17 m del centro, y el modelo, con la punta de los troncos, a 15,75 m. El centro del eje delantero gira a 13,82 m a giro máximo. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5l «Turning Templates», p. D-54: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

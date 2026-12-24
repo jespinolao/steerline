@@ -1237,11 +1237,14 @@ impl Body {
             // Un vehículo sin remolques toma el modelo de su completo.
             match id {
                 // El automóvil del P/T y del P/B de AASHTO arrastra su
-                // remolque como camioneta, con la ficha de forma de la F-150.
+                // remolque como camioneta, con la ficha de forma de la F-150, y
+                // el de Alberta es una camioneta también solo.
                 "ficha-pickup-ford-f150-xl-2024"
                 | "ficha-pickup-toyota-hilux-hl3"
                 | "aashto-p-t"
-                | "aashto-p-b" => return Self::Pickup,
+                | "aashto-p-b"
+                | "ca-ab-hgdg-automovil"
+                | "ca-ab-hgdg-automovil-casa-rodante" => return Self::Pickup,
                 // La ambulancia es un furgón Sprinter de techo alto con su
                 // ficha de forma de caja.
                 "ficha-furgon-iveco-daily-42s-3520-2026"
@@ -2209,7 +2212,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 375);
+        assert_eq!(vehicles.len(), 390);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3175,7 +3178,7 @@ mod tests {
     }
 
     /// Una postura no pasa de su presupuesto de vértices ni de 14 mallas, o de
-    /// 7 por unidad si son más (en la biblioteca, de 6 a 27: de 7 a 33 posturas
+    /// 7 por unidad si son más (en la biblioteca, de 6 a 34: de 5 a 33 posturas
     /// en las 200 mallas de una trayectoria), y ninguna cara repite un vértice.
     #[test]
     fn every_pose_keeps_a_bounded_mesh() {

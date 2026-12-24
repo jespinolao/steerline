@@ -1,0 +1,56 @@
+# Bus urbano BUS 12,10 m (HGDG): el «City Bus», bus urbano de dos ejes,
+# vehículo de diseño de las carreteras de Alberta (Canadá), Alberta
+# Infrastructure, Highway Geometric Design Guide, Chapter D (agosto de 1999),
+# Table D.5, BUS.
+id = "ca-ab-hgdg-bus-urbano"
+name = "Bus urbano BUS 12,10 m (HGDG)"
+class = "City Bus"
+# atan(7.30 / (sqrt(12.20² - 7.30²) - 1.30)) = 40.740°
+max_steer = 0.711052
+silueta = "bus"
+
+[[units]]
+length = 12.100
+width = 2.600
+height = { metres = 3.38, basis = "reference", document = "New Flyer · Xcelsior Family Brochure (enero de 2021)", locator = "p. 3, «Measurements», columna 40’: «Roof Height», CNG, 11’ 1” (3.38m) «over roof enclosures», y Electric, 11’ 1” (3.38m) «over charging rails»", derived = "La guía no da el alto de este bus. Se toma el mayor que da el folleto del New Flyer Xcelsior de 40 pies, un bus urbano común en Canadá: 3,38 m, con los tanques de gas natural o los rieles de carga en el techo; con motor diésel mide 3,2 m. Calgary Transit, la red de la ciudad más poblada de la provincia, usa buses Xcelsior de 40 pies (nota de prensa del fabricante, 6 de marzo de 2014), y 347 de sus buses de 40 pies, cerca del 30 % de su flota, son de gas natural (sitio de la red, 24-12-2026). El máximo legal de la provincia es de 4,15 m (resúmenes del ministerio, mayo de 2026, del Commercial Vehicle Dimension and Weight Regulation, AR 315/2002)" }
+front_overhang = 2.100
+rear_overhang = 2.700
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.400
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5g «Turning Templates», p. D-49, «City Bus», BUS: planta acotada: voladizos 2,1 y 2,7, batalla 7,3 y ancho 2,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La figura no imprime el largo total, que es la suma de sus cotas: 2,10 + 7,30 + 2,70 = 12,10 m"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «City Bus», BUS: no da vías ni neumáticos; Figure D-5g «Turning Templates», p. D-49: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «City Bus», BUS: «Turning Radius», «Minimum», 12,2 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5g «Turning Templates», p. D-49: «Radius = 12.20 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,30 m, w = 2,60 m y R = 12,20 m: atan(7,30 / (√(12,20² − 7,30²) − 1,30)) = 40,740°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada. El punto que los recorre lo dicen el texto, para el WB-15 y el WB-12, y las plantillas de giro, a escala: ponen el costado delantero exterior sobre el radio, y en la de 12,20 m la esquina delantera de la carrocería describe un círculo de 13,55 m, medido en su dibujo vectorial, a 0,08 m. Con esta lectura sale de 13,56 m; con el centro del eje sobre el radio saldría de 14,53 m. El centro del eje delantero gira a 11,19 m a giro máximo"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5g «Turning Templates», p. D-49: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería. Es también la de las plantillas de giro de la guía, cuya traza exterior es la de una esquina viva"

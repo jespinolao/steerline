@@ -1,0 +1,154 @@
+# Automóvil con remolque casa rodante Pt 14,90 m (HGDG): ficha de forma del
+# modelo 3D. Vehículo de diseño de Alberta, Canadá: la camioneta del
+# automóvil P, con otro color, y una casa rodante de caja recta y techo
+# plano, con su aire acondicionado, que da el alto, sus ventanas, la puerta
+# a la derecha, dos ejes juntos, y la lanza en A hasta el enganche. x en
+# fracciones del largo de cada unidad desde su frente, z de la altura y u
+# del semiancho; radios y retiros en metros.
+base = "ca-ab-hgdg-automovil"
+vehicles = ["ca-ab-hgdg-automovil-casa-rodante"]
+style = "pickup"
+doors = 4
+
+[colors]
+paint = [170, 190, 208]
+paint_note = "color de catálogo: azul grisáceo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [238, 236, 228]
+cargo_note = "casa rodante blanco hueso (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+# La caja sigue la planta de la unidad; su frente se inclina hacia arriba y
+# abajo, y la cola va recta. Pasos de rueda sobre los dos ejes.
+[[heavy.shells]]
+unit = 1
+name = "casa rodante"
+color = "cargo"
+outline = 0
+z = [0.176638, 0.908832]
+shoulder = 0.48433
+front = [[0.176638, 0.34], [0.270655, 0.1], [0.356125, 0.0], [0.655271, 0.0], [0.783476, 0.1], [0.908832, 0.42]]
+rear = [[0.176638, 0.05], [0.22792, 0.0], [0.880342, 0.0], [0.908832, 0.04]]
+round = [0.06, 0.04, 0.05]
+floor = true
+arch = 1.12
+
+[[heavy.shells.regions]]
+name = "faldón"
+color = "trim"
+view = "side"
+rect = [-0.123609, 1.112485, 0.176638, 0.222222]
+
+[[heavy.shells.regions]]
+name = "franja"
+color = "paint"
+view = "side"
+rect = [-0.123609, 1.112485, 0.330484, 0.381766]
+
+[[heavy.shells.regions]]
+name = "franja angosta"
+color = "paint"
+view = "side"
+rect = [-0.123609, 1.112485, 0.39886, 0.415954]
+
+[[heavy.shells.regions]]
+name = "ventana del dormitorio"
+color = "glass"
+view = "side"
+rect = [0.092707, 0.191595, 0.498575, 0.698006]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventana del estar"
+color = "glass"
+view = "side"
+rect = [0.630408, 0.828183, 0.498575, 0.726496]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventana del comedor"
+color = "glass"
+view = "side"
+side = "izquierda"
+rect = [0.302843, 0.463535, 0.498575, 0.726496]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+side = "derecha"
+rect = [0.315204, 0.407911, 0.233618, 0.774929]
+round = 0.05
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+side = "derecha"
+rect = [0.336218, 0.386897, 0.512821, 0.698006]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "ventana del frente"
+color = "glass"
+view = "front"
+rect = [-0.62, 0.62, 0.498575, 0.641026]
+round = 0.06
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "ventana de la cola"
+color = "glass"
+view = "rear"
+rect = [-0.45, 0.45, 0.512821, 0.698006]
+round = 0.05
+frame = 0.015
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.78, 0.94, 0.245014, 0.319088]
+round = 0.02
+
+# Aire acondicionado sobre el techo, hasta el alto de la unidad.
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "aire acondicionado"
+color = "cargo"
+x = [0.438813, 0.562423]
+u = [-0.3, 0.3]
+z = [0.903134, 1.0]
+round = 0.05
+
+# Largueros bajo la caja y parachoques trasero.
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.0, 0.99]
+z = [0.131054, 0.176638]
+half = 0.62
+web = 0.08
+
+[[heavy.parts]]
+unit = 1
+kind = "defensa"
+x = [0.985, 0.998]
+u = 0.85
+z = [0.131054, 0.17094]
+top = 0.176638
+
+# Lanza en A hasta el enganche, a la altura del receptor de la camioneta
+# (0,45 m).
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.01
+z = [0.122507, 0.150997]

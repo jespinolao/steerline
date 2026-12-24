@@ -113,6 +113,22 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("hr-hc-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.23),
         ("us-ca-hdm-semirremolque-staa", 0) => return commercial::sleeper_tractor(sketch, 5.791),
         ("us-ca-hdm-semirremolque-legal", 0) => return commercial::sleeper_tractor(sketch, 4.572),
+        ("ca-ab-hgdg-camion", 0) => return commercial::truck_with_cab(sketch, 3.25),
+        ("ca-ab-hgdg-semirremolque-wb21", 0) => {
+            return commercial::tractor_with_covered_tanks(sketch, 5.51)
+        }
+        ("ca-ab-hgdg-triple-wb33", 0) => {
+            return commercial::tractor_with_covered_tanks(sketch, 4.31)
+        }
+        // Alberta: el automóvil, una camioneta de doble cabina; el primer
+        // semirremolque del WB-23, un tren doble B, con su caja hasta 9,40 m del
+        // frente y, detrás, la quinta rueda del segundo sobre su último eje; y los
+        // troncos del maderero, ocho de lado a lado entre sus estacas.
+        ("ca-ab-hgdg-automovil" | "ca-ab-hgdg-automovil-casa-rodante", 0) => {
+            return commercial::pickup(sketch, true)
+        }
+        ("ca-ab-hgdg-bitren-wb23", 1) => return commercial::lead_semitrailer(sketch, 9.40),
+        ("ca-ab-hgdg-tracto-maderero", 2) => return diseno::log_load(sketch, 1.50, 8),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -170,27 +186,37 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("hr-hc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.26),
         ("am-hhshn-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.4),
         ("mz-ane-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.6),
+        ("ca-ab-hgdg-semirremolque-wb12", 0) => return commercial::cabover_tractor(sketch, 3.25),
+        ("ca-ab-hgdg-semirremolque-wb15", 0) => return commercial::cabover_tractor(sketch, 2.95),
+        ("ca-ab-hgdg-semirremolque-wb17" | "ca-ab-hgdg-tracto-maderero", 0) => {
+            return commercial::cabover_tractor(sketch, 3.05)
+        }
+        ("ca-ab-hgdg-bitren-wb23" | "ca-ab-hgdg-doble-wb28" | "ca-ab-hgdg-doble-wb36", 0) => {
+            return commercial::cabover_tractor(sketch, 2.75)
+        }
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
         // el del WB-20D.
         ("aashto-wb-33d", 0) => return commercial::cabover_tractor(sketch, 1.98),
-        // Vehículos con dibujo propio de Dinamarca y de Columbia Británica.
+        // Vehículos con dibujo propio de Dinamarca y los madereros de Columbia
+        // Británica y de Alberta.
         ("dk-vr-tractor-barredor", 0) => return diseno::path_tractor(sketch),
         ("dk-vr-tractor-barredor", 1) => return diseno::path_trailer(sketch),
         ("dk-vr-transporte-especial", 1) => return diseno::flatbed(sketch),
         // El soporte del jeep va en el enganche de los troncos, y el de cada
         // remolque, en el suyo: a su voladizo delantero del frente.
-        ("ca-bc-tracto-maderero", 1) => {
+        ("ca-bc-tracto-maderero" | "ca-ab-hgdg-tracto-maderero", 1) => {
             let unit = sketch.unit;
             let bunk = unit.rear_axle.position + unit.hitch_from_rear_axle.unwrap_or(0.0);
             return diseno::bunk_frame(sketch, bunk);
         }
-        ("ca-bc-camion-maderero", 2) | ("ca-bc-tracto-maderero", 3) => {
+        ("ca-bc-camion-maderero", 2)
+        | ("ca-bc-tracto-maderero" | "ca-ab-hgdg-tracto-maderero", 3) => {
             return diseno::bunk_frame(sketch, sketch.unit.front_overhang);
         }
         ("ca-bc-camion-maderero", 1) | ("ca-bc-tracto-maderero", 2) => {
-            return diseno::log_load(sketch)
+            return diseno::log_load(sketch, 1.20, 6)
         }
         // El tracto del WB18 de Taiwán, de 4,52 m, con el pivote a 3,30 m del
         // frente y su semirremolque desde los 2,48 m: cabina frontal corta.
@@ -373,6 +399,7 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
             "aashto-p-t"
                 | "aashto-p-b"
                 | "aashto-mh-b"
+                | "ca-ab-hgdg-automovil-casa-rodante"
                 | "au-austroads-automovil-remolque"
                 | "se-vgu-automovil-casa-rodante"
                 | "nl-crow-automovil-caballos"
@@ -582,6 +609,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // El 4×4 de Mozambique, cuyo manual no da el neumático: el del Toyota Land
         // Cruiser 78, cuyo alto toma.
         "mz-ane-utilitario" => tyre(225., 95., 16.),
+        // El automóvil de Alberta se dibuja como la camioneta de la que toma
+        // el alto, la Toyota Tundra, con sus neumáticos 265/70R18.
+        "ca-ab-hgdg-automovil" | "ca-ab-hgdg-automovil-casa-rodante" => tyre(265., 70., 18.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

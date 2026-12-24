@@ -51,6 +51,7 @@ pub enum Category {
     Mozambique,
     Ukraine,
     California,
+    CaAbHgdg,
     Car,
     Suv,
     Pickup,
@@ -71,7 +72,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 56] = [
+const CATEGORIES: [Category; 57] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -110,6 +111,7 @@ const CATEGORIES: [Category; 56] = [
     Category::Mozambique,
     Category::Ukraine,
     Category::California,
+    Category::CaAbHgdg,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -172,6 +174,7 @@ impl Category {
             Category::Mozambique => tr!("category", "mz-ane"),
             Category::Ukraine => tr!("category", "ua-hbn"),
             Category::California => tr!("category", "us-ca-hdm"),
+            Category::CaAbHgdg => tr!("category", "ca-ab-hgdg"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -330,6 +333,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Ukraine
     } else if v.id.starts_with("us-ca-hdm-") {
         Category::California
+    } else if v.id.starts_with("ca-ab-hgdg-") {
+        Category::CaAbHgdg
     } else {
         Category::Custom
     }
@@ -411,6 +416,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Mozambique => " (ANE)",
         Category::Ukraine => " (HBN V.2.3-555)",
         Category::California => " (HDM)",
+        Category::CaAbHgdg => " (HGDG)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1198,7 +1204,7 @@ mod tests {
             assert!(categories.contains(&"Norway — N100".to_string()));
             assert!(categories.contains(&"Taiwan — MOTC".to_string()));
             assert!(categories.contains(&"Denmark — Vejregler".to_string()));
-            assert!(categories.contains(&"Canada — BC MoTI".to_string()));
+            assert!(categories.contains(&"Canada (British Columbia) — BC MoTI".to_string()));
             assert!(categories.contains(&"Hong Kong — TPDM".to_string()));
             assert!(categories.contains(&"Kenya — RDM 1.3".to_string()));
             assert!(categories.contains(&"Netherlands — CROW".to_string()));
@@ -1444,6 +1450,7 @@ mod tests {
             "mz-ane-mio",
             "ua-hbn-mio",
             "us-ca-hdm-mio",
+            "ca-ab-hgdg-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

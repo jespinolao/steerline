@@ -1,0 +1,55 @@
+# Automóvil P 5,80 m (HGDG): el «Passenger Car», vehículo de diseño de las
+# carreteras de Alberta (Canadá), Alberta Infrastructure, Highway Geometric
+# Design Guide, Chapter D (agosto de 1999), Table D.5, P.
+id = "ca-ab-hgdg-automovil"
+name = "Automóvil P 5,80 m (HGDG)"
+class = "Passenger Car"
+# atan(3.40 / (sqrt(7.30² - 3.40²) - 1.05)) = 32.149°
+max_steer = 0.561098
+silueta = "auto"
+
+[[units]]
+length = 5.800
+width = 2.100
+height = { metres = 1.99, basis = "reference", document = "Toyota Canada · 2026 Tundra, Product Summary, CrewMax Cab Gas (24-12-2026)", locator = "p. 10, «Height mm (in.)»: de 1977 a 1984 según la versión; «Length mm (in.)», 5932 la caja corta, y «Width mm (in.)», 2032", derived = "La guía imprime 1,30 m, el alto de un sedán bajo, y dice que la clase incluye también la camioneta de media tonelada y la minivan («passenger car, half ton truck and minivan», p. D-56). Se toma, como en el automóvil P de AASHTO, el de un vehículo real de la clase: el de la versión más alta de la camioneta Toyota Tundra 2026, que se vende en Canadá, 1,984 m, redondeado hacia arriba al centímetro. La Chevrolet Suburban de la biblioteca mide 1,923 m, y la Ford F-150 2026 de doble cabina, de 1,915 a 1,994 m, sin contar sus versiones todoterreno (Ford Motor Company, 2026 Ford F-150 Technical Specifications, p. 6, «Cab Height (empty)»)" }
+front_overhang = 0.900
+rear_overhang = 1.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.300
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5a «Design Vehicles», p. D-40, «Passenger car», P: planta acotada: largo 5,8, voladizos 0,9 y 1,5, batalla 3,4 y ancho 2,1 m; Figure D-5f «Turning Templates», p. D-48, con las mismas cotas; Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Passenger Car»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,40 + 1,50 = 5,80 m"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Passenger Car», P: no da vías ni neumáticos; Figure D-5f «Turning Templates», p. D-48: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,10 − 0,30 = 1,800 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Passenger Car», P: «Turning Radius», «Minimum», 7,3 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5f «Turning Templates», p. D-48: «Radius = 7.30 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,40 m, w = 2,10 m y R = 7,30 m: atan(3,40 / (√(7,30² − 3,40²) − 1,05)) = 32,149°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada. El punto que los recorre lo dicen el texto, para el WB-15 y el WB-12, y las plantillas de giro, a escala: ponen el costado delantero exterior sobre el radio, y en la de 7,30 m la esquina delantera de la carrocería describe un círculo de 7,84 m, medido en su dibujo vectorial, a 0,08 m. Con esta lectura sale de 7,76 m; con el centro del eje sobre el radio saldría de 8,65 m. El centro del eje delantero gira a 6,39 m a giro máximo"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5f «Turning Templates», p. D-48: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería. Es también la de las plantillas de giro de la guía, cuya traza exterior es la de una esquina viva"

@@ -1,0 +1,215 @@
+# Bus urbano BUS 12,10 m (HGDG): ficha de forma del modelo 3D. Vehículo de
+# diseño de Alberta, Canadá: el New Flyer Xcelsior de 40 pies, con el
+# carenado de sus tanques de gas natural a todo lo largo del techo, a las
+# medidas de su archivo y con los colores de Calgary Transit: blanco, con la
+# cola y el borde del techo rojos, y banda de ventanas negra. Lleva dos
+# puertas dobles a la derecha: una delante del primer eje y otra delante del
+# segundo. x en fracciones del largo desde el frente, z en fracciones de la
+# altura total y u en fracciones del semiancho.
+base = "nl-crow-bus-2-ejes"
+vehicles = ["ca-ab-hgdg-bus-urbano"]
+style = "bus urbano de piso bajo"
+doors = 2
+
+[colors]
+paint = [238, 238, 234]
+paint_note = "color de catálogo: blanco y rojo de Calgary Transit, la red de Calgary, en tonos suaves, sin logos"
+livery = [198, 92, 98]
+trim = [62, 66, 72]
+glass = [104, 113, 124]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [232, 138, 120]
+
+# Techo a 3,38 m, con su borde a 3,12 m: en el frente baja hasta 2,88 m, y
+# desde ahí sube el carenado. La cintura, a 1,30 m, sube en la tapa del
+# frente hasta el borde alto del parabrisas, y en la de la cola, hasta el
+# pie de su rejilla, para que una fila de la tapa caiga ahí.
+[profile]
+upper = [[0.0, 0.852071], [0.004132, 0.872781], [0.016529, 0.890533], [0.049587, 0.911243], [0.090909, 0.93787], [0.140496, 0.973373], [0.181818, 0.992604], [0.231405, 1.0], [0.92562, 1.0], [0.96281, 0.994083], [0.990083, 0.976331], [1.0, 0.952663]]
+lower = [[0.0, 0.100592], [0.033058, 0.088757], [0.884298, 0.088757], [1.0, 0.130178]]
+shoulder = [[0.0, 0.289941], [0.016529, 0.295858], [1.0, 0.295858]]
+belt = [[0.0, 0.710059], [0.009504, 0.384615], [0.991736, 0.384615], [1.0, 0.550296]]
+rail = [[0.0, 0.825444], [0.02314, 0.846154], [0.07438, 0.863905], [0.132231, 0.893491], [0.181818, 0.91716], [0.231405, 0.923077], [0.975207, 0.923077], [1.0, 0.905325]]
+
+[shell]
+roof_radius = 0.2
+
+[wheels]
+cover = false
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.001653
+z = 0.576923
+length = 0.009504
+height = 0.142012
+color = "trim"
+width = 0.07
+arm = [[0.01405, 0.93, 0.8284], [0.00702, 0.955, 0.83432], [0.00537, 0.965, 0.7929], [0.0062, 0.968, 0.70118]]
+
+# Tapas de los tanques, en el canal del techo.
+[[pods]]
+name = "tapas de los tanques"
+x = [0.24793, 0.90083]
+width = 0.46
+top = 1.0
+round = 0.1
+edge = 0.02
+
+# El rojo: el borde del techo, desde donde termina de subir el carenado, y
+# la cola, que dobla la esquina.
+[[regions]]
+name = "borde rojo del techo"
+color = "livery"
+band = "side"
+sharp = true
+side = [[0.233884, 0.828402], [1.743802, 0.828402], [1.743802, 2.662722], [0.233884, 2.662722]]
+
+[[regions]]
+name = "costado rojo de la cola"
+color = "livery"
+sharp = true
+side = [[0.886777, -2.662722], [1.743802, -2.662722], [1.743802, 2.662722], [0.886777, 2.662722]]
+
+# Banda negra de ventanas y sus vidrios entre pilares.
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.02314, 0.384615], [0.886777, 0.384615], [0.886777, 0.721893], [0.02314, 0.721893]]
+
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+mullion = 0.08
+mullions = [0.121488, 0.229752, 0.344628, 0.459504, 0.567769, 0.682645, 0.789256]
+side = [[0.030579, 0.402367], [0.880165, 0.402367], [0.880165, 0.704142], [0.030579, 0.704142]]
+
+# Frente blanco: la máscara negra del parabrisas y del letrero de destino,
+# los dos, y en las esquinas, los faros; abajo, el parachoques con su junta.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+cap = true
+sharp = true
+splits = [0.9, -0.9]
+front = [[-0.1, 0.360947], [0.9004, 0.360947], [0.9004, 0.822485], [-0.1, 0.822485]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+splits = [0.86, -0.86]
+front = [[-0.1, 0.378698], [0.8604, 0.378698], [0.8604, 0.710059], [-0.1, 0.710059]]
+
+[[regions]]
+name = "montante del parabrisas"
+color = "trim"
+cap = true
+sharp = true
+splits = [0.012, -0.012]
+front = [[-0.1, 0.378698], [0.0124, 0.378698], [0.0124, 0.710059], [-0.1, 0.710059]]
+
+[[regions]]
+name = "letrero de destino"
+color = "glass"
+cap = true
+sharp = true
+splits = [0.72, -0.72]
+front = [[-0.1, 0.730769], [0.7204, 0.730769], [0.7204, 0.807692], [-0.1, 0.807692]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+cap = true
+sharp = true
+splits = [0.6, -0.6, 0.93, -0.93]
+front = [[0.6, 0.213018], [0.93, 0.213018], [0.93, 0.278107], [0.6, 0.278107]]
+
+[[regions]]
+name = "parachoques"
+sharp = true
+front = [[-0.1, -2.662722], [1.1, -2.662722], [1.1, 0.183432], [-0.1, 0.183432]]
+side = [[-0.743802, -2.662722], [0.016529, -2.662722], [0.016529, 0.183432], [-0.743802, 0.183432]]
+
+# Cola roja, sin luneta, como la de los de gas natural: la rejilla del
+# radiador arriba, la tapa del motor con la suya y los pilotos.
+[[regions]]
+name = "tapa roja"
+color = "livery"
+cap = true
+sharp = true
+rear = [[-0.1, -2.662722], [1.1, -2.662722], [1.1, 2.662722], [-0.1, 2.662722]]
+
+[[regions]]
+name = "rejilla del radiador"
+color = "trim"
+cap = true
+sharp = true
+stripes = 4
+splits = [0.62, -0.62]
+rear = [[-0.1, 0.550296], [0.6204, 0.550296], [0.6204, 0.775148], [-0.1, 0.775148]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+splits = [0.68, -0.68]
+rear = [[-0.1, 0.183432], [0.6804, 0.183432], [0.6804, 0.502959], [-0.1, 0.502959]]
+
+[[regions]]
+name = "rejilla de la tapa"
+color = "trim"
+cap = true
+sharp = true
+stripes = 2
+splits = [0.52, -0.52]
+rear = [[-0.1, 0.236686], [0.5204, 0.236686], [0.5204, 0.331361], [-0.1, 0.331361]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+cap = true
+sharp = true
+splits = [0.72, -0.72, 0.82, -0.82]
+rear = [[0.7196, 0.254438], [0.8204, 0.254438], [0.8204, 0.47929], [0.7196, 0.47929]]
+
+# Puertas a la derecha.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.070661]
+side = [[0.02314, -0.088757], [0.118182, -0.088757], [0.118182, 0.721893], [0.02314, 0.721893]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+mullion = 0.05
+mullions = [0.070661]
+side = [[0.028099, 0.118343], [0.113223, 0.118343], [0.113223, 0.701183], [0.028099, 0.701183]]
+
+[[regions]]
+name = "puerta trasera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.625207]
+side = [[0.575207, -0.088757], [0.675207, -0.088757], [0.675207, 0.721893], [0.575207, 0.721893]]
+
+[[regions]]
+name = "vidrios de la puerta trasera"
+color = "glass"
+sides = "right"
+sharp = true
+mullion = 0.05
+mullions = [0.625207]
+side = [[0.580165, 0.118343], [0.670248, 0.118343], [0.670248, 0.701183], [0.580165, 0.701183]]

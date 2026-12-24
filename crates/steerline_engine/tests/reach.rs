@@ -1,5 +1,5 @@
-//! Los troncos de los dos camiones madereros de Columbia Británica, sobre dos
-//! soportes giratorios, y el remolque que lleva su parte de atrás, guiado por
+//! Los troncos de los camiones madereros de Columbia Británica y de Alberta, sobre
+//! dos soportes giratorios, y el remolque que lleva su parte de atrás, guiado por
 //! una lanza telescópica (`RearSteering::Reach`): hacia adelante y en marcha
 //! atrás, cada eje del remolque rueda hacia donde apunta, los dos soportes no
 //! se acercan ni se alejan, y las posturas son las de un cálculo aparte.
@@ -16,7 +16,11 @@ use steerline_engine::reverse::solve;
 use steerline_engine::sweep::sweep;
 use steerline_engine::{RearSteering, RearSteeringError, Vehicle, VehicleError};
 
-const LOGGERS: [&str; 2] = ["ca-bc-camion-maderero", "ca-bc-tracto-maderero"];
+const LOGGERS: [&str; 3] = [
+    "ca-bc-camion-maderero",
+    "ca-bc-tracto-maderero",
+    "ca-ab-hgdg-tracto-maderero",
+];
 const STEP: f64 = 0.02;
 /// Un rumbo cualquiera, lejos de 0: el del remolque se mide respecto del de
 /// la unidad que tira, no del norte del plano.
@@ -253,7 +257,7 @@ fn the_units_head_where_a_separate_calculation_puts_them() {
 /// planta, que dibuja la lanza entre su enganche y el eje que guía.
 #[test]
 fn the_logs_have_no_wheels_and_the_plan_draws_the_reach() {
-    for (id, drawn_tyres) in LOGGERS.into_iter().zip([12, 14]) {
+    for (id, drawn_tyres) in LOGGERS.into_iter().zip([12, 14, 14]) {
         let v = vehicle(id);
         let radius = v.min_front_axle_radius();
         let turn = vec![Segment::Arc { radius, sweep: 1.2 }];
@@ -288,7 +292,7 @@ fn the_load_goes_between_the_towing_unit_and_its_trailer() {
         let refusal = VehicleError::RearSteering { unit, error };
         assert_eq!(v.validate(), Err(refusal), "{id}");
     };
-    let [lg3, lg5] = LOGGERS;
+    let [lg3, lg5, _] = LOGGERS;
     let reach = |hitch| Some(RearSteering::Reach { hitch });
     refused(lg3, 1, RearSteeringError::ReachNeedsTrailer, &|v| {
         v.units[0].rear_steering = reach(2.0)

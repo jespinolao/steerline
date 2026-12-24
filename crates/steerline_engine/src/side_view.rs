@@ -510,6 +510,37 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("us-ca-hdm-semirremolque-staa", 1) | ("us-ca-hdm-semirremolque-legal", 1) => {
             &[-0.61, 0.61]
         }
+        // Vehículos de Alberta (HGDG, 1999, Figures D-5a a D-5l): los pares, a
+        // los 1,2 m que acotan las plantas del WB-12, del WB-15 y del WB-17,
+        // también los que las demás dibujan sin acotar, de 1,2 a 1,4 m. Los
+        // tres ejes del semirremolque del WB-21 y del primero del WB-23, los de
+        // la casa rodante y los del tracto y el jeep del maderero, leídos en
+        // sus plantas; los del remolque de poste, a las cotas de su vista
+        // lateral.
+        ("ca-ab-hgdg-automovil-casa-rodante", 1) => &[-0.35, 0.35],
+        ("ca-ab-hgdg-bus-interurbano", 0)
+        | ("ca-ab-hgdg-semirremolque-wb12", 1)
+        | ("ca-ab-hgdg-semirremolque-wb15", 0)
+        | ("ca-ab-hgdg-semirremolque-wb15", 1)
+        | ("ca-ab-hgdg-semirremolque-wb17", 0)
+        | ("ca-ab-hgdg-semirremolque-wb17", 1)
+        | ("ca-ab-hgdg-semirremolque-wb21", 0)
+        | ("ca-ab-hgdg-bitren-wb23", 0)
+        | ("ca-ab-hgdg-bitren-wb23", 2)
+        | ("ca-ab-hgdg-doble-wb28", 0)
+        | ("ca-ab-hgdg-doble-wb28", 1)
+        | ("ca-ab-hgdg-doble-wb28", 3)
+        | ("ca-ab-hgdg-triple-wb33", 0)
+        | ("ca-ab-hgdg-triple-wb33", 1)
+        | ("ca-ab-hgdg-triple-wb33", 3)
+        | ("ca-ab-hgdg-triple-wb33", 5)
+        | ("ca-ab-hgdg-doble-wb36", 0)
+        | ("ca-ab-hgdg-doble-wb36", 1)
+        | ("ca-ab-hgdg-doble-wb36", 3) => &[-0.6, 0.6],
+        ("ca-ab-hgdg-semirremolque-wb21", 1) => &[-1.25, 0.0, 1.25],
+        ("ca-ab-hgdg-bitren-wb23", 1) => &[-1.26, 0.0, 1.5],
+        ("ca-ab-hgdg-tracto-maderero", 0) | ("ca-ab-hgdg-tracto-maderero", 1) => &[-0.62, 0.62],
+        ("ca-ab-hgdg-tracto-maderero", 3) => &[-0.7, 0.7],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -548,7 +579,8 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolque del camión, de dos ejes; de las reglas islandesas, el eje
 /// delantero, con su lanza, de los remolques de sus dos camiones; del doble
 /// semirremolque WB18 de Taiwán,
-/// el suyo, de uno; los de los otros dobles de AASHTO y de los tres de
+/// el suyo, de uno; los de los dos dobles largos y del triple de Alberta,
+/// también de uno; los de los otros dobles de AASHTO y de los tres de
 /// Columbia Británica, y los ejes delanteros direccionales del remolque del
 /// camión de las Vejregler danesas, del de Kenia, de los de los países
 /// agregados desde el 24 de diciembre de 2026 y del de los Países Bajos.
@@ -587,6 +619,9 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("am-hhshn-camion-remolque", 1)
             | ("ua-hbn-camion-remolque-22", 1)
             | ("ua-hbn-camion-remolque-25", 1)
+            | ("ca-ab-hgdg-doble-wb28", 2)
+            | ("ca-ab-hgdg-triple-wb33", 2 | 4)
+            | ("ca-ab-hgdg-doble-wb36", 2)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -646,7 +681,7 @@ type KeptViews = Mutex<Vec<(Vehicle, Option<SideView>)>>;
 static PROJECTED: KeptViews = Mutex::new(Vec::new());
 /// Vistas generadas que se guardan; al pasar de este número se olvida la
 /// más antigua.
-const KEPT_VIEWS: usize = 384;
+const KEPT_VIEWS: usize = 512;
 
 /// Genera una vista lateral de frente a cola con las cotas longitudinales del
 /// vehículo: la de su modelo 3D (la misma malla que se ve en 3D; una copia
@@ -1730,7 +1765,11 @@ mod tests {
     /// ellas: los troncos van sobre sus soportes, sin patas ni chasis debajo.
     #[test]
     fn a_custom_logging_truck_carries_its_load_on_the_bunks() {
-        for id in ["ca-bc-camion-maderero", "ca-bc-tracto-maderero"] {
+        for id in [
+            "ca-bc-camion-maderero",
+            "ca-bc-tracto-maderero",
+            "ca-ab-hgdg-tracto-maderero",
+        ] {
             let base = builtin().into_iter().find(|v| v.id == id).unwrap();
             for with_heights in [true, false] {
                 let mut own = base.clone();
@@ -1786,7 +1825,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 375);
+        assert_eq!(vehicles.len(), 390);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

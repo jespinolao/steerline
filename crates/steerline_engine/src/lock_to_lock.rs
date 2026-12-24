@@ -228,7 +228,7 @@ const CALTRANS: LockToLock = LockToLock {
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-static BY_ID: [(&str, LockToLock); 289] = [
+static BY_ID: [(&str, LockToLock); 304] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -518,6 +518,21 @@ static BY_ID: [(&str, LockToLock); 289] = [
     ("us-ca-hdm-bus-12", CALTRANS),
     ("us-ca-hdm-bus-14", CALTRANS),
     ("us-ca-hdm-bus-articulado", CALTRANS),
+    ("ca-ab-hgdg-automovil", STANDARD),
+    ("ca-ab-hgdg-automovil-casa-rodante", STANDARD),
+    ("ca-ab-hgdg-camion", STANDARD),
+    ("ca-ab-hgdg-bus-urbano", STANDARD),
+    ("ca-ab-hgdg-bus-articulado", STANDARD),
+    ("ca-ab-hgdg-bus-interurbano", STANDARD),
+    ("ca-ab-hgdg-semirremolque-wb12", STANDARD),
+    ("ca-ab-hgdg-semirremolque-wb15", STANDARD),
+    ("ca-ab-hgdg-semirremolque-wb17", STANDARD),
+    ("ca-ab-hgdg-semirremolque-wb21", STANDARD),
+    ("ca-ab-hgdg-bitren-wb23", STANDARD),
+    ("ca-ab-hgdg-doble-wb28", STANDARD),
+    ("ca-ab-hgdg-triple-wb33", STANDARD),
+    ("ca-ab-hgdg-doble-wb36", STANDARD),
+    ("ca-ab-hgdg-tracto-maderero", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

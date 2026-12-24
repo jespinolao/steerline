@@ -1,0 +1,55 @@
+# Camión de 2 ejes SU9 9,10 m (HGDG): el «Single Unit Truck», vehículo de
+# diseño de las carreteras de Alberta (Canadá), Alberta Infrastructure,
+# Highway Geometric Design Guide, Chapter D (agosto de 1999), Table D.5, SU9.
+id = "ca-ab-hgdg-camion"
+name = "Camión de 2 ejes SU9 9,10 m (HGDG)"
+class = "Single Unit Truck"
+# atan(6.10 / (sqrt(12.80² - 6.10²) - 1.30)) = 31.503°
+max_steer = 0.549836
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5a «Design Vehicles», p. D-40, columna «Height of Vehicle», «Single unit or bus», SU: 4,15 m" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5a «Design Vehicles», p. D-40, «Single unit or bus», SU: planta acotada: largo 9,1, voladizos 1,2 y 1,8, batalla 6,1 y ancho 2,6 m; Figure D-5f «Turning Templates», p. D-48, «Single Unit Truck», SU9, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 1,80 = 9,10 m"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Single Unit Truck», SU9: no da vías ni neumáticos; Figure D-5f «Turning Templates», p. D-48: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Single Unit Truck», SU9: «Turning Radius», «Minimum», 12,8 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5f «Turning Templates», p. D-48: «Radius = 12.80 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 12,80 m: atan(6,10 / (√(12,80² − 6,10²) − 1,30)) = 31,503°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada. El punto que los recorre lo dicen el texto, para el WB-15 y el WB-12, y las plantillas de giro, a escala: ponen el costado delantero exterior sobre el radio, y en la de 18,30 m la esquina delantera de la carrocería describe un círculo de 18,72 m, medido en su dibujo vectorial, a 0,08 m. Con esta lectura sale de 18,73 m; con el centro del eje sobre el radio saldría de 19,94 m. La plantilla del radio mínimo rotula 12,80 m y está dibujada con unos 12,5: manda el radio impreso, que es también el de la tabla y pide el ángulo menor. Por eso el costado interior del modelo pasa de 0,23 a 0,30 m por fuera del de esa plantilla. El centro del eje delantero gira a 11,67 m a giro máximo"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5f «Turning Templates», p. D-48: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería. Es también la de las plantillas de giro de la guía, cuya traza exterior es la de una esquina viva"

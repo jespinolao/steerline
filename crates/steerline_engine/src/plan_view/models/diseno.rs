@@ -3,8 +3,8 @@
 //! remolque, el remolque de la cama baja, el carro con escala y el
 //! quitanieves; de las WR-D polacas, el recolector, y de las dos, el tractor
 //! agrícola y sus remolques; de las Vejregler danesas, el tractor barredor con
-//! su remolque y la plataforma del transporte especial; de Columbia Británica,
-//! los troncos y el «jeep» de sus madereros; de Hong Kong, el carro de
+//! su remolque y la plataforma del transporte especial; de los madereros de
+//! Canadá, los troncos y el «jeep»; de Hong Kong, el carro de
 //! bomberos con plataforma; de AASHTO, el bus escolar con capó, y de los
 //! Países Bajos, el scooter de movilidad, la cosechadora, el camión de rescate,
 //! el carro con escala y los remolques de los automóviles, y la autobomba, desde
@@ -362,14 +362,15 @@ pub(super) fn flatbed(sketch: &mut Sketch<'_>) {
     }
 }
 
-/// Los troncos de los madereros de Columbia Británica, a todo el largo de su
-/// unidad y 2,40 m de ancho, con los bordes de los seis de arriba, y los dos
+/// Los troncos de un maderero, a todo el largo de su unidad y `across` metros
+/// a cada lado del eje, con los bordes de los `logs` de arriba, y los dos
 /// soportes en que se apoyan, a todo el ancho con sus estacas: el de la unidad
-/// que tira, en el enganche, y el del remolque.
-pub(super) fn log_load(sketch: &mut Sketch<'_>) {
+/// que tira, en el enganche, y el del remolque. En los de Columbia Británica,
+/// seis en 2,40 m; en el de Alberta, ocho en 3,00 m.
+pub(super) fn log_load(sketch: &mut Sketch<'_>, across: f64, logs: u32) {
     let unit = sketch.unit;
     let (l, half) = (unit.length, unit.width * 0.5);
-    let side = 1.20 / half;
+    let side = across / half;
     let mut body = |from: f64, to: f64, side: f64| {
         sketch.shape(
             [(from, -side), (to, -side), (to, side), (from, side)],
@@ -381,13 +382,14 @@ pub(super) fn log_load(sketch: &mut Sketch<'_>) {
     for bunk in [unit.front_overhang, unit.rear_axle.position] {
         body((bunk - 0.09) / l, (bunk + 0.09) / l, 1.0);
     }
-    for k in 1..6 {
-        let y = (-1.20 + f64::from(k) * 0.40) / half;
+    let log = 2.0 * across / f64::from(logs);
+    for k in 1..logs {
+        let y = (-across + f64::from(k) * log) / half;
         sketch.line(&[(0.0, y), (1.0, y)]);
     }
 }
 
-/// El jeep y los remolques de los madereros de Columbia Británica: su bastidor,
+/// El jeep y los remolques de los madereros de Canadá: su bastidor,
 /// con los travesaños, y la viga que lleva el soporte giratorio de los
 /// troncos, a `bunk` metros del frente.
 pub(super) fn bunk_frame(sketch: &mut Sketch<'_>, bunk: f64) {

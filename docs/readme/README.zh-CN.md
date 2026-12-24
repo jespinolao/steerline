@@ -48,6 +48,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 美国 | AASHTO | 19 | AASHTO |
 | 美国（加利福尼亚州） | HDM | 5 | HDM 2023 |
 | 加拿大（不列颠哥伦比亚省） | BC MoTI | 7 | BC MoTI 2019 |
+| 加拿大（艾伯塔省） | HGDG | 15 | BC MoTI 2019 |
 | 墨西哥 | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | 洪都拉斯 | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | 智利 | REDEVU | 8 | MOP |

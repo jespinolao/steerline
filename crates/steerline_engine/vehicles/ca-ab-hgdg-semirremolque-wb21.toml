@@ -1,0 +1,73 @@
+# Tracto con semirremolque WB-21 25,00 m (HGDG): el «Semi-Trailer Comb.»
+# WB-21, tracto de tres ejes y semirremolque largo de tres, el de mayor
+# arrastre de los que circulan por toda la provincia sin permiso especial (p.
+# D-39), vehículo de diseño de las carreteras de Alberta (Canadá), Alberta
+# Infrastructure, Highway Geometric Design Guide, Chapter D (agosto de 1999),
+# Table D.5, WB-21.
+id = "ca-ab-hgdg-semirremolque-wb21"
+name = "Tracto con semirremolque WB-21 25,00 m (HGDG)"
+class = "Semi-Trailer Comb."
+# atan(6.20 / (sqrt(15.00² - 6.20²) - 1.30)) = 26.642°
+max_steer = 0.464983
+silueta = "semirremolque"
+
+[[units]]
+length = 9.750
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Semi-Trailer (WB-21)»: 4,15 m de alto", derived = "La figura da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.900
+rear_overhang = 1.650
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.900
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.100
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 18.550
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Semi-Trailer (WB-21)»: 4,15 m de alto" }
+front_overhang = 1.650
+rear_overhang = 4.400
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 14.150
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5i «Turning Templates», p. D-51, «Semi-Trailer Combination», WB21: planta acotada, desde el frente: 1,9, 6,2, 12,5 y 4,4 m; ancho 2,6 m; Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Semi-Trailer (WB-21)»: «25m (legal maximum)», «WB 6.2m max.», «WB 12.5m max.» y «16.2m max. (Alberta)»; Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Semi-Trailer Comb.», WB-21"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total de la segunda figura: 1,90 + 6,20 + 12,50 + 4,40 = 25,00 m. Los dos ejes traseros del tracto y los tres del semirremolque se tratan con uno equivalente en su centro, donde los acota la planta, y el pivote va en el de los primeros, donde lo marca. En los dibujos, los dos ejes del tracto van a 1,20 m uno de otro, como los que la guía acota en el WB-12, el WB-15 y el WB-17, y los tres del semirremolque, a 1,25 m, leídos en la planta. La planta dibuja, sin acotarlas, la cola del tracto con una línea llena y el frente del semirremolque con otra de trazos, como las del WB-28 y del WB-36, que las rotulan: leídas con sus cotas como escala, van 1,65 m detrás del pivote y 1,65 m delante, las mayores lecturas (lado seguro). El semirremolque mide así 1,65 + 12,50 + 4,40 = 18,55 m, más que los 16,2 m que la segunda figura da como máximo a uno solo: la planta junta los máximos de cada medida, y se toman sus cotas (lado seguro)"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Semi-Trailer Comb.», WB-21: no da vías ni neumáticos; Figure D-5i «Turning Templates», p. D-51: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Semi-Trailer Comb.», WB-21: «Turning Radius», «Minimum», 15,0 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5i «Turning Templates», p. D-51: «Radius = 15.00 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,20 m, w = 2,60 m y R = 15,00 m: atan(6,20 / (√(15,00² − 6,20²) − 1,30)) = 26,642°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada. El punto que los recorre lo dicen el texto, para el WB-15 y el WB-12, y las plantillas de giro, a escala: ponen el costado delantero exterior sobre el radio, y en la de 15,00 m la esquina delantera de la carrocería describe un círculo de 15,90 m, medido en su dibujo vectorial, a 0,08 m. Con esta lectura sale de 15,88 m; con el centro del eje sobre el radio saldría de 17,01 m. El centro del eje delantero gira a 13,83 m a giro máximo. Ese radio es el de un giro corto: el conjunto no puede sostenerlo en uno más largo. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5i «Turning Templates», p. D-51: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería. Es también la de las plantillas de giro de la guía, cuya traza exterior es la de una esquina viva"

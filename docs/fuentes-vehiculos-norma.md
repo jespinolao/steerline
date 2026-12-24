@@ -738,7 +738,7 @@ Recopilado el 2026-12-21. Fuente: Austroads, *Design Vehicles and Turning Path T
 - 3.1 «Turning Radius», p. 11, y su nota 1: el radio mínimo absoluto del camión o bus rígido y del tracto con semirremolque de 19 m, 12,5 m, es el círculo de giro entre bordillos que les exige la ADR 43/04; para girar en él el vehículo casi se detiene, pero el conductor no necesita detenerse ni llegar al tope de la dirección antes del giro;
 - 3.5 «Software Parameters», p. 14: 6 s de tope a tope y 70° de articulación máxima, para los programas de trayectorias.
 
-La guía no da alturas, vías, neumáticos, topes de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas. Se agregan doce de sus trece vehículos. El A-triple, de seis unidades, entra después, en una rama propia (decisión del mantenedor, 2026-12-21): ningún vehículo de la biblioteca pasa hoy de cinco, las del tractor agrícola con dos remolques de la WR-D-31-1 polaca.
+La guía no da alturas, vías, neumáticos, topes de dirección ni un radio mínimo propio de cada vehículo: solo los radios de sus plantillas. Se agregan doce de sus trece vehículos. El A-triple, de seis unidades, entra después, en una rama propia (decisión del mantenedor, 2026-12-21): cuando se tomó, ningún vehículo de la biblioteca pasaba de cinco, las del tractor agrícola con dos remolques de la WR-D-31-1 polaca. El triple WB-33 de Alberta, agregado después, lleva seis.
 
 | Id | Vehículo (nombre de la guía) | Figura | Ancho | Largo | Vol. del. | Entre ejes | Enganches | Vol. tras. | Plantilla menor | Ángulo |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -792,7 +792,7 @@ Medidas en metros, de las figuras. «Entre ejes» va del eje delantero al eje tr
 
 ### Lo que no se agregó
 
-- **El A-triple (Type II road train) (53.4 m),** Figure 2.13, p. 6: tracto, tres semirremolques y dos dollies, seis unidades. Entra en una rama propia, que compruebe antes que el motor, la planta, la vista lateral, el modelo 3D y los cuadros aceptan seis unidades (decisión del mantenedor, 2026-12-21).
+- **El A-triple (Type II road train) (53.4 m),** Figure 2.13, p. 6: tracto, tres semirremolques y dos dollies, seis unidades. Entra en una rama propia, que compruebe antes que el motor, la planta, la vista lateral, el modelo 3D y los cuadros aceptan seis unidades (decisión del mantenedor, 2026-12-21). Las pruebas de la biblioteca ya recorren uno de seis, el triple WB-33 de Alberta (abajo).
 
 ## Vehículos de diseño de Nueva Zelanda (RTS 18)
 
@@ -2442,6 +2442,114 @@ Lo que da cada plantilla y, detrás de la barra, lo que hace el modelo, en metro
 
 - **El vehículo de cargas especiales** con que el manual comprueba las rotondas, «CALTRANS OS OW HEAVY HAUL» (Figure 405.10B, p. 400-49). La figura acota largos y la luz inferior: faltan el ancho, la vía y el radio o el ángulo de giro.
 - **Los dobles y el semirremolque de 53 pies.** El manual no los usa como vehículos de diseño, porque giran más cerrado que los dos tractos con semirremolque (pp. 400-16 y 400-17).
+
+## Vehículos de diseño de Alberta, Canadá (HGDG)
+
+Recopilado el 2026-12-24. Fuente: Alberta Infrastructure, el ministerio que llevaba entonces las carreteras de la provincia (hoy, Transportation and Economic Corridors), *Highway Geometric Design Guide* (HGDG), capítulo D, *At-Grade Intersections*, agosto de 1999, con hojas de abril de 1995, de junio de 1996 y de agosto de 1999:
+- Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38: el radio de giro mínimo de sus diecisiete vehículos, el medio de los pesados y el máximo de los conjuntos;
+- Figures D-5a, p. D-40, y D-5b, p. D-41: las medidas y el alto de los principales;
+- Figures D-5f a D-5l, pp. D-48 a D-54: la planta acotada de cada vehículo y sus plantillas de giro, a escala, una por radio, con los giros de 30°, 60°, 90°, 120°, 150° y 180°;
+- p. D-39: qué recorre el radio, la rueda delantera exterior («turning radii described by the outer front wheel»); lo dice del WB-15 y del WB-12.
+
+La guía proyecta las intersecciones con las plantillas del radio medio (apartado D.5.2, p. D-56). Se agregan quince de los diecisiete, con «(HGDG)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ca-ab-hgdg-automovil` | Passenger Car | 2,10 | 5,80 | 1,99 | 0,90 | 3,40 | — | 1,50 | 7,3 | 32,149° |
+| `ca-ab-hgdg-automovil-casa-rodante` | Travel Trailer | 2,10 / 2,40 | 14,90 | 1,99 / 3,51 | 0,90 | 3,40 + 5,60 | +1,50 | 3,50 | 7,3 | 32,149° |
+| `ca-ab-hgdg-camion` | Single Unit Truck | 2,60 | 9,10 | 4,15 | 1,20 | 6,10 | — | 1,80 | 12,8 | 31,503° |
+| `ca-ab-hgdg-bus-urbano` | City Bus | 2,60 | 12,10 | 3,38 | 2,10 | 7,30 | — | 2,70 | 12,2 | 40,740° |
+| `ca-ab-hgdg-bus-articulado` | Articulated Bus | 2,60 | 18,40 | 3,38 | 2,50 | 5,10 + 5,80 | +2,10 | 2,90 | 12,2 | 27,534° |
+| `ca-ab-hgdg-bus-interurbano` | Intercity Bus | 2,60 | 12,20 | 4,15 | 1,80 | 7,30 | — | 3,10 | 15,2 | 31,245° |
+| `ca-ab-hgdg-semirremolque-wb12` | Semi-Trailer Combination | 2,60 | 15,20 | 4,15 | 1,20 | 4,00 + 7,60 | 0 | 2,40 | 12,2 | 21,364° |
+| `ca-ab-hgdg-semirremolque-wb15` | Semi-Trailer Combination | 2,60 | 16,70 | 4,15 | 0,90 | 5,50 + 9,10 | 0 | 1,20 | 13,7 | 26,058° |
+| `ca-ab-hgdg-semirremolque-wb17` | Semi-Trailer Combination | 2,60 | 19,50 | 4,15 | 1,00 | 5,50 + 11,50 | 0 | 1,50 | 14,6 | 24,224° |
+| `ca-ab-hgdg-semirremolque-wb21` | Semi-Trailer Comb. | 2,60 | 25,00 | 4,15 | 1,90 | 6,20 + 12,50 | 0 | 4,40 | 15,0 | 26,642° |
+| `ca-ab-hgdg-bitren-wb23` | Double Trailer Comb. | 2,60 | 25,00 | 4,15 | 0,70 | 5,30 + 8,00 + 8,00 | 0 y +1,50 | 1,50 | 12,2 | 28,680° |
+| `ca-ab-hgdg-doble-wb28` | Rocky Mountain Double | 2,60 | 31,00 | 4,15 / 1,25 | 0,70 | 5,00 + 12,50 + 2,10 + 7,50 | 0, +1,80 y 0 | 1,40 | 16,0 | 19,786° |
+| `ca-ab-hgdg-triple-wb33` | Triple Trailer Comb. | 2,60 | 35,00 | 4,15 / 1,25 | 0,70 | 6,10 + 6,50 + 2,10 + 6,50 + 2,10 + 6,50 | 0, +1,50, 0, +1,50 y 0 | 1,50 | 15,5 | 25,224° |
+| `ca-ab-hgdg-doble-wb36` | Turnpike Double | 2,60 | 38,00 | 4,15 / 1,25 | 0,70 | 5,10 + 12,50 + 3,70 + 12,50 | 0, +1,80 y 0 | 1,70 | 18,5 | 17,192° |
+| `ca-ab-hgdg-tracto-maderero` | Log Haul Truck | 2,60 / 3,20 | 30,50 | 3,82 / 1,76 / 4,80 / 1,61 | 1,00 | 6,15 + 6,90 + 10,48 + 0,00 | 0, −3,73 y 0 | 1,70 | 15,0 | 26,414° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote, su enganche o su articulación a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. En el camión maderero, los troncos son una unidad, y el remolque de poste, la siguiente: los 10,48 m son la distancia entre los dos soportes. El radio es el mínimo de la Table D.5.
+
+A tope, cada vehículo gira con su radio mínimo. Para usar el medio o el máximo, fije en **Volante** el del centro del eje delantero que le corresponde:
+
+| Vehículo | Radio medio | **Volante** | Radio máximo | **Volante** |
+|---|---|---|---|---|
+| SU9 | 18,3 | 17,08 | — | — |
+| BUS | 16,8 | 15,64 | — | — |
+| A-BUS | 16,8 | 15,57 | — | — |
+| I-BUS | 19,8 | 18,60 | — | — |
+| WB-12 | 18,3 | 17,03 | 22,9 | 21,62 |
+| WB-15, WB-17 y WB-23 | 18,3 | 17,06 | 22,9 | 21,64 |
+| WB-21 | 18,5 | 17,28 | 24,0 | 22,75 |
+| WB-28 | 20,0 | 18,74 | 25,0 | 23,73 |
+| WB-33 | 20,0 | 18,77 | 25,0 | 23,74 |
+| WB-36 | 21,0 | 19,74 | 25,0 | 23,73 |
+| LOG | 25,0 | 23,74 | 50,0 | 48,71 |
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. La nota de la Table D.5 llama a estos radios los del eje de dirección («the radii for the steering axle»), para que no se confundan con los del borde de la calzada. El texto dice, del WB-15 y del WB-12, que los recorre la rueda, y las plantillas de todos ponen sobre ellos el costado del vehículo: la esquina delantera describe el círculo que sale de ahí, a 9 cm o menos. Con el centro del eje sobre el radio, pasaría de 0,8 a 1,3 m más afuera.
+- **El WB-28 mide 31 m, y el metro va en su última batalla.** Su planta, de abril de 1995, suma 30,0 m. La Figure D-5b, corregida en agosto de 1999, da 31 m, y no dice dónde va el metro. Tampoco lo dicen las plantillas: son de 1995, y el conjunto que dibujan no es el de la planta, sino otro, de 30,0 m y sin antetrén, con batallas de 5,0, 12,5 y 8,0 m y el segundo pivote 1,7 m detrás del eje central del primer semirremolque. El metro se pone donde el modelo no barre menos que ellas (lado seguro): con una última batalla de 7,50 m, y no de 6,50, llega a su borde interior (abajo). La de la primera caja ya es la máxima de la figura, 12,5 m. La segunda caja mide así 9,50 m, más que los 8,5 impresos. El RMD31 de Columbia Británica, también de 31 m, tiene las mismas batallas.
+- **El WB-21 junta los máximos de cada medida.** Las cotas de su planta suman los 25,0 m impresos, y con ellas el semirremolque mide 18,55 m, más que los 16,2 que la Figure D-5b da como máximo a uno solo. Se toman las cotas de la planta. En el WB-23, las dos cajas suman 20,46 m de punta a punta, también más que los 20,0 que la figura da como máximo a las de un tren doble B: el frente de la primera se lee a escala en la planta.
+- **El bus articulado tiene la planta al revés.** Redondea las esquinas del extremo de 2,9 m, como si fuera el frente, pero dibuja el eje de ruedas simples, el directriz, en el de 2,5. Las plantillas confirman que el frente es este: la esquina delantera gira en ellas a 13,41 m, y con 2,9 m giraría a 13,67. El fuelle, que la planta dibuja de trazos, se toma de 0,50 m a cada lado de la articulación.
+- **El camión maderero lleva cuatro unidades,** como el LG5 de Columbia Británica: el tracto, un semirremolque corto («jeep»), los troncos, que se apoyan en dos soportes giratorios, y el remolque de poste, cuyos ejes apuntan al enganche de una lanza telescópica (`kind = "reach"` en el archivo del vehículo). La guía no acota el soporte del jeep: leído a escala, va 3,73 m delante del centro de sus ejes. La punta de los troncos va 3,1 m delante de ese soporte en la vista lateral, que la acota, y 4,69 en la planta, leída a escala: se toma la mayor. La carga mide 3,20 m de ancho, y las demás unidades, 2,60.
+- **Lo que las plantas dibujan sin acotar,** leído a escala: las colas de los tractos y los frentes de los semirremolques, del WB-12 al WB-23, y la lanza de la casa rodante. Donde dos figuras dan dos lecturas, se toma la mayor.
+- **Antetrenes** del WB-28, del WB-33 y del WB-36: de un eje, con el pivote de la caja siguiente sobre él. Su cola, de 0,60 m, llega al borde de los neumáticos.
+- **Ejes:** los grupos se tratan con uno equivalente, donde los acotan las plantas: en el centro, salvo en el primer semirremolque del WB-23, que va en el segundo de sus tres. Los pares que la guía no acota se dibujan a 1,20 m, como los que acota en el WB-12, el WB-15 y el WB-17, salvo los de la casa rodante y los del maderero, leídos en sus plantas. La segunda caja del WB-28 y las dos últimas del WB-33 llevan dos ejes en la planta, que se toma, y uno solo en la vista lateral de la Figure D-5b.
+- **Vías y neumáticos:** la guía no los da. El borde exterior de cada rueda, en el costado, con un neumático de 0,30 m. Las plantas dibujan las ruedas algo por dentro.
+- **Alturas:** las de la guía, 4,15 m, en el camión, el bus interurbano, los semirremolques, los dobles y el triple. El automóvil no toma los 1,30 m impresos, los de un sedán bajo, y los dos buses urbanos y la casa rodante no llevan alto en la guía: toman el de un vehículo real (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Esquinas:** vivas (chaflán 0). Las plantas dibujan redondeadas las delanteras, y las plantillas trazan una viva.
+- **Dibujos:** el automóvil es una camioneta de media tonelada y doble cabina; los buses urbanos, el New Flyer Xcelsior, con los colores de Calgary Transit y las puertas a la derecha; el interurbano, un autocar de tres ejes; y el camión y los tractos, de capó, como los de allá.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio mínimo, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/reach.rs` comprueba que el remolque de poste rueda hacia donde apunta, sin resbalar, hacia adelante y en marcha atrás.
+- `crates/steerline_engine/tests/hgdg.rs` comprueba el nombre, la clase, que es su fila de la Table D.5, el largo del conjunto, el largo y el voladizo delantero de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Y recorre las plantillas como las dibuja la guía, con la rueda delantera exterior sobre su línea: recta, círculo y recta. Se leyeron en su dibujo vectorial, cuyos puntos van de 0,08 en 0,08 m.
+
+En 33 plantillas y sus seis giros, el costado interior del modelo pasa por donde lo dibuja la guía, a 5 mm, o más cerca del centro: barre lo mismo o más (lado seguro). La tabla da la plantilla del radio mínimo de cada vehículo, y en el SU9, la del medio. Cada par es lo dibujado y lo que da el modelo:
+
+| Vehículo | Radio | Esquina delantera | Interior a 90° | Interior a 180° | Lo más que barre de más |
+|---|---|---|---|---|---|
+| P | 7,3 | 7,84 / 7,76 | 4,55 / 4,42 | 4,46 / 4,36 | 0,13 (7,3 m, 90°) |
+| Pt | 7,3 | 7,78 / 7,76 | 2,68 / 2,55 | 1,61 / 1,38 | 0,23 (7,3 m, 180°) |
+| SU9 | 18,3 | 18,72 / 18,73 | 14,70 / 14,67 | 14,65 / 14,65 | 0,06 (18,3 m, 30°) |
+| BUS | 12,2 | 13,55 / 13,55 | 7,91 / 7,56 | 7,36 / 7,23 | 0,35 (12,2 m, 90°) |
+| A-BUS | 12,2 | 13,41 / 13,44 | 7,63 / 7,31 | 6,96 / 6,88 | 0,32 (12,2 m, 90°) |
+| I-BUS | 15,2 | 16,15 / 16,14 | 10,95 / 10,89 | 10,78 / 10,74 | 0,07 (15,2 m, 30°) |
+| WB-12 | 12,2 | 12,71 / 12,64 | 6,78 / 6,70 | 6,03 / 5,86 | 0,18 (12,2 m, 150°) |
+| WB-15 | 13,7 | 14,09 / 14,09 | 7,40 / 7,31 | 6,13 / 6,00 | 0,14 (18,3 m, 180°) |
+| WB-17 | 14,6 | 15,03 / 15,01 | 7,26 / 7,17 | 5,26 / 5,07 | 0,19 (14,6 m, 180°) |
+| WB-21 | 15,0 | 15,90 / 15,88 | 7,03 / 6,93 | 4,45 / 4,29 | 0,19 (15,0 m, 150°) |
+| WB-23 | 12,2 | 12,55 / 12,52 | 4,51 / 4,29 | 1,35 / 1,10 | 0,30 (12,2 m, 150°) |
+| WB-28 | 16,0 | 16,27 / 16,23 | 7,18 / 7,09 | 3,75 / 3,72 | 0,10 (16,0 m, 120°) |
+| WB-33 | 15,5 | 15,78 / 15,79 | 8,02 / 7,89 | 6,10 / 5,90 | 0,20 (20,0 m, 90°) |
+| WB-36 | 18,5 | 18,76 / 18,71 | 8,25 / 8,06 | 3,93 / 3,65 | 0,28 (18,5 m, 180°) |
+
+En metros, del centro del giro. La última columna mira todos los radios y giros del vehículo: dice en cuál barre más por dentro que la plantilla, y cuánto.
+
+Las otras cuatro plantillas quedan a la vista en la prueba, valor por valor (`INNER_UNREACHED`):
+
+- **La del radio mínimo del SU9** rotula 12,80 m y está dibujada con unos 12,5. Rige el radio impreso, que es también el de la Table D.5. Con él, el costado interior del modelo pasa de 0,23 a 0,30 m por fuera del dibujado.
+- **Las tres del camión maderero no son las de un solo vehículo.** La guía dice que juntan la peor salida de cola y el peor arrastre de las configuraciones corrientes en la provincia («based on a combination of the worst outswing and offtracking»). La cola es la del vehículo que dibuja, y el modelo la sigue a 5 cm o menos: en el giro de 90° del radio mínimo sale 3,47 m por fuera del costado que llevaba en la recta, como en la plantilla. El borde interior es el de otra configuración, que arrastra más, y por delante la plantilla llega de 0,42 a 0,64 m más lejos que el modelo (`LOG_FRONT_INSIDE`). Para el arrastre de los camiones madereros, use también la plantilla de la guía.
+
+| Lo que falta por dentro al maderero | 30° | 60° | 90° | 120° | 150° | 180° |
+|---|---|---|---|---|---|---|
+| Radio de 15 m | 0,26 | 0,89 | 1,57 | 2,25 | 2,95 | 3,58 |
+| Radio de 25 m | 0,22 | 0,81 | 1,26 | 1,61 | 1,86 | 1,96 |
+| Radio de 50 m | 0,15 | 0,50 | 0,60 | 0,62 | 0,62 | 0,62 |
+
+- **El metro del WB-28.** Con la planta de 30,0 m, el modelo se queda hasta 0,63 m por fuera del borde interior de sus plantillas; con el metro en la batalla del tracto, hasta 0,15 m. Con él en la última batalla, llega en los tres radios y en los seis giros, como llega también el conjunto sin antetrén que las plantillas dibujan. Su lugar se eligió con esas plantillas: que el modelo llegue a ellas no lo prueba.
+- **El WB-21, el WB-23, el WB-28 y el WB-36 no sostienen el círculo de su radio mínimo:** es el de un giro corto, como el de una intersección.
+
+### Lo que no se agregó
+
+- **El automóvil con remolque de bote (Pb) y el doble recreativo (Rd).** La Table D.5 solo da su radio, 7,3 m. Ninguna figura trae su planta, aunque el texto anuncia la plantilla del primero (p. D-39).
+- **Una tabla de fricción lateral.** La del capítulo B trae los mismos valores que la BC MoTI 2019, que ya está (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
 ## Fricción lateral
 

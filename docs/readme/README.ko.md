@@ -48,6 +48,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 미국 | AASHTO | 19 | AASHTO |
 | 미국(캘리포니아주) | HDM | 5 | HDM 2023 |
 | 캐나다(브리티시컬럼비아주) | BC MoTI | 7 | BC MoTI 2019 |
+| 캐나다(앨버타주) | HGDG | 15 | BC MoTI 2019 |
 | 멕시코 | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | 온두라스 | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | 칠레 | REDEVU | 8 | MOP |

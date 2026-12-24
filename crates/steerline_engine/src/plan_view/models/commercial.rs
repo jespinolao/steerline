@@ -1601,7 +1601,9 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
 /// bus o casa rodante de California lleva los tres equipos de aire
 /// acondicionado de una casa rodante. El
 /// Volvo Procity y el ie tram 12 m, de techo liso, y los Eletra Básico, cuyo
-/// carenado cubre el techo, no llevan nada a la vista.
+/// carenado cubre el techo, no llevan nada a la vista. Los urbanos de Alberta,
+/// con la forma del Xcelsior de gas natural de New Flyer, las tapas de sus
+/// tanques, en cada unidad del articulado.
 fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
     Some(match id {
         "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
@@ -1641,6 +1643,8 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (6.35, 7.35, 0.36, false),
             (10.10, 11.10, 0.36, false),
         ],
+        "ca-ab-hgdg-bus-urbano" => &[(3.00, 10.90, 0.46, false)],
+        "ca-ab-hgdg-bus-articulado" => &[(2.85, 7.20, 0.46, false)],
         "ficha-bus-volvo-procity-euro-6"
         | "ficha-bus-irizar-ie-tram-12"
         | "ficha-bus-eletra-basico-piso-baixo"
@@ -1696,6 +1700,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "ua-hbn-bus-3-ejes"
             | "us-ca-hdm-bus-12"
             | "us-ca-hdm-bus-14"
+            | "ca-ab-hgdg-bus-interurbano"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {
@@ -1898,6 +1903,20 @@ pub(super) fn cabover_tractor(sketch: &mut Sketch<'_>, back: f64) {
 /// donde la lámina de su norma acota el fin de la litera.
 pub(super) fn sleeper_tractor(sketch: &mut Sketch<'_>, back: f64) {
     tractor_with_cab(sketch, back / sketch.unit.length, true);
+}
+
+/// Tracto de capó con litera larga, como los del WB-21 y del WB-33 de Alberta:
+/// la cabina llega hasta `back` metros del frente, donde termina la litera de
+/// su modelo 3D, con la línea que la separa. Los estanques van bajo ella y no
+/// se ven desde arriba.
+pub(super) fn tractor_with_covered_tanks(sketch: &mut Sketch<'_>, back: f64) {
+    let cab = back / sketch.unit.length;
+    truck_cab(sketch, cab, 1.0, true);
+    sketch.shell(
+        &[(cab, 0.43), (cab + 0.045, 0.54), (0.96, 0.54), (1.0, 0.46)],
+        Role::Body,
+    );
+    sketch.pair(&[(cab + 0.02, 0.35), (0.962, 0.35)]);
 }
 
 /// Cabina hasta `cab` (fracción del largo), con litera si `sleeper`, y el

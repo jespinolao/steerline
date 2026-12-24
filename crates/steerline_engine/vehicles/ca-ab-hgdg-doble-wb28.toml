@@ -1,0 +1,102 @@
+# Doble Rocky Mountain WB-28 31,00 m (HGDG): el «Rocky Mountain Double» WB-28,
+# tracto con un semirremolque largo, un antetren y un semirremolque corto,
+# vehículo de diseño de las carreteras de Alberta (Canadá), Alberta
+# Infrastructure, Highway Geometric Design Guide, Chapter D (agosto de 1999),
+# Table D.5, WB-28.
+id = "ca-ab-hgdg-doble-wb28"
+name = "Doble Rocky Mountain WB-28 31,00 m (HGDG)"
+class = "Rocky Mountain Double"
+# atan(5.00 / (sqrt(16.00² - 5.00²) - 1.30)) = 19.786°
+max_steer = 0.345330
+silueta = "semirremolque"
+
+[[units]]
+length = 6.900
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Rocky Mountain Double (WB-28)»: 4,15 m de alto", derived = "La figura da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.700
+rear_overhang = 1.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.700
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.700
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.200
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Rocky Mountain Double (WB-28)»: 4,15 m de alto" }
+front_overhang = 1.900
+rear_overhang = 1.800
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+hitch_from_rear_axle = 1.800
+
+[units.rear_axle]
+position = 14.400
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 2.700
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la guía no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.600
+corner_chamfer = 0.0
+towed_from_hitch = 2.100
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 9.500
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Rocky Mountain Double (WB-28)»: 4,15 m de alto" }
+front_overhang = 0.600
+rear_overhang = 1.400
+corner_chamfer = 0.0
+towed_from_hitch = 7.500
+
+[units.rear_axle]
+position = 8.100
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Rocky Mountain Double (WB-28)», corregida en agosto de 1999: 31 m de largo, cajas de 16,2 y 8,5 m y «WB 12.5m max.»; Figure D-5j «Turning Templates», p. D-52, «Rocky Mountain Double», WB-28, de abril de 1995: planta acotada: «30.0 (maximum)»; tracto 0,7, 5,0 y 1,2 m; primera caja 1,9, 12,5 y 1,8 m; «2.1 towbar», 1,5 y 0,6 m; segunda caja 0,6, 6,5 y 1,4 m; ancho 2,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La planta de 1995 suma 30,00 m, y la figura corregida en 1999 da 31 m, sin decir dónde va el metro de más. Se toma el largo mayor, con el metro en la última batalla: 6,50 + 1,00 = 7,50 m. Ahí el modelo no barre menos que las plantillas de giro (lado seguro): con la rueda delantera exterior sobre su línea, sigue su borde interior por dentro, a 0,10 m o menos, en los tres radios y los seis giros. El conjunto de 30,00 m se quedaría por fuera, hasta 0,63 m en el giro de 180° del radio mínimo, y con el metro en la batalla del tracto, que no tocaría las cajas, hasta 0,15 m. La primera caja no puede crecer: su batalla es ya la máxima de la figura. Las plantillas, de abril de 1995, no dicen dónde va el metro, porque no dibujan el conjunto de la planta, sino otro, de 30,00 m y sin antetrén: 5,0 m de batalla en el tracto, 12,5 m del primer pivote al segundo de tres ejes, el otro pivote 1,7 m detrás, sobre el tercero, y 8,0 m de él al centro del último par, leídos en ellas a escala. La de 7,50 m es también la última batalla del Rocky Mountain Double de 31 m de Columbia Británica, el RMD31 de la biblioteca, cuyas demás batallas son las mismas. La segunda caja queda así de 0,60 + 7,50 + 1,40 = 9,50 m, más que los 8,5 m impresos (lado seguro). Largo total: 0,70 + 5,00 + 12,50 + 1,80 + 2,10 + 7,50 + 1,40 = 31,00 m. Unidades: 6,90, 16,20, 2,70 y 9,50 m. Los pares de ejes se tratan con uno equivalente en su centro, donde los acota la planta. En los dibujos, los dos ejes de cada par van a 1,20 m uno de otro, como los que la guía acota en el WB-12, el WB-15 y el WB-17. La vista lateral de la figura le dibuja a la segunda caja un solo eje; se toman los dos de la planta. El antetren va del enganche, en la cola de la caja que lo arrastra, a su eje, 2,10 m, con el pivote de la siguiente sobre él, y hasta el borde de sus neumáticos, unos 0,60 m más, que la planta no acota"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Rocky Mountain Double», WB-28: no da vías ni neumáticos; Figure D-5j «Turning Templates», p. D-52: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Rocky Mountain Double», WB-28: «Turning Radius», «Minimum», 16,0 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5j «Turning Templates», p. D-52: «Radius = 16.00 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,00 m, w = 2,60 m y R = 16,00 m: atan(5,00 / (√(16,00² − 5,00²) − 1,30)) = 19,786°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada. El punto que los recorre lo dicen el texto, para el WB-15 y el WB-12, y las plantillas de giro, a escala: ponen el costado delantero exterior sobre el radio, y en la de 16,00 m la esquina delantera de la carrocería describe un círculo de 16,27 m, medido en su dibujo vectorial, a 0,08 m. Con esta lectura sale de 16,23 m; con el centro del eje sobre el radio saldría de 17,46 m. El centro del eje delantero gira a 14,77 m a giro máximo. Ese radio es el de un giro corto: el conjunto no puede sostenerlo en uno más largo. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5j «Turning Templates», p. D-52: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería. Es también la de las plantillas de giro de la guía, cuya traza exterior es la de una esquina viva"

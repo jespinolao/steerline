@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 346] = [
+const PUBLISHED: [(&str, f64, &str); 361] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1270,6 +1270,24 @@ const PUBLISHED: [(&str, f64, &str); 346] = [
     ("us-ca-hdm-bus-12", 12.92352, "42.4 ft"),
     ("us-ca-hdm-bus-14", 13.74648, "45.1 ft"),
     ("us-ca-hdm-bus-articulado", 12.13104, "39.8 ft"),
+    // Alberta's Highway Geometric Design Guide (chapter D, August 1999), Table
+    // D.5: the smallest turning radius, at the outer edge of the outer front
+    // tyre, where its text and its templates put it.
+    ("ca-ab-hgdg-automovil", 7.3, "«Minimum», 7,3 m"),
+    ("ca-ab-hgdg-automovil-casa-rodante", 7.3, "«Minimum», 7,3 m"),
+    ("ca-ab-hgdg-camion", 12.8, "«Minimum», 12,8 m"),
+    ("ca-ab-hgdg-bus-urbano", 12.2, "«Minimum», 12,2 m"),
+    ("ca-ab-hgdg-bus-articulado", 12.2, "«Minimum», 12,2 m"),
+    ("ca-ab-hgdg-bus-interurbano", 15.2, "«Minimum», 15,2 m"),
+    ("ca-ab-hgdg-semirremolque-wb12", 12.2, "«Minimum», 12,2 m"),
+    ("ca-ab-hgdg-semirremolque-wb15", 13.7, "«Minimum», 13,7 m"),
+    ("ca-ab-hgdg-semirremolque-wb17", 14.6, "«Minimum», 14,6 m"),
+    ("ca-ab-hgdg-semirremolque-wb21", 15.0, "«Minimum», 15,0 m"),
+    ("ca-ab-hgdg-bitren-wb23", 12.2, "«Minimum», 12,2 m"),
+    ("ca-ab-hgdg-doble-wb28", 16.0, "«Minimum», 16,0 m"),
+    ("ca-ab-hgdg-triple-wb33", 15.5, "«Minimum», 15,5 m"),
+    ("ca-ab-hgdg-doble-wb36", 18.5, "«Minimum», 18,5 m"),
+    ("ca-ab-hgdg-tracto-maderero", 15.0, "«Minimum», 15,0 m"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (

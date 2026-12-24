@@ -1,0 +1,101 @@
+# Doble Turnpike WB-36 38,00 m (HGDG): el «Turnpike Double» WB-36, tracto con
+# dos semirremolques largos y un antetren entre ellos, vehículo de diseño de
+# las carreteras de Alberta (Canadá), Alberta Infrastructure, Highway
+# Geometric Design Guide, Chapter D (agosto de 1999), Table D.5, WB-36.
+id = "ca-ab-hgdg-doble-wb36"
+name = "Doble Turnpike WB-36 38,00 m (HGDG)"
+class = "Turnpike Double"
+# atan(5.10 / (sqrt(18.50² - 5.10²) - 1.30)) = 17.192°
+max_steer = 0.300064
+silueta = "semirremolque"
+
+[[units]]
+length = 7.000
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Turnpike Double (WB-36)»: 4,15 m de alto", derived = "La figura da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.700
+rear_overhang = 1.200
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.700
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.800
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.200
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Turnpike Double (WB-36)»: 4,15 m de alto" }
+front_overhang = 1.900
+rear_overhang = 1.800
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+hitch_from_rear_axle = 1.800
+
+[units.rear_axle]
+position = 14.400
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 4.300
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la guía no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.600
+corner_chamfer = 0.0
+towed_from_hitch = 3.700
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.700
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.200
+width = 2.600
+height = { metres = 4.15, basis = "design", document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)", locator = "Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Turnpike Double (WB-36)»: 4,15 m de alto" }
+front_overhang = 2.000
+rear_overhang = 1.700
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 14.500
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5k «Turning Templates», p. D-53, «Turnpike Double», WB-36: planta acotada: «38.0m (maximum)»; tracto 0,7, 5,1 y 1,2 m («7.0 tractor»); primera caja 1,9, 12,5 y 1,8 m; «3.7 towbar», de 1,7 y 2,0 m; segunda caja 2,0, 12,5 y 1,7 m; ancho 2,6 m; Figure D-5b «Design Vehicles: Large Semi-Trailers, LCVs and Log Haul Trucks», p. D-41, «Turnpike Double (WB-36)»: 38 m de largo y dos cajas de 16,2 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 0,70 + 5,10 + 12,50 + 1,80 + 3,70 + 12,50 + 1,70 = 38,00 m. Unidades: 7,00 m el tracto, 16,20 m cada caja y 4,30 m el antetren. Los pares de ejes se tratan con uno equivalente en su centro, donde los acota la planta. En los dibujos, los dos ejes de cada par van a 1,20 m uno de otro, como los que la guía acota en el WB-12, el WB-15 y el WB-17. El antetren va del enganche, en la cola de la caja que lo arrastra, a su eje, 3,70 m, con el pivote de la siguiente sobre él, y hasta el borde de sus neumáticos, unos 0,60 m más, que la planta no acota"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Turnpike Double», WB-36: no da vías ni neumáticos; Figure D-5k «Turning Templates», p. D-53: la planta dibuja las ruedas algo por dentro del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. También las plantillas de giro de la guía miden el radio en el costado"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Table D.5 «Design Vehicles and Minimum Turning Radii», p. D-38, «Turnpike Double», WB-36: «Turning Radius», «Minimum», 18,5 m, «a practical minimum based on the maximum turn angle of the typical steering axle»; p. D-39, sobre el WB-15 y el WB-12: «turning radii described by the outer front wheel»; Figure D-5k «Turning Templates», p. D-53: «Radius = 18.50 m»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,10 m, w = 2,60 m y R = 18,50 m: atan(5,10 / (√(18,50² − 5,10²) − 1,30)) = 17,192°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La nota de la tabla llama a estos radios los del eje de dirección («the radii for the steering axle»), para no confundirlos con los del borde de la calzada. El punto que los recorre lo dicen el texto, para el WB-15 y el WB-12, y las plantillas de giro, a escala: ponen el costado delantero exterior sobre el radio, y en la de 18,50 m la esquina delantera de la carrocería describe un círculo de 18,76 m, medido en su dibujo vectorial, a 0,08 m. Con esta lectura sale de 18,71 m; con el centro del eje sobre el radio saldría de 19,95 m. El centro del eje delantero gira a 17,25 m a giro máximo. Ese radio es el de un giro corto: el conjunto no puede sostenerlo en uno más largo. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Alberta Infrastructure (Canadá) · Highway Geometric Design Guide, Chapter D: At-Grade Intersections (agosto de 1999)"
+locator = "Figure D-5k «Turning Templates», p. D-53: la planta dibuja redondeadas las esquinas delanteras, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería. Es también la de las plantillas de giro de la guía, cuya traza exterior es la de una esquina viva"

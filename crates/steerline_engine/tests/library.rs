@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 375);
+    assert_eq!(ids.len(), 390);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 375);
+    assert_eq!(ids.len(), 390);
 }
 
 #[test]
@@ -399,6 +399,8 @@ fn every_builtin_names_its_silhouette() {
             | "am-hhshn-automovil"
             | "mz-ane-utilitario"
             | "ua-hbn-automovil"
+            | "ca-ab-hgdg-automovil"
+            | "ca-ab-hgdg-automovil-casa-rodante"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -467,6 +469,8 @@ fn every_builtin_names_its_silhouette() {
             | "ua-hbn-bus-3-ejes"
             | "us-ca-hdm-bus-12"
             | "us-ca-hdm-bus-14"
+            | "ca-ab-hgdg-bus-urbano"
+            | "ca-ab-hgdg-bus-interurbano"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -559,6 +563,7 @@ fn every_builtin_names_its_silhouette() {
             | "ua-hbn-camion"
             | "ua-hbn-camion-remolque-22"
             | "ua-hbn-camion-remolque-25"
+            | "ca-ab-hgdg-camion"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -632,6 +637,15 @@ fn every_builtin_names_its_silhouette() {
             | "mz-ane-semirremolque"
             | "us-ca-hdm-semirremolque-staa"
             | "us-ca-hdm-semirremolque-legal"
+            | "ca-ab-hgdg-semirremolque-wb12"
+            | "ca-ab-hgdg-semirremolque-wb15"
+            | "ca-ab-hgdg-semirremolque-wb17"
+            | "ca-ab-hgdg-semirremolque-wb21"
+            | "ca-ab-hgdg-bitren-wb23"
+            | "ca-ab-hgdg-doble-wb28"
+            | "ca-ab-hgdg-triple-wb33"
+            | "ca-ab-hgdg-doble-wb36"
+            | "ca-ab-hgdg-tracto-maderero"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
@@ -650,6 +664,7 @@ fn every_builtin_names_its_silhouette() {
             | "sk-ssc-bus-articulado"
             | "is-vhr-bus-articulado"
             | "us-ca-hdm-bus-articulado"
+            | "ca-ab-hgdg-bus-articulado"
             | "aashto-a-bus" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),

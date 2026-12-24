@@ -48,6 +48,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | USA | AASHTO | 19 | AASHTO |
 | USA (Kalifornien) | HDM | 5 | HDM 2023 |
 | Kanada (British Columbia) | BC MoTI | 7 | BC MoTI 2019 |
+| Kanada (Alberta) | HGDG | 15 | BC MoTI 2019 |
 | Mexiko | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |

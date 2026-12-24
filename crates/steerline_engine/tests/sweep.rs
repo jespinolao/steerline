@@ -708,6 +708,7 @@ fn outlines_stay_within_the_envelopes_with_steered_trailers() {
     for id in [
         "ca-bc-camion-maderero",
         "ca-bc-tracto-maderero",
+        "ca-ab-hgdg-tracto-maderero",
         "dk-vr-bus-biarticulado",
     ] {
         let v = common::vehicle(id);

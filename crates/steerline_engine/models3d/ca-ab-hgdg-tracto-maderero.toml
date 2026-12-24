@@ -1,0 +1,1238 @@
+# Tracto maderero con dolly jeep y remolque de poste LOG de 30,50 m,
+# vehículo de diseño de Alberta, Canadá (HGDG, 1999): un tracto de capó de
+# tres ejes con cabina diurna, como el del WB-12 de AASHTO (un Freightliner
+# Cascadia 116), con su reja y sus escapes; el jeep, un semirremolque corto
+# de dos ejes con el soporte giratorio de los troncos; los troncos, enteros,
+# de 24,87 m, que asoman 9 m detrás del último eje; y, bajo ellos, el
+# remolque de poste, de dos ejes, todos de 2,60 m de ancho, y la carga, de
+# 3,20. La lanza telescópica, cuyo largo cambia en las curvas, la dibuja el
+# programa. Largos en fracciones del largo de la unidad desde su frente (x),
+# alturas en fracciones de su alto (z), anchos en fracciones de su
+# semiancho; radios y retiros en metros.
+vehicles = ["ca-ab-hgdg-tracto-maderero"]
+style = "tracto"
+
+[colors]
+paint = [196, 208, 176]
+paint_note = "color de catálogo: verde liquen claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "acero"
+inner_duals = true
+
+[heavy.colors]
+cargo = [212, 186, 152]
+cargo_note = "troncos de madera (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+[[heavy.shells]]
+name = "parachoques"
+color = "chrome"
+outline = 0
+x = [0.0, 0.03092]
+z = [0.08639, 0.26178]
+round = [0.05, 0.05, 0.0]
+floor = true
+
+[[heavy.shells.regions]]
+name = "faldón inferior"
+color = "trim"
+view = "front"
+rect = [-1.1, 1.1, 0.0, 0.10471]
+
+[[heavy.shells.regions]]
+name = "toma central"
+color = "trim"
+view = "front"
+rect = [-0.42, 0.42, 0.12566, 0.1623]
+round = 0.04
+
+[[heavy.shells]]
+name = "capó y tapabarros"
+outline = 0
+x = [0.0, 0.24068]
+z = [0.1623, 0.53665]
+shoulder = 0.28796
+front = [[0.1623, 0.02598], [0.26178, 0.02598], [0.28796, 0.0], [0.34031, 0.04676], [0.39267, 0.09871], [0.41884, 0.14546], [0.43455, 0.2182], [0.45026, 0.37405], [0.47121, 0.60263], [0.49739, 0.90395], [0.51832, 1.19488], [0.53665, 1.50659]]
+rear = [[0.1623, 0.47], [0.49215, 0.47], [0.52094, 0.0], [0.53665, 0.0]]
+width = [[0.1623, 0.985], [0.26178, 0.985], [0.28796, 1.0], [0.34031, 0.98], [0.41884, 0.91], [0.53665, 0.84]]
+round = [0.06, 0.12, 0.0]
+edges = false
+arch = 1.18
+flare = 0.04
+
+[[heavy.shells.regions]]
+name = "marco de la parrilla"
+color = "chrome"
+view = "front"
+outline = [[-0.45978, 0.27444], [-0.45462, 0.26899], [-0.4437, 0.26447], [-0.42846, 0.2615], [-0.4109, 0.26047], [0.4109, 0.26047], [0.42846, 0.2615], [0.4437, 0.26447], [0.45462, 0.26899], [0.45978, 0.27444], [0.49399, 0.37276], [0.49059, 0.38363], [0.4736, 0.39312], [0.44597, 0.39955], [0.41252, 0.40183], [-0.41252, 0.40183], [-0.44597, 0.39955], [-0.4736, 0.39312], [-0.49059, 0.38363], [-0.49399, 0.37276]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+outline = [[-0.4308, 0.28106], [-0.42635, 0.27659], [-0.41723, 0.2729], [-0.40462, 0.27047], [-0.39015, 0.26964], [0.39015, 0.26964], [0.40462, 0.27047], [0.41723, 0.2729], [0.42635, 0.27659], [0.4308, 0.28106], [0.46598, 0.36907], [0.46363, 0.37786], [0.45015, 0.38557], [0.42794, 0.39082], [0.40093, 0.39267], [-0.40093, 0.39267], [-0.42794, 0.39082], [-0.45015, 0.38557], [-0.46363, 0.37786], [-0.46598, 0.36907]]
+sharp = true
+bars = 5
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+rect = [0.56, 0.985, 0.30105, 0.34293]
+round = 0.06
+
+[[heavy.shells.regions]]
+name = "toma lateral del capó"
+color = "trim"
+view = "side"
+outline = [[0.09493, 0.48876], [0.09449, 0.48795], [0.0944, 0.48669], [0.09472, 0.48564], [0.09527, 0.48532], [0.16363, 0.50438], [0.16483, 0.50523], [0.16583, 0.50697], [0.16648, 0.50939], [0.16671, 0.51217], [0.16671, 0.51391], [0.16642, 0.51685], [0.16559, 0.51922], [0.16439, 0.52057], [0.16304, 0.52066], [0.10366, 0.49491], [0.10349, 0.49484], [0.10332, 0.49474], [0.10315, 0.49464], [0.10298, 0.49452]]
+sharp = true
+
+[[heavy.shells]]
+name = "piso de la cabina"
+color = "chassis"
+outline = 0
+x = [0.18757, 0.34464]
+z = [0.28142, 0.29189]
+floor = true
+edges = false
+
+[[heavy.shells]]
+name = "cabina"
+x = [0.17288, 0.34463]
+half = 0.965
+corners = [0.32, 0.1]
+z = [0.2932, 0.79843]
+front = [[0.2932, 0.0], [0.51832, 0.01], [0.53142, 0.04], [0.59424, 0.13], [0.65707, 0.22], [0.7199, 0.31], [0.73036, 0.318], [0.76702, 0.39], [0.79843, 0.53]]
+width = [[0.2932, 1.0], [0.75917, 1.0], [0.79843, 0.99]]
+round = [0.04, 0.0, 0.0]
+floor = true
+edges = false
+
+[[heavy.shells.regions]]
+name = "faldón de la cabina"
+color = "trim"
+view = "side"
+rect = [-0.0687, 0.75571, 0.0, 0.30367]
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.84836, 0.84836, 0.5445, 0.71597]
+round = 0.12
+frame = 0.03
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+outline = [[0.19661, 0.31675], [0.19687, 0.31375], [0.1976, 0.3112], [0.1987, 0.3095], [0.2, 0.3089], [0.31413, 0.3089], [0.31542, 0.3095], [0.31652, 0.3112], [0.31726, 0.31375], [0.31751, 0.31675], [0.31751, 0.72906], [0.31717, 0.73306], [0.31619, 0.73646], [0.31472, 0.73873], [0.31299, 0.73953], [0.23434, 0.73953], [0.23361, 0.73925], [0.23296, 0.73844], [0.23245, 0.7372], [0.23215, 0.73565], [0.23048, 0.72113], [0.23041, 0.72052], [0.23032, 0.71991], [0.23024, 0.71929], [0.23015, 0.71869], [0.20024, 0.53394], [0.20002, 0.5327], [0.19978, 0.53147], [0.1995, 0.53029], [0.19921, 0.52912], [0.19801, 0.52477], [0.19741, 0.52216], [0.19697, 0.51939], [0.1967, 0.5165], [0.19661, 0.51356]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+outline = [[0.21518, 0.56743], [0.21487, 0.56122], [0.21583, 0.55538], [0.21785, 0.55123], [0.22047, 0.54974], [0.29604, 0.54974], [0.29864, 0.55093], [0.30084, 0.55433], [0.30231, 0.55943], [0.30282, 0.56545], [0.30282, 0.6911], [0.30223, 0.69811], [0.30051, 0.70406], [0.29794, 0.70803], [0.29492, 0.70943], [0.24367, 0.70943], [0.24131, 0.70859], [0.23917, 0.70617], [0.23743, 0.70237], [0.23627, 0.69754]]
+sharp = true
+frame = 0.025
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "chrome"
+view = "side"
+rect = [0.29774, 0.30339, 0.36649, 0.39791]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "ventanas traseras"
+color = "glass"
+view = "rear"
+rect = [0.08, 0.66, 0.57068, 0.7068]
+round = 0.06
+frame = 0.025
+
+[[heavy.shells]]
+name = "pasarela"
+color = "chassis"
+outline = 1
+x = [0.34463, 0.48466]
+z = [0.26964, 0.27618]
+floor = true
+edges = false
+
+[[heavy.shells]]
+name = "placa de cola"
+color = "chassis"
+outline = 1
+x = [0.955, 1.0]
+z = [0.20943, 0.27749]
+edges = false
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.22, 0.42, 0.22514, 0.25393]
+round = 0.02
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.13333, 0.99322]
+z = [0.19895, 0.26964]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "quinta_rueda"
+z = 0.3246
+radius = 0.45
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.28249, 0.41808]
+u = 0.745
+z = 0.18848
+radius = 0.29
+side = "izquierda"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "postratamiento y baterías"
+color = "chassis"
+x = [0.28249, 0.39322]
+u = [-0.97, -0.5]
+z = [0.1178, 0.26178]
+round = 0.05
+
+[[heavy.parts]]
+kind = "peldanos"
+color = "metal"
+x = [0.19661, 0.26893]
+z = [0.12042, 0.20943]
+u = 0.99
+depth = 0.24
+top = 0.28796
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.18983
+z = 0.51047
+u = 1.0
+size = [0.09, 0.11, 0.6]
+arm = 0.93
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+width = 0.66
+clear = 0.06
+sweep = 100.0
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.0733
+
+[[heavy.shells]]
+name = "reja de la cabina"
+color = "chassis"
+x = [0.36271, 0.37175]
+half = 0.93
+z = [0.26963, 0.86387]
+
+[[heavy.shells.regions]]
+name = "malla de la reja"
+color = "trim"
+view = "front"
+rect = [-0.84, 0.84, 0.3534, 0.82723]
+
+[[heavy.shells.regions]]
+name = "malla de la reja, detrás"
+color = "trim"
+view = "rear"
+rect = [-0.84, 0.84, 0.3534, 0.82723]
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "escapes verticales"
+color = "metal"
+axis = "z"
+center = [0.35367, 0.86154]
+span = [0.27487, 1.0]
+radius = 0.065
+pair = true
+
+[[heavy.shells]]
+unit = 1
+name = "bastidor"
+color = "paint"
+outline = 0
+z = [0.72159, 0.82386]
+floor = true
+
+[[heavy.shells]]
+unit = 1
+name = "viga del soporte"
+color = "chassis"
+outline = 1
+z = [0.83523, 0.88636]
+floor = true
+
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.61957, 0.99457]
+z = [0.57955, 0.72159]
+half = 0.44
+web = 0.09
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "torre del soporte"
+color = "chassis"
+x = [0.35543, 0.42065]
+u = [-0.33846, 0.33846]
+z = [0.82386, 0.88636]
+round = 0.0
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "plato del soporte"
+color = "metal"
+axis = "z"
+center = [0.38804, 0.0]
+span = [0.88636, 1.0]
+radius = 0.4
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje"
+color = "chassis"
+axis = "y"
+center = [0.72609, 0.28409]
+span = [-0.73077, 0.73077]
+radius = 0.07
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "colgante del eje"
+color = "chassis"
+x = [0.71848, 0.7337]
+u = [0.27692, 0.4]
+z = [0.26136, 0.57955]
+pair = true
+round = 0.0
+
+[[heavy.parts]]
+unit = 1
+kind = "cilindro"
+name = "eje"
+color = "chassis"
+axis = "y"
+center = [0.86087, 0.28409]
+span = [-0.73077, 0.73077]
+radius = 0.07
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "colgante del eje"
+color = "chassis"
+x = [0.85326, 0.86848]
+u = [0.27692, 0.4]
+z = [0.26136, 0.57955]
+pair = true
+round = 0.0
+
+[[heavy.parts]]
+unit = 1
+kind = "faldones"
+axles = "traseros"
+bottom = 0.15909
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "travesaño de luces"
+color = "chassis"
+x = [0.98478, 0.99457]
+u = [-0.84615, 0.84615]
+z = [0.52273, 0.625]
+round = 0.0
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "pilotos"
+color = "taillamp"
+x = [0.99457, 0.99783]
+u = [0.61538, 0.8]
+z = [0.53977, 0.60795]
+pair = true
+
+[[heavy.parts]]
+unit = 1
+kind = "caja"
+name = "boca de la lanza"
+color = "chassis"
+x = [0.96739, 0.99957]
+u = [-0.15385, 0.15385]
+z = [0.47727, 0.60227]
+round = 0.0
+
+[[heavy.shells]]
+unit = 2
+name = "corazón de la carga"
+color = "cargo"
+outline = 0
+z = [0.375, 0.95]
+shoulder = 0.675
+front = [[0.375, 0.6], [0.64583, 0.45], [0.675, 0.0], [0.70417, 0.45], [0.95, 0.6]]
+rear = [[0.375, 5.0], [0.46367, 4.0], [0.53411, 2.6], [0.60456, 1.2], [0.64583, 0.6], [0.675, 0.0], [0.70417, 0.7], [0.81589, 1.9], [0.88633, 2.7], [0.95, 3.4]]
+width = [[0.375, 0.78], [0.64375, 0.86], [0.675, 1.0], [0.70625, 0.86], [0.95, 0.78]]
+floor = true
+edges = false
+
+[[heavy.shells]]
+unit = 2
+name = "cuna de los troncos"
+color = "metal"
+outline = 1
+z = [0.325, 0.35417]
+floor = true
+
+[[heavy.shells]]
+unit = 2
+name = "cuna de los troncos"
+color = "metal"
+outline = 2
+z = [0.325, 0.35417]
+floor = true
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.82031, 0.39323]
+span = [0.01206, 0.82308]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.58594, 0.39323]
+span = [0.01689, 0.81536]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.35156, 0.39323]
+span = [0.0193, 0.8115]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.11719, 0.39323]
+span = [0.01448, 0.81922]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.11719, 0.39323]
+span = [0.01689, 0.81536]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.35156, 0.39323]
+span = [0.0193, 0.8115]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.58594, 0.39323]
+span = [0.01448, 0.81922]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.82031, 0.39323]
+span = [0.01206, 0.82308]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.70312, 0.46367]
+span = [0.00402, 0.87133]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.46875, 0.46367]
+span = [0.01126, 0.85975]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.23438, 0.46367]
+span = [0.00643, 0.86747]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.46367]
+span = [0.00885, 0.86361]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.23438, 0.46367]
+span = [0.01126, 0.85975]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.46875, 0.46367]
+span = [0.00643, 0.86747]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.70312, 0.46367]
+span = [0.00402, 0.87133]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.82031, 0.53411]
+span = [0.00885, 0.93164]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.58594, 0.53411]
+span = [0.01126, 0.92778]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.35156, 0.53411]
+span = [0.01367, 0.92392]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.11719, 0.53411]
+span = [0.01608, 0.92006]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.11719, 0.53411]
+span = [0.01126, 0.92778]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.35156, 0.53411]
+span = [0.01367, 0.92392]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.58594, 0.53411]
+span = [0.01608, 0.92006]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.82031, 0.53411]
+span = [0.00885, 0.93164]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.70312, 0.60456]
+span = [0.00201, 0.97789]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.46875, 0.60456]
+span = [0.00684, 0.97016]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.23438, 0.60456]
+span = [0.00925, 0.9663]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.60456]
+span = [0.00442, 0.97402]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.23438, 0.60456]
+span = [0.00684, 0.97016]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.46875, 0.60456]
+span = [0.00925, 0.9663]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.70312, 0.60456]
+span = [0.00201, 0.97789]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.82031, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.58594, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.35156, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.11719, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.11719, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.35156, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.58594, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.82031, 0.675]
+span = [0.0, 1.0]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.70312, 0.74544]
+span = [0.00643, 0.98392]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.46875, 0.74544]
+span = [0.00885, 0.98006]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.23438, 0.74544]
+span = [0.01126, 0.9762]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.74544]
+span = [0.01367, 0.97234]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.23438, 0.74544]
+span = [0.00885, 0.98006]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.46875, 0.74544]
+span = [0.01126, 0.9762]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.70312, 0.74544]
+span = [0.00643, 0.98392]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.82031, 0.81589]
+span = [0.00241, 0.94773]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.58594, 0.81589]
+span = [0.00724, 0.94001]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.35156, 0.81589]
+span = [0.00965, 0.93615]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.11719, 0.81589]
+span = [0.00483, 0.94387]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.11719, 0.81589]
+span = [0.00724, 0.94001]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.35156, 0.81589]
+span = [0.00965, 0.93615]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.58594, 0.81589]
+span = [0.00483, 0.94387]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.82031, 0.81589]
+span = [0.00241, 0.94773]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.70312, 0.88633]
+span = [0.00804, 0.91556]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.46875, 0.88633]
+span = [0.01528, 0.90398]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.23438, 0.88633]
+span = [0.01045, 0.9117]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.0, 0.88633]
+span = [0.01287, 0.90784]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.23438, 0.88633]
+span = [0.01528, 0.90398]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.46875, 0.88633]
+span = [0.01045, 0.9117]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.70312, 0.88633]
+span = [0.00804, 0.91556]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.82031, 0.95677]
+span = [0.00483, 0.88741]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.58594, 0.95677]
+span = [0.00724, 0.88355]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.35156, 0.95677]
+span = [0.00965, 0.87969]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [-0.11719, 0.95677]
+span = [0.01206, 0.87583]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.11719, 0.95677]
+span = [0.00724, 0.88355]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.35156, 0.95677]
+span = [0.00965, 0.87969]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.58594, 0.95677]
+span = [0.01206, 0.87583]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "cilindro"
+name = "tronco"
+color = "cargo"
+axis = "x"
+center = [0.82031, 0.95677]
+span = [0.00483, 0.88741]
+radius = 0.1875
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.18617, 0.19099]
+u = [0.94062, 1.0]
+z = [0.33333, 1.0]
+pair = true
+round = 0.0
+
+[[heavy.parts]]
+unit = 2
+kind = "caja"
+name = "estacas"
+color = "metal"
+x = [0.60756, 0.61238]
+u = [0.94062, 1.0]
+z = [0.33333, 1.0]
+pair = true
+round = 0.0
+
+[[heavy.shells]]
+unit = 3
+name = "bastidor"
+color = "paint"
+outline = 0
+z = [0.78882, 0.90062]
+floor = true
+
+[[heavy.shells]]
+unit = 3
+name = "viga del soporte"
+color = "chassis"
+outline = 1
+z = [0.91304, 0.9441]
+floor = true
+
+[[heavy.parts]]
+unit = 3
+kind = "bastidor"
+x = [0.01701, 0.98299]
+z = [0.63354, 0.78882]
+half = 0.44
+web = 0.09
+
+[[heavy.parts]]
+unit = 3
+kind = "caja"
+name = "torre del soporte"
+color = "chassis"
+x = [0.31973, 0.52381]
+u = [-0.33846, 0.33846]
+z = [0.90062, 0.9441]
+round = 0.0
+
+[[heavy.parts]]
+unit = 3
+kind = "cilindro"
+name = "plato del soporte"
+color = "metal"
+axis = "z"
+center = [0.42177, 0.0]
+span = [0.9441, 1.0]
+radius = 0.4
+
+[[heavy.parts]]
+unit = 3
+kind = "cilindro"
+name = "eje"
+color = "chassis"
+axis = "y"
+center = [0.18367, 0.31056]
+span = [-0.73077, 0.73077]
+radius = 0.07
+
+[[heavy.parts]]
+unit = 3
+kind = "caja"
+name = "colgante del eje"
+color = "chassis"
+x = [0.15986, 0.20748]
+u = [0.27692, 0.4]
+z = [0.28571, 0.63354]
+pair = true
+round = 0.0
+
+[[heavy.parts]]
+unit = 3
+kind = "cilindro"
+name = "eje"
+color = "chassis"
+axis = "y"
+center = [0.65986, 0.31056]
+span = [-0.73077, 0.73077]
+radius = 0.07
+
+[[heavy.parts]]
+unit = 3
+kind = "caja"
+name = "colgante del eje"
+color = "chassis"
+x = [0.63605, 0.68367]
+u = [0.27692, 0.4]
+z = [0.28571, 0.63354]
+pair = true
+round = 0.0
+
+[[heavy.parts]]
+unit = 3
+kind = "faldones"
+axles = "traseros"
+bottom = 0.17391
+
+[[heavy.parts]]
+unit = 3
+kind = "caja"
+name = "travesaño de luces"
+color = "chassis"
+x = [0.95238, 0.98299]
+u = [-0.84615, 0.84615]
+z = [0.57143, 0.68323]
+round = 0.0
+
+[[heavy.parts]]
+unit = 3
+kind = "caja"
+name = "pilotos"
+color = "taillamp"
+x = [0.98299, 0.9932]
+u = [0.61538, 0.8]
+z = [0.59006, 0.6646]
+pair = true

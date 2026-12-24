@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 291] = [
+const BUILTIN_FILES: [(&str, &str); 306] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1322,6 +1322,66 @@ const BUILTIN_FILES: [(&str, &str); 291] = [
     (
         "us-ca-hdm-bus-articulado.toml",
         include_str!("../vehicles/us-ca-hdm-bus-articulado.toml"),
+    ),
+    (
+        "ca-ab-hgdg-automovil.toml",
+        include_str!("../vehicles/ca-ab-hgdg-automovil.toml"),
+    ),
+    (
+        "ca-ab-hgdg-automovil-casa-rodante.toml",
+        include_str!("../vehicles/ca-ab-hgdg-automovil-casa-rodante.toml"),
+    ),
+    (
+        "ca-ab-hgdg-camion.toml",
+        include_str!("../vehicles/ca-ab-hgdg-camion.toml"),
+    ),
+    (
+        "ca-ab-hgdg-bus-urbano.toml",
+        include_str!("../vehicles/ca-ab-hgdg-bus-urbano.toml"),
+    ),
+    (
+        "ca-ab-hgdg-bus-articulado.toml",
+        include_str!("../vehicles/ca-ab-hgdg-bus-articulado.toml"),
+    ),
+    (
+        "ca-ab-hgdg-bus-interurbano.toml",
+        include_str!("../vehicles/ca-ab-hgdg-bus-interurbano.toml"),
+    ),
+    (
+        "ca-ab-hgdg-semirremolque-wb12.toml",
+        include_str!("../vehicles/ca-ab-hgdg-semirremolque-wb12.toml"),
+    ),
+    (
+        "ca-ab-hgdg-semirremolque-wb15.toml",
+        include_str!("../vehicles/ca-ab-hgdg-semirremolque-wb15.toml"),
+    ),
+    (
+        "ca-ab-hgdg-semirremolque-wb17.toml",
+        include_str!("../vehicles/ca-ab-hgdg-semirremolque-wb17.toml"),
+    ),
+    (
+        "ca-ab-hgdg-semirremolque-wb21.toml",
+        include_str!("../vehicles/ca-ab-hgdg-semirremolque-wb21.toml"),
+    ),
+    (
+        "ca-ab-hgdg-bitren-wb23.toml",
+        include_str!("../vehicles/ca-ab-hgdg-bitren-wb23.toml"),
+    ),
+    (
+        "ca-ab-hgdg-doble-wb28.toml",
+        include_str!("../vehicles/ca-ab-hgdg-doble-wb28.toml"),
+    ),
+    (
+        "ca-ab-hgdg-triple-wb33.toml",
+        include_str!("../vehicles/ca-ab-hgdg-triple-wb33.toml"),
+    ),
+    (
+        "ca-ab-hgdg-doble-wb36.toml",
+        include_str!("../vehicles/ca-ab-hgdg-doble-wb36.toml"),
+    ),
+    (
+        "ca-ab-hgdg-tracto-maderero.toml",
+        include_str!("../vehicles/ca-ab-hgdg-tracto-maderero.toml"),
     ),
 ];
 

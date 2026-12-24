@@ -48,6 +48,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | États-Unis | AASHTO | 19 | AASHTO |
 | États-Unis (Californie) | HDM | 5 | HDM 2023 |
 | Canada (Colombie-Britannique) | BC MoTI | 7 | BC MoTI 2019 |
+| Canada (Alberta) | HGDG | 15 | BC MoTI 2019 |
 | Mexique | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chili | REDEVU | 8 | MOP |
