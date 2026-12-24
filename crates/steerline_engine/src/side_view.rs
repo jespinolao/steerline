@@ -696,9 +696,10 @@ type KeptViews = Mutex<Vec<(Vehicle, Option<SideView>)>>;
 /// modelo cuesta hasta unas décimas de segundo, y la biblioteca muestra la
 /// vista al elegir el vehículo.
 static PROJECTED: KeptViews = Mutex::new(Vec::new());
-/// Vistas generadas que se guardan; al pasar de este número se olvida la
-/// más antigua.
-const KEPT_VIEWS: usize = 512;
+/// Vistas generadas que se guardan: caben las de todos los vehículos de la
+/// biblioteca y las de los que se ofrecen también sin remolque. Al pasar de
+/// este número se olvida la más antigua.
+const KEPT_VIEWS: usize = 640;
 
 /// Genera una vista lateral de frente a cola con las cotas longitudinales del
 /// vehículo: la de su modelo 3D (la misma malla que se ve en 3D; una copia
@@ -2612,11 +2613,16 @@ mod tests {
         use crate::RearSteering;
         let kept = KeptViews::default();
         let mut vehicles = builtin();
+        let coupled = vehicles.iter().filter(|v| v.units.len() > 1).count();
         vehicles.push(with_manual_bogie("aashto-wb-19"));
         prepare_into(&kept, &vehicles);
         let prepared = kept.lock().unwrap().len();
-        // Con lugar para todas: ninguna se olvida.
-        assert!(prepared > 0 && prepared < KEPT_VIEWS, "{prepared}");
+        // Con lugar para todas, y para las de los que se ofrecen también sin
+        // remolque: ninguna se olvida.
+        assert!(
+            prepared > 0 && prepared + coupled < KEPT_VIEWS,
+            "{prepared} + {coupled}"
+        );
         mark_kept_views(&kept);
         for vehicle in &vehicles {
             let mut other = vehicle.clone();
