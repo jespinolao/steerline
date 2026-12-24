@@ -6,6 +6,10 @@
 vehicles = ["ficha-bus-fuso-rosa-lwb-standard"]
 style = "minibús"
 doors = 1
+# El Rosa de Australia, donde se circula por la izquierda, lleva la puerta de
+# pasajeros a la izquierda. La ficha está escrita con ella a la derecha, y se
+# refleja: abajo, «izquierda» y «derecha» son las de antes de reflejarla.
+flipped = true
 
 [colors]
 paint = [236, 237, 234]

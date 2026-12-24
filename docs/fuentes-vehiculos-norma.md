@@ -1,4 +1,6 @@
-# Vehículos de diseño de norma (REDEVU, AASHTO, DG-2018, Norma 3.1-IC, 道路構造令, 도로구조규칙, JTG D20, SCT, DNIT, Austroads, RTS 18, VGU, Väylävirasto, WR-D-31-1, N100, 公路路線設計規範, Vejregler, BC MoTI, TPDM, RDM 1.3 y CROW)
+# Vehículos de diseño de norma
+
+Las fuentes, las medidas y las comprobaciones de los vehículos de diseño de cada norma. Primero van los de la norma urbana chilena, REDEVU; los demás, en la sección de su norma o de su país.
 
 Recopilado el 2026-11-16. Fuente: MINVU, *Manual de Vialidad Urbana: Recomendaciones para el Diseño de Elementos de Infraestructura Vial Urbana* (REDEVU), edición 2009, aprobado por el D.S. N°827 de 2008 (V. y U.). Láminas 2.02.402 A a H, pp. 29 a 36: A en la p. 29, B en la p. 30, C en la p. 31, D en la p. 32, E en la p. 33, F en la p. 34, G en la p. 35 y H en la p. 36.
 
@@ -1446,7 +1448,7 @@ Algunas páginas de CROW se leen sin suscripción, y no siempre dicen lo mismo q
 
 ## Fricción lateral
 
-Las tablas de fricción lateral de las normas (MOP, AASHTO, Norma 3.1-IC, Sétra 2006, las dos filas del DM 5 novembre 2001 de Italia y los comentarios del 道路構造令 y del 도로구조규칙, «DM 2001 extraurbane», «DM 2001 urbane», «Kozorei» y «Gujo Gyuchik» en Steerline, la CJJ 37-2012 de China, la NOM-004-SEDATU-2023 y el manual de la SCT de 2018, de México, el DG-2018 del Perú, el manual del DNER de 1999, de Brasil, el suplemento de Main Roads Western Australia de 2026, de Australia Occidental, la Part 3 de la Guide to Road Design de Austroads de 2026, de Australia, la VGU 2024:148, de Suecia, la guía LO 30/2013, de Finlandia, la WR-D-24-2, de Polonia, la guía N-V120, de Noruega, la norma del MOTC de 2026, de Taiwán, las Vejregler de 2023, de Dinamarca, el suplemento de Columbia Británica de 2019, de Canadá, el RDM 1.3 de 2025, de Kenia, y el manual del MOPC de 2019, del Paraguay), con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
+Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
 
 ## Lo que falta
 

@@ -47,9 +47,10 @@ use steerline_engine::Vehicle;
 /// la lanza telescópica de los remolques madereros (`RearSteering::Reach`) y los
 /// ejes que giran con la articulación (`RearSteering::ByArticulation`), que el
 /// formato 21 no conoce; el 23, los clics que siguen una línea del dibujo
-/// (`Steering::Line`), que el formato 22 no conoce. Un Steerline anterior
-/// rechaza un formato más nuevo en vez de dejar caer esos campos o de tomar el
-/// registro por dañado.
+/// (`Steering::Line`) y las tablas de fricción que siguen a la del Paraguay en
+/// `Standard::ALL`, que el formato 22 no conoce. Un Steerline anterior rechaza
+/// un formato más nuevo en vez de dejar caer esos campos o de tomar el registro
+/// por dañado.
 pub const FORMAT_VERSION: u32 = 23;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -1439,6 +1440,28 @@ mod tests {
             assert_eq!(back, t);
             assert_eq!(back.simulation.unwrap().standard, standard);
             assert_eq!(back.profile.unwrap().settings.standard, standard);
+        }
+    }
+
+    /// Las tablas que siguen a la del Paraguay llegaron con el formato 23.
+    #[test]
+    fn the_tables_after_paraguay_are_written_as_format_23() {
+        use steerline_engine::side_friction::Standard;
+        const _: () = assert!(FORMAT_VERSION >= 23);
+        let last = Standard::ALL
+            .iter()
+            .position(|&s| s == Standard::PyMopc2019);
+        for &standard in &Standard::ALL[last.unwrap() + 1..] {
+            let mut t = trajectory("T-36", 2);
+            t.simulation = Some(FreeSteer {
+                speed_kmh: 30.0,
+                standard,
+                ..FreeSteer::default()
+            });
+            let value = record_json(&t);
+            assert_eq!(value["version"], u64::from(FORMAT_VERSION));
+            assert_eq!(value["simulation"]["standard"], standard.id());
+            assert_eq!(decode(&encode(&t)).unwrap(), t);
         }
     }
 

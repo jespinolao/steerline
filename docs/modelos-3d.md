@@ -64,6 +64,7 @@ vehículo.
 |---|---|
 | `vehicles` | Ids de la biblioteca que toman la ficha. |
 | `base` | Ficha de la que hereda lo que no da. |
+| `flipped` | `true` refleja la ficha, con lo que hereda: lo que va solo a la izquierda pasa a la derecha, y al revés, y los cortes (`splits`) pasan al otro lado del eje. Para un bus cuya base lleva la puerta de pasajeros del otro lado: va a la izquierda donde se circula por la izquierda, y a la derecha donde se circula por la derecha. Los dos Fuso Rosa, del mercado australiano, la llevan a la izquierda. |
 | `style`, `doors` | Forma de la carrocería (`hatchback`, `liftback`, `crossover`, `sedan`, `familiar`, `coupe`, `suv`, `pickup`) y puertas laterales, contando ambos lados. |
 | `[colors]` | `paint`, `trim`, `glass`, `chrome`, `headlamp`, `taillamp` en RGB, y `paint_note` («color de catálogo del modelo: …»). |
 | `[profile]` | Curvas `[x, z]` de la vista lateral: `upper` (línea superior en el eje, de 0 a 1 en x; su máximo es 1), `lower` (bajo), `shoulder` (hombro, la altura del ancho máximo), `belt` (cintura: pie de los vidrios laterales) y `rail` (borde del techo, del pie del pilar A al del último pilar). Se interpolan con una cúbica monótona: pasan por sus puntos sin pasarse. |

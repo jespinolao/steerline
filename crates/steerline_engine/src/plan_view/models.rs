@@ -173,10 +173,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             return commercial::cabover_tractor(sketch, axle + 2.05);
         }
         ("se-vgu-cama-baja", 1) => return diseno::low_loader(sketch),
-        // Los camiones de la VGU, de Väylävirasto, de las WR-D, de la N100, de
-        // las Vejregler, de Hong Kong, de Kenia y de los Países Bajos, solos o
-        // con su remolque: su cabina llega 0,82 m detrás del eje delantero,
-        // como la del camión de 2 ejes de REDEVU.
+        // Los camiones de diseño de cabina avanzada, solos o con su remolque:
+        // la cabina llega 0,82 m detrás del eje delantero, como la del camión
+        // de 2 ejes de REDEVU.
         (
             "se-vgu-camion-pesado"
             | "se-vgu-tren-modular-25"
@@ -408,8 +407,8 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         return 0.98;
     }
     // Sección nominal de las fichas de fabricante. En los vehículos de
-    // diseño solo este largo gráfico del neumático se toma por clase, salvo
-    // en el automóvil del P/T y del P/B de AASHTO (abajo).
+    // diseño, este largo gráfico del neumático se toma por clase, salvo en
+    // los que abajo llevan un tamaño.
     let tyre = |section: f64, aspect: f64, rim: f64| rim * 0.0254 + section * aspect * 0.00002;
     match vehicle.catalogue_id() {
         "ficha-automovil-toyota-auris" | "ficha-automovil-toyota-prius-2021" => {
@@ -434,7 +433,11 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "ficha-furgon-iveco-daily-42s-3520-2026"
         | "ficha-furgon-iveco-daily-42s-4100-2026"
         | "ficha-ambulancia-sprinter-419"
-        | "nl-crow-ambulancia" => tyre(235., 65., 16.),
+        | "nl-crow-ambulancia"
+        // Los furgones de diseño, cuyas normas no dan el neumático.
+        | "es31ic-furgon"
+        | "jp-kozorei-vehiculo-pequeno"
+        | "kr-gujo-vehiculo-pequeno" => tyre(235., 65., 16.),
         "ficha-bomberos-rosenbauer-l32a-xs"
         | "ficha-camion-recolector-econic-faun"
         | "ficha-camion-mixer-arocs-3236"
@@ -475,7 +478,14 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
             tyre(265., 70., 19.5)
         }
         "ficha-bus-isuzu-erga-mio-lr290j6" => tyre(245., 70., 19.5),
-        "ficha-bus-fuso-rosa-swb-22" | "ficha-bus-fuso-rosa-lwb-standard" => tyre(205., 85., 16.),
+        "ficha-bus-fuso-rosa-swb-22"
+        | "ficha-bus-fuso-rosa-lwb-standard"
+        // El minibús de Suecia y el bus ligero de Hong Kong, cuyas normas no
+        // dan el neumático, llevan la forma del Rosa. El segundo toma un
+        // tamaño próximo, porque con el del Rosa el paso de la rueda trasera
+        // quiebra una ventana.
+        | "se-vgu-minibus" => tyre(205., 85., 16.),
+        "hk-tpdm-bus-ligero" => tyre(225., 75., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

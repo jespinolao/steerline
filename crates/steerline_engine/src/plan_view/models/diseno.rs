@@ -7,7 +7,8 @@
 //! los troncos y el «jeep» de sus madereros; de Hong Kong, el carro de
 //! bomberos con plataforma; de AASHTO, el bus escolar con capó, y de los
 //! Países Bajos, el scooter de movilidad, la cosechadora, el camión de rescate,
-//! el carro con escala y los remolques de los automóviles. Sus medidas
+//! el carro con escala y los remolques de los automóviles, y la autobomba, desde
+//! la de Indonesia. Sus medidas
 //! van en metros desde el frente de la unidad, y cada contorno (`Role::Body`)
 //! lo sigue un casco o una pieza de su ficha 3D.
 
@@ -685,4 +686,32 @@ pub(super) fn turntable_ladder(sketch: &mut Sketch<'_>) {
         sketch.line(&[(rung, y(-0.40)), (rung, y(0.40))]);
     }
     sketch.rect(x(9.20), x(11.00), y(-0.90), y(0.90));
+}
+
+/// Autobomba: la cabina doble de la tripulación, hasta 1,75 m detrás del eje
+/// delantero, la caja de equipos, la baranda del techo, la escala de mano en su
+/// soporte y el monitor de agua.
+pub(super) fn pumper(sketch: &mut Sketch<'_>) {
+    let (l, half) = (sketch.unit.length, sketch.unit.width * 0.5);
+    let (x, y) = (|metres: f64| metres / l, |metres: f64| metres / half);
+    let axle = sketch.unit.steer_axle.as_ref().map_or(1.25, |a| a.position);
+    let (back, body) = (axle + 1.75, axle + 1.82);
+    cab_from(sketch, 0.0, x(back), 1.0, false);
+    sketch.shell(
+        &[(x(body), 1.0), (x(l - 0.10), 1.0), (1.0, 0.96)],
+        Role::Body,
+    );
+    sketch.rect(x(body + 0.10), x(l - 0.10), -0.90, 0.90);
+    // La escala, con sus peldaños.
+    let (from, to) = (body + 0.45, l - 0.25);
+    sketch.rect(x(from), x(to), 0.34, 0.74 + y(0.05));
+    let rungs = ((to - from - 0.2) / 0.64) as u32;
+    for k in 0..=rungs {
+        let rung = x(from + 0.12 + f64::from(k) * 0.64);
+        sketch.line(&[(rung, 0.34), (rung, 0.74 + y(0.05))]);
+    }
+    // El monitor, con su base.
+    manhole(sketch, (body + 0.95, -0.30 * half), 0.16);
+    let barrel = [-0.30 - y(0.08), -0.30 + y(0.08)];
+    sketch.rect(x(body + 0.33), x(body + 1.15), barrel[0], barrel[1]);
 }

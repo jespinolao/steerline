@@ -17,14 +17,8 @@
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
 //!   camiones, dobles semirremolques, buses y carros de bomberos. Los
-//!   demás vehículos de diseño de las normas (AASHTO, REDEVU, DG-2018,
-//!   3.1-IC, 道路構造令, 도로구조규칙, JTG D20, el manual de la SCT, el IPR 740
-//!   del DNIT, la AP-G34-23 de Austroads, la RTS 18 neozelandesa, los autos y
-//!   el tractor agrícola de la VGU, la guía finlandesa de intersecciones, la
-//!   WR-D-31-1 polaca, la N100 noruega, la norma de diseño geométrico de
-//!   carreteras de Taiwán, el suplemento de Columbia Británica, el TPDM de
-//!   Hong Kong, el RDM 1.3 de Kenia, el manual del Paraguay y los de los
-//!   Países Bajos) toman el de la norma.
+//!   demás vehículos de diseño de las normas toman los 6 s de Austroads: las
+//!   otras no dan un tiempo para ellos.
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,

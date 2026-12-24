@@ -1178,13 +1178,8 @@ fn mopc_2019_keeps_below_its_intersections() {
 /// Las tablas de Japón y de Corea son de comodidad, y la de China da a
 /// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
 /// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
-/// 17,5 km/h con la coreana y la china, frente a 18,0 km/h con la DG-2018, la
-/// LO 30/2013 y la BC MoTI 2019, 18,2 km/h con la WR-D-24-2, 18,5 km/h con la
-/// 3.1-IC y la MOTC 2026, 19,5 km/h con la DNER 1999, 20,0 km/h con las
-/// Vejregler 2023 y el RDM 1.3, 20,2 km/h con el MOPC 2019, 20,7 km/h con la
-/// N-V120, 20,9 km/h con la VGU 2024, 21,4 km/h con la MRWA 2026, 23,1 km/h con
-/// la NOM-004, 23,9 km/h con la Austroads 2026, unos 24 km/h con AASHTO y el MOP
-/// y 24,7 km/h con la SCT.
+/// 17,5 km/h con la coreana y la china; las demás van de 18,0 km/h con la
+/// DG-2018, la LO 30/2013 y la BC MoTI 2019 a 24,7 km/h con la SCT.
 #[test]
 fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
@@ -1219,7 +1214,7 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
             standard,
             Standard::JpKozorei | Standard::KrGujo | Standard::CnCjj37
         ) {
-            assert!(at(standard) > at(Standard::KrGujo), "{standard:?}");
+            assert!((17.95..24.8).contains(&at(standard)), "{standard:?}");
         }
     }
     assert!(at(Standard::JpKozorei) < at(Standard::KrGujo));
@@ -1295,9 +1290,8 @@ fn above_its_table_the_last_row_rules_and_says_so() {
 
 /// La velocidad en una curva con la fricción de la tabla se busca por
 /// bisección: hace falta que f no suba con la velocidad. Baja, salvo en los
-/// tramos llanos de las tablas de Japón, de Corea, de China, del Perú, de
-/// Brasil, de Australia, de Columbia Británica y de Kenia, que la publican
-/// igual en varias velocidades; ninguna sube, y cada una baja en total.
+/// tramos llanos de las que la publican igual en varias velocidades; ninguna
+/// sube, y cada una baja en total.
 #[test]
 fn every_table_rises_in_speed_and_never_rises_in_friction() {
     for standard in Standard::ALL {
@@ -1356,8 +1350,9 @@ fn each_standard_is_saved_by_its_id() {
 /// Las nuevas van al final: primero las de Italia, luego las de Japón y de
 /// Corea, luego las de China y de México, luego la del Perú y la de Brasil,
 /// luego las dos de Australia, la de Australia Occidental y la de Austroads,
-/// luego las de Suecia, Finlandia y Polonia, luego las de Noruega y Taiwán, y
-/// luego las de Dinamarca, Columbia Británica y Kenia.
+/// luego las de Suecia, Finlandia y Polonia, luego las de Noruega y Taiwán,
+/// luego las de Dinamarca, Columbia Británica, Kenia y el Paraguay, y luego las
+/// de los demás países, en el orden en que llegaron.
 #[test]
 fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     for (id, standard) in [

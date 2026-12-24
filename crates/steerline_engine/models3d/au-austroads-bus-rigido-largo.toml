@@ -7,6 +7,7 @@ base = "es31ic-autobus-rigido"
 vehicles = ["au-austroads-bus-rigido-largo"]
 style = "bus interurbano de piso alto"
 doors = 1
+flipped = true
 
 [colors]
 paint = [234, 234, 230]

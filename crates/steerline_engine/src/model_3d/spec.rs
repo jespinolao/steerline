@@ -641,7 +641,41 @@ fn merge(base: &mut toml::Table, over: toml::Table) {
     }
 }
 
-/// La ficha `name` con lo que hereda de sus bases. `stack` corta un ciclo.
+/// Refleja una ficha: lo que va solo a la izquierda pasa a la derecha, y al
+/// revés (`Sides`), y los cortes de la vista frontal o trasera (`splits`), que
+/// llevan signo, pasan al otro lado del eje.
+fn flip(value: &mut toml::Value) {
+    match value {
+        toml::Value::Table(table) => {
+            for (key, value) in table.iter_mut() {
+                match (key.as_str(), value) {
+                    ("sides", toml::Value::String(side)) => match side.as_str() {
+                        "left" => *side = "right".into(),
+                        "right" => *side = "left".into(),
+                        _ => {}
+                    },
+                    ("splits", toml::Value::Array(splits)) => {
+                        for u in splits {
+                            match u {
+                                toml::Value::Float(u) => *u = 0.0 - *u,
+                                toml::Value::Integer(u) => *u = -*u,
+                                _ => {}
+                            }
+                        }
+                    }
+                    (_, value) => flip(value),
+                }
+            }
+        }
+        toml::Value::Array(values) => values.iter_mut().for_each(flip),
+        _ => {}
+    }
+}
+
+/// La ficha `name` con lo que hereda de sus bases. `stack` corta un ciclo. Con
+/// `flipped = true` va reflejada, ella y lo que hereda: así un bus de un país
+/// que circula por la izquierda lleva la puerta de ese lado con la forma de uno
+/// que la lleva a la derecha.
 fn resolve(
     name: &str,
     raw: &BTreeMap<String, toml::Table>,
@@ -653,16 +687,28 @@ fn resolve(
     let own = raw
         .get(name)
         .ok_or_else(|| format!("no existe la ficha «{name}»"))?;
-    let Some(base) = own.get("base").and_then(|b| b.as_str()) else {
-        return Ok(own.clone());
+    let mut table = match own.get("base").and_then(|b| b.as_str()) {
+        None => own.clone(),
+        Some(base) => {
+            stack.push(name.to_string());
+            let mut table = resolve(base, raw, stack)?;
+            stack.pop();
+            for key in OWN_FIELDS {
+                table.remove(key);
+            }
+            merge(&mut table, own.clone());
+            table
+        }
     };
-    stack.push(name.to_string());
-    let mut table = resolve(base, raw, stack)?;
-    stack.pop();
-    for key in OWN_FIELDS {
-        table.remove(key);
+    match table.remove("flipped") {
+        None | Some(toml::Value::Boolean(false)) => {}
+        Some(toml::Value::Boolean(true)) => {
+            for (_, value) in table.iter_mut() {
+                flip(value);
+            }
+        }
+        Some(_) => return Err(format!("{name}.toml: flipped: debe ser true o false")),
     }
-    merge(&mut table, own.clone());
     Ok(table)
 }
 
@@ -1071,6 +1117,168 @@ mod tests {
                 claimed.push(id);
             }
         }
+    }
+
+    /// Una ficha reflejada lleva a la izquierda lo que su base lleva a la derecha,
+    /// y al revés, también en las unidades siguientes; la que hereda de ella, igual.
+    /// Los cortes (`splits`) cambian de lado con las piezas: sin eso, los que caen
+    /// fuera de un vidrio de la cola, al otro lado del eje, lo partirían.
+    #[test]
+    fn a_flipped_spec_swaps_its_sides() {
+        let base = r#"
+            style = "bus"
+            [[regions]]
+            name = "puerta"
+            sides = "right"
+            [[regions]]
+            name = "ventana del conductor"
+            sides = "left"
+            [[regions]]
+            name = "vidrios"
+            splits = [0.7, -0.7, 0, 0.0]
+            [[units]]
+            [[units.regions]]
+            name = "vidrio de la puerta de atrás"
+            sides = "right"
+            splits = [0.0222, 0.5849]
+        "#;
+        let raw: BTreeMap<String, toml::Table> = [
+            ("base", base),
+            ("child", "base = \"base\"\nflipped = true"),
+            ("grandchild", "base = \"child\""),
+            ("back", "base = \"child\"\nflipped = true"),
+            ("wrong", "base = \"base\"\nflipped = \"sí\""),
+        ]
+        .into_iter()
+        .map(|(name, text)| (name.to_string(), text.parse().unwrap()))
+        .collect();
+        let sides = |name: &str| -> Vec<String> {
+            let table = resolve(name, &raw, &mut Vec::new()).unwrap();
+            assert!(!table.contains_key("flipped"));
+            let of = |list: &toml::Value| -> Vec<String> {
+                let side = |r: &toml::Value| match r.get("sides") {
+                    Some(side) => side.as_str().unwrap().to_string(),
+                    None => "both".to_string(),
+                };
+                let list = list.as_array().unwrap();
+                list.iter().map(side).collect()
+            };
+            let units = table["units"].as_array().unwrap();
+            [of(&table["regions"]), of(&units[0]["regions"])].concat()
+        };
+        assert_eq!(sides("base"), ["right", "left", "both", "right"]);
+        assert_eq!(sides("child"), ["left", "right", "both", "left"]);
+        assert_eq!(sides("grandchild"), sides("child"));
+        assert_eq!(sides("back"), sides("base"));
+        // Los cortes de los vidrios y los del vidrio de la segunda unidad.
+        let splits = |name: &str| -> [Vec<f64>; 2] {
+            let table = resolve(name, &raw, &mut Vec::new()).unwrap();
+            let of =
+                |region: &toml::Value| -> Vec<f64> { region["splits"].clone().try_into().unwrap() };
+            let units = table["units"].as_array().unwrap();
+            [of(&table["regions"][2]), of(&units[0]["regions"][0])]
+        };
+        let base = [vec![0.7, -0.7, 0.0, 0.0], vec![0.0222, 0.5849]];
+        assert_eq!(splits("base"), base);
+        let flipped = [vec![-0.7, 0.7, 0.0, 0.0], vec![-0.0222, -0.5849]];
+        assert_eq!(splits("child"), flipped);
+        assert_eq!(splits("grandchild"), flipped);
+        assert_eq!(splits("back"), base);
+        let e = resolve("wrong", &raw, &mut Vec::new()).unwrap_err();
+        assert!(e.starts_with("wrong.toml: flipped:"), "{e}");
+    }
+
+    /// Los países donde se circula por la izquierda, por su código ISO, el que
+    /// abre el id de sus vehículos de diseño.
+    const DRIVE_ON_THE_LEFT: &str = "ag au bb bd bn bs bt bw cy dm fj gb gd gy hk id ie in jm jp \
+        ke ki kn lc lk ls mo mt mu mv mw my mz na np nr nz pg pk sb sc sg sr sz th tl to tt tv tz \
+        ug vc ws za zm zw";
+
+    /// Los mercados de las fichas de fabricante que están en uno de ellos.
+    const LEFT_MARKETS: [&str; 3] = ["Australia", "Japón", "Reino Unido"];
+
+    /// Las puertas de pasajeros de cada bus van del lado de la acera: a la
+    /// izquierda donde se circula por la izquierda, y a la derecha en los demás
+    /// países. No cuentan la del conductor, la de emergencia ni las de un andén
+    /// central, que van al otro lado, ni una pieza que va a los dos, como la
+    /// puerta del motor.
+    #[test]
+    fn the_passenger_doors_are_on_the_side_of_the_kerb() {
+        use crate::vehicle::Variant;
+        let mut buses = 0;
+        for v in builtin() {
+            let Some(spec) = for_vehicle(&v.id) else {
+                continue;
+            };
+            if !["bus", "minibús"].iter().any(|s| spec.style.starts_with(s)) {
+                continue;
+            }
+            let country = v.id.split('-').next().unwrap();
+            let left = DRIVE_ON_THE_LEFT.split_whitespace().any(|c| c == country)
+                || v.sources.iter().any(|s| match &s.variant {
+                    Variant::OtherMarket(market) => LEFT_MARKETS.contains(&market.as_str()),
+                    _ => false,
+                });
+            let kerb = if left { Sides::Left } else { Sides::Right };
+            let mut doors = 0;
+            for unit in std::iter::once(spec).chain(&spec.unit_specs) {
+                for r in &unit.regions {
+                    let door = ["puerta", "hoja"].iter().any(|n| r.name.starts_with(n));
+                    let other = ["conductor", "emergencia", "izquierda"];
+                    let other = r.sides == Sides::Both || other.iter().any(|n| r.name.contains(n));
+                    if door && !other {
+                        assert_eq!(r.sides, kerb, "{}: «{}»", v.id, r.name);
+                        doors += 1;
+                    }
+                }
+            }
+            assert!(doors > 0, "{}: su ficha no nombra sus puertas", v.id);
+            buses += 1;
+        }
+        assert!(buses >= 85, "{buses} buses");
+    }
+
+    /// Los minibuses toman la forma del Rosa a sus propias medidas. El borde de
+    /// una ventana que cae a menos de 12 mm de una estación del paso de rueda se
+    /// queda sin la suya y sale torcido, y qué borde cae ahí depende del tamaño
+    /// del neumático (`tyre_diameter`, en `plan_view/models.rs`). Con el de cada
+    /// uno, los bordes de sus ventanas y de los vidrios de sus puertas se apartan
+    /// de la vertical 35 mm como mucho.
+    #[test]
+    fn the_windows_of_the_minibuses_stay_upright() {
+        use crate::model_3d::VehicleModel;
+        let mut minibuses = 0;
+        for v in builtin() {
+            if for_vehicle(&v.id).is_none_or(|spec| spec.style != "minibús") {
+                continue;
+            }
+            minibuses += 1;
+            let unit = &v.units[0];
+            let height = unit.height.as_ref().unwrap().metres;
+            // La franja de las ventanas detrás del vidrio delantero, que es
+            // inclinado: en fracciones del largo, desde el frente, y del alto.
+            let in_band = |[x, y, z]: [f64; 3]| {
+                (0.19..0.965).contains(&(-x / unit.length))
+                    && (0.37..0.88).contains(&(z / height))
+                    && y.abs() > 0.35 * unit.width
+            };
+            for mesh in VehicleModel::aligned(&v).unwrap() {
+                for face in &mesh.faces {
+                    let ids = face.indices();
+                    for (k, &i) in ids.iter().enumerate() {
+                        let a = mesh.vertices[i];
+                        let b = mesh.vertices[ids[(k + 1) % ids.len()]];
+                        let middle = [0, 1, 2].map(|n| (a[n] + b[n]) * 0.5);
+                        let tall = (a[2] - b[2]).abs() > 0.05;
+                        if face.edge_visible(k) && tall && in_band(middle) {
+                            let lean = (a[0] - b[0]).abs();
+                            assert!(lean <= 0.035, "{}: {lean:.3} m, {a:?}, {b:?}", v.id);
+                        }
+                    }
+                }
+            }
+        }
+        assert!(minibuses >= 4, "{minibuses} minibuses");
     }
 
     #[test]

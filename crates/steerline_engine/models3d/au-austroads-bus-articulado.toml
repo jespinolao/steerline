@@ -7,6 +7,7 @@ base = "redevu-bus-articulado-clase-c"
 vehicles = ["au-austroads-bus-articulado"]
 style = "bus articulado urbano de piso bajo"
 doors = 4
+flipped = true
 
 [colors]
 paint = [150, 172, 196]

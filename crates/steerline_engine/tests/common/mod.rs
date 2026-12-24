@@ -1,14 +1,12 @@
 //! The minimum turn the standards draw: a straight approach, a 180° left
 //! turn at full lock with the centre of the front axle on its smallest
 //! circle, and a straight exit; centre (0, radius). Shared by the tests that
-//! hold a built-in vehicle to a published 180° turn (aashto.rs, redevu.rs,
-//! dg2018.rs, sct.rs, dnit.rs, vayla.rs, wrd31.rs, n100.rs, motc.rs and
-//! tpdm.rs). Each of them reads only some of the fields. `table_turn` drives instead the turn
-//! of the DG-2018 tables, with the outer front wheel on the published radius
-//! from the start of the turn. `steady_radii` measures a turn long enough to
-//! be steady (redevu.rs, vgu.rs, vejregler.rs, tpdm.rs and rdm13.rs), and
+//! hold a built-in vehicle to a published 180° turn; each of them reads only
+//! some of the fields. `table_turn` drives instead the turn of the DG-2018
+//! tables, with the outer front wheel on the published radius from the start of
+//! the turn. `steady_radii` measures a turn long enough to be steady, and
 //! `steady_rear_axles` gives its closed form. `outer_wheel_path` drives a
-//! vehicle with its outer front wheel on any line (vejregler.rs).
+//! vehicle with its outer front wheel on any line.
 #![allow(dead_code)]
 
 pub mod design;

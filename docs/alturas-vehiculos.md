@@ -12,7 +12,7 @@ Cada unidad de la biblioteca lleva su altura total, del suelo al punto más alto
 
 Si el propio dibujo de la norma, medido a escala, muestra el vehículo más alto, manda esa medida, redondeada hacia arriba al centímetro.
 
-Una altura tomada de otro vehículo o de otro documento es de referencia (abajo). Quien necesite el máximo legal crea un vehículo propio en **Crear vehículo**. Así se tomaron las de los vehículos de diseño de Australia, de Nueva Zelanda, de Polonia, de Noruega, de Columbia Británica y de los Países Bajos y, en los de Dinamarca, las que su manual no da.
+Una altura tomada de otro vehículo o de otro documento es de referencia (abajo). Quien necesite el máximo legal crea un vehículo propio en **Crear vehículo**. Así se toman desde esa fecha las de los vehículos de diseño cuya norma no da el alto; abajo se dice de dónde sale cada una, y cuáles siguen otra regla.
 
 - **Fabricante** (`published`). La cota de la variante en la hoja técnica del fabricante. En la Ford F-150 es la altura de la cabina («Cab height») de la Regular Cab 4×2 con caja de 6,5 pies, convertida de pulgadas. En los dos IVECO Daily, la altura se mide en vacío, que es la mayor. En el Cat 777 es la altura al canopy con carga, la única que publica Caterpillar. El New Routemaster, del que no hay hoja del fabricante, toma la de su especificación de construcción, el documento de TfL que fija el bus que Wrightbus le construyó. Cuando la cota sale de la hoja por una suma, una conversión o una medida a escala en un plano o en una foto que publica el fabricante, el archivo del vehículo da la regla en `derived`.
 - **Norma** (`design`). La altura total del vehículo de diseño de la norma:

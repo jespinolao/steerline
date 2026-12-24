@@ -5,6 +5,9 @@ base = "ficha-bus-fuso-rosa-lwb-standard"
 vehicles = ["se-vgu-minibus"]
 style = "minibús"
 doors = 1
+# En Suecia se circula por la derecha: se devuelve a la derecha la puerta de
+# pasajeros, que el Rosa de Australia lleva a la izquierda.
+flipped = true
 
 [colors]
 paint = [236, 237, 234]

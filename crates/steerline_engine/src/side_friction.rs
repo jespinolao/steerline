@@ -5,9 +5,8 @@
 //! una tabla por velocidad o, la sueca y la polaca, con una fórmula; aquí,
 //! pares (km/h, f) con f como fracción. Entre dos filas se interpola en
 //! línea recta; bajo la primera fila rige la primera y sobre la última, la
-//! última. En ninguna tabla f sube con la velocidad: baja o, en los tramos
-//! llanos de las de Japón, de Corea, de China, del Perú, de Brasil, de
-//! Australia, de Columbia Británica y de Kenia, se mantiene.
+//! última. En ninguna tabla f sube con la velocidad: baja o, en algunos tramos,
+//! se mantiene.
 
 use serde::{Deserialize, Serialize};
 

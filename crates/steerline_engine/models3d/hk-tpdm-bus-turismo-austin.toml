@@ -6,6 +6,7 @@ base = "aashto-bus-12"
 vehicles = ["hk-tpdm-bus-turismo-austin"]
 style = "bus interurbano de piso alto"
 doors = 1
+flipped = true
 
 [colors]
 paint = [234, 236, 238]

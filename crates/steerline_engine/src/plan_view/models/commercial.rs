@@ -1643,8 +1643,7 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
 }
 
 pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
-    // El Rosa, y el minibús de la VGU y el bus ligero de Hong Kong, que toman
-    // su forma.
+    // El Rosa, y los minibuses de diseño, que toman su forma.
     let is_rosa = matches!(
         id,
         "ficha-bus-fuso-rosa-swb-22"
