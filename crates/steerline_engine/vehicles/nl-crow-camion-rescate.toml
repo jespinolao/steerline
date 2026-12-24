@@ -27,28 +27,28 @@ track = 2.150
 tyre_width = 0.26
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Bergingsvoertuig» (tow truck), «CROW 2012 (NL)»: «Length (m)» 12,00, «Width (m)» 2,55, «Front axles» 1, «Rear axles» 2, «Axle spacing (m)» 1,60 / 6,45 / 0,00"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
 derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las tres cifras de «Axle spacing» son, según el pedido, el voladizo delantero, la batalla y el voladizo trasero, que deja en cero: es largo − voladizo delantero − batalla = 12,00 − 1,60 − 6,45 = 3,95 m. El vehículo tiene dos ejes traseros, y la batalla se lee hasta el centro de los dos, donde va el eje equivalente; el pedido no da la distancia entre ellos, y se dibujan a 1,20 m, como los del camión de 12,00 m, que tiene el mismo largo y la misma batalla"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Bergingsvoertuig» (tow truck), «CROW 2012 (NL)»: «Track (m)» 2,41"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,26 m, como el del camión: vía = 2,41 − 0,26 = 2,150 m en los dos ejes"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Bergingsvoertuig» (tow truck), «CROW 2012 (NL)»: «Steering lock (°)» 34,7"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,34 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,30 m"
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el camión y el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,34 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,30 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Bergingsvoertuig» (tow truck), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
 variant = "Standard"
 fields = ["corner_chamfer"]

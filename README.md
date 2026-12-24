@@ -71,7 +71,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 | New Zealand | RTS 18 | 4 | — |
 | Kenya | RDM 1.3 | 9 | RDM 1.3 |
 
-¹ Dimensions from a user's request. So far, only those of the car and the truck are checked against CROW's figures.
+¹ Dimensions from a user's request. So far, five of the 17 vehicles are checked against CROW's figures.
 
 Another 87 vehicles carry their manufacturer's data: cars, vans, buses, trucks, motorcycles, emergency vehicles and machinery.
 

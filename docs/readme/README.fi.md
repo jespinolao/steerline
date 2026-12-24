@@ -71,7 +71,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Uusi-Seelanti | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 
-¹ Mitat ovat peräisin käyttäjän lähettämästä pyynnöstä. Toistaiseksi vain henkilöauton ja kuorma-auton mitat on tarkistettu CROWin tiedoista.
+¹ Mitat ovat peräisin käyttäjän lähettämästä pyynnöstä. Toistaiseksi 17 ajoneuvosta viiden mitat on tarkistettu CROWin tiedoista.
 
 Lisäksi 87 ajoneuvoa perustuu valmistajan tietoihin: mukana on henkilöautoja, pakettiautoja, linja-autoja, kuorma-autoja, moottoripyöriä, hälytysajoneuvoja ja työkoneita.
 

@@ -682,19 +682,19 @@ And nine design vehicles of Kenya, all those of the *Road Design Manual* (RDM 1.
 | `ke-rdm-interlink` | Interlink double semitrailer DV8, 22.00 m | Interlink (with a short truck tractor) |
 | `ke-rdm-semirremolque-22` | Tractor-semitrailer DV9, 22.00 m | Rigid truck and drawbar trailer |
 
-And seventeen reference vehicles of the Netherlands, those attributed to the ASVV, CROW's recommendations for Dutch streets: a mobility scooter, a car, alone and with three trailers, an ambulance, a motor home, a truck, a tow truck, a fire truck, two buses, an articulated bus, a tractor-semitrailer, a truck with trailer, a combine harvester and a farm tractor with trailer. **Their dimensions come from a user's request, and most are not yet checked against the standard:** the stamp says so in the drawing. Those of the car and the truck are, with a report by SWOV that reprints the ASVV 2012. The request gives the angle of the wheels, and no radius; the width of the ambulance and the height of the mobility scooter, the car, the truck and the fire truck are the ones CROW prints. Their sources, how the request was read and what is left to check are in the same document.
+And seventeen reference vehicles of the Netherlands, those attributed to CROW, which publishes the ASVV, the recommendations for Dutch streets: a mobility scooter, a car, alone and with three trailers, an ambulance, a motor home, a truck, a tow truck, a fire truck, two buses, an articulated bus, a tractor-semitrailer, a truck with trailer, a combine harvester and a farm tractor with trailer. **Their dimensions come from a user's request, and twelve of the seventeen are not yet checked against the standard:** the stamp says so in the drawing. The other five were checked against the ASVV 2021: the car, the truck, the tractor-semitrailer, the 2-axle bus and the articulated one. The request gives the angle of the wheels, and no radius; the 5.80 m between the axles of the 2-axle bus, the length and the width of the ambulance, the turning circle of the mobility scooter, and the height of the scooter, the car, the truck and the fire truck are the ones CROW prints. Their sources, how the request was read and what is left to check are in the same document.
 
 | Id | Vehicle | Class |
 |---|---|---|
 | `nl-crow-scooter-movilidad` | Mobility scooter, 1.32 m | Scootmobiel |
 | `nl-crow-automovil` | Passenger car, 4.88 m | Personenauto |
-| `nl-crow-ambulancia` | Ambulance, 6.95 m | Ambulance |
+| `nl-crow-ambulancia` | Ambulance, 6.27 m | Ambulance |
 | `nl-crow-casa-rodante` | Motor home, 10.00 m | Camper |
 | `nl-crow-camion` | Truck, 12.00 m | Vrachtauto |
 | `nl-crow-cosechadora` | Combine harvester, 12.00 m | Landbouwvoertuig 2 |
 | `nl-crow-camion-rescate` | Tow truck, 12.00 m | Bergingsvoertuig |
 | `nl-crow-bomberos` | Fire truck, 12.00 m | Brandweerauto |
-| `nl-crow-bus-2-ejes` | 2-axle bus, 13.50 m | Autobus 1 |
+| `nl-crow-bus-2-ejes` | 2-axle bus, 12.02 m | Autobus 1 |
 | `nl-crow-bus-3-ejes` | 3-axle bus, 15.00 m | Autobus 2 |
 | `nl-crow-automovil-caballos` | Passenger car and horse trailer, 8.38 m | Personenauto + Paardentrailer |
 | `nl-crow-automovil-remolque` | Passenger car and box trailer, 10.88 m | Personenauto + Aanhanger |

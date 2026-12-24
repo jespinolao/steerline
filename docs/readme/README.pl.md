@@ -71,7 +71,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Nowa Zelandia | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 
-¹ Wymiary ze zgłoszenia użytkownika. Na razie z danymi CROW sprawdzono tylko wymiary samochodu osobowego i ciężarowego.
+¹ Wymiary ze zgłoszenia użytkownika. Na razie z danymi CROW sprawdzono pięć z 17 pojazdów.
 
 Kolejnych 87 pojazdów ma dane producentów: samochody osobowe, furgony, autobusy, samochody ciężarowe, motocykle, pojazdy ratownicze i maszyny.
 

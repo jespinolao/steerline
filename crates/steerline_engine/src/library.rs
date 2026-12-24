@@ -1135,10 +1135,20 @@ pub fn builtin() -> Vec<Vehicle> {
         .collect()
 }
 
-/// Los ids y los nombres de los vehículos incluidos, leídos una sola vez.
-fn builtin_names() -> &'static [(String, String)] {
-    static NAMES: OnceLock<Vec<(String, String)>> = OnceLock::new();
-    NAMES.get_or_init(|| builtin().into_iter().map(|v| (v.id, v.name)).collect())
+/// Un vehículo incluido: su id, su nombre y el largo de cada unidad (m).
+type Named = (String, String, Vec<f64>);
+
+/// Los ids, los nombres y los largos de los vehículos incluidos, leídos una
+/// sola vez.
+fn builtin_names() -> &'static [Named] {
+    static NAMES: OnceLock<Vec<Named>> = OnceLock::new();
+    NAMES.get_or_init(|| {
+        let lengths = |v: &Vehicle| v.units.iter().map(|u| u.length).collect();
+        builtin()
+            .into_iter()
+            .map(|v| (v.id.clone(), v.name.clone(), lengths(&v)))
+            .collect()
+    })
 }
 
 /// El nombre del vehículo incluido `id`, el `name` de su ficha, o `None` si
@@ -1146,8 +1156,21 @@ fn builtin_names() -> &'static [(String, String)] {
 pub fn builtin_name(id: &str) -> Option<&'static str> {
     builtin_names()
         .iter()
-        .find(|(included, _)| included == id)
-        .map(|(_, name)| name.as_str())
+        .find(|(included, ..)| included == id)
+        .map(|(_, name, _)| name.as_str())
+}
+
+/// Si las unidades de `vehicle` miden lo que las del vehículo incluido `id`;
+/// uno sin remolques trae solo las primeras. No es así en uno que guardó una
+/// versión anterior y cuya ficha se corrigió después.
+pub fn has_builtin_lengths(vehicle: &Vehicle, id: &str) -> bool {
+    builtin_names()
+        .iter()
+        .find(|(included, ..)| included == id)
+        .is_some_and(|(_, _, lengths)| {
+            let mut pairs = vehicle.units.iter().zip(lengths);
+            pairs.all(|(unit, length)| (unit.length - length).abs() < 0.0005)
+        })
 }
 
 /// El id del vehículo incluido del que sale `vehicle`: el suyo si es de la
@@ -1161,8 +1184,8 @@ pub fn origin(vehicle: &Vehicle) -> Option<&'static str> {
         let name = name.strip_suffix(UNCOUPLED_ID_SUFFIX).unwrap_or(name);
         builtin_names()
             .iter()
-            .find(|(id, _)| id == name)
-            .map(|(id, _)| id.as_str())
+            .find(|(id, ..)| id == name)
+            .map(|(id, ..)| id.as_str())
     };
     included(&vehicle.id).or_else(|| {
         vehicle

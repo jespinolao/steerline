@@ -1,8 +1,8 @@
-# Bus de línea de dos ejes 13,50 m (CROW): ficha de forma del modelo 3D.
+# Bus de línea de dos ejes 12,02 m (CROW): ficha de forma del modelo 3D.
 # Vehículo de diseño de los Países Bajos: un bus de línea de entrada baja, a
 # las medidas de su archivo y con los colores de los tres buses neerlandeses,
 # los de la red R-net: frente, cola y techo rojos, y costados gris oscuro.
-# Sus ejes van a 2,72 y 10,00 m del frente; lleva dos puertas dobles a la
+# Sus ejes van a 2,72 y 8,52 m del frente; lleva dos puertas dobles a la
 # derecha, una delante de la primera rueda y otra a media distancia entre los
 # ejes. x en fracciones del largo desde el frente, z en fracciones de la
 # altura total (con los equipos del techo) y u en fracciones del semiancho.
@@ -103,7 +103,7 @@ sharp = true
 frame = 0.035
 mullion = 0.07
 mullions = [0.106296, 0.21, 0.313704, 0.417408, 0.524814, 0.636319, 0.747824, 0.859329]
-side = [[0.017407, 0.327778], [0.968241, 0.327778], [0.968241, 0.797222], [0.017407, 0.797222]]
+side = [[0.0186, 0.327778], [0.968241, 0.327778], [0.968241, 0.797222], [0.0186, 0.797222]]
 
 # Rejilla del motor, a la izquierda, tras el eje trasero.
 [[regions]]
@@ -166,7 +166,7 @@ sides = "right"
 sharp = true
 mullion = 0.05
 mullions = [0.059259]
-side = [[0.017407, 0.116667], [0.101112, 0.116667], [0.101112, 0.691667], [0.017407, 0.691667]]
+side = [[0.0186, 0.116667], [0.101112, 0.116667], [0.101112, 0.691667], [0.0186, 0.691667]]
 
 [[regions]]
 name = "puerta central"

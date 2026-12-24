@@ -33,31 +33,31 @@ document = "SWOV (Países Bajos) · Maatgevende normen in de Nederlandse richtli
 locator = "tablas 3.7 (p. 23) y 3.12 (p. 29), que recogen la ASVV 2012 (CROW, publicación 723, figura 5.2/14, p. 189) y la publicación 279 de CROW (tabla 20): «lengte (m)» 12,00, «breedte (m)» 2,55, «hoogte (m)» 4,00, «wielbasis (m)» 6,45, «spoorbreedte (m)» 2,15, «overhang voor (m)» 1,60, «overhang achter (m)» 3,35 y «draaicirkel (m)» 13,30"
 variant = "Standard"
 fields = ["length", "wheelbase", "track", "front_overhang", "rear_overhang"]
-derived = "Son las del pedido n.º 28, que así quedan cotejadas. La batalla va hasta el centro de los dos ejes traseros, donde va el eje equivalente, y el voladizo trasero se mide desde ahí: 12,00 − 1,60 − 6,45 = 3,95 m. CROW lo da desde el último eje, 3,35 m: los 0,60 m de diferencia son la mitad de la distancia entre los dos ejes, que se dibujan por eso a 1,20 m"
+derived = "Son las del pedido n.º 28, que así quedan cotejadas. Su autor las cotejó también con la ASVV 2021 impresa (p. 164; 2026-12-24) y no señaló diferencias. La batalla va hasta el centro de los dos ejes traseros, donde va el eje equivalente, y el voladizo trasero se mide desde ahí: 12,00 − 1,60 − 6,45 = 3,95 m. CROW lo da desde el último eje, 3,35 m: los 0,60 m de diferencia son la mitad de la distancia entre los dos ejes, que se dibujan por eso a 1,20 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto», «CROW 2012 (NL)»: «Length (m)» 12,00, «Width (m)» 2,60, «Front axles» 1, «Rear axles» 2, «Axle spacing (m)» 1,60 / 6,45 / 0,00"
 variant = "Standard"
 fields = ["width"]
 derived = "El ancho del pedido, 2,60 m, es el de los camiones refrigerados, y CROW da 2,55 m a los demás: se toma el mayor (lado seguro)"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto», «CROW 2012 (NL)»: «Track (m)» 2,41"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. La vía entre centros es la «spoorbreedte» de CROW, 2,15 m, y el neumático, lo que le falta para la trocha exterior del pedido: 2,41 − 2,15 = 0,26 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto», «CROW 2012 (NL)»: «Steering lock (°)» 34,8"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,31 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,29 m"
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el camión y el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 12,31 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,29 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Vrachtauto», «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
 variant = "Standard"
 fields = ["corner_chamfer"]

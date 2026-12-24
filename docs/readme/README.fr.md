@@ -71,7 +71,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Nouvelle-Zélande | RTS 18 | 4 | — |
 | Kenya | RDM 1.3 | 9 | RDM 1.3 |
 
-¹ Dimensions tirées de la demande d'un utilisateur. Pour l'instant, seules celles de la voiture et du camion sont vérifiées avec les chiffres du CROW.
+¹ Dimensions tirées de la demande d'un utilisateur. Pour l'instant, cinq des 17 véhicules sont vérifiés avec les chiffres du CROW.
 
 87 autres véhicules portent les données de leur constructeur : voitures, fourgons, bus, camions, motos, véhicules de secours et engins.
 

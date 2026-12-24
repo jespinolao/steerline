@@ -1,6 +1,7 @@
 # Bus articulado 18,75 m (CROW): el «Gelede Bus» de los vehículos de referencia
-# neerlandeses. Medidas provisionales, del pedido n.º 28, sin cotejar con la
-# norma.
+# neerlandeses. Medidas del pedido n.º 28; su autor las cotejó con la ASVV
+# 2021 y no señaló diferencias. Sin cotejar quedan el ancho, la trocha y los
+# ángulos.
 id = "nl-crow-bus-articulado"
 name = "Bus articulado 18,75 m (CROW)"
 class = "Gelede Bus"
@@ -44,35 +45,42 @@ track = 1.990
 tyre_width = 0.30
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
-locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «overall length» 18,75 m; «Front section: length 9,59, width 2,55», «spacing 2,72/5,80/1,80»; «Rear section: hitch», «width 2,55, 1 rear axle», «spacing 0,73/7,70/6,00»"
+document = "CROW (Países Bajos) · ASVV 2021 (Aanbevelingen voor verkeersvoorzieningen binnen de bebouwde kom)"
+locator = "figura 5.2/17, p. 170, leída en el libro impreso por el autor del pedido n.º 28 del repositorio de Steerline (2026-12-24): 5,80 y 7,80 m entre sus ejes, los del pedido; del resto no señaló diferencias ni dio cifras. Medidas del pedido (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «overall length» 18,75 m; «Front section: length 9,59, width 2,55», «spacing 2,72/5,80/1,80»; «Rear section: hitch», «width 2,55, 1 rear axle», «spacing 0,73/7,70/6,00»"
 variant = "Standard"
-fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
-derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Cuerpo delantero: la articulación va 1,80 m detrás de su segundo eje, a 2,72 + 5,80 + 1,80 = 10,32 m del frente, y su carrocería termina en 9,59 m, con 9,59 − 2,72 − 5,80 = 1,07 m de voladizo trasero. Cuerpo trasero: empieza 0,73 m detrás de la articulación, mide 7,70 m y lleva su eje a 6,00 m de ella, con 0,73 + 7,70 − 6,00 = 2,43 m de voladizo trasero. Así cierra el largo total: 10,32 + 0,73 + 7,70 = 18,75 m, con el fuelle centrado en la articulación (0,73 m a cada lado)"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Son las del pedido; su autor las cotejó con el libro impreso y no señaló diferencias, sin dar todas sus cifras. Cuerpo delantero: la articulación va 1,80 m detrás de su segundo eje, a 2,72 + 5,80 + 1,80 = 10,32 m del frente, y su carrocería termina en 9,59 m, con 9,59 − 2,72 − 5,80 = 1,07 m de voladizo trasero. Cuerpo trasero: empieza 0,73 m detrás de la articulación, mide 7,70 m y lleva su eje a 6,00 m de ella, con 0,73 + 7,70 − 6,00 = 2,43 m de voladizo trasero. Entre el segundo eje y el tercero quedan 1,80 + 6,00 = 7,80 m, los de la ASVV. Así cierra el largo total: 10,32 + 0,73 + 7,70 = 18,75 m, con el fuelle centrado en la articulación (0,73 m a cada lado)"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «width 2,55» en los dos cuerpos"
+variant = "Standard"
+fields = ["width"]
+derived = "El ancho del pedido, que es el máximo legal de la Unión Europea (Directiva 96/53/CE, anexo I)"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «track 2,29» en los dos cuerpos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,29 − 0,30 = 1,990 m en los tres ejes"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «Steering lock (°)» 35,3"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 10,99 m del centro de giro, y la esquina delantera exterior de la carrocería, a 12,74 m"
+derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el camión y el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 10,99 m del centro de giro, y la esquina delantera exterior de la carrocería, a 12,74 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «articulating angle 70°»"
 variant = "Standard"
 fields = ["max_articulation"]
 derived = "El pedido da 70° de articulación máxima, redondeados hacia abajo. Su otro ángulo («pitch 20°») es el de cabeceo, que la planta no usa"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
 variant = "Standard"
 fields = ["corner_chamfer"]

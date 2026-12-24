@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 259] = [
+const PUBLISHED: [(&str, f64, &str); 260] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -949,6 +949,14 @@ const PUBLISHED: [(&str, f64, &str); 259] = [
         13.7,
         "«Minimum turning radius (m)», 13,7",
     ),
+    // The Dutch scooter: half of the larger of the turning circles CROW prints
+    // for it, a diameter. The other vehicles of the Netherlands turn at the
+    // angle of the request (`NO_RADIUS`).
+    (
+        "nl-crow-scooter-movilidad",
+        1.5,
+        "«draaicirkel» de 2,60 a 3,00 m",
+    ),
     // Indonesia's PDGJ (2021), Tabel 5-9: the RPK, the radius of the centre
     // of the front axle.
     ("id-pdgj-automovil", 4.72, "«RPK» 4,72"),
@@ -1412,7 +1420,7 @@ const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutsla
 /// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
 /// radius on or outside it, never inside; the printed radius of the others is
 /// that of another turn (`OWN_TEST`), or they have none (`NO_RADIUS`).
-const DESIGN_ANGLE: [(&str, f64, &str, bool); 48] = [
+const DESIGN_ANGLE: [(&str, f64, &str, bool); 47] = [
     ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
     ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),
     ("se-vgu-camion-cisterna", 42.5, RIGID_ANGLE, false),
@@ -1463,14 +1471,9 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 48] = [
         "hjuldrejning 11,1/16,7 og 50 gon",
         true,
     ),
-    // The Netherlands' vehicles, with the angle request no. 28 gives them,
-    // unchecked against CROW's publication (tests/crow.rs).
-    (
-        "nl-crow-scooter-movilidad",
-        19.5,
-        "«Steering lock (°)» 19,5",
-        true,
-    ),
+    // The Netherlands' vehicles, with the angle request no. 28 gives them:
+    // CROW prints none (tests/crow.rs). The two-axle bus takes that of the
+    // articulated one, which has its front overhang and its wheelbase.
     ("nl-crow-automovil", 33.3, "«Steering lock (°)» 33,3", true),
     ("nl-crow-ambulancia", 42.9, "«Steering lock (°)» 42,9", true),
     (
@@ -1493,7 +1496,7 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 48] = [
         true,
     ),
     ("nl-crow-bomberos", 36.2, "«Steering lock (°)» 36,2", true),
-    ("nl-crow-bus-2-ejes", 45.7, "«Steering lock (°)» 45,7", true),
+    ("nl-crow-bus-2-ejes", 35.3, "«Steering lock (°)» 35,3", true),
     ("nl-crow-bus-3-ejes", 47.5, "«Steering lock (°)» 47,5", true),
     (
         "nl-crow-automovil-caballos",
@@ -1543,13 +1546,11 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 48] = [
 /// front wheels, which governs them (`DESIGN_ANGLE`): they are in no list of
 /// radii. The circles of Denmark's, read on the plates of their tracking
 /// curves, are in tests/vejregler.rs. The Netherlands' take the angle of
-/// request no. 28, which gives no radius. CROW's turning circles read so far,
-/// the car's 11,58 m across and the 13,30 m of the truck and the fire truck,
-/// do not say where they are measured: `CIRCLES`, in tests/crow.rs, checks
-/// that the angle puts the car's outer front wheel and the trucks' outer
-/// front corner on them. The scooter's, 2,60 to 3,00 m across, is less than
-/// half the one its angle gives.
-const NO_RADIUS: [&str; 30] = [
+/// request no. 28, which gives no radius: `CIRCLES`, in tests/crow.rs, checks
+/// that it puts them on the turning circles CROW prints, the car's outer front
+/// wheel on 11,58 m across and the trucks' outer front corner on 13,30 m of
+/// radius. The scooter, whose angle comes from CROW's circle, is in `PUBLISHED`.
+const NO_RADIUS: [&str; 29] = [
     "dk-vr-tractor-barredor",
     "dk-vr-automovil",
     "dk-vr-bus-12",
@@ -1563,7 +1564,6 @@ const NO_RADIUS: [&str; 30] = [
     "dk-vr-semirremolque",
     "dk-vr-tren-modular",
     "dk-vr-transporte-especial",
-    "nl-crow-scooter-movilidad",
     "nl-crow-automovil",
     "nl-crow-ambulancia",
     "nl-crow-casa-rodante",

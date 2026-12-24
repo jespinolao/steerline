@@ -1,18 +1,22 @@
 //! The Netherlands' design vehicles against request no. 28 of the repository
-//! (2026-12-11), the main source of their dimensions so far: whoever made it
-//! copied them from another program's vehicle library, which attributes them
-//! to CROW (the ASVV). By the maintainer's decision (2026-12-23) they are
-//! drawn and released as given until CROW's own publication is read. Until
-//! then every file but two says so in the document its stamp prints, and
-//! `every_file_says_it_is_unchecked` keeps it there. The car and the truck are
-//! checked (`CHECKED`): SWOV's report R-2014-38 (2014) reprints their figures
-//! in the ASVV 2012, and they are the request's, but for the truck's width:
-//! CROW gives 2,55 m, and the request's 2,60 m only to refrigerated bodies. The
-//! ambulance's width is the 2,24 m CROW itself prints, wider than the
-//! request's 1,80 m.
+//! (2026-12-11), where their dimensions came from: whoever made it copied them
+//! from another program's vehicle library, which attributes them to CROW. By
+//! the maintainer's decision (2026-12-23) they are drawn and released with that
+//! notice until CROW's own figures are read. On 2026-12-24 the author of the
+//! request checked the seven that the printed ASVV 2021 holds and gave the
+//! page and the figure of each. Five are checked (`CHECKED`): the car and the truck,
+//! which SWOV's report R-2014-38 (2014) also reprints from the ASVV 2012, the
+//! tractor with semi-trailer, the articulated bus, and the two-axle bus, whose
+//! 7,28 m between axles were 5,80 m. The truck keeps the request's width: CROW
+//! gives 2,55 m, and its 2,60 m only to refrigerated bodies. The ambulance takes
+//! the length, the width and the wheelbase that CROW prints, and the scooter,
+//! its turning circle (publication 279, tables 10.1 and 12.2). Every file but
+//! the five says that it is not checked in the document its stamp prints, and
+//! `every_file_says_it_is_unchecked` keeps it there.
 //!
-//! The request gives the angle of the steered wheels and no radius: they are
-//! in `DESIGN_ANGLE` and `NO_RADIUS`, in tests/published_radius.rs.
+//! The request gives the angle of the steered wheels and no radius: all but
+//! the scooter are in `DESIGN_ANGLE` and `NO_RADIUS`, in
+//! tests/published_radius.rs.
 
 mod common;
 
@@ -23,8 +27,9 @@ use common::vehicle;
 use steerline_engine::library::builtin;
 use steerline_engine::RearSteering;
 
-/// Each vehicle as the request gives it: `row`, its name there; the overall
-/// length; the width of each unit, which on the trailers of the cars is that
+/// Each vehicle as the request gives it, but for what CROW corrects (above):
+/// `row`, its name there; the overall length; the width of each unit,
+/// which on the trailers of the cars is that
 /// of their wheels; the heights, which the request does not give and each
 /// file explains; the drawn axles, from the front, with the axles of a group,
 /// whose spacing it does not give either, at the distances each file assumes;
@@ -51,7 +56,7 @@ const DESIGNS: [Design; 17] = [
     Design {
         id: "nl-crow-ambulancia",
         row: "Ambulance",
-        length: 6.95,
+        length: 6.27,
         widths: &[2.24],
         heights: &[2.96],
         axles: &[1.10, 4.57],
@@ -105,10 +110,10 @@ const DESIGNS: [Design; 17] = [
     Design {
         id: "nl-crow-bus-2-ejes",
         row: "Autobus 1",
-        length: 13.50,
+        length: 12.02,
         widths: &[2.55],
         heights: &[3.60],
-        axles: &[2.72, 10.00],
+        axles: &[2.72, 8.52],
         hitches: &[],
     },
     Design {
@@ -207,7 +212,7 @@ const TRACKS: [(&str, &[f64]); 17] = [
     ("nl-crow-camion-remolque", &[2.55, 2.55, 2.55, 2.55]),
 ];
 
-/// Where the front of a vehicle turns at the angle of the request.
+/// Where the front of a vehicle turns at the angle of its file.
 enum At {
     /// The outer front corner of the body.
     Corner,
@@ -215,14 +220,18 @@ enum At {
     Tyre,
 }
 
-/// The circles, in metres of radius, on which the angle of the request puts
-/// the front of eleven vehicles. The request gives none of them: they are why
-/// its angle is read at the centre of the front axle and its track between
-/// outer faces. CROW prints 13,30 m («draaicirkel») for its fire truck
-/// (*Karakteristieken van voertuigen en mensen*, publication 279, table 10.2),
-/// and SWOV's report R-2014-38 (2014, tables 3.5 and 3.9) gives the car of the
-/// ASVV 2012 a circle of 11,58 m, twice its 5,79 m.
-const CIRCLES: [(&str, At, f64); 11] = [
+/// The circles, in metres of radius, on which the angle of each file puts the
+/// front of twelve vehicles. The request gives none of them: they are why its
+/// angle is read at the centre of the front axle and its track between outer
+/// faces. CROW prints 13,30 m («draaicirkel») for its truck and its fire truck
+/// (*Karakteristieken van voertuigen en mensen*, publication 279, tables 9.1
+/// and 10.2), which on the truck are an outer radius of 12,50 m and the 0,80 m
+/// that the body swings out: with the front corner itself on 13,30 m, the
+/// model turns wider (safe side). The car's 11,58 m (SWOV's report R-2014-38, 2014,
+/// tables 3.5 and 3.9) and the scooter's 3,00 m (publication 279, table 12.2)
+/// are diameters.
+const CIRCLES: [(&str, At, f64); 12] = [
+    ("nl-crow-scooter-movilidad", At::Tyre, 1.50),
     ("nl-crow-automovil", At::Tyre, 5.79),
     ("nl-crow-ambulancia", At::Tyre, 5.79),
     ("nl-crow-bus-2-ejes", At::Tyre, 11.00),
@@ -237,7 +246,7 @@ const CIRCLES: [(&str, At, f64); 11] = [
 ];
 
 #[test]
-fn each_vehicle_keeps_the_dimensions_of_the_request() {
+fn each_vehicle_keeps_its_dimensions() {
     assert_keeps_its_table(&DESIGNS, " (CROW)");
     assert_side_view_axles(&DESIGNS);
     assert_couplings(&DESIGNS);
@@ -256,15 +265,27 @@ fn every_dutch_vehicle_is_in_the_table() {
     assert_eq!(library, table);
 }
 
-/// The vehicles whose dimensions SWOV's report R-2014-38 (tables 3.5, 3.7, 3.9
-/// and 3.12) gives as those of the ASVV 2012: their first source is it.
-const CHECKED: [&str; 2] = ["nl-crow-automovil", "nl-crow-camion"];
+/// The vehicles checked against CROW's figures, whose first source says where:
+/// SWOV's report R-2014-38 (tables 3.5, 3.7, 3.9 and 3.12), which reprints those
+/// of the ASVV 2012, or the printed ASVV 2021, as the author of the request read
+/// it.
+const CHECKED: [&str; 5] = [
+    "nl-crow-automovil",
+    "nl-crow-camion",
+    "nl-crow-semirremolque",
+    "nl-crow-bus-2-ejes",
+    "nl-crow-bus-articulado",
+];
+
+/// What the ASVV does not give, by the author of the request: no source may
+/// attribute it to the book.
+const UNREAD: [&str; 4] = ["max_steer", "max_articulation", "track", "tyre_width"];
 
 /// The stamp prints the document of the first source: whoever draws any of
-/// these vehicles but those two reads there that its dimensions are not
-/// checked. To be
-/// changed only with CROW's publication at hand, vehicle by vehicle. A source
-/// that quotes a page of CROW's own says which.
+/// these vehicles but those five reads there that its dimensions are not
+/// checked. To be changed only with CROW's figures at hand, vehicle by vehicle.
+/// A source that quotes a page of CROW's own says which, and one read by the
+/// author of the request says so.
 #[test]
 fn every_file_says_it_is_unchecked() {
     for d in &DESIGNS {
@@ -272,11 +293,19 @@ fn every_file_says_it_is_unchecked() {
             let unchecked = s.document.ends_with("medidas sin cotejar con la norma")
                 && s.locator.starts_with("pedido n.º 28");
             let swov = s.document.starts_with("SWOV (Países Bajos) · ");
+            let asvv = s.document.starts_with("CROW (Países Bajos) · ASVV 2021")
+                && s.locator.starts_with("figura 5.2/")
+                && s.locator.contains(", p. 1")
+                && s.locator.contains("por el autor del pedido n.º 28")
+                && !s.fields.iter().any(|f| UNREAD.contains(&f.as_str()));
             let crow = s
                 .document
-                .starts_with("CROW (Países Bajos) · Karakteristieken");
+                .starts_with("CROW (Países Bajos) · Karakteristieken")
+                && s.locator.starts_with("tabla 1")
+                && (s.document.contains("página abierta en línea")
+                    || s.locator.contains("según el autor del pedido n.º 28"));
             let fits = if CHECKED.contains(&d.id) {
-                swov || (i > 0 && unchecked)
+                swov || asvv || (i > 0 && unchecked)
             } else {
                 unchecked || (i > 0 && crow)
             };

@@ -30,28 +30,28 @@ tyre_width = 0.60
 kind = "rear-only"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 2» (combine), «CROW 2012 (NL)»: «Length (m)» 12,00, «Width (m)» 3,00, «Front axles» 1, «Rear axles» 1, «Axle spacing (m)» 3,20 / 5,19 / 0,00"
 variant = "Standard"
 fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
 derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las tres cifras de «Axle spacing» son, según el pedido, el voladizo delantero, la batalla y el voladizo trasero, que deja en cero: es largo − voladizo delantero − batalla = 12,00 − 3,20 − 5,19 = 3,61 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 2» (combine), «CROW 2012 (NL)»: «Track (m)» 3,00"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,60 m: vía = 3,00 − 0,60 = 2,400 m en los dos ejes"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 2» (combine), «CROW 2012 (NL)»: «Rear axles» 1 (rear-steer), «Steering lock (°)» 31,3"
 variant = "Standard"
 fields = ["max_steer"]
 derived = "El pedido da el ángulo de las ruedas directrices a tope, las traseras, y ningún radio. Se toma como el del eje trasero en su centro, el de la bicicleta equivalente, redondeado hacia abajo. Con él, el borde exterior de la rueda trasera exterior pasa a 11,30 m del centro de giro, y la esquina trasera exterior, a 13,35 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Landbouwvoertuig 2» (combine), «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
 variant = "Standard"
 fields = ["corner_chamfer"]

@@ -1,15 +1,15 @@
-# Bus de dos ejes 13,50 m (CROW): el «Autobus 1» de los vehículos de referencia
-# neerlandeses. Medidas provisionales, del pedido n.º 28, sin cotejar con la
-# norma.
+# Bus de dos ejes 12,02 m (CROW): el «Autobus 1» de los vehículos de referencia
+# neerlandeses, con los 5,80 m entre ejes de la ASVV 2021 y no los 7,28 m del
+# pedido n.º 28. Del pedido, sin cotejar, son el ancho, la trocha y el ángulo.
 id = "nl-crow-bus-2-ejes"
-name = "Bus de dos ejes 13,50 m (CROW)"
+name = "Bus de dos ejes 12,02 m (CROW)"
 class = "Autobus 1"
-# 45,7°, redondeado hacia abajo.
-max_steer = 0.797615468161
+# 35,3°, redondeado hacia abajo.
+max_steer = 0.616101225953
 silueta = "bus"
 
 [[units]]
-length = 13.500
+length = 12.020
 width = 2.550
 height = { metres = 3.6, basis = "reference", document = "RDW (Países Bajos) · registro neerlandés de matrículas, datos abiertos «Gekentekende voertuigen» (consultado el 23-12-2026)", locator = "«Hoogte voertuig» de los buses de unos 12 m con más de 15 plazas de pie: 360 cm en 49 Yutong U12, de 1217 cm de largo, y en 7 Iveco E-Way, de 1205 cm", derived = "El pedido no da el alto. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase que se usa en el país, sin pasar del máximo legal, 4,00 m en la Unión Europea (Directiva 96/53/CE, anexo I, alto máximo). Aquí sale del registro oficial de matrículas, y no de una ficha, porque los buses de línea en servicio, con sus equipos de techo, miden más que en ella (lado seguro): 3,600 m. La ficha más alta que se pudo leer es la del Citaro LE de Mercedes-Benz, 3500 mm con sus opciones (De Citaro, ficha en neerlandés, p. 3). CROW da 4,00 m, el máximo legal, y no el alto de un vehículo" }
 front_overhang = 2.720
@@ -22,33 +22,40 @@ track = 1.990
 tyre_width = 0.30
 
 [units.rear_axle]
-position = 10.000
+position = 8.520
 track = 1.990
 tyre_width = 0.30
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
-locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Autobus 1», «CROW 2012 (NL)»: «Length (m)» 13,50, «Width (m)» 2,55, «Front axles» 1, «Rear axles» 1, «Axle spacing (m)» 2,72 / 7,28 / 0,00"
+document = "CROW (Países Bajos) · ASVV 2021 (Aanbevelingen voor verkeersvoorzieningen binnen de bebouwde kom)"
+locator = "figura 5.2/17, p. 170, leída en el libro impreso por el autor del pedido n.º 28 del repositorio de Steerline (2026-12-24): bus de dos ejes, 5,80 m entre ejes, con 2,72 m de voladizo delantero y 3,50 m de voladizo trasero"
 variant = "Standard"
-fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
-derived = "Medidas provisionales: quien hizo el pedido las copió de la biblioteca de vehículos de otro programa, que las atribuye a CROW. Por decisión del mantenedor (2026-12-23) se usan así, con el aviso que lleva este documento, hasta cotejarlas con la norma. Las tres cifras de «Axle spacing» son, según el pedido, el voladizo delantero, la batalla y el voladizo trasero, que deja en cero: es largo − voladizo delantero − batalla = 13,50 − 2,72 − 7,28 = 3,50 m"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Largo = 2,72 + 5,80 + 3,50 = 12,02 m. El pedido (2026-12-11), copiado de la biblioteca de vehículos de otro programa, daba 13,50 m, con los mismos voladizos y 7,28 m entre ejes; su autor lo cotejó con el libro, que da 5,80 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Autobus 1», «CROW 2012 (NL)»: «Width (m)» 2,55"
+variant = "Standard"
+fields = ["width"]
+derived = "El ancho del pedido, que es el máximo legal de la Unión Europea (Directiva 96/53/CE, anexo I)"
+
+[[sources]]
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Autobus 1», «CROW 2012 (NL)»: «Track (m)» 2,29"
 variant = "Standard"
 fields = ["track", "tyre_width"]
 derived = "El pedido no dice entre qué puntos mide la trocha. Se lee de borde exterior a borde exterior de los neumáticos: en la ambulancia y en el scooter es igual al ancho que el pedido les da, y así la rueda delantera exterior de los buses gira a 11,00 m, con menos de 1 cm de diferencia. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,29 − 0,30 = 1,990 m en los dos ejes"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
-locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Autobus 1», «CROW 2012 (NL)»: «Steering lock (°)» 45,7"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
+locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Gelede Bus» (articulated bus), «CROW 2012 (NL)»: «Steering lock (°)» 35,3"
 variant = "Standard"
 fields = ["max_steer"]
-derived = "El pedido da el ángulo de las ruedas directrices a tope, y ningún radio. Se toma como el del eje delantero en su centro, el de la bicicleta equivalente, redondeado hacia abajo: así la esquina delantera de los camiones, del carro de bomberos y de los tractores gira a 13,30 m, el círculo de giro que CROW imprime para el carro de bomberos (Karakteristieken van voertuigen en mensen, publicación 279). Con él, el borde exterior de la rueda delantera exterior pasa a 11,00 m del centro de giro, y la esquina delantera exterior de la carrocería, a 13,05 m"
+derived = "La ASVV no da el ángulo, según el autor del pedido. El pedido da 45,7° a este bus, pero con 7,28 m entre ejes. Con los 5,80 m de la ASVV, su parte delantera es la del bus articulado, 2,72 m de voladizo y 5,80 m entre ejes, y toma el ángulo que el pedido da a ese, el de la bicicleta equivalente, redondeado hacia abajo. Con él, el borde exterior de la rueda delantera exterior pasa a 10,99 m del centro de giro, como en los otros dos buses, y la esquina delantera exterior de la carrocería, a 12,74 m"
 
 [[sources]]
-document = "CROW (Países Bajos) · vehículos de referencia de la ASVV, medidas sin cotejar con la norma"
+document = "CROW (Países Bajos) · vehículos de referencia, medidas sin cotejar con la norma"
 locator = "pedido n.º 28 del repositorio de Steerline (2026-12-11), «Autobus 1», «CROW 2012 (NL)»: tabla de medidas, sin dibujo"
 variant = "Standard"
 fields = ["corner_chamfer"]

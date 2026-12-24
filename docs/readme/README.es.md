@@ -71,7 +71,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 | Nueva Zelanda | RTS 18 | 4 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 
-¹ Medidas del pedido de un usuario. Por ahora, solo las del automóvil y las del camión están cotejadas con las de CROW.
+¹ Medidas del pedido de un usuario. Por ahora, cinco de los 17 vehículos están cotejados con las cifras de CROW.
 
 Otros 87 vehículos llevan los datos de su fabricante: automóviles, furgones, buses, camiones, motocicletas, vehículos de emergencia y maquinaria.
 

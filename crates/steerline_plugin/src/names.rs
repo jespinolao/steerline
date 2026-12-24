@@ -37,8 +37,14 @@ fn translated(message: &str, key: &str) -> Option<String> {
 /// del idioma en que se eligió. El de un vehículo sin remolques
 /// (`Vehicle::without_trailers`) es el del completo con su marca
 /// (`names.uncoupled`), en el idioma de Steerline aunque se haya guardado
-/// con la de otro.
+/// con la de otro. El de uno guardado con otros largos que los de su ficha de
+/// hoy, que una versión posterior corrigió, es el que trae: los nombres de
+/// los vehículos de norma dicen su largo.
 pub fn localized(vehicle: &Vehicle) -> String {
+    let included = |id: &str| {
+        let same = library::has_builtin_lengths(vehicle, id);
+        same.then(|| included(id)).flatten()
+    };
     let Some(id) = vehicle.id.strip_suffix(UNCOUPLED_ID_SUFFIX) else {
         return included(&vehicle.id).unwrap_or_else(|| vehicle.name.clone());
     };
@@ -126,6 +132,28 @@ mod tests {
             key("Internacional (catálogo en español)"),
             "internacional-catalogo-en-espanol"
         );
+    }
+
+    /// El bus de dos ejes neerlandés medía 13,50 m en la 1.0.6: el de una
+    /// trayectoria de entonces conserva su nombre, y no toma el de la ficha
+    /// corregida, que dice 12,02 m.
+    #[test]
+    fn a_vehicle_saved_with_other_lengths_keeps_its_name() {
+        let library = builtin();
+        let find = |id: &str| library.iter().find(|v| v.id == id).unwrap().clone();
+        let mut bus = find("nl-crow-bus-2-ejes");
+        speaking(Language::English, || {
+            assert_eq!(localized(&bus), "2-axle bus 12.02 m (CROW)");
+            bus.units[0].length = 13.50;
+            bus.name = "Bus de dos ejes 13,50 m (CROW)".into();
+            assert_eq!(localized(&bus), "Bus de dos ejes 13,50 m (CROW)");
+            // Sin su semirremolque, el tracto mide lo que en su ficha.
+            let mut tractor = find("nl-crow-semirremolque").without_trailers().unwrap();
+            let name = "Tractor-semitrailer 16.50 m (CROW)";
+            assert!(localized(&tractor).starts_with(name));
+            tractor.units[0].length += 0.10;
+            assert!(!localized(&tractor).starts_with(name));
+        });
     }
 
     #[test]

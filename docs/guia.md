@@ -682,19 +682,19 @@ Y nueve vehículos de diseño de Kenia, todos los del *Road Design Manual* (RDM 
 | `ke-rdm-interlink` | Doble semirremolque interlink DV8, 22,00 m | Interlink (with a short truck tractor) |
 | `ke-rdm-semirremolque-22` | Tracto con semirremolque DV9, 22,00 m | Rigid truck and drawbar trailer |
 
-Y diecisiete vehículos de referencia de los Países Bajos, los que se atribuyen a la ASVV, las recomendaciones de CROW para las calles neerlandesas: un scooter de movilidad, un automóvil, solo y con tres remolques, una ambulancia, una casa rodante, un camión, un camión de rescate, un carro de bomberos, dos buses, un bus articulado, un tracto con semirremolque, un camión con remolque, una cosechadora y un tractor agrícola con remolque. **Sus medidas vienen del pedido de un usuario, y casi todas están sin cotejar con la norma:** el sello lo dice en el plano. Las del automóvil y las del camión sí lo están, con un informe de SWOV que reproduce la ASVV 2012. El pedido da el ángulo de las ruedas, y ningún radio; el ancho de la ambulancia y el alto del scooter de movilidad, del automóvil, del camión y del carro de bomberos son los que imprime CROW. Sus fuentes, cómo se leyó el pedido y lo que falta cotejar están en el mismo documento.
+Y diecisiete vehículos de referencia de los Países Bajos, los que se atribuyen a CROW, que publica la ASVV, las recomendaciones para las calles neerlandesas: un scooter de movilidad, un automóvil, solo y con tres remolques, una ambulancia, una casa rodante, un camión, un camión de rescate, un carro de bomberos, dos buses, un bus articulado, un tracto con semirremolque, un camión con remolque, una cosechadora y un tractor agrícola con remolque. **Sus medidas vienen del pedido de un usuario, y doce de los diecisiete siguen sin cotejar con la norma:** el sello lo dice en el plano. Los otros cinco se cotejaron con la ASVV 2021: el automóvil, el camión, el tracto con semirremolque, el bus de dos ejes y el articulado. El pedido da el ángulo de las ruedas, y ningún radio; los 5,80 m entre ejes del bus de dos ejes, el largo y el ancho de la ambulancia, el círculo de giro del scooter de movilidad y el alto del scooter, del automóvil, del camión y del carro de bomberos son los que imprime CROW. Sus fuentes, cómo se leyó el pedido y lo que falta cotejar están en el mismo documento.
 
 | Id | Vehículo | Clase |
 |---|---|---|
 | `nl-crow-scooter-movilidad` | Scooter de movilidad, 1,32 m | Scootmobiel |
 | `nl-crow-automovil` | Automóvil, 4,88 m | Personenauto |
-| `nl-crow-ambulancia` | Ambulancia, 6,95 m | Ambulance |
+| `nl-crow-ambulancia` | Ambulancia, 6,27 m | Ambulance |
 | `nl-crow-casa-rodante` | Casa rodante, 10,00 m | Camper |
 | `nl-crow-camion` | Camión, 12,00 m | Vrachtauto |
 | `nl-crow-cosechadora` | Cosechadora, 12,00 m | Landbouwvoertuig 2 |
 | `nl-crow-camion-rescate` | Camión de rescate, 12,00 m | Bergingsvoertuig |
 | `nl-crow-bomberos` | Carro de bomberos, 12,00 m | Brandweerauto |
-| `nl-crow-bus-2-ejes` | Bus de dos ejes, 13,50 m | Autobus 1 |
+| `nl-crow-bus-2-ejes` | Bus de dos ejes, 12,02 m | Autobus 1 |
 | `nl-crow-bus-3-ejes` | Bus de tres ejes, 15,00 m | Autobus 2 |
 | `nl-crow-automovil-caballos` | Automóvil con remolque para caballos, 8,38 m | Personenauto + Paardentrailer |
 | `nl-crow-automovil-remolque` | Automóvil con remolque de caja, 10,88 m | Personenauto + Aanhanger |
