@@ -1682,6 +1682,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "za-redbook-bus"
             | "cz-metodika-bus-3-ejes"
             | "is-vhr-bus-3-ejes"
+            | "gh-rdg-bus-12"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {

@@ -1960,6 +1960,89 @@ En metros. El radio interior está impreso. El barrido, del borde interior a la 
 - **La esquina delantera exterior** de cada modelo pasa por la curva de su lámina o por fuera de ella, salvo la del automóvil. Esa pasa a 5,97 m, el radio impreso, y la de su lámina sigue abriéndose después de la flecha, hasta unos 6,02 m, 5 cm más afuera (`CAR_CORNER_INSIDE`). El automóvil barre el mismo ancho, porque su borde interior pasa 6 cm más adentro.
 - **El anillo de la norma.** Dice que todos, menos las dos excepciones, el tracto de 18,75 m y el camión con remolque de 25,25 m, giran entre 12,50 y 5,30 m de radio (p. 1-8). Se cumple con el radio exterior medido en la rueda, como en las láminas: la esquina de la carrocería de los grandes pasa a 13 o 14 m.
 
+## Vehículos de diseño de Ghana (RDG)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Roads and Highways de Ghana, *Ghana Road Design Guide 2023* (RDG 2023), preparada con la JICA, la agencia japonesa de cooperación:
+- Table 5.26 «Specifications of design vehicles», p. 5-198: el largo, el ancho, el alto, los voladizos, las distancias entre ejes y el radio mínimo de giro de sus seis vehículos;
+- Figures 5.42 a 5.48, pp. 5-199 a 5-205: la planta acotada de cada uno y sus giros de 30° a 180°, con cuatro radios rotulados: el de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero («CTR»), el mayor de la carrocería y el interior;
+- apartado 7.2.5.1, pp. 7-26 y 7-27, y Table 8.14, p. 8-65: el ancho que ocupan el tráiler y el vehículo grande en una curva de 100 m de radio, y el de los canales de giro de las intersecciones.
+
+Se agregan los seis, con «(RDG)» en su nombre. Son siete en la biblioteca, porque la fila «Large Vehicle Type 2» vale para un camión y para un bus, y la guía dibuja los dos:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `gh-rdg-automovil` | Small Vehicle (Saloon/Sedan) | 1,70 | 4,70 | 2,00 | 0,80 | 2,70 | — | 1,20 | 5,8 | 27,744° |
+| `gh-rdg-furgon` | Medium Vehicle (SUV, van, pick-up) | 2,00 | 6,00 | 2,80 | 1,00 | 3,70 | — | 1,30 | 6,4 | 35,319° |
+| `gh-rdg-camion-9` | Large Vehicle Type 1 (Medium bus, light/medium truck) | 2,40 | 9,10 | 4,10 | 1,20 | 6,10 | — | 1,80 | 11,6 | 31,726° |
+| `gh-rdg-camion-12` | Large Vehicle Type 2 (Heavy truck/ large Bus) | 2,50 | 12,10 | 4,00 | 1,50 | 6,50 | — | 4,10 | 14,5 | 26,633° |
+| `gh-rdg-bus-12` | Large Vehicle Type 2 (Heavy truck/ large Bus) | 2,50 | 12,10 | 4,00 | 2,10 | 7,60 | — | 2,40 | 11,5 | 41,366° |
+| `gh-rdg-semirremolque-17` | Trailer Type 1 (Light semi-trailer truck) | 2,50 | 16,50 | 4,10 | 1,30 | 4,00 + 9,00 | 0 | 2,20 | 12,50 | 18,663° |
+| `gh-rdg-semirremolque-21` | Trailer Type 2 (Heavy semi-trailer truck) | 2,60 | 21,00 | 4,10 | 1,20 | 5,90 + 12,50 | 0 | 1,40 | 12,50 | 28,164° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su par, y, en el semirremolque, de su pivote al centro de sus dos ejes. «Enganches» da dónde va el pivote, desde el eje trasero del tracto o el centro de su par. El voladizo trasero es el de la última unidad. El radio es el del centro del eje delantero, el CTR.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en el centro del eje delantero.** De los cuatro radios de cada figura se lee el CTR: en el conjunto de las siete es la lectura con que mejor salen los otros tres. La rueda exterior, leída en régimen, pediría hasta 0,5° menos, y en el bus, 1,3° menos. Con el CTR, el radio impreso de esa rueda queda entre el de la entrada del giro y el del régimen, a 5 cm o menos.
+- **Los ángulos que rotulan las figuras** («Max. steering angle») no se usan: son los de vehículos de AASHTO, que en cinco de las siete figuras tienen otra distancia entre ejes. En el M-6 y en el bus, 31,6° y 34,4° son menores que los de sus radios: con ellos, la rueda exterior pasaría a 7,9 y a 14,5 m, y no a los 7,3 y 12,8 que dan la tabla y la figura.
+- **Radios de otros vehículos.** Los del M-6, los del camión L-12 y los del T-17 son, al decímetro, los de vehículos de AASHTO con otra distancia entre ejes: el P, el SU-12 y el WB-19, este con el radio interior del WB-12. Se toman igual, porque son los que la guía da a cada uno.
+- **El automóvil S-5:** la tabla da 6,0 m de radio de giro, y la figura, 6,6. Se toman los radios de la figura, el giro más abierto. El ancho es el de las dos, 1,7 m; la tabla de las plazas de estacionamiento (Table 11.12, p. 11-71) cuenta 1,95 m para el mismo vehículo.
+- **El camión L-9:** su figura rotula los voladizos al revés que la tabla. Rige la tabla, con 1,2 m delante y 1,8 m detrás, que es como los dibuja la misma figura.
+- **El camión L-12:** sus cotas suman 12,00 m, y el largo impreso es de 12,1 m. Los 0,10 m que faltan van en la cola.
+- **El bus L-12:** su fila trae los voladizos y la batalla del camión. Los suyos son los de su figura.
+- **Lo que la guía no acota,** leído a escala en sus plantas: la cola del tracto del T-17, 0,73 m detrás de su eje; el frente de los semirremolques, 0,93 m delante del pivote en el T-17 y 1,28 m en el T-21; y la distancia entre los dos ejes de cada par, 1,13 m en el camión, 1,30 m en el T-17 y 1,32 m en el T-21. La cola del tracto del T-21, 1,35 m, la acota la planta de un informe de la JICA (*Data Collection Survey on Intersection Improvement in Kumasi City of the Republic of Ghana*, febrero de 2024, p. 21), que acota también sus dos pares de ejes, a 1,28 y 1,22 m.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado. Las ruedas gemelas van donde la planta acota su centro, con 0,60 m de ancho el par, y las demás llevan un neumático de 0,30 m, también las del automóvil y del furgón, que la planta dibuja más adentro.
+- **Alturas:** las de la tabla (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no da un tiempo.
+- **Esquinas:** vivas (chaflán 0), como las dibuja.
+- **Dibujos:** el automóvil, de 2,0 m de alto, lleva la forma del Toyota Land Cruiser, y el furgón, la del IVECO Daily de techo alto. El T-17 lleva un contenedor. El bus es un autocar de piso alto, con la puerta a la derecha y el blanco de los de Metro Mass Transit, la red nacional.
+
+La guía nombra entre sus fuentes el reglamento japonés de trazado, su comentario y la política de AASHTO de 2018 (p. iii), y la biblioteca ya tenía vehículos con casi las mismas cotas. El S-5, el M-6, el camión L-12 y el T-17 repiten el largo, el ancho, los voladizos y los ejes de los cuatro de Japón, salvo los 0,10 m de la cola del camión, y giran más abierto. El L-9 y el T-21 llevan, en decímetros, los del SU-9 y del WB-19 de AASHTO, y el bus, los voladizos y la batalla del CITY-BUS.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje delantero de cada uno en su CTR, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/rdg.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, también el de cada unidad de los dos conjuntos, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y compara cada vehículo con los otros radios y anchos que imprime la guía.
+
+**El giro de 180° de cada figura,** con el centro del eje delantero en el CTR:
+
+| Vehículo | Rueda exterior, impreso | Modelo, de la entrada al régimen | Esquina, impreso | Modelo | Interior, impreso | Modelo |
+|---|---|---|---|---|---|---|
+| S-5 | 6,6 | 6,65 a 6,56 | 6,9 | 6,93 | 4,4 | 4,29 |
+| M-6 | 7,3 | 7,40 a 7,24 | 7,8 | 7,80 | 4,4 | 4,24 |
+| L-9 | 12,8 | 12,80 a 12,64 | 13,2 | 13,26 | 8,6 | 8,68 |
+| L-12, camión | 15,6 | 15,75 a 15,63 | 16,1 | 16,31 | 11,1 | 11,72 |
+| L-12, bus | 12,8 | 12,75 a 12,47 | 13,7 | 13,85 | 7,5 | 7,49 |
+| T-17 | 13,7 | 13,75 a 13,69 | 14,1 | 14,12 | 5,9 | 6,87 |
+| T-21 | 13,7 | 13,80 a 13,66 | 14,1 | 14,22 | 2,9 | 2,29 |
+
+- **El costado interior del T-17 pasa 0,97 m por fuera del impreso:** el modelo barre menos que la figura. La tabla, la planta de la figura y el cálculo del sobreancho ponen los 9,0 m del semirremolque en el centro de sus dos ejes. La curva de la figura sale, en cambio, de uno que girara sobre el último, a 9,65 m del pivote. Rige la tabla. Leída a escala en el dibujo, la diferencia es de 0,31 a 0,54 m en los giros de 30° a 150°, y de 0,70 m en el de 180°, donde la figura rotula 5,9 m y dibuja 6,17.
+- **El del camión L-12, 0,62 m por fuera:** los radios de su figura son los del SU-12 de AASHTO, de 7,62 m de batalla, y este tiene 6,5.
+- **El del L-9, 0,08 m por fuera,** poco más que el redondeo de la guía, que imprime sus radios al decímetro.
+- **El del T-21, 0,61 m por dentro:** su figura rotula 2,9 m y dibuja 2,2.
+
+La prueba deja las cuatro a la vista (`SEMI_TRAILER_INNER_UNREACHED` y `SEMI_TRAILER_OUTSIDE_ITS_DRAWING`, `TRUCK_INNER_UNREACHED`, `INNER_OUTSIDE` y `LONG_SEMI_TRAILER_INNER_INSIDE`), y también cuánto pasan el M-6 y el bus del ángulo que rotulan sus figuras, 3,72° y 6,97° (`MORE_THAN_THE_PRINTED_ANGLE`). El T-21 no puede sostener el círculo de su radio: es el de un giro corto, y en uno más largo el semirremolque se cerraría hacia el centro.
+
+**Los seis giros que dibujan las figuras,** de 30° a 180°, leídos a escala. La rueda trasera interior del modelo llega tan cerca del centro como la dibujada, a 0,21 m o menos en el L-9, a 0,18 en el bus y a 0,10 en el T-21. Las figuras del S-5, del M-6 y del camión L-12 no sirven para compararlos, porque dibujan otro vehículo: el P de AASHTO las dos primeras, y el bus, con un eje más, la tercera.
+
+**El sobreancho.** En la curva de 100 m de radio del apartado 7.2.5.1, el T-17 ocupa los 3,045 m impresos para el tráiler, y el camión L-12, los 2,817 m del vehículo grande, al milímetro.
+
+**Los canales de giro (Table 8.14).** Con la esquina delantera en el radio exterior del canal, el T-17 y el camión L-12 barren los anchos de sus dos columnas, redondeados al medio metro superior:
+
+| Radio exterior desde | 13 | 14 | 15 | 16 | 17 | 19 | 21 | 25 | 30 | 40 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| «Trailer», impreso | 8,5 | 8,0 | 7,5 | 7,0 | 6,5 | 6,0 | 5,5 | 5,0 | 4,5 | 4,0 | 3,5 |
+| T-17 | 8,61 | 7,76 | 7,17 | 6,73 | 6,37 | 5,83 | 5,44 | 4,89 | 4,44 | 3,92 | 3,43 |
+| «Other vehicles», impreso | 5,5 | 5,5 | 5,0 | 5,0 | 5,0 | 4,5 | 4,5 | 4,0 | 4,0 | 3,5 | 3,5 |
+| Camión L-12 | 5,25 | | 4,81 | | | 4,27 | | 3,81 | | 3,31 | |
+
+El primer canal del tráiler es la excepción: el T-17 pide 0,11 m más. En los dos primeros de cada uno solo se comparan las cotas, porque a giro máximo sus esquinas pasan a 14,12 y a 16,31 m. El T-21 y el bus no caben en los canales de su clase: con la esquina a 17 m, el T-21 barre 11,68 m, frente a 6,5, y a 15 m, el bus, 6,06 m, frente a 5,0.
+
+### Lo que no se agregó
+
+- **El vehículo de 10 m** con que la guía calcula los recortes de las esquinas en las vías de los barrios residenciales (Table 8.20, p. 8-86): 2,5 m de ancho, 1,5 m de voladizo delantero, 5,0 m entre ejes y 9,0 m de radio mínimo de giro. No está entre sus vehículos de diseño, y no le da nombre ni alto.
+- **Los cuatro vehículos del *Manual for Low Volume Roads*** del mismo ministerio (Part A, 2019, Table A.5.2, p. 40), el de los caminos de poco tránsito. Se basan en los de AASHTO, y la tabla no alcanza para construirlos todos: las cotas del automóvil suman 4,85 m, y no los 4,7 de su largo, y el semirremolque trae una sola distancia entre ejes, de 12,2 m, y un radio de giro de 5,8 m, menor que el del automóvil. Su camión y su bus tienen el largo, los voladizos, la batalla y el radio de giro del L-9 y del bus de la guía.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

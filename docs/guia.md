@@ -220,8 +220,9 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **PDGJ 2021 (Indonesia)**: basada en la Tabel 5-18 de la *Pedoman Desain Geometrik Jalan* de Bina Marga (Pedoman No. 13/P/BM/2021), la de los radios mínimos; de 20 a 120 km/h. En los ramales de giro de una intersección, la guía de intersecciones de 2024, de la misma dirección, admite más, de 0,34 a 20 km/h a 0,16 a 80 km/h: escriba ese valor en la casilla **Fricción lateral**.
 - **Hanchayot 2020 (Israel)**: basada en dos directrices de Israel: hasta 50 km/h, la tabla 4.4 de las de calles urbanas (*Hanchayot le-tichnun rechovot be-arim*, 2020), y desde 60 km/h, la tabla 5.1 de las de carreteras interurbanas (Netivei Israel, 2018); de 30 a 120 km/h.
 - **Red Book 2000 (Sudáfrica)**: basada en la Table 7.12 de las *Guidelines for Human Settlement Planning and Design*, el «Red Book» (volumen 2, capítulo 7, 2000), la de los radios mínimos de las vías urbanas; de 30 a 120 km/h. La guía que reemplazó esa edición en 2019 no trae fricción lateral.
+- **RDG 2023 (Ghana)**: basada en la Table 7.2 de la *Ghana Road Design Guide 2023* del Ministry of Roads and Highways, la de la fricción que recomienda para el diseño; de 20 a 120 km/h. Es la misma que la japonesa, valor por valor. En los ramales de los enlaces, la guía admite curvas más cerradas, sin decir con qué fricción: en ellos, la casilla **Fricción lateral** acepta otro valor.
 
-Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9, 17,5 y 17,5 km/h, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
+Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
 Las tablas y sus fuentes están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md). Para otra norma, se escribe en la casilla **Fricción lateral** el valor que esa norma pida.
 
@@ -813,6 +814,18 @@ Y nueve vehículos de diseño de Islandia, todos los de las *Veghönnunarreglur*
 | `is-vhr-semirremolque-18` | Tracto con semirremolque, 18,75 m | Ökutæki með festivagni, undantekning, ÖFU |
 | `is-vhr-camion-remolque-22` | Camión con remolque, 22,00 m | Ökutæki með tengivagni, ÖT |
 | `is-vhr-camion-remolque-25` | Camión con remolque, 25,25 m | Ökutæki með tengivagni, undantekning, ÖTU |
+
+Y siete vehículos de diseño de Ghana, los de la *Ghana Road Design Guide 2023* (RDG) de su Ministry of Roads and Highways: un automóvil, un furgón, dos camiones, un bus y dos tractos con semirremolque. La tabla da sus medidas y sus altos, y las figuras, cuatro radios de un mismo giro: cada vehículo pone el centro de su eje delantero en el radio que la figura le da, el que mejor reproduce los otros tres. En el giro de 180°, dos barren bastante menos por dentro que sus figuras: el tracto con semirremolque de 16,50 m, 0,97 m, y de 0,3 a 0,5 m en los giros más cortos, porque la figura no sigue las medidas de la tabla, y el camión de 12,10 m, 0,62 m, porque la suya imprime los radios de un camión de AASHTO con más distancia entre ejes. El radio del tracto con semirremolque de 21,00 m es el de un giro corto, como el de un cruce: no lo sostiene en uno más largo, en que el semirremolque se cerraría hacia el centro. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `gh-rdg-automovil` | Automóvil S-5, 4,70 m | Small Vehicle (Saloon/Sedan) |
+| `gh-rdg-furgon` | Furgón M-6, 6,00 m | Medium Vehicle (SUV, van, pick-up) |
+| `gh-rdg-camion-9` | Camión L-9, 9,10 m | Large Vehicle Type 1 (Medium bus, light/medium truck) |
+| `gh-rdg-camion-12` | Camión L-12, 12,10 m | Large Vehicle Type 2 (Heavy truck/ large Bus) |
+| `gh-rdg-bus-12` | Bus L-12, 12,10 m | Large Vehicle Type 2 (Heavy truck/ large Bus) |
+| `gh-rdg-semirremolque-17` | Tracto con semirremolque T-17, 16,50 m | Trailer Type 1 (Light semi-trailer truck) |
+| `gh-rdg-semirremolque-21` | Tracto con semirremolque T-21, 21,00 m | Trailer Type 2 (Heavy semi-trailer truck) |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

@@ -75,6 +75,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 印度尼西亚 | PDGJ | 16 | PDGJ 2021 |
 | 澳大利亚 | Austroads | 12 | Austroads 2026, MRWA 2026（西澳大利亚州） |
 | 新西兰 | RTS 18 | 4 | — |
+| 加纳 | RDG | 7 | RDG 2023 |
 | 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |
 | 南非 | Red Book 2000 | 5 | Red Book 2000 |
 

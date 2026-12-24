@@ -1175,6 +1175,44 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Ghana: la Road Design Guide de 2023, Table 7.2, p. 7-17. Es la misma tabla
+/// que la japonesa. Los radios mínimos absolutos de su Table 7.1 (p. 7-16),
+/// con un 9 % de peralte, salen a menos de 5 m con la f que ella les da: hasta
+/// 60 km/h, la misma, y a 80, 100 y 120 km/h, de 0,01 a 0,02 más.
+#[test]
+fn rdg_2023_is_its_table_7_2() {
+    let rows = [
+        (20.0, 0.15),
+        (30.0, 0.15),
+        (40.0, 0.15),
+        (50.0, 0.14),
+        (60.0, 0.13),
+        (80.0, 0.12),
+        (100.0, 0.11),
+        (120.0, 0.10),
+    ];
+    assert_eq!(Standard::GhRdg2023.table(), &rows);
+    assert_eq!(Standard::GhRdg2023.table(), Standard::JpKozorei.table());
+    // (km/h, f de la Table 7.1, radio mínimo absoluto impreso, en m).
+    let radii = [
+        (20.0, 0.15, 15.0),
+        (30.0, 0.15, 30.0),
+        (40.0, 0.15, 50.0),
+        (50.0, 0.14, 85.0),
+        (60.0, 0.13, 130.0),
+        (80.0, 0.13, 230.0),
+        (100.0, 0.12, 370.0),
+        (120.0, 0.12, 540.0),
+    ];
+    for ((v, design), (speed, f, printed)) in rows.into_iter().zip(radii) {
+        assert_eq!(v, speed);
+        let model = min_radius(v, 0.09, f);
+        assert!((model - printed).abs() < 5.0, "{v} km/h: {model}");
+        assert_eq!(f > design, v > 60.0, "{v} km/h: {f}");
+        assert!((0.0..0.021).contains(&(f - design)), "{v} km/h: {f}");
+    }
+}
+
 /// Sudáfrica: el «Red Book» de 2000, Table 7.12, p. 14. Los radios de la misma
 /// tabla salen con esa f, redondeados a los 5 m de arriba, como dice la página.
 /// Tres van al múltiplo más cercano, hasta 0,8 m por debajo.
@@ -1310,13 +1348,14 @@ fn pdgj_2021_is_its_table_5_18() {
     }
 }
 
-/// Las tablas de Japón y de Corea son de comodidad, y la de China da a
-/// velocidad de maniobra la misma f que la de Corea: dan la menor velocidad
-/// de todas. En una curva de 15 m sin peralte, 16,9 km/h con la japonesa y
-/// 17,5 km/h con la coreana y la china; las demás van de 18,0 km/h con la
+/// Las tablas de Japón y de Corea son de comodidad, la de Ghana repite la
+/// japonesa y la de China da a velocidad de maniobra la misma f que la de
+/// Corea: dan la menor velocidad de todas. En una curva de 15 m sin peralte,
+/// 16,9 km/h con la japonesa y la de Ghana, y 17,5 km/h con la coreana y
+/// la china; las demás van de 18,0 km/h con la
 /// DG-2018, la LO 30/2013 y la BC MoTI 2019 a 24,7 km/h con la SCT.
 #[test]
-fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
+fn japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     let at = |standard| curve_speed(15.0, 0.0, None, standard);
     assert!((at(Standard::JpKozorei) - (127.0 * 15.0 * 0.15_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::KrGujo) - (127.0 * 15.0 * 0.16_f64).sqrt()).abs() < 1e-6);
@@ -1326,6 +1365,7 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     assert!((at(Standard::AuMrwa2026) - (127.0 * 15.0 * 0.24_f64).sqrt()).abs() < 1e-6);
     assert!((at(Standard::AuAustroads2026) - (127.0 * 15.0 * 0.30_f64).sqrt()).abs() < 1e-6);
     assert!((16.85..16.95).contains(&at(Standard::JpKozorei)));
+    assert!((at(Standard::GhRdg2023) - at(Standard::JpKozorei)).abs() < 1e-6);
     assert!((17.4..17.5).contains(&at(Standard::KrGujo)));
     assert!((at(Standard::CnCjj37) - at(Standard::KrGujo)).abs() < 1e-6);
     assert!((17.95..18.05).contains(&at(Standard::PeDg2018)));
@@ -1347,7 +1387,7 @@ fn japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii() {
     for standard in Standard::ALL {
         if !matches!(
             standard,
-            Standard::JpKozorei | Standard::KrGujo | Standard::CnCjj37
+            Standard::JpKozorei | Standard::GhRdg2023 | Standard::KrGujo | Standard::CnCjj37
         ) {
             assert!((17.95..24.8).contains(&at(standard)), "{standard:?}");
         }
@@ -1547,7 +1587,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::PyMopc2019,
             Standard::IdPdgj2021,
             Standard::IlHanchayot2020,
-            Standard::ZaRedBook2000
+            Standard::ZaRedBook2000,
+            Standard::GhRdg2023
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1573,6 +1614,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::IdPdgj2021.id(), "pdgj-2021");
     assert_eq!(Standard::IlHanchayot2020.id(), "hanchayot-2020");
     assert_eq!(Standard::ZaRedBook2000.id(), "red-book-2000");
+    assert_eq!(Standard::GhRdg2023.id(), "rdg-2023");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

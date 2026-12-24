@@ -217,7 +217,7 @@ const VEGAGERDIN: LockToLock = LockToLock {
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 255] = [
+static BY_ID: [(&str, LockToLock); 262] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -473,6 +473,13 @@ const BY_ID: [(&str, LockToLock); 255] = [
     ("is-vhr-semirremolque-18", VEGAGERDIN),
     ("is-vhr-camion-remolque-22", VEGAGERDIN),
     ("is-vhr-camion-remolque-25", VEGAGERDIN),
+    ("gh-rdg-automovil", STANDARD),
+    ("gh-rdg-furgon", STANDARD),
+    ("gh-rdg-camion-9", STANDARD),
+    ("gh-rdg-camion-12", STANDARD),
+    ("gh-rdg-bus-12", STANDARD),
+    ("gh-rdg-semirremolque-17", STANDARD),
+    ("gh-rdg-semirremolque-21", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

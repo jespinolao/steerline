@@ -106,6 +106,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("is-vhr-camion", 0) => return commercial::truck_with_cab(sketch, 2.32),
         ("is-vhr-camion-remolque-22", 0) => return commercial::truck_with_cab(sketch, 2.42),
         ("is-vhr-camion-remolque-25", 0) => return commercial::truck_with_cab(sketch, 2.42),
+        ("gh-rdg-furgon", 0) => return commercial::van(sketch),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -156,6 +157,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("sk-ssc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.4),
         ("is-vhr-semirremolque-16", 0) => return commercial::cabover_tractor(sketch, 2.27),
         ("is-vhr-semirremolque-18", 0) => return commercial::cabover_tractor(sketch, 2.8),
+        ("gh-rdg-semirremolque-17", 0) => return commercial::cabover_tractor(sketch, 3.0),
+        ("gh-rdg-semirremolque-21", 0) => return commercial::cabover_tractor(sketch, 3.04),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -227,6 +230,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "gh-rdg-camion-9"
+            | "gh-rdg-camion-12"
             | "lv-lvc-camion-2-ejes"
             | "lv-lvc-camion-3-ejes"
             | "lv-lvc-camion-remolque"
@@ -551,6 +556,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         "is-vhr-camion" | "is-vhr-bus-3-ejes" | "is-vhr-bus-articulado" | "is-vhr-semirremolque-16" => 1.016,
         "is-vhr-semirremolque-18" => 1.118,
         "is-vhr-camion-remolque-22" | "is-vhr-camion-remolque-25" => 1.076,
+        // El furgón de Ghana, cuya guía no da el neumático: el de los demás
+        // furgones de diseño.
+        "gh-rdg-furgon" => tyre(235., 65., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

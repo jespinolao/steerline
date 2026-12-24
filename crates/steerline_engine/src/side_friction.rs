@@ -123,6 +123,10 @@ pub enum Standard {
     /// mínimos de las vías urbanas.
     #[serde(rename = "red-book-2000")]
     ZaRedBook2000,
+    /// Basada en la *Ghana Road Design Guide 2023* (Ghana), su tabla de la
+    /// fricción de diseño.
+    #[serde(rename = "rdg-2023")]
+    GhRdg2023,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -229,8 +233,8 @@ const IT_URBAN: &[(f64, f64)] = &[(25.0, 0.22), (40.0, 0.21), (60.0, 0.20), (80.
 /// del comentario de pago de la Japan Road Association,
 /// «道路構造令の解説と運用» (marzo de 2021). Son valores de comodidad, no de
 /// adherencia, y llanos bajo 40 km/h: a velocidad de maniobra, los más bajos
-/// de Steerline, con los de Corea y de China. No cubre sobre 120 km/h ni bajo
-/// 20 km/h.
+/// de Steerline, con los de Ghana, que los repite, y los de Corea y de China.
+/// No cubre sobre 120 km/h ni bajo 20 km/h.
 const JP_KOZOREI: &[(f64, f64)] = &[
     (20.0, 0.15),
     (30.0, 0.15),
@@ -248,7 +252,7 @@ const JP_KOZOREI: &[(f64, f64)] = &[
 /// proyecto. Es del comentario, no del reglamento, que solo da los radios que
 /// salen de ella (art. 19). Son valores de comodidad (pp. 224–225), llanos
 /// bajo 50 km/h: a velocidad de maniobra, los más bajos de Steerline, con los
-/// de Japón y de China. No cubre sobre 120 km/h ni bajo 20 km/h.
+/// de Japón, de Ghana y de China. No cubre sobre 120 km/h ni bajo 20 km/h.
 const KR_GUJO: &[(f64, f64)] = &[
     (20.0, 0.16),
     (30.0, 0.16),
@@ -670,9 +674,28 @@ const ZA_RED_BOOK2000: &[(f64, f64)] = &[
     (120.0, 0.11),
 ];
 
+/// La de la *Ghana Road Design Guide 2023* (RDG 2023), del Ministry of Roads and
+/// Highways: Table 7.2 «Side friction factor used for design», p. 7-17, por
+/// velocidad de proyecto. Para menos de 40 km/h da un solo valor, 0,15, el que
+/// la curva «Ghana» de su Figure 7.12 y su Table 7.1 (p. 7-16) ponen de 20 a
+/// 40 km/h. Es la misma que la japonesa, valor por valor. La Table 7.1 calcula
+/// sus radios mínimos absolutos con 0,13, 0,12 y 0,12 a 80, 100 y 120 km/h, más
+/// que ella: rige la que la guía recomienda para el diseño, la menor de las dos.
+/// No cubre sobre 120 km/h ni bajo 20 km/h.
+const GH_RDG2023: &[(f64, f64)] = &[
+    (20.0, 0.15),
+    (30.0, 0.15),
+    (40.0, 0.15),
+    (50.0, 0.14),
+    (60.0, 0.13),
+    (80.0, 0.12),
+    (100.0, 0.11),
+    (120.0, 0.1),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 27] = [
+    pub const ALL: [Standard; 28] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -700,6 +723,7 @@ impl Standard {
         Standard::IdPdgj2021,
         Standard::IlHanchayot2020,
         Standard::ZaRedBook2000,
+        Standard::GhRdg2023,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -732,6 +756,7 @@ impl Standard {
             Standard::IdPdgj2021 => ID_PDGJ2021,
             Standard::IlHanchayot2020 => IL_HANCHAYOT2020,
             Standard::ZaRedBook2000 => ZA_RED_BOOK2000,
+            Standard::GhRdg2023 => GH_RDG2023,
         }
     }
 
@@ -765,6 +790,7 @@ impl Standard {
             Standard::IdPdgj2021 => "pdgj-2021",
             Standard::IlHanchayot2020 => "hanchayot-2020",
             Standard::ZaRedBook2000 => "red-book-2000",
+            Standard::GhRdg2023 => "rdg-2023",
         }
     }
 

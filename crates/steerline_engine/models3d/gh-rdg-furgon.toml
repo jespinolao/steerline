@@ -1,0 +1,12 @@
+# Furgón M-6 6,00 m (RDG): ficha de forma del modelo 3D. Vehículo de diseño
+# de Ghana (RDG 2023), de la clase «SUV, van, pick-up» y 2,8 m de alto: la
+# forma del furgón de techo alto IVECO Daily de la biblioteca, con la puerta
+# corredera a la derecha, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-furgon-iveco-daily-42s-3520-2026"
+vehicles = ["gh-rdg-furgon"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [236, 230, 208]
+paint_note = "color de catálogo: crema claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

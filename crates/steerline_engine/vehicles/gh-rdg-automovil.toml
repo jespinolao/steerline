@@ -1,0 +1,54 @@
+# Automóvil S-5 4,70 m (RDG): el «Small Vehicle (Saloon/Sedan)», vehículo de
+# diseño de Ghana, Ghana Road Design Guide 2023 (RDG), Table 5.26, S-5.
+id = "gh-rdg-automovil"
+name = "Automóvil S-5 4,70 m (RDG)"
+class = "Small Vehicle (Saloon/Sedan)"
+# asin(2.70 / 5.80) = 27.744°
+max_steer = 0.484218
+silueta = "auto"
+
+[[units]]
+length = 4.700
+width = 1.700
+height = { metres = 2.0, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Small Vehicle (Saloon/Sedan)» (S-5), columna «Height»: 2,0" }
+front_overhang = 0.800
+rear_overhang = 1.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.800
+track = 1.400
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.500
+track = 1.400
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Small Vehicle (Saloon/Sedan)» (S-5): largo 4,7, ancho 1,7, voladizos («Overhang») 0,8 y 1,2 y batalla («Axial distance») 2,7 m; Figure 5.42 «Minimum Turning Path for S-5 Design Vehicle», p. 5-199: planta con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,80 + 2,70 + 1,20 = 4,70 m. La tabla de las plazas de estacionamiento, en la p. 11-71, cuenta 1,95 m de ancho para él: se toman los 1,7 m de la tabla de los vehículos de diseño, los mismos de su figura"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.42 «Minimum Turning Path for S-5 Design Vehicle», p. 5-199: planta del vehículo, con las ruedas dibujadas y acotadas a lo ancho; no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la planta acota 1,3 m entre los centros de las ruedas y 0,2 m de cada uno al costado, sin ancho de neumático. Como en otros vehículos de diseño de la biblioteca, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 1,70 − 0,30 = 1,400 m en los dos ejes. Así las trazas de las ruedas quedan por fuera de las que daría la planta, y la de la delantera exterior pasa por el radio de giro impreso"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.42 «Minimum Turning Path for S-5 Design Vehicle», p. 5-199: «CTR = 5.8m», con la nota «CTR = Centreline turning radius at front axle»; «Minimum turning radius =6.6m», «6.9m Max.» y «4.4m min.»; «Max. steering angle is 31.6º»; Table 5.26 «Specifications of design vehicles», p. 5-198, columna «Minimum turning radius»: 6.0; Appendix H «Glossary», p. H-27: el radio mínimo de giro es el de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da cuatro radios de un mismo giro: el de la cara exterior de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero (CTR), el mayor de la carrocería y el interior. Se lee el CTR, que la nota de la figura pone en el eje delantero: en el conjunto de las siete figuras es la lectura con que mejor salen los otros tres. δ = asen(L / CTR), con L = 2,70 m y CTR = 5,80 m: asen(2,70 / 5,80) = 27,744°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la cara exterior de la rueda delantera exterior pasa entonces de 6,65 m del centro, a la entrada, a 6,56 en régimen (6,6 impresos), la esquina delantera exterior, a 6,93 m (6,9), y el costado interior, a 4,29 m (4,4) (prueba crates/steerline_engine/tests/rdg.rs). La tabla da un radio de giro menor, 6,0 m, y la figura rotula un ángulo máximo de 31,6°, el del automóvil P de AASHTO: los dos son de otro giro, más cerrado, con el centro del eje a 5,15 m y la rueda a 6,00 m a la entrada, que no cabe con los cuatro radios de la figura. Se toman estos, el giro más abierto (lado seguro)"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.42 «Minimum Turning Path for S-5 Design Vehicle», p. 5-199: la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

@@ -1,0 +1,54 @@
+# Furgón M-6 6,00 m (RDG): el «Medium Vehicle (SUV, van, pick-up)», vehículo
+# de diseño de Ghana, Ghana Road Design Guide 2023 (RDG), Table 5.26, M-6.
+id = "gh-rdg-furgon"
+name = "Furgón M-6 6,00 m (RDG)"
+class = "Medium Vehicle (SUV, van, pick-up)"
+# asin(3.70 / 6.40) = 35.319°
+max_steer = 0.616428
+silueta = "camion"
+
+[[units]]
+length = 6.000
+width = 2.000
+height = { metres = 2.8, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Medium Vehicle (SUV, van, pick-up)» (M-6), columna «Height»: 2,8" }
+front_overhang = 1.000
+rear_overhang = 1.300
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.000
+track = 1.700
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.700
+track = 1.700
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Medium Vehicle (SUV, van, pick-up)» (M-6): largo 6,0, ancho 2,0, voladizos («Overhang») 1,0 y 1,3 y batalla («Axial distance») 3,7 m; Figure 5.43 «Minimum Turning Path for M-6 Design Vehicle», p. 5-200: planta con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,00 + 3,70 + 1,30 = 6,00 m"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.43 «Minimum Turning Path for M-6 Design Vehicle», p. 5-200: planta del vehículo, con las ruedas dibujadas y acotadas a lo ancho; no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la planta acota 1,4 m entre los centros de las ruedas y 0,3 m de cada uno al costado, sin ancho de neumático. Como en otros vehículos de diseño de la biblioteca, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m: vía = 2,00 − 0,30 = 1,700 m en los dos ejes. Así las trazas de las ruedas quedan por fuera de las que daría la planta, y la de la delantera exterior pasa por el radio de giro impreso"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.43 «Minimum Turning Path for M-6 Design Vehicle», p. 5-200: «CTR = 6.4m», con la nota «CTR = Centreline turning radius at front axle»; «Minimum turning radius =7.3m», «7.8m Max.» y «4.4m min.»; «Max. steering angle is 31.6º»; Table 5.26 «Specifications of design vehicles», p. 5-198, columna «Minimum turning radius»: 7.3; Appendix H «Glossary», p. H-27: el radio mínimo de giro es el de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da cuatro radios de un mismo giro: el de la cara exterior de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero (CTR), el mayor de la carrocería y el interior. Se lee el CTR, que la nota de la figura pone en el eje delantero: en el conjunto de las siete figuras es la lectura con que mejor salen los otros tres. δ = asen(L / CTR), con L = 3,70 m y CTR = 6,40 m: asen(3,70 / 6,40) = 35,319°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la cara exterior de la rueda delantera exterior pasa entonces de 7,40 m del centro, a la entrada, a 7,24 en régimen (7,3 impresos), la esquina delantera exterior, a 7,80 m (7,8), y el costado interior, a 4,24 m (4,4) (prueba crates/steerline_engine/tests/rdg.rs). El ángulo máximo que rotula la figura, 31,6°, y sus cuatro radios son, al decímetro, los del automóvil P de AASHTO, también en la biblioteca: 7,26, 6,40, 7,75 y 4,39 m, con 3,35 m de batalla. Con los 3,70 m de este vehículo no caben juntos: a 31,6°, el centro del eje pasaría a 7,06 m, y no a los 6,4 impresos, y la rueda, en régimen, a 7,93, y no a los 7,3 que dan la figura y la tabla. Rigen los radios"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.43 «Minimum Turning Path for M-6 Design Vehicle», p. 5-200: la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

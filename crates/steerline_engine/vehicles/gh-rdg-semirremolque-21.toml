@@ -1,0 +1,84 @@
+# Tracto con semirremolque T-21 21,00 m (RDG): el «Trailer Type 2 (Heavy
+# semi-trailer truck)», tracto de tres ejes y semirremolque de dos, vehículo
+# de diseño de Ghana, Ghana Road Design Guide 2023 (RDG), Table 5.26, T-21.
+id = "gh-rdg-semirremolque-21"
+name = "Tracto con semirremolque T-21 21,00 m (RDG)"
+class = "Trailer Type 2 (Heavy semi-trailer truck)"
+# asin(5.90 / 12.50) = 28.164°
+max_steer = 0.491558
+silueta = "semirremolque"
+
+[[units]]
+length = 8.450
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Trailer Type 2 (Heavy semi-trailer truck)» (T-21), columna «Height»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.100
+track = 2.000
+tyre_width = 0.60
+
+[[units]]
+length = 15.180
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Trailer Type 2 (Heavy semi-trailer truck)» (T-21), columna «Height»: 4,1" }
+front_overhang = 1.280
+rear_overhang = 1.400
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 13.780
+track = 2.000
+tyre_width = 0.60
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Trailer Type 2 (Heavy semi-trailer truck)» (T-21): largo 21,0, ancho 2,6, voladizos («Overhang») 1,2 y 1,4 y batallas («Axial distance») «Front 5.9» y «Rear 12.5» m; Figure 5.48 «Minimum Turning Path for T-21 Design Vehicle», p. 5-205: planta con las mismas cotas, con el pivote dibujado en el centro de los dos ejes traseros del tracto"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,20 + 5,90 + 12,50 + 1,40 = 21,00 m. Cada par de ejes se trata con uno equivalente en su centro, donde los acota la planta, y el pivote va sobre el del tracto. Los ejes de cada par se dibujan a 1,32 m uno de otro, leídos en la planta con el largo total como escala; la que reproduce la JICA los acota a 1,28 m en el tracto y a 1,22 en el semirremolque"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.48 «Minimum Turning Path for T-21 Design Vehicle», p. 5-205: la planta dibuja el frente del semirremolque, sin acotarlo"
+variant = "Standard"
+fields = ["unit2.front_overhang", "unit2.length"]
+derived = "Se lee en la planta, con el largo total como escala: el semirremolque empieza 1,28 m delante del pivote, redondeados hacia arriba al centímetro. La planta acotada del mismo vehículo que reproduce la JICA pone 0,91 m: se toma el mayor (lado seguro). Semirremolque: 1,28 + 12,50 + 1,40 = 15,18 m"
+
+[[sources]]
+document = "Japan International Cooperation Agency (JICA) · Data Collection Survey on Intersection Improvement in Kumasi City of the Republic of Ghana, Final Report (febrero de 2024)"
+locator = "Figure 2-4 «Design Vehicle», p. 21, tomada de la Ghana Road Design Guide: planta acotada del T-21: 0,91 m del frente del semirremolque al pivote y 1,35 m del pivote al final del bastidor del tracto"
+variant = "Standard"
+fields = ["length", "rear_overhang"]
+derived = "Tracto: 1,20 + 5,90 + 1,35 = 8,45 m, con 1,35 m del centro de sus dos ejes traseros, donde va el pivote, al final del bastidor. La figura de la guía, que no acota esa medida, la dibuja a 1,28 m: se toma la mayor (lado seguro)"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.48 «Minimum Turning Path for T-21 Design Vehicle», p. 5-205: planta del vehículo, con las ruedas dibujadas y acotadas a lo ancho; no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La planta acota la vía trasera, 2,0 m entre los centros de los dos pares de ruedas gemelas, y 0,3 m de cada uno al costado: el par se representa con un neumático de 2,60 − 2,00 = 0,60 m, que llega al costado, en los ejes traseros del tracto y del semirremolque. Las ruedas delanteras del tracto, que no acota, las dibuja con la cara exterior en el costado: supuesto del complemento, con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.48 «Minimum Turning Path for T-21 Design Vehicle», p. 5-205: «CTR = 12.50m», con la nota «CTR = Centreline turning radius at front axle»; «Minimum turning radius = 13.7m», «14.1m max.» y «2.9m min.»; «Max. steering angle is 28.4º»; Table 5.26 «Specifications of design vehicles», p. 5-198, columna «Minimum turning radius»: 13.7; Appendix H «Glossary», p. H-27: el radio mínimo de giro es el de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da cuatro radios de un mismo giro: el de la cara exterior de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero (CTR), el mayor de la carrocería y el interior. Se lee el CTR, que la nota de la figura pone en el eje delantero: en el conjunto de las siete figuras es la lectura con que mejor salen los otros tres. δ = asen(L / CTR), con L = 5,90 m y CTR = 12,50 m: asen(5,90 / 12,50) = 28,164°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la cara exterior de la rueda delantera exterior pasa entonces de 13,80 m del centro, a la entrada, a 13,66 en régimen (13,7 impresos), la esquina delantera exterior, a 14,22 m (14,1), y el costado interior, a 2,29 m (2,9) (prueba crates/steerline_engine/tests/rdg.rs). El interior queda 0,61 m por dentro de los 2,9 m que rotula la figura (lado seguro), y junto a la curva que dibuja, que a la escala del largo total pasa a 2,2 m. El ángulo máximo que rotula, 28,4°, es el de este giro, a 0,24°. En régimen, el conjunto no puede sostener ese círculo, porque el pivote gira a 11,02 m del centro y el eje del semirremolque va 12,50 m detrás de él: es el de un giro corto, como los de la figura. La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.48 «Minimum Turning Path for T-21 Design Vehicle», p. 5-205: la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

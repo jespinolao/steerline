@@ -220,8 +220,9 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **PDGJ 2021 (Indonesia)**: based on Tabel 5-18 of Bina Marga's *Pedoman Desain Geometrik Jalan* (Pedoman No. 13/P/BM/2021), the one of the minimum radii; from 20 to 120 km/h. On the turning roadways of an intersection, the intersection guide of 2024, by the same directorate, allows more, from 0.34 at 20 km/h to 0.16 at 80 km/h: write that value in the **Side friction** field.
 - **Hanchayot 2020 (Israel)**: based on two guidelines of Israel: up to 50 km/h, Table 4.4 of those for urban streets (*Hanchayot le-tichnun rechovot be-arim*, 2020), and from 60 km/h, Table 5.1 of those for interurban roads (Netivei Israel, 2018); from 30 to 120 km/h.
 - **Red Book 2000 (South Africa)**: based on Table 7.12 of the *Guidelines for Human Settlement Planning and Design*, the "Red Book" (volume 2, chapter 7, 2000), the one of the minimum radii of urban roads; from 30 to 120 km/h. The guide that replaced that edition in 2019 gives no side friction.
+- **RDG 2023 (Ghana)**: based on Table 7.2 of the *Ghana Road Design Guide 2023* of the Ministry of Roads and Highways, the side friction that it recommends for design; from 20 to 120 km/h. It is the same as the Japanese one, value by value. On the ramps of interchanges, the guide allows tighter curves, without saying with what friction: there, the **Side friction** field accepts another value.
 
-The tables of Japan, Korea and China are comfort values, for the curves of a road: at maneuvering speed they are the lowest. In a 15 m curve without superelevation they give 16.9, 17.5 and 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
+The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
 The tables and their sources are in [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md). For another standard, type the value that standard calls for in the **Side friction** box.
 
@@ -813,6 +814,18 @@ And nine design vehicles of Iceland, all those of the *Veghönnunarreglur*, the 
 | `is-vhr-semirremolque-18` | Tractor-semitrailer, 18.75 m | Ökutæki með festivagni, undantekning, ÖFU |
 | `is-vhr-camion-remolque-22` | Truck with trailer, 22.00 m | Ökutæki með tengivagni, ÖT |
 | `is-vhr-camion-remolque-25` | Truck with trailer, 25.25 m | Ökutæki með tengivagni, undantekning, ÖTU |
+
+And seven design vehicles of Ghana, those of the *Ghana Road Design Guide 2023* (RDG) of its Ministry of Roads and Highways: a passenger car, a van, two trucks, a bus and two tractor-semitrailers. The table gives their dimensions and heights, and the figures, four radii of a single turn: each vehicle puts the center of its front axle on the radius that its figure gives there, the one that best reproduces the other three. In the 180° turn, two of them sweep considerably less on the inside than their figures: the 16.50 m tractor-semitrailer, by 0.97 m, and by 0.3 to 0.5 m in the shorter turns, because the figure does not follow the dimensions of the table, and the 12.10 m truck, by 0.62 m, because its figure prints the radii of an AASHTO truck with a longer wheelbase. The radius of the 21.00 m tractor-semitrailer is that of a short turn, like the one at an intersection: it cannot hold it in a longer one, where the semitrailer would close in toward the center. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `gh-rdg-automovil` | Passenger car S-5, 4.70 m | Small Vehicle (Saloon/Sedan) |
+| `gh-rdg-furgon` | Van M-6, 6.00 m | Medium Vehicle (SUV, van, pick-up) |
+| `gh-rdg-camion-9` | Truck L-9, 9.10 m | Large Vehicle Type 1 (Medium bus, light/medium truck) |
+| `gh-rdg-camion-12` | Truck L-12, 12.10 m | Large Vehicle Type 2 (Heavy truck/ large Bus) |
+| `gh-rdg-bus-12` | Bus L-12, 12.10 m | Large Vehicle Type 2 (Heavy truck/ large Bus) |
+| `gh-rdg-semirremolque-17` | Tractor-semitrailer T-17, 16.50 m | Trailer Type 1 (Light semi-trailer truck) |
+| `gh-rdg-semirremolque-21` | Tractor-semitrailer T-21, 21.00 m | Trailer Type 2 (Heavy semi-trailer truck) |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

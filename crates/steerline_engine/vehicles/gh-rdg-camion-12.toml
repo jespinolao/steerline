@@ -1,0 +1,55 @@
+# Camión L-12 12,10 m (RDG): el camión del «Large Vehicle Type 2 (Heavy truck/
+# large Bus)», de tres ejes, vehículo de diseño de Ghana, Ghana Road Design
+# Guide 2023 (RDG), Table 5.26, L-12.
+id = "gh-rdg-camion-12"
+name = "Camión L-12 12,10 m (RDG)"
+class = "Large Vehicle Type 2 (Heavy truck/ large Bus)"
+# asin(6.50 / 14.50) = 26.633°
+max_steer = 0.464835
+silueta = "camion"
+
+[[units]]
+length = 12.100
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Large Vehicle Type 2 (Heavy truck/ large Bus)» (L-12), columna «Height»: 4,0" }
+front_overhang = 1.500
+rear_overhang = 4.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.000
+track = 1.900
+tyre_width = 0.60
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Large Vehicle Type 2 (Heavy truck/ large Bus)» (L-12): largo 12,1, ancho 2,5, voladizos («Overhang») 1,5 y 4,0 y batalla («Axial distance») 6,5 m; Figure 5.45 «Minimum Turning Path for L-12 (truck) Design Vehicle», p. 5-202: planta con las mismas cotas y dos ejes traseros, con la de 6,5 m hasta el centro de los dos; apartado 7.2.5.1 «Calculation of amount of widening», B, «Large vehicle», p. 7-27: batalla 6,5, voladizo delantero 1,5 y ancho 2,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Los voladizos y la batalla suman 1,50 + 6,50 + 4,00 = 12,00 m, y el largo impreso es de 12,1 m, en la tabla y en la figura. El voladizo delantero y la batalla son también los del cálculo del sobreancho de la guía, así que los 0,10 m que faltan van en la cola: 4,00 + 0,10 = 4,10 m (lado seguro). El dibujo de la figura no sirve para decidirlo, porque es el del bus con un eje más, delante del trasero: a la escala de su largo pone 2,11, 7,00 y 2,99 m. Los dos ejes traseros se tratan con uno equivalente en su centro, donde los acota la planta, y se dibujan a 1,13 m uno de otro, leídos en ella con el largo total como escala"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.45 «Minimum Turning Path for L-12 (truck) Design Vehicle», p. 5-202: planta del vehículo, con las ruedas dibujadas y acotadas a lo ancho; no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La planta acota la vía trasera, 1,9 m entre los centros de los dos pares de ruedas gemelas, y 0,3 m de cada uno al costado: el par se representa con un neumático de 2,50 − 1,90 = 0,60 m, que llega al costado, en los ejes traseros. Las ruedas delanteras, que no acota, las dibuja con la cara exterior en el costado: supuesto del complemento, con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.45 «Minimum Turning Path for L-12 (truck) Design Vehicle», p. 5-202: «CTR = 14.5m», con la nota «CTR = Centreline turning radius at front axle»; «Minimum turning radius =15.6m», «16.1m Max.» y «11.1m min.»; «Max. steering angle is 31.8º»; Table 5.26 «Specifications of design vehicles», p. 5-198, columna «Minimum turning radius»: 15.6 (truck); Appendix H «Glossary», p. H-27: el radio mínimo de giro es el de «the outside of the outer front tyre»; Table 8.14 «Channel outer radius and width», p. 8-65"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da cuatro radios de un mismo giro: el de la cara exterior de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero (CTR), el mayor de la carrocería y el interior. Se lee el CTR, que la nota de la figura pone en el eje delantero: en el conjunto de las siete figuras es la lectura con que mejor salen los otros tres. δ = asen(L / CTR), con L = 6,50 m y CTR = 14,50 m: asen(6,50 / 14,50) = 26,633°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la cara exterior de la rueda delantera exterior pasa entonces de 15,75 m del centro, a la entrada, a 15,63 en régimen (15,6 impresos), la esquina delantera exterior, a 16,31 m (16,1), y el costado interior, a 11,72 m (11,1) (prueba crates/steerline_engine/tests/rdg.rs). El interior queda 0,62 m por fuera del impreso porque los radios de la figura son los del camión SU-12 de AASHTO, también en la biblioteca, de 7,62 m de batalla, y este tiene 6,50. De él es también el ángulo máximo que rotula, 31,8°, con el que el centro del eje de este camión pasaría a 12,3 m, y no a 14,5. Con sus propias cotas, el modelo da los anchos que la guía calcula para su vehículo grande: 2,817 m en una curva de 100 m de radio, y los cinco de la tabla de los canales de giro, redondeados al medio metro superior (en los de 13 y 15 m de radio solo se comparan las cotas: a giro máximo, su esquina pasa a 16,31 m)"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.45 «Minimum Turning Path for L-12 (truck) Design Vehicle», p. 5-202: la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

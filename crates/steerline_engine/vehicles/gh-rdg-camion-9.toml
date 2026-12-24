@@ -1,0 +1,55 @@
+# Camión L-9 9,10 m (RDG): el «Large Vehicle Type 1 (Medium bus, light/medium
+# truck)», de dos ejes, vehículo de diseño de Ghana, Ghana Road Design Guide
+# 2023 (RDG), Table 5.26, L-9.
+id = "gh-rdg-camion-9"
+name = "Camión L-9 9,10 m (RDG)"
+class = "Large Vehicle Type 1 (Medium bus, light/medium truck)"
+# asin(6.10 / 11.60) = 31.726°
+max_steer = 0.553728
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.400
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Large Vehicle Type 1 (Medium bus, light/medium truck)» (L-9), columna «Height»: 4,1" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.100
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 1.800
+tyre_width = 0.60
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Large Vehicle Type 1 (Medium bus, light/medium truck)» (L-9): largo 9,1, ancho 2,4, voladizos («Overhang») «Front» 1,2 y «Rear» 1,8 y batalla («Axial distance») 6,1 m; Figure 5.44 «Minimum Turning Path for L-9 Design Vehicle», p. 5-201: planta con las mismas medidas, pero con los voladizos rotulados al revés, 1,8 delante y 1,2 detrás"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 1,80 = 9,10 m. En los voladizos manda la tabla, y no los rótulos de la figura: su dibujo, con el largo total como escala, pone 1,21 m delante y 1,82 detrás, y el radio mayor que imprime, 13,2 m, sale con 1,20 m delante (13,26 m) y no con 1,80 (13,60 m)"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.44 «Minimum Turning Path for L-9 Design Vehicle», p. 5-201: planta del vehículo, con las ruedas dibujadas y acotadas a lo ancho; no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La planta acota la vía trasera, 1,8 m entre los centros de los dos pares de ruedas gemelas, y 0,3 m de cada uno al costado: el par se representa con un neumático de 2,40 − 1,80 = 0,60 m, que llega al costado, en el eje trasero. Las ruedas delanteras, que no acota, las dibuja con la cara exterior en el costado: supuesto del complemento, con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,40 − 0,30 = 2,100 m"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.44 «Minimum Turning Path for L-9 Design Vehicle», p. 5-201: «CTR = 11.6m», con la nota «CTR = Centreline turning radius at front axle»; «Minimum turning radius =12.8m», «13.2m Max.» y «8.6m min.»; «Max. steering angle is 31.8º»; Table 5.26 «Specifications of design vehicles», p. 5-198, columna «Minimum turning radius»: 12.7; Appendix H «Glossary», p. H-27: el radio mínimo de giro es el de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da cuatro radios de un mismo giro: el de la cara exterior de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero (CTR), el mayor de la carrocería y el interior. Se lee el CTR, que la nota de la figura pone en el eje delantero: en el conjunto de las siete figuras es la lectura con que mejor salen los otros tres. δ = asen(L / CTR), con L = 6,10 m y CTR = 11,60 m: asen(6,10 / 11,60) = 31,726°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la cara exterior de la rueda delantera exterior pasa entonces de 12,80 m del centro, a la entrada, a 12,64 en régimen (12,8 impresos), la esquina delantera exterior, a 13,26 m (13,2), y el costado interior, a 8,68 m (8,6) (prueba crates/steerline_engine/tests/rdg.rs). La tabla da 12,7 m de radio de giro, y la figura, 12,8: los dos caben en esa traza de la rueda. El ángulo máximo que rotula la figura, 31,8°, es el de este giro, a 0,1°"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.44 «Minimum Turning Path for L-9 Design Vehicle», p. 5-201: la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

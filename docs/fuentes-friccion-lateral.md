@@ -494,9 +494,26 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|
 | f | 0,19 | 0,18 | 0,17 | 0,16 | 0,15 | 0,14 | 0,13 | 0,11 |
 
+## RDG 2023 (Ghana)
+
+**Basada en** la *Ghana Road Design Guide 2023* (RDG 2023) del Ministry of Roads and Highways de Ghana: la Table 7.2 «Side friction factor used for design», p. 7-17, fila «Side friction factor (f)», por velocidad de proyecto, de 20 a 120 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «RDG 2023», la sigla de la guía y su año.
+- **Bajo 40 km/h** la tabla da un solo valor, 0,15, para «Less than 40». La curva «Ghana» de la Figure 7.12, en la misma página, es llana de 20 a 40 km/h, y la Table 7.1 (p. 7-16) usa ese valor a 20, 30 y 40 km/h: por eso la tabla de Steerline parte en 20 km/h.
+- **Es la misma que la japonesa,** «Kozorei», valor por valor. La guía se preparó con la cooperación de la JICA, la agencia japonesa, y nombra entre sus fuentes el reglamento japonés de trazado y su comentario (p. iii).
+- **Las otras f de la guía.** La Table 7.1 calcula los radios mínimos absolutos, con un 9 % de peralte, con 0,13, 0,12 y 0,12 a 80, 100 y 120 km/h, de 0,01 a 0,02 más que la Table 7.2; hasta 60 km/h las dos son iguales. Sus radios deseables, con un 5 %, usan de 0,09 a 0,06. El capítulo de seguridad vial (p. 5-72) da por aceptables de 0,33 a 50 km/h a 0,12 a 100, y la página de la Table 7.2 cita como límite los 0,09 de AASHTO a 120 km/h, donde la tabla da 0,10. Rige la 7.2, la que la guía recomienda para el diseño.
+- **Los radios de la guía.** Con la f de la Table 7.1, la fórmula de Steerline da sus radios mínimos absolutos a menos de 5 m (prueba `rdg_2023_is_its_table_7_2`, en `crates/steerline_engine/tests/side_friction.rs`). Con la de la 7.2 salen mayores desde 80 km/h: 240, 394 y 597 m, frente a los 230, 370 y 540 impresos.
+- **Los ramales de los enlaces.** Bajo 80 km/h, la guía admite en ellos radios menores (Table 9.11, p. 9-101), sin imprimir su fricción. La que sale de ellos con su peralte máximo, un 9 %, es de 0,24 a 25 km/h, de 0,26 a 30 y de 0,17 a 60; a 80 km/h es de 0,13, la de la Table 7.1. En uno de ellos, la casilla **Fricción lateral** acepta otro valor.
+- **Bajo 20 km/h** Steerline aplica la primera fila, 0,15, por su regla general. En una curva de 15 m sin peralte da 16,9 km/h, como la japonesa (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,10, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 20 | 30 | 40 | 50 | 60 | 80 | 100 | 120 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,15 | 0,15 | 0,15 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
-Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
+Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).
 
 ## Lo que falta
 

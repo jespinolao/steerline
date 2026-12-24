@@ -461,6 +461,11 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         | ("is-vhr-camion-remolque-25", 0)
         | ("is-vhr-camion-remolque-25", 2) => &[-0.675, 0.675],
         ("is-vhr-semirremolque-18", 1) => &[-1.35, 0.0, 1.35],
+        // Vehículos de Ghana (RDG 2023, Figures 5.45, 5.47 y 5.48): la guía no
+        // acota los ejes de cada par, que se leen a escala en sus plantas.
+        ("gh-rdg-camion-12", 0) => &[-0.565, 0.565],
+        ("gh-rdg-semirremolque-17", 1) => &[-0.65, 0.65],
+        ("gh-rdg-semirremolque-21", 0) | ("gh-rdg-semirremolque-21", 1) => &[-0.66, 0.66],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1731,7 +1736,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 341);
+        assert_eq!(vehicles.len(), 348);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

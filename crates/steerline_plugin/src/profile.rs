@@ -1323,6 +1323,7 @@ mod tests {
                 Standard::ZaRedBook2000,
                 "Fricción: según la tabla Red Book 2000",
             ),
+            (Standard::GhRdg2023, "Fricción: según la tabla RDG 2023"),
         ] {
             let settings = SpeedSettings {
                 standard,

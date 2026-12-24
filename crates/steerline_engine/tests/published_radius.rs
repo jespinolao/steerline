@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 312] = [
+const PUBLISHED: [(&str, f64, &str); 319] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1169,6 +1169,15 @@ const PUBLISHED: [(&str, f64, &str); 312] = [
     ("is-vhr-semirremolque-18", 12.48, "«12.48 m»"),
     ("is-vhr-camion-remolque-22", 12.5, "«12.50 m»"),
     ("is-vhr-camion-remolque-25", 12.49, "«12.49 m»"),
+    // Ghana's Road Design Guide 2023, Figures 5.42 to 5.48: the CTR, the
+    // «Centreline turning radius at front axle».
+    ("gh-rdg-automovil", 5.8, "«CTR = 5.8m»"),
+    ("gh-rdg-furgon", 6.4, "«CTR = 6.4m»"),
+    ("gh-rdg-camion-9", 11.6, "«CTR = 11.6m»"),
+    ("gh-rdg-camion-12", 14.5, "«CTR = 14.5m»"),
+    ("gh-rdg-bus-12", 11.5, "«CTR = 11.5m»"),
+    ("gh-rdg-semirremolque-17", 12.5, "«CTR = 12.50m»"),
+    ("gh-rdg-semirremolque-21", 12.5, "«CTR = 12.50m»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -2119,7 +2128,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 37] = [
+const AT_STEER_AXLE_CENTRE: [&str; 44] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -2170,6 +2179,15 @@ const AT_STEER_AXLE_CENTRE: [&str; 37] = [
     // Slovakia's tractor-semitrailer: the TP 73 6102 prints no radius, and its
     // Obrázok 48 a) draws the path of the centre of the front axle.
     "sk-ssc-semirremolque",
+    // Ghana's design vehicles: the CTR of the figures of its Road Design Guide
+    // 2023 is the «Centreline turning radius at front axle».
+    "gh-rdg-automovil",
+    "gh-rdg-furgon",
+    "gh-rdg-camion-9",
+    "gh-rdg-camion-12",
+    "gh-rdg-bus-12",
+    "gh-rdg-semirremolque-17",
+    "gh-rdg-semirremolque-21",
 ];
 
 /// A figure traced by the body alone, or checked in a test of its own, is

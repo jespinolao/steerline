@@ -170,6 +170,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::IdPdgj2021 => tr!("standard", "id-pdgj-2021"),
         Standard::IlHanchayot2020 => tr!("standard", "il-hanchayot-2020"),
         Standard::ZaRedBook2000 => tr!("standard", "za-red-book-2000"),
+        Standard::GhRdg2023 => tr!("standard", "gh-rdg-2023"),
     }
 }
 
@@ -204,6 +205,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::IdPdgj2021 => tr!("standard", "id-pdgj-2021-short"),
         Standard::IlHanchayot2020 => tr!("standard", "il-hanchayot-2020-short"),
         Standard::ZaRedBook2000 => tr!("standard", "za-red-book-2000-short"),
+        Standard::GhRdg2023 => tr!("standard", "gh-rdg-2023-short"),
     }
 }
 
@@ -368,7 +370,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 27]| {
+        let named = |options: [&str; 28]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -397,8 +399,9 @@ mod tests {
                 "PDGJ 2021",
                 "Hanchayot 2020",
                 "Red Book 2000",
+                "RDG 2023",
             ];
-            std::array::from_fn::<_, 27, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 28, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -430,6 +433,7 @@ mod tests {
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (Sudáfrica)",
+                "RDG 2023 (Ghana)",
             ])
         );
         assert_eq!(
@@ -462,6 +466,7 @@ mod tests {
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (South Africa)",
+                "RDG 2023 (Ghana)",
             ])
         );
         assert_eq!(
@@ -494,6 +499,7 @@ mod tests {
                 "PDGJ 2021 (Indonésie)",
                 "Hanchayot 2020 (Israël)",
                 "Red Book 2000 (Afrique du Sud)",
+                "RDG 2023 (Ghana)",
             ])
         );
         assert_eq!(
@@ -526,6 +532,7 @@ mod tests {
                 "PDGJ 2021 (Indonesien)",
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (Südafrika)",
+                "RDG 2023 (Ghana)",
             ])
         );
         assert_eq!(
@@ -558,6 +565,7 @@ mod tests {
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israele)",
                 "Red Book 2000 (Sudafrica)",
+                "RDG 2023 (Ghana)",
             ])
         );
         assert_eq!(
@@ -590,6 +598,7 @@ mod tests {
                 "PDGJ 2021 (印度尼西亚)",
                 "Hanchayot 2020 (以色列)",
                 "Red Book 2000 (南非)",
+                "RDG 2023 (加纳)",
             ])
         );
         assert_eq!(
@@ -622,6 +631,7 @@ mod tests {
                 "PDGJ 2021 (インドネシア)",
                 "Hanchayot 2020 (イスラエル)",
                 "Red Book 2000 (南アフリカ)",
+                "RDG 2023 (ガーナ)",
             ])
         );
         assert_eq!(
@@ -654,6 +664,7 @@ mod tests {
                 "PDGJ 2021 (인도네시아)",
                 "Hanchayot 2020 (이스라엘)",
                 "Red Book 2000 (남아프리카공화국)",
+                "RDG 2023 (가나)",
             ])
         );
         assert_eq!(
@@ -686,6 +697,7 @@ mod tests {
                 "PDGJ 2021 (Indonésia)",
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (África do Sul)",
+                "RDG 2023 (Gana)",
             ])
         );
         assert_eq!(
@@ -718,6 +730,7 @@ mod tests {
                 "PDGJ 2021 (Indonezja)",
                 "Hanchayot 2020 (Izrael)",
                 "Red Book 2000 (Republika Południowej Afryki)",
+                "RDG 2023 (Ghana)",
             ])
         );
         assert_eq!(
@@ -750,6 +763,7 @@ mod tests {
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (Etelä-Afrikka)",
+                "RDG 2023 (Ghana)",
             ])
         );
     }

@@ -1,0 +1,77 @@
+# Tracto con semirremolque T-17 16,50 m (RDG): el «Trailer Type 1 (Light
+# semi-trailer truck)», tracto de dos ejes y semirremolque de dos, vehículo de
+# diseño de Ghana, Ghana Road Design Guide 2023 (RDG), Table 5.26, T-17.
+id = "gh-rdg-semirremolque-17"
+name = "Tracto con semirremolque T-17 16,50 m (RDG)"
+class = "Trailer Type 1 (Light semi-trailer truck)"
+# asin(4.00 / 12.50) = 18.663°
+max_steer = 0.325729
+silueta = "semirremolque"
+
+[[units]]
+length = 6.030
+width = 2.500
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Trailer Type 1 (Light semi-trailer truck)» (T-17), columna «Height»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), como en la mayoría de los de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.300
+rear_overhang = 0.730
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.300
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.300
+track = 1.900
+tyre_width = 0.60
+
+[[units]]
+length = 12.130
+width = 2.500
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Trailer Type 1 (Light semi-trailer truck)» (T-17), columna «Height»: 4,1" }
+front_overhang = 0.930
+rear_overhang = 2.200
+corner_chamfer = 0.0
+towed_from_hitch = 9.000
+
+[units.rear_axle]
+position = 9.930
+track = 1.900
+tyre_width = 0.60
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, fila «Trailer Type 1 (Light semi-trailer truck)» (T-17): largo 16,5, ancho 2,5, voladizos («Overhang») 1,3 y 2,2 y batallas («Axial distance») «Front 4.0» y «Rear 9.0» m; Figure 5.47 «Minimum Turning Path for T-17 Design Vehicle», p. 5-204: planta con las mismas cotas, con el pivote dibujado sobre el eje trasero del tracto; apartado 7.2.5.1 «Calculation of amount of widening», A, «Trailer», p. 7-26: batalla 4, voladizo delantero 1,3, 9 m al eje del semirremolque y ancho 2,5 m, con «as: 0m»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,30 + 4,00 + 9,00 + 2,20 = 16,50 m. El pivote va sobre el eje trasero del tracto, donde lo dibuja la planta y donde lo pone la guía al calcular el sobreancho («Off-set» de 0 m). Los 9,00 m van de él al centro de los dos ejes del semirremolque, que se tratan con uno equivalente y se dibujan a 1,30 m uno de otro, leídos en la planta con el largo total como escala"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.47 «Minimum Turning Path for T-17 Design Vehicle», p. 5-204: la planta dibuja el bastidor del tracto y el frente del semirremolque, sin acotarlos"
+variant = "Standard"
+fields = ["length", "rear_overhang", "unit2.front_overhang", "unit2.length"]
+derived = "Se leen en la planta, con el largo total como escala: el bastidor del tracto termina 0,73 m detrás de su eje trasero, y el semirremolque empieza 0,93 m delante del pivote, los dos redondeados hacia arriba al centímetro. Tracto: 1,30 + 4,00 + 0,73 = 6,03 m; semirremolque: 0,93 + 9,00 + 2,20 = 12,13 m"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.47 «Minimum Turning Path for T-17 Design Vehicle», p. 5-204: planta del vehículo, con las ruedas dibujadas y acotadas a lo ancho; no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La planta acota la vía trasera, 1,9 m entre los centros de los dos pares de ruedas gemelas, y 0,3 m de cada uno al costado: el par se representa con un neumático de 2,50 − 1,90 = 0,60 m, que llega al costado, en los ejes traseros del tracto y del semirremolque. Las ruedas delanteras del tracto, que no acota, las dibuja con la cara exterior en el costado: supuesto del complemento, con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.47 «Minimum Turning Path for T-17 Design Vehicle», p. 5-204: «CTR = 12.50m», con la nota «CTR = Centreline turning radius at front axle»; «Minimum turning radius = 13.7m», «14.1m max.» y «5.9m min.»; «Max. steering angle is 20.3º»; Table 5.26 «Specifications of design vehicles», p. 5-198, columna «Minimum turning radius»: 13.7; Appendix H «Glossary», p. H-27: el radio mínimo de giro es el de «the outside of the outer front tyre»; Table 8.14 «Channel outer radius and width», p. 8-65"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La figura da cuatro radios de un mismo giro: el de la cara exterior de la rueda delantera exterior («Minimum turning radius»), el del centro del eje delantero (CTR), el mayor de la carrocería y el interior. Se lee el CTR, que la nota de la figura pone en el eje delantero: en el conjunto de las siete figuras es la lectura con que mejor salen los otros tres. δ = asen(L / CTR), con L = 4,00 m y CTR = 12,50 m: asen(4,00 / 12,50) = 18,663°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la cara exterior de la rueda delantera exterior pasa entonces de 13,75 m del centro, a la entrada, a 13,69 en régimen (13,7 impresos), la esquina delantera exterior, a 14,12 m (14,1), y el costado interior, a 6,87 m (5,9) (prueba crates/steerline_engine/tests/rdg.rs). El interior queda 0,97 m por fuera de los 5,9 m impresos. Esos 5,9 m son también los del WB-12 de AASHTO, en la biblioteca (5,88 m), como el ángulo máximo que rotula la figura, 20,3°; con ese ángulo y la batalla de este tracto, el centro del eje pasaría a 11,53 m, y no a 12,5. Los otros tres radios son los que rotula también la figura del T-21, los del WB-19 de AASHTO (13,66, 12,50 y 14,11 m). La curva que dibuja la figura tampoco sale de las cotas de la tabla: la da, a poco más de 0,1 m en todo el giro de 180°, un semirremolque que girara sobre su último eje, a 9,65 m del pivote, con el centro del eje delantero en un círculo de 12,2 m. Leída a escala, la rueda trasera interior de este modelo pasa por fuera de la dibujada de 0,31 a 0,54 m en los giros de 30° a 150°, y 0,70 m en el de 180°. Rigen los 9,00 m de la tabla, de la planta de la misma figura y del cálculo del sobreancho, que los miden hasta el centro de los dos ejes. Con ellos el modelo da los anchos que la guía calcula para su tráiler: 3,045 m en una curva de 100 m de radio, y los once de la tabla de los canales de giro, redondeados al medio metro superior, salvo el primero, en que da 0,11 m más (en los de 13 y 14 m de radio solo se comparan las cotas: a giro máximo, su esquina pasa a 14,12 m). La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)"
+locator = "Figure 5.47 «Minimum Turning Path for T-17 Design Vehicle», p. 5-204: la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

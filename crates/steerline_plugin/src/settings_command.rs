@@ -499,7 +499,8 @@ mod tests {
                 "MOPC 2019 (Paraguay)",
                 "PDGJ 2021 (Indonesia)",
                 "Hanchayot 2020 (Israel)",
-                "Red Book 2000 (Sudáfrica)"
+                "Red Book 2000 (Sudáfrica)",
+                "RDG 2023 (Ghana)"
             ]
         );
         assert_eq!(index, 0);

@@ -75,6 +75,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 인도네시아 | PDGJ | 16 | PDGJ 2021 |
 | 호주 | Austroads | 12 | Austroads 2026, MRWA 2026 (서오스트레일리아주) |
 | 뉴질랜드 | RTS 18 | 4 | — |
+| 가나 | RDG | 7 | RDG 2023 |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |
 | 남아프리카공화국 | Red Book 2000 | 5 | Red Book 2000 |
 
