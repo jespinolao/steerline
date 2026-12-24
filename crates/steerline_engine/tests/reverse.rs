@@ -4,10 +4,10 @@ mod common;
 
 use common::vehicle;
 use steerline_engine::free::Reverse;
-use steerline_engine::kinematics::{lead_steer_after, simulate, Frame};
+use steerline_engine::kinematics::{lead_steer_after, simulate, steer_after, Frame};
 use steerline_engine::path::{cusps, end_pose, length, Click, Path, Pose, Segment, Solved};
 use steerline_engine::reverse::{rear_radius, solve};
-use steerline_engine::sweep::{preview, sweep};
+use steerline_engine::sweep::{preview, sweep, unit_outline};
 use steerline_engine::RearSteering;
 use steerline_engine::Vehicle;
 
@@ -303,6 +303,49 @@ fn a_pushed_semitrailer_jackknifes() {
     let sw = preview(&truck, &frames, 5.0);
     assert!(!sw.folded.is_empty(), "sin tramo plegado");
     assert!(sw.folded.iter().all(|&(a, _)| a >= forward - 1e-9));
+}
+
+/// El frente llega en la huella hasta donde el bus se devolvió, también si la
+/// cúspide queda a un paso de donde empieza a avanzar en recta: al partir, o
+/// mientras la carrocería se endereza después de una curva.
+#[test]
+fn the_footprint_reaches_a_cusp_one_step_into_a_straight() {
+    let bus = vehicle("mercedes-benz-o500u");
+    let back = |at: Pose, steer: f64, length: f64, turn: f64, how: Reverse| {
+        let guide = bus.reverse_guide(at, steer);
+        let (sin, cos) = (guide.heading + turn).sin_cos();
+        let click = Click {
+            x: guide.x + length * cos,
+            y: guide.y + length * sin,
+        };
+        segments(solve(&bus, at, steer, click, how))
+    };
+    for (first, forward) in [(None, 0.05), (Some((8.0, 0.3)), 55.0)] {
+        let mut segs = first.map_or(Vec::new(), |(length, turn)| {
+            back(ORIGIN, 0.0, length, turn, Reverse::Follow { radius: None })
+        });
+        segs.push(Segment::Straight { length: forward });
+        let at = end_pose(ORIGIN, &segs);
+        let steer = steer_after(&bus, ORIGIN, 0.0, &segs);
+        segs.extend(back(at, steer, 5.0, 0.0, Reverse::Straight));
+        let path = Path {
+            start: ORIGIN,
+            segments: segs,
+        };
+        let frames = simulate(&bus, &path, STEP);
+        let (sin, cos) = at.heading.sin_cos();
+        let farthest = |points: &mut dyn Iterator<Item = (f64, f64)>| {
+            points
+                .map(|(x, y)| x * cos + y * sin)
+                .fold(f64::MIN, f64::max)
+        };
+        let outlines = frames
+            .iter()
+            .flat_map(|f| unit_outline(&bus.units[0], &f.units[0]));
+        let real = farthest(&mut { outlines });
+        let swept = farthest(&mut sweep(&bus, &frames, 5.0).body.into_iter().flatten());
+        assert!((real - swept).abs() < 1e-4, "{forward} m: {real} {swept}");
+    }
 }
 
 /// Avanza 15 m y retrocede 10 m: hay una postura justo en la cúspide, la

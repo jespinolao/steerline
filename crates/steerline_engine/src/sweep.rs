@@ -7,8 +7,9 @@
 //! cada rectángulo de `Unit::body`) y cada par de `Frame` seguidos, de la
 //! envolvente convexa de sus dos posturas (la región que barre la pieza en
 //! ese paso; con pasos de 5 cm, los arcos de las esquinas se apartan de ella
-//! menos de 1 mm). La unión la hace `i_overlay` y es exacta aunque la huella
-//! se superponga consigo misma.
+//! menos de 1 mm). Los pasos seguidos en que la unidad avanza en recta van
+//! juntos, en una sola envolvente (`straight_runs`). La unión la hace
+//! `i_overlay` y es exacta aunque la huella se superponga consigo misma.
 //!
 //! Las envolventes izquierda y derecha son más rápidas y sirven para la vista
 //! previa. Son aproximadas cuando la huella se superpone consigo misma (el
@@ -86,6 +87,9 @@ const T_EPS: f64 = 1e-9;
 /// Un punto cuyo desplazamiento lateral pasa de esta fracción del radio de
 /// curvatura de la línea de referencia, de su lado, cuenta como plegado.
 const FOLD_MARGIN: f64 = 0.05;
+/// Cuánto (m) se puede apartar de una recta el movimiento de una unidad para
+/// que lo que barre en ella se una de una sola vez (`straight_runs`).
+const STRAIGHT: f64 = 1e-5;
 /// Paso angular máximo (rad) con que se sigue un neumático que gira en su
 /// lugar (`Frame::pivot`): 2°.
 const TYRE_TURN_STEP: f64 = std::f64::consts::PI / 90.0;
@@ -537,18 +541,22 @@ fn kinks_when_stopped(vehicle: &Vehicle) -> bool {
 /// (el fuelle de un bus articulado): ninguna carrocería pasa sobre ese espacio
 /// al comienzo de un recorrido más corto que él, así que sin ello la huella
 /// lo dejaría fuera. Solo puede ensanchar la huella.
+///
+/// Los pasos seguidos en que las unidades avanzan en recta van en una sola
+/// envolvente (`straight_runs`). En una recta inclinada, las de cada paso tienen
+/// los lados casi en línea, y no exactos por el redondeo: unirlas una por una
+/// deja miles de vértices y tarda segundos por kilómetro.
 fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
     let local: Vec<Vec<(f64, f64)>> = vehicle.units.iter().map(outline_local).collect();
     let parts: Vec<Vec<Vec<(f64, f64)>>> = vehicle.units.iter().map(parts_local).collect();
-    let steps = frames.len().saturating_sub(1).max(1);
-    let pieces: usize = parts.iter().map(Vec::len).sum();
-    let mut hulls: Vec<Vec<[f64; 2]>> = Vec::with_capacity(steps * pieces);
+    let mut hulls: Vec<Vec<[f64; 2]>> = Vec::new();
     let mut points: Vec<(f64, f64)> = Vec::new();
     for (i, unit_parts) in parts.iter().enumerate() {
+        let runs = straight_runs(frames, &[(i, reach(&local[i]))]);
         for outline in unit_parts {
-            for k in 0..steps {
+            for &(from, to) in &runs {
                 points.clear();
-                for f in &frames[k..frames.len().min(k + 2)] {
+                for f in [&frames[from], &frames[to]] {
                     let pose = &f.units[i];
                     let (sin, cos) = pose.heading.sin_cos();
                     points.extend(outline.iter().map(|&(ahead, left)| {
@@ -583,9 +591,10 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
                     .map(|&q| (i + 1, q)),
             )
             .collect();
-        for k in 0..steps {
+        let units = [(i, reach(&local[i])), (i + 1, reach(&local[i + 1]))];
+        for (from, to) in straight_runs(frames, &units) {
             points.clear();
-            for f in &frames[k..frames.len().min(k + 2)] {
+            for f in [&frames[from], &frames[to]] {
                 points.extend(ends.iter().map(|&(unit, q)| place(&f.units[unit], q)));
             }
             hulls.push(convex_hull(&mut points));
@@ -593,10 +602,11 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
     }
     // Cada lanza telescópica, de su enganche al eje que guía: en una curva
     // asoma entre la unidad que tira y el remolque.
+    let units: Vec<(usize, f64)> = local.iter().map(|o| reach(o)).enumerate().collect();
     for pole in Pole::all(vehicle) {
-        for k in 0..steps {
+        for (from, to) in straight_runs(frames, &units) {
             points.clear();
-            for f in &frames[k..frames.len().min(k + 2)] {
+            for f in [&frames[from], &frames[to]] {
                 let ends = pole.ends(&f.units);
                 points.extend(
                     ends.into_iter()
@@ -637,6 +647,98 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
         .into_iter()
         .map(|ring| ring.into_iter().map(|[x, y]| (x, y)).collect())
         .collect()
+}
+
+/// La distancia (m) del eje trasero de una unidad al punto más lejano de su
+/// contorno `outline`.
+fn reach(outline: &[(f64, f64)]) -> f64 {
+    outline.iter().map(|p| p.0.hypot(p.1)).fold(0.0, f64::max)
+}
+
+/// Los `Frame` de `frames`, por tramos (el primero y el último de cada uno, que
+/// es también el primero del siguiente), en los que cada unidad de `units` (su
+/// índice y su alcance, `reach`) avanza en recta y en un mismo sentido: ningún
+/// punto de ella se aparta más de `STRAIGHT` de la recta entre sus posiciones al
+/// comienzo y al final. Lo que barre ahí es, con esa holgura, la envolvente
+/// convexa de esas dos posturas. Un paso en curva es un tramo; con un solo
+/// `Frame`, él mismo.
+fn straight_runs(frames: &[Frame], units: &[(usize, f64)]) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut from = 0;
+    while from + 1 < frames.len() {
+        let mut open = vec![None; units.len()];
+        let mut to = from + 1;
+        if advances(frames, from, to, units, &mut open) {
+            while to + 1 < frames.len() && advances(frames, from, to + 1, units, &mut open) {
+                to += 1;
+            }
+        }
+        out.push((from, to));
+        from = to;
+    }
+    if frames.len() == 1 {
+        out.push((0, 0));
+    }
+    out
+}
+
+/// Por dónde puede seguir avanzando en recta una unidad.
+#[derive(Clone, Copy)]
+struct Cone {
+    /// El rumbo de su primer paso, y cuánto (rad) hacia cada lado de él.
+    toward: f64,
+    low: f64,
+    high: f64,
+    /// A cuánto (m) del comienzo va.
+    far: f64,
+}
+
+/// Si el tramo de `straight_runs` que parte en `from` puede llegar hasta `to`,
+/// con las direcciones `open` que dejan los `Frame` de en medio (`None` antes del
+/// primero), que reduce.
+fn advances(
+    frames: &[Frame],
+    from: usize,
+    to: usize,
+    units: &[(usize, f64)],
+    open: &mut [Option<Cone>],
+) -> bool {
+    // Un punto se aparta lo que se aparta el eje, más lo que gira hasta ahí la
+    // unidad y lo que gira hasta el final: un tercio de `STRAIGHT` cada cosa.
+    let each = STRAIGHT / 3.0;
+    units.iter().zip(open).all(|(&(i, reach), open)| {
+        let (a, b) = (&frames[from].units[i], &frames[to].units[i]);
+        if wrap(b.heading - a.heading).abs() * reach > each {
+            return false;
+        }
+        let (x, y) = (b.axle.0 - a.axle.0, b.axle.1 - a.axle.1);
+        let far = x.hypot(y);
+        if far <= each {
+            // Sin moverse sigue; si ya se había alejado, volvió desde una
+            // cúspide, y su postura en ella no puede quedar fuera.
+            return open.is_none();
+        }
+        let (toward, slack) = (y.atan2(x), each / far);
+        let Some(cone) = open else {
+            *open = Some(Cone {
+                toward,
+                low: -slack,
+                high: slack,
+                far,
+            });
+            return true;
+        };
+        let off = wrap(toward - cone.toward);
+        // De vuelta por la misma recta (una cúspide) empieza otro tramo.
+        let goes_on = far >= cone.far && (cone.low..=cone.high).contains(&off);
+        *cone = Cone {
+            toward: cone.toward,
+            low: cone.low.max(off - slack),
+            high: cone.high.min(off + slack),
+            far,
+        };
+        goes_on
+    })
 }
 
 /// Anillos para `i_overlay`: exteriores antihorarios y huecos horarios.
@@ -1627,4 +1729,75 @@ fn over_articulation(vehicle: &Vehicle, frames: &[Frame]) -> Vec<(f64, f64)> {
     runs(frames, |k| {
         frames[k].articulation.iter().any(|a| a.abs() > max)
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Una unidad con su eje en `at(x)`, cada 5 cm de x, 5 m.
+    fn moving(at: fn(f64) -> (f64, f64, f64)) -> Vec<Frame> {
+        (0..=100)
+            .map(|k| {
+                let s = f64::from(k) * 0.05;
+                let (x, y, heading) = at(s);
+                Frame {
+                    s,
+                    units: vec![UnitPose {
+                        axle: (x, y),
+                        heading,
+                    }],
+                    steer: 0.0,
+                    articulation: Vec::new(),
+                    reverse: false,
+                    halves: Vec::new(),
+                    pivot: None,
+                }
+            })
+            .collect()
+    }
+
+    /// Los pasos se unen solo si la unidad avanza sin girar ni desviarse, y en un
+    /// mismo sentido: cada cosa por sí sola los separa.
+    #[test]
+    fn straight_runs_need_a_straight_path_and_a_steady_heading() {
+        let runs = |frames: &[Frame]| straight_runs(frames, &[(0, 10.0)]);
+        let straight = moving(|s| (0.8 * s, 0.6 * s, 0.3));
+        assert_eq!(runs(&straight), [(0, 100)]);
+        assert_eq!(runs(&straight[..1]), [(0, 0)]);
+        assert_eq!(runs(&straight[..2]), [(0, 1)]);
+        let drifting = moving(|s| (s, s * s / 20.0, 0.3));
+        assert_eq!(runs(&drifting).len(), 100);
+        let turning = moving(|s| (s, 0.0, s / 10.0));
+        assert_eq!(runs(&turning).len(), 100);
+        let spinning = moving(|s| (0.0, 0.0, s / 10.0));
+        assert_eq!(runs(&spinning).len(), 100);
+        let back = moving(|s| (2.5 - (s - 2.5).abs(), 0.0, 0.0));
+        assert_eq!(runs(&back), [(0, 50), (50, 100)]);
+        // También si el tramo empieza a un paso de donde vuelve.
+        assert_eq!(runs(&back[49..=51]), [(0, 1), (1, 2)]);
+        let corner = moving(|s| {
+            if s < 2.0 {
+                (s, 0.0, 0.0)
+            } else {
+                (2.0, s - 2.0, 0.0)
+            }
+        });
+        assert_eq!(runs(&corner), [(0, 40), (40, 100)]);
+    }
+
+    /// Una curva muy abierta se une por tramos en que ningún punto se aparta más
+    /// de `STRAIGHT` de la recta entre sus extremos.
+    #[test]
+    fn a_very_wide_curve_is_joined_within_the_tolerance() {
+        const RADIUS: f64 = 1e6;
+        let wide = moving(|s| (s, s * s / (2.0 * RADIUS), s / RADIUS));
+        let runs = straight_runs(&wide, &[(0, 10.0)]);
+        assert!((2..100).contains(&runs.len()), "{}", runs.len());
+        for (from, to) in runs {
+            let turned = wide[to].units[0].heading - wide[from].units[0].heading;
+            let long = wide[to].s - wide[from].s;
+            assert!(10.0 * turned + long * long / (8.0 * RADIUS) <= STRAIGHT);
+        }
+    }
 }

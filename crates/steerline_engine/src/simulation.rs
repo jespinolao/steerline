@@ -47,6 +47,9 @@ const LIMIT_TOLERANCE: f64 = 1e-6;
 const DEVIATION_STEP: f64 = 0.05;
 /// Lados de la polilínea dibujada por grupo, para descartar grupos lejanos.
 const CHUNK: usize = 32;
+/// Grupos por zona, para descartar también de una vez las zonas lejanas: en un
+/// recorrido de kilómetros, casi todas.
+const ZONE: usize = 64;
 
 /// Motivo con que se rechaza una velocidad a la que no se puede girar.
 pub const NO_CURVE: &str = "no curve can be driven at this speed (e + f <= 0)";
@@ -441,6 +444,7 @@ fn deviation(drawn: &Path, stretches: &[Path]) -> f64 {
         vec![(line[0], line[0])]
     };
     let chunks: Vec<(Bounds, &[Side])> = sides.chunks(CHUNK).map(|c| (Bounds::of(c), c)).collect();
+    let zones: Vec<Bounds> = sides.chunks(CHUNK * ZONE).map(Bounds::of).collect();
     let mut worst: f64 = 0.0;
     let mut hint = 0; // grupo más cercano al punto anterior
     for p in stretches.iter().flat_map(|s| sample(s, DEVIATION_STEP)) {
@@ -451,11 +455,16 @@ fn deviation(drawn: &Path, stretches: &[Path]) -> f64 {
                 .fold(f64::INFINITY, f64::min)
         };
         let mut best = nearest(chunks[hint].1);
-        for (k, (bounds, c)) in chunks.iter().enumerate() {
-            if k != hint && bounds.distance(p) < best {
-                let d = nearest(c);
-                if d < best {
-                    (best, hint) = (d, k);
+        for (z, zone) in zones.iter().enumerate() {
+            if zone.distance(p) >= best {
+                continue;
+            }
+            for (k, (bounds, c)) in chunks.iter().enumerate().skip(z * ZONE).take(ZONE) {
+                if k != hint && bounds.distance(p) < best {
+                    let d = nearest(c);
+                    if d < best {
+                        (best, hint) = (d, k);
+                    }
                 }
             }
         }

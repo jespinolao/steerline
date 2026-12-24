@@ -174,6 +174,94 @@ fn straight_sweep_is_the_body_width() {
     );
 }
 
+/// A long straight in any direction, far from the origin as in a survey
+/// drawing, sweeps a plain rectangle. Joining it step by step left thousands of
+/// nearly collinear vertices and took seconds per kilometre.
+#[test]
+fn an_oblique_straight_sweeps_a_rectangle() {
+    for v in [bus(), articulated(50.0)] {
+        for heading in [0.0, 0.61, 2.2, -1.1] {
+            let path = Path {
+                start: Pose {
+                    x: 345_678.123,
+                    y: 6_298_765.432,
+                    heading,
+                },
+                segments: vec![Segment::Straight { length: 1000.0 }],
+            };
+            let frames = simulate(&v, &path, 0.05);
+            let body = sweep(&v, &frames, 1.0).body;
+            assert_eq!(body.len(), 1, "{heading}");
+            let ring = &body[0];
+            assert!(ring.len() <= 24, "{heading}: {} vertices", ring.len());
+            let (x, y) = ring[0];
+            let area: f64 = (0..ring.len())
+                .map(|i| (ring[i], ring[(i + 1) % ring.len()]))
+                .map(|(p, q)| (p.0 - x) * (q.1 - y) - (q.0 - x) * (p.1 - y))
+                .sum::<f64>()
+                / 2.0;
+            // From the tail of the last unit to the front of the first.
+            let (front, last) = (&frames[0].units[0], v.units.len() - 1);
+            let rear = &frames[0].units[last];
+            let unit = &v.units[last];
+            let vehicle = dist(front.axle, rear.axle) + v.units[0].rear_axle.position
+                - unit.rear_axle.position
+                + unit.length;
+            let swept = v.units[0].width * (1000.0 + vehicle);
+            // Less its chamfers.
+            assert!((area - swept).abs() < 0.2, "{heading}: {area} {swept}");
+        }
+    }
+}
+
+/// How far (m) `p` is from the plain rectangle of `unit` at `pose`; 0 inside.
+fn off_the_outline(unit: &Unit, pose: &UnitPose, p: (f64, f64)) -> f64 {
+    let (s, c) = pose.heading.sin_cos();
+    let (dx, dy) = (p.0 - pose.axle.0, p.1 - pose.axle.1);
+    let (ahead, left) = (dx * c + dy * s, -dx * s + dy * c);
+    let front = unit.rear_axle.position;
+    let along = (ahead - front).max(front - unit.length - ahead).max(0.0);
+    along.hypot((left.abs() - unit.width / 2.0).max(0.0))
+}
+
+/// Straights swept at once do not widen the sweep: every point of its edge is
+/// on the vehicle at some moment, to `SLIVER`, also in a curve almost straight.
+#[test]
+fn straights_between_curves_do_not_widen_the_sweep() {
+    let v = bus();
+    let arc = |radius: f64, degrees: f64| Segment::Arc {
+        radius,
+        sweep: degrees.to_radians(),
+    };
+    let segments = vec![
+        Segment::Straight { length: 40.0 },
+        arc(12.0, 90.0),
+        Segment::Straight { length: 60.0 },
+        arc(400.0, -5.0),
+        Segment::Straight { length: 30.0 },
+        arc(15.0, -60.0),
+        Segment::Straight { length: 50.0 },
+    ];
+    let (frames, sw) = run(&v, segments, 1.0);
+    let mut worst: f64 = 0.0;
+    for ring in &sw.body {
+        for i in 0..ring.len() {
+            let (a, b) = (ring[i], ring[(i + 1) % ring.len()]);
+            let n = (dist(a, b) / 2.0).ceil().max(1.0) as usize;
+            for k in 0..n {
+                let t = k as f64 / n as f64;
+                let p = (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t);
+                let off = frames
+                    .iter()
+                    .map(|f| off_the_outline(&v.units[0], &f.units[0], p))
+                    .fold(f64::MAX, f64::min);
+                worst = worst.max(off);
+            }
+        }
+    }
+    assert!(worst < SLIVER, "{worst}");
+}
+
 /// Giro a la izquierda: el lado de afuera de la curva es la derecha de la
 /// marcha, `body_right`.
 #[test]
