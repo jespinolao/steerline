@@ -1,0 +1,56 @@
+# Bus urbano BUS 12,00 m (Hanchayot): el «אוטובוס (BUS)», bus urbano de dos
+# ejes, vehículo de diseño de las calles de Israel, Hanchayot le-tichnun
+# rechovot be-arim: tnuat rechev menoi (2.ª edición, octubre de 2020), tabla
+# 2.1 y gráfico 2.5.
+id = "il-hanchayot-bus"
+name = "Bus urbano BUS 12,00 m (Hanchayot)"
+class = "אוטובוס (BUS)"
+# atan(6.00 / (sqrt(12.50² - 8.70²) - 1.275)) = 37.925°
+max_steer = 0.661908
+silueta = "bus"
+
+[[units]]
+length = 12.000
+width = 2.550
+height = { metres = 3.35, basis = "reference", document = "Merkavim (Israel) · ficha en línea del Electric Pioneer, en inglés (consultada el 24-12-2026)", locator = "«Specifications»: «Overall Height» 3.35 m, con «Overall Length» 12 m, «Overall Width» 2.55 m y «Distance Between Axels» 5.88 m", derived = "La norma no da el alto de sus vehículos, solo el máximo legal de los camiones y los buses, 4,00 m, en una nota de su tabla. Se toma el del bus urbano de 12 m más alto de los usados en Israel, entre las fichas que se pudieron leer: el eléctrico de Merkavim, carrocero israelí, con las baterías sobre el techo, de 3,350 m. Quedan por debajo el diésel de entrada baja del mismo carrocero, de 3,16 m, y el eléctrico de 12 m de BYD, de 3,300 m. El alzado del gráfico, que no guarda la escala de sus cotas, daría unos 3,0 m con el largo como escala" }
+front_overhang = 2.700
+rear_overhang = 3.300
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.700
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.700
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "הנחיות לתכנון רחובות בערים – תנועת רכב מנועי (משרד הבינוי והשיכון; משרד התחבורה והבטיחות בדרכים): tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «אוטובוס (BUS)»: «אורך כללי» 12,00, «רוחב כללי» 2,55, «רוחק סרנים מרבי» 6,00, «אורך שלוחה קדמית» 2,70 y «אורך שלוחה אחורית» 3,30 m; gráfico 2.5 «עיקבה לאוטובוס עירוני (BUS)», p. 40, con las mismas cotas; nota 4 de la tabla: los buses de hasta 13,5 m con dos ejes y 15,0 m con tres no se destinan al servicio urbano"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,70 + 6,00 + 3,30 = 12,00 m"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.5, p. 40: «רוחב 2.55 מ'»; la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «אוטובוס (BUS)»: «רדיוס סיבוב חיצוני מרבי», 12,50, y «רדיוס סיבוב פנימי מזערי», 5,30; notas 1 y 5: 12,50 m es el máximo del reglamento de tránsito, que con él pide un radio interior de 5,30 m o más; gráfico 2.5 «עיקבה לאוטובוס עירוני (BUS)», p. 40: «R=12.50», el radio de la envolvente exterior, que trazan las esquinas delanteras de las plantas dibujadas; «5.60», el ancho barrido, y «1.55», de la traza de la rueda delantera exterior a esa envolvente"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio exterior lo recorre la esquina delantera exterior de la carrocería: la flecha de su cota llega en el gráfico a la envolvente que trazan las esquinas, por fuera de la traza de la rueda. Con la esquina, viva, sobre él, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,00 m, a = 2,70 m, w = 2,55 m y R = 12,50 m: atan(6,00 / (√(12,50² − 8,70²) − 1,275)) = 37,925°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 180° el costado interior pasa a 6,48 m, por fuera de los 5,30 m que la tabla da como mínimo legal, y el bus barre hasta 6,01 m, más que los 5,60 m del gráfico (lado seguro). El gráfico se trazó con un giro más abierto que el que rotula: la línea que sigue en él el centro del eje delantero, leída con el largo del bus como escala, tiene 10,45 m de radio, y con ella la esquina llega a 13,12 m; sobre esa línea, y en la misma cota, el modelo barre 5,63 m (prueba crates/steerline_engine/tests/hanchayot.rs). Rige el radio impreso, el de la tabla y el que rotula el propio gráfico, aunque la línea daría un ángulo menor, 35,0°, y un giro de 180° que ocupa 1,30 m más de lado a lado: ese radio es también el máximo del reglamento, y con la línea la esquina lo pasaría"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.5, p. 40: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 222] = [
+const BUILTIN_FILES: [(&str, &str); 231] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1046,6 +1046,42 @@ const BUILTIN_FILES: [(&str, &str); 222] = [
     (
         "lv-lvc-camion-remolque.toml",
         include_str!("../vehicles/lv-lvc-camion-remolque.toml"),
+    ),
+    (
+        "il-hanchayot-automovil.toml",
+        include_str!("../vehicles/il-hanchayot-automovil.toml"),
+    ),
+    (
+        "il-hanchayot-vehiculo-servicio.toml",
+        include_str!("../vehicles/il-hanchayot-vehiculo-servicio.toml"),
+    ),
+    (
+        "il-hanchayot-camion.toml",
+        include_str!("../vehicles/il-hanchayot-camion.toml"),
+    ),
+    (
+        "il-hanchayot-bus.toml",
+        include_str!("../vehicles/il-hanchayot-bus.toml"),
+    ),
+    (
+        "il-hanchayot-bus-articulado.toml",
+        include_str!("../vehicles/il-hanchayot-bus-articulado.toml"),
+    ),
+    (
+        "il-hanchayot-bus-articulado-largo.toml",
+        include_str!("../vehicles/il-hanchayot-bus-articulado-largo.toml"),
+    ),
+    (
+        "il-hanchayot-semirremolque-wb12.toml",
+        include_str!("../vehicles/il-hanchayot-semirremolque-wb12.toml"),
+    ),
+    (
+        "il-hanchayot-semirremolque-wb15.toml",
+        include_str!("../vehicles/il-hanchayot-semirremolque-wb15.toml"),
+    ),
+    (
+        "il-hanchayot-camion-remolque.toml",
+        include_str!("../vehicles/il-hanchayot-camion-remolque.toml"),
     ),
 ];
 

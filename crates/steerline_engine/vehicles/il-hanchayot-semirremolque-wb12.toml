@@ -1,0 +1,71 @@
+# Tracto con semirremolque WB-12 14,10 m (Hanchayot): el «רכב משא מורכב
+# (WB-12)», tracto de dos ejes y semirremolque de uno, vehículo de diseño de
+# las calles de Israel, Hanchayot le-tichnun rechovot be-arim: tnuat rechev
+# menoi (2.ª edición, octubre de 2020), tabla 2.1 y gráfico 2.8.
+id = "il-hanchayot-semirremolque-wb12"
+name = "Tracto con semirremolque WB-12 14,10 m (Hanchayot)"
+class = "רכב משא מורכב (WB-12)"
+# atan(3.80 / (sqrt(12.50² - 4.70²) - 1.275)) = 20.237°
+max_steer = 0.353196
+silueta = "semirremolque"
+
+[[units]]
+length = 5.380
+width = 2.550
+height = { metres = 4.3, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-hesderei tnua be-kirvat michsholei gova, directrices para los obstáculos de gálibo (2.ª edición, abril de 2026)", locator = "הנחיות להסדרי תנועה בקרבת מכשולי גובה: apartado 3.1, letra ב, p. 18: 1,55 m de la calzada a la plataforma de carga y 2,45 m de carga, «גובה כולל של כ-4 מ'», y de 4,20 a 4,30 m con un contenedor «high cube»; apartado 2.2, pp. 9 y 10: el máximo legal del vehículo (תקנה 313) y de su carga (תקנה 85), 4,00 m, y 4,80 m con un contenedor marítimo", derived = "La norma no da el alto de sus vehículos, solo el máximo legal de los camiones y los buses, 4,00 m, en una nota de su tabla. No se halló una ficha legible de un carrocero que venda semirremolques en Israel. Un tracto con semirremolque lleva contenedores: se toma el alto que esta guía del Ministerio de Transporte da con uno alto («high cube»), el mayor de su rango, 4,300 m. El reglamento lo admite: hasta 4,80 m con un contenedor marítimo, sobre un vehículo de más de 15 toneladas de peso total. Con otra carga, la guía da 4,00 m. Los alzados de los gráficos no guardan la escala de sus cotas. Se aplica también al tracto el alto del conjunto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.900
+rear_overhang = 0.680
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.900
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.700
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 10.300
+width = 2.550
+height = { metres = 4.3, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-hesderei tnua be-kirvat michsholei gova, directrices para los obstáculos de gálibo (2.ª edición, abril de 2026)", locator = "הנחיות להסדרי תנועה בקרבת מכשולי גובה: apartado 3.1, letra ב, p. 18: 1,55 m de la calzada a la plataforma de carga y 2,45 m de carga, «גובה כולל של כ-4 מ'», y de 4,20 a 4,30 m con un contenedor «high cube»; apartado 2.2, pp. 9 y 10: el máximo legal del vehículo (תקנה 313) y de su carga (תקנה 85), 4,00 m, y 4,80 m con un contenedor marítimo", derived = "La norma no da el alto de sus vehículos, solo el máximo legal de los camiones y los buses, 4,00 m, en una nota de su tabla. No se halló una ficha legible de un carrocero que venda semirremolques en Israel. Un tracto con semirremolque lleva contenedores: se toma el alto que esta guía del Ministerio de Transporte da con uno alto («high cube»), el mayor de su rango, 4,300 m. El reglamento lo admite: hasta 4,80 m con un contenedor marítimo, sobre un vehículo de más de 15 toneladas de peso total. Con otra carga, la guía da 4,00 m. Los alzados de los gráficos no guardan la escala de sus cotas" }
+front_overhang = 0.900
+rear_overhang = 1.000
+corner_chamfer = 0.0
+towed_from_hitch = 8.400
+
+[units.rear_axle]
+position = 9.300
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "הנחיות לתכנון רחובות בערים – תנועת רכב מנועי (משרד הבינוי והשיכון; משרד התחבורה והבטיחות בדרכים): tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «רכב משא מורכב (WB-12)»: «אורך כללי» 14,10, «רוחב כללי» 2,55, «רוחק סרנים מרבי» 8,40, «אורך שלוחה קדמית» 0,90 y «אורך שלוחה אחורית» 1,00 m; gráfico 2.8 «עיקבה לרכב משא מורכב (WB-12)», p. 43, que acota el tracto, 0,90 y 3,80 m; el pivote, a 0,00 m de su eje trasero, y el semirremolque, 0,90, 8,40 y 1,00 m, 10,30 en total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla da como batalla la del semirremolque, del pivote a su eje. Las cotas cierran el largo total: 0,90 + 3,80 + 8,40 + 1,00 = 14,10 m, con el pivote sobre el eje trasero del tracto, y el del semirremolque: 0,90 + 8,40 + 1,00 = 10,30 m. La planta del gráfico no guarda las del semirremolque: leída con el largo total como escala, pone el pivote 0,40 m delante de ese eje, el eje del semirremolque a 8,49 m del pivote y la cola 1,30 m detrás de él. Rigen las cotas impresas, las mismas en la tabla y en el alzado; con las de la planta, el conjunto barrería unos 7 cm más. La cola del tracto, que la norma no acota, se lee en el alzado, con el largo total como escala: 0,68 m detrás de su eje trasero"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.8, p. 43: «רוחב 2.55 מ'»; la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «רכב משא מורכב (WB-12)»: «רדיוס סיבוב חיצוני מרבי», 12,50, y «רדיוס סיבוב פנימי מזערי», 5,30; notas 1 y 5: 12,50 m es el máximo del reglamento de tránsito, que con él pide un radio interior de 5,30 m o más; gráfico 2.8 «עיקבה לרכב משא מורכב (WB-12)», p. 43: «R=12.50», el radio de la envolvente exterior, que trazan las esquinas delanteras de las plantas dibujadas; «7.10», el ancho barrido, y «0.30», de la traza de la rueda delantera exterior a esa envolvente"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio exterior lo recorre la esquina delantera exterior de la carrocería: la flecha de su cota llega en el gráfico a la envolvente que trazan las esquinas, por fuera de la traza de la rueda. Con la esquina, viva, sobre él, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,80 m, a = 0,90 m, w = 2,55 m y R = 12,50 m: atan(3,80 / (√(12,50² − 4,70²) − 1,275)) = 20,237°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 180° el costado interior pasa a 5,31 m, y en un círculo completo, a 4,70 m, por dentro de los 5,30 m que la tabla da como mínimo legal, y el conjunto barre hasta 7,19 m, más que los 7,10 m del gráfico (lado seguro). El gráfico se trazó con un giro algo más cerrado: la línea que sigue en él el centro del eje delantero, leída con el largo del conjunto como escala, tiene 10,59 m de radio, y con ella la esquina llega a 12,11 m; sobre esa línea, y en la misma cota, el modelo barre 7,03 m, 7 cm menos que los impresos, porque la planta dibuja otro semirremolque (prueba crates/steerline_engine/tests/hanchayot.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.8, p. 43: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

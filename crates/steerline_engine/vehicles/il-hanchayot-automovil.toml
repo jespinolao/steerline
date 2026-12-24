@@ -1,0 +1,56 @@
+# Automóvil P 5,00 m (Hanchayot): el «פרטי ומסחרי קל (P)», automóvil o
+# vehículo comercial ligero, vehículo de diseño de las calles de Israel,
+# Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi (2.ª edición,
+# octubre de 2020), tabla 2.1 y gráfico 2.2.
+id = "il-hanchayot-automovil"
+name = "Automóvil P 5,00 m (Hanchayot)"
+class = "פרטי ומסחרי קל (P)"
+# atan(2.80 / (sqrt(6.85² - 3.80²) - 1.000)) = 30.788°
+max_steer = 0.537346
+silueta = "auto"
+
+[[units]]
+length = 5.000
+width = 2.000
+height = { metres = 2.0, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-tichnun chanaya, perek D: tichnun chanyonim, directrices para proyectar estacionamientos (febrero de 2000)", locator = "הנחיות לתכנון חניה, פרק ד': תכנון חניונים (משרד התחבורה): tabla 1 «מידות רכב התכנון», p. 5, fila «גובה כולל (h)»: 2,00 en la columna del vehículo de las plazas, «רכב לתכנון תאי החניה»; la de las rampas, «רכב לתכנון רמפות», da las mismas cinco medidas del «פרטי ומסחרי קל (P)»: largo 5,00, ancho 2,00, voladizos 1,00 y 1,20 y batalla 2,80 m, sin alto", derived = "La norma no da el alto de este vehículo, que cubre el automóvil y el comercial ligero de hasta 4 toneladas (p. 46 de la norma), y su alzado dibuja un sedán, de unos 1,5 m con el largo como escala. Se toma el que la guía de estacionamientos del Ministerio de Transporte da a su automóvil de diseño, 2,000 m. Queda por encima del furgón corto más alto de los leídos de ese tamaño, el Volkswagen Transporter de techo normal, de 1,990 m" }
+front_overhang = 1.000
+rear_overhang = 1.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.000
+track = 1.700
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.800
+track = 1.700
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "הנחיות לתכנון רחובות בערים – תנועת רכב מנועי (משרד הבינוי והשיכון; משרד התחבורה והבטיחות בדרכים): tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «פרטי ומסחרי קל (P)»: «אורך כללי» 5,00, «רוחב כללי» 2,00, «רוחק סרנים מרבי» 2,80, «אורך שלוחה קדמית» 1,00 y «אורך שלוחה אחורית» 1,20 m; gráfico 2.2 «עיקבה לרכב פרטי ומסחרי קל (P)», p. 37, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,00 + 2,80 + 1,20 = 5,00 m"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.2, p. 37: «רוחב 2.00 מ'»; la planta dibuja las ruedas algo metidas respecto del costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,00 − 0,30 = 1,700 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «פרטי ומסחרי קל (P)»: «רדיוס סיבוב חיצוני מרבי», 6,85, y «רדיוס סיבוב פנימי מזערי», 3,65; gráfico 2.2 «עיקבה לרכב פרטי ומסחרי קל (P)», p. 37: «R=6.85», el radio de la envolvente exterior, que trazan las esquinas delanteras de las plantas dibujadas; «3.20», el ancho barrido, y «0.55», de la traza de la rueda delantera exterior a esa envolvente"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio exterior lo recorre la esquina delantera exterior de la carrocería: la flecha de su cota llega en el gráfico a la envolvente que trazan las esquinas, por fuera de la traza de la rueda. Con la esquina, viva, sobre él, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 2,80 m, a = 1,00 m, w = 2,00 m y R = 6,85 m: atan(2,80 / (√(6,85² − 3,80²) − 1,000)) = 30,788°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 180° el costado interior pasa a 3,71 m y el automóvil barre hasta 3,14 m, frente a los 3,65 y 3,20 m impresos, redondeados a 5 cm (prueba crates/steerline_engine/tests/hanchayot.rs)"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.2, p. 37: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

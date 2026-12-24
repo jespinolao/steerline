@@ -1,0 +1,167 @@
+# Bus urbano BUS 12,00 m (Hanchayot): ficha de forma del modelo 3D. Vehículo
+# de diseño de Israel (Hanchayot, 2020): un bus urbano eléctrico de entrada
+# baja, con la forma del bus de línea de dos ejes de los Países Bajos de la
+# biblioteca, a las medidas de su archivo y en el verde de la red pública.
+# Lleva dos puertas dobles a la derecha, una delante de la primera rueda y
+# otra entre los ejes, y las baterías y el aire acondicionado, en su carcasa
+# del techo. x en fracciones del largo desde el frente, z en fracciones de
+# la altura total, con los equipos del techo, y u en fracciones del
+# semiancho.
+base = "nl-crow-bus-2-ejes"
+vehicles = ["il-hanchayot-bus"]
+style = "bus urbano de entrada baja"
+doors = 2
+
+[colors]
+paint = [140, 192, 142]
+paint_note = "color de catálogo: verde de los buses de la red pública de Israel (vehículo de diseño, sin catálogo), en un tono suave; faldón en verde muy claro, sin logos"
+livery = [224, 238, 222]
+trim = [66, 70, 76]
+glass = [158, 178, 196]
+taillamp = [228, 150, 144]
+
+# El costado, sin quiebre junto a los pasos de rueda: el hombro, bajo la cintura, y esta, sobre sus labios.
+[profile]
+shoulder = [[0.0, 0.274], [0.02, 0.28], [1.0, 0.28]]
+belt = [[0.0, 0.708333], [0.008519, 0.362], [0.993156, 0.362], [1.0, 0.561111]]
+
+# Faldón verde muy claro alrededor del bus; lo demás, verde.
+[[regions]]
+name = "faldón claro"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.25], [-0.1, 0.25]]
+
+# Banda continua de ventanas grandes, con su marco y sus pilares oscuros; un
+# pilar va a cada lado de cada puerta.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.035
+mullion = 0.07
+mullions = [0.134583, 0.272083, 0.409583, 0.527917, 0.637188, 0.746458, 0.855729]
+side = [[0.019583, 0.327778], [0.965, 0.327778], [0.965, 0.797222], [0.019583, 0.797222]]
+
+# Rejilla de los equipos de tracción, a la izquierda, tras el último eje.
+[[regions]]
+name = "rejilla del motor"
+color = "trim"
+sides = "left"
+sharp = true
+side = [[0.816666, 0.115], [0.908334, 0.115], [0.908334, 0.215], [0.816666, 0.215]]
+
+# Puertas a la derecha: dos hojas vidriadas casi hasta el piso, con marco
+# oscuro y el cierre entre las hojas.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.074167]
+side = [[0.016666, -0.1], [0.131667, -0.1], [0.131667, 0.708333], [0.016666, 0.708333]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+mullion = 0.05
+mullions = [0.074167]
+side = [[0.019583, 0.116667], [0.12875, 0.116667], [0.12875, 0.691667], [0.019583, 0.691667]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.46875]
+side = [[0.4125, -0.1], [0.525, -0.1], [0.525, 0.708333], [0.4125, 0.708333]]
+
+[[regions]]
+name = "vidrios de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+mullion = 0.05
+mullions = [0.46875]
+side = [[0.415416, 0.116667], [0.522084, 0.116667], [0.522084, 0.691667], [0.415416, 0.691667]]
+
+# Frente: la máscara oscura del parabrisas y del letrero deja verdes los
+# pilares y el borde del techo; dentro van el parabrisas panorámico y el
+# letrero de destino, y en las esquinas del parachoques, los faros. Los
+# cortes ponen una columna de la tapa en el borde de cada pieza: quedan a
+# plomo.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+cap = true
+sharp = true
+splits = [0.8, -0.8]
+front = [[-0.1, 0.3], [0.8001, 0.3], [0.8001, 0.825], [-0.1, 0.825]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+splits = [0.77, -0.77]
+front = [[-0.1, 0.319444], [0.77005, 0.319444], [0.77005, 0.708333], [-0.1, 0.708333]]
+
+[[regions]]
+name = "letrero de destino"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.727778], [0.70405, 0.727778], [0.70405, 0.805556], [-0.1, 0.805556]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+sharp = true
+frame = 0.02
+mullion = 0.012
+splits = [0.704, -0.704, 0.5131, -0.5131]
+front = [[0.5272, 0.141667], [1.05, 0.141667], [1.05, 0.194444], [0.5272, 0.194444]]
+side = [[-0.1, 0.141667], [0.008333, 0.141667], [0.008333, 0.194444], [-0.1, 0.194444]]
+
+# Cola: luneta, tapa del motor con su rejilla y pilotos que doblan la
+# esquina.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+frame = 0.03
+rear = [[-0.1, 0.561111], [0.68003, 0.561111], [0.68003, 0.788889], [-0.1, 0.788889]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+rear = [[-0.1, 0.263889], [0.68025, 0.263889], [0.68025, 0.533333], [-0.1, 0.533333]]
+
+[[regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 3
+rear = [[-0.1, 0.366667], [0.34025, 0.366667], [0.34025, 0.433333], [-0.1, 0.433333]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+frame = 0.02
+splits = [0.75, -0.75, 0.73432, -0.73432]
+rear = [[0.74997, 0.269444], [1.05, 0.269444], [1.05, 0.491667], [0.74997, 0.491667]]
+side = [[0.9875, 0.269444], [1.1, 0.269444], [1.1, 0.491667], [0.9875, 0.491667]]
+
+[[regions]]
+name = "luces de retroceso"
+color = "headlamp"
+sharp = true
+rear = [[0.74997, 0.269444], [1.05, 0.269444], [1.05, 0.320833], [0.74997, 0.320833]]
+side = [[0.9875, 0.269444], [1.1, 0.269444], [1.1, 0.320833], [0.9875, 0.320833]]

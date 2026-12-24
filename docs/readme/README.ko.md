@@ -63,6 +63,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 핀란드 | Väylävirasto | 6 | LO 30/2013 |
 | 라트비아 | LVC | 11 | — |
 | 폴란드 | WR-D-31-1 | 9 | WR-D-24-2 |
+| 이스라엘 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | 중국 | JTG D20 | 3 | CJJ 37-2012 |
 | 홍콩 | TPDM | 11 | — |
 | 대만 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |

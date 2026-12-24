@@ -92,6 +92,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("ie-dngeo-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.185),
         ("lv-lvc-furgon", 0) => return commercial::van(sketch),
         ("lv-lvc-camion-recolector", 0) => return diseno::refuse_collector(sketch),
+        ("il-hanchayot-vehiculo-servicio", 0) => return diseno::refuse_collector(sketch),
+        ("il-hanchayot-camion", 0) => return commercial::truck_with_cab(sketch, 2.02),
+        ("il-hanchayot-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.12),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -135,6 +138,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("id-pdgj-semirremolque-6-ejes", 0) => return commercial::cabover_tractor(sketch, 2.35),
         ("ie-dngeo-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         ("lv-lvc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        ("il-hanchayot-semirremolque-wb12", 0) => return commercial::cabover_tractor(sketch, 2.6),
+        ("il-hanchayot-semirremolque-wb15", 0) => return commercial::cabover_tractor(sketch, 2.9),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como

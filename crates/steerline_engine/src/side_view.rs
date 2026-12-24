@@ -431,6 +431,12 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("lv-lvc-camion-recolector", 0) | ("lv-lvc-camion-remolque", 0) => &[-0.7, 0.7],
         ("lv-lvc-bus-13", 0) | ("lv-lvc-bus-15", 0) => &[0.0, 1.4],
         ("lv-lvc-semirremolque", 1) => &[-1.4, 0.0, 1.4],
+        // Vehículos de Israel (Hanchayot, 2020, gráficos 2.9 y 2.10): la norma
+        // no acota los ejes de cada par, que se leen a escala en sus plantas.
+        ("il-hanchayot-semirremolque-wb15", 0) | ("il-hanchayot-semirremolque-wb15", 1) => {
+            &[-0.635, 0.635]
+        }
+        ("il-hanchayot-camion-remolque", 0) => &[-0.64, 0.64],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -495,6 +501,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("pl-wrd31-camion-remolque", 1)
             | ("pl-wrd31-tractor-agricola", 1 | 3)
             | ("lv-lvc-camion-remolque", 1)
+            | ("il-hanchayot-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1694,7 +1701,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 306);
+        assert_eq!(vehicles.len(), 315);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

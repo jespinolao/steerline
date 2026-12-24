@@ -218,6 +218,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **RDM 1.3 (Kenia)**: basada en la Table 3.14 del *Road Design Manual*, volumen 1, parte 3 (2025), fila de las carreteras pavimentadas; de 25 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
 - **MOPC 2019 (Paraguay)**: basada en la Tabla 3.1_18 del *Manual de Carreteras del Paraguay* (MOPC, revisión 2019), la de los radios mínimos; de 30 a 120 km/h. En las intersecciones canalizadas, la Tabla 3.1_51 del manual admite más, de 0,31 a 25 km/h a 0,16 a 65 km/h: escriba ese valor en la casilla **Fricción lateral**.
 - **PDGJ 2021 (Indonesia)**: basada en la Tabel 5-18 de la *Pedoman Desain Geometrik Jalan* de Bina Marga (Pedoman No. 13/P/BM/2021), la de los radios mínimos; de 20 a 120 km/h. En los ramales de giro de una intersección, la guía de intersecciones de 2024, de la misma dirección, admite más, de 0,34 a 20 km/h a 0,16 a 80 km/h: escriba ese valor en la casilla **Fricción lateral**.
+- **Hanchayot 2020 (Israel)**: basada en dos directrices de Israel: hasta 50 km/h, la tabla 4.4 de las de calles urbanas (*Hanchayot le-tichnun rechovot be-arim*, 2020), y desde 60 km/h, la tabla 5.1 de las de carreteras interurbanas (Netivei Israel, 2018); de 30 a 120 km/h.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9, 17,5 y 17,5 km/h, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
@@ -751,6 +752,20 @@ Y once vehículos de diseño de Letonia, los de las recomendaciones para interse
 | `lv-lvc-bus-articulado` | Bus articulado, 18,00 m | Autobuss (Posmainais, L=18.00m) |
 | `lv-lvc-semirremolque` | Tracto con semirremolque, 16,50 m | Vilcējs ar puspiekabi (L=16.50m) |
 | `lv-lvc-camion-remolque` | Camión con remolque, 18,75 m | Kravas transportlīdzeklis ar piekabi (L=18.75m) |
+
+Y nueve vehículos de diseño de Israel, los de las directrices de calles urbanas de sus Ministerios de Construcción y Vivienda y de Transporte (*Hanchayot le-tichnun rechovot be-arim*, 2.ª edición, octubre de 2020): un automóvil, un vehículo de servicio, un camión, un bus urbano, dos buses articulados, dos tractos con semirremolque y un camión con remolque. La tabla da sus medidas y el radio exterior de giro, que recorre la esquina delantera de la carrocería, y ahí la pone cada vehículo. El camión con remolque barre 0,36 m menos que lo que imprime su gráfico, que rotula ese radio y dibuja un giro más cerrado. Los de los tres buses y del vehículo de servicio, en cambio, dibujan un giro más abierto que el que rotulan: el de 180° del bus ocupa aquí, de lado a lado, 1,30 m menos que el dibujado. La norma no da los altos, solo el máximo legal de los camiones y los buses, 4,00 m: salen de sus propios dibujos, de otras directrices del Ministerio de Transporte y de las fichas de un carrocero israelí. Los dos tractos con semirremolque miden 4,30 m, los de uno con un contenedor alto. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `il-hanchayot-automovil` | Automóvil P, 5,00 m | פרטי ומסחרי קל (P) |
+| `il-hanchayot-vehiculo-servicio` | Vehículo de servicio SV, 9,50 m | רכב שירות (SV) |
+| `il-hanchayot-camion` | Camión SU, 9,00 m | משאית עירונית (SU) |
+| `il-hanchayot-bus` | Bus urbano BUS, 12,00 m | אוטובוס (BUS) |
+| `il-hanchayot-bus-articulado` | Bus articulado A-BUS, 17,95 m | אוטובוס מפרקי רגיל (A-BUS) |
+| `il-hanchayot-bus-articulado-largo` | Bus articulado BRT, 18,75 m | אוטובוס מפרקי ארוך (כולל תאו״מ – BRT) |
+| `il-hanchayot-semirremolque-wb12` | Tracto con semirremolque WB-12, 14,10 m | רכב משא מורכב (WB-12) |
+| `il-hanchayot-semirremolque-wb15` | Tracto con semirremolque WB-15, 17,60 m | רכב משא מורכב ארוך (WB-15) |
+| `il-hanchayot-camion-remolque` | Camión con remolque WB-15, 18,75 m | רכב משא מחובר (WB-15) |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

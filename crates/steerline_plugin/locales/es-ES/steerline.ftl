@@ -197,6 +197,7 @@ standard =
     .ke-rdm-2025 = RDM 1.3 (Kenia)
     .py-mopc-2019 = MOPC 2019 (Paraguay)
     .id-pdgj-2021 = PDGJ 2021 (Indonesia)
+    .il-hanchayot-2020 = Hanchayot 2020 (Israel)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -222,6 +223,7 @@ standard =
     .ke-rdm-2025-short = RDM 1.3
     .py-mopc-2019-short = MOPC 2019
     .id-pdgj-2021-short = PDGJ 2021
+    .il-hanchayot-2020-short = Hanchayot 2020
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -292,6 +294,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .il-hanchayot = Israel — Hanchayot
     .lv-lvc = Letonia — LVC
     .ie-dngeo = Irlanda — DN-GEO-03060
     .id-pdgj = Indonesia — PDGJ

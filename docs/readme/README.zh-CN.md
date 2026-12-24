@@ -63,6 +63,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 芬兰 | Väylävirasto | 6 | LO 30/2013 |
 | 拉脱维亚 | LVC | 11 | — |
 | 波兰 | WR-D-31-1 | 9 | WR-D-24-2 |
+| 以色列 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | 中国 | JTG D20 | 3 | CJJ 37-2012 |
 | 香港 | TPDM | 11 | — |
 | 台湾 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |

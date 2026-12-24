@@ -1761,6 +1761,10 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "ie-dngeo-bus" => None,
         // Los de dos pisos de Hong Kong, con la forma del Enviro400.
         "hk-tpdm-bus-fleetline" | "hk-tpdm-bus-metro" | "hk-tpdm-bus-12" => None,
+        // Los de Israel, con la forma de los de línea de los Países Bajos.
+        "il-hanchayot-bus"
+        | "il-hanchayot-bus-articulado"
+        | "il-hanchayot-bus-articulado-largo" => Some((0.30, 0.66)),
         // Los de línea de los Países Bajos, en cada unidad del articulado.
         "nl-crow-bus-2-ejes" | "nl-crow-bus-3-ejes" | "nl-crow-bus-articulado" => {
             Some((0.30, 0.66))

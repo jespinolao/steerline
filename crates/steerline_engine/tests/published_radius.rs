@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 277] = [
+const PUBLISHED: [(&str, f64, &str); 286] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1057,6 +1057,50 @@ const PUBLISHED: [(&str, f64, &str); 277] = [
         10.3,
         "«Pagrieziena ārējais rādiuss» 10,30",
     ),
+    // Israel's guidelines for urban streets (Hanchayot, 2020), Table 2.1: the
+    // largest outer turning radius, which Figures 2.2 to 2.10 draw to the outer
+    // path of the body.
+    (
+        "il-hanchayot-automovil",
+        6.85,
+        "«רדיוס סיבוב חיצוני מרבי», 6,85",
+    ),
+    (
+        "il-hanchayot-vehiculo-servicio",
+        9.5,
+        "«רדיוס סיבוב חיצוני מרבי», 9,50",
+    ),
+    (
+        "il-hanchayot-camion",
+        12.5,
+        "«רדיוס סיבוב חיצוני מרבי», 12,50",
+    ),
+    ("il-hanchayot-bus", 12.5, "«רדיוס סיבוב חיצוני מרבי», 12,50"),
+    (
+        "il-hanchayot-bus-articulado",
+        12.5,
+        "«רדיוס סיבוב חיצוני מרבי», 12,50",
+    ),
+    (
+        "il-hanchayot-bus-articulado-largo",
+        12.5,
+        "«רדיוס סיבוב חיצוני מרבי», 12,50",
+    ),
+    (
+        "il-hanchayot-semirremolque-wb12",
+        12.5,
+        "«רדיוס סיבוב חיצוני מרבי», 12,50",
+    ),
+    (
+        "il-hanchayot-semirremolque-wb15",
+        12.5,
+        "«רדיוס סיבוב חיצוני מרבי», 12,50",
+    ),
+    (
+        "il-hanchayot-camion-remolque",
+        12.5,
+        "«רדיוס סיבוב חיצוני מרבי», 12,50",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1439,7 +1483,7 @@ const CLEARANCE: [(&str, f64, &str); 49] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 42] = [
+const BODY_ONLY: [&str; 51] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1505,6 +1549,18 @@ const BODY_ONLY: [&str; 42] = [
     "lv-lvc-bus-articulado",
     "lv-lvc-semirremolque",
     "lv-lvc-camion-remolque",
+    // Israel's design vehicles: in the nine figures of its guidelines the arrow
+    // of the radius ends on the outer path of the body, traced by the front
+    // corners of plans with square corners, outside the trace of the wheel.
+    "il-hanchayot-automovil",
+    "il-hanchayot-vehiculo-servicio",
+    "il-hanchayot-camion",
+    "il-hanchayot-bus",
+    "il-hanchayot-bus-articulado",
+    "il-hanchayot-bus-articulado-largo",
+    "il-hanchayot-semirremolque-wb12",
+    "il-hanchayot-semirremolque-wb15",
+    "il-hanchayot-camion-remolque",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which

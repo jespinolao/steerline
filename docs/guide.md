@@ -218,6 +218,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **RDM 1.3 (Kenya)**: based on Table 3.14 of the *Road Design Manual*, volume 1, part 3 (2025), the row for paved roads; from 25 to 120 km/h. On unpaved roads the manual gives less: write that value in the **Side friction** field.
 - **MOPC 2019 (Paraguay)**: based on Table 3.1_18 of the *Manual de Carreteras del Paraguay* (MOPC, 2019 revision), the one of minimum radii; from 30 to 120 km/h. At channelized intersections, the manual's Table 3.1_51 allows more, from 0.31 at 25 km/h to 0.16 at 65 km/h: write that value in the **Side friction** field.
 - **PDGJ 2021 (Indonesia)**: based on Tabel 5-18 of Bina Marga's *Pedoman Desain Geometrik Jalan* (Pedoman No. 13/P/BM/2021), the one of the minimum radii; from 20 to 120 km/h. On the turning roadways of an intersection, the intersection guide of 2024, by the same directorate, allows more, from 0.34 at 20 km/h to 0.16 at 80 km/h: write that value in the **Side friction** field.
+- **Hanchayot 2020 (Israel)**: based on two guidelines of Israel: up to 50 km/h, Table 4.4 of those for urban streets (*Hanchayot le-tichnun rechovot be-arim*, 2020), and from 60 km/h, Table 5.1 of those for interurban roads (Netivei Israel, 2018); from 30 to 120 km/h.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road: at maneuvering speed they are the lowest. In a 15 m curve without superelevation they give 16.9, 17.5 and 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
@@ -751,6 +752,20 @@ And eleven design vehicles of Latvia, those of the recommendations for at-grade 
 | `lv-lvc-bus-articulado` | Articulated bus, 18.00 m | Autobuss (Posmainais, L=18.00m) |
 | `lv-lvc-semirremolque` | Tractor-semitrailer, 16.50 m | Vilcējs ar puspiekabi (L=16.50m) |
 | `lv-lvc-camion-remolque` | Truck with trailer, 18.75 m | Kravas transportlīdzeklis ar piekabi (L=18.75m) |
+
+And nine design vehicles of Israel, those of the guidelines for urban streets of its Ministries of Construction and Housing and of Transport (*Hanchayot le-tichnun rechovot be-arim*, 2nd edition, October 2020): a passenger car, a service vehicle, a truck, a city bus, two articulated buses, two tractor-semitrailers and a truck with trailer. The table gives their dimensions and the outer turning radius, traced by the front corner of the body, and each vehicle puts its corner there. The truck with trailer sweeps 0.36 m less than its figure prints: the figure labels that radius and draws a tighter turn. Those of the three buses and of the service vehicle, on the other hand, draw a wider turn than the one they label: from side to side, the bus's 180° turn takes 1.30 m less room here than the one drawn. The standard gives no heights, only the legal maximum of trucks and buses, 4.00 m: they come from its own drawings, from other guidelines of the Ministry of Transport and from the sheets of an Israeli bodybuilder. The two tractor-semitrailers are 4.30 m high, like one with a high container. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `il-hanchayot-automovil` | Passenger car P, 5.00 m | פרטי ומסחרי קל (P) |
+| `il-hanchayot-vehiculo-servicio` | Service vehicle SV, 9.50 m | רכב שירות (SV) |
+| `il-hanchayot-camion` | Truck SU, 9.00 m | משאית עירונית (SU) |
+| `il-hanchayot-bus` | City bus BUS, 12.00 m | אוטובוס (BUS) |
+| `il-hanchayot-bus-articulado` | Articulated bus A-BUS, 17.95 m | אוטובוס מפרקי רגיל (A-BUS) |
+| `il-hanchayot-bus-articulado-largo` | Articulated bus BRT, 18.75 m | אוטובוס מפרקי ארוך (כולל תאו״מ – BRT) |
+| `il-hanchayot-semirremolque-wb12` | Tractor-semitrailer WB-12, 14.10 m | רכב משא מורכב (WB-12) |
+| `il-hanchayot-semirremolque-wb15` | Tractor-semitrailer WB-15, 17.60 m | רכב משא מורכב ארוך (WB-15) |
+| `il-hanchayot-camion-remolque` | Truck with trailer WB-15, 18.75 m | רכב משא מחובר (WB-15) |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

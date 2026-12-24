@@ -115,6 +115,10 @@ pub enum Standard {
     /// 2021): su tabla de los radios mínimos.
     #[serde(rename = "pdgj-2021")]
     IdPdgj2021,
+    /// Basada en las directrices de calles urbanas (2020) y, desde 60 km/h, en
+    /// las de carreteras interurbanas (2018) de Israel.
+    #[serde(rename = "hanchayot-2020")]
+    IlHanchayot2020,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -621,9 +625,32 @@ const ID_PDGJ2021: &[(f64, f64)] = &[
     (120.0, 0.09),
 ];
 
+/// La de las directrices («Hanchayot») de Israel, en una sola tabla. Hasta
+/// 50 km/h, la de las calles urbanas, de los Ministerios de Construcción y
+/// Vivienda y de Transporte (*Hanchayot le-tichnun rechovot be-arim: tnuat rechev
+/// menoi*, 2.ª edición, octubre de 2020): tabla 4.4, p. 102, fila del factor de
+/// fricción lateral. Desde 60 km/h, la de las carreteras interurbanas, de Netivei
+/// Israel (*Hanchayot le-techen geometri shel drachim bein-ironiyot*, tomo 1,
+/// capítulo 5, abril de 2018): tabla 5.1, p. 5-3, la misma fila. La urbana da
+/// además 0,13 en la columna de 70 km/h, el de la interurbana. El tomo 3 de las
+/// interurbanas, el de los enlaces (octubre de 2018), da estos mismos valores en
+/// una sola fila, para los ramales, de 30 a 100 km/h: tabla 5.5, p. 5-15. No cubre
+/// bajo 30 km/h ni sobre 120 km/h.
+const IL_HANCHAYOT2020: &[(f64, f64)] = &[
+    (30.0, 0.195),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.13),
+    (80.0, 0.13),
+    (90.0, 0.11),
+    (100.0, 0.1),
+    (110.0, 0.09),
+    (120.0, 0.09),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 25] = [
+    pub const ALL: [Standard; 26] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -649,6 +676,7 @@ impl Standard {
         Standard::KeRdm2025,
         Standard::PyMopc2019,
         Standard::IdPdgj2021,
+        Standard::IlHanchayot2020,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -679,6 +707,7 @@ impl Standard {
             Standard::KeRdm2025 => KE_RDM2025,
             Standard::PyMopc2019 => PY_MOPC2019,
             Standard::IdPdgj2021 => ID_PDGJ2021,
+            Standard::IlHanchayot2020 => IL_HANCHAYOT2020,
         }
     }
 
@@ -710,6 +739,7 @@ impl Standard {
             Standard::KeRdm2025 => "rdm-1.3-2025",
             Standard::PyMopc2019 => "mopc-2019",
             Standard::IdPdgj2021 => "pdgj-2021",
+            Standard::IlHanchayot2020 => "hanchayot-2020",
         }
     }
 

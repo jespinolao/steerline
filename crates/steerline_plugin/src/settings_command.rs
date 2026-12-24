@@ -497,7 +497,8 @@ mod tests {
                 "BC MoTI 2019 (Canadá)",
                 "RDM 1.3 (Kenia)",
                 "MOPC 2019 (Paraguay)",
-                "PDGJ 2021 (Indonesia)"
+                "PDGJ 2021 (Indonesia)",
+                "Hanchayot 2020 (Israel)"
             ]
         );
         assert_eq!(index, 0);

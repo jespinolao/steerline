@@ -459,6 +459,25 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,18 | 0,17 | 0,17 | 0,16 | 0,15 | 0,14 | 0,14 | 0,13 | 0,12 | 0,11 | 0,09 |
 
+## Hanchayot 2020 (Israel)
+
+**Basada en** dos directrices de Israel, en una sola tabla, por velocidad de proyecto, de 30 a 120 km/h. Recopilada el 2026-12-24.
+
+- **Hasta 50 km/h, las de calles urbanas:** Ministerios de Construcción y Vivienda y de Transporte, *Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi* (הנחיות לתכנון רחובות בערים – תנועת רכב מנועי), 2.ª edición, octubre de 2020: tabla 4.4 «הרדיוס המזערי בעקומים אופקיים ברחובות עירוניים», p. 102, fila «גורם החיכוך הצידי».
+- **Desde 60 km/h, las de carreteras interurbanas:** Netivei Israel, *Hanchayot le-techen geometri shel drachim bein-ironiyot* (הנחיות לתכן גיאומטרי של דרכים בין-עירוניות), tomo 1, capítulo 5, abril de 2018: tabla 5.1 «ערכי תכן לפרמטרים הבסיסיים בעקום אופקי למהירויות התכן השונות», p. 5-3, fila «גורם החיכוך הצידי f».
+- **Su nombre.** «Hanchayot» significa «directrices», y 2020 es el año de las de calles urbanas, las de los vehículos de diseño.
+- **Donde se tocan,** las dos dan lo mismo. La tabla urbana tiene otra columna, la de 70 km/h, con 0,13, como la interurbana. Sobre 50 km/h, la urbana calcula con 10 km/h más que la velocidad objetivo de la calle (p. 101), y a 80 km/h la interurbana da también 0,13.
+- **Una tabla de la misma serie las une así.** El tomo 3 de las interurbanas, el de los enlaces (octubre de 2018), da para los ramales una sola fila, de 30 a 100 km/h: tabla 5.5 «הגבהות רוחביות מרביות ורדיוסים אופקיים מזעריים ברמפות», p. 5-15. Son estos mismos valores, y a 40 km/h, 0,1825, el que Steerline interpola.
+- **Los radios de las dos tablas.** Las dos usan la fórmula de Steerline (pp. 101 y 5-3). Con esta f salen, a menos de 5 m, los radios mínimos de la urbana con un 5 y un 12 % de peralte, todos los de la interurbana y los de los ramales (prueba `hanchayot_2020_is_its_two_tables`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Con el bombeo contrario,** −2 %, la urbana solo cuenta con el 70 % de su fricción (nota de la tabla 4.4): 0,136 a 30 km/h y 0,119 a 50. En una curva así, la casilla **Fricción lateral** acepta ese valor.
+- **El pavimento.** La interurbana da sus valores para las mezclas asfálticas de los tipos S y SMA (nota de la tabla 5.1).
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,195, por su regla general. En una curva de 15 m sin peralte da 19,3 km/h (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,09, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|
+| f | 0,195 | 0,17 | 0,16 | 0,13 | 0,13 | 0,11 | 0,10 | 0,09 | 0,09 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra. Son valores de comodidad para las curvas de una vía, no de maniobra en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

@@ -1,0 +1,12 @@
+# Automóvil P 5,00 m (Hanchayot): ficha de forma del modelo 3D. Vehículo de
+# diseño de Israel (Hanchayot, 2020), que cubre el automóvil y el comercial
+# ligero: la forma del SUV de techo alto Toyota Land Cruiser de la
+# biblioteca, a las medidas de su archivo. Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["il-hanchayot-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [190, 202, 216]
+paint_note = "color de catálogo: azul grisáceo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

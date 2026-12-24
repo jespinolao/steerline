@@ -1,0 +1,88 @@
+# Camión con remolque WB-15 18,75 m (Hanchayot): el «רכב משא מחובר (WB-15)»,
+# camión de tres ejes con un remolque de dos, vehículo de diseño de las calles
+# de Israel, Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi (2.ª
+# edición, octubre de 2020), tabla 2.1 y gráfico 2.10. El remolque se modela
+# con dos unidades, como gira: su eje delantero con la lanza y la caja sobre
+# él.
+id = "il-hanchayot-camion-remolque"
+name = "Camión con remolque WB-15 18,75 m (Hanchayot)"
+class = "רכב משא מחובר (WB-15)"
+# atan(5.55 / (sqrt(12.50² - 6.85²) - 1.275)) = 31.153°
+max_steer = 0.543729
+silueta = "camion"
+
+[[units]]
+length = 9.800
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-hesderei tnua be-kirvat michsholei gova, directrices para los obstáculos de gálibo (2.ª edición, abril de 2026)", locator = "הנחיות להסדרי תנועה בקרבת מכשולי גובה: apartado 3.1, letra ב, p. 18: 1,55 m de la calzada a la plataforma de carga y 2,45 m de carga, «גובה כולל של כ-4 מ'», y de 4,20 a 4,30 m con un contenedor «high cube»; apartado 2.2, pp. 9 y 10: el máximo legal del vehículo (תקנה 313) y de su carga (תקנה 85), 4,00 m, y 4,80 m con un contenedor marítimo", derived = "La norma no da el alto de sus vehículos, solo el máximo legal de los camiones y los buses, 4,00 m, en una nota de su tabla. No se halló una ficha legible de un carrocero que venda en Israel cajas o semirremolques. Se toma el que esta guía del Ministerio de Transporte da como habitual de un camión con carga: 1,55 + 2,45 = 4,000 m, que es también el máximo legal del vehículo y de una carga corriente. No cuenta un contenedor alto («high cube»): con él, la misma guía da de 4,20 a 4,30 m, que toman los dos tractos con semirremolque de la norma. Los alzados de los gráficos no guardan la escala de sus cotas" }
+front_overhang = 1.300
+rear_overhang = 2.950
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.900
+
+[units.steer_axle]
+position = 1.300
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.850
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 2.820
+width = 2.550
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la norma no da el alto de esta unidad, el eje delantero direccional del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.520
+corner_chamfer = 0.0
+towed_from_hitch = 2.300
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.300
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 7.800
+width = 2.550
+height = { metres = 4.0, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-hesderei tnua be-kirvat michsholei gova, directrices para los obstáculos de gálibo (2.ª edición, abril de 2026)", locator = "הנחיות להסדרי תנועה בקרבת מכשולי גובה: apartado 3.1, letra ב, p. 18: 1,55 m de la calzada a la plataforma de carga y 2,45 m de carga, «גובה כולל של כ-4 מ'», y de 4,20 a 4,30 m con un contenedor «high cube»; apartado 2.2, pp. 9 y 10: el máximo legal del vehículo (תקנה 313) y de su carga (תקנה 85), 4,00 m, y 4,80 m con un contenedor marítimo", derived = "La norma no da el alto de sus vehículos, solo el máximo legal de los camiones y los buses, 4,00 m, en una nota de su tabla. No se halló una ficha legible de un carrocero que venda en Israel cajas o semirremolques. Se toma el que esta guía del Ministerio de Transporte da como habitual de un camión con carga: 1,55 + 2,45 = 4,000 m, que es también el máximo legal del vehículo y de una carga corriente. No cuenta un contenedor alto («high cube»): con él, la misma guía da de 4,20 a 4,30 m, que toman los dos tractos con semirremolque de la norma. Los alzados de los gráficos no guardan la escala de sus cotas" }
+front_overhang = 1.100
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 5.500
+
+[units.rear_axle]
+position = 6.600
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "הנחיות לתכנון רחובות בערים – תנועת רכב מנועי (משרד הבינוי והשיכון; משרד התחבורה והבטיחות בדרכים): tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «רכב משא מחובר (WB-15)»: «אורך כללי» 18,75, «רוחב כללי» 2,55, «רוחק סרנים מרבי» 5,55, «אורך שלוחה קדמית» 1,30 y «אורך שלוחה אחורית» 1,20 m; gráfico 2.10 «עיקבה לרכב משא מחובר (WB-15)», p. 45, que acota 1,30, 5,55, 2,90 (del centro del tándem al enganche), 2,30 (la lanza), 5,50 y 1,20 m, y el camión, 9,80, y la caja del remolque, 7,80, que empieza 1,10 m delante de su primer eje"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La tabla da como batalla la del camión. Las cotas cierran el largo total: 1,30 + 5,55 + 2,90 + 2,30 + 5,50 + 1,20 = 18,75 m. Camión: 9,80 m, con 9,80 − 1,30 − 5,55 = 2,95 m de voladizo trasero; los dos ejes de su tándem, a 1,28 m uno de otro en la planta, se tratan con uno equivalente en su centro, donde los acota el alzado, y el enganche queda 2,90 m detrás de él. Remolque: la lanza va del enganche al centro del eje delantero, 2,30 m, y la unidad que forma con él llega hasta el borde de sus neumáticos, 0,52 m detrás, leídos en la planta con el largo total como escala; la caja mide 1,10 + 5,50 + 1,20 = 7,80 m"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.10, p. 45: «רוחב 2.55 מ'»; la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «רכב משא מחובר (WB-15)»: «רדיוס סיבוב חיצוני מרבי», 12,50, y «רדיוס סיבוב פנימי מזערי», 5,30; notas 1 y 5: 12,50 m es el máximo del reglamento de tránsito, que con él pide un radio interior de 5,30 m o más; gráfico 2.10 «עיקבה לרכב משא מחובר (WB-15)», p. 45: «R=12.50», el radio de la envolvente exterior, que trazan las esquinas delanteras de las plantas dibujadas; «6.55», el ancho barrido, y «0.70», de la traza de la rueda delantera exterior a esa envolvente"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio exterior lo recorre la esquina delantera exterior de la carrocería: la flecha de su cota llega en el gráfico a la envolvente que trazan las esquinas, por fuera de la traza de la rueda. Con la esquina, viva, sobre él, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,55 m, a = 1,30 m, w = 2,55 m y R = 12,50 m: atan(5,55 / (√(12,50² − 6,85²) − 1,275)) = 31,153°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El gráfico no guarda el radio que rotula: la línea que sigue en él el centro del eje delantero, leída con el largo del conjunto como escala, tiene 9,08 m de radio, y con ella la esquina gira a 10,88 m, no a 12,50 m; los 6,55 m de ancho impresos son los de ese giro más cerrado, en el que el modelo barre 6,49 m. Entre los dos ángulos se toma el menor, el del radio impreso (lado seguro): con él, en el giro de 180° el costado interior pasa a 6,31 m, por fuera de los 5,30 m que la tabla da como mínimo legal, y el conjunto barre hasta 6,19 m, 0,36 m menos que los impresos (prueba crates/steerline_engine/tests/hanchayot.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.10, p. 45: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

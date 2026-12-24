@@ -1649,6 +1649,72 @@ Las trazas del modelo se superpusieron además a las diez láminas, en sus diez 
 - **Las cuatro primeras filas de la tabla:** el coche de niños, la silla de ruedas, la bicicleta y el ciclomotor o la motocicleta. Solo traen el largo, el ancho y el alto.
 - **Una tabla de fricción lateral.** La guía no la trae. Remite a la norma LVS 190-1 «Ceļa trase», que es de pago y no se leyó.
 
+## Vehículos de diseño de Israel (Hanchayot)
+
+Recopilado el 2026-12-24. Fuente: Ministerios de Construcción y Vivienda y de Transporte de Israel, *Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi* (הנחיות לתכנון רחובות בערים – תנועת רכב מנועי), directrices de calles urbanas para el tráfico motorizado, 2.ª edición, octubre de 2020:
+- tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36: el largo, el ancho, la distancia entre ejes, los voladizos y los radios de giro exterior e interior de sus nueve vehículos;
+- gráficos 2.2 a 2.10, pp. 37 a 45: el alzado acotado de cada uno y su giro de 180°, con el radio («R»), el ancho barrido y la distancia de la traza de la rueda delantera exterior a la envolvente.
+
+«Hanchayot» significa «directrices». El pie de casi todas las páginas de los gráficos dice todavía «mayo de 2011», la fecha de la 1.ª edición.
+
+Se agregan los nueve, con «(Hanchayot)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `il-hanchayot-automovil` | פרטי ומסחרי קל (P) | 2,00 | 5,00 | 2,00 | 1,00 | 2,80 | — | 1,20 | 6,85 | 30,788° |
+| `il-hanchayot-vehiculo-servicio` | רכב שירות (SV) | 2,55 | 9,50 | 4,00 | 1,80 | 5,40 | — | 2,30 | 9,50 | 47,648° |
+| `il-hanchayot-camion` | משאית עירונית (SU) | 2,55 | 9,00 | 4,00 | 1,20 | 6,00 | — | 1,80 | 12,50 | 33,858° |
+| `il-hanchayot-bus` | אוטובוס (BUS) | 2,55 | 12,00 | 3,35 | 2,70 | 6,00 | — | 3,30 | 12,50 | 37,925° |
+| `il-hanchayot-bus-articulado` | אוטובוס מפרקי רגיל (A-BUS) | 2,55 | 17,95 | 3,33 | 2,70 | 5,10 + 5,05 | +1,70 | 3,40 | 12,50 | 30,985° |
+| `il-hanchayot-bus-articulado-largo` | אוטובוס מפרקי ארוך (כולל תאו״מ – BRT) | 2,55 | 18,75 | 3,33 | 2,75 | 5,85 + 5,05 | +1,70 | 3,40 | 12,50 | 36,883° |
+| `il-hanchayot-semirremolque-wb12` | רכב משא מורכב (WB-12) | 2,55 | 14,10 | 4,30 | 0,90 | 3,80 + 8,40 | 0 | 1,00 | 12,50 | 20,237° |
+| `il-hanchayot-semirremolque-wb15` | רכב משא מורכב ארוך (WB-15) | 2,55 | 17,60 | 4,30 | 1,30 | 4,70 + 9,95 | 0 | 1,65 | 12,50 | 25,873° |
+| `il-hanchayot-camion-remolque` | רכב משא מחובר (WB-15) | 2,55 | 18,75 | 4,00 / 1,25 | 1,30 | 5,55 + 2,30 + 5,50 | +2,90 y 0 | 1,20 | 12,50 | 31,153° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote, su articulación o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, por detrás (+) del eje equivalente de la unidad que tira. El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la esquina delantera de la carrocería.** En los nueve gráficos, la flecha de «R» llega a la envolvente exterior, que trazan las esquinas delanteras, por fuera de la traza de la rueda.
+- **Rige el radio impreso,** el de la tabla y el que rotula cada gráfico, aunque los gráficos no se trazaron justo con él. La línea que sigue en ellos el centro del eje delantero, leída a escala, lleva la esquina de cinco vehículos por dentro de ese radio, 1,62 m la del camión con remolque: en ellos el impreso da el ángulo menor.
+- **Cuatro vehículos toman el ángulo mayor de los dos,** una excepción a la regla de la biblioteca, que toma el menor: la línea lleva la esquina de los tres buses 0,26 a 0,62 m por fuera de los 12,50 m, y la del vehículo de servicio, 0,15 m por fuera de los 9,50, y daría un ángulo 1,0 a 2,9° menor. Rige también en ellos el radio impreso: los 12,50 m son el máximo del reglamento de tránsito (nota 1 de la tabla), y solo con sus 9,50 m da el vehículo de servicio el radio interior y el ancho impresos.
+- **El tracto con semirremolque WB-12:** la planta de su gráfico dibuja otro semirremolque, con el pivote 0,40 m delante del eje del tracto y el eje a 8,49 m de él. Rigen las cotas impresas, 0,00 y 8,40 m, las mismas en la tabla y en el alzado.
+- **El tracto con semirremolque WB-15:** su alzado acota 12,00 m del centro del tándem del tracto a la cola, y así mediría 18,00 m, no los 17,60 que imprimen la tabla y el gráfico. Se toman los 11,60 m que suman las otras dos cotas, 9,95 y 1,65, que son también los de la planta. Los 12,00 m son el máximo legal de la nota 2.
+- **El remolque del camión** se modela con dos unidades, como gira: su eje delantero, con la lanza, y la caja sobre él.
+- **Lo que la norma no acota,** leído a escala en sus dibujos: la cola de los tractos, 0,68 m detrás del eje en el WB-12 y 1,21 m detrás del centro del tándem en el WB-15, y los ejes de los tándems, a 1,27 m uno de otro en el tracto con semirremolque WB-15 y a 1,28 m en el camión con remolque.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m. Así las dibuja la norma, salvo las del automóvil, que van algo metidas.
+- **Alturas:** la norma solo da el máximo legal de los camiones y los buses, 4,00 m. El automóvil toma 2,00 m, los de las directrices de estacionamientos del Ministerio de Transporte; los buses, 3,35 y 3,33 m, los de los buses eléctricos de un carrocero israelí, con sus equipos de techo, el camión, el vehículo de servicio y el camión con remolque, 4,00 m, y los dos tractos con semirremolque, 4,30 m, los de uno con un contenedor alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Esquinas:** vivas (chaflán 0), como las dibuja.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/hanchayot.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y hace el giro de 180° de cada gráfico de dos maneras:
+  - **Sobre la línea que dibuja el gráfico,** el modelo barre el ancho impreso, en el mismo lugar donde lo acota, a 7 cm o menos. El vehículo de servicio, 13 cm menos: sus 5,70 m miden unos 5,6 en su propio dibujo (`SERVICE_VEHICLE_NARROWER`).
+  - **A giro máximo,** con la esquina en el radio impreso, barre el ancho impreso, a 6 cm, o más: hasta 0,68 m más en el tracto con semirremolque WB-15.
+  - **El camión con remolque barre 6,19 m, 0,36 m menos que los 6,55 impresos.** Su gráfico rotula 12,50 m y dibuja un giro más cerrado, con la esquina a 10,88 m, y el ancho impreso es el de ese giro. La prueba deja la diferencia a la vista (`TRAILER_NARROWER`).
+  - **La vuelta de los cuatro que toman el ángulo mayor ocupa menos que la dibujada,** de lado a lado: 1,30 m menos la del bus, 0,84 la del BRT, 0,56 la del A-BUS y 0,32 la del vehículo de servicio (`DRAWN_WIDER`).
+
+| Vehículo | Radio impreso | Esquina en la línea del gráfico | Ancho impreso | Modelo en esa línea | Modelo a giro máximo | Radio interior impreso | Modelo a giro máximo |
+|---|---|---|---|---|---|---|---|
+| P | 6,85 | 6,79 | 3,20 | 3,15 | 3,14 | 3,65 | 3,71 |
+| SV | 9,50 | 9,65 | 5,70 | 5,57 | 5,68 | 3,80 | 3,81 |
+| SU | 12,50 | 12,19 | 4,80 | 4,75 | 4,80 | 7,70 | 7,69 |
+| BUS | 12,50 | 13,12 | 5,60 | 5,63 | 6,01 | 5,30 | 6,48 |
+| A-BUS | 12,50 | 12,76 | 6,35 | 6,32 | 6,66 | 5,30 | 5,84 |
+| BRT | 12,50 | 12,90 | 6,85 | 6,89 | 7,38 | 5,30 | 5,10 |
+| WB-12 | 12,50 | 12,11 | 7,10 | 7,03 | 7,19 | 5,30 | 5,31 |
+| WB-15, semirremolque | 12,50 | 12,43 | 8,85 | 8,85 | 9,53 | 5,30 | 2,97 |
+| WB-15, remolque | 12,50 | 10,88 | 6,55 | 6,49 | 6,19 | 5,30 | 6,31 |
+
+Los 5,30 m no son el radio interior de esos seis vehículos, sino el mínimo legal con uno exterior de 12,50 m (nota 5 de la tabla). El gráfico 2.9 los rotula en la envolvente interior del tracto con semirremolque WB-15, pero la dibuja más adentro: leída a escala, pasa a 2,83 m del centro del giro, y la del modelo sobre la misma línea, a 2,85 (`LONG_SEMI_TRAILER_INNER`). A giro máximo, el bus articulado BRT pasa por dentro de ese mínimo, y también el tracto con semirremolque WB-15, que no puede sostener el círculo de su radio: es el de un giro corto.
+
+### Lo que no se agregó
+
+- **El bus interurbano** con que las directrices de carreteras interurbanas (Netivei Israel, tomo 1, abril de 2018, p. 5-20) calculan el ensanche de las curvas: 12,2 m de largo, 2,55 de ancho, 6,10 entre ejes y 2,75 de voladizo delantero. No dan su radio de giro.
+- **El tomo 2 de esas directrices,** el de las intersecciones, no se leyó: no se sabe si trae otros vehículos u otros radios.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

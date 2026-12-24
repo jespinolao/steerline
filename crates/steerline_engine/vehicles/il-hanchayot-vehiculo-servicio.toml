@@ -1,0 +1,57 @@
+# Vehículo de servicio SV 9,50 m (Hanchayot): el «רכב שירות (SV)», camión de
+# servicio de dos ejes que el gráfico dibuja como recolector de basura,
+# vehículo de diseño de las calles de Israel, Hanchayot le-tichnun rechovot
+# be-arim: tnuat rechev menoi (2.ª edición, octubre de 2020), tabla 2.1 y
+# gráfico 2.3.
+id = "il-hanchayot-vehiculo-servicio"
+name = "Vehículo de servicio SV 9,50 m (Hanchayot)"
+class = "רכב שירות (SV)"
+# atan(5.40 / (sqrt(9.50² - 7.20²) - 1.275)) = 47.648°
+max_steer = 0.831615
+silueta = "camion"
+
+[[units]]
+length = 9.500
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)", locator = "gráfico 2.3 «עיקבה לרכב שירות (SV)», p. 38: alzado del vehículo con su largo acotado, «9.50», como escala; nota de la tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36: «הגובה המרבי למשאיות ואוטובוסים בתקנות התעבורה – 4.0 מ'»", derived = "La norma no da el alto de sus vehículos. El alzado dibuja un recolector de basura que, leído con el largo como escala, llega a unos 4,7 m, más que el máximo legal de los camiones que da la nota de la tabla: se toma ese máximo, 4,000 m. El dibujo no guarda la escala de sus cotas, pero ninguna lo deja más bajo: con la batalla como escala daría 5,1 m, y con el voladizo trasero, 4,0 m. No se halló una ficha legible de un carrocero de recolectores que venda en Israel" }
+front_overhang = 1.800
+rear_overhang = 2.300
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.800
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.200
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "הנחיות לתכנון רחובות בערים – תנועת רכב מנועי (משרד הבינוי והשיכון; משרד התחבורה והבטיחות בדרכים): tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «רכב שירות (SV)»: «אורך כללי» 9,50, «רוחב כללי» 2,55, «רוחק סרנים מרבי» 5,40, «אורך שלוחה קדמית» 1,80 y «אורך שלוחה אחורית» 2,30 m; gráfico 2.3 «עיקבה לרכב שירות (SV)», p. 38, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,80 + 5,40 + 2,30 = 9,50 m"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.3, p. 38: «רוחב 2.55 מ'»; la planta dibuja la cara exterior de cada rueda en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "tabla 2.1 «סוגי כלי הרכב לתכן ומידות אופיינייות», p. 36, fila «רכב שירות (SV)»: «רדיוס סיבוב חיצוני מרבי», 9,50, y «רדיוס סיבוב פנימי מזערי», 3,80; gráfico 2.3 «עיקבה לרכב שירות (SV)», p. 38: «R=9.50», el radio de la envolvente exterior, que trazan las esquinas delanteras de las plantas dibujadas; «5.70», el ancho barrido, y «1.10», de la traza de la rueda delantera exterior a esa envolvente"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no da el ángulo de dirección. El radio exterior lo recorre la esquina delantera exterior de la carrocería: la flecha de su cota llega en el gráfico a la envolvente que trazan las esquinas, por fuera de la traza de la rueda. Con la esquina, viva, sobre él, δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,40 m, a = 1,80 m, w = 2,55 m y R = 9,50 m: atan(5,40 / (√(9,50² − 7,20²) − 1,275)) = 47,648°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 180° el costado interior pasa a 3,81 m y el camión barre hasta 5,68 m, frente a los 3,80 y 5,70 m impresos. El gráfico se trazó con un giro algo más abierto que el que rotula: la línea que sigue en él el centro del eje delantero, leída con el largo del camión como escala, tiene 7,47 m de radio, y con ella la esquina llega a 9,65 m y el modelo barre 5,57 m en la cota del ancho, que en el propio dibujo mide unos 5,6 m y no los 5,70 que rotula (prueba crates/steerline_engine/tests/hanchayot.rs). Rige el radio impreso, el de la tabla y el que rotula el propio gráfico, aunque la línea daría un ángulo menor, 46,3°, y un giro de 180° que ocupa 0,32 m más de lado a lado: solo con ese radio salen a la vez el radio interior y el ancho impresos"
+
+[[sources]]
+document = "Ministerios de Construcción y Vivienda y de Transporte (Israel) · Hanchayot le-tichnun rechovot be-arim: tnuat rechev menoi, directrices de calles urbanas para el tráfico motorizado (2.ª edición, octubre de 2020)"
+locator = "gráfico 2.3, p. 38: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

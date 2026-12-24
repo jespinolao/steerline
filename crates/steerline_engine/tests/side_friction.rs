@@ -1175,6 +1175,68 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Israel: hasta 50 km/h, la tabla 4.4 de las directrices de calles urbanas de
+/// 2020, p. 102, y desde 60 km/h, la tabla 5.1 de las de carreteras interurbanas
+/// de 2018, p. 5-3. Los radios mínimos que imprimen las dos salen con esa f, a
+/// menos de 5 m. La urbana calcula a 80 km/h los de su columna de 70 km/h (p.
+/// 101), con 0,13, la f que la interurbana da a las dos velocidades. El tomo de
+/// los enlaces de las interurbanas (octubre de 2018, tabla 5.5, p. 5-15) da para
+/// los ramales una sola fila, de 30 a 100 km/h: los mismos valores y, a 40 km/h,
+/// el que sale al interpolar.
+#[test]
+fn hanchayot_2020_is_its_two_tables() {
+    let table = Standard::IlHanchayot2020.table();
+    let rows = [
+        (30.0, 0.195),
+        (50.0, 0.17),
+        (60.0, 0.16),
+        (70.0, 0.13),
+        (80.0, 0.13),
+        (90.0, 0.11),
+        (100.0, 0.10),
+        (110.0, 0.09),
+        (120.0, 0.09),
+    ];
+    assert_eq!(table, &rows);
+    // (km/h de cálculo, peralte, radio impreso en m).
+    let radii = [
+        // Tabla 4.4, con un 5 y un 12 %.
+        (30.0, 0.05, 30.0),
+        (50.0, 0.05, 90.0),
+        (80.0, 0.05, 280.0),
+        (80.0, 0.12, 200.0),
+        // Tabla 5.1, con el peralte máximo de cada velocidad.
+        (60.0, 0.10, 110.0),
+        (70.0, 0.10, 170.0),
+        (80.0, 0.10, 220.0),
+        (90.0, 0.08, 340.0),
+        (100.0, 0.08, 440.0),
+        (110.0, 0.08, 565.0),
+        (120.0, 0.08, 670.0),
+    ];
+    for (v, e, printed) in radii {
+        let f = rows.iter().find(|row| row.0 == v).unwrap().1;
+        let model = min_radius(v, e, f);
+        assert!((model - printed).abs() < 5.0, "{v} km/h, {e}: {model}");
+    }
+    // (km/h, f, peralte, radio impreso en m) de los ramales.
+    let ramps = [
+        (30.0, 0.195, 0.10, 25.0),
+        (40.0, 0.1825, 0.10, 45.0),
+        (50.0, 0.17, 0.10, 75.0),
+        (60.0, 0.16, 0.10, 110.0),
+        (70.0, 0.13, 0.10, 170.0),
+        (80.0, 0.13, 0.10, 220.0),
+        (90.0, 0.11, 0.08, 340.0),
+        (100.0, 0.10, 0.08, 440.0),
+    ];
+    for (v, f, e, printed) in ramps {
+        let (model, over) = table_friction(Standard::IlHanchayot2020, v);
+        assert!(close(model, f) && !over, "{v} km/h: {model}");
+        assert!((min_radius(v, e, f) - printed).abs() < 5.0, "{v} km/h");
+    }
+}
+
 /// Indonesia: la PDGJ de 2021, Tabel 5-18, p. 96. Los radios mínimos de la misma
 /// tabla, con el 4, el 6 y el 8 % de peralte, salen con esa f a 2,5 m o menos.
 #[test]
@@ -1439,7 +1501,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::CaBcMoti2019,
             Standard::KeRdm2025,
             Standard::PyMopc2019,
-            Standard::IdPdgj2021
+            Standard::IdPdgj2021,
+            Standard::IlHanchayot2020
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1463,6 +1526,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::KeRdm2025.id(), "rdm-1.3-2025");
     assert_eq!(Standard::PyMopc2019.id(), "mopc-2019");
     assert_eq!(Standard::IdPdgj2021.id(), "pdgj-2021");
+    assert_eq!(Standard::IlHanchayot2020.id(), "hanchayot-2020");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.
