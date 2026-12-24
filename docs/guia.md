@@ -958,6 +958,15 @@ Y tres vehículos de diseño de Malaui, los del *Low Volume Roads Manual* (LVRM,
 | `mw-lvrm-camion` | Camión DV3, 9,10 m | Single unit truck |
 | `mw-lvrm-bus` | Bus DV4, 12,30 m | Single unit bus |
 
+Y cuatro vehículos de diseño de Laos, los del *Road Design Manual* (RDM) de su Ministry of Public Works and Transport (agosto de 2018): un camión o bus, un bus de tres ejes y dos tractos con semirremolque. La tabla da sus medidas, sus altos y el radio mínimo de giro, el de la rueda delantera exterior, y ahí la pone cada vehículo. En el giro de 180°, el camión y los dos conjuntos pasan a menos de 5 cm de los otros dos radios que imprimen sus láminas, el de la esquina delantera y el del costado interior, salvo el WB12, que barre por dentro 0,22 m más. El bus no tiene lámina de giro, y los 12,0 m que le da la tabla pueden ser una errata: el bus de AASHTO de sus mismas cotas gira en 13,73 m. Si lo son, el bus real necesita una curva más abierta que la del modelo. Los otros dos vehículos del manual, el P y el WB19, son de AASHTO y la biblioteca ya los tiene: el Automóvil P 5,79 m (AASHTO) y el Tracto con semirremolque WB-19 21,03 m (AASHTO). La fricción lateral del manual es también la de **AASHTO (EE. UU.)**. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `la-rdm-camion` | Camión o bus SU, 9,10 m | Single unit truck Or bus |
+| `la-rdm-bus-3-ejes` | Bus de tres ejes B12, 12,20 m | Large bus (B12) |
+| `la-rdm-semirremolque-wb12` | Tracto con semirremolque WB12, 15,20 m | Trailer truck combination (WB12) |
+| `la-rdm-semirremolque-wb15` | Tracto con semirremolque WB15, 16,70 m | Trailer truck combination (WB15) |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

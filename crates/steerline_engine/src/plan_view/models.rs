@@ -208,6 +208,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         }
         ("tz-rgdm-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         ("ng-fmw-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        ("la-rdm-semirremolque-wb12" | "la-rdm-semirremolque-wb15", 0) => {
+            return commercial::cabover_tractor(sketch, 2.6)
+        }
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como

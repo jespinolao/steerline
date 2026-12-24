@@ -1,0 +1,15 @@
+# Camión o bus SU 9,10 m (RDM Laos): ficha de forma del modelo 3D. Vehículo
+# de diseño de Laos (RDM, 2018): la forma del camión de 2 ejes del DNIT de
+# Brasil, de sus mismas cotas en planta, de cabina avanzada con furgón, a
+# las medidas de su archivo. Cambian los colores.
+base = "br-dnit-co"
+vehicles = ["la-rdm-camion"]
+style = "furgon"
+
+[colors]
+paint = [234, 235, 231]
+paint_note = "color de catálogo: blanco perla (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [206, 215, 224]
+cargo_note = "furgón gris azulado claro (vehículo de diseño, sin catálogo)"

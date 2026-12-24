@@ -2882,6 +2882,75 @@ En metros. La esquina es la delantera exterior de la carrocería. Su radio impre
 - **Los dos vehículos de las plantillas de giro** (Figures 3-1 y 3-2, p. A 3-4). El manual los presenta como su automóvil y su camión, pero no son los de sus tablas: son el P y el SU de AASHTO, de 2,13 y 2,44 m de ancho. La biblioteca ya los tiene, como `aashto-p` y `aashto-su-9`, y dan los radios de las plantillas a 2 cm o menos.
 - **Vehículos mayores.** El manual no da ninguno. Si pasan del 10 % del tránsito, remite a otros manuales (pp. A 3-3 y B 3-6).
 
+## Vehículos de diseño de Laos (RDM)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Public Works and Transport de Laos, Department of Roads, *Road Design Manual* (RDM), edición final, agosto de 2018:
+- Table 3.2.3 «Design Vehicle Dimentions», p. 3-7: el largo, el ancho, el alto, los voladizos, la distancia entre ejes y el radio mínimo de giro de sus seis vehículos;
+- lámina «Design Vehicles», p. 3-8: la planta acotada de los seis;
+- láminas «Minimum Vehicle Turning Radius and Turning Path», pp. 3-9 a 3-11: el giro de 180° de cada uno, salvo el del bus, con tres radios: el de la rueda delantera exterior («Turning Radius»), el de la esquina delantera («max») y el de la rueda trasera interior («min»).
+
+**La edición.** El manual salió en 1981, se revisó en 1994 y en 1996, y se actualizó en 2018 (introducción, p. 3). La de 2018 se aprobó en agosto de ese año (Asian Development Bank, *Validation Report* PVR-1173, octubre de 2025, párrafo 18, p. 6). En septiembre de 2025, la República de Corea entregó al ministerio una revisión, con su traducción al lao (nota de su Embajada en Laos, 18-09-2025). No se halló su texto, y no se sabe si ya rige: puede traer otros vehículos.
+
+El manual da sus vehículos para usarlos mientras no haya más datos de los que circulan en el país (p. 3-7). Se agregan cuatro, con «(RDM Laos)» en su nombre, para no confundirlos con los de Kenia, cuyo manual lleva las mismas siglas:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `la-rdm-camion` | Single unit truck Or bus | 2,60 | 9,10 | 4,10 | 1,20 | 6,10 | — | 1,80 | 12,8 | 31,503° |
+| `la-rdm-bus-3-ejes` | Large bus (B12) | 2,60 | 12,20 | 3,70 | 1,80 | 7,85 | — | 2,55 | 12,0 | 45,271° |
+| `la-rdm-semirremolque-wb12` | Trailer truck combination (WB12) | 2,60 | 15,20 | 4,10 | 1,20 | 4,00 + 7,60 | 0 | 2,40 | 12,2 | 21,364° |
+| `la-rdm-semirremolque-wb15` | Trailer truck combination (WB15) | 2,60 | 16,70 | 4,10 | 0,90 | 5,50 + 9,10 | 0 | 1,20 | 13,7 | 26,058° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su par, y, en el semirremolque, de su pivote al centro de su par. «Enganches» da dónde va el pivote: 0, sobre el eje trasero del tracto o sobre el centro de su par. El voladizo trasero es el de la última unidad, desde el centro de su par.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su cara exterior, puesta en el costado de la carrocería, donde la dibujan las plantas. Las láminas lo llevan a la trayectoria «Path of Left Front Wheel».
+- **El bus no tiene lámina de giro, y su radio puede ser una errata.** La tabla da 12,0 m, en la misma columna que los demás, y se lee igual. Pero las cotas de su fila son las del BUS-12 de AASHTO de 2004, que gira en 13,73 m. Los 12,0 m coinciden con el radio de otro bus de esa edición, el escolar largo, el S-BUS-12: 12,01 m, con el mismo largo, pero con 6,10 m entre ejes. Las láminas de los dos las reproduce la SIECA (*Manual Centroamericano de Normas para el Diseño Geométrico de Carreteras con enfoque de Gestión de Riesgo y Seguridad Vial*, 3.ª edición, 2011, Figuras A1.5 y A1.9, pp. 399 y 403). Los capítulos del manual no dan con qué comprobarlo. Rige lo impreso, que da 45,3°; con 13,73 m serían 38,2°. **Si es una errata, el bus necesita una curva más abierta que la del modelo:** en el giro de 180°, su esquina pasaría a 14,83 m del centro, y no a 13,24.
+- **Los ejes traseros del bus.** La tabla los pone a 7,3 y 8,4 m del delantero, y la planta los dibuja a uno y otro lado de los 7,3 m. Se sigue la tabla, por dos razones:
+  - Sus cotas son las del BUS-12 (SIECA, Figura A1.1, p. 394), y la lámina de ese bus pone el segundo eje a 7,32 m del delantero y el tercero, 1,13 m detrás.
+  - Con ella, el bus barre 0,45 m más por dentro en una vuelta entera (lado seguro), aunque su ángulo es el mayor de los dos: con los ejes de la planta serían 41,6°. En una sola cosa ocupa menos: al entrar en el giro, su cola sale 0,09 m del costado, y no los 0,17 m de la otra lectura.
+- **Los 0,10 m que le faltan al bus.** Las cotas de la tabla suman 12,1 m, y su largo impreso es de 12,2. Van en la cola.
+- **Los pivotes y los frentes de los semirremolques,** que el manual no da, van donde los acotan otras láminas:
+  - en el WB12, la del WB-12 de AASHTO que reproduce la SIECA (Figura A1.13, p. 407): el pivote, sobre el eje trasero del tracto, y el frente, 0,91 m delante;
+  - en el WB15, la lámina 2.02.402G de REDEVU, la de un vehículo de sus mismas cotas: el pivote, sobre el centro del par del tracto, y el frente, 1,30 m delante.
+- **Las colas de los tractos:** la línea fina que las plantas dibujan detrás de su eje o de su par trasero, leída a escala: 0,95 m el WB12 y 1,48 m el WB15.
+- **Ejes equivalentes:** en el centro de cada par.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como lo dibujan las plantas, con un neumático de 0,30 m.
+- **El ancho,** 2,6 m en los cuatro, pasa del máximo legal de los camiones de Laos, 2,50 m (Decisión n.º 9393/MPWT, de 13-04-2023, artículo 14). Rige el de la norma, el lado seguro.
+- **Alturas:** las de la tabla: 3,7 m el bus y 4,1 m los demás, en el camión el extremo superior de su rango (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0). Las plantas las dibujan redondeadas, sin acotarlas.
+- **Dibujos:** el camión toma la forma del CO del DNIT de Brasil, de cabina avanzada con furgón, porque sus plantas tienen las mismas cotas. Los dos tractos son de cabina avanzada, como los que circulan en Laos. El del WB15 lleva una plataforma sobre el bastidor: con 5,50 m entre ejes, la cabina queda lejos del semirremolque. El bus es un autocar de tres ejes con los colores de los buses de la empresa estatal de Vientián, verde y blanco, y la puerta a la derecha, porque en Laos se circula por ese lado.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/rdm_laos.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y el de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, los pivotes y las ruedas, y que los cuatro sostienen el círculo de su radio. Y hace el giro de 180° de las láminas, a giro máximo:
+
+| Vehículo | Esquina, lámina | Esquina, modelo | Interior, lámina | Interior, modelo | Interior del modelo en una vuelta entera |
+|---|---|---|---|---|---|
+| SU | 13,4 | 13,41 | 8,7 | 8,67 | 8,65 |
+| WB12 | 12,6 | 12,64 | 6,1 | 5,88 | 5,54 |
+| WB15 | 14,1 | 14,09 | 6,0 | 6,03 | 5,31 |
+
+Radios desde el centro del giro, en metros. El manual no dice cómo trazó los suyos: en el modelo, el centro del eje delantero pasa de la recta al círculo sin transición. Las láminas dibujan el arco y el vehículo a escalas distintas, así que solo se comparan sus cifras.
+
+- **Las láminas imprimen sus radios al decímetro,** y el modelo queda a menos de 5 cm de ellos, salvo en uno. El costado interior del WB15 pasa 3 cm por fuera de los 6,0 m, y su esquina, 1 cm por dentro de los 14,1: menos que ese redondeo.
+- **El WB12 barre por dentro 0,22 m más que su lámina,** del lado seguro. Los 6,1 m pedirían el pivote 0,27 m detrás del eje trasero del tracto, o un ángulo 0,3° menor: rige el radio de giro, el de la tabla. La prueba deja la diferencia a la vista (`WB12_FARTHER_IN`).
+- **En un giro más largo,** los dos conjuntos se cierran más hacia el centro que en el de 180°, como muestra la última columna.
+- **El bus,** sin lámina en el manual, se compara con la del BUS-12 de AASHTO. Con el centro de su eje delantero en el radio de esa lámina, 12,44 m, pasa a 8,43 m por dentro y a 14,59 m por fuera, frente a los 8,41 y 14,58 impresos. Con los ejes donde los dibuja la planta del manual pasaría a 8,82 m por dentro (`PLAN_OUTSIDE`). Lo que su cola sale de menos está en `TAIL_SWINGS_LESS`, y lo que su esquina saldría de más con los 13,73 m, en `CORNER_FARTHER_OUT`.
+
+La misma prueba comprueba las dos filas que no se agregaron y la fricción lateral del manual (abajo).
+
+### Lo que no se agregó
+
+- **El automóvil, el P, y el semirremolque largo, el WB19.** Son vehículos de AASHTO que la biblioteca ya tiene, a 5 cm o menos en cada cota de la planta y en el radio de giro. Sirven en su lugar:
+  - el `aashto-p` (Automóvil P 5,79 m), que gira en 7,26 m, y no en 7,3: en el giro de 180°, su esquina pasa a 7,79 m, y no a los 7,9 de la lámina (p. 3-9). Mide 1,92 m de alto, y no los 1,3 m que imprime el manual, los de un sedán bajo;
+  - el `aashto-wb-19` (Tracto con semirremolque WB-19 21,03 m), que gira en 13,66 m, y no en 13,7. El manual dice que es el mayor vehículo de diseño del país (Table 3.4.9, nota, p. 3-95).
+- **Los vehículos de sus tablas de intersecciones.** Las tablas de los bordes de giro (3.4.5 y 3.4.6, pp. 3-83 y 3-84) son de AASHTO de 2011 y nombran, además del P y del WB19, el SU-9, el SU-12 y el WB-12. Son los de AASHTO, `aashto-su-9`, `aashto-su-12` y `aashto-wb-12`, y no los de esta sección: el SU-9 mide 2,44 m de ancho, y el WB-12, 13,87 m de largo.
+- **Una tabla de fricción lateral.** La del manual (Table 3.3.9, p. 3-34) es la de AASHTO, valor por valor: en un dibujo de Laos se elige esa norma (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+- **Nada de los apéndices F y G,** las normas de la ASEAN y de la red asiática, que el manual aplica a las carreteras internacionales (pp. 1-4 y 3-68). Los apéndices no se leyeron, pero sí esas normas: el anexo B del *Ministerial Understanding on the Development of the ASEAN Highway Network Project* (1999) y el anexo II del *Intergovernmental Agreement on the Asian Highway Network* (2004). Ninguna da vehículos de diseño. La primera recomienda otra fricción lateral (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

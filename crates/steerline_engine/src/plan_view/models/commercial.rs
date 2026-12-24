@@ -1706,6 +1706,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "zm-rda-bus"
             | "ng-fmw-bus"
             | "mw-lvrm-bus"
+            | "la-rdm-bus-3-ejes"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {

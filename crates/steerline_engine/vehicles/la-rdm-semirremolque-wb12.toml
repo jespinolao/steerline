@@ -1,0 +1,78 @@
+# Tracto con semirremolque WB12 15,20 m (RDM Laos): el «Trailer truck
+# combination (WB12)», tracto de dos ejes y semirremolque de dos, vehículo de
+# diseño de Laos, Ministry of Public Works and Transport, Road Design Manual
+# (agosto de 2018), Table 3.2.3.
+id = "la-rdm-semirremolque-wb12"
+name = "Tracto con semirremolque WB12 15,20 m (RDM Laos)"
+class = "Trailer truck combination (WB12)"
+# atan(4.00 / (sqrt(12.20² - 4.00²) - 1.30)) = 21.364°
+max_steer = 0.372874
+silueta = "semirremolque"
+
+[[units]]
+length = 6.150
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)", locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Trailer truck combination (WB12)», columna «Height»: 4,1 m", derived = "La tabla da un solo alto para el conjunto; se aplica también al tracto (lado seguro), y el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.200
+rear_overhang = 0.950
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.200
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.910
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)", locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Trailer truck combination (WB12)», columna «Height»: 4,1 m" }
+front_overhang = 0.910
+rear_overhang = 2.400
+corner_chamfer = 0.0
+towed_from_hitch = 7.600
+
+[units.rear_axle]
+position = 8.510
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Trailer truck combination (WB12)»: largo 15,2, ancho 2,6, voladizos 1,2 y 1,8 y batalla 12,2 m; láminas de las pp. 3-8 y 3-10, WB12: planta acotada con «1.2», «4.0», «7.0», «1.2» y «1.8» desde el frente, «12.2» entre los ejes extremos, «15.2» de largo y «2.6» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,20 + 4,00 + 7,00 + 1,20 + 1,80 = 15,20 m. Los dos ejes del semirremolque se tratan con uno equivalente en su centro: 7,00 + 1,20 / 2 = 7,60 m del eje trasero del tracto, donde va el pivote (fuente siguiente), y 1,20 / 2 + 1,80 = 2,40 m de voladizo trasero. La planta dibuja, sin acotarla, una línea fina detrás del eje trasero del tracto, que se lee como su cola: a escala, a 0,94 m del eje en una lámina y a 0,95 en la otra; se toma la mayor"
+
+[[sources]]
+document = "SIECA · Manual Centroamericano de Normas para el Diseño Geométrico de Carreteras con enfoque de Gestión de Riesgo y Seguridad Vial, 3.ª edición (2011)"
+locator = "Figura A1.13, p. 407, WB-12: el pivote, sobre el eje trasero del tracto, a «3.81 m» del delantero, y a «7.77 m» del centro de los dos ejes del semirremolque; el frente del semirremolque, «0.91 m» delante del pivote; la SIECA la toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2004), según la bibliografía del anexo (p. 418)"
+variant = "Standard"
+fields = ["hitch_from_rear_axle", "front_overhang"]
+derived = "El manual de Laos no da el pivote ni el frente del semirremolque: se ponen donde los acota esta lámina, la del vehículo de AASHTO del mismo nombre, más corto. Con el pivote ahí, el conjunto barre por dentro 0,22 m más de lo que imprime la lámina de giro del manual (lado seguro)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Trailer truck combination (WB12)»: no da vías ni neumáticos; láminas de las pp. 3-8 y 3-10, WB12: la planta dibuja las ruedas, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da vías ni neumáticos. La planta dibuja cada rueda con la cara exterior en el costado de la carrocería, y ahí se pone (vía + ancho de neumático = ancho), con un neumático de 0,30 m: a escala, los dibuja de unos 0,3 m. Vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales (lado seguro)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Trailer truck combination (WB12)»: «Min. Turning Radius», 12,2 m; lámina de giro, p. 3-10, WB12: «Turning Radius», «12.2 min», es el radio de «Path of Left Front Wheel»; el «max», «12.6», el de «Path of Overhang», y el «min», «6.1», el de «Path of Right Rear Wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se lee en la cara exterior del neumático, en el costado de la carrocería, donde la dibuja la planta. δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,00 m, w = 2,60 m y R = 12,20 m: atan(4,00 / (√(12,20² − 4,00²) − 1,30)) = 21,364°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con ese ángulo, en el giro de 180°, la esquina delantera exterior pasa a 12,64 m, frente a los 12,6 de la lámina, y el costado interior, a 5,88 m, 0,22 m por dentro de sus 6,1 (lado seguro; prueba crates/steerline_engine/tests/rdm_laos.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "láminas de las pp. 3-8 y 3-10, WB12: la planta dibuja redondeadas las esquinas, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

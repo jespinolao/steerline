@@ -958,6 +958,15 @@ And three design vehicles of Malawi, those of the *Low Volume Roads Manual* (LVR
 | `mw-lvrm-camion` | Truck DV3, 9.10 m | Single unit truck |
 | `mw-lvrm-bus` | Bus DV4, 12.30 m | Single unit bus |
 
+And four design vehicles of Laos, those of the *Road Design Manual* (RDM) of its Ministry of Public Works and Transport (August 2018): a truck or bus, a three-axle bus and two tractor-semitrailers. The table gives their dimensions, their heights and the minimum turning radius, that of the outer front wheel, and each vehicle puts its wheel there. In the 180° turn, the truck and the two combinations pass less than 5 cm from the other two radii that their plates print, that of the front corner and that of the inner side, except the WB12, which sweeps 0.22 m more on the inside. The bus has no turning plate, and the 12.0 m that the table gives it may be a misprint: the AASHTO bus of the same dimensions turns on 13.73 m. If so, the real bus needs a wider turn than the model's. The manual's other two vehicles, the P and the WB19, are AASHTO's, and the library already has them: the Passenger car P 5.79 m (AASHTO) and the Tractor-semitrailer WB-19 21.03 m (AASHTO). The manual's side friction is also that of **AASHTO (USA)**. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `la-rdm-camion` | Truck or bus SU, 9.10 m | Single unit truck Or bus |
+| `la-rdm-bus-3-ejes` | 3-axle bus B12, 12.20 m | Large bus (B12) |
+| `la-rdm-semirremolque-wb12` | Tractor-semitrailer WB12, 15.20 m | Trailer truck combination (WB12) |
+| `la-rdm-semirremolque-wb15` | Tractor-semitrailer WB15, 16.70 m | Trailer truck combination (WB15) |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

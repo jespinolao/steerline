@@ -1,0 +1,69 @@
+# Bus de tres ejes B12 12,20 m (RDM Laos): el «Large bus (B12)», vehículo de
+# diseño de Laos, Ministry of Public Works and Transport, Road Design Manual
+# (agosto de 2018), Table 3.2.3.
+id = "la-rdm-bus-3-ejes"
+name = "Bus de tres ejes B12 12,20 m (RDM Laos)"
+class = "Large bus (B12)"
+# atan(7.85 / (sqrt(12.00² - 7.85²) - 1.30)) = 45.271°
+max_steer = 0.790120
+silueta = "bus"
+
+[[units]]
+length = 12.200
+width = 2.600
+height = { metres = 3.7, basis = "design", document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)", locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Large bus (B12)», columna «Height»: 3,7 m" }
+front_overhang = 1.800
+rear_overhang = 2.550
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.800
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.650
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Large bus (B12)»: largo 12,2, ancho 2,6, voladizos 1,8 y 1,9 y batalla «7.3 +1.1» m; lámina «Design Vehicles», p. 3-8, B12: planta acotada con «1.8», «7.3» y «3.1» desde el frente, «12.2» de largo y «2.6» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla da la batalla en dos tramos: 7,3 m del eje delantero al segundo y 1,1 m de este al tercero. Los dos ejes traseros se tratan con uno equivalente en su centro: 7,30 + 1,10 / 2 = 7,85 m. El voladizo trasero, desde ese centro, cierra el largo impreso: 12,20 − 1,80 − 7,85 = 2,55 m. Los 1,9 m de la tabla van detrás del último eje, y con ellos las cotas suman 12,1 m: los 0,10 m que faltan se ponen en la cola. La planta no coincide con la tabla: dibuja los dos ejes a uno y otro lado de los 7,3 m, y no el segundo en ellos. Se sigue la tabla, con la que el bus barre 0,45 m más por dentro en un giro sostenido (lado seguro), aunque al entrar en el giro la cola sale 0,09 m del costado, y no 0,17 (prueba crates/steerline_engine/tests/rdm_laos.rs). Sus cotas son las de un bus de AASHTO, cuya lámina aclara dónde van los ejes (fuente siguiente)"
+
+[[sources]]
+document = "SIECA · Manual Centroamericano de Normas para el Diseño Geométrico de Carreteras con enfoque de Gestión de Riesgo y Seguridad Vial, 3.ª edición (2011)"
+locator = "Figura A1.1 «Dimensiones de los Vehículos de Diseño», p. 394, fila BUS-12: las mismas cotas que la fila «Large bus (B12)», con WB1 «7.30», WB2 «1.10» y el voladizo trasero, «1.9», desde el último eje (nota a); Figura A1.5, p. 399, BUS-12: «7.32 m» hasta el segundo eje y «1.13 m» hasta el tercero; radio mínimo «13.73 m», CTR, el del centro del eje delantero, «12.44 m», «14.58 m max.» y «8.41 m min.»; la SIECA las toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2004), según la bibliografía del anexo (p. 418)"
+variant = "Standard"
+fields = ["wheelbase"]
+derived = "Comprueba la lectura de la batalla. Con el centro del eje delantero sobre el CTR de la lámina, 12,44 m, y el eje equivalente a 7,85 m, el bus pasa en el giro de 180° a 8,43 m por dentro y a 14,59 m por fuera, a 3 cm o menos de lo impreso. Con los dos ejes a uno y otro lado de los 7,3 m, como los dibuja la planta del manual de Laos, pasaría a 8,82 m por dentro (prueba crates/steerline_engine/tests/rdm_laos.rs)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Large bus (B12)»: no da vías ni neumáticos; lámina «Design Vehicles», p. 3-8, B12: la planta dibuja las ruedas, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da vías ni neumáticos. La planta dibuja cada rueda con la cara exterior en el costado de la carrocería, y ahí se pone (vía + ancho de neumático = ancho), con un neumático de 0,30 m: a escala, los dibuja de unos 0,3 m. Vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales (lado seguro)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Large bus (B12)»: «Min. Turning Radius», 12,0 m; láminas «Minimum Vehicle Turning Radius and Turning Path», pp. 3-9 a 3-11: en los otros cinco vehículos, «Turning Radius» es el radio de «Path of Left Front Wheel»; el B12 no tiene lámina de giro"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dibuja el giro del B12. La tabla da su radio en la misma columna que los de los otros cinco vehículos, y en las láminas de estos lo recorre la rueda delantera exterior. Se lee en la cara exterior del neumático, en el costado de la carrocería: con esa lectura, la esquina delantera de tres de ellos, el SU, el WB12 y el WB15, pasa a 5 cm o menos del radio máximo que imprime su lámina. δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,85 m, w = 2,60 m y R = 12,00 m: atan(7,85 / (√(12,00² − 7,85²) − 1,30)) = 45,271°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Los 12,0 m pueden ser una errata (fuente siguiente): rige el radio que imprime el manual. Con los ejes donde los dibuja la planta del manual, el ángulo sería menor, 41,593°, pero el bus barrería menos por dentro: se siguen los de la tabla"
+
+[[sources]]
+document = "SIECA · Manual Centroamericano de Normas para el Diseño Geométrico de Carreteras con enfoque de Gestión de Riesgo y Seguridad Vial, 3.ª edición (2011)"
+locator = "Figura A1.5, p. 399, BUS-12, el de las mismas cotas que la fila «Large bus (B12)»: radio mínimo «13.73 m»; Figura A1.9, p. 403, S-BUS-12, el bus escolar largo: «12.20 m» de largo, «6.10 m» entre ejes y radio mínimo «12.01 m»; la SIECA las toma de AASHTO, A Policy on Geometric Design of Highways and Streets (2004), según la bibliografía del anexo (p. 418)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Los 12,0 m pueden ser una errata. Las cotas de la fila son las del BUS-12, que gira en 13,73 m; los 12,0 m coinciden con el radio del S-BUS-12, que mide lo mismo de largo, pero lleva 6,10 m entre ejes. Los capítulos del manual no dan con qué comprobarlo, y se deja lo impreso. Si es una errata, el bus necesita una curva más abierta que la del modelo: con 13,73 m, el ángulo sería de 38,231° y, en el giro de 180°, su esquina delantera pasaría a 14,83 m del centro, y no a 13,24 (prueba crates/steerline_engine/tests/rdm_laos.rs)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "lámina «Design Vehicles», p. 3-8, B12: la planta dibuja redondeadas las esquinas, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

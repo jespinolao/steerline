@@ -556,6 +556,13 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("ca-on-mto-doble-lcv", 0) => &[-0.6565, 0.6565],
         ("ca-on-mto-doble-lcv", 1) | ("ca-on-mto-doble-lcv", 3) => &[-1.365, 0.0, 1.365],
         ("ca-on-mto-doble-lcv", 2) => &[-0.6825, 0.6825],
+        // Vehículos de Laos (RDM, 2018, Table 3.2.3 y planta de la p. 3-8): los
+        // dos traseros del bus, a 1,1 m, como da la tabla, y los demás pares, a
+        // los 1,2 m que acota su planta.
+        ("la-rdm-bus-3-ejes", 0) => &[-0.55, 0.55],
+        ("la-rdm-semirremolque-wb12", 1)
+        | ("la-rdm-semirremolque-wb15", 0)
+        | ("la-rdm-semirremolque-wb15", 1) => &[-0.6, 0.6],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1844,7 +1851,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 412);
+        assert_eq!(vehicles.len(), 416);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

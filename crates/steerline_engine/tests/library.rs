@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 412);
+    assert_eq!(ids.len(), 416);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 412);
+    assert_eq!(ids.len(), 416);
 }
 
 #[test]
@@ -481,6 +481,7 @@ fn every_builtin_names_its_silhouette() {
             | "zm-rda-bus"
             | "ng-fmw-bus"
             | "mw-lvrm-bus"
+            | "la-rdm-bus-3-ejes"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -580,6 +581,7 @@ fn every_builtin_names_its_silhouette() {
             | "zm-rda-camion-9"
             | "ng-fmw-camion"
             | "mw-lvrm-camion"
+            | "la-rdm-camion"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -668,6 +670,8 @@ fn every_builtin_names_its_silhouette() {
             | "ca-on-mto-doble-lcv"
             | "tz-rgdm-semirremolque"
             | "ng-fmw-semirremolque"
+            | "la-rdm-semirremolque-wb12"
+            | "la-rdm-semirremolque-wb15"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

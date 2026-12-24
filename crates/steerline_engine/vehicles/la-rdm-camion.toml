@@ -1,0 +1,55 @@
+# Camión o bus SU 9,10 m (RDM Laos): el «Single unit truck Or bus», el SU de
+# sus láminas, vehículo de diseño de Laos, Ministry of Public Works and
+# Transport, Road Design Manual (agosto de 2018), Table 3.2.3.
+id = "la-rdm-camion"
+name = "Camión o bus SU 9,10 m (RDM Laos)"
+class = "Single unit truck Or bus"
+# atan(6.10 / (sqrt(12.80² - 6.10²) - 1.30)) = 31.503°
+max_steer = 0.549836
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)", locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Single unit truck Or bus», columna «Height»: «3.4 - 4.1»", derived = "La tabla da un rango, de 3,4 a 4,1 m: se toma el extremo superior (lado seguro)" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Single unit truck Or bus»: largo 9,1, ancho 2,6, voladizos 1,2 y 1,8 y batalla 6,1 m; láminas de las pp. 3-8 y 3-9, SU: planta acotada con «1.2», «6.1» y «1.8» desde el frente, «9.1» de largo y «2.6» de ancho, y ruedas dobles en el eje trasero"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 1,80 = 9,10 m"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Single unit truck Or bus»: no da vías ni neumáticos; láminas de las pp. 3-8 y 3-9, SU: la planta dibuja las ruedas, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no da vías ni neumáticos. La planta dibuja cada rueda con la cara exterior en el costado de la carrocería, y ahí se pone (vía + ancho de neumático = ancho), con un neumático de 0,30 m: a escala, los dibuja de unos 0,3 m. Vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales (lado seguro)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "Table 3.2.3 «Design Vehicle Dimentions», p. 3-7, fila «Single unit truck Or bus»: «Min. Turning Radius», 12,8 m; lámina de giro, p. 3-9, SU: «Turning Radius», «12.8 min», es el radio de «Path of Left Front Wheel»; el «max», «13.4», el de «Path of Overhang», y el «min», «8.7», el de «Path of Right Rear Wheel»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se lee en la cara exterior del neumático, en el costado de la carrocería, donde la dibuja la planta. δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 12,80 m: atan(6,10 / (√(12,80² − 6,10²) − 1,30)) = 31,503°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con ese ángulo, en el giro de 180°, la esquina delantera exterior pasa a 13,41 m, frente a los 13,4 de la lámina, y el costado interior, a 8,67 m, frente a sus 8,7: 3 cm por dentro (prueba crates/steerline_engine/tests/rdm_laos.rs)"
+
+[[sources]]
+document = "Ministry of Public Works and Transport (Laos) · Road Design Manual (agosto de 2018)"
+locator = "láminas de las pp. 3-8 y 3-9, SU: la planta dibuja redondeadas las esquinas, sin acotarlas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"
