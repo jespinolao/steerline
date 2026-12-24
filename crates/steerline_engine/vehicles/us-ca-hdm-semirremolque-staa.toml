@@ -1,0 +1,82 @@
+# Tracto con semirremolque STAA 21,95 m (HDM): el «STAA Design Vehicle»,
+# tracto de tres ejes con un semirremolque de 48 pies y dos ejes, el que el
+# manual pide en la red nacional de camiones, en sus accesos y en las demás
+# rutas del estado, vehículo de diseño de las carreteras de California
+# (Estados Unidos), Caltrans, Highway Design Manual (HDM), 7.ª edición,
+# capítulo 400 (septiembre de 2023), Index 404.4 y Figure 404.5A.
+id = "us-ca-hdm-semirremolque-staa"
+name = "Tracto con semirremolque STAA 21,95 m (HDM)"
+class = "STAA Design Vehicle"
+# asin(7.010 / 15.822) = 26.299°
+max_steer = 0.458997
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "semirremolque"
+
+[[units]]
+length = 9.579
+width = 2.591
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "El manual no da alturas. Se toma el alto del Volvo VNL 860, un tracto de litera y techo alto que se vende en todo Estados Unidos, el más alto de su manual de carrocería: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal del estado es de 14 pies, 4,267 m (California Vehicle Code, artículo 35250)" }
+front_overhang = 1.219
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.219
+track = 2.291
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.229
+track = 2.291
+tyre_width = 0.30
+
+[[units]]
+length = 14.631
+width = 2.591
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "El manual no da alturas, y su vista lateral no sirve para medirlas: dibuja el tracto y el semirremolque a escalas distintas. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. El máximo legal del estado es de 14 pies, 4,267 m (California Vehicle Code, artículo 35250); uno más alto que 13 pies y 6 pulgadas solo circula por las vías que su dueño juzgue seguras" }
+front_overhang = 0.914
+rear_overhang = 1.220
+corner_chamfer = 0.0
+towed_from_hitch = 12.497
+
+[units.rear_axle]
+position = 13.411
+track = 2.291
+tyre_width = 0.30
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5A «STAA Design Vehicle 56-Foot Radius», p. 400-19, «STAA - STANDARD»: vista lateral, «4′», «23′», «0′», «3′», «41′» y «48′»; planta, «4 ft», «23 ft», «41 ft», «4 ft» y «8.5 ft»; «Tractor Width» y «Trailer Width», 8.5′; Index 404.4(1)(b) «STAA Design Vehicle», p. 400-16: semirremolque de 48 pies, 43 pies del pivote al último eje («KPRA») y 23 pies entre ejes del tracto"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cotas en pies, llevadas a metros (1 pie = 0,3048 m) y redondeadas al milímetro. Tracto: 4 pies = 1,219 m de voladizo delantero y 23 pies = 7,010 m hasta el centro de su par de ejes, con el pivote sobre él. Semirremolque: 3 pies = 0,914 m del frente al pivote, 41 pies = 12,497 m del pivote al centro de su par y, para cerrar sus 48 pies, 48 − 3 − 41 = 4 pies de voladizo trasero, que se dejan en 1,220 m para que el redondeo no acorte el conjunto. Largo total: 4 + 23 + 41 + 4 = 72 pies = 21,946 m. Cada par de ejes se trata con uno equivalente en su centro. Los dos ejes del semirremolque se dibujan a 4 pies = 1,22 m uno de otro: los 43 pies del texto llegan al último eje, y los 41 de la lámina, al centro del par, así que su separación es el doble de los 2 pies de diferencia. Los del tracto, sin acotar, se dibujan a 4,2 pies = 1,28 m, leídos a escala en la planta, con el largo por escala. La cola del tracto, que la figura tampoco acota, va 1,35 m detrás del centro de su par, como en el WB-19 y el WB-20 de AASHTO de la biblioteca: es más que los 4 pies = 1,219 m a que la planta dibuja el borde de sus últimos neumáticos (lado seguro). Su cabina mide 19 pies = 5,791 m del frente al fin de la litera"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5A «STAA Design Vehicle 56-Foot Radius», p. 400-19: «Tractor Track» y «Trailer Track», 8.5′; Index 404.5(3) y (4), p. 400-18: la vía es la «axle width, measured from outside face of tires»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual mide la vía entre las caras exteriores de los neumáticos y le da el ancho de la carrocería, 8,5 pies = 2,591 m: esas caras quedan en el costado. No da el ancho del neumático, que se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: de centro a centro, 2,591 − 0,30 = 2,291 m en todos los ejes"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5A «STAA Design Vehicle 56-Foot Radius», p. 400-19: «56.16 ft», con la nota «Radius to outside wheel at beginning of curve», y «Steering Lock Angle», 26.3 degrees; Index 404.5, p. 400-18: el radio de la plantilla se mide «to the outside front wheel path at the beginning of the curve»; Index 404.5(6), p. 400-26: el ángulo es el máximo que giran las ruedas directrices, el promedio de las dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el de la cara exterior de la rueda delantera exterior donde empieza la curva: ahí el vehículo sigue recto y su eje delantero apunta al centro del giro. El centro de ese eje, a media vía de la rueda, recorre entonces un círculo de 56,16 − 8,5 / 2 = 51,91 pies = 15,822 m, y δ = asin(L / R), con L = 7,010 m: asin(7,010 / 15,822) = 26,299°, redondeado hacia abajo (prueba crates/steerline_engine/tests/hdm.rs). Es el tope de la dirección que imprime la lámina, 26,3°, leído como el ángulo único del modelo, salvo por el redondeo del radio, y se toma el menor de los dos (lado seguro). Con esta lectura el modelo repite las curvas de la plantilla, leídas a escala, en sus seis giros, de 30° a 180°: en el de 180°, el costado interior se acerca a 7,03 m del centro, la esquina delantera exterior pasa a 17,53 m y el vehículo barre 10,50 m, y en la plantilla, 7,02, 17,53 y 10,50 m. Dentro del giro la rueda se cierra, y también la traza de los neumáticos de la plantilla: a tope pasa a 16,99 m, 0,12 m por dentro del radio impreso. Si el radio fuera el de ese giro ya sostenido, el ángulo sería de 26,08°, y el modelo giraría más abierto que la plantilla. La lámina de la p. 400-20 repite el vehículo en un giro más abierto, de 67 pies, para donde no tenga que detenerse antes de entrar (p. 400-15)"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5A «STAA Design Vehicle 56-Foot Radius», p. 400-19: «Articulating Angle», 70 degrees; Index 404.5(7), p. 400-26: es el ángulo máximo entre las dos unidades"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "Tope de la articulación que da el manual, 70°: 1,221730 rad, redondeado hacia abajo"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5A «STAA Design Vehicle 56-Foot Radius», p. 400-19: la planta dibuja la cabina del tracto y el semirremolque como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

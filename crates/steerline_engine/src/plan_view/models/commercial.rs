@@ -1598,6 +1598,8 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
 /// el Volvo Access, sus tres salidas de emergencia y sus tres domos. En el
 /// Eletra Escolar, como lo muestran las imágenes de Eletra: la caja con
 /// rejillas de adelante, la cubierta del techo y el climatizador de atrás. El
+/// bus o casa rodante de California lleva los tres equipos de aire
+/// acondicionado de una casa rodante. El
 /// Volvo Procity y el ie tram 12 m, de techo liso, y los Eletra Básico, cuyo
 /// carenado cubre el techo, no llevan nada a la vista.
 fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
@@ -1633,6 +1635,11 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (3.41, 4.04, 0.55, true),
             (4.12, 7.77, 0.70, false),
             (7.85, 10.75, 0.80, true),
+        ],
+        "us-ca-hdm-bus-14" => &[
+            (2.75, 3.75, 0.36, false),
+            (6.35, 7.35, 0.36, false),
+            (10.10, 11.10, 0.36, false),
         ],
         "ficha-bus-volvo-procity-euro-6"
         | "ficha-bus-irizar-ie-tram-12"
@@ -1687,6 +1694,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "am-hhshn-bus"
             | "ua-hbn-bus-2-ejes"
             | "ua-hbn-bus-3-ejes"
+            | "us-ca-hdm-bus-12"
+            | "us-ca-hdm-bus-14"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {
@@ -1775,6 +1784,10 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         | "il-hanchayot-bus-articulado-largo" => Some((0.30, 0.66)),
         // El de Mozambique, con el carenado de sus cilindros de gas.
         "mz-ane-bus" => Some((0.25, 0.78)),
+        // Los de California: el de 40 pies, solo con sus dos escotillas, y el
+        // articulado, con la forma de los de línea de los Países Bajos.
+        "us-ca-hdm-bus-12" => None,
+        "us-ca-hdm-bus-articulado" => Some((0.30, 0.66)),
         // Los de línea de los Países Bajos, en cada unidad del articulado.
         "nl-crow-bus-2-ejes" | "nl-crow-bus-3-ejes" | "nl-crow-bus-articulado" => {
             Some((0.30, 0.66))
@@ -1879,6 +1892,12 @@ pub(super) fn tractor(sketch: &mut Sketch<'_>) {
 pub(super) fn cabover_tractor(sketch: &mut Sketch<'_>, back: f64) {
     let cab = (back / sketch.unit.length).clamp(0.1, 0.6);
     tractor_with_cab(sketch, cab, false);
+}
+
+/// Tracto de capó con litera: su cabina llega hasta `back` metros del frente,
+/// donde la lámina de su norma acota el fin de la litera.
+pub(super) fn sleeper_tractor(sketch: &mut Sketch<'_>, back: f64) {
+    tractor_with_cab(sketch, back / sketch.unit.length, true);
 }
 
 /// Cabina hasta `cab` (fracción del largo), con litera si `sleeper`, y el

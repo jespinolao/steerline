@@ -46,6 +46,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 | Country or region | Standard | Design vehicles | Side friction table |
 |---|---|---:|---|
 | USA | AASHTO | 19 | AASHTO |
+| USA (California) | HDM | 5 | HDM 2023 |
 | Canada (British Columbia) | BC MoTI | 7 | BC MoTI 2019 |
 | Mexico | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |

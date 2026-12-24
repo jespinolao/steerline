@@ -1175,6 +1175,140 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// California: el *Highway Design Manual* de Caltrans (capítulo 200, septiembre
+/// de 2023), Figure 202.2, p. 200-18, en millas por hora, que Steerline pasa a
+/// km/h, a la décima. Con ella salen los radios mínimos impresos en las Tables
+/// 202.2A a 202.2E (pp. 200-13 a 200-17), de un 0,1 a un 0,8 % por encima, también
+/// los de 35 y 45 millas por hora, donde la tabla se interpola. A 25, el manual
+/// usa 0,23 y la interpolación da 0,235: esos radios salen hasta un 1,6 % por
+/// debajo.
+#[test]
+fn hdm_2023_is_its_figure_202_2() {
+    const MPH: f64 = 1.609344;
+    let figure = [
+        (20.0, 0.27),
+        (30.0, 0.20),
+        (40.0, 0.16),
+        (50.0, 0.14),
+        (55.0, 0.13),
+        (60.0, 0.12),
+        (65.0, 0.11),
+        (70.0, 0.10),
+        (75.0, 0.09),
+        (80.0, 0.08),
+    ];
+    let rows = figure.map(|(mph, f)| ((mph * MPH * 10.0_f64).round() / 10.0, f));
+    assert_eq!(Standard::UsCaHdm2023.table(), &rows);
+    // Por peralte, el radio mínimo impreso, en pies, de cada velocidad.
+    let radii: [(f64, &[(f64, f64)]); 5] = [
+        (
+            0.04,
+            &[
+                (20.0, 86.0),
+                (25.0, 154.0),
+                (30.0, 250.0),
+                (35.0, 371.0),
+                (40.0, 533.0),
+                (45.0, 711.0),
+                (50.0, 926.0),
+            ],
+        ),
+        (
+            0.06,
+            &[
+                (20.0, 81.0),
+                (25.0, 144.0),
+                (30.0, 231.0),
+                (35.0, 340.0),
+                (40.0, 485.0),
+                (45.0, 643.0),
+                (50.0, 833.0),
+                (55.0, 1060.0),
+                (60.0, 1330.0),
+            ],
+        ),
+        (
+            0.08,
+            &[
+                (20.0, 76.0),
+                (25.0, 134.0),
+                (30.0, 214.0),
+                (35.0, 314.0),
+                (40.0, 444.0),
+                (45.0, 587.0),
+                (50.0, 758.0),
+                (55.0, 960.0),
+                (60.0, 1200.0),
+                (65.0, 1480.0),
+                (70.0, 1810.0),
+                (75.0, 2210.0),
+                (80.0, 2670.0),
+            ],
+        ),
+        (
+            0.10,
+            &[
+                (30.0, 200.0),
+                (35.0, 292.0),
+                (40.0, 410.0),
+                (45.0, 540.0),
+                (50.0, 694.0),
+                (55.0, 877.0),
+                (60.0, 1090.0),
+                (65.0, 1340.0),
+                (70.0, 1630.0),
+                (75.0, 1970.0),
+                (80.0, 2370.0),
+            ],
+        ),
+        (
+            0.12,
+            &[
+                (25.0, 119.0),
+                (30.0, 188.0),
+                (35.0, 272.0),
+                (40.0, 381.0),
+                (45.0, 500.0),
+                (50.0, 641.0),
+                (55.0, 807.0),
+                (60.0, 1000.0),
+                (65.0, 1220.0),
+                (70.0, 1480.0),
+                (75.0, 1790.0),
+                (80.0, 2130.0),
+            ],
+        ),
+    ];
+    for (e, row) in radii {
+        for &(mph, feet) in row {
+            let v = mph * MPH;
+            let (f, _) = table_friction(Standard::UsCaHdm2023, v);
+            let ratio = min_radius(v, e, f) / (feet * 0.3048);
+            let expected = if mph == 25.0 { 0.984..1.0 } else { 1.0..1.008 };
+            assert!(expected.contains(&ratio), "{mph} mph, {e}: {ratio}");
+        }
+    }
+}
+
+/// La tabla de California es la de AASHTO en millas por hora: desde 32,2 km/h, la
+/// métrica no se aparta de ella más de 0,007. Por debajo sí: California se queda
+/// en la f de su primera fila, 0,27, y la de AASHTO sube a 0,40.
+#[test]
+fn hdm_2023_is_aashto_in_miles_per_hour() {
+    let apart = |v: f64| {
+        let [california, aashto] =
+            [Standard::UsCaHdm2023, Standard::Aashto].map(|s| table_friction(s, v).0);
+        california - aashto
+    };
+    for tenths in 322..=1300 {
+        let v = f64::from(tenths) / 10.0;
+        assert!(apart(v).abs() < 0.007, "{v} km/h: {}", apart(v));
+    }
+    assert!((apart(40.0) - 0.0061).abs() < 1e-4, "{}", apart(40.0));
+    assert!((apart(110.0) + 0.0067).abs() < 1e-4, "{}", apart(110.0));
+    assert!(close(apart(15.0), -0.13));
+}
+
 /// Mozambique: el manual de la ANE de 2019, Tabela 4-3, p. 45, y la fila de f de
 /// su Tabela 5-1, p. 53, la de los radios mínimos, las dos de las carreteras
 /// pavimentadas. Difieren a 70, 100 y 120 km/h, y Steerline toma la menor.
@@ -1778,7 +1912,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::GhRdg2023,
             Standard::HnSoptravi1996,
             Standard::AmHhshn2022,
-            Standard::MzAne2019
+            Standard::MzAne2019,
+            Standard::UsCaHdm2023
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1808,6 +1943,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::HnSoptravi1996.id(), "soptravi-1996");
     assert_eq!(Standard::AmHhshn2022.id(), "hhshn-32-01-2022");
     assert_eq!(Standard::MzAne2019.id(), "ane-2019");
+    assert_eq!(Standard::UsCaHdm2023.id(), "hdm-2023");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

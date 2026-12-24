@@ -174,6 +174,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::HnSoptravi1996 => tr!("standard", "hn-soptravi-1996"),
         Standard::AmHhshn2022 => tr!("standard", "am-hhshn-2022"),
         Standard::MzAne2019 => tr!("standard", "mz-ane-2019"),
+        Standard::UsCaHdm2023 => tr!("standard", "us-ca-hdm-2023"),
     }
 }
 
@@ -212,6 +213,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::HnSoptravi1996 => tr!("standard", "hn-soptravi-1996-short"),
         Standard::AmHhshn2022 => tr!("standard", "am-hhshn-2022-short"),
         Standard::MzAne2019 => tr!("standard", "mz-ane-2019-short"),
+        Standard::UsCaHdm2023 => tr!("standard", "us-ca-hdm-2023-short"),
     }
 }
 
@@ -376,7 +378,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 31]| {
+        let named = |options: [&str; 32]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -409,8 +411,9 @@ mod tests {
                 "SOPTRAVI 1996",
                 "HHShN 32-01",
                 "ANE 2019",
+                "HDM 2023",
             ];
-            std::array::from_fn::<_, 31, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 32, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -446,6 +449,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mozambique)",
+                "HDM 2023 (California)",
             ])
         );
         assert_eq!(
@@ -482,6 +486,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mozambique)",
+                "HDM 2023 (California)",
             ])
         );
         assert_eq!(
@@ -518,6 +523,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Arménie)",
                 "ANE 2019 (Mozambique)",
+                "HDM 2023 (Californie)",
             ])
         );
         assert_eq!(
@@ -554,6 +560,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenien)",
                 "ANE 2019 (Mosambik)",
+                "HDM 2023 (Kalifornien)",
             ])
         );
         assert_eq!(
@@ -590,6 +597,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mozambico)",
+                "HDM 2023 (California)",
             ])
         );
         assert_eq!(
@@ -626,6 +634,7 @@ mod tests {
                 "SOPTRAVI 1996 (洪都拉斯)",
                 "HHShN 32-01 (亚美尼亚)",
                 "ANE 2019 (莫桑比克)",
+                "HDM 2023 (加利福尼亚州)",
             ])
         );
         assert_eq!(
@@ -662,6 +671,7 @@ mod tests {
                 "SOPTRAVI 1996 (ホンジュラス)",
                 "HHShN 32-01 (アルメニア)",
                 "ANE 2019 (モザンビーク)",
+                "HDM 2023 (カリフォルニア州)",
             ])
         );
         assert_eq!(
@@ -698,6 +708,7 @@ mod tests {
                 "SOPTRAVI 1996 (온두라스)",
                 "HHShN 32-01 (아르메니아)",
                 "ANE 2019 (모잠비크)",
+                "HDM 2023 (캘리포니아주)",
             ])
         );
         assert_eq!(
@@ -734,6 +745,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armênia)",
                 "ANE 2019 (Moçambique)",
+                "HDM 2023 (Califórnia)",
             ])
         );
         assert_eq!(
@@ -770,6 +782,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mozambik)",
+                "HDM 2023 (Kalifornia)",
             ])
         );
         assert_eq!(
@@ -806,6 +819,7 @@ mod tests {
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mosambik)",
+                "HDM 2023 (Kalifornia)",
             ])
         );
     }

@@ -140,6 +140,10 @@ pub enum Standard {
     /// pavimentadas.
     #[serde(rename = "ane-2019")]
     MzAne2019,
+    /// Basada en la Figure 202.2 del *Highway Design Manual* de Caltrans
+    /// (California, capítulo 200, septiembre de 2023).
+    #[serde(rename = "hdm-2023")]
+    UsCaHdm2023,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -761,9 +765,29 @@ const MZ_ANE2019: &[(f64, f64)] = &[
     (120.0, 0.09),
 ];
 
+/// La de Caltrans, el departamento de transporte de California, *Highway Design
+/// Manual* (HDM), 7.ª edición, capítulo 200 (septiembre de 2023): la tabla de la
+/// Figure 202.2 «Maximum Comfortable Speed on Horizontal Curves», p. 200-18, «Side
+/// Friction Factor “f”» por velocidad, de 20 a 80 millas por hora, que aquí van en
+/// km/h, a la décima. Es la de AASHTO en millas por hora: desde 32 km/h, la
+/// métrica (`AASHTO`) no se aparta de ella más de 0,007. No cubre bajo 32,2 km/h ni
+/// sobre 128,7 km/h.
+const US_CA_HDM2023: &[(f64, f64)] = &[
+    (32.2, 0.27),
+    (48.3, 0.2),
+    (64.4, 0.16),
+    (80.5, 0.14),
+    (88.5, 0.13),
+    (96.6, 0.12),
+    (104.6, 0.11),
+    (112.7, 0.1),
+    (120.7, 0.09),
+    (128.7, 0.08),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 31] = [
+    pub const ALL: [Standard; 32] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -795,6 +819,7 @@ impl Standard {
         Standard::HnSoptravi1996,
         Standard::AmHhshn2022,
         Standard::MzAne2019,
+        Standard::UsCaHdm2023,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -831,6 +856,7 @@ impl Standard {
             Standard::HnSoptravi1996 => HN_SOPTRAVI1996,
             Standard::AmHhshn2022 => AM_HHSHN2022,
             Standard::MzAne2019 => MZ_ANE2019,
+            Standard::UsCaHdm2023 => US_CA_HDM2023,
         }
     }
 
@@ -868,6 +894,7 @@ impl Standard {
             Standard::HnSoptravi1996 => "soptravi-1996",
             Standard::AmHhshn2022 => "hhshn-32-01-2022",
             Standard::MzAne2019 => "ane-2019",
+            Standard::UsCaHdm2023 => "hdm-2023",
         }
     }
 

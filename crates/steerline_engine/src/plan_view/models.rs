@@ -111,6 +111,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             return commercial::truck_with_cab(sketch, 2.23)
         }
         ("hr-hc-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.23),
+        ("us-ca-hdm-semirremolque-staa", 0) => return commercial::sleeper_tractor(sketch, 5.791),
+        ("us-ca-hdm-semirremolque-legal", 0) => return commercial::sleeper_tractor(sketch, 4.572),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más

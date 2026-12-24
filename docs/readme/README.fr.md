@@ -46,6 +46,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Pays ou région | Norme | Véhicules de référence | Table de frottement transversal |
 |---|---|---:|---|
 | États-Unis | AASHTO | 19 | AASHTO |
+| États-Unis (Californie) | HDM | 5 | HDM 2023 |
 | Canada (Colombie-Britannique) | BC MoTI | 7 | BC MoTI 2019 |
 | Mexique | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |

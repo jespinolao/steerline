@@ -46,6 +46,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 | País ou região | Norma | Veículos de projeto | Tabela de atrito transversal |
 |---|---|---:|---|
 | EUA | AASHTO | 19 | AASHTO |
+| EUA (Califórnia) | HDM | 5 | HDM 2023 |
 | Canadá (Colúmbia Britânica) | BC MoTI | 7 | BC MoTI 2019 |
 | México | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |

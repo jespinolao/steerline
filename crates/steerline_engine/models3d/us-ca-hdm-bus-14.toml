@@ -1,0 +1,265 @@
+# Bus o casa rodante 13,72 m (HDM): ficha de forma del modelo 3D. Vehículo
+# de diseño de California (HDM, 2023): el autocar de turismo y la casa
+# rodante grande de su mismo largo, que comparten la forma: frente plano,
+# piso alto, tres ejes, maleteros entre ellos y una puerta a la derecha,
+# delante de la primera rueda. Es la forma del autocar del BUS-12 de AASHTO
+# de la biblioteca, con el techo a 3,70 m y, sobre él, los equipos de aire
+# acondicionado de una casa rodante, hasta los 4,07 m de su archivo. x en
+# fracciones del largo desde el frente, z en fracciones de la altura total,
+# con lo que lleva el techo, y u en fracciones del semiancho.
+base = "es31ic-autobus-rigido"
+vehicles = ["us-ca-hdm-bus-14"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [222, 212, 192]
+paint_note = "color de catálogo: champaña claro (vehículo de diseño, sin catálogo), en un tono claro y suave; franja en tierra suave, sin logos"
+livery = [192, 164, 138]
+
+# El techo, corrido, a su alto; lo que falta para el del vehículo lo dan los
+# equipos del techo.
+[profile]
+upper = [[0.0, 0.315196], [0.0024, 0.339803], [0.0097, 0.413625], [0.0194, 0.512147], [0.0291, 0.610669], [0.0388, 0.709098], [0.0437, 0.758405], [0.0494, 0.780524], [0.0566, 0.802735], [0.0663, 0.822366], [0.0744, 0.837204], [0.085, 0.854439], [0.0995, 0.875359], [0.1076, 0.890566], [0.1165, 0.901165], [0.1246, 0.906142], [0.1618, 0.908077], [0.2104, 0.909091], [0.9547, 0.909091], [0.9757, 0.90734], [0.9887, 0.903653], [0.996, 0.897478], [1.0, 0.888907]]
+lower = [[0.0, 0.08866], [0.0405, 0.084697], [0.801, 0.084697], [0.8576, 0.08866], [0.9304, 0.100918], [1.0, 0.110779]]
+shoulder = [[0.0, 0.270866], [0.0405, 0.270866], [0.1052, 0.359249], [1.0, 0.359249]]
+belt = [[0.0, 0.283123], [0.0162, 0.340172], [0.0307, 0.352061], [0.0971, 0.406529], [0.1618, 0.459614], [0.2265, 0.5127], [0.2427, 0.525971], [0.2751, 0.545141], [1.0, 0.545141]]
+rail = [[0.0, 0.296671], [0.0024, 0.321371], [0.0097, 0.395193], [0.0194, 0.493715], [0.0291, 0.592144], [0.0388, 0.690666], [0.0437, 0.738682], [0.0494, 0.758405], [0.0566, 0.77564], [0.0663, 0.792874], [0.0744, 0.802735], [0.085, 0.812505], [0.1011, 0.81997], [0.1214, 0.823656], [0.1618, 0.824854], [1.0, 0.824854]]
+
+[mirror]
+z = 0.541731
+height = 0.196951
+arm = [[0.0518, 0.93, 0.768267], [0.0324, 0.985, 0.77564], [0.0162, 1.0, 0.758405], [0.0081, 1.0, 0.728821]]
+
+# Los equipos de aire acondicionado, sobre el techo.
+[[pods]]
+name = "equipo de aire acondicionado 1"
+x = [0.200496, 0.273403]
+width = 0.36
+top = 1.0
+round = 0.16
+edge = 0.09
+
+[[pods]]
+name = "equipo de aire acondicionado 2"
+x = [0.462963, 0.535871]
+width = 0.36
+top = 1.0
+round = 0.16
+edge = 0.09
+
+[[pods]]
+name = "equipo de aire acondicionado 3"
+x = [0.736366, 0.809274]
+width = 0.36
+top = 1.0
+round = 0.16
+edge = 0.09
+
+[[regions]]
+name = "juntas de las bodegas"
+color = "paint"
+sharp = true
+mullion = 0.012
+mullions = [0.189049, 0.285973, 0.382896, 0.479819, 0.576742, 0.673666]
+side = [[0.183217, -0.098522], [0.679498, -0.098522], [0.679498, 0.359249], [0.183217, 0.359249]]
+
+[[regions]]
+name = "pie de las bodegas"
+sharp = true
+side = [[0.189049, -0.098522], [0.673666, -0.098522], [0.673666, 0.113729], [0.189049, 0.113729]]
+
+[[regions]]
+name = "rejilla del radiador"
+color = "trim"
+sides = "left"
+sharp = true
+side = [[0.876349, 0.162482], [0.914261, 0.162482], [0.914261, 0.32008], [0.876349, 0.32008]]
+
+[[regions]]
+name = "puerta delantera"
+color = "paint"
+band = "lower"
+sides = "right"
+sharp = true
+mullion = 0.012
+mullions = [0.030694, 0.089166]
+side = [[0.0267, -0.098522], [0.093266, -0.098522], [0.093266, 0.640161], [0.0267, 0.640161]]
+
+[[regions]]
+name = "franja"
+color = "livery"
+sharp = true
+side = [[0.0521, 0.359249], [1.1, 0.359249], [1.1, 0.393995], [0.1055, 0.393995]]
+
+[[regions]]
+name = "pilar A"
+color = "trim"
+band = "side"
+sharp = true
+side = [[-0.004, 0.221559], [0.0809, 0.221559], [0.079, 0.696288], [0.0642, 0.677118], [0.0485, 0.652511], [0.0324, 0.627903], [0.0016, 0.581085], [-0.004, 0.573712]]
+
+[[regions]]
+name = "vidrios"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.17
+frame = 0.02
+mullion = 0.025
+mullions = [0.089166, 0.3935, 0.5878, 0.7718]
+side = [[0.0016, 0.246258], [0.9708, 0.246258], [0.9708, 0.545141], [0.9766, 0.548183], [0.9823, 0.558136], [0.9869, 0.577398], [0.9883, 0.598595], [0.9883, 0.743567], [0.9867, 0.762092], [0.9823, 0.775547], [0.9762, 0.780524], [0.2674, 0.780524], [0.2617, 0.760801], [0.2502, 0.760341], [0.2187, 0.756931], [0.1869, 0.750479], [0.1555, 0.741632], [0.1241, 0.729558], [0.1003, 0.717485], [0.079, 0.696288], [0.0642, 0.677118], [0.0485, 0.652511], [0.0324, 0.627903], [0.0016, 0.581085]]
+
+[[regions]]
+name = "moldura cromada"
+color = "chrome"
+band = "lower"
+sharp = true
+side = [[0.2589, 0.829739], [0.2589, 0.597766], [0.2566, 0.566615], [0.2502, 0.54127], [0.2409, 0.526432], [0.0307, 0.354088], [0.0298, 0.342292], [0.2534, 0.487724], [0.2617, 0.499429], [0.2674, 0.520902], [0.2694, 0.547906], [0.2694, 0.829739]]
+
+[[regions]]
+name = "moldura cromada, arriba"
+color = "chrome"
+band = "side"
+sharp = true
+side = [[0.2589, 0.829739], [0.2589, 0.597766], [0.2566, 0.566615], [0.2502, 0.54127], [0.2409, 0.526432], [0.2369, 0.467817], [0.2617, 0.467817], [0.2617, 0.499429], [0.2674, 0.520902], [0.2694, 0.547906], [0.2694, 0.829739]]
+
+[[regions]]
+name = "travesaño de la puerta"
+color = "trim"
+band = "side"
+sides = "right"
+sharp = true
+rail_clear = 0.16
+side = [[0.0364, 0.63159], [0.088766, 0.63159], [0.088766, 0.638963], [0.0364, 0.638963]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.0, 0.0437]
+rail_clear = 0.02
+frame = 0.02
+
+[[regions]]
+name = "banda bajo el parabrisas"
+color = "trim"
+band = "top"
+x = [0.0, 0.0113]
+sharp = true
+front = [[-0.1, 0.295473], [1.1, 0.295473], [1.1, 0.398879], [1.0, 0.398879], [0.95, 0.385884], [0.9, 0.375839], [0.85, 0.368189], [0.8, 0.362567], [0.7, 0.355471], [0.6, 0.351969], [0.45, 0.350033], [0.0, 0.349665], [-0.1, 0.349665]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.008]
+frame = 0.012
+front = [[0.55, 0.204324], [0.66, 0.194555], [0.82, 0.18709], [1.05, 0.18709], [1.05, 0.25612], [0.92, 0.251143], [0.78, 0.238885], [0.64, 0.224047], [0.55, 0.214186]]
+
+[[regions]]
+name = "franja oscura entre los faros"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, 0.190869], [0.1, 0.190869], [0.55, 0.200638], [0.55, 0.209301], [0.1, 0.19944], [-0.1, 0.19944]]
+
+[[regions]]
+name = "panel del parachoques"
+cap = true
+sharp = true
+round = 0.04
+front = [[-0.1, 0.073822], [0.62, 0.073822], [0.54, 0.172344], [-0.1, 0.172344]]
+
+[[regions]]
+name = "neblineros"
+color = "headlamp"
+cap = true
+sharp = true
+frame = 0.01
+front = [[0.66, 0.130502], [0.76, 0.130502], [0.76, 0.147736], [0.66, 0.147736]]
+
+[[regions]]
+name = "labio del parachoques delantero"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, -0.098522], [1.1, -0.098522], [1.1, 0.108383], [-0.1, 0.108383]]
+
+[[regions]]
+name = "marco de la luneta"
+color = "trim"
+cap = true
+sharp = true
+round = 0.12
+rear = [[-0.1, 0.590946], [0.68, 0.590946], [0.85, 0.62053], [0.91, 0.677118], [0.91, 0.817481], [-0.1, 0.817481]]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.1
+frame = 0.015
+rear = [[-0.1, 0.610669], [0.64, 0.610669], [0.78, 0.635276], [0.84, 0.684491], [0.84, 0.800247], [-0.1, 0.800247]]
+
+[[regions]]
+name = "ranura alta"
+color = "trim"
+cap = true
+sharp = true
+round = 0.03
+rear = [[-0.1, 0.553989], [0.59, 0.553989], [0.59, 0.568827], [-0.1, 0.568827]]
+
+[[regions]]
+name = "ranura media"
+color = "trim"
+cap = true
+sharp = true
+round = 0.03
+rear = [[-0.1, 0.509659], [0.53, 0.509659], [0.53, 0.524497], [-0.1, 0.524497]]
+
+[[regions]]
+name = "ranura baja"
+color = "trim"
+cap = true
+sharp = true
+round = 0.03
+rear = [[-0.1, 0.465328], [0.45, 0.465328], [0.45, 0.480167], [-0.1, 0.480167]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.06
+rear = [[-0.1, 0.162482], [0.76, 0.162482], [0.76, 0.457955], [-0.1, 0.457955]]
+
+[[regions]]
+name = "tercera luz de freno"
+color = "taillamp"
+cap = true
+sharp = true
+rear = [[-0.1, 0.428463], [0.12, 0.428463], [0.12, 0.435836], [-0.1, 0.435836]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+x = [0.99, 1.0]
+sharp = true
+round = 0.03
+frame = 0.01
+rear = [[0.8, 0.162482], [1.05, 0.162482], [1.05, 0.472794], [0.9, 0.472794], [0.86, 0.344688], [0.8, 0.295473]]
+
+[[regions]]
+name = "luces de retroceso"
+color = "headlamp"
+x = [0.99, 1.0]
+sharp = true
+round = 0.02
+rear = [[0.84, 0.192067], [0.94, 0.192067], [0.94, 0.290588], [0.86, 0.290588]]
+
+[[regions]]
+name = "labio del parachoques trasero"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, -0.098522], [1.1, -0.098522], [1.1, 0.130502], [-0.1, 0.130502]]

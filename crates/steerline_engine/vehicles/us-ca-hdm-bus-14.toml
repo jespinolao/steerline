@@ -1,0 +1,57 @@
+# Bus o casa rodante 13,72 m (HDM): el «45-Foot Bus & Motorhome Design
+# Vehicle», el bus de una sola unidad y la casa rodante más largos que admite
+# el estado, vehículo de diseño de las carreteras de California (Estados
+# Unidos), Caltrans, Highway Design Manual (HDM), 7.ª edición, capítulo 400
+# (septiembre de 2023), Index 404.4 y Figure 404.5F.
+id = "us-ca-hdm-bus-14"
+name = "Bus o casa rodante 13,72 m (HDM)"
+class = "45-Foot Bus & Motorhome Design Vehicle"
+# asin(8.687 / 12.451) = 44.242°
+max_steer = 0.772168
+silueta = "bus"
+
+[[units]]
+length = 13.716
+width = 2.591
+height = { metres = 4.07, basis = "reference", document = "Tiffin Motorhomes · Allegro Bus, Specifications, Features, and Options, modelo 2027 (agosto de 2026)", locator = "p. 1, «Weights and Measures», columnas 45 BP y 45 OPP: «Overall Height» 13′ 4″, «Overall Length (approx.)» 45′", derived = "El manual no da alturas. Su vehículo es a la vez bus y casa rodante, y se toma el de los dos que resulta más alto: una casa rodante corriente de ese largo, la Allegro Bus 45, la única cuya hoja se leyó, mide 13 pies y 4 pulgadas = 4,064 m, redondeado hacia arriba al centímetro. La hoja no imprime su año ni su fecha: son los del archivo de su fabricante. El autocar de 45 pies D45 CRT de MCI mide 138,60 pulgadas = 3,520 m. El máximo legal del estado es de 14 pies, 4,267 m (California Vehicle Code, artículo 35250)" }
+front_overhang = 1.893
+rear_overhang = 3.136
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.893
+track = 2.291
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.580
+track = 2.291
+tyre_width = 0.30
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5F «45-Foot Bus & Motorhome Design Vehicle», p. 400-24, «45′ BUS»: vista lateral, «6.21′», «28.5′» y «45′»; planta, «6.21 ft», «28.5 ft», «10.29 ft» y «8.5 ft»; «Width», 8.5′; Index 404.4(4)(b), p. 400-17: «Its wheelbase is 28.5 feet», y se parece al bus de 45 pies de AASHTO"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Cotas en pies, llevadas a metros (1 pie = 0,3048 m) y redondeadas al milímetro. 6,21 pies = 1,893 m de voladizo delantero, 28,5 pies = 8,687 m entre ejes y 10,29 pies = 3,136 m de voladizo trasero: 6,21 + 28,5 + 10,29 = 45 pies = 13,716 m. La lámina dibuja dos ejes traseros y acota su distancia hasta el punto medio entre ellos: se tratan con uno equivalente en él. Su separación, sin acotar, se lee a escala en la planta, con el largo por escala: 4,2 pies = 1,28 m"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5F «45-Foot Bus & Motorhome Design Vehicle», p. 400-24: «Width» y «Track», 8.5′; Index 404.5(3) y (4), p. 400-18: la vía es la «axle width, measured from outside face of tires»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual mide la vía entre las caras exteriores de los neumáticos y le da el ancho de la carrocería, 8,5 pies = 2,591 m: esas caras quedan en el costado. No da el ancho del neumático, que se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: de centro a centro, 2,591 − 0,30 = 2,291 m en todos los ejes"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5F «45-Foot Bus & Motorhome Design Vehicle», p. 400-24: «45.1 ft», con la nota «Radius to outside wheel at beginning of curve», y «Steering Lock Angle», 44.3 degrees; Index 404.5, p. 400-18: el radio de la plantilla se mide «to the outside front wheel path at the beginning of the curve»; Index 404.5(6), p. 400-26: el ángulo es el máximo que giran las ruedas directrices, el promedio de las dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el de la cara exterior de la rueda delantera exterior donde empieza la curva: ahí el vehículo sigue recto y su eje delantero apunta al centro del giro. El centro de ese eje, a media vía de la rueda, recorre entonces un círculo de 45,1 − 8,5 / 2 = 40,85 pies = 12,451 m, y δ = asin(L / R), con L = 8,687 m: asin(8,687 / 12,451) = 44,242°, redondeado hacia abajo (prueba crates/steerline_engine/tests/hdm.rs). Es el tope de la dirección que imprime la lámina, 44,3°, leído como el ángulo único del modelo, salvo por el redondeo del radio, y se toma el menor de los dos (lado seguro). Con esta lectura el modelo repite las curvas de la plantilla, leídas a escala, en sus seis giros, de 30° a 180°: en el de 180°, el costado interior se acerca a 7,81 m del centro, la esquina delantera exterior pasa a 14,70 m y el vehículo barre 6,88 m, y en la plantilla, 7,80, 14,71 y 6,91 m. Dentro del giro la rueda se cierra, y también la traza de los neumáticos de la plantilla: a tope pasa a 13,41 m, 0,34 m por dentro del radio impreso. Si el radio fuera el de ese giro ya sostenido, el ángulo sería de 42,87°, y el modelo giraría más abierto que la plantilla"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5F «45-Foot Bus & Motorhome Design Vehicle», p. 400-24: la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

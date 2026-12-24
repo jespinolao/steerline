@@ -1,0 +1,56 @@
+# Bus 12,19 m (HDM): el «40-Foot Bus Design Vehicle», bus de 40 pies, urbano o
+# interurbano, vehículo de diseño de las carreteras de California (Estados
+# Unidos), Caltrans, Highway Design Manual (HDM), 7.ª edición, capítulo 400
+# (septiembre de 2023), Index 404.4 y Figure 404.5E.
+id = "us-ca-hdm-bus-12"
+name = "Bus 12,19 m (HDM)"
+class = "40-Foot Bus Design Vehicle"
+# asin(7.620 / 11.628) = 40.943°
+max_steer = 0.714590
+silueta = "bus"
+
+[[units]]
+length = 12.192
+width = 2.591
+height = { metres = 3.56, basis = "reference", document = "National Renewable Energy Laboratory (Estados Unidos) · American Fuel Cell Bus Project Evaluation: Third Report (NREL/TP-5400-67209, mayo de 2017)", locator = "p. 2, Table 1 «Fuel Cell and CNG Bus System Descriptions», AFCB, «ENC National, Axess»: «Length/width/height» 40 ft/102 in./140 in.", derived = "El manual no da alturas. Se toma el alto del más alto de los buses de 40 pies y un piso que circulan en California y cuya cota se pudo leer, el Axess con pila de combustible de ENC (ElDorado National-California), que circula en la red SunLine. No sale de la ficha de su fabricante, que no se leyó, sino de un informe de un laboratorio del Departamento de Energía de Estados Unidos: 140 pulgadas = 3,556 m, redondeado hacia arriba al centímetro. El ensayo federal de buses midió 139 pulgadas = 3,531 m en uno (Pennsylvania State University, informe LTI-BT-R1611, abril de 2018, p. 8), y se toma la mayor de las dos. Pasa de la ficha más alta que se leyó, la del suburbano de 40 pies D40 CRT de MCI, de tres ejes como el de la lámina: 138,60 pulgadas = 3,520 m, que al lado escribe 3,48 m. El Xcelsior de New Flyer mide 11 pies y 1 pulgada = 3,378 m. El máximo legal del estado es de 14 pies, 4,267 m (California Vehicle Code, artículo 35250)" }
+front_overhang = 2.134
+rear_overhang = 2.438
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.134
+track = 2.291
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.754
+track = 2.291
+tyre_width = 0.30
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5E «40-Foot Bus Design Vehicle», p. 400-23, «40′ BUS»: vista lateral, «7′», «25′» y «40′»; planta, «7 ft», «25 ft», «8 ft» y «8.5 ft»; «Width», 8.5′; Index 404.4(3)(b) «40-Foot Bus Design Vehicle», p. 400-17: sus 25 pies entre ejes y 40 de largo son los típicos de los buses urbanos y de algunos interurbanos"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Cotas en pies, llevadas a metros (1 pie = 0,3048 m) y redondeadas al milímetro. 7 pies = 2,134 m de voladizo delantero, 25 pies = 7,620 m entre ejes y 8 pies = 2,438 m de voladizo trasero: 7 + 25 + 8 = 40 pies = 12,192 m. La lámina dibuja dos ejes traseros y acota su distancia hasta el punto medio entre ellos: se tratan con uno equivalente en él. Su separación, sin acotar, se lee a escala en la planta, con el largo por escala: 4,2 pies = 1,28 m. Son las cotas del CITY-BUS de AASHTO, de donde el manual lo toma, pero con otro radio de giro"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5E «40-Foot Bus Design Vehicle», p. 400-23: «Width» y «Track», 8.5′; Index 404.5(3) y (4), p. 400-18: la vía es la «axle width, measured from outside face of tires»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual mide la vía entre las caras exteriores de los neumáticos y le da el ancho de la carrocería, 8,5 pies = 2,591 m: esas caras quedan en el costado. No da el ancho del neumático, que se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: de centro a centro, 2,591 − 0,30 = 2,291 m en todos los ejes"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5E «40-Foot Bus Design Vehicle», p. 400-23: «42.4 ft», con la nota «Radius to outside wheel at beginning of curve», y «Steering Lock Angle», 41.0 degrees; Index 404.5, p. 400-18: el radio de la plantilla se mide «to the outside front wheel path at the beginning of the curve»; Index 404.5(6), p. 400-26: el ángulo es el máximo que giran las ruedas directrices, el promedio de las dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el de la cara exterior de la rueda delantera exterior donde empieza la curva: ahí el vehículo sigue recto y su eje delantero apunta al centro del giro. El centro de ese eje, a media vía de la rueda, recorre entonces un círculo de 42,4 − 8,5 / 2 = 38,15 pies = 11,628 m, y δ = asin(L / R), con L = 7,620 m: asin(7,620 / 11,628) = 40,943°, redondeado hacia abajo (prueba crates/steerline_engine/tests/hdm.rs). Es el tope de la dirección que imprime la lámina, 41,0°, leído como el ángulo único del modelo, salvo por el redondeo del radio, y se toma el menor de los dos (lado seguro). Con esta lectura el modelo repite las curvas de la plantilla, leídas a escala, en sus seis giros, de 30° a 180°: en el de 180°, el costado interior se acerca a 7,59 m del centro, la esquina delantera exterior pasa a 14,02 m y el vehículo barre 6,41 m, y en la plantilla, 7,58, 14,02 y 6,43 m. Dentro del giro la rueda se cierra, y también la traza de los neumáticos de la plantilla: a tope pasa a 12,64 m, 0,29 m por dentro del radio impreso. Si el radio fuera el de ese giro ya sostenido, el ángulo sería de 39,81°, y el modelo giraría más abierto que la plantilla"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5E «40-Foot Bus Design Vehicle», p. 400-23: la planta dibuja la carrocería como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

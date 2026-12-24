@@ -558,6 +558,24 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,09 |
 
+## HDM 2023 (California, EE. UU.)
+
+**Basada en** California Department of Transportation (Caltrans), *Highway Design Manual* (HDM), 7.ª edición, capítulo 200 (septiembre de 2023): la tabla de la Figure 202.2 «Maximum Comfortable Speed on Horizontal Curves», p. 200-18, «Side Friction Factor “f”», por velocidad, de 20 a 80 millas por hora. Recopilada el 2026-12-24.
+
+- **Su nombre.** «HDM 2023», la sigla del manual y el año del capítulo. Es la tabla de un estado; la de Estados Unidos es la de AASHTO (arriba).
+- **Es la de AASHTO en millas por hora.** Desde 32 km/h, la de AASHTO en km/h no se aparta de ella más de 0,007 (prueba `hdm_2023_is_aashto_in_miles_per_hour`, en `crates/steerline_engine/tests/side_friction.rs`). Bajo esa velocidad sí: California se queda en 0,27, y AASHTO sube hasta 0,40 a 15 km/h.
+- **Las velocidades.** Van en km/h, redondeadas a la décima: 1 milla son 1,609344 km. La f no se toca.
+- **Qué mide.** Un límite de comodidad: la velocidad máxima de la figura es aquella en que la incomodidad de la curva se hace evidente para el conductor (Index 202.2, p. 200-11). Los mismos factores valen para pavimento flexible y rígido (Index 202.1, p. 200-10).
+- **La relación.** La misma de Steerline, en pies y millas por hora: e + f = 0,067 · V² / R (p. 200-10).
+- **Los radios mínimos del manual** (Tables 202.2A a 202.2E, pp. 200-13 a 200-17), con un 4, 6, 8, 10 y 12 % de peralte máximo, salen con esta f de un 0,1 a un 0,8 % por encima (prueba `hdm_2023_is_its_figure_202_2`). También los de 35 y 45 millas por hora, que la tabla no da y Steerline interpola. A 25, el manual usa 0,23 y la interpolación da 0,235: los cuatro radios de esa velocidad salen de un 1,0 a un 1,6 % por debajo.
+- **Bajo 32 km/h** Steerline aplica la primera fila, 0,27, por su regla general. El manual da un radio más lento, el de 15 millas por hora con un 8 % de peralte, 38 pies, que supone una f de 0,31 a 0,32: Steerline pide allí uno mayor. En una curva de 15 m sin peralte da 22,7 km/h.
+- **Sobre 129 km/h** Steerline aplica la última fila, 0,08, y la nota del cuadro nombra los 128,7 km/h.
+
+| Millas por hora | 20 | 30 | 40 | 50 | 55 | 60 | 65 | 70 | 75 | 80 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| km/h | 32,2 | 48,3 | 64,4 | 80,5 | 88,5 | 96,6 | 104,6 | 112,7 | 120,7 | 128,7 |
+| f | 0,27 | 0,20 | 0,16 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 | 0,09 | 0,08 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

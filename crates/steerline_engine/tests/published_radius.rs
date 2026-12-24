@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 341] = [
+const PUBLISHED: [(&str, f64, &str); 346] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1263,6 +1263,13 @@ const PUBLISHED: [(&str, f64, &str); 341] = [
         10.0,
         "«Радіус повороту (Rп)» 10,0",
     ),
+    // California's HDM (2023), Figures 404.5A, C and E to G: the printed radius, in
+    // feet, is that of the outer front wheel where the curve begins.
+    ("us-ca-hdm-semirremolque-staa", 17.117568, "56.16 ft"),
+    ("us-ca-hdm-semirremolque-legal", 15.05712, "49.4 ft"),
+    ("us-ca-hdm-bus-12", 12.92352, "42.4 ft"),
+    ("us-ca-hdm-bus-14", 13.74648, "45.1 ft"),
+    ("us-ca-hdm-bus-articulado", 12.13104, "39.8 ft"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1792,7 +1799,8 @@ const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutsla
 /// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
 /// radius on or outside it, never inside; the printed radius of the others is
 /// that of another turn (`OWN_TEST`), or they have none (`NO_RADIUS`).
-const DESIGN_ANGLE: [(&str, f64, &str, bool); 56] = [
+/// California's, the articulated ones too, take the smaller of the two.
+const DESIGN_ANGLE: [(&str, f64, &str, bool); 61] = [
     ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
     ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),
     ("se-vgu-camion-cisterna", 42.5, RIGID_ANGLE, false),
@@ -1816,6 +1824,39 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 56] = [
     ("se-vgu-tren-modular-25", 33.0, ARTICULATED_ANGLE, true),
     ("se-vgu-tren-modular-34", 33.0, ARTICULATED_ANGLE, true),
     ("se-vgu-cama-baja", 33.0, ARTICULATED_ANGLE, true),
+    // California's HDM (2023), Figures 404.5A, C and E to G, «Steering Lock
+    // Angle», with one decimal: that of the printed radius, or up to 0,07°
+    // more. The smaller governs, on the articulated ones too.
+    (
+        "us-ca-hdm-semirremolque-staa",
+        26.3,
+        "«Steering Lock Angle», 26.3 degrees",
+        false,
+    ),
+    (
+        "us-ca-hdm-semirremolque-legal",
+        26.3,
+        "«Steering Lock Angle», 26.3 degrees",
+        false,
+    ),
+    (
+        "us-ca-hdm-bus-12",
+        41.0,
+        "«Steering Lock Angle», 41.0 degrees",
+        false,
+    ),
+    (
+        "us-ca-hdm-bus-14",
+        44.3,
+        "«Steering Lock Angle», 44.3 degrees",
+        false,
+    ),
+    (
+        "us-ca-hdm-bus-articulado",
+        38.3,
+        "«Steering Lock Angle», 38.3 degrees",
+        false,
+    ),
     // Denmark's Vejregler (2023), Figur 6.7 «Max. hjuldrejning, køremåde B»,
     // in gon and in whole degrees, the smaller. The motor home has none of its
     // own and takes the smallest of the table; the 25 m bus has its own on the
@@ -1968,7 +2009,7 @@ const NO_RADIUS: [&str; 29] = [
 
 /// Design vehicles whose printed radius is not that of their outermost front
 /// point, nor of a wheel, at full lock: a test of its own checks each.
-const OWN_TEST: [&str; 10] = [
+const OWN_TEST: [&str; 15] = [
     // The VGU prints the radius of a turn with the inner side of the whole
     // combination on 10,0 m, which its 33° leave room for: tests/vgu.rs
     // drives that turn.
@@ -1988,6 +2029,14 @@ const OWN_TEST: [&str; 10] = [
     // on it.
     "ua-hbn-automovil",
     "ua-hbn-camion",
+    // California's: the HDM measures the radius «to the outside front wheel
+    // path at the beginning of the curve», with the vehicle still straight; in
+    // the curve the wheel closes in. tests/hdm.rs drives that turn.
+    "us-ca-hdm-semirremolque-staa",
+    "us-ca-hdm-semirremolque-legal",
+    "us-ca-hdm-bus-12",
+    "us-ca-hdm-bus-14",
+    "us-ca-hdm-bus-articulado",
 ];
 
 /// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,

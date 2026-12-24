@@ -18,6 +18,8 @@
 //!   el bus articulado;
 //! - en uno de las reglas islandesas (Veghönnunarreglur), los 6 s de su guía de
 //!   configuración;
+//! - en un vehículo de diseño del HDM de California, los 6 s que imprime su
+//!   lámina;
 //! - si no hay ninguno de esos, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
@@ -29,7 +31,8 @@
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
 //! hereda el valor del fabricante, el de la DN-GEO-03060,
 //! el de la VGU, el de las Vejregler, el de
-//! la guía islandesa o el de
+//! la guía islandesa, el
+//! del HDM o el de
 //! la norma; el de una clase de las láminas se juzga por el tipo y el largo
 //! de la copia. Los valores van en estas tablas, por id y por clase, y no en
 //! los archivos de los vehículos, así que el formato de los vehículos y de las
@@ -211,13 +214,21 @@ const VEGAGERDIN: LockToLock = LockToLock {
     locator: "«Leiðbeiningar við uppsetningu á hönnunarökutækjum…», pp. 1 a 9, una por vehículo: «Lock to Lock Time», «6 sec.», en los nueve",
 };
 
+/// Los vehículos de diseño del HDM de California.
+const CALTRANS: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)",
+    locator: "Figures 404.5A a 404.5G, pp. 400-19 a 400-25: «Lock to Lock Time», 6 seconds, en las siete; Index 404.5(5), p. 400-26",
+};
+
 /// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
 /// láminas, por id: la Cat 745, con el de su fabricante; los de
-/// Irlanda, los camiones y buses
+/// California e Irlanda, los camiones y buses
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-static BY_ID: [(&str, LockToLock); 284] = [
+static BY_ID: [(&str, LockToLock); 289] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -502,6 +513,11 @@ static BY_ID: [(&str, LockToLock); 284] = [
     ("ua-hbn-bus-3-ejes", STANDARD),
     ("ua-hbn-camion-remolque-22", STANDARD),
     ("ua-hbn-camion-remolque-25", STANDARD),
+    ("us-ca-hdm-semirremolque-staa", CALTRANS),
+    ("us-ca-hdm-semirremolque-legal", CALTRANS),
+    ("us-ca-hdm-bus-12", CALTRANS),
+    ("us-ca-hdm-bus-14", CALTRANS),
+    ("us-ca-hdm-bus-articulado", CALTRANS),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

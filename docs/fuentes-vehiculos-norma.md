@@ -2378,6 +2378,71 @@ La misma prueba comprueba lo que dan las lecturas que no se tomaron, y que el ca
 - **El bus urbano articulado y el trolebús articulado,** que nombra la nota de la tabla 4.2: la norma no da sus medidas ni su radio.
 - **Una tabla de fricción lateral.** No la traen ni esta norma ni las de trazado de carreteras y de calles (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
+## Vehículos de diseño de California, EE. UU. (HDM)
+
+Recopilado el 2026-12-24. Fuente: California Department of Transportation (Caltrans), el departamento de transporte del estado, *Highway Design Manual* (HDM), 7.ª edición, capítulo 400 «Intersections at Grade» (septiembre de 2023), Topic 404 «Design Vehicles»:
+- Index 404.4, pp. 400-16 a 400-18: en qué rutas se usa cada vehículo, y sus medidas principales;
+- Figures 404.5A a 404.5G, pp. 400-19 a 400-25: el diagrama acotado de cada uno, en vista lateral y en planta, con su radio de giro, su tiempo de tope a tope y los ángulos máximos de su dirección y de su articulación, y sus curvas de giro de 30° a 180°, a escala;
+- Index 404.5, pp. 400-18 y 400-26: qué mide cada dato.
+
+Se agregan los cinco vehículos, con «(HDM)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `us-ca-hdm-semirremolque-staa` | STAA Design Vehicle | 2,591 | 21,946 | 4,10 / 4,12 | 1,219 | 7,01 + 12,497 | 0 | 1,22 | 17,12 | 26,299° |
+| `us-ca-hdm-semirremolque-legal` | California Legal Design Vehicle | 2,591 | 19,812 | 4,10 / 4,12 | 0,914 | 6,096 + 11,582 | 0 | 1,22 | 15,06 | 26,293° |
+| `us-ca-hdm-bus-12` | 40-Foot Bus Design Vehicle | 2,591 | 12,192 | 3,56 | 2,134 | 7,62 | — | 2,438 | 12,92 | 40,943° |
+| `us-ca-hdm-bus-14` | 45-Foot Bus & Motorhome Design Vehicle | 2,591 | 13,716 | 4,07 | 1,893 | 8,687 | — | 3,136 | 13,75 | 44,242° |
+| `us-ca-hdm-bus-articulado` | 60-Foot Articulated Bus Design Vehicle | 2,591 | 18,288 | 3,42 | 2,621 | 6,706 + 4,023 | +1,89 | 3,048 | 12,13 | 38,235° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su par, y, en cada unidad arrastrada, de su pivote o su articulación a su eje equivalente. «Enganches» da dónde va cada uno: 0, sobre el eje equivalente del tracto; con signo (+), detrás de él. El voladizo trasero es el de la última unidad. El radio es el que imprime el manual, en pies: 56,16, 49,4, 42,4, 45,1 y 39,8.
+
+El tracto con semirremolque STAA lleva el nombre de la ley federal de 1982 que admite esos camiones, la *Surface Transportation Assistance Act*. El manual lo pide en la red nacional de camiones, en sus accesos y en las demás rutas del estado (p. 400-16). El CA Legal se usa donde no es factible usar el STAA, y con el acuerdo del encargado de camiones del distrito (p. 400-17). En las rotondas, es el vehículo de las rutas donde no se admiten los STAA (p. 400-50).
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, donde empieza la curva.** Las láminas lo rotulan «Radius to outside wheel at beginning of curve», y el Index 404.5 (p. 400-18) dice que se mide en la trayectoria de la rueda delantera exterior al comienzo de la curva. Ahí el vehículo sigue recto y su eje delantero apunta al centro del giro. El centro de ese eje recorre entonces un círculo menor en media vía, 4,25 pies, y de él sale el ángulo: δ = asin(L / (R − 4,25 pies)).
+- **El ángulo impreso** («Steering Lock Angle»), 26,3, 26,3, 41,0, 44,3 y 38,3°, es el del mismo giro. Pasa hasta 0,07° del que sale del radio, por el redondeo de los dos. Se toma el menor, el del radio, también en los articulados. El manual lo define como el promedio de los de las dos ruedas (p. 400-26), pero con sus radios solo cuadra como el ángulo único del modelo: leído como promedio, pediría radios de 0,1 a 0,2 pies mayores que los impresos, más que su redondeo.
+- **Dentro de la curva, la rueda se cierra.** A tope pasa de 0,12 a 0,34 m por dentro del radio impreso, como la dibujan las plantillas. Si el radio se leyera en ese giro ya sostenido, los ángulos serían de 0,2 a 1,4° menores, y el modelo giraría más abierto que las plantillas.
+- **Los dos giros más abiertos.** Las Figures 404.5B y 404.5D repiten los dos tractos con semirremolque en curvas de 67 y 60 pies, para donde el vehículo no tenga que detenerse antes de entrar (p. 400-15). No son otros vehículos. Para trazarlas, fije en **Volante** un radio de 19,13 m en el STAA y de 16,99 m en el CA Legal: son los de las láminas, llevados al centro del eje delantero.
+- **Los pares de ejes** se tratan con un eje equivalente en su centro, donde los acota la lámina. El texto da la distancia del pivote al último eje del semirremolque, 43 y 40 pies, y la lámina, la distancia al centro del par, 41 y 38: los ejes van a 4 pies uno de otro (1,22 m). Los de los tractos y los de los dos buses rígidos, que no acota, se leen a escala en las plantas: 4,2 pies (1,28 m). Los dos buses rígidos llevan dos ejes traseros porque así los dibuja el manual.
+- **La cola de los tractos** llega 1,35 m detrás del centro de su par, como en el WB-19 y el WB-20 de AASHTO. La lámina no la acota, y su planta dibuja el borde de los últimos neumáticos a 4 pies (1,22 m). No cambia lo que barre el conjunto.
+- **El bus articulado:** el cuerpo delantero mide 34,8 pies y el trasero, 21,2, y cada uno queda a 2 pies de la articulación. El fuelle lo cubre la huella.
+- **Vías y neumáticos:** el manual mide la vía entre las caras exteriores de los neumáticos y le da el ancho de la carrocería, 8,5 pies, así que esas caras quedan en el costado. No da el neumático, que se supone de 0,30 m.
+- **Alturas:** el manual no las da. Son las de vehículos que se venden o circulan en California. Las del bus de 12,19 m y del articulado no son las de una ficha de fabricante, sino las de un informe del National Renewable Energy Laboratory y del ensayo federal de buses; la del bus o casa rodante es la de una casa rodante de su largo, 4,07 m (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación:** el tope que imprime cada lámina («Articulating Angle»), 70° en los dos tractos con semirremolque y 50° en el bus.
+- **Tiempo de tope a tope:** el que imprime cada lámina, 6 s (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
+- **Esquinas:** vivas (chaflán 0), como las dibuja.
+- **Dibujos:** los tractos son de capó, con la litera hasta donde la acota la lámina. El bus de 12,19 m es el que ella dibuja, un autocar suburbano de piso alto y tres ejes, no un bus urbano, aunque el manual da sus medidas por típicas de los dos. El de 13,72 m es un autocar con los equipos de techo de una casa rodante, y el articulado, un bus urbano de piso bajo con tres puertas. Los buses llevan las puertas a la derecha. El de 12,19 m y el articulado toman los colores de los buses expresos y locales de la red de Los Ángeles.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` comprueba que ningún vehículo gira más que el ángulo impreso.
+- `crates/steerline_engine/tests/lock_to_lock.rs` comprueba los 6 s de tope a tope.
+- `crates/steerline_engine/tests/hdm.rs` comprueba el nombre, la clase, que es la de su lámina, el largo total y el de cada cuerpo, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Además:
+  - **El radio.** Donde empieza la curva, la cara exterior de la rueda delantera exterior pasa por el radio impreso, con hasta 1 mm por fuera.
+  - **Las siete plantillas.** El modelo repite sus curvas y sus anchos barridos, leídos a escala, a 3,5 cm o menos. Las láminas son imágenes, y un píxel vale de 7 a 8 cm. El STAA repite además los anchos de sus seis giros, de 30° a 180°.
+  - **Los ramales.** Con la rueda delantera exterior en el borde del carril, los neumáticos de los dos tractos con semirremolque caben en los anchos que la Table 504.3 (p. 500-17) da a los carriles de los ramales para los camiones. En el radio menor de cada fila, al STAA le sobran de 0,23 a 0,35 m, y 0,09 m en la última, la del carril de 12 pies, desde los 350 pies de radio. La primera fila, bajo 150 pies, no tiene un radio menor y no se comprueba.
+  - **La articulación.** Los tres articulados sostienen el círculo de su giro a tope sin llegar al tope impreso. El CA Legal se queda a 0,2° del suyo.
+  - **Los dos buses que el manual toma de AASHTO,** el de 40 pies y el articulado, tienen las medidas del CITY-BUS y del A-BUS de la biblioteca, con un radio de giro mayor.
+
+Lo que da cada plantilla y, detrás de la barra, lo que hace el modelo, en metros. El ancho es el mayor de la carrocería, medido por el radio:
+
+| Lámina | Radio impreso, pies | Rueda, giro de 180° | Costado interior, 180° | Esquina delantera, 180° | Ancho, 90° | Ancho, 180° |
+|---|---|---|---|---|---|---|
+| 404.5A, STAA | 56,16 | 16,99 / 16,99 | 7,02 / 7,03 | 17,53 / 17,53 | 8,34 / 8,34 | 10,50 / 10,50 |
+| 404.5B, STAA | 67 | 20,33 / 20,34 | 11,77 / 11,78 | 20,79 / 20,79 | 7,72 / 7,71 | 9,02 / 9,01 |
+| 404.5C, CA Legal | 49,4 | 14,94 / 14,93 | 5,24 / 5,25 | 15,34 / 15,33 | 7,88 / 7,87 | 10,10 / 10,08 |
+| 404.5D, CA Legal | 60 | 18,22 / 18,21 | 9,98 / 10,00 | 18,55 / 18,53 | 7,28 / 7,26 | 8,56 / 8,53 |
+| 404.5E, bus de 40 pies | 42,4 | 12,65 / 12,65 | 7,58 / 7,59 | 14,02 / 14,02 | 5,84 / 5,83 | 6,43 / 6,41 |
+| 404.5F, bus de 45 pies | 45,1 | 13,43 / 13,43 | 7,80 / 7,81 | 14,71 / 14,70 | 6,16 / 6,13 | 6,91 / 6,88 |
+| 404.5G, bus articulado | 39,8 | 11,89 / 11,89 | 6,51 / 6,53 | 13,54 / 13,52 | 6,27 / 6,25 | 7,01 / 6,98 |
+
+### Lo que no se agregó
+
+- **El vehículo de cargas especiales** con que el manual comprueba las rotondas, «CALTRANS OS OW HEAVY HAUL» (Figure 405.10B, p. 400-49). La figura acota largos y la luz inferior: faltan el ancho, la vía y el radio o el ángulo de giro.
+- **Los dobles y el semirremolque de 53 pies.** El manual no los usa como vehículos de diseño, porque giran más cerrado que los dos tractos con semirremolque (pp. 400-16 y 400-17).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

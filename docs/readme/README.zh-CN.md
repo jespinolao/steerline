@@ -46,6 +46,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 国家或地区 | 标准 | 设计车辆 | 横向力系数 f 的取值表 |
 |---|---|---:|---|
 | 美国 | AASHTO | 19 | AASHTO |
+| 美国（加利福尼亚州） | HDM | 5 | HDM 2023 |
 | 加拿大（不列颠哥伦比亚省） | BC MoTI | 7 | BC MoTI 2019 |
 | 墨西哥 | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | 洪都拉斯 | SOPTRAVI | 4 | SOPTRAVI 1996 |

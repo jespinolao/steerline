@@ -503,7 +503,8 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
-                "ANE 2019 (Mozambique)"
+                "ANE 2019 (Mozambique)",
+                "HDM 2023 (California)"
             ]
         );
         assert_eq!(index, 0);

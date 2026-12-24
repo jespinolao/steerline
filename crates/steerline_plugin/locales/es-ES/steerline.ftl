@@ -203,6 +203,7 @@ standard =
     .hn-soptravi-1996 = SOPTRAVI 1996 (Honduras)
     .am-hhshn-2022 = HHShN 32-01 (Armenia)
     .mz-ane-2019 = ANE 2019 (Mozambique)
+    .us-ca-hdm-2023 = HDM 2023 (California)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -234,6 +235,7 @@ standard =
     .hn-soptravi-1996-short = SOPTRAVI 1996
     .am-hhshn-2022-short = HHShN 32-01
     .mz-ane-2019-short = ANE 2019
+    .us-ca-hdm-2023-short = HDM 2023
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -304,6 +306,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .us-ca-hdm = EE. UU. (California) — HDM
     .ua-hbn = Ucrania — HBN V.2.3-555
     .mz-ane = Mozambique — ANE
     .am-hhshn = Armenia — HHShN 32-01

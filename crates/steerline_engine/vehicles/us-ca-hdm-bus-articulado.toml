@@ -1,0 +1,80 @@
+# Bus articulado 18,29 m (HDM): el «60-Foot Articulated Bus Design Vehicle»,
+# bus articulado de 60 pies y tres ejes, vehículo de diseño de las carreteras
+# de California (Estados Unidos), Caltrans, Highway Design Manual (HDM), 7.ª
+# edición, capítulo 400 (septiembre de 2023), Index 404.4 y Figure 404.5G.
+id = "us-ca-hdm-bus-articulado"
+name = "Bus articulado 18,29 m (HDM)"
+class = "60-Foot Articulated Bus Design Vehicle"
+# asin(6.706 / 10.836) = 38.235°
+max_steer = 0.667320
+# 50°, redondeado hacia abajo.
+max_articulation = 0.872664
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.607
+width = 2.591
+height = { metres = 3.42, basis = "reference", document = "The Pennsylvania State University, Larson Transportation Institute · Federal Transit Bus Test, BYD Coach & Bus K11M (informe LTI-BT-R1905, enero de 2020)", locator = "p. 9, Vehicle Data Form: «Height (in)» 134 ½, «Length (ft/in)» 60/6.5", derived = "El manual no da alturas. Se toma el alto del más alto de los buses articulados de 60 pies que circulan en California y cuya cota se pudo leer, el K11M de BYD. No sale de la ficha de su fabricante, sino de la medida del ensayo federal de buses, un informe para la Federal Transit Administration, que es algo mayor: 134,5 pulgadas = 3,416 m, redondeado hacia arriba al centímetro, y no las 134 pulgadas = 3,404 m que da la hoja de BYD de su K11 de 60 pies (2019). El Xcelsior articulado de New Flyer mide 11 pies y 1 pulgada = 3,378 m. El máximo legal del estado es de 14 pies, 4,267 m (California Vehicle Code, artículo 35250)" }
+front_overhang = 2.621
+rear_overhang = 1.280
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.890
+
+[units.steer_axle]
+position = 2.621
+track = 2.291
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.327
+track = 2.291
+tyre_width = 0.30
+
+[[units]]
+length = 6.462
+width = 2.591
+height = { metres = 3.42, basis = "reference", document = "The Pennsylvania State University, Larson Transportation Institute · Federal Transit Bus Test, BYD Coach & Bus K11M (informe LTI-BT-R1905, enero de 2020)", locator = "p. 9, Vehicle Data Form: «Height (in)» 134 ½, «Length (ft/in)» 60/6.5", derived = "El manual no da alturas. Se toma el alto del más alto de los buses articulados de 60 pies que circulan en California y cuya cota se pudo leer, el K11M de BYD. No sale de la ficha de su fabricante, sino de la medida del ensayo federal de buses, un informe para la Federal Transit Administration, que es algo mayor: 134,5 pulgadas = 3,416 m, redondeado hacia arriba al centímetro, y no las 134 pulgadas = 3,404 m que da la hoja de BYD de su K11 de 60 pies (2019). El Xcelsior articulado de New Flyer mide 11 pies y 1 pulgada = 3,378 m. El máximo legal del estado es de 14 pies, 4,267 m (California Vehicle Code, artículo 35250)" }
+front_overhang = -0.609
+rear_overhang = 3.048
+corner_chamfer = 0.0
+towed_from_hitch = 4.023
+
+[units.rear_axle]
+position = 3.414
+track = 2.291
+tyre_width = 0.30
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5G «60-Foot Articulated Bus Design Vehicle», p. 400-25, «ARTICULATED BUS»: vista lateral, «8.6′», «22′», «6.2′», «13.2′», «34.8′», «2′» y «21.2′»; planta, «8.6 ft», «28.2 ft», «13.2 ft», «10 ft» y «8.5 ft»; «Width», 8.5′; Index 404.4(5)(b) «60-Foot Articulated Bus Design Vehicle», p. 400-18"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Cotas en pies, llevadas a metros (1 pie = 0,3048 m) y redondeadas al milímetro. 8,6 pies = 2,621 m de voladizo delantero y 22 pies = 6,706 m entre los dos primeros ejes; la articulación, 6,2 pies = 1,890 m detrás del segundo; el tercero, 13,2 pies = 4,023 m detrás de ella, y 10 pies = 3,048 m de voladizo trasero: 8,6 + 22 + 6,2 + 13,2 + 10 = 60 pies = 18,288 m. El cuerpo delantero mide 34,8 pies = 10,607 m y termina 2 pies delante de la articulación. El trasero mide 21,2 pies = 6,462 m y empieza 2 pies detrás, que se dejan en 0,609 m para que el redondeo no lo acorte. El fuelle, de 4 pies, lo cubre la huella, con la envolvente de las caras de los dos cuerpos. Son las cotas del A-BUS de AASHTO, de donde el manual lo toma, pero con otro radio de giro"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5G «60-Foot Articulated Bus Design Vehicle», p. 400-25: «Width» y «Track», 8.5′; Index 404.5(3) y (4), p. 400-18: la vía es la «axle width, measured from outside face of tires»"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual mide la vía entre las caras exteriores de los neumáticos y le da el ancho de la carrocería, 8,5 pies = 2,591 m: esas caras quedan en el costado. No da el ancho del neumático, que se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: de centro a centro, 2,591 − 0,30 = 2,291 m en todos los ejes"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5G «60-Foot Articulated Bus Design Vehicle», p. 400-25: «39.8 ft», con la nota «Radius to outside wheel at beginning of curve», y «Steering Lock Angle», 38.3 degrees; Index 404.5, p. 400-18: el radio de la plantilla se mide «to the outside front wheel path at the beginning of the curve»; Index 404.5(6), p. 400-26: el ángulo es el máximo que giran las ruedas directrices, el promedio de las dos"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el de la cara exterior de la rueda delantera exterior donde empieza la curva: ahí el vehículo sigue recto y su eje delantero apunta al centro del giro. El centro de ese eje, a media vía de la rueda, recorre entonces un círculo de 39,8 − 8,5 / 2 = 35,55 pies = 10,836 m, y δ = asin(L / R), con L = 6,706 m: asin(6,706 / 10,836) = 38,235°, redondeado hacia abajo (prueba crates/steerline_engine/tests/hdm.rs). Es el tope de la dirección que imprime la lámina, 38,3°, leído como el ángulo único del modelo, salvo por el redondeo del radio, y se toma el menor de los dos (lado seguro). Con esta lectura el modelo repite las curvas de la plantilla, leídas a escala, en sus seis giros, de 30° a 180°: en el de 180°, el costado interior se acerca a 6,53 m del centro, la esquina delantera exterior pasa a 13,52 m y el vehículo barre 6,98 m, y en la plantilla, 6,51, 13,54 y 7,01 m. Dentro del giro la rueda se cierra, y también la traza de los neumáticos de la plantilla: a tope pasa a 11,88 m, 0,25 m por dentro del radio impreso. Si el radio fuera el de ese giro ya sostenido, el ángulo sería de 37,27°, y el modelo giraría más abierto que la plantilla"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5G «60-Foot Articulated Bus Design Vehicle», p. 400-25: «Articulating Angle», 50.0 degrees; Index 404.5(7), p. 400-26: es el ángulo máximo entre las dos unidades"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "Tope de la articulación que da el manual, 50°: 0,872664 rad, redondeado hacia abajo"
+
+[[sources]]
+document = "California Department of Transportation (Caltrans) · Highway Design Manual, 7.ª edición, capítulo 400: Intersections at Grade (septiembre de 2023)"
+locator = "Figure 404.5G «60-Foot Articulated Bus Design Vehicle», p. 400-25: la planta dibuja los dos cuerpos y el fuelle como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

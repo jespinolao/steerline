@@ -500,6 +500,16 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("ua-hbn-camion-remolque-25", 0) => &[-0.8, 0.8],
         ("ua-hbn-camion-remolque-25", 1) => &[-0.67, 0.67],
         ("ua-hbn-camion-remolque-25", 2) => &[-0.71, 0.71],
+        // Vehículos de California (HDM, 2023, Figures 404.5A a 404.5F): los de los
+        // tractos y los buses, que no acota, leídos a escala en sus plantas, 4,2
+        // pies; los de los semirremolques, a 4 pies.
+        ("us-ca-hdm-semirremolque-staa", 0)
+        | ("us-ca-hdm-semirremolque-legal", 0)
+        | ("us-ca-hdm-bus-12", 0)
+        | ("us-ca-hdm-bus-14", 0) => &[-0.64, 0.64],
+        ("us-ca-hdm-semirremolque-staa", 1) | ("us-ca-hdm-semirremolque-legal", 1) => {
+            &[-0.61, 0.61]
+        }
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1776,7 +1786,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 370);
+        assert_eq!(vehicles.len(), 375);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

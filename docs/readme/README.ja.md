@@ -46,6 +46,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | 国・地域 | 基準 | 設計車両 | 横すべり摩擦係数の表 |
 |---|---|---:|---|
 | 米国 | AASHTO | 19 | AASHTO |
+| 米国 (カリフォルニア州) | HDM | 5 | HDM 2023 |
 | カナダ (ブリティッシュコロンビア州) | BC MoTI | 7 | BC MoTI 2019 |
 | メキシコ | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | ホンジュラス | SOPTRAVI | 4 | SOPTRAVI 1996 |
