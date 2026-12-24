@@ -15,8 +15,8 @@ use super::{
     geom::lerp,
     spec::{Band, Region, Role, Spec},
     surface::{
-        area, before, ellipse_distance, groove_seams, inset_glass, lerp_v, smooth_max, Effect,
-        Piece, Poly, RailLine, ShapeCurves, BAR, GROOVE, LINE, PLAIN, V,
+        clip, ellipse_distance, inside, lerp_v, relief, smooth_max, Effect, Piece, Poly, RailLine,
+        ShapeCurves, BAR, GROOVE, LINE, PLAIN, V,
     },
     Builder, Ctx, Hub, Point3,
 };
@@ -49,57 +49,6 @@ const NOSE: u32 = 4;
 const TAIL: u32 = 5;
 const PARTS: u32 = 6;
 
-/// Punto donde el campo cruza cero en la arista `a`–`b`, buscado sobre el
-/// campo mismo (bisección): los contornos quedan en su lugar aunque el campo
-/// no sea lineal dentro de una celda grande.
-fn crossing(a: &V, fa: f64, b: &V, fb: f64, field: &dyn Fn(&V) -> f64) -> V {
-    let (a, fa, b) = if before(a, b) { (a, fa, b) } else { (b, fb, a) };
-    let inside_a = fa <= 0.0;
-    let (mut lo, mut hi) = (0.0, 1.0);
-    for _ in 0..22 {
-        let mid = (lo + hi) * 0.5;
-        if (field(&lerp_v(a, b, mid)) <= 0.0) == inside_a {
-            lo = mid;
-        } else {
-            hi = mid;
-        }
-    }
-    lerp_v(a, b, (lo + hi) * 0.5)
-}
-
-/// Parte el polígono en lo de dentro (campo ≤ 0) y lo de fuera; el corte
-/// queda como arista `chord` en ambos.
-fn clip(poly: &Poly, f: &[f64], field: &dyn Fn(&V) -> f64, chord: u8) -> (Poly, Poly) {
-    let n = poly.v.len();
-    let mut inside = Poly {
-        v: Vec::with_capacity(n + 2),
-        e: Vec::with_capacity(n + 2),
-    };
-    let mut outside = inside.clone();
-    for i in 0..n {
-        let j = (i + 1) % n;
-        let (ia, ib) = (f[i] <= 0.0, f[j] <= 0.0);
-        let edge = poly.e[i];
-        if ia {
-            inside.v.push(poly.v[i]);
-            inside.e.push(edge);
-        } else {
-            outside.v.push(poly.v[i]);
-            outside.e.push(edge);
-        }
-        if ia != ib {
-            let c = crossing(&poly.v[i], f[i], &poly.v[j], f[j], field);
-            // Del corte, el lado que sale sigue por el borde de la celda y el
-            // que queda recorre el corte.
-            inside.v.push(c);
-            inside.e.push(if ia { chord } else { edge });
-            outside.v.push(c);
-            outside.e.push(if ia { edge } else { chord });
-        }
-    }
-    (inside, outside)
-}
-
 /// Pieza de la ficha lista para evaluar en metros.
 #[derive(Clone)]
 struct Field {
@@ -127,6 +76,13 @@ struct Field {
     /// No entra en los labios de los pasos de rueda.
     arch_clear: bool,
     middle: f64,
+    /// La pieza de la ficha que pinta (su índice): los trozos que pinta
+    /// quedan marcados con él.
+    region: Option<usize>,
+    /// Solo recorta los trozos marcados por esta pieza (las barras de una
+    /// parrilla, sin volver a evaluar el contorno de la pieza: también él
+    /// quedaría como barra).
+    only: Option<usize>,
 }
 
 impl Field {
@@ -154,6 +110,8 @@ impl Field {
             bar: false,
             sharp: r.sharp,
             middle: l * 0.5,
+            region: None,
+            only: None,
         }
     }
 
@@ -162,6 +120,43 @@ impl Field {
         let mut f = Self::new(r, l, half, h);
         f.effect = Effect::Seam;
         f
+    }
+
+    /// Labio de un paso de rueda: una costura en la elipse.
+    fn lip(ellipse: ([f64; 2], [f64; 2]), l: f64) -> Self {
+        Self {
+            effect: Effect::Seam,
+            band: Band::Lower,
+            x: None,
+            front: None,
+            rear: None,
+            side: None,
+            rail_clear: None,
+            round: 0.0,
+            grow: 0.0,
+            ellipse: Some(ellipse),
+            clear_of: Vec::new(),
+            arch_clear: false,
+            below: None,
+            bar: false,
+            sharp: false,
+            middle: l * 0.5,
+            region: None,
+            only: None,
+        }
+    }
+
+    /// Una barra de la parrilla `index`: el borde de lo que queda bajo la
+    /// altura `top`.
+    fn stripe(index: usize, top: f64, l: f64) -> Self {
+        Self {
+            band: Band::Any,
+            ellipse: None,
+            below: Some(top),
+            bar: true,
+            only: Some(index),
+            ..Self::lip(([0.0; 2], [1.0; 2]), l)
+        }
     }
 
     /// Negativo dentro de la pieza.
@@ -508,41 +503,40 @@ struct Cell {
 /// lo que queda dentro; una costura solo deja su línea (los vértices se
 /// comparten: el sombreado sigue continuo a través de ella).
 fn cut(fields: &[Field], rail: &RailLine, cell: &Cell, out: &mut Vec<Piece>) {
-    let mut pieces = vec![(cell.poly.clone(), cell.base)];
+    let mut pieces = vec![(cell.poly.clone(), cell.base, None)];
     for field in fields {
         let mut next = Vec::with_capacity(pieces.len() + 1);
-        for (poly, role) in pieces {
+        for (poly, role, tag) in pieces {
+            if field.only.is_some_and(|r| tag != Some(r)) {
+                next.push((poly, role, tag));
+                continue;
+            }
             let fs: Vec<f64> = poly.v.iter().map(|v| field.eval(v, rail)).collect();
-            let painted = match field.effect {
-                Effect::Paint(new) => new,
-                Effect::Seam => role,
+            let (painted, marked) = match field.effect {
+                Effect::Paint(new) => (new, field.region),
+                Effect::Seam => (role, tag),
             };
-            if fs.iter().all(|&v| v <= 0.0) {
-                next.push((poly, painted));
-            } else if fs.iter().all(|&v| v > 0.0) {
-                next.push((poly, role));
+            if fs.iter().all(|&v| inside(v)) {
+                next.push((poly, painted, marked));
+            } else if !fs.iter().any(|&v| inside(v)) {
+                next.push((poly, role, tag));
             } else {
                 let chord = match field.effect {
                     Effect::Paint(_) => PLAIN,
                     Effect::Seam if field.bar => BAR,
                     Effect::Seam => GROOVE,
                 };
-                let (inside, outside) = clip(&poly, &fs, &|v: &V| field.eval(v, rail), chord);
-                // Un trozo sin superficie (el corte justo en una esquina, como
-                // el pie de un vidrio en la cintura) no queda.
-                if inside.v.len() >= 3 && area(&inside) > 1e-9 {
-                    next.push((inside, painted));
-                }
-                if outside.v.len() >= 3 && area(&outside) > 1e-9 {
-                    next.push((outside, role));
-                }
+                let eval = |v: &V| field.eval(v, rail);
+                let [within, without] = clip(&poly, &fs, &eval, chord, &|_| true);
+                next.extend(within.into_iter().map(|p| (p, painted, marked)));
+                next.extend(without.into_iter().map(|p| (p, role, tag)));
             }
         }
         pieces = next;
     }
     // Las piezas cromadas y los faros se sombrean de una pieza aunque crucen
     // el hombro (una manilla sobre la línea del hombro no queda en dos tonos).
-    out.extend(pieces.into_iter().map(|(poly, role)| Piece {
+    out.extend(pieces.into_iter().map(|(poly, role, _)| Piece {
         poly,
         role,
         group: match role {
@@ -586,7 +580,7 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     // ensanchada, que la pieza misma tapa luego por dentro). Una pieza sin
     // color es una costura; una con barras suma una costura por barra.
     let mut fields: Vec<Field> = Vec::new();
-    for r in &spec.regions {
+    for (index, r) in spec.regions.iter().enumerate() {
         if r.color.is_none() {
             fields.push(Field::seam(r, l, half, h));
             continue;
@@ -597,7 +591,9 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
             frame.grow = r.frame;
             fields.push(frame);
         }
-        fields.push(Field::new(r, l, half, h));
+        let mut part = Field::new(r, l, half, h);
+        part.region = Some(index);
+        fields.push(part);
         if r.stripes > 1 {
             let zs: Vec<f64> = [&r.front, &r.rear, &r.side]
                 .into_iter()
@@ -610,10 +606,8 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
                     (a.min(z), b.max(z))
                 });
             for k in 1..r.stripes {
-                let mut bar = Field::seam(r, l, half, h);
-                bar.below = Some(lerp(low, high, k as f64 / r.stripes as f64) * h);
-                bar.bar = true;
-                fields.push(bar);
+                let top = lerp(low, high, k as f64 / r.stripes as f64) * h;
+                fields.push(Field::stripe(index, top, l));
             }
         }
     }
@@ -629,25 +623,8 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
             field.clear_of = lips.clone();
         }
     }
-    for &(c, axes) in &lips {
-        fields.push(Field {
-            effect: Effect::Seam,
-            band: Band::Lower,
-            x: None,
-            front: None,
-            rear: None,
-            side: None,
-            rail_clear: None,
-            round: 0.0,
-            grow: 0.0,
-            ellipse: Some((c, axes)),
-            clear_of: Vec::new(),
-            arch_clear: false,
-            below: None,
-            bar: false,
-            sharp: false,
-            middle: l * 0.5,
-        });
+    for &lip in &lips {
+        fields.push(Field::lip(lip, l));
     }
     pickup::fields(&shape, &mut fields);
     // Línea del borde del techo (del lado izquierdo), cada 1,5 cm.
@@ -778,8 +755,7 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     for cell in &cells {
         cut(&fields, &rail, cell, &mut pieces);
     }
-    inset_glass(&mut pieces);
-    groove_seams(&mut pieces);
+    relief(&mut pieces, &main.points, &[Role::Paint, Role::Livery]);
     for piece in &pieces {
         let points: Vec<Point3> = piece.poly.v.iter().map(|v| v.p).collect();
         let rgb = spec.colors.of(piece.role);

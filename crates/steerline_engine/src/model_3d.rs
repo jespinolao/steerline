@@ -1801,11 +1801,11 @@ fn drawbar_room(vehicle: &Vehicle, index: usize) -> Option<(f64, f64)> {
 }
 
 /// Vértices y aristas visibles por unidad: 8 000 y 9 000; una unidad de un
-/// bus (más larga, con ventanas, puertas y equipos del techo), 13 000 y
+/// bus (más larga, con ventanas, puertas y equipos del techo), 13 500 y
 /// 9 000; una unidad de un vehículo pesado con ficha de forma (cabina con sus
 /// vidrios hundidos, chasis, estanques y ruedas gemelas), 16 000 y 18 000.
 const UNIT_BUDGET: (usize, usize) = (8000, 9000);
-const BUS_UNIT_BUDGET: (usize, usize) = (13_000, 9000);
+const BUS_UNIT_BUDGET: (usize, usize) = (13_500, 9000);
 const HEAVY_UNIT_BUDGET: (usize, usize) = (16_000, 18_000);
 
 /// Presupuesto (vértices, aristas visibles) del modelo del vehículo.
@@ -3770,6 +3770,107 @@ mod tests {
             }
         }
         assert!(seams > 10_000, "{seams}");
+    }
+
+    /// Todo vidrio de una carrocería con ficha toca lo que lo rodea. Va hundido
+    /// en ella, y donde su vecina no lo sigue queda una rendija por la que se
+    /// ve el fondo: así quedaba el borde de una pieza a medias, justo sobre
+    /// una estación de la malla.
+    #[test]
+    fn the_glass_of_every_light_model_touches_the_parts_around_it() {
+        const REACH: f64 = 0.04;
+        let to_edge = |p: Point3, a: Point3, b: Point3| {
+            let (d, w) = (geom::sub(b, a), geom::sub(p, a));
+            let t = (dot(w, d) / dot(d, d).max(1e-18)).clamp(0.0, 1.0);
+            let off = geom::sub(w, geom::mul(d, t));
+            dot(off, off).sqrt()
+        };
+        let mut glazed = 0;
+        let mut slits = Vec::new();
+        for v in builtin() {
+            // Del automóvil con remolque, solo el automóvil.
+            let reach = match Body::of(&v, 0) {
+                Body::Car | Body::Suv | Body::Pickup => v.units[0].length,
+                Body::Van | Body::Bus => f64::INFINITY,
+                _ => continue,
+            };
+            let Some(spec) = spec::for_vehicle(v.catalogue_id()) else {
+                continue;
+            };
+            let glass = spec.colors.glass;
+            // Las balizas y claraboyas del techo van sobre él, no en un vano.
+            let on_roof = |p: Point3| {
+                let (x, y) = (
+                    -p[0] / v.units[0].length,
+                    p[1].abs() / v.units[0].width * 2.0,
+                );
+                spec.pods.iter().any(|pod| {
+                    pod.color == Some(spec::Role::Glass)
+                        && (pod.x[0] - 0.01..pod.x[1] + 0.01).contains(&x)
+                        && y < pod.width + 0.01
+                })
+            };
+            // Las aristas de una sola cara, por la posición de sus extremos.
+            let mut edges = HashMap::new();
+            for mesh in VehicleModel::aligned(&v).unwrap() {
+                for face in &mesh.faces {
+                    let p: Vec<Point3> = face.indices().iter().map(|&i| mesh.vertices[i]).collect();
+                    for k in 0..p.len() {
+                        let (a, b) = (p[k], p[(k + 1) % p.len()]);
+                        let (i, j) = (geom::key(a), geom::key(b));
+                        let edge = edges.entry((i.min(j), i.max(j)));
+                        edge.or_insert((a, b, mesh.rgb == glass, 0)).3 += 1;
+                    }
+                }
+            }
+            glazed += edges.values().filter(|e| e.2).count();
+            let edges: Vec<_> = edges.into_values().filter(|e| e.3 % 2 == 1).collect();
+            for (n, &(a, b, glazing, _)) in edges.iter().enumerate() {
+                let length = to_edge(b, a, a);
+                if !glazing || length < 0.01 || -a[0] > reach || on_roof(a) {
+                    continue;
+                }
+                let beside: Vec<_> = edges
+                    .iter()
+                    .enumerate()
+                    .filter(|&(m, e)| {
+                        m != n
+                            && (0..3).all(|c| {
+                                e.0[c].min(e.1[c]) < a[c].max(b[c]) + REACH
+                                    && e.0[c].max(e.1[c]) > a[c].min(b[c]) - REACH
+                            })
+                    })
+                    .map(|(_, e)| (e.0, e.1))
+                    .collect();
+                // La distancia de unos puntos de la arista a la más cercana.
+                let steps = (length / 0.02).ceil() as usize;
+                let gap = (0..steps)
+                    .map(|k| {
+                        let t = (k as f64 + 0.5) / steps as f64;
+                        let p: Point3 = std::array::from_fn(|c| geom::lerp(a[c], b[c], t));
+                        beside
+                            .iter()
+                            .map(|&(a, b)| to_edge(p, a, b))
+                            .fold(f64::INFINITY, f64::min)
+                    })
+                    .filter(|d| *d < REACH)
+                    .fold(0.0, f64::max);
+                if gap > 0.006 {
+                    slits.push(format!(
+                        "{}: {:.1} mm, de {a:.3?} a {b:.3?}",
+                        v.id,
+                        gap * 1e3
+                    ));
+                }
+            }
+        }
+        assert!(glazed > 10_000, "{glazed}");
+        assert!(
+            slits.is_empty(),
+            "{} rendijas:\n{}",
+            slits.len(),
+            slits.join("\n")
+        );
     }
 
     /// Vista alámbrica limpia: cada malla muestra alguna arista (OCS dibuja

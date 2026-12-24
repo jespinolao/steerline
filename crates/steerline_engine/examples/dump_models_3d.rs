@@ -24,7 +24,7 @@
 //! caras, aristas visibles, mallas por postura, si queda dentro de la
 //! envolvente, si llega a su largo, ancho y alto (con la tolerancia de las
 //! pruebas, 1e-8 m), los puntos de la planta que le faltan y los avisos (más
-//! de 8 000 vértices o 9 000 aristas visibles por unidad, 12 000 vértices en
+//! de 8 000 vértices o 9 000 aristas visibles por unidad, 13 500 vértices en
 //! una unidad de un bus, o 16 000 y 18 000 en una unidad de un vehículo
 //! pesado con ficha; mallas sin aristas
 //! visibles, caras con un vértice repetido...). Termina con código 2 si

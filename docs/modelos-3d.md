@@ -94,8 +94,10 @@ libre entre el paso de la primera rueda y el de la siguiente: las bodegas de
 un autocar, que así caben entre las ruedas de cada ficha que las hereda.
 
 Los vidrios se hunden bajo la superficie y su marco baja con ellos: el borde
-se lee como un escalón. Las barras de una parrilla van en un surco más hondo
-que una costura, solo donde la superficie mira al frente o atrás.
+se lee como un escalón, que el motor cierra donde la pieza vecina es más ancha
+que el vidrio. El borde de una pieza puede caer justo sobre una estación. Las
+barras de una parrilla van en un surco más hondo que una costura donde la
+superficie mira al frente o atrás; en un costado son solo una línea.
 
 ### Reglas para escribir una ficha
 

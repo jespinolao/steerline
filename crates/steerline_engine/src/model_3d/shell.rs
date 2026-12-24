@@ -27,8 +27,8 @@ use super::{
     geom::lerp,
     spec::{Band, Curve, Region, RimStyle, Role, Shell, Sides, Spec},
     surface::{
-        area, before, ellipse_distance, groove_seams, inset_glass, lerp_v, smooth_max, Effect,
-        Piece, Poly, RailLine, ShapeCurves, BAR, GROOVE, LINE, PLAIN, V,
+        before, clip, ellipse_distance, inside, lerp_v, relief, smooth_max, Effect, Piece, Poly,
+        RailLine, ShapeCurves, BAR, GROOVE, LINE, PLAIN, V,
     },
     Builder, Ctx, Hub, Outline, Point3, Wheel,
 };
@@ -53,94 +53,6 @@ const UNDER: u32 = 3;
 const NOSE: u32 = 4;
 const TAIL: u32 = 5;
 pub(super) const PARTS: u32 = 6;
-
-/// Dentro de una pieza: el campo hasta una décima de micra (un punto sobre
-/// su borde, como un vértice de una estación en el lado recto de un
-/// contorno, cuenta siempre como dentro).
-fn inside(f: f64) -> bool {
-    f <= 1e-7
-}
-
-/// Fracción de la arista bajo la que un cruce cae en su punta: se toma la
-/// punta (un vértice a una décima de milímetro de otro dejaría una astilla).
-const SNAP: f64 = 2e-3;
-
-/// Punto donde el campo cruza cero en la arista `a`–`b` (bisección sobre el
-/// campo mismo, siempre en el mismo sentido de la arista). Un cruce junto a
-/// una punta es esa punta.
-fn crossing(a: &V, fa: f64, b: &V, fb: f64, field: &dyn Fn(&V) -> f64) -> V {
-    let (a, fa, b) = if before(a, b) { (a, fa, b) } else { (b, fb, a) };
-    let inside_a = inside(fa);
-    let (mut lo, mut hi) = (0.0, 1.0);
-    for _ in 0..22 {
-        let mid = (lo + hi) * 0.5;
-        if inside(field(&lerp_v(a, b, mid))) == inside_a {
-            lo = mid;
-        } else {
-            hi = mid;
-        }
-    }
-    let t = (lo + hi) * 0.5;
-    if t < SNAP {
-        *a
-    } else if t > 1.0 - SNAP {
-        *b
-    } else {
-        lerp_v(a, b, t)
-    }
-}
-
-/// Parte el polígono en lo de dentro (campo ≤ 0) y lo de fuera; el corte
-/// queda como arista `chord` en ambos donde sus dos puntas cumplen `keep`
-/// (una barra o un montante solo dejan su línea, no la del borde de su
-/// pieza), y como arista común donde no.
-fn clip(
-    poly: &Poly,
-    f: &[f64],
-    field: &dyn Fn(&V) -> f64,
-    chord: u8,
-    keep: &dyn Fn(&V) -> bool,
-) -> (Poly, Poly) {
-    let n = poly.v.len();
-    let mut inner = Poly {
-        v: Vec::with_capacity(n + 2),
-        e: Vec::with_capacity(n + 2),
-    };
-    let mut outer = inner.clone();
-    let (mut fresh_in, mut fresh_out) = (Vec::new(), Vec::new());
-    for i in 0..n {
-        let j = (i + 1) % n;
-        let (ia, ib) = (inside(f[i]), inside(f[j]));
-        let edge = poly.e[i];
-        if ia {
-            inner.v.push(poly.v[i]);
-            inner.e.push(edge);
-            fresh_in.push(false);
-        } else {
-            outer.v.push(poly.v[i]);
-            outer.e.push(edge);
-            fresh_out.push(false);
-        }
-        if ia != ib {
-            let c = crossing(&poly.v[i], f[i], &poly.v[j], f[j], field);
-            inner.v.push(c);
-            inner.e.push(if ia { chord } else { edge });
-            fresh_in.push(ia);
-            outer.v.push(c);
-            outer.e.push(if ia { edge } else { chord });
-            fresh_out.push(!ia);
-        }
-    }
-    for (p, fresh) in [(&mut inner, fresh_in), (&mut outer, fresh_out)] {
-        let m = p.v.len();
-        for (k, &new) in fresh.iter().enumerate() {
-            if new && !(keep(&p.v[k]) && keep(&p.v[(k + 1) % m])) {
-                p.e[k] = PLAIN;
-            }
-        }
-    }
-    (inner, outer)
-}
 
 /// Pieza de la ficha lista para evaluar en metros.
 #[derive(Clone)]
@@ -960,16 +872,11 @@ fn cut(fields: &[Field], rail: &RailLine, cell: &Cell, out: &mut Vec<Piece>) {
                     Effect::Seam if field.bar => BAR,
                     Effect::Seam => GROOVE,
                 };
-                let (inside, outside) =
-                    clip(&poly, &fs, &|v: &V| field.eval(v, rail), chord, &|v: &V| {
-                        field.on_line(v)
-                    });
-                if inside.v.len() >= 3 && area(&inside) > 1e-9 {
-                    next.push((inside, painted, marked));
-                }
-                if outside.v.len() >= 3 && area(&outside) > 1e-9 {
-                    next.push((outside, role, tag));
-                }
+                let eval = |v: &V| field.eval(v, rail);
+                let keep = |v: &V| field.on_line(v);
+                let [within, without] = clip(&poly, &fs, &eval, chord, &keep);
+                next.extend(within.into_iter().map(|p| (p, painted, marked)));
+                next.extend(without.into_iter().map(|p| (p, role, tag)));
             }
         }
         pieces = next;
@@ -1025,6 +932,10 @@ fn cap_columns(fields: &[Field], w: f64, front: bool) -> Vec<f64> {
     );
     out.sort_by(f64::total_cmp);
     out.dedup_by(|p, q| (*p - *q).abs() < 0.008);
+    // La última es siempre el borde de la tapa: sin ella quedaría abierta.
+    if let Some(last) = out.last_mut() {
+        *last = 1.0;
+    }
     out
 }
 
@@ -1203,8 +1114,7 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     for cell in &cells {
         cut(&fields, &rail, cell, &mut pieces);
     }
-    inset_glass(&mut pieces);
-    groove_seams(&mut pieces);
+    relief(&mut pieces, &main.points, &[]);
     for piece in &pieces {
         let mut points: Vec<Point3> = piece.poly.v.iter().map(|v| v.p).collect();
         let mut edges = piece.edges();
