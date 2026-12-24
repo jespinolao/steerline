@@ -12,7 +12,7 @@ use super::{
     curves::monotone,
     geom::{key, lerp},
     spec::{Curve, Role, Spec},
-    Point3, Wheel,
+    Edge, Point3, Wheel,
 };
 
 /// Vértice de la superficie: posición y lugar en la sección (índice
@@ -66,6 +66,18 @@ pub(super) struct Piece {
     pub poly: Poly,
     pub role: Role,
     pub group: u32,
+}
+
+impl Piece {
+    /// La clase de cada arista del trozo en la malla.
+    pub fn edges(&self) -> Vec<Edge> {
+        let edge = |&class: &u8| match class {
+            PLAIN => Edge::Plain,
+            GROOVE => Edge::Seam,
+            _ => Edge::Line,
+        };
+        self.poly.e.iter().map(edge).collect()
+    }
 }
 
 /// Área (m²) de un trozo.
@@ -182,7 +194,8 @@ fn sink(pieces: &mut [Piece], normals: &HashMap<[u64; 3], Point3>, depth: f64) {
 }
 
 /// Hondura del surco de una costura: la línea queda en un pliegue de más de
-/// un grado (OCS no dibuja una arista más plana entre dos caras).
+/// un grado (OCS no dibuja una arista más plana entre dos caras), salvo entre
+/// caras anchas, donde `finish` separa sus dos lados.
 const GROOVE_DEPTH: f64 = 0.003;
 
 /// Hondura del surco de una barra de parrilla: la luz cambia a cada lado y

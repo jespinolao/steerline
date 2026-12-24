@@ -589,6 +589,12 @@ pub struct Region {
     /// una barra del color `trim`.
     #[serde(default)]
     pub mullion: f64,
+    /// Las x de `side` y de `mullions` van en fracciones del tramo libre
+    /// entre el paso de la primera rueda y el de la siguiente, y no del largo:
+    /// las bodegas de un autocar caben así entre las ruedas de cada ficha que
+    /// las hereda. Solo lo leen los furgones y los buses.
+    #[serde(default)]
+    pub between_axles: bool,
 }
 
 /// Espejo exterior, dentro del ancho de la unidad.
@@ -1004,6 +1010,9 @@ impl Spec {
             }
             if !(r.mullion >= 0.0 && r.mullion.is_finite()) {
                 return Err(at("mullion debe ser un ancho de 0 o más"));
+            }
+            if r.between_axles && r.side.is_none() {
+                return Err(at("between_axles necesita un contorno side"));
             }
         }
         for p in &self.pods {

@@ -13,8 +13,9 @@
 //!
 //! Además de lo de los automóviles, una pieza puede ir a un solo lado
 //! (`sides`: las puertas de un bus, la puerta corrediza de un furgón),
-//! pintarse solo en una tapa (`cap`) y partirse con montantes verticales
-//! (`mullions`, en x) o cortes en la vista frontal o trasera (`splits`, en u).
+//! pintarse solo en una tapa (`cap`), partirse con montantes verticales
+//! (`mullions`, en x) o cortes en la vista frontal o trasera (`splits`, en u),
+//! e ir entre las dos primeras ruedas (`between_axles`: las bodegas).
 //! Los bajos no se pintan. Los espejos con brazo, los equipos del techo y las
 //! pisaderas van en `fittings`.
 
@@ -550,6 +551,28 @@ impl Shape<'_> {
         }
     }
 
+    /// La ficha con sus piezas `between_axles` ya en su lugar, en fracciones
+    /// del largo como las demás, o `None` si no lleva ninguna.
+    fn placed(&self) -> Option<Spec> {
+        let axles = self.ctx.axles();
+        let [first, next, ..] = axles.as_slice() else {
+            return None;
+        };
+        if !self.spec.regions.iter().any(|r| r.between_axles) {
+            return None;
+        }
+        let from = first.x + self.arch_shape(first).0;
+        let to = next.x - self.arch_shape(next).0;
+        let mut spec = self.spec.clone();
+        for r in spec.regions.iter_mut().filter(|r| r.between_axles) {
+            let side = r.side.iter_mut().flatten().map(|q| &mut q[0]);
+            for x in side.chain(&mut r.mullions) {
+                *x = lerp(from, to, *x) / self.l;
+            }
+        }
+        Some(spec)
+    }
+
     /// Estaciones: los vértices del contorno, los puntos de las curvas, los
     /// bordes de las piezas y, donde el perfil cambia rápido, más.
     fn stations(&self, fields: &[Field]) -> Vec<f64> {
@@ -625,15 +648,6 @@ impl Shape<'_> {
                 xs.extend(side.iter().map(|q| q[0] * l));
             }
         }
-        // Un montante con ancho, una estación por su medio (más angosto que
-        // una celda, no tocaría ningún vértice).
-        for f in fields {
-            if let Some((0, at, width)) = f.cut {
-                if width > 0.0 {
-                    xs.push(at);
-                }
-            }
-        }
         // Donde la línea de una pieza que no entra en los labios llega a un
         // labio, una estación justo ahí.
         for f in fields {
@@ -672,8 +686,25 @@ impl Shape<'_> {
                 kept.push(x);
             }
         };
+        // Un montante con ancho, una estación por su medio (más angosto que
+        // una celda, no tocaría ningún vértice). Va primero: la de otra pieza
+        // o la de un paso de rueda, a unos milímetros, se la quitaría.
+        let bars: Vec<(f64, f64)> = fields
+            .iter()
+            .filter_map(|f| f.cut)
+            .filter(|&(axis, at, width)| axis == 0 && width > 0.0 && at > 0.0 && at < l)
+            .map(|(_, at, width)| (at, width))
+            .collect();
+        for &(at, width) in &bars {
+            merge(&mut kept, at, width * 0.5);
+        }
+        // Los pasos de una rueda le dejan más lugar a un montante que entre
+        // sí: con uno a cada lado a unos milímetros, el vidrio hundido de una
+        // ventana quebraría la chapa bajo su montante.
         for (x, gap) in arches {
-            merge(&mut kept, x, gap);
+            if bars.iter().all(|&(at, _)| (at - x).abs() >= 1.75 * gap) {
+                merge(&mut kept, x, gap);
+            }
         }
         for x in xs {
             merge(&mut kept, x, 0.012);
@@ -1016,15 +1047,18 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     let flank = (symmetric && flank.len() >= 2 && flank.windows(2).all(|w| w[1][0] > w[0][0]))
         .then_some(flank);
     let opts = spec.shell.clone().unwrap_or_default();
-    let shape = Shape {
+    let shape = |spec| Shape {
         spec,
         ctx: c,
         l,
         h,
         main,
-        flank,
-        opts,
+        flank: flank.clone(),
+        opts: opts.clone(),
     };
+    let placed = shape(spec).placed();
+    let spec = placed.as_ref().unwrap_or(spec);
+    let shape = shape(spec);
     let mut fields = fields_of(spec, l, half, h);
     let lips = if spec.section.arch_lip > 0.0 {
         shape.lips()
@@ -1173,14 +1207,14 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     groove_seams(&mut pieces);
     for piece in &pieces {
         let mut points: Vec<Point3> = piece.poly.v.iter().map(|v| v.p).collect();
-        let mut lines: Vec<bool> = piece.poly.e.iter().map(|&e| e != PLAIN).collect();
+        let mut edges = piece.edges();
         // El abanico de caras parte de su esquina más marcada: desde un punto
         // sobre un lado recto (el corte que comparte con la celda vecina)
         // saldría un triángulo sin área.
         let apex = sharpest(&points);
         points.rotate_left(apex);
-        lines.rotate_left(apex);
-        b.polygon_with_lines(spec.colors.of(piece.role), &points, &lines, piece.group);
+        edges.rotate_left(apex);
+        b.polygon_with_edges(spec.colors.of(piece.role), &points, &edges, piece.group);
     }
     if let Some(m) = &spec.mirror {
         fittings::mirror(b, &shape, m);
@@ -1250,11 +1284,22 @@ fn wheel_wells(b: &mut Builder, shape: &Shape) {
 
 #[cfg(test)]
 mod tests {
-    use super::super::{curves::monotone, spec, Mesh, Point3, VehicleModel};
+    use super::super::{
+        curves::monotone,
+        spec::{self, Sides},
+        Mesh, Point3, VehicleModel,
+    };
     use crate::{library::builtin, Vehicle};
 
     fn vehicle(id: &str) -> Vehicle {
         builtin().into_iter().find(|v| v.id == id).unwrap()
+    }
+
+    /// El frente del vehículo: su x más grande.
+    fn nose(meshes: &[Mesh]) -> f64 {
+        (meshes.iter().flat_map(|m| &m.vertices))
+            .map(|p| p[0])
+            .fold(f64::MIN, f64::max)
     }
 
     /// Aristas visibles de la malla, como pares de puntos.
@@ -1272,6 +1317,206 @@ mod tests {
             }
         }
         out
+    }
+
+    /// La puerta del motor de los autocares (una costura de la ficha del
+    /// BUS-12, que heredan muchos) se ve entera a cada lado que la lleva, como
+    /// la dibuja OCS, y sus cierres y los de la rejilla no siguen más allá.
+    #[test]
+    fn the_engine_door_of_a_coach_is_drawn_whole() {
+        let cos1 = 1f64.to_radians().cos();
+        let mut coaches = 0;
+        for v in builtin() {
+            let Some(spec) = spec::for_vehicle(v.catalogue_id()) else {
+                continue;
+            };
+            let region = |name: &str| spec.regions.iter().find(|r| r.name == name);
+            let outline = |r: &spec::Region| -> Option<[[f64; 2]; 2]> {
+                let side = r.side.as_ref()?;
+                let (l, h) = (v.units[0].length, v.units[0].height.as_ref()?.metres);
+                Some([
+                    [side[0][0] * l, side[2][0] * l],
+                    [side[0][1] * h, side[2][1] * h],
+                ])
+            };
+            let (Some(cover), Some(grille)) = (
+                region("puerta del motor"),
+                region("rejilla del radiador").and_then(outline),
+            ) else {
+                continue;
+            };
+            let door = outline(cover).unwrap();
+            coaches += 1;
+            let meshes = VehicleModel::aligned(&v).unwrap();
+            let nose = nose(&meshes);
+            // Las aristas que se dibujan junto a la puerta: `[x, z]` de sus
+            // puntas y su lado.
+            let mut edges: Vec<([f64; 2], [f64; 2], bool)> = Vec::new();
+            for mesh in &meshes {
+                let mut faces = std::collections::HashMap::new();
+                for face in &mesh.faces {
+                    let ids = face.indices();
+                    for k in 0..ids.len() {
+                        let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
+                        let sides: &mut Vec<_> = faces.entry((a.min(b), a.max(b))).or_default();
+                        sides.push((
+                            super::super::face_normal(face, &mesh.vertices),
+                            face.edge_visible(k),
+                        ));
+                    }
+                }
+                for ((a, b), sides) in faces {
+                    let smooth = sides.len() == 2
+                        && (0..3).map(|c| sides[0].0[c] * sides[1].0[c]).sum::<f64>() >= cos1;
+                    if smooth || !sides.iter().any(|s| s.1) {
+                        continue;
+                    }
+                    let (p, q) = (mesh.vertices[a], mesh.vertices[b]);
+                    edges.push(([nose - p[0], p[2]], [nose - q[0], q[2]], p[1] > 0.0));
+                }
+            }
+            // Los tramos dibujados sobre la recta `axis` = `at` (0, x; 1, z).
+            let along = |left: bool, axis: usize, at: f64, from: f64, to: f64| {
+                let mut spans: Vec<[f64; 2]> = edges
+                    .iter()
+                    .filter(|e| {
+                        e.2 == left && [e.0, e.1].iter().all(|p| (p[axis] - at).abs() < 0.008)
+                    })
+                    .map(|e| {
+                        [
+                            e.0[1 - axis].min(e.1[1 - axis]),
+                            e.0[1 - axis].max(e.1[1 - axis]),
+                        ]
+                    })
+                    .filter(|s| s[1] > from - 0.2 && s[0] < to + 0.2)
+                    .collect();
+                spans.sort_by(|a, b| a[0].total_cmp(&b[0]));
+                spans
+            };
+            for left in [true, false] {
+                if cover.sides == if left { Sides::Right } else { Sides::Left } {
+                    continue;
+                }
+                for (axis, k) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+                    let [from, to] = door[1 - axis];
+                    let mut end = from;
+                    for [a, b] in along(left, axis, door[axis][k], from, to) {
+                        if a < end + 0.01 {
+                            end = end.max(b);
+                        }
+                    }
+                    assert!(
+                        end > to - 0.01,
+                        "{}: borde {axis}{k} cortado en {end:.3} m de {to:.3}",
+                        v.id
+                    );
+                }
+                for part in [door, grille] {
+                    let [from, to] = part[1];
+                    for x in part[0] {
+                        for [a, b] in along(left, 0, x, from, to) {
+                            assert!(
+                                a > door[1][0] - 0.01 && b < door[1][1] + 0.01,
+                                "{}: un trazo suelto en x = {x:.3} m, de {a:.3} a {b:.3} m",
+                                v.id
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        assert!(coaches > 20, "{coaches}");
+    }
+
+    /// Cada montante con ancho de un furgón o un bus se ve: alguna estación de
+    /// su malla cae dentro de él, aunque a unos milímetros pase el borde de
+    /// otra pieza o un paso de rueda.
+    #[test]
+    fn every_bar_of_a_bus_reaches_the_mesh() {
+        let mut bars = 0;
+        for v in builtin() {
+            let regions = spec::for_vehicle(v.catalogue_id()).map_or(&[][..], |s| &s.regions);
+            let (l, meshes) = (v.units[0].length, VehicleModel::aligned(&v).unwrap());
+            let nose = nose(&meshes);
+            for r in regions
+                .iter()
+                .filter(|r| r.mullion > 0.0 && !r.between_axles)
+            {
+                for at in r.mullions.iter().map(|m| m * l) {
+                    bars += 1;
+                    let inside = |p: &Point3| (nose - p[0] - at).abs() < r.mullion * 0.5;
+                    assert!(
+                        meshes.iter().flat_map(|m| &m.vertices).any(inside),
+                        "{}, «{}»: el montante de {at:.3} m",
+                        v.id,
+                        r.name
+                    );
+                }
+            }
+        }
+        assert!(bars > 700, "{bars}");
+    }
+
+    /// Las bodegas de un autocar (`between_axles`) van entre la primera rueda
+    /// y la siguiente en cada ficha que las hereda, y a los dos costados: sus
+    /// juntas, barras oscuras angostas, no caen sobre un paso de rueda.
+    #[test]
+    fn the_luggage_bays_of_a_coach_fit_between_its_wheels() {
+        let mut coaches = 0;
+        for v in builtin() {
+            let Some(spec) = spec::for_vehicle(v.catalogue_id()) else {
+                continue;
+            };
+            let Some(bays) = spec
+                .regions
+                .iter()
+                .find(|r| r.between_axles && r.mullion > 0.0)
+            else {
+                continue;
+            };
+            coaches += 1;
+            let meshes = VehicleModel::aligned(&v).unwrap();
+            let (nose, u) = (nose(&meshes), &v.units[0]);
+            let z = 0.38 * u.height.as_ref().unwrap().metres;
+            let first = u.steer_axle.as_ref().unwrap().position;
+            let trim = meshes.iter().find(|m| m.rgb == spec.colors.trim).unwrap();
+            // Donde cada neumático toca el suelo.
+            let tyres: Vec<f64> = (meshes.iter().flat_map(|m| &m.vertices))
+                .filter(|p| p[2] < 0.01)
+                .map(|p| nose - p[0])
+                .collect();
+            for left in [true, false] {
+                let mut joints: Vec<f64> = trim
+                    .faces
+                    .iter()
+                    .filter_map(|f| {
+                        let at = |c: usize| f.indices().iter().map(move |&i| trim.vertices[i][c]);
+                        let ends = |c| {
+                            (
+                                at(c).fold(f64::MAX, f64::min),
+                                at(c).fold(f64::MIN, f64::max),
+                            )
+                        };
+                        let ((x0, x1), (y0, y1), (z0, z1)) = (ends(0), ends(1), ends(2));
+                        let side = if left { y0 > 0.8 } else { y1 < -0.8 };
+                        let x = nose - (x0 + x1) * 0.5;
+                        let thin = x1 - x0 < 0.02 && z0 < z && z1 > z;
+                        (side && thin && x > first && x < u.length * 0.8).then_some(x)
+                    })
+                    .collect();
+                joints.sort_by(f64::total_cmp);
+                joints.dedup_by(|a, b| (*a - *b).abs() < 0.02);
+                assert_eq!(joints.len(), bays.mullions.len(), "{}: {joints:.2?}", v.id);
+                for x in joints {
+                    assert!(
+                        tyres.iter().all(|w| (x - w).abs() > 0.4),
+                        "{}: una junta en {x:.2} m, sobre una rueda",
+                        v.id
+                    );
+                }
+            }
+        }
+        assert!(coaches > 20, "{coaches}");
     }
 
     /// El furgón de su ficha: la pintura primero y sus colores; los vidrios

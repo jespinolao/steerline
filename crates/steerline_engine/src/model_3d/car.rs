@@ -782,8 +782,8 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, spec: &Spec) -> Hub {
     groove_seams(&mut pieces);
     for piece in &pieces {
         let points: Vec<Point3> = piece.poly.v.iter().map(|v| v.p).collect();
-        let lines: Vec<bool> = piece.poly.e.iter().map(|&e| e != PLAIN).collect();
-        b.polygon_with_lines(spec.colors.of(piece.role), &points, &lines, piece.group);
+        let rgb = spec.colors.of(piece.role);
+        b.polygon_with_edges(rgb, &points, &piece.edges(), piece.group);
     }
     if let Some(m) = &spec.mirror {
         mirror(b, &shape, main, m);

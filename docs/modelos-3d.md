@@ -26,8 +26,9 @@ retirarlas, el estilo no cambia.
   (en el POLYFACE, un índice de vértice negativo oculta la arista que sale de
   él). OCS no dibuja una arista visible entre dos caras casi coplanares (menos
   de 1 grado, `VSEDGESMOOTH`), así que las costuras van en un surco de unos
-  milímetros. Una malla sin ninguna arista visible se dibujaría con todos sus
-  triángulos; por eso cada malla tiene alguna.
+  milímetros y, donde pasan entre caras anchas, casi coplanares aun así, usan
+  vértices separados a cada lado. Una malla sin ninguna arista visible se
+  dibujaría con todos sus triángulos; por eso cada malla tiene alguna.
 - **Alámbrico.** En un estilo alámbrico se ven las mismas líneas de la forma y
   ninguna arista interior.
 - **Colores.** Un vehículo con ficha de forma va en tonos claros y poco
@@ -87,7 +88,10 @@ la ficha; sin color es una costura: solo se ve su línea. Opciones: `sharp`
 (radio de las esquinas donde se cruzan sus límites), `frame` (marco negro
 alrededor, el burlete de un vidrio), `stripes` (barras de parrilla: la pieza
 se parte en tantas franjas iguales) y `arch_clear` (no entra en el labio de
-los pasos de rueda: su borde sigue el labio).
+los pasos de rueda: su borde sigue el labio). En un furgón o un bus,
+`between_axles` da las x de `side` y de `mullions` en fracciones del tramo
+libre entre el paso de la primera rueda y el de la siguiente: las bodegas de
+un autocar, que así caben entre las ruedas de cada ficha que las hereda.
 
 Los vidrios se hunden bajo la superficie y su marco baja con ellos: el borde
 se lee como un escalón. Las barras de una parrilla van en un surco más hondo

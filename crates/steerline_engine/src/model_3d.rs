@@ -69,6 +69,19 @@ pub struct Face {
     /// Bit `k`: esa arista es una línea de la carrocería (cintura, borde del
     /// techo, costura) y se ve aunque la compartan dos caras.
     line: u8,
+    /// Bit `k`: esa línea es una costura (`Edge::Seam`).
+    seam: u8,
+}
+
+/// Cómo va la arista de un polígono.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Edge {
+    /// Sin línea: se ve solo si es contorno o pliegue.
+    Plain,
+    /// Línea de la carrocería: se pierde donde la superficie es lisa.
+    Line,
+    /// Costura: se ve entera, aun entre dos caras casi en un plano.
+    Seam,
 }
 
 impl Face {
@@ -79,6 +92,7 @@ impl Face {
             count: 3,
             visible: 0b111,
             line: 0,
+            seam: 0,
         }
     }
 
@@ -89,6 +103,7 @@ impl Face {
             count: 4,
             visible: 0b1111,
             line: 0,
+            seam: 0,
         }
     }
 
@@ -119,19 +134,30 @@ impl Face {
         }
     }
 
+    /// Si la arista entre los vértices `a` y `b` es una costura de la cara.
+    fn seam_between(&self, a: usize, b: usize) -> bool {
+        let ids = self.indices();
+        (0..ids.len()).any(|k| {
+            let edge = [ids[k], ids[(k + 1) % ids.len()]];
+            self.seam & (1 << k) != 0 && (edge == [a, b] || edge == [b, a])
+        })
+    }
+
     fn reverse(&mut self) {
         // Al invertir el orden, la arista que salía del vértice k sale ahora
         // del que la cerraba.
         let n = usize::from(self.count);
-        let (visible, line) = (self.visible, self.line);
+        let (visible, line, seam) = (self.visible, self.line, self.seam);
         self.corners[..n].reverse();
         self.visible = 0;
         self.line = 0;
+        self.seam = 0;
         for k in 0..n {
             // La arista (c[k], c[k+1]) invertida es (c'[n-2-k], c'[n-1-k]).
             let to = (2 * n - 2 - k) % n;
             self.visible |= ((visible >> k) & 1) << to;
             self.line |= ((line >> k) & 1) << to;
+            self.seam |= ((seam >> k) & 1) << to;
         }
     }
 }
@@ -257,18 +283,18 @@ fn split_faces_at(mesh: &mut Mesh, at: f64) {
         }
         let n = ids.len();
         for keep in [-1, 1] {
-            // Cada vértice de la parte, con las marcas (se ve, es línea) de
-            // la arista que sale de él dentro de la parte.
-            let mut piece: Vec<(usize, bool, bool)> = Vec::with_capacity(n + 1);
+            // Cada vértice de la parte, con las marcas (se ve, es línea, es
+            // costura) de la arista que sale de él dentro de la parte.
+            let mut piece: Vec<(usize, [bool; 3])> = Vec::with_capacity(n + 1);
             for k in 0..n {
                 let (a, b) = (ids[k], ids[(k + 1) % n]);
                 let (sa, sb) = (sides[k], sides[(k + 1) % n]);
-                let marks = (face.edge_visible(k), face.line & (1 << k) != 0);
+                let marks = [face.visible, face.line, face.seam].map(|m| m & (1 << k) != 0);
                 if sa == keep || sa == 0 {
                     // Desde un vértice sobre el plano hacia el otro lado, la
                     // parte sigue por el corte.
                     let along = !(sa == 0 && sb == -keep);
-                    piece.push((a, along && marks.0, along && marks.1));
+                    piece.push((a, marks.map(|m| along && m)));
                 }
                 if sa * sb == -1 {
                     let vertices = &mut mesh.vertices;
@@ -279,7 +305,7 @@ fn split_faces_at(mesh: &mut Mesh, at: f64) {
                         vertices.len() - 1
                     });
                     let along = sb == keep;
-                    piece.push((cut, along && marks.0, along && marks.1));
+                    piece.push((cut, marks.map(|m| along && m)));
                 }
             }
             mesh.faces.extend(fan(&piece));
@@ -288,10 +314,10 @@ fn split_faces_at(mesh: &mut Mesh, at: f64) {
 }
 
 /// Las caras de un polígono dado por sus vértices, cada uno con las marcas
-/// (se ve, es línea) de la arista que sale de él: en abanico desde el
-/// primero, cuadriláteros y, si sobra un lado, un triángulo. Las diagonales
-/// del abanico van ocultas.
-fn fan(polygon: &[(usize, bool, bool)]) -> Vec<Face> {
+/// (se ve, es línea, es costura) de la arista que sale de él: en abanico
+/// desde el primero, cuadriláteros y, si sobra un lado, un triángulo. Las
+/// diagonales del abanico van ocultas.
+fn fan(polygon: &[(usize, [bool; 3])]) -> Vec<Face> {
     let n = polygon.len();
     let mut out = Vec::new();
     let mut k = 1;
@@ -307,13 +333,16 @@ fn fan(polygon: &[(usize, bool, bool)]) -> Vec<Face> {
             count: m as u8,
             visible: 0,
             line: 0,
+            seam: 0,
         };
         for (j, &c) in corners.iter().enumerate() {
             face.corners[j] = polygon[c].0;
             let next = corners[(j + 1) % m];
             if next == c + 1 || (c == n - 1 && next == 0) {
-                face.visible |= u8::from(polygon[c].1) << j;
-                face.line |= u8::from(polygon[c].2) << j;
+                let [visible, line, seam] = polygon[c].1.map(|m| u8::from(m) << j);
+                face.visible |= visible;
+                face.line |= line;
+                face.seam |= seam;
             }
         }
         out.push(face);
@@ -322,9 +351,41 @@ fn fan(polygon: &[(usize, bool, bool)]) -> Vec<Face> {
     out
 }
 
+/// De qué vértice del polígono parte su abanico de caras: del primero, salvo
+/// que así una cara quede de canto (la de tres puntos de un mismo lado, con el
+/// del medio hundido en una costura o en un vidrio), quebrada contra el
+/// polígono más que medio pliegue (`CREASE_DEGREES`): contra la de la celda
+/// vecina llegaría a uno, y `finish` dejaría a la vista un trazo suelto.
+/// Entonces, del primero que no deja ninguna así o, si no lo hay, ninguna más
+/// quebrada que un pliegue.
+fn fan_start(ids: &[usize], vertices: &[Point3]) -> usize {
+    let n = ids.len();
+    if n < 5 {
+        return 0;
+    }
+    let whole = newell(ids, vertices);
+    let clean = |start: usize, cos: f64| {
+        let at = |k: usize| ids[(start + k) % n];
+        (1..n - 1).step_by(2).all(|k| {
+            let corners = [at(0), at(k), at(k + 1), at(k + 2)];
+            let normal = newell(&corners[..(n - k + 1).min(4)], vertices);
+            dot(normal, normal) == 0.0 || dot(normal, whole) >= cos
+        })
+    };
+    [CREASE_DEGREES / 2.0, CREASE_DEGREES]
+        .map(|angle| angle.to_radians().cos())
+        .into_iter()
+        .find_map(|cos| (0..n).find(|&start| clean(start, cos)))
+        .unwrap_or(0)
+}
+
 /// Normal unitaria de Newell de la cara (cero si no tiene área).
 fn face_normal(face: &Face, vertices: &[Point3]) -> Point3 {
-    let ids = face.indices();
+    newell(face.indices(), vertices)
+}
+
+/// Normal unitaria de Newell del polígono `ids` (cero si no tiene área).
+fn newell(ids: &[usize], vertices: &[Point3]) -> Point3 {
     let mut n = [0.0; 3];
     for k in 0..ids.len() {
         let (a, b) = (vertices[ids[k]], vertices[ids[(k + 1) % ids.len()]]);
@@ -344,11 +405,17 @@ fn face_normal(face: &Face, vertices: &[Point3]) -> Point3 {
 /// no comparten el vértice (arista viva en el sombreado).
 const CREASE_DEGREES: f64 = 50.0;
 
+/// OCS no dibuja la arista entre dos caras que se quiebran menos que esto.
+const FLAT_DEGREES: f64 = 1.0;
+
 /// Deja la malla lista para OCS: separa los vértices donde dos caras se
 /// encuentran en un pliegue de más de `CREASE_DEGREES` (el sombreado
 /// promedia las normales solo en los vértices compartidos) y marca visibles
 /// solo las aristas que usa una sola cara: contornos, pliegues y bordes de
-/// color. Las interiores de una superficie suave quedan ocultas.
+/// color. Las interiores de una superficie suave quedan ocultas. Una costura
+/// que pasa entre dos caras a menos de `FLAT_DEGREES` (su surco es de pocos
+/// milímetros y las caras de un costado, anchas) también separa sus vértices:
+/// OCS la dibujaría cortada.
 fn finish(mesh: &mut Mesh) {
     let normals: Vec<Point3> = mesh
         .faces
@@ -362,6 +429,22 @@ fn finish(mesh: &mut Mesh) {
         }
     }
     let cos_crease = CREASE_DEGREES.to_radians().cos();
+    let cos_flat = FLAT_DEGREES.to_radians().cos();
+    // Los vértices de las costuras que OCS no dibujaría.
+    let mut flat = vec![false; mesh.vertices.len()];
+    for (f, face) in mesh.faces.iter().enumerate() {
+        let ids = face.indices();
+        for k in (0..ids.len()).filter(|k| face.seam & (1 << k) != 0) {
+            let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
+            let level = |&g: &usize| {
+                g != f && incident[b].contains(&g) && dot(normals[f], normals[g]) >= cos_flat
+            };
+            if incident[a].iter().any(level) {
+                flat[a] = true;
+                flat[b] = true;
+            }
+        }
+    }
     // Vecinos del vértice `v` en la cara `f` (anterior y siguiente).
     let around = |face: &Face, v: usize| -> [usize; 2] {
         let ids = face.indices();
@@ -389,8 +472,10 @@ fn finish(mesh: &mut Mesh) {
             for b in a + 1..faces.len() {
                 let (fa, fb) = (faces[a], faces[b]);
                 let (na, nb) = (around(&mesh.faces[fa], v), around(&mesh.faces[fb], v));
-                let adjacent = na.iter().any(|w| nb.contains(w));
                 let (pa, pb) = (normals[fa], normals[fb]);
+                let (fa, fb) = (&mesh.faces[fa], &mesh.faces[fb]);
+                let cut = |w| flat[v] && (fa.seam_between(v, w) || fb.seam_between(v, w));
+                let adjacent = na.iter().any(|w| nb.contains(w) && !cut(*w));
                 let degenerate = dot(pa, pa) == 0.0 || dot(pb, pb) == 0.0;
                 if adjacent && (degenerate || dot(pa, pb) >= cos_crease) {
                     let (ra, rb) = (root(&mut parent, a), root(&mut parent, b));
@@ -559,6 +644,7 @@ impl Builder {
         for face in &mut self.meshes[mesh].faces[from..] {
             face.visible = 0;
             face.line = 0;
+            face.seam = 0;
         }
     }
 
@@ -571,21 +657,29 @@ impl Builder {
     /// Como `polygon`; `lines[k]` marca la arista del punto `k` al siguiente
     /// como línea de la carrocería (se ve aunque la compartan dos caras).
     fn polygon_with_lines(&mut self, rgb: [u8; 3], points: &[Point3], lines: &[bool], group: u32) {
+        let edge = |&line: &bool| if line { Edge::Line } else { Edge::Plain };
+        let edges: Vec<Edge> = lines.iter().map(edge).collect();
+        self.polygon_with_edges(rgb, points, &edges, group);
+    }
+
+    /// Como `polygon`; `edges[k]` es la clase de la arista del punto `k` al
+    /// siguiente.
+    fn polygon_with_edges(&mut self, rgb: [u8; 3], points: &[Point3], edges: &[Edge], group: u32) {
         let mesh = self.mesh(rgb);
         let mut ids: Vec<usize> = Vec::with_capacity(points.len());
-        let mut marks: Vec<bool> = Vec::with_capacity(points.len());
+        let mut marks: Vec<Edge> = Vec::with_capacity(points.len());
         for (k, &p) in points.iter().enumerate() {
             let id = self.vertex_in(mesh, p, group);
-            let line = lines.get(k).copied().unwrap_or(false);
+            let edge = edges.get(k).copied().unwrap_or(Edge::Plain);
             // Un punto repetido acorta la arista anterior: queda la suya.
             if ids.last() == Some(&id) {
                 if let Some(last) = marks.last_mut() {
-                    *last = line;
+                    *last = edge;
                 }
                 continue;
             }
             ids.push(id);
-            marks.push(line);
+            marks.push(edge);
         }
         while ids.len() > 1 && ids.first() == ids.last() {
             ids.pop();
@@ -595,17 +689,20 @@ impl Builder {
         if n < 3 {
             return;
         }
+        let start = fan_start(&ids, &self.meshes[mesh].vertices);
+        ids.rotate_left(start);
+        marks.rotate_left(start);
         let faces = &mut self.meshes[mesh].faces;
         // Abanico de cuadriláteros desde el primer vértice; queda un
         // triángulo si sobra un lado. Las aristas del borde del polígono
         // llevan su marca; las diagonales del abanico, no.
-        let border = |a: usize, b: usize| -> bool {
+        let border = |a: usize, b: usize| -> Edge {
             if b == a + 1 {
                 marks[a]
             } else if a == n - 1 && b == 0 {
                 marks[n - 1]
             } else {
-                false
+                Edge::Plain
             }
         };
         let mut k = 1;
@@ -621,10 +718,9 @@ impl Builder {
                 Face::triangle([ids[0], ids[k], ids[k + 1]])
             };
             for e in 0..corners.len() {
-                let (a, b) = (corners[e], corners[(e + 1) % corners.len()]);
-                if border(a, b) {
-                    face.line |= 1 << e;
-                }
+                let edge = border(corners[e], corners[(e + 1) % corners.len()]);
+                face.line |= u8::from(edge != Edge::Plain) << e;
+                face.seam |= u8::from(edge == Edge::Seam) << e;
             }
             faces.push(face);
             k += corners.len() - 2;
@@ -3503,18 +3599,19 @@ mod tests {
     }
 
     /// Al invertir una cara, cada arista oculta sigue oculta (la que unía
-    /// los mismos dos vértices).
+    /// los mismos dos vértices), y cada costura sigue siéndolo.
     #[test]
     fn reversing_a_face_keeps_each_edge_flag_on_its_vertices() {
         let mut face = Face::quad([10, 11, 12, 13]);
         face.set_edge(0, false);
         face.set_edge(2, false);
-        let edges = |f: &Face| -> Vec<(usize, usize, bool)> {
+        face.seam = 0b0010;
+        let edges = |f: &Face| -> Vec<(usize, usize, bool, bool)> {
             let ids = f.indices();
             (0..ids.len())
                 .map(|k| {
                     let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
-                    (a.min(b), a.max(b), f.edge_visible(k))
+                    (a.min(b), a.max(b), f.edge_visible(k), f.seam_between(a, b))
                 })
                 .collect()
         };
@@ -3584,6 +3681,95 @@ mod tests {
             .sum();
         assert!(cube.vertices.len() >= 24, "{}", cube.vertices.len());
         assert!(visible >= 24, "{visible}");
+    }
+
+    /// Una costura se ve entera aunque pase entre dos caras casi en un plano
+    /// (un surco de 3 mm entre caras de 0,4 m, a 0,86 grados), que OCS
+    /// dibujaría sin ella: `finish` separa sus dos lados. Una línea de estilo
+    /// queda dentro de la superficie y ahí se pierde.
+    #[test]
+    fn a_seam_between_almost_flat_faces_separates_them() {
+        for (edge, vertices) in [(Edge::Plain, 6), (Edge::Line, 6), (Edge::Seam, 8)] {
+            let mut b = Builder::default();
+            for (x, k) in [([0.0, 0.4], 1), ([0.4, 0.8], 3)] {
+                let y = x.map(|x| if x == 0.4 { -0.003 } else { 0.0 });
+                let points = [
+                    [x[0], y[0], 0.0],
+                    [x[1], y[1], 0.0],
+                    [x[1], y[1], 1.0],
+                    [x[0], y[0], 1.0],
+                ];
+                let mut edges = [Edge::Plain; 4];
+                edges[k] = edge;
+                b.polygon_with_edges([9, 9, 9], &points, &edges, 0);
+            }
+            let mut mesh = b.meshes.pop().unwrap();
+            assert_eq!(mesh.vertices.len(), 6);
+            finish(&mut mesh);
+            assert_eq!(mesh.vertices.len(), vertices, "{edge:?}");
+        }
+    }
+
+    /// Un polígono con un punto hundido 3 mm a media altura de un lado (el de
+    /// la celda vecina, en el surco de una costura) no deja una cara de canto
+    /// entre los tres puntos de ese lado, cuyo contorno se vería.
+    #[test]
+    fn no_face_of_a_polygon_stands_on_edge() {
+        let points = [
+            [0.0, 0.0, 0.0],
+            [0.2, 0.0, 0.0],
+            [0.2, 0.0, 0.5],
+            [0.0, 0.0, 0.5],
+            [0.0, 0.003, 0.2],
+        ];
+        let mut b = Builder::default();
+        b.polygon([9, 9, 9], &points, 0);
+        let mut mesh = b.meshes.pop().unwrap();
+        for face in &mesh.faces {
+            let normal = face_normal(face, &mesh.vertices);
+            assert!(normal[1].abs() > 0.99, "{face:?} {normal:?}");
+        }
+        finish(&mut mesh);
+        assert_eq!(mesh.vertices.len(), 5);
+    }
+
+    /// Toda costura de un modelo se dibuja: ninguna queda en la arista que
+    /// comparten dos caras a menos de `FLAT_DEGREES`, que OCS omite.
+    #[test]
+    fn every_seam_of_every_model_is_drawn() {
+        let cos_flat = FLAT_DEGREES.to_radians().cos();
+        let mut seams = 0;
+        for v in builtin() {
+            for mesh in VehicleModel::aligned(&v).unwrap() {
+                let mut sides: HashMap<(usize, usize), Vec<(usize, bool)>> = HashMap::new();
+                for (f, face) in mesh.faces.iter().enumerate() {
+                    let ids = face.indices();
+                    for k in 0..ids.len() {
+                        let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
+                        let side = (f, face.seam & (1 << k) != 0);
+                        sides.entry((a.min(b), a.max(b))).or_default().push(side);
+                    }
+                }
+                for ((a, b), side) in sides {
+                    if side.iter().all(|s| !s.1) {
+                        continue;
+                    }
+                    seams += 1;
+                    let &[(f, _), (g, _)] = side.as_slice() else {
+                        continue;
+                    };
+                    let [m, n] = [f, g].map(|f| face_normal(&mesh.faces[f], &mesh.vertices));
+                    assert!(
+                        dot(m, n) < cos_flat,
+                        "{}: de {:.3?} a {:.3?}",
+                        v.id,
+                        mesh.vertices[a],
+                        mesh.vertices[b]
+                    );
+                }
+            }
+        }
+        assert!(seams > 10_000, "{seams}");
     }
 
     /// Vista alámbrica limpia: cada malla muestra alguna arista (OCS dibuja

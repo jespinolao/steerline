@@ -14,21 +14,24 @@ paint = [236, 238, 238]
 paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en verde azulado suave, sin logos"
 livery = [126, 168, 170]
 
-# Bodegas de equipaje: las juntas de sus puertas (barras oscuras delgadas),
-# hasta la línea alta de las bodegas (el hombro).
+# Bodegas de equipaje, entre las ruedas: las juntas de sus puertas (barras
+# oscuras delgadas), hasta la línea alta de las bodegas (el hombro). Dos
+# siguen los cierres de la puerta central.
 [[regions]]
 name = "juntas de las bodegas"
 color = "paint"
 sharp = true
+between_axles = true
 mullion = 0.012
-mullions = [0.2187, 0.3455, 0.4709, 0.5963, 0.7184]
-side = [[0.2104, -0.1069], [0.7322, -0.1069], [0.7322, 0.3898], [0.2104, 0.3898]]
+mullions = [0.0281, 0.2773, 0.5266, 0.7758, 0.9336]
+side = [[0.0124, -0.1069], [1.0, -0.1069], [1.0, 0.3898], [0.0124, 0.3898]]
 
 # Pie de las puertas de las bodegas, sobre el faldón.
 [[regions]]
 name = "pie de las bodegas"
 sharp = true
-side = [[0.2187, -0.1069], [0.7184, -0.1069], [0.7184, 0.1234], [0.2187, 0.1234]]
+between_axles = true
+side = [[0.0281, -0.1069], [0.9336, -0.1069], [0.9336, 0.1234], [0.0281, 0.1234]]
 
 # Rejilla del radiador, a la izquierda tras el eje trasero.
 [[regions]]
@@ -54,7 +57,7 @@ sides = "right"
 sharp = true
 mullion = 0.012
 mullions = [0.0307, 0.1003]
-side = [[0.0267, -0.1069], [0.1044, -0.1069], [0.1044, 0.6946], [0.0267, 0.6946]]
+side = [[0.025, -0.1069], [0.1044, -0.1069], [0.1044, 0.6946], [0.025, 0.6946]]
 
 # Puerta central a la derecha, delante del tándem, como en los autocares
 # europeos: sus cierres, hasta los vidrios, y su ventana.
@@ -126,7 +129,7 @@ band = "lower"
 sharp = true
 side = [
     [0.2589, 0.9003], [0.2589, 0.6486], [0.2566, 0.6148], [0.2502, 0.5873],
-    [0.2409, 0.5712], [0.0307, 0.3842], [0.0298, 0.3714], [0.2534, 0.5292],
+    [0.2409, 0.5712], [0.0307, 0.3842], [0.0307, 0.3714], [0.2534, 0.5292],
     [0.2617, 0.5419], [0.2674, 0.5652], [0.2694, 0.5945], [0.2694, 0.9003],
 ]
 
