@@ -42,6 +42,9 @@ ribbon =
         veículo
     .path = Trajetória
     .drive = Conduzir
+    .follow =
+        Seguir
+        linha
     .continue = Continuar
     .continue-as-new = Continuar como nova
     .copy-and-continue = Copiar e continuar
@@ -79,6 +82,7 @@ commands =
 help =
     .ask = Pede a ação; com Enter, conduz.
     .drive = Conduz o veículo atual pela planta.
+    .follow = Conduz o veículo atual ao longo de uma linha já desenhada.
     .continue = Continua uma trajetória de onde ela terminou.
     .continue-new = Trajetória nova a partir do fim de outra, que não muda.
     .copy = Duplica uma trajetória e continua a cópia.
@@ -812,6 +816,14 @@ drive =
     .cannot-reverse-there = Não é possível dar ré até esse ponto.
     .too-close-to-start = Ponto perto demais do inicial.
 
+## STLN FOLLOW: seguir uma linha já desenhada.
+
+follow =
+    .pick-line = Selecione a linha que o veículo deve seguir:
+    .not-a-line = Selecione uma linha, um arco, uma polilinha, uma spline ou um alinhamento.
+    .cannot-follow = O veículo não pode seguir essa linha.
+    .too-long = A linha mede { $length } km: o máximo é { $max } km.
+
 ## O percurso e a sua simulação
 
 geometry =
@@ -980,6 +992,7 @@ store =
     .format-15 = a planta de retângulos de uma unidade requer o formato 15 ou posterior
     .format-20 = o ponto de desengate requer o formato 20 ou posterior
     .format-22 = a carga de uma lança telescópica e o esterçamento do eixo traseiro pela articulação requerem o formato 22 ou posterior
+    .format-23 = o clique que segue uma linha requer o formato 23 ou posterior
     .bad-uncoupling = desengata no ponto { $point } e seu último clique é o { $last }
     .uncoupled-rigid = desengata um veículo sem reboque
     .bad-profile = seu perfil de velocidade não é válido: { $why }

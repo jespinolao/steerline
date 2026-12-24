@@ -37,6 +37,9 @@ ribbon =
         erstellen
     .path = Schleppkurve
     .drive = Fahren
+    .follow =
+        Linie
+        folgen
     .continue = Fortsetzen
     .continue-as-new = Als neue fortsetzen
     .copy-and-continue = Kopieren und fortsetzen
@@ -74,6 +77,7 @@ commands =
 help =
     .ask = Fragt nach der Aktion; Eingabe fährt.
     .drive = Fährt das aktuelle Fahrzeug über den Plan.
+    .follow = Fährt das aktuelle Fahrzeug entlang einer bereits gezeichneten Linie.
     .continue = Setzt eine Schleppkurve an ihrem Ende fort.
     .continue-new = Neue Schleppkurve ab dem Ende einer anderen, die unverändert bleibt.
     .copy = Dupliziert eine Schleppkurve und setzt die Kopie fort.
@@ -812,6 +816,14 @@ drive =
     .cannot-reverse-there = Dieser Punkt kann nicht rückwärts angefahren werden.
     .too-close-to-start = Punkt zu nah am Startpunkt.
 
+## STLN FOLLOW: einer gezeichneten Linie folgen.
+
+follow =
+    .pick-line = Wählen Sie die Linie, der das Fahrzeug folgen soll:
+    .not-a-line = Wählen Sie eine Linie, einen Bogen, eine Polylinie, einen Spline oder eine Achse.
+    .cannot-follow = Das Fahrzeug kann dieser Linie nicht folgen.
+    .too-long = Die Linie ist { $length } km lang; das Maximum ist { $max } km.
+
 ## Der gefahrene Weg und seine Simulation
 
 geometry =
@@ -980,6 +992,7 @@ store =
     .format-15 = der Grundriss aus Rechtecken eines Teilfahrzeugs erfordert Format 15 oder neuer
     .format-20 = der Abkuppelpunkt erfordert Format 20 oder neuer
     .format-22 = die Ladung einer Teleskopdeichsel und die Lenkung der Hinterachse über den Knickwinkel erfordern Format 22 oder neuer
+    .format-23 = ein Klick, der einer Linie folgt, erfordert Format 23 oder neuer
     .bad-uncoupling = sie kuppelt bei Punkt { $point } ab, ihr letzter Klick ist aber Klick { $last }
     .uncoupled-rigid = sie kuppelt ein Fahrzeug ohne Anhänger ab
     .bad-profile = ihr Geschwindigkeitsprofil ist ungültig: { $why }

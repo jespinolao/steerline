@@ -13,8 +13,9 @@ use codec::Handle;
 use ocs_plugin_api::dialog::{DialogActionResponse, DialogDef, DialogEvent, DialogResponse};
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef, PreviewWire};
 use steerline_engine::free::{FreeSteer, Steering, NOT_REACHABLE};
+use steerline_engine::line;
 use steerline_engine::model_3d::VehicleModel;
-use steerline_engine::path::{length, Click, Solved};
+use steerline_engine::path::{end_pose, length, Click, Solved};
 use steerline_engine::simulation::SimulationOptions;
 use steerline_engine::speed::{speed_profile_capped, SpeedProfile};
 use steerline_engine::vehicle::{RearSteering, Unit};
@@ -86,6 +87,10 @@ fn draw_trajectory<D: Doc + ?Sized>(
     let style = crate::style::for_drawing(doc);
     let every = style.silhouettes_every;
     let geometry = Geometry::with_silhouettes_every(t, every);
+    // OCS cierra un complemento que pasa 30 s sin hablarle, y cada consulta le
+    // renueva el plazo: en una línea de kilómetros, la huella que se dibuja y la
+    // que se simula tardan varios segundos cada una.
+    let _ = doc.insunits();
     // Una simulación con marcha atrás (un registro dañado: Simular no la
     // escribe y rehacer la trayectoria la borra) no impide dibujarla: se
     // quita, como un perfil que no se puede calcular.
@@ -277,6 +282,13 @@ fn left_behind(left: usize) -> String {
 pub enum Change {
     /// Una trayectoria nueva: toma el primer id libre al escribirse.
     New(Trajectory),
+    /// La trayectoria nueva de `vehicle` por el objeto `line` del dibujo, desde
+    /// su extremo más cercano a `near` (`follow::trajectory`).
+    Follow {
+        line: Handle,
+        near: [f64; 3],
+        vehicle: steerline_engine::Vehicle,
+    },
     /// Rehace la trayectoria guardada `before` como `after`, con el mismo id.
     Redo {
         before: Trajectory,
@@ -324,6 +336,14 @@ pub enum Change {
 /// al borrar).
 pub fn apply<D: Doc + ?Sized>(doc: &mut D, change: Change) -> Result<Option<Trajectory>, String> {
     match change {
+        Change::Follow {
+            line,
+            near,
+            vehicle,
+        } => {
+            let t = crate::follow::trajectory(doc, line, near, vehicle)?;
+            apply(doc, Change::New(t))
+        }
         Change::New(t) => {
             let t = Trajectory {
                 id: store::new_id(doc),
@@ -781,6 +801,10 @@ pub struct EditNodes {
     ticket: Ticket<Change>,
 }
 
+/// A cuántos metros uno del otro dos puntos de una trayectoria se dibujan en el
+/// mismo lugar (`nearest`).
+const SAME_PLACE: f64 = 0.01;
+
 /// Los puntos de `t` que se pueden mover: el inicial y cada clic del usuario
 /// (no los puntos del rastro de un arrastre).
 fn nodes(t: &Trajectory) -> Vec<Click> {
@@ -799,14 +823,24 @@ fn step_of(t: &Trajectory, node: usize) -> Option<usize> {
     node.checked_sub(1).and_then(|k| ends.get(k).copied())
 }
 
-/// El punto de `t` más cercano a `at`.
+/// El punto de `t` más cercano a `at`. En una línea cerrada, el comienzo y el
+/// final están en el mismo lugar: delante de él, por donde sale el vehículo, es
+/// el comienzo, y detrás, por donde llega, el final.
 fn nearest(t: &Trajectory, at: Click) -> usize {
     let distance = |c: &Click| (c.x - at.x).hypot(c.y - at.y);
-    nodes(t)
+    let nodes = nodes(t);
+    let k = nodes
         .iter()
         .enumerate()
         .min_by(|(_, a), (_, b)| distance(a).total_cmp(&distance(b)))
-        .map_or(0, |(i, _)| i)
+        .map_or(0, |(i, _)| i);
+    let (sin, cos) = t.start.heading.sin_cos();
+    let behind = (at.x - t.start.x) * cos + (at.y - t.start.y) * sin < 0.0;
+    let closes = |c: &Click| (c.x - t.start.x).hypot(c.y - t.start.y) < SAME_PLACE;
+    match nodes.iter().skip(1).position(closes) {
+        Some(last) if k == 0 && behind => last + 1,
+        _ => k,
+    }
 }
 
 /// Un círculo de `NODE_MARK` en cada punto de `t` (los de `nodes`), con el
@@ -864,7 +898,8 @@ impl EditNodes {
         (after, settled)
     }
 
-    /// `t` con el punto `self.node` en `click`, sin resolver sus clics.
+    /// `t` con el punto `self.node` en `click`, sin resolver sus clics. Una línea
+    /// que se sigue se acorta hasta él.
     fn with_moved(&self, t: &Trajectory, click: Click) -> Trajectory {
         let mut after = t.clone();
         if self.node == 0 {
@@ -877,9 +912,21 @@ impl EditNodes {
                 unit[0] += dx;
                 unit[1] += dy;
             }
-        } else {
-            if let Some(step) = step_of(&after, self.node) {
-                after.clicks[step] = click;
+        } else if let Some(step) = step_of(&after, self.node) {
+            after.clicks[step] = click;
+        }
+        // Las líneas que llegan a ese punto o salen de él.
+        let to = step_of(&after, self.node);
+        for i in to.into_iter().chain([to.map_or(0, |i| i + 1)]) {
+            if after.steering.get(i) == Some(&Steering::Line) {
+                let start = Click {
+                    x: after.start.x,
+                    y: after.start.y,
+                };
+                let from = i.checked_sub(1).map_or(start, |b| after.clicks[b]);
+                if let Some(trail) = after.trails.get_mut(i) {
+                    *trail = line::trimmed(trail, from, after.clicks[i]);
+                }
             }
         }
         after
@@ -887,6 +934,10 @@ impl EditNodes {
 
     fn place(&mut self, t: Trajectory, click: Click) -> CommandStep {
         let (mut after, settled) = self.moved(&t, click);
+        if let Some(why) = crate::follow::broken(&after, &settled.dropped) {
+            self.note = Some(why);
+            return CommandStep::NeedPoint;
+        }
         let own = step_of(&t, self.node);
         if let Some(&(_, reason)) = settled.dropped.iter().find(|(i, _)| Some(*i) == own) {
             self.note = Some(unreachable(reason));
@@ -963,7 +1014,17 @@ impl EditNodes {
                         Solved::Rejected(_) if step.1.is_reverse() => {
                             after.vehicle.reverse_guide(at, steer)
                         }
+                        // De una línea, solo lo que falta para llegar.
+                        Solved::Clamped { segments, .. } if step.1 == Steering::Line => {
+                            end_pose(at, segments)
+                        }
                         _ => at,
+                    };
+                    let solved = match solved {
+                        Solved::Clamped { .. } if step.1 == Steering::Line => {
+                            &Solved::Rejected(line::LOST)
+                        }
+                        solved => solved,
                     };
                     wires.extend(geometry::click_wires(mark_from, cursor, solved, scale));
                 }
@@ -1181,8 +1242,8 @@ fn initial_units_with(vehicle: &Vehicle, t: &Trajectory) -> Vec<[f64; 3]> {
 /// que el giro no se mueva. El punto de desenganche
 /// (`Trajectory::uncoupled_at`) sigue a su clic, y retrocede si desaparecen
 /// clics antes (`Trajectory::set_steps_dropping`); se quita si ese clic
-/// desaparece o si `vehicle` no tiene remolque que dejar. `Err` es por qué no
-/// se puede.
+/// desaparece o si `vehicle` no tiene remolque que dejar. Una línea que se sigue
+/// la tiene que poder seguir `vehicle` entera. `Err` es por qué no se puede.
 fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_turn: bool) -> Result<Change, String> {
     if let Some(template) = t.template {
         let template = if keep_turn {
@@ -1213,7 +1274,14 @@ fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_turn: bool) -> Result<Change
     let units = initial_units_with(vehicle, &t);
     let start_steer = store::start_steer(vehicle, t.start, &units);
     let settled = settle_from(vehicle, t.start, start_steer, &t.steps(), &t.trails);
-
+    let mut after = Trajectory {
+        vehicle: vehicle.clone(),
+        initial_units: units,
+        ..t.clone()
+    };
+    if let Some(why) = crate::follow::broken(&after, &settled.dropped) {
+        return Err(why);
+    }
     if settled.steps.is_empty() {
         return Err(tr!(
             "edit",
@@ -1222,11 +1290,6 @@ fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_turn: bool) -> Result<Change
             path = t.id.as_str()
         ));
     }
-    let mut after = Trajectory {
-        vehicle: vehicle.clone(),
-        initial_units: units,
-        ..t.clone()
-    };
     let dropped: Vec<usize> = settled.dropped.iter().map(|&(i, _)| i).collect();
     after.set_steps_dropping(settled.steps, &dropped);
     if vehicle.units.len() < 2 {
@@ -2105,6 +2168,149 @@ mod tests {
         ));
         let step = e.on_point(pt(to.0, to.1));
         (e, step)
+    }
+
+    /// La trayectoria del vehículo `id` por la polilínea de `vertices`, con
+    /// `STLN FOLLOW` desde su comienzo, sin dibujar.
+    fn following(doc: &mut FakeDoc, id: &str, vertices: &[(f64, f64)], closed: bool) -> Trajectory {
+        let mut p = LwPolyline::new();
+        for &(x, y) in vertices {
+            p.add_vertex(LwVertex::from_coords(x, y));
+        }
+        p.is_closed = closed;
+        let line = doc.doc.add_entity(EntityType::LwPolyline(p)).unwrap();
+        let near = [vertices[0].0, vertices[0].1, 0.0];
+        crate::follow::trajectory(doc, line, near, vehicle_named(id)).unwrap()
+    }
+
+    /// El largo del recorrido de `t` y la postura con que termina.
+    fn driven(t: &Trajectory) -> (f64, Pose) {
+        let path = geometry::trajectory_path(t);
+        let long = path.segments.iter().map(length).sum();
+        (long, end_pose(path.start, &path.segments))
+    }
+
+    /// Al llevar hacia adentro un extremo de una línea seguida, la línea se acorta,
+    /// también en el registro: el vehículo no va hasta el final viejo y vuelve.
+    #[test]
+    fn moving_an_end_of_a_followed_line_shortens_it() {
+        let bus = "mercedes-benz-o500u";
+        let mut doc = FakeDoc::with_insunits(6);
+        let line = [(0.0, 0.0), (100.0, 0.0), (200.0, 0.0)];
+        let t = following(&mut doc, bus, &line, false);
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let (_, step) = edit(&mut doc, &mailbox, &first, (199.0, 1.0), (180.0, 0.0));
+        let shorter = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let (long, end) = driven(&shorter);
+        assert!(
+            (long - 180.0).abs() < 1e-6 && end.heading.abs() < 1e-9,
+            "{long}"
+        );
+        assert!(shorter.trails[0].iter().all(|p| p.x < 180.0));
+        let (_, step) = edit(&mut doc, &mailbox, &shorter, (1.0, 1.0), (50.0, 0.0));
+        let later = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let (long, end) = driven(&later);
+        assert!(
+            (long - 130.0).abs() < 1e-6 && end.heading.abs() < 1e-9,
+            "{long}"
+        );
+        assert!(later.trails[0].iter().all(|p| p.x > 50.0));
+        // Otro vehículo que la toma por su recorrido sigue la línea ya acortada.
+        assert_eq!(store::load(&doc, &later.id).unwrap(), later);
+    }
+
+    /// Si no se alcanza a llegar al final que se mueve, va en rojo solo lo que
+    /// falta, y no la línea entera.
+    #[test]
+    fn the_preview_of_a_moved_end_marks_only_what_is_missing() {
+        let mut doc = FakeDoc::with_insunits(6);
+        // Un retorno de 3 m de ancho que termina a los 4 m.
+        let line = [(0.0, 0.0), (200.0, 0.0), (200.0, 3.0), (196.0, 3.0)];
+        let t = following(&mut doc, "mercedes-benz-o500u", &line, false);
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        e.on_point(pt(196.0, 3.0));
+        let red = |wires: Vec<PreviewWire>| {
+            let long = |w: &[[f64; 3]]| (w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1]);
+            wires
+                .iter()
+                .filter_map(|w| match w {
+                    PreviewWire::Polyline { points, color } if *color == Some(WARNING_COLOR) => {
+                        Some(points.windows(2).map(long).sum::<f64>())
+                    }
+                    _ => None,
+                })
+                .sum::<f64>()
+        };
+        let missing = red(e.on_cursor_move(pt(195.0, 3.0)));
+        assert!((1.0..40.0).contains(&missing), "{missing:.1} m en rojo");
+        assert_eq!(red(e.on_cursor_move(pt(150.0, 0.0))), 0.0);
+    }
+
+    /// Un vehículo que no puede seguir la línea no la recorta ni cruza en recto:
+    /// `STLN VEHICLE` y `STLN COUPLE` lo dicen, como `STLN FOLLOW`.
+    #[test]
+    fn a_followed_line_is_redone_whole_or_not_at_all() {
+        let mut doc = FakeDoc::with_insunits(6);
+        // Un zigzag de 18 m que el automóvil sigue y el camión no.
+        let mut line = vec![(0.0, 0.0), (300.0, 0.0)];
+        let mut heading = 0.0f64;
+        for k in 0..8 {
+            heading += f64::to_radians(if k % 2 == 0 { 165.0 } else { -165.0 });
+            let last = line[line.len() - 1];
+            line.push((last.0 + 18.0 * heading.cos(), last.1 + 18.0 * heading.sin()));
+        }
+        let last = line[line.len() - 1];
+        line.push((last.0 + 300.0, last.1));
+        let mut t = following(&mut doc, "nl-crow-automovil", &line, false);
+        let truck = vehicle_named("aashto-wb-28d");
+        let why = |t: &Trajectory| match redo_with(&truck, t.clone(), false) {
+            Err(why) => why,
+            Ok(_) => panic!("la rehace"),
+        };
+        assert_eq!(why(&t), "El vehículo no puede seguir esa línea.");
+        // Tampoco si la trayectoria sigue después de la línea.
+        t.clicks.push(Click {
+            x: last.0 + 330.0,
+            y: last.1,
+        });
+        t.steering.push(Steering::Waypoint { radius: None });
+        t.trails.push(Vec::new());
+        assert_eq!(why(&t), "El vehículo no puede seguir esa línea.");
+        let long = [(0.0, 0.0), (5000.0, 0.0)];
+        let long = following(&mut doc, "nl-crow-automovil", &long, false);
+        assert_eq!(why(&long), "La línea mide 5,0 km: el máximo es 3 km.");
+        let bus = vehicle_named("mercedes-benz-o500u");
+        assert!(redo_with(&bus, long, false).is_ok());
+    }
+
+    /// En una línea cerrada, el comienzo y el final están en el mismo lugar: se
+    /// elige el final detrás de él, por donde llega el vehículo, y el comienzo
+    /// delante.
+    #[test]
+    fn both_ends_of_a_closed_line_can_be_picked() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let square = [
+            (60.0, 0.0),
+            (120.0, 0.0),
+            (120.0, 120.0),
+            (0.0, 120.0),
+            (0.0, 0.0),
+        ];
+        let mut t = following(&mut doc, "aashto-wb-19", &square, true);
+        assert_eq!(nearest(&t, Click { x: 58.0, y: 1.0 }), 1);
+        assert_eq!(nearest(&t, Click { x: 62.0, y: 1.0 }), 0);
+        t.clicks.push(Click { x: 100.0, y: 0.0 });
+        t.steering.push(Steering::Waypoint { radius: None });
+        t.trails.push(Vec::new());
+        assert_eq!(nearest(&t, Click { x: 58.0, y: 1.0 }), 1);
+        assert_eq!(nearest(&t, Click { x: 99.0, y: 1.0 }), 2);
+        // En una abierta, cuenta solo la distancia.
+        let open = trajectory("", &[(20.0, 0.0), (40.0, 4.0)]);
+        assert_eq!(nearest(&open, Click { x: -5.0, y: 0.0 }), 0);
     }
 
     #[test]

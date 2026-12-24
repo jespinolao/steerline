@@ -5,6 +5,7 @@ pub mod frame_steer;
 pub mod free;
 pub mod kinematics;
 pub mod library;
+pub mod line;
 pub mod lock_to_lock;
 pub mod model_3d;
 pub mod path;

@@ -46,6 +46,9 @@ ribbon =
         ajoneuvo
     .path = Ajoura
     .drive = Aja
+    .follow =
+        Seuraa
+        viivaa
     .continue = Jatka
     .continue-as-new = Jatka uutena
     .copy-and-continue = Kopioi ja jatka
@@ -83,6 +86,7 @@ commands =
 help =
     .ask = Kysyy toiminnon; Enter aloittaa ajon.
     .drive = Ajaa nykyistä ajoneuvoa suunnitelmakartalla.
+    .follow = Ajaa nykyistä ajoneuvoa jo piirrettyä viivaa pitkin.
     .continue = Jatkaa ajouraa siitä, mihin se päättyi.
     .continue-new = Aloittaa uuden ajouran toisen lopusta; alkuperäinen ei muutu.
     .copy = Kopioi ajouran ja jatkaa kopiota.
@@ -817,6 +821,14 @@ drive =
     .cannot-reverse-there = Tähän pisteeseen ei voi peruuttaa.
     .too-close-to-start = Piste liian lähellä aloituspistettä.
 
+## STLN FOLLOW: piirretyn viivan seuraaminen.
+
+follow =
+    .pick-line = Valitse viiva, jota ajoneuvo seuraa:
+    .not-a-line = Valitse viiva, kaari, moniviiva, spline tai linjaus.
+    .cannot-follow = Ajoneuvo ei voi seurata tätä viivaa.
+    .too-long = Viiva on { $length } km pitkä: enimmäispituus on { $max } km.
+
 ## Ajettu ajolinja ja sen simulointi
 
 geometry =
@@ -985,6 +997,7 @@ store =
     .format-15 = yksikön suorakulmioista koostuva pohjamuoto edellyttää tallennusmuotoa 15 tai uudempaa
     .format-20 = irrotuspiste edellyttää tallennusmuotoa 20 tai uudempaa
     .format-22 = teleskooppiaisan kuorma ja taka-akselin ohjaus nivelkulman mukaan edellyttävät tallennusmuotoa 22 tai uudempaa
+    .format-23 = viivaa seuraava napsautus edellyttää tallennusmuotoa 23 tai uudempaa
     .bad-uncoupling = irrotus on pisteessä { $point }, mutta viimeinen napsautus on { $last }
     .uncoupled-rigid = irrotus on ajoneuvossa, jossa ei ole perävaunua
     .bad-profile = nopeusprofiili ei kelpaa: { $why }

@@ -38,6 +38,9 @@ ribbon =
         车辆
     .path = 轨迹
     .drive = 驾驶
+    .follow =
+        沿线
+        行驶
     .continue = 继续
     .continue-as-new = 作为新轨迹继续
     .copy-and-continue = 复制并继续
@@ -75,6 +78,7 @@ commands =
 help =
     .ask = 询问操作；按 Enter 即驾驶。
     .drive = 在平面图上驾驶当前车辆。
+    .follow = 驾驶当前车辆沿已绘制的线行驶。
     .continue = 从轨迹的终点继续该轨迹。
     .continue-new = 从另一条轨迹的终点开始新轨迹，原轨迹不变。
     .copy = 复制一条轨迹并继续绘制副本。
@@ -804,6 +808,14 @@ drive =
     .cannot-reverse-there = 无法倒车至该点。
     .too-close-to-start = 点离起点太近。
 
+## STLN FOLLOW：沿已绘制的线行驶。
+
+follow =
+    .pick-line = 选择车辆沿其行驶的线：
+    .not-a-line = 选择直线、圆弧、多段线、样条曲线或路线。
+    .cannot-follow = 车辆无法沿该线行驶。
+    .too-long = 该线长 { $length } km，最大为 { $max } km。
+
 ## 行驶的轨迹及其模拟
 
 geometry =
@@ -970,6 +982,7 @@ store =
     .format-15 = 由矩形组成的单元车身平面需要格式 15 或更高版本
     .format-20 = 脱挂点需要格式 20 或更高版本
     .format-22 = 伸缩牵引杆的货物，以及由铰接角控制的后轴转向，需要格式 22 或更高版本
+    .format-23 = 沿线行驶的单击需要格式 23 或更高版本
     .bad-uncoupling = 在点 { $point } 脱挂，但最后一次单击是第 { $last } 次
     .uncoupled-rigid = 对没有挂车的车辆脱挂
     .bad-profile = 其速度曲线无效：{ $why }

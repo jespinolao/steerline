@@ -42,6 +42,9 @@ ribbon =
         veicolo
     .path = Traiettoria
     .drive = Conduci
+    .follow =
+        Segui
+        linea
     .continue = Continua
     .continue-as-new = Continua come nuova
     .copy-and-continue = Copia e continua
@@ -79,6 +82,7 @@ commands =
 help =
     .ask = Chiede l'azione; con Invio, conduce.
     .drive = Conduce il veicolo corrente sulla planimetria.
+    .follow = Conduce il veicolo corrente lungo una linea già disegnata.
     .continue = Prosegue una traiettoria da dove è finita.
     .continue-new = Nuova traiettoria dalla fine di un'altra, che resta invariata.
     .copy = Duplica una traiettoria e prosegue la copia.
@@ -814,6 +818,14 @@ drive =
     .cannot-reverse-there = Impossibile retrocedere fino a quel punto.
     .too-close-to-start = Punto troppo vicino al punto iniziale.
 
+## STLN FOLLOW: seguire una linea già disegnata.
+
+follow =
+    .pick-line = Selezionare la linea che il veicolo deve seguire:
+    .not-a-line = Selezionare una linea, un arco, una polilinea, una spline o un tracciato.
+    .cannot-follow = Il veicolo non può seguire quella linea.
+    .too-long = La linea misura { $length } km; il massimo è { $max } km.
+
 ## La traiettoria percorsa e la sua simulazione
 
 geometry =
@@ -982,6 +994,7 @@ store =
     .format-15 = la pianta a rettangoli di un elemento richiede il formato 15 o successivo
     .format-20 = il punto di sgancio richiede il formato 20 o successivo
     .format-22 = il carico di un timone telescopico e la sterzata dell'asse posteriore comandata dall'articolazione richiedono il formato 22 o successivo
+    .format-23 = il clic che segue una linea richiede il formato 23 o successivo
     .bad-uncoupling = sgancia al punto { $point } ma il suo ultimo clic è il { $last }
     .uncoupled-rigid = sgancia un veicolo senza rimorchio
     .bad-profile = il suo profilo di velocità non è valido: { $why }

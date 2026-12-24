@@ -46,9 +46,11 @@ use steerline_engine::Vehicle;
 /// `Standard::CaBcMoti2019`, `Standard::KeRdm2025` y `Standard::PyMopc2019`),
 /// la lanza telescópica de los remolques madereros (`RearSteering::Reach`) y los
 /// ejes que giran con la articulación (`RearSteering::ByArticulation`), que el
-/// formato 21 no conoce. Un Steerline anterior rechaza un formato más nuevo en
-/// vez de dejar caer esos campos o de tomar el registro por dañado.
-pub const FORMAT_VERSION: u32 = 22;
+/// formato 21 no conoce; el 23, los clics que siguen una línea del dibujo
+/// (`Steering::Line`), que el formato 22 no conoce. Un Steerline anterior
+/// rechaza un formato más nuevo en vez de dejar caer esos campos o de tomar el
+/// registro por dañado.
+pub const FORMAT_VERSION: u32 = 23;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
 /// si no hay una por unidad de `vehicle` o alguna no es un número.
@@ -452,14 +454,23 @@ fn checked(t: Trajectory) -> Result<Trajectory, String> {
         .position(|(trail, (_, s))| !trail.is_empty() && !is_pursuit(&s))
     {
         Some(tr!("store", "trail-not-dragged", point = (i + 1)))
-    } else if let Some(i) = t.trails.iter().position(|trail| {
-        let finite = trail.iter().all(|c| c.x.is_finite() && c.y.is_finite());
-        let long: f64 = trail
-            .windows(2)
-            .map(|w| (w[1].x - w[0].x).hypot(w[1].y - w[0].y))
-            .sum();
-        !(finite && long <= crate::geometry::MAX_CLICK_TRAVEL)
-    }) {
+    } else if let Some(i) = t
+        .trails
+        .iter()
+        .zip(&t.steering)
+        .position(|(trail, steering)| {
+            let finite = trail.iter().all(|c| c.x.is_finite() && c.y.is_finite());
+            let long: f64 = trail
+                .windows(2)
+                .map(|w| (w[1].x - w[0].x).hypot(w[1].y - w[0].y))
+                .sum();
+            let most = match steering {
+                Steering::Line => 1000.0 * crate::follow::MAX_KM + 100.0,
+                _ => crate::geometry::MAX_CLICK_TRAVEL,
+            };
+            !(finite && long <= most)
+        })
+    {
         Some(tr!("store", "bad-trail", point = (i + 1)))
     } else if t.nodes.last() == Some(&false) {
         Some(tr!("store", "open-last-click"))
@@ -532,6 +543,9 @@ fn checked(t: Trajectory) -> Result<Trajectory, String> {
     });
     let problem = problem.or_else(|| {
         (t.version < 22 && needs_format_22(&t.vehicle)).then(|| tr!("store", "format-22"))
+    });
+    let problem = problem.or_else(|| {
+        (t.version < 23 && t.steering.contains(&Steering::Line)).then(|| tr!("store", "format-23"))
     });
     let problem = problem.or_else(|| {
         let k = t.uncoupled_at?;
@@ -637,6 +651,7 @@ fn is_pursuit(s: &Steering) -> bool {
         s,
         Steering::Pursuit { .. }
             | Steering::Track { .. }
+            | Steering::Line
             | Steering::Reverse(Reverse::Pursuit { .. })
     )
 }
@@ -970,7 +985,7 @@ mod tests {
             (Click { x: 5.0, y: 3.0 }, free),
             (Click { x: 9.0, y: 3.0 }, table),
         ]);
-        assert_eq!(FORMAT_VERSION, 22);
+        assert_eq!(FORMAT_VERSION, 23);
         let back = decode(&encode(&t)).unwrap();
         assert_eq!(back, t);
         assert_eq!(back.steering, vec![Steering::Arc, free, table]);
@@ -1007,7 +1022,7 @@ mod tests {
 
     #[test]
     fn format_6_round_trips_a_fixed_arc_and_format_5_opens_unchanged() {
-        assert_eq!(FORMAT_VERSION, 22);
+        assert_eq!(FORMAT_VERSION, 23);
         let old = decode(&[XRecordEntry::string(TEXT_CODE, FORMAT_5_JSON)]).unwrap();
         assert_eq!(old.version, 5);
         assert_eq!(old.clicks.len(), 3);
@@ -1535,9 +1550,23 @@ mod tests {
         assert_eq!(decode(&encode(&t)).unwrap(), t);
     }
 
+    /// Un clic que sigue una línea del dibujo se guarda, con la línea como su
+    /// rastro, desde el formato 23.
+    #[test]
+    fn format_23_round_trips_a_followed_line() {
+        const _: () = assert!(FORMAT_VERSION >= 23);
+        let mut t = trajectory("T-23", 2);
+        t.set_steps(vec![(Click { x: 40.0, y: 0.0 }, Steering::Line)]);
+        t.trails = vec![vec![Click { x: 20.0, y: 0.0 }]];
+        assert_eq!(decode(&encode(&t)).unwrap(), t);
+        t.version = 22;
+        let error = decode(&encode(&t)).unwrap_err();
+        assert!(error.contains("formato 23"), "{error}");
+    }
+
     #[test]
     fn format_7_round_trips_a_geometric_click_and_old_free_clicks_solve_as_before() {
-        assert_eq!(FORMAT_VERSION, 22);
+        assert_eq!(FORMAT_VERSION, 23);
         let mut t = trajectory("T-19", 0);
         let geo = Steering::Geometric { radius: None };
         let fixed = Steering::Geometric { radius: Some(8.0) };
@@ -1600,7 +1629,7 @@ mod tests {
         );
         assert!(matches!(older.steering[1], Steering::Free(f) if f.friction == Some(0.15)));
 
-        assert_eq!(FORMAT_VERSION, 22);
+        assert_eq!(FORMAT_VERSION, 23);
         let mut t = trajectory("T-15", 2);
         t.stamp = Some(Click { x: 3.25, y: -8.5 });
         t.template = Some(Template {
@@ -2887,7 +2916,7 @@ mod tests {
     /// seguido) se guardan desde el formato 13 y se leen igual.
     #[test]
     fn format_13_round_trips_the_new_libre_clicks() {
-        assert_eq!(FORMAT_VERSION, 22);
+        assert_eq!(FORMAT_VERSION, 23);
         let mut t = trajectory("T-27", 0);
         t.set_steps(vec![
             (
@@ -3183,7 +3212,7 @@ mod tests {
     #[test]
     fn format_14_round_trips_the_grader_with_its_frame_articulation() {
         use steerline_engine::RearSteering;
-        assert_eq!(FORMAT_VERSION, 22);
+        assert_eq!(FORMAT_VERSION, 23);
         let mut t = trajectory("T-30", 2);
         t.vehicle = grader();
         assert!(matches!(

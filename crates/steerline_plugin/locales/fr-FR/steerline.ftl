@@ -36,6 +36,9 @@ ribbon =
         véhicule
     .path = Trajectoire
     .drive = Conduire
+    .follow =
+        Suivre
+        une ligne
     .continue = Continuer
     .continue-as-new = Continuer comme nouvelle
     .copy-and-continue = Copier et continuer
@@ -73,6 +76,7 @@ commands =
 help =
     .ask = Demande l'action ; Entrée conduit.
     .drive = Conduit le véhicule courant sur le plan.
+    .follow = Conduit le véhicule courant le long d'une ligne déjà dessinée.
     .continue = Poursuit une trajectoire là où elle s'est arrêtée.
     .continue-new = Nouvelle trajectoire depuis la fin d'une autre, qui ne change pas.
     .copy = Duplique une trajectoire et poursuit la copie.
@@ -811,6 +815,14 @@ drive =
     .cannot-reverse-there = Impossible de reculer jusqu'à ce point.
     .too-close-to-start = Point trop près du point de départ.
 
+## STLN FOLLOW : suivre une ligne déjà dessinée.
+
+follow =
+    .pick-line = Sélectionnez la ligne que doit suivre le véhicule :
+    .not-a-line = Sélectionnez une ligne, un arc, une polyligne, une spline ou un axe.
+    .cannot-follow = Le véhicule ne peut pas suivre cette ligne.
+    .too-long = La ligne mesure { $length } km ; le maximum est de { $max } km.
+
 ## La trajectoire parcourue et sa simulation
 
 geometry =
@@ -979,6 +991,7 @@ store =
     .format-15 = le plan en rectangles d'un élément nécessite le format 15 ou ultérieur
     .format-20 = le point de dételage nécessite le format 20 ou ultérieur
     .format-22 = la charge d'une flèche télescopique et le braquage de l'essieu arrière par l'articulation nécessitent le format 22 ou ultérieur
+    .format-23 = le clic qui suit une ligne nécessite le format 23 ou ultérieur
     .bad-uncoupling = elle dételle au point { $point } mais son dernier clic est le { $last }
     .uncoupled-rigid = elle dételle un véhicule sans remorque
     .bad-profile = son profil de vitesse n'est pas valide : { $why }

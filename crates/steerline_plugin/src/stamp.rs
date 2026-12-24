@@ -286,6 +286,7 @@ pub fn stamp_settings(t: &Trajectory) -> Option<FreeSteer> {
             | Steering::Pursuit { .. }
             | Steering::Waypoint { .. }
             | Steering::Track { .. }
+            | Steering::Line
             | Steering::Reverse(_) => None,
         })
     })

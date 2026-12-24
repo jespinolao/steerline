@@ -30,6 +30,9 @@ ribbon =
         vehículo
     .path = Trayectoria
     .drive = Conducir
+    .follow =
+        Seguir
+        línea
     .continue = Continuar
     .continue-as-new = Continuar como nueva
     .copy-and-continue = Copiar y continuar
@@ -67,9 +70,10 @@ commands =
 help =
     .ask = Pide la acción; con Enter, conduce.
     .drive = Conduce el vehículo actual por el plano.
-    .continue = Sigue una trayectoria desde donde terminó.
+    .follow = Recorre con el vehículo actual una línea ya dibujada.
+    .continue = Continúa una trayectoria desde donde terminó.
     .continue-new = Trayectoria nueva desde el final de otra, que no cambia.
-    .copy = Duplica una trayectoria y sigue la copia.
+    .copy = Duplica una trayectoria y continúa la copia.
     .edit = Modifica los clics de una trayectoria.
     .remove-segment = Quita el último tramo de una trayectoria dibujada.
     .change-vehicle = Rehace una trayectoria con ese vehículo o con uno de la biblioteca.
@@ -497,6 +501,14 @@ drive =
     .cannot-reverse-there = No se puede retroceder hasta ese punto.
     .too-close-to-start = Punto demasiado cerca del inicial.
 
+## STLN FOLLOW: seguir una línea ya dibujada.
+
+follow =
+    .pick-line = Elija la línea que seguirá el vehículo:
+    .not-a-line = Elija una línea, un arco, una polilínea, una spline o una alineación.
+    .cannot-follow = El vehículo no puede seguir esa línea.
+    .too-long = La línea mide { $length } km: el máximo es { $max } km.
+
 ## El recorrido y su simulación
 
 geometry =
@@ -665,6 +677,7 @@ store =
     .format-15 = la planta de rectángulos de una unidad requiere el formato 15 o posterior
     .format-20 = el punto de desenganche requiere el formato 20 o posterior
     .format-22 = la carga de una lanza telescópica y el giro del eje trasero por la articulación requieren el formato 22 o posterior
+    .format-23 = el clic que sigue una línea requiere el formato 23 o posterior
     .bad-uncoupling = desengancha en el punto { $point } y su último clic es el { $last }
     .uncoupled-rigid = desengancha un vehículo sin remolque
     .bad-profile = su perfil de velocidad no es válido: { $why }

@@ -32,6 +32,9 @@ ribbon =
         vehicle
     .path = Path
     .drive = Drive
+    .follow =
+        Follow
+        line
     .continue = Continue
     .continue-as-new = Continue as new
     .copy-and-continue = Copy and continue
@@ -69,6 +72,7 @@ commands =
 help =
     .ask = Asks for the action; Enter drives.
     .drive = Drives the current vehicle over the plan.
+    .follow = Drives the current vehicle along a line already drawn.
     .continue = Continues a path from where it ended.
     .continue-new = New path from the end of another, which stays as it is.
     .copy = Duplicates a path and continues the copy.
@@ -801,6 +805,14 @@ drive =
     .cannot-reverse-there = Cannot reverse to that point.
     .too-close-to-start = Point too close to the start point.
 
+## STLN FOLLOW: following a line already drawn.
+
+follow =
+    .pick-line = Select the line for the vehicle to follow:
+    .not-a-line = Select a line, an arc, a polyline, a spline or an alignment.
+    .cannot-follow = The vehicle cannot follow that line.
+    .too-long = The line is { $length } km long: the maximum is { $max } km.
+
 ## The driven path and its simulation
 
 geometry =
@@ -969,6 +981,7 @@ store =
     .format-15 = a unit's body plan of rectangles needs format 15 or later
     .format-20 = the uncoupling point needs format 20 or later
     .format-22 = the load of a telescoping reach and a rear axle steered by the articulation need format 22 or later
+    .format-23 = a click that follows a line needs format 23 or later
     .bad-uncoupling = it uncouples at point { $point } but its last click is { $last }
     .uncoupled-rigid = it uncouples a vehicle with no trailer
     .bad-profile = its speed profile is not valid: { $why }

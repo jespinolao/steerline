@@ -12,6 +12,7 @@ mod draw;
 mod drive;
 mod edit;
 mod engine_text;
+mod follow;
 mod geometry;
 mod lock_to_lock_choice;
 mod mailbox;
@@ -436,6 +437,38 @@ impl Steerline {
         let drive = Drive::start(doc, vehicle, DEFAULT_FRAME_EVERY, self.free(), ticket)
             .parked_in(self.live.clone());
         Ok(Begin::Ready(drive))
+    }
+
+    /// `STLN FOLLOW`: el vehículo actual recorre la línea que se elija. Si ya no
+    /// está, se abre antes el selector.
+    fn follow(&self, host: &mut dyn HostApi) {
+        let (vehicles, errors) = all_vehicles();
+        for error in &errors {
+            host.push_error(&rejected(error));
+        }
+        let tab = host.tab_id();
+        match self.follow_command(host, tab, &vehicles, &errors) {
+            Ok(Begin::Ready(command)) => host.start_interactive(Box::new(command)),
+            Ok(Begin::Choose(dialog)) => host.start_interactive(dialog),
+            Err(error) => host.push_error(&error),
+        }
+    }
+
+    /// El comando de `STLN FOLLOW` en `doc` (pestaña `tab`), o el selector si
+    /// el vehículo actual ya no está.
+    fn follow_command<D: Doc + ?Sized>(
+        &self,
+        doc: &D,
+        tab: u64,
+        vehicles: &[Vehicle],
+        errors: &[String],
+    ) -> Result<Begin<follow::Follow>, String> {
+        if let Some(dialog) = self.choose_first(vehicles, "FOLLOW") {
+            return Ok(Begin::Choose(Box::new(dialog)));
+        }
+        let vehicle = self.current_vehicle(vehicles, errors)?;
+        let ticket = self.pending.open(tab);
+        Ok(Begin::Ready(follow::Follow::start(doc, vehicle, ticket)))
     }
 
     /// `STLN CONTINUE`: sigue una trayectoria dibujada.
@@ -865,6 +898,7 @@ impl Steerline {
         }
         match commands::listed_action(then) {
             Some("DRIVE") => self.drive(host, None),
+            Some("FOLLOW") => self.follow(host),
             Some("TEMPLATE") => self.template(host, false),
             Some("CORNER") => self.template(host, true),
             Some("CUSTOM") => self.custom_vehicle(host, None),
@@ -932,6 +966,7 @@ impl BuiltinPlugin for Steerline {
                 commands::argument(input).and_then(commands::start_point),
             ),
             Some(Ok(Command::Pick)) => self.pick(host, commands::argument(input)),
+            Some(Ok(Command::Follow)) => self.follow(host),
             Some(Ok(Command::Continue)) => self.resume(host, Resume::Extend),
             Some(Ok(Command::ContinueNew)) => self.resume(host, Resume::Branch),
             Some(Ok(Command::Copy)) => self.resume(host, Resume::Copy),
@@ -1486,6 +1521,9 @@ mod tests {
             "{}",
             drive.prompt()
         );
+        assert!(plugin.dispatch(&mut host, &format!("STLN PICK seguir:{id}")));
+        let follow = host.started.pop().expect("seguir línea");
+        assert_eq!(follow.prompt(), "Elija la línea que seguirá el vehículo:");
         assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
         let _ = std::fs::remove_dir_all(memory.parent().unwrap());
     }
@@ -1527,10 +1565,12 @@ mod tests {
         let vehicles = library::builtin();
         // VEHICLE no: abre su biblioteca de todos modos (ver
         // `a_gone_current_vehicle_opens_the_same_library_once`).
-        for then in ["DRIVE", "TEMPLATE", "CORNER"] {
+        for then in ["DRIVE", "FOLLOW", "TEMPLATE", "CORNER"] {
             assert!(plugin.choose_first(&vehicles, then).is_some(), "{then}");
         }
         let mut doc = doc::fake::FakeDoc::with_insunits(6);
+        let begin = plugin.follow_command(&doc, 0, &vehicles, &[]).unwrap();
+        assert!(matches!(begin, Begin::Choose(_)));
         for corner in [false, true] {
             let begin = plugin.template_command(&mut doc, 0, corner).unwrap();
             assert!(matches!(begin, Begin::Choose(_)));
@@ -1733,6 +1773,25 @@ mod tests {
         // Otro comando de Steerline empezó entretanto: ya no se retoma.
         kept_drive(&plugin, &mut doc, &[]);
         let _edit = plugin.pending.open(0);
+        assert!(matches!(
+            plugin.take_parked(0, &here(&doc)),
+            Parked::Nothing
+        ));
+    }
+
+    /// `STLN FOLLOW` dibuja otra trayectoria: una conducción cancelada ya no se
+    /// retoma después.
+    #[test]
+    fn following_a_line_discards_the_kept_drive() {
+        use ocs_plugin_api::host::InteractiveCommand;
+        let plugin = Steerline::default();
+        let mut doc = doc::fake::FakeDoc::with_insunits(6);
+        kept_drive(&plugin, &mut doc, &[]);
+        let begun = plugin.follow_command(&doc, 0, &library::builtin(), &[]);
+        let Ok(Begin::Ready(command)) = begun else {
+            panic!("no pide la línea");
+        };
+        assert_eq!(command.prompt(), "Elija la línea que seguirá el vehículo:");
         assert!(matches!(
             plugin.take_parked(0, &here(&doc)),
             Parked::Nothing
@@ -2845,7 +2904,8 @@ mod tests {
     /// superficie, un punto COGO) por `on_object_pick_ref`, que de fábrica
     /// cancela el comando. Una trayectoria suele ir sobre un eje, así que es
     /// fácil hacer ese clic: cada comando que pide una trayectoria dice que
-    /// eso no lo es y la vuelve a pedir, como con cualquier otro objeto.
+    /// eso no lo es y la vuelve a pedir, como con cualquier otro objeto. «Seguir
+    /// línea», que sí acepta un eje, hace lo mismo con uno que no puede leer.
     #[test]
     fn a_click_on_a_civil_object_keeps_every_command_asking_for_a_path() {
         use ocs_plugin_api::dialog::DialogResponse;
@@ -2879,10 +2939,12 @@ mod tests {
             });
             assert!(matches!(step, CommandStep::NeedPoint), "{line}: {step:?}");
             assert!(started.needs_object_pick(), "{line}");
+            let note = match line {
+                "STLN FOLLOW" => "Elija una línea, un arco,",
+                _ => "No es una trayectoria de Steerline.",
+            };
             assert!(
-                started
-                    .prompt()
-                    .starts_with("No es una trayectoria de Steerline."),
+                started.prompt().starts_with(note),
                 "{line}: {}",
                 started.prompt()
             );
@@ -2891,6 +2953,7 @@ mod tests {
         assert_eq!(
             asked,
             [
+                "STLN FOLLOW",
                 "STLN CONTINUE",
                 "STLN BRANCH",
                 "STLN COPY",

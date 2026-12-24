@@ -68,6 +68,7 @@ fn draw(v: &Vehicle, start: Pose, steps: &[(Click, Steering)]) -> (Path, Vec<Dra
             Steering::Free(free) => {
                 solve_curve(at, steer, click, v.wheelbase(), v.max_steer, &free)
             }
+            Steering::Line => steerline_engine::line::solve(v, at, &[], click),
             Steering::Reverse(how) => steerline_engine::reverse::solve(v, at, steer, click, how),
         };
         let (s_end, end) = match solved {

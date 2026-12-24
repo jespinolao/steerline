@@ -26,6 +26,8 @@ pub enum Command {
     /// (`STLN DRIVE x,y,z`, la línea que envía la pregunta «Acción» al hacer
     /// clic), la conducción empieza en él.
     Drive,
+    /// `STLN FOLLOW`: el vehículo actual recorre una línea ya dibujada.
+    Follow,
     /// `STLN CONTINUE`: seguir una trayectoria desde donde terminó.
     Continue,
     /// `STLN BRANCH`: una trayectoria nueva que parte donde terminó otra,
@@ -123,6 +125,7 @@ const fn action(name: &'static str, spanish: &'static [&'static str], command: C
 /// antes de BRANCH, tiene dos palabras: lo reconoce `parse`.
 const ACTIONS: &[Action] = &[
     action("DRIVE", &["CONDUCIR"], Command::Drive),
+    action("FOLLOW", &["SEGUIR"], Command::Follow),
     action("CONTINUE", &["CONTINUAR"], Command::Continue),
     action("BRANCH", &[], Command::ContinueNew),
     action("COPY", &["COPIAR"], Command::Copy),
@@ -276,6 +279,7 @@ pub fn help() -> Vec<(&'static str, String)> {
     vec![
         ("STLN", tr!("help", "ask")),
         ("STLN DRIVE", tr!("help", "drive")),
+        ("STLN FOLLOW", tr!("help", "follow")),
         ("STLN CONTINUE", tr!("help", "continue")),
         ("STLN BRANCH", tr!("help", "continue-new")),
         ("STLN COPY", tr!("help", "copy")),
@@ -469,14 +473,18 @@ mod tests {
             ("STLN", "Pide la acción; con Enter, conduce."),
             ("STLN DRIVE", "Conduce el vehículo actual por el plano."),
             (
+                "STLN FOLLOW",
+                "Recorre con el vehículo actual una línea ya dibujada.",
+            ),
+            (
                 "STLN CONTINUE",
-                "Sigue una trayectoria desde donde terminó.",
+                "Continúa una trayectoria desde donde terminó.",
             ),
             (
                 "STLN BRANCH",
                 "Trayectoria nueva desde el final de otra, que no cambia.",
             ),
-            ("STLN COPY", "Duplica una trayectoria y sigue la copia."),
+            ("STLN COPY", "Duplica una trayectoria y continúa la copia."),
             ("STLN EDIT", "Modifica los clics de una trayectoria."),
             (
                 "STLN REMOVE",
@@ -599,19 +607,36 @@ mod tests {
             )
         );
         assert_eq!(
-            english[8],
+            english[2],
+            (
+                "STLN FOLLOW",
+                "Drives the current vehicle along a line already drawn.".to_string()
+            )
+        );
+        assert_eq!(
+            english[9],
             (
                 "STLN UNCOUPLE",
                 "Leaves the trailer at a point and goes on with the tractor only.".to_string()
             )
         );
         assert_eq!(
-            english[9],
+            english[10],
             (
                 "STLN COUPLE",
                 "Recouples the trailer of an uncoupled path.".to_string()
             )
         );
+    }
+
+    /// `STLN FOLLOW`, el botón «Seguir línea», y su nombre en español.
+    #[test]
+    fn follow_is_a_command_in_english_and_in_spanish() {
+        for typed in ["STLN FOLLOW", "stln follow", "STLN SEGUIR"] {
+            assert_eq!(parse(typed), Some(Ok(Command::Follow)), "{typed}");
+        }
+        assert!(matches!(parse("STLN FOLLOW 3"), Some(Err(_))));
+        assert_eq!(listed_action("seguir"), Some("FOLLOW"));
     }
 
     /// `STLN COMMANDS`, el botón «Comandos» junto a la tuerca, abre la lista

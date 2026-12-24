@@ -40,6 +40,9 @@ ribbon =
         만들기
     .path = 궤적
     .drive = 주행
+    .follow =
+        선 따라
+        주행
     .continue = 계속
     .continue-as-new = 새 궤적으로 계속
     .copy-and-continue = 복사 후 계속
@@ -77,6 +80,7 @@ commands =
 help =
     .ask = 동작을 묻습니다. Enter를 누르면 주행합니다.
     .drive = 현재 차량을 평면도 위에서 주행시킵니다.
+    .follow = 현재 차량을 이미 그려진 선을 따라 주행시킵니다.
     .continue = 궤적을 끝난 지점부터 이어 갑니다.
     .continue-new = 다른 궤적의 끝에서 새 궤적을 만듭니다. 원래 궤적은 그대로입니다.
     .copy = 궤적을 복제하고 복사본을 이어 갑니다.
@@ -809,6 +813,14 @@ drive =
     .cannot-reverse-there = 그 점까지 후진할 수 없습니다.
     .too-close-to-start = 점이 시작점에 너무 가깝습니다.
 
+## STLN FOLLOW: 이미 그려진 선을 따라 주행.
+
+follow =
+    .pick-line = 차량이 따라갈 선 선택:
+    .not-a-line = 선, 호, 폴리선, 스플라인 또는 선형을 선택하세요.
+    .cannot-follow = 차량이 그 선을 따라 주행할 수 없습니다.
+    .too-long = 선의 길이가 { $length } km입니다. 최대는 { $max } km입니다.
+
 ## 주행한 궤적과 그 시뮬레이션
 
 geometry =
@@ -975,6 +987,7 @@ store =
     .format-15 = 직사각형으로 된 유닛 차체 평면에는 형식 15 이상이 필요합니다
     .format-20 = 연결 분리 점에는 형식 20 이상이 필요합니다
     .format-22 = 굴절각에 따른 뒤차축 조향과 신축식 견인봉의 적재물에는 형식 22 이상이 필요합니다
+    .format-23 = 선을 따라가는 클릭에는 형식 23 이상이 필요합니다
     .bad-uncoupling = { $point }번 점에서 연결 분리하지만 마지막 클릭은 { $last }번입니다
     .uncoupled-rigid = 트레일러가 없는 차량을 연결 분리합니다
     .bad-profile = 속도 프로파일이 올바르지 않습니다: { $why }

@@ -45,6 +45,9 @@ ribbon =
         pojazd
     .path = Trajektoria
     .drive = Jedź
+    .follow =
+        Jedź
+        po linii
     .continue = Kontynuuj
     .continue-as-new = Kontynuuj jako nową
     .copy-and-continue = Kopiuj i kontynuuj
@@ -82,6 +85,7 @@ commands =
 help =
     .ask = Pyta o akcję; Enter rozpoczyna jazdę.
     .drive = Prowadzi bieżący pojazd po planie.
+    .follow = Prowadzi bieżący pojazd po narysowanej już linii.
     .continue = Kontynuuje trajektorię od miejsca, w którym się kończy.
     .continue-new = Tworzy nową trajektorię od końca innej, która się nie zmienia.
     .copy = Kopiuje trajektorię i kontynuuje kopię.
@@ -816,6 +820,14 @@ drive =
     .cannot-reverse-there = Do tego punktu nie można dojechać tyłem.
     .too-close-to-start = Punkt zbyt blisko punktu początkowego.
 
+## STLN FOLLOW: jazda po narysowanej już linii.
+
+follow =
+    .pick-line = Wybierz linię, po której ma jechać pojazd:
+    .not-a-line = Wybierz linię, łuk, polilinię, splajn lub trasę.
+    .cannot-follow = Pojazd nie może jechać po tej linii.
+    .too-long = Linia ma { $length } km długości; maksimum to { $max } km.
+
 ## Przebyta trajektoria i jej symulacja
 
 geometry =
@@ -984,6 +996,7 @@ store =
     .format-15 = rzut członu złożony z prostokątów wymaga formatu 15 lub nowszego
     .format-20 = punkt odłączenia wymaga formatu 20 lub nowszego
     .format-22 = ładunek dyszla teleskopowego i skręt kół tylnych zależny od kąta w przegubie wymagają formatu 22 lub nowszego
+    .format-23 = kliknięcie prowadzące pojazd po linii wymaga formatu 23 lub nowszego
     .bad-uncoupling = odłączenie przypada w punkcie { $point }, a ostatnie kliknięcie to { $last }
     .uncoupled-rigid = odłączono przyczepę od pojazdu bez przyczepy
     .bad-profile = profil prędkości jest nieprawidłowy: { $why }

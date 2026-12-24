@@ -75,6 +75,7 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
             title: text(tr!("ribbon", "path")),
             tools: vec![
                 large("STLN DRIVE", tr!("ribbon", "drive"), icon!("conducir")),
+                large("STLN FOLLOW", tr!("ribbon", "follow"), icon!("seguir")),
                 RibbonItem::LargeDropdown {
                     // Su propio id: la cinta guarda con él el ítem elegido, y no
                     // es un comando. La cara corre el último ítem elegido

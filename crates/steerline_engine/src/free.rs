@@ -163,6 +163,11 @@ pub enum Steering {
     Track {
         radius: Option<f64>,
     },
+    /// Una línea del dibujo que el vehículo recorre de punta a punta (desde el
+    /// formato 23): el rastro del clic y el clic, su final. El centro del eje
+    /// delantero va sobre ella y toma con su radio mínimo los giros más
+    /// cerrados que él (`line::solve`).
+    Line,
 }
 
 impl Steering {
@@ -172,7 +177,8 @@ impl Steering {
     }
 
     /// Si es del Libre por arrastre, en cualquier sentido: un punto del rastro
-    /// (`Follow`) o un clic con su rastro (`Pursuit`).
+    /// (`Follow`) o un clic con su rastro (`Pursuit`). También una línea del
+    /// dibujo (`Line`).
     pub fn is_follow(&self) -> bool {
         matches!(
             self,
@@ -180,6 +186,7 @@ impl Steering {
                 | Steering::Pursuit { .. }
                 | Steering::Waypoint { .. }
                 | Steering::Track { .. }
+                | Steering::Line
                 | Steering::Reverse(Reverse::Follow { .. } | Reverse::Pursuit { .. })
         )
     }

@@ -762,7 +762,7 @@ fn aim_track(
 /// también cuando queda a menos de 1 mm de la línea del rumbo (ahí
 /// `solve_tangent` da un recto que pasa a su lado): el arco tangente exacto
 /// por el clic (`path::exact_arc`).
-fn exact_tangent(at: Pose, click: Click, min_radius: f64) -> Solved {
+pub(crate) fn exact_tangent(at: Pose, click: Click, min_radius: f64) -> Solved {
     let solved = solve_tangent(at, click, min_radius);
     if !matches!(solved, Solved::Segments(ref s) if matches!(s[..], [Segment::Straight { .. }])) {
         return solved;
@@ -771,7 +771,7 @@ fn exact_tangent(at: Pose, click: Click, min_radius: f64) -> Solved {
 }
 
 /// Ángulo reducido a (−π, π].
-fn wrap(a: f64) -> f64 {
+pub(crate) fn wrap(a: f64) -> f64 {
     let r = a.rem_euclid(2.0 * PI);
     if r > PI {
         r - 2.0 * PI
@@ -783,7 +783,7 @@ fn wrap(a: f64) -> f64 {
 /// Una polilínea, sin copiarla: los puntos `head` (con su largo acumulado
 /// `head_s`) y hasta dos puntos más al final (el clic y la prolongación).
 #[derive(Debug, Clone, Copy)]
-struct Line<'a> {
+pub(crate) struct Line<'a> {
     head: &'a [Click],
     head_s: &'a [f64],
     tail: [(Click, f64); 2],
@@ -791,7 +791,7 @@ struct Line<'a> {
 }
 
 impl<'a> Line<'a> {
-    fn new(head: &'a [Click], head_s: &'a [f64]) -> Line<'a> {
+    pub(crate) fn new(head: &'a [Click], head_s: &'a [f64]) -> Line<'a> {
         Line {
             head,
             head_s,
@@ -837,12 +837,12 @@ impl<'a> Line<'a> {
         self.point(self.len() - 1)
     }
 
-    fn end(&self) -> f64 {
+    pub(crate) fn end(&self) -> f64 {
         self.s(self.len() - 1)
     }
 
     /// El tramo en que cae `s`.
-    fn piece_of(&self, s: f64) -> usize {
+    pub(crate) fn piece_of(&self, s: f64) -> usize {
         let mut n = self.head_s.partition_point(|&a| a <= s);
         if n == self.head.len() {
             n += self.tail[..self.tails]
@@ -854,12 +854,12 @@ impl<'a> Line<'a> {
     }
 }
 
-fn distance(a: Click, b: Click) -> f64 {
+pub(crate) fn distance(a: Click, b: Click) -> f64 {
     (a.x - b.x).hypot(a.y - b.y)
 }
 
 /// El punto de la polilínea `line` a `s` m a lo largo de ella.
-fn point_along(line: Line, s: f64) -> Click {
+pub(crate) fn point_along(line: Line, s: f64) -> Click {
     if line.len() < 2 {
         return line.point(0);
     }
@@ -898,7 +898,7 @@ fn extended(line: Line, by: f64) -> Line {
 
 /// El `s` entre `from` y `to` del punto de la polilínea `line` más cercano a
 /// `center`; el primero, si hay varios.
-fn closest_along(line: Line, center: Click, from: f64, to: f64) -> f64 {
+pub(crate) fn closest_along(line: Line, center: Click, from: f64, to: f64) -> f64 {
     if line.len() < 2 || to <= from {
         return from;
     }

@@ -5,6 +5,7 @@ use std::borrow::Cow;
 use ocs_plugin_api::host::PreviewWire;
 use steerline_engine::free::{solve_curve, FreeSteer, Reverse, Steering};
 use steerline_engine::kinematics::{simulate, simulate_from, units_at_from, Frame, UnitPose};
+use steerline_engine::line;
 pub use steerline_engine::path::fixed_arc_radius;
 use steerline_engine::path::{
     cusps, end_pose, is_reverse, length, reverse_guide, reverse_steer, sample, solve_click,
@@ -48,6 +49,13 @@ const PREVIEW_AXIS_POINTS: f64 = 200.0;
 /// es un clic perdido, no un tramo que simular: dibujarlo costaría minutos.
 pub const MAX_CLICK_TRAVEL: f64 = pursuit::MAX_TRAVEL;
 
+/// Cuántos metros separan a lo más las siluetas de una línea que sigue el
+/// vehículo (`line_stations`), y los puntos en que la simulación vuelve a
+/// comparar con ella (`simulated_steps`).
+const LINE_POSES_EVERY: f64 = 25.0;
+/// En cuántas partes la dividen las siluetas si es más larga.
+const MOST_LINE_POSES: f64 = 40.0;
+
 /// El recorrido de `segments` (los de un clic) si pasa `MAX_CLICK_TRAVEL`.
 pub fn too_long(segments: &[Segment]) -> Option<f64> {
     let travel: f64 = segments.iter().map(length).sum();
@@ -82,6 +90,7 @@ pub fn solve_step(vehicle: &Vehicle, at: Pose, steer: f64, step: Step) -> Solved
             step.1,
             Steering::Pursuit { .. }
                 | Steering::Track { .. }
+                | Steering::Line
                 | Steering::Reverse(Reverse::Pursuit { .. })
         ),
         "un paso arrastrado se resuelve con su rastro (solve_step_on): {step:?}"
@@ -91,8 +100,9 @@ pub fn solve_step(vehicle: &Vehicle, at: Pose, steer: f64, step: Step) -> Solved
 
 /// `solve_step`, con el rastro `trail` del paso (`Trajectory::trails`): un paso
 /// `Pursuit` persigue el rastro desde `at` y uno `Track` lo sigue, y terminan
-/// en el clic (`pursuit::solve_planned`; sin rastro, como `Follow`); los
-/// demás no lo usan.
+/// en el clic (`pursuit::solve_planned`; sin rastro, como `Follow`); uno
+/// `Line` recorre la línea del rastro y el clic (`line::solve`); los demás no
+/// lo usan.
 pub fn solve_step_on(
     vehicle: &Vehicle,
     at: Pose,
@@ -123,6 +133,7 @@ pub fn solve_step_planned(
             let settings = Settings::track(vehicle, radius);
             return pursuit::solve_planned(vehicle, at, steer, trail, click, settings);
         }
+        (click, Steering::Line) => line::solve(vehicle, at, trail, click),
         (click, Steering::Waypoint { radius }) => stop_and_steer(vehicle, at, steer, click, radius),
         (click, Steering::Reverse(Reverse::Pursuit { radius })) => {
             return pursue(click, radius, true)
@@ -264,7 +275,7 @@ pub fn walk(
     steps: &[Step],
     trails: &[Vec<Click>],
 ) -> Vec<Walked> {
-    walk_until(vehicle, start, start_steer, steps, trails, |_| false)
+    walk_until(vehicle, start, start_steer, steps, trails, |_, _| false)
 }
 
 /// El recorrido desde `start` de los pasos de `walk` que se alcanzan: el de
@@ -290,7 +301,7 @@ pub fn walked_ends(walked: &[Walked], nodes: &[usize]) -> Vec<Option<f64>> {
         .collect()
 }
 
-/// `walk`, que termina en el primer paso cuyos tramos cumplen `stop`, sin
+/// `walk`, que termina en el primer paso que, con sus tramos, cumple `stop`, sin
 /// seguir desde él: así un tramo de kilómetros no se arrastra entero para
 /// saber la dirección con que parte el siguiente.
 fn walk_until(
@@ -299,7 +310,7 @@ fn walk_until(
     start_steer: f64,
     steps: &[Step],
     trails: &[Vec<Click>],
-    stop: impl Fn(&[Segment]) -> bool,
+    stop: impl Fn(Step, &[Segment]) -> bool,
 ) -> Vec<Walked> {
     let mut out: Vec<Walked> = Vec::with_capacity(steps.len());
     let (mut at, mut steer) = (start, start_steer);
@@ -326,7 +337,7 @@ fn walk_until(
                 solved: next,
                 left_out,
             });
-            if stop(&segments) {
+            if stop(step, &segments) {
                 return out;
             }
             steer = steer_after(vehicle, at, steer, &segments);
@@ -337,7 +348,7 @@ fn walk_until(
         let (solved, left_out) = solve_step_planned(vehicle, at, steer, step, trail);
         let from = (at, steer);
         if let Some(segments) = segments_of(solved.clone()) {
-            if stop(&segments) {
+            if stop(step, &segments) {
                 out.push(Walked {
                     at: from.0,
                     steer: from.1,
@@ -376,12 +387,18 @@ pub fn first_too_long_from(
     steps: &[Step],
     trails: &[Vec<Click>],
 ) -> Option<(usize, f64)> {
-    walk_until(vehicle, start, start_steer, steps, trails, |s| {
-        too_long(s).is_some()
+    // Una línea que se sigue tiene su propio largo máximo (`follow::broken`).
+    let travel = |(_, steering): Step, segments: &[Segment]| match steering {
+        Steering::Line => None,
+        _ => too_long(segments),
+    };
+    walk_until(vehicle, start, start_steer, steps, trails, |step, s| {
+        travel(step, s).is_some()
     })
     .into_iter()
+    .zip(steps)
     .enumerate()
-    .find_map(|(i, w)| segments_of(w.solved).and_then(|s| too_long(&s).map(|t| (i, t))))
+    .find_map(|(i, (w, &step))| Some((i, travel(step, &segments_of(w.solved)?)?)))
 }
 
 /// Por qué no se acepta un tramo de `travel` metros, sin la solicitud.
@@ -502,8 +519,15 @@ pub fn solve_path_nodes(
     nodes: &[usize],
 ) -> (Path, Vec<Option<f64>>) {
     let (path, ends) = solve_path_ends(vehicle, start, start_steer, steps, trails);
-    let at_nodes = nodes.iter().map(|&i| ends.get(i).copied().flatten());
-    (path, at_nodes.collect())
+    (path, ends_at(&ends, nodes))
+}
+
+/// De los finales `ends` de cada paso, los de los pasos `nodes`.
+fn ends_at(ends: &[Option<f64>], nodes: &[usize]) -> Vec<Option<f64>> {
+    nodes
+        .iter()
+        .map(|&i| ends.get(i).copied().flatten())
+        .collect()
 }
 
 /// El recorrido (m) desde el inicio hasta el nodo `k` (0 es el comienzo y k,
@@ -564,6 +588,61 @@ pub fn drawn_steps(
         })
         .collect();
     (path, drawn)
+}
+
+/// El recorrido dibujado de `t`, los pasos con que se simula y el recorrido
+/// hasta el final de cada paso de `t`. Se simula por los clics del usuario
+/// (`drawn_steps`) y, en las líneas que sigue, también por un punto cada
+/// `LINE_POSES_EVERY` m: donde el volante no alcanza a girar lo que pide la
+/// línea, el vehículo vuelve a partir de ella en el punto siguiente, y no recién
+/// en su final.
+fn simulated_steps(t: &Trajectory) -> (Path, Vec<DrawnStep>, Vec<Option<f64>>) {
+    let steps = t.steps();
+    let (drawn, step_ends) =
+        solve_path_ends(&t.vehicle, t.start, t.start_steer(), &steps, &t.trails);
+    let stations = divided(&followed_lines(&t.steering, &step_ends), LINE_POSES_EVERY);
+    let mut on_lines = stations
+        .iter()
+        .copied()
+        .zip(poses_at(&drawn, &stations))
+        .peekable();
+    let nodes = t.node_ends();
+    let mut out = Vec::with_capacity(nodes.len() + stations.len());
+    for i in nodes {
+        let s_end = step_ends[i];
+        while let Some((s, at)) = on_lines.next_if(|&(s, _)| s_end.is_some_and(|end| s < end)) {
+            out.push(DrawnStep {
+                click: Click { x: at.x, y: at.y },
+                s_end: Some(s),
+            });
+        }
+        out.push(DrawnStep {
+            click: steps[i].0,
+            s_end,
+        });
+    }
+    (drawn, out, step_ends)
+}
+
+/// Las posturas del punto guía de `path` a los recorridos `stations` (m), que van
+/// de menor a mayor.
+fn poses_at(path: &Path, stations: &[f64]) -> Vec<Pose> {
+    let (mut at, mut done, mut rest) = (path.start, 0.0, path.segments.as_slice());
+    let mut poses = Vec::with_capacity(stations.len());
+    for &s in stations {
+        while let [segment, after @ ..] = rest {
+            let long = length(segment);
+            if done + long > s {
+                break;
+            }
+            at = end_pose(at, std::slice::from_ref(segment));
+            done += long;
+            rest = after;
+        }
+        let part = &rest[..rest.len().min(1)];
+        poses.push(end_pose(at, &truncated(part, s - done)));
+    }
+    poses
 }
 
 /// Los topes del perfil de velocidad de `t` con `settings`
@@ -829,18 +908,17 @@ impl Geometry {
     }
 }
 
-/// El índice del `Frame` de `frames` cuya `s` está más cerca de `s`.
+/// El índice del `Frame` de `frames`, que van de menor a mayor `s`, cuya `s` está
+/// más cerca de `s`; el primero, si hay varios.
 fn nearest_frame(frames: &[Frame], s: f64) -> Option<usize> {
-    frames
-        .iter()
-        .enumerate()
-        .min_by(|(_, a), (_, b)| {
-            (a.s - s)
-                .abs()
-                .partial_cmp(&(b.s - s).abs())
-                .unwrap_or(std::cmp::Ordering::Equal)
-        })
-        .map(|(i, _)| i)
+    let first_from = |s: f64| frames.partition_point(|f| f.s < s);
+    let after = first_from(s);
+    let before = after.checked_sub(1).map(|k| first_from(frames[k].s));
+    match (before, frames.get(after)) {
+        (Some(k), Some(next)) if s - frames[k].s <= next.s - s => Some(k),
+        (before, None) => before,
+        (_, Some(_)) => Some(after),
+    }
 }
 
 /// Contornos de las posturas del vehículo colocadas exactamente en el inicio (s = 0)
@@ -897,6 +975,46 @@ pub fn interval_stations(travel: f64, every: f64) -> Vec<f64> {
         .map(|k| f64::from(k) * every)
         .take_while(|&s| s < travel - S_EPS)
         .collect()
+}
+
+/// Entre qué metros del recorrido sigue el vehículo cada línea
+/// (`Steering::Line`). `ends` es el recorrido hasta el final de cada paso de
+/// `steering` (`solve_path_ends`).
+fn followed_lines(steering: &[Steering], ends: &[Option<f64>]) -> Vec<(f64, f64)> {
+    let mut lines = Vec::new();
+    let mut from = 0.0;
+    for (steering, end) in steering.iter().zip(ends) {
+        if let Some(to) = *end {
+            if *steering == Steering::Line {
+                lines.push((from, to));
+            }
+            from = to;
+        }
+    }
+    lines
+}
+
+/// Las estaciones que dividen cada una de `lines` por igual, a no más de `every`
+/// m una de otra, sin sus extremos.
+fn divided(lines: &[(f64, f64)], every: f64) -> Vec<f64> {
+    lines
+        .iter()
+        .flat_map(|&(from, to)| {
+            let parts = ((to - from) / every - 1e-9).ceil().max(1.0);
+            (1..parts as usize).map(move |k| from + (to - from) * k as f64 / parts)
+        })
+        .collect()
+}
+
+/// Las estaciones (m de recorrido) de las siluetas intermedias de las líneas que
+/// sigue el vehículo, que son un solo clic hasta su final: a no más de
+/// `LINE_POSES_EVERY` m una de otra o, si suman más de lo que así cabe en
+/// `MOST_LINE_POSES` partes, en esas partes. `steering` y `ends`, como en
+/// `followed_lines`.
+fn line_stations(steering: &[Steering], ends: &[Option<f64>]) -> Vec<f64> {
+    let lines = followed_lines(steering, ends);
+    let total: f64 = lines.iter().map(|(from, to)| to - from).sum();
+    divided(&lines, (total / MOST_LINE_POSES).max(LINE_POSES_EVERY))
 }
 
 /// Las estaciones de las siluetas: `click_ends` y, de `interval`, las que
@@ -1091,14 +1209,9 @@ impl Geometry {
     /// remolques estacionados ahí una vez y el tractor solo después (`Parts`).
     pub fn with_silhouettes_every(t: &Trajectory, every: f64) -> Geometry {
         // Una silueta y una flecha por clic del usuario, no por punto del rastro.
-        let (path, node_ends) = solve_path_nodes(
-            &t.vehicle,
-            t.start,
-            t.start_steer(),
-            &t.steps(),
-            &t.trails,
-            &t.node_ends(),
-        );
+        let (path, step_ends) =
+            solve_path_ends(&t.vehicle, t.start, t.start_steer(), &t.steps(), &t.trails);
+        let node_ends = ends_at(&step_ends, &t.node_ends());
         let cut = cut_of(t, &node_ends);
         let click_ends: Vec<f64> = node_ends.into_iter().flatten().collect();
         let initial = t.initial_poses();
@@ -1113,7 +1226,9 @@ impl Geometry {
             .collect();
         // Y una en cada cúspide, donde la marcha cambia de sentido.
         let travel: f64 = path.segments.iter().map(length).sum();
-        let main = with_cusps(&click_ends, &path);
+        let mut main = with_cusps(&click_ends, &path);
+        // Y las de una línea seguida: con su modelo 3D, como las de los clics.
+        main.extend(line_stations(&t.steering, &step_ends));
         let stations = with_interval(&main, &limit_ranges, &interval_stations(travel, every));
         let plans = parts.plans(&stations, main.len(), &limit_ranges);
         Geometry {
@@ -1183,14 +1298,8 @@ impl Simulation {
         every: f64,
     ) -> Result<Simulation, String> {
         let vehicle = &t.vehicle;
-        let (drawn, steps) = drawn_steps(
-            vehicle,
-            t.start,
-            t.start_steer(),
-            &t.steps(),
-            &t.trails,
-            &t.node_ends(),
-        );
+        let (drawn, steps, step_ends) = simulated_steps(t);
+        let node_ends = ends_at(&step_ends, &t.node_ends());
         let simulated = simulate_with(vehicle, &drawn, &steps, settings, &t.simulation_options)
             .map_err(simulation_error)?;
         // Cada clic no alcanzado cierra un tramo con recorrido (el de ese
@@ -1205,8 +1314,10 @@ impl Simulation {
         // Desenganchada, el punto (en m de lo dibujado, en el final de su clic)
         // y el tramo simulado que lo contiene.
         let tractor = vehicle.without_trailers();
-        let ends: Vec<Option<f64>> = steps.iter().map(|s| s.s_end).collect();
-        let split = cut_of(t, &ends).map(|cut| (cut, host_stretch(&restarts, cut)));
+        let split = cut_of(t, &node_ends).map(|cut| (cut, host_stretch(&restarts, cut)));
+        // Las siluetas de lo dibujado: las de los clics y las de las líneas.
+        let mut drawn_plans = line_stations(&t.steering, &step_ends);
+        drawn_plans.extend(node_ends.iter().flatten());
         let stretches = simulated
             .stretches
             .iter()
@@ -1238,9 +1349,8 @@ impl Simulation {
                     // Antes del punto, o sin él, enganchado, como siempre.
                     _ => Parts::of(vehicle, stretch, start, None),
                 };
-                let click_ends: Vec<f64> = steps
+                let main: Vec<f64> = drawn_plans
                     .iter()
-                    .filter_map(|s| s.s_end)
                     .map(|s| s - from)
                     .filter(|&s| s > S_EPS && s <= travel + S_EPS)
                     .collect();
@@ -1250,8 +1360,7 @@ impl Simulation {
                     .filter(|(i, _, _)| *i == k)
                     .map(|&(_, a, b)| (a, b))
                     .collect();
-                let interval = interval_stations(travel, every);
-                simulated_stretch(&parts, &click_ends, &interval, &limited)
+                simulated_stretch(&parts, &main, &interval_stations(travel, every), &limited)
             })
             .collect();
         Ok(Simulation {
@@ -1275,13 +1384,13 @@ fn host_stretch(restarts: &[f64], cut: f64) -> usize {
 }
 
 /// Lo que se dibuja de un tramo simulado con las posturas de `parts` (partidas
-/// en el punto de desenganche, si el tramo lo contiene), con los clics que
-/// terminan en él a `click_ends` m de su inicio, una silueta más en cada
-/// estación de `interval` (ver `with_interval`) y el volante limitado en
-/// `limited`.
+/// en el punto de desenganche, si el tramo lo contiene), con sus siluetas
+/// (los clics que terminan en él y las de una línea seguida) a `main` m de su
+/// inicio, una más en cada estación de `interval` (ver `with_interval`) y el
+/// volante limitado en `limited`.
 fn simulated_stretch(
     parts: &Parts,
-    click_ends: &[f64],
+    main: &[f64],
     interval: &[f64],
     limited: &[(f64, f64)],
 ) -> SimulatedStretch {
@@ -1292,8 +1401,8 @@ fn simulated_stretch(
         .chain(&sweep.folded)
         .copied()
         .collect();
-    let stations = with_interval(click_ends, &limit_ranges, interval);
-    let plans = parts.plans(&stations, click_ends.len(), &limit_ranges);
+    let stations = with_interval(main, &limit_ranges, interval);
+    let plans = parts.plans(&stations, main.len(), &limit_ranges);
     let frames = parts.frames();
     let axle: Vec<(f64, f64)> = frames
         .iter()
@@ -2401,6 +2510,76 @@ mod tests {
             solve_path_clicks(&t.vehicle, t.start, &t.steps()).1.len() == 9,
             "cada paso se conduce"
         );
+    }
+
+    /// Buscar la postura más cercana por la mitad da lo mismo que mirarlas todas,
+    /// también con posturas repetidas, como las de un volante que gira detenido.
+    #[test]
+    fn the_nearest_frame_is_the_first_of_the_closest() {
+        let frames: Vec<Frame> = [0.0, 0.05, 0.1, 0.1, 0.1, 0.15, 0.4, 0.4, 0.45]
+            .into_iter()
+            .map(|s| Frame {
+                s,
+                units: Vec::new(),
+                steer: 0.0,
+                articulation: Vec::new(),
+                reverse: false,
+                halves: Vec::new(),
+                pivot: None,
+            })
+            .collect();
+        for k in -2..60 {
+            let s = f64::from(k) * 0.0125;
+            let off = |i: usize| (frames[i].s - s).abs();
+            let expected = (0..frames.len()).min_by(|&a, &b| off(a).total_cmp(&off(b)));
+            assert_eq!(nearest_frame(&frames, s), expected, "{s}");
+        }
+        assert_eq!(nearest_frame(&[], 1.0), None);
+    }
+
+    /// Las posturas de una sola pasada son las de cortar el recorrido en cada
+    /// punto.
+    #[test]
+    fn the_poses_along_a_path_are_those_of_its_cuts() {
+        let path = Path {
+            start: pose(3.0, 4.0, 0.5),
+            segments: vec![
+                Segment::Straight { length: 10.0 },
+                Segment::Arc {
+                    radius: 12.0,
+                    sweep: 1.0,
+                },
+                Segment::Straight { length: 5.0 },
+            ],
+        };
+        let stations = [0.0, 4.0, 10.0, 10.5, 21.9, 22.0, 26.0, 27.0];
+        for (at, s) in poses_at(&path, &stations).into_iter().zip(stations) {
+            let cut = end_pose(path.start, &truncated(&path.segments, s));
+            let apart = (at.x - cut.x).hypot(at.y - cut.y);
+            assert!(
+                apart < 1e-9 && (at.heading - cut.heading).abs() < 1e-12,
+                "{s}"
+            );
+        }
+    }
+
+    /// Las siluetas de una línea seguida van solo en ella, aunque la
+    /// trayectoria se continúe después, y son pocas aunque sea muy larga.
+    #[test]
+    fn a_followed_line_keeps_its_silhouettes_when_the_path_goes_on() {
+        let line = Steering::Line;
+        let free = Steering::Waypoint { radius: None };
+        let alone = line_stations(&[line], &[Some(80.0)]);
+        assert_eq!(alone, vec![20.0, 40.0, 60.0]);
+        let on = line_stations(&[line, free, free], &[Some(80.0), None, Some(900.0)]);
+        assert_eq!(on, alone);
+        let after = line_stations(&[free, line], &[Some(10.0), Some(60.0)]);
+        assert_eq!(after, vec![35.0]);
+        assert!(line_stations(&[line, free], &[Some(4.0), Some(200.0)]).is_empty());
+        for kilometres in [1.0, 5.0, 12.0] {
+            let long = line_stations(&[line], &[Some(1000.0 * kilometres)]);
+            assert_eq!(long.len(), 39, "{kilometres} km");
+        }
     }
 
     #[test]

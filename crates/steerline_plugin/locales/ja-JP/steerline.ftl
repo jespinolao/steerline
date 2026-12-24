@@ -38,6 +38,9 @@ ribbon =
         作成
     .path = 軌跡
     .drive = 走行
+    .follow =
+        線に沿って
+        走行
     .continue = 続行
     .continue-as-new = 新規として続行
     .copy-and-continue = コピーして続行
@@ -75,6 +78,7 @@ commands =
 help =
     .ask = 操作を尋ねます。Enter で走行します。
     .drive = 現在の車両を平面図上で走行させます。
+    .follow = 現在の車両を描画済みの線に沿って走行させます。
     .continue = 軌跡をその終点から続けます。
     .continue-new = 別の軌跡の終点から新しい軌跡を作ります。元の軌跡は変わりません。
     .copy = 軌跡を複製し、そのコピーを続けます。
@@ -807,6 +811,14 @@ drive =
     .cannot-reverse-there = その点へは後退できません。
     .too-close-to-start = 点が始点に近すぎます。
 
+## STLN FOLLOW: 描画済みの線に沿って走行。
+
+follow =
+    .pick-line = 車両が沿って走行する線を選択:
+    .not-a-line = 線分、円弧、ポリライン、スプライン、線形のいずれかを選択してください。
+    .cannot-follow = 車両はその線に沿って走行できません。
+    .too-long = 線の長さは { $length } km です。最大は { $max } km です。
+
 ## 走行した軌跡とそのシミュレーション
 
 geometry =
@@ -973,6 +985,7 @@ store =
     .format-15 = 長方形で構成したユニットの車体平面形には形式 15 以降が必要です
     .format-20 = 連結解除の点には形式 20 以降が必要です
     .format-22 = 伸縮式ドローバーの積荷と、屈折角による後軸のかじ取には形式 22 以降が必要です
+    .format-23 = 線に沿って走行するクリックには形式 23 以降が必要です
     .bad-uncoupling = 点 { $point } で連結解除しますが、最後のクリックは { $last } 番目です
     .uncoupled-rigid = トレーラのない車両を連結解除しています
     .bad-profile = 速度プロファイルが無効です: { $why }
