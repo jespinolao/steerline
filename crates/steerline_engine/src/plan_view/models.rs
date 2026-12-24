@@ -618,9 +618,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // El automóvil de Honduras, cuyo manual no da el neumático: el del Toyota
         // Prado de la serie 250 que se vende allá, del que toma el alto.
         "hn-soptravi-automovil" => tyre(265., 65., 18.),
-        // El 4×4 de Mozambique, cuyo manual no da el neumático: el del Toyota Land
-        // Cruiser 78, cuyo alto toma.
-        "mz-ane-utilitario" => tyre(225., 95., 16.),
+        // Los 4×4 de Mozambique y de Kenia, cuyos manuales no dan el neumático: el
+        // del Toyota Land Cruiser 78, cuyo alto toman.
+        "mz-ane-utilitario" | "ke-rdm-utilitario" => tyre(225., 95., 16.),
         // El automóvil de Alberta se dibuja como la camioneta de la que toma
         // el alto, la Toyota Tundra, con sus neumáticos 265/70R18.
         "ca-ab-hgdg-automovil" | "ca-ab-hgdg-automovil-casa-rodante" => tyre(265., 70., 18.),

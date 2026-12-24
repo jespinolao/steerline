@@ -289,8 +289,9 @@ fn profile(id: &str) -> &'static Profile {
         | "sk-ssc-automovil"
         | "gh-rdg-automovil"
         | "am-hhshn-automovil"
-        // El 4×4 de Mozambique, con la forma de la serie 70.
+        // Los 4×4 de Mozambique y de Kenia, con la forma de la serie 70.
         | "mz-ane-utilitario"
+        | "ke-rdm-utilitario"
         | "ua-hbn-automovil"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
@@ -299,7 +300,6 @@ fn profile(id: &str) -> &'static Profile {
         | "au-austroads-automovil"
         | "au-austroads-automovil-remolque"
         | "tw-motc-automovil"
-        | "ke-rdm-utilitario"
         | "hn-soptravi-automovil"
         | "aashto-p" => &DESIGN_LARGE,
         _ => &DESIGN_CAR,

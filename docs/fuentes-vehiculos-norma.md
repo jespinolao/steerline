@@ -1350,6 +1350,8 @@ Recopilado el 2026-12-22. Fuente: Ministry of Roads and Transport de Kenia, *Roa
 - Table 3.3 «Design Vehicle Characteristics», p. 27: el alto, el ancho, el largo, los voladizos, las distancias entre ejes y el radio mínimo de giro de sus nueve vehículos;
 - Figures 3.5 a 3.7, pp. 27 y 28: la planta acotada y el giro del camión DV4, el bus DV2 y el tracto con semirremolque DV5. El radio es el de la trayectoria «Outer front wheel».
 
+El pivote del DV5, que el manual no acota, se lee en otro: el *Manual de Dimensionamento Geométrico* de Mozambique (ANE, 2019, Figura 4-3, p. 43), que dibuja el mismo vehículo.
+
 Se agregan los nueve, con «(RDM 1.3)» en su nombre:
 
 | Id | Vehículo | Código | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
@@ -1358,7 +1360,7 @@ Se agregan los nueve, con «(RDM 1.3)» en su nombre:
 | `ke-rdm-bus` | Single unit bus | DV2 | 2,60 | 12,30 | 4,10 | 2,10 | 7,60 | — | 2,60 | 12,8 | 40,181° |
 | `ke-rdm-bus-articulado` | Articulated bus | DV3 | 2,60 | 18,30 | 3,40 | 2,62 | 6,70 + 4,01 | +1,89 | 3,08 | 12,1 | 37,361° |
 | `ke-rdm-camion` | Single unit truck | DV4 | 2,60 | 11,00 | 4,30 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,753° |
-| `ke-rdm-semirremolque-15` | Truck + semi-trailer | DV5 | 2,60 | 15,00 | 4,30 | 1,20 | 4,80 + 7,80 | 0 | 1,20 | 13,7 | 22,599° |
+| `ke-rdm-semirremolque-15` | Truck + semi-trailer | DV5 | 2,60 | 15,00 | 4,30 | 1,20 | 4,80 + 8,43 | −0,63 | 1,20 | 13,7 | 22,599° |
 | `ke-rdm-semirremolque-18` | Typical 5-axle truck | DV6 | 2,60 | 18,50 | 4,60 | 1,20 | 5,50 + 10,00 | 0 | 1,80 | 13,7 | 26,058° |
 | `ke-rdm-camion-remolque` | Rigid truck and drawbar trailer | DV7 | 2,60 | 22,00 | 4,60 / 1,25 | 1,20 | 6,10 + 3,92 + 6,88 | +2,10 y 0 | 1,80 | 12,0 | 34,028° |
 | `ke-rdm-interlink` | Interlink (with a short truck tractor) | DV8 | 2,60 | 22,00 | 4,60 | 1,20 | 4,10 + 6,52 + 8,28 | 0 y 0 | 1,90 | 12,0 | 22,338° |
@@ -1374,16 +1376,30 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 - **El interlink (DV8):** la tabla imprime 18,9 m como suma de sus tres batallas, 0,34 m más de lo que suman. Se toma la suma impresa, con la diferencia en la última, que es la que más abre el barrido.
 - **El DV9** repite el rótulo del DV7, pero sus batallas y su radio son los de un tracto con semirremolque largo, el «Semi-trailer with long trailer» de los vehículos comunes de la Comunidad de África Oriental (proyecto de norma DEAS 1206:2024, Table 3, p. 12), cuya armonización el manual dice adoptar (p. 26). Se modela como semirremolque.
 - **Los 0,10 m que les faltan al DV8 y al DV9** para su largo impreso van en la cola.
-- **Lo que el manual no acota:** el frente de cada semirremolque, 0,91 m delante de su pivote, y la cola de los tractos, 1,35 m detrás de su eje equivalente, como en los de AASHTO. Los pivotes van sobre el eje equivalente. Los tándems se dibujan a 1,22 m, y el par del DV5, a los 1,2 m de la Figure 3.7.
+- **El pivote del DV5** va 0,63 m delante del eje trasero del tracto, y el frente del semirremolque, 0,87 m delante del pivote, como en el DV4 de Mozambique (abajo). Es el mismo vehículo: los dos manuales, y el de Etiopía (ERA, *Geometric Design Manual*, 2013, Figure 5-3, p. 5-7), traen la misma figura, con las mismas cotas a lo largo. La de Kenia está redibujada sin escala: con los 15,0 m de largo como escala, el eje trasero del tracto queda a 5,63 m del frente, y no a 6,00; el giro sale 1,19 veces más alto que ancho, y el arco que traza el frente del semirremolque al girar es un semicírculo del ancho de la carrocería, que no deja leer su centro, el pivote. La Figure 5.11 (p. 110), la de una curva cerrada, dibuja el mismo vehículo, también con el pivote delante del eje, pero tampoco guarda las cotas: pone ese eje a 6,3 m. La figura de Mozambique es la más nítida, y sus ejes guardan las cotas a 8 cm o menos: ahí se lee. Con el pivote sobre el eje del tracto, el conjunto barrería menos: se toma lo que más barre (lado seguro).
+- **Lo demás que el manual no acota:** el frente de los otros semirremolques, 0,91 m delante de su pivote, y la cola de los tractos, 1,35 m detrás de su eje equivalente, como en los de AASHTO. Los otros pivotes van sobre el eje equivalente. Los tándems se dibujan a 1,22 m, y el par del DV5, a los 1,2 m de la Figure 3.7.
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
 - **Alturas:** las de la tabla, de 3,4 a 4,6 m. El 4×4 es la excepción: la tabla imprime 1,3 m, el alto del automóvil P de AASHTO, y toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, que trae de serie (ver [alturas-vehiculos.md](alturas-vehiculos.md)). El eje delantero del remolque del DV7 toma los 1,25 m de los demás de la biblioteca.
 - **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de la norma.
 - **Esquinas:** vivas (chaflán 0).
+- **Dibujos:** el 4×4 toma la forma de la serie 70 de Toyota, como el de Mozambique, con los neumáticos del Land Cruiser 78 (225/95R16). El bus lleva la del autocar BUS-12 de AASHTO, y el articulado, la del de REDEVU, los dos con las puertas a la izquierda, porque en Kenia se circula por ese lado. Los camiones y los conjuntos llevan la forma común de los camiones de diseño de la biblioteca.
 
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/rdm13.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Y los otros dos radios que la Figure 3.6 imprime para el bus: la esquina delantera pasa a 14,15 m, frente a los 14,1 m impresos, y el costado interior, a 7,70 m, **0,30 m por fuera de los 7,4 m**. Los tres radios de la figura no salen de un mismo ángulo, y rige el menor, el del radio de giro. La prueba deja esa diferencia a la vista (`BUS_INNER_UNREACHED`).
+- `crates/steerline_engine/tests/rdm13.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral y los enganches, y que el DV5 tiene la planta y el ángulo del DV4 de Mozambique. Y los otros dos radios que la Figure 3.6 imprime para el bus: la esquina delantera pasa a 14,15 m, frente a los 14,1 m impresos, y el costado interior, a 7,70 m, **0,30 m por fuera de los 7,4 m**. Los tres radios de la figura no salen de un mismo ángulo, y rige el menor, el del radio de giro. La prueba deja esa diferencia a la vista (`BUS_INNER_UNREACHED`).
+- La misma prueba hace el giro de 180° del DV5, con la rueda delantera exterior en el radio desde el inicio:
+
+| Giro de 180° del DV5 | Esquina, figura | Esquina, modelo | Interior, modelo | Barrido, modelo |
+|---|---|---|---|---|
+| En los 12,5 m de su figura | 13,0 | 13,01 | 5,23 | 7,78 |
+| A giro máximo, en 13,7 m | 13,0 | 14,17 | 6,92 | 7,24 |
+
+En metros; el barrido sale de las cifras sin redondear. «Esquina» es el radio de la esquina delantera de la carrocería, e «Interior», lo más cerca del centro que pasa la rueda trasera interior. La Figure 3.7 imprime los 12,5 m de la rueda delantera exterior (R₂) y los 0,5 m que sale la carrocería (B), que suman los 13,0 m de la esquina. De la rueda interior no imprime el radio, y su dibujo, sin escala, no sirve para leerlo.
+
+- **En la línea de su figura,** la esquina pasa a 1 cm de la impresa.
+- **A giro máximo gira más abierto que su figura,** porque rige el radio de la tabla: la esquina pasa 1,17 m por fuera de la impresa, y el conjunto barre 0,54 m menos que en la línea de la figura (`SEMITRAILER_OUTSIDE_ITS_FIGURE` y `SEMITRAILER_NARROWER`). La traza interior de la misma figura, leída en el manual de Mozambique, se compara en `crates/steerline_engine/tests/ane.rs`: a giro máximo, el conjunto barre 0,28 m menos que ella en el giro de 180°, y 0,40 m menos en el de 150°.
+- **Con el pivote sobre el eje del tracto** barrería 7,26 m en la línea de la figura y 6,77 m a giro máximo, 0,53 y 0,47 m menos (`NARROWER_OVER_THE_AXLE`).
 
 ## Vehículos de referencia de los Países Bajos (CROW), provisionales
 
@@ -2251,7 +2267,7 @@ El manual no lleva código, y se nombra por las siglas de su editor. Se agregan 
 
 Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote al centro de sus dos ejes. «Enganches» da dónde va el pivote desde el eje trasero del tracto: por delante (−). El voladizo trasero es el de la última unidad.
 
-Las cotas y el radio del 4×4 (DV1) y del camión (DV2) son los mismos que en Kenia (RDM 1.3), cuyo manual dibuja también el giro del camión, del bus y del tracto con semirremolque.
+Las cotas y el radio del 4×4 (DV1) y del camión (DV2) son los mismos que en Kenia (RDM 1.3), cuyo manual dibuja también el giro del camión, del bus y del tracto con semirremolque. Este último (DV4) es el DV5 de Kenia, que toma de aquí el pivote.
 
 ### Lo que la biblioteca deriva o supone
 

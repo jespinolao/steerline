@@ -1,8 +1,9 @@
 //! Kenya's design vehicles against the *Road Design Manual* of its Ministry
 //! of Roads and Transport (RDM, volume 1, part 3, 2025): the dimensions of its
-//! Table 3.3 (p. 27) and of its Figures 3.5 to 3.7 (pp. 27 and 28), and the
-//! three radii that Figure 3.6 prints for the bus. The minimum turning radius
-//! of the table is checked in tests/published_radius.rs.
+//! Table 3.3 (p. 27) and of its Figures 3.5 to 3.7 (pp. 27 and 28), the three
+//! radii that Figure 3.6 prints for the bus, and the turn that Figure 3.7 prints
+//! for the tractor-semitrailer. The minimum turning radius of the table is checked
+//! in tests/published_radius.rs.
 
 mod common;
 
@@ -10,7 +11,8 @@ use common::design::{
     assert_couplings, assert_keeps_its_table, assert_side_view_axles, assert_wheels_at_the_sides,
     Design,
 };
-use common::{steady_radii, vehicle};
+use common::{steady_radii, table_turn_of, vehicle};
+use steerline_engine::Vehicle;
 
 /// Each vehicle as the manual gives it: `row`, its row in Table 3.3; the
 /// overall length; the width of each unit; the heights, one for the whole
@@ -59,14 +61,16 @@ const DESIGNS: [Design; 9] = [
         axles: &[1.5, 8.0],
         hitches: &[],
     },
+    // The manual does not dimension its king pin: it is that of the same vehicle
+    // in Mozambique's, 0,63 m ahead of the rear axle of the tractor.
     Design {
-        id: "ke-rdm-semirremolque-15",
+        id: SEMITRAILER,
         row: "Truck + semi-trailer",
         length: 15.00,
         widths: &[2.6, 2.6],
         heights: &[4.3, 4.3],
         axles: &[1.2, 6.0, 13.2, 14.4],
-        hitches: &[6.0],
+        hitches: &[5.37],
     },
     Design {
         id: "ke-rdm-semirremolque-18",
@@ -134,6 +138,122 @@ fn the_couplings_are_where_the_table_puts_them() {
 fn every_wheel_stands_at_the_side_of_its_unit() {
     for d in &DESIGNS {
         assert_wheels_at_the_sides(d, 0.0);
+    }
+}
+
+/// The length of each body, in metres, in the order of `DESIGNS`. The manual only
+/// gives that of the whole combination, and each file says where its units begin and
+/// end: the semi-trailer of the DV5, 4,50 m behind the front of the tractor, where
+/// the manual of Mozambique draws it.
+const BODIES: [&[f64]; 9] = [
+    &[5.8],
+    &[12.3],
+    &[10.6, 6.48],
+    &[11.0],
+    &[7.35, 10.5],
+    &[8.05, 12.71],
+    &[9.5, 5.07, 10.11],
+    &[6.65, 8.78, 11.09],
+    &[8.65, 15.61],
+];
+
+/// Each body keeps its length.
+#[test]
+fn each_body_keeps_its_length() {
+    for (d, lengths) in DESIGNS.iter().zip(BODIES) {
+        let units = vehicle(d.id).units;
+        let bodies: Vec<f64> = units.iter().map(|u| u.length).collect();
+        assert_eq!(bodies, lengths, "{}", d.id);
+    }
+}
+
+/// The tractor-semitrailer (DV5), and the same vehicle in the manual of Mozambique,
+/// which prints the same lengths and the same figure. Kenya's Figure 3.7 redraws it
+/// out of scale, and the king pin can only be read on Mozambique's Figura 4-3.
+const SEMITRAILER: &str = "ke-rdm-semirremolque-15";
+const THE_SAME_IN_MOZAMBIQUE: &str = "mz-ane-semirremolque";
+
+/// The two have the same plan and the same steering angle, so what tests/ane.rs
+/// finds of the other one at the six exits of that figure holds for this one too.
+#[test]
+fn the_semitrailer_has_the_king_pin_of_mozambiques() {
+    let [kenya, mozambique] = [SEMITRAILER, THE_SAME_IN_MOZAMBIQUE].map(|id| {
+        let mut v = vehicle(id);
+        // Each height names its own manual.
+        v.units.iter_mut().for_each(|u| u.height = None);
+        (v.units, v.max_steer)
+    });
+    assert_eq!(kenya, mozambique);
+}
+
+/// The radii that Figure 3.7 prints for the tractor-semitrailer, in metres: that of
+/// the path of its outer front wheel, «R₂ = 12.5», and that of the path of its front
+/// corner, «B = 0.5» farther out. It prints none for the inner rear wheel.
+const FIGURE_WHEEL: f64 = 12.5;
+const FIGURE_CORNER: f64 = 13.0;
+
+/// The width that it sweeps in the 180° turn of the figure, from its front corner to
+/// its inner rear wheel, in metres: on the line of the figure, and at full lock, on
+/// the 13,7 m of Table 3.3.
+const SWEPT: [(f64, f64); 2] = [(FIGURE_WHEEL, 7.78), (13.7, 7.24)];
+
+/// The table asks for the smaller angle, which governs. So at full lock the front
+/// corner passes outside the one printed on the figure, and the vehicle sweeps less
+/// than on its line, in metres. The gaps stay in sight here.
+const SEMITRAILER_OUTSIDE_ITS_FIGURE: f64 = 1.17;
+const SEMITRAILER_NARROWER: f64 = 0.54;
+
+/// The radius of the path of the front corner of `v` in those two turns, and the
+/// width that it sweeps, in metres.
+fn corner_and_width(v: &Vehicle) -> [(f64, f64); 2] {
+    SWEPT.map(|(wheel, _)| {
+        let t = table_turn_of(v, wheel);
+        (t.outer, t.outer - t.inner_wheel)
+    })
+}
+
+/// On the line of its figure, the front corner of the tractor-semitrailer passes on
+/// the printed path, to 2 cm; at full lock it turns wider than the figure.
+#[test]
+fn the_semitrailer_turns_on_the_radii_of_its_figure_or_wider() {
+    let turns = corner_and_width(&vehicle(SEMITRAILER));
+    for ((corner, width), (wheel, swept)) in turns.into_iter().zip(SWEPT) {
+        println!("on {wheel} m: corner {corner:.3} m, sweeps {width:.3} m");
+        assert!((width - swept).abs() < 0.01, "on {wheel} m: {width:.3} m");
+    }
+    let [(on_the_figure, wide), (at_full_lock, narrow)] = turns;
+    let gap = on_the_figure - FIGURE_CORNER;
+    assert!(gap.abs() < 0.02, "{gap:.3} m");
+    let outside = at_full_lock - FIGURE_CORNER;
+    let gap = outside - SEMITRAILER_OUTSIDE_ITS_FIGURE;
+    assert!(gap.abs() < 0.01, "{outside:.3} m");
+    let narrower = wide - narrow;
+    let gap = narrower - SEMITRAILER_NARROWER;
+    assert!(gap.abs() < 0.01, "{narrower:.3} m");
+}
+
+/// How much less it would sweep in those two turns with its king pin over the rear
+/// axle of the tractor, where the library puts those of the manual's other
+/// semi-trailers, in metres.
+const NARROWER_OVER_THE_AXLE: [f64; 2] = [0.53, 0.47];
+
+/// Between two possible king pins the library takes the one that sweeps more.
+#[test]
+fn over_the_axle_of_the_tractor_the_semitrailer_would_sweep_less() {
+    let mut v = vehicle(SEMITRAILER);
+    let here = corner_and_width(&v);
+    let ahead = -v.units[0].hitch_from_rear_axle.unwrap();
+    v.units[0].hitch_from_rear_axle = Some(0.0);
+    let trailer = &mut v.units[1];
+    trailer.front_overhang += ahead;
+    trailer.towed_from_hitch = trailer.towed_from_hitch.map(|towed| towed - ahead);
+    let there = corner_and_width(&v);
+    for (((_, here), (_, there)), narrower) in
+        here.into_iter().zip(there).zip(NARROWER_OVER_THE_AXLE)
+    {
+        println!("sweeps {here:.3} m, and {there:.3} m over the axle");
+        let gap = here - there - narrower;
+        assert!(gap.abs() < 0.01, "{:.3} m", here - there);
     }
 }
 
