@@ -1,0 +1,55 @@
+# Camión DV3 9,10 m (LVRM): el «Single unit truck», camión de dos ejes,
+# vehículo de diseño de Malaui, Low Volume Roads Manual, volumen 2 (2020),
+# Table 3-1, DV3.
+id = "mw-lvrm-camion"
+name = "Camión DV3 9,10 m (LVRM)"
+class = "Single unit truck"
+# atan(6.10 / (sqrt(12.80² - 6.10²) - 1.30)) = 31.503°
+max_steer = 0.549836
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.600
+height = { metres = 4.3, basis = "design", document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)", locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3): «Height (m)», 4,3", derived = "El manual usa además 2,6 m para la distancia de visibilidad (p. B 3-7), que no es el alto del vehículo" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3): largo 9,1, ancho 2,6, voladizos 1,2 y 1,8 y batalla 6,1 m; Table 3-1 «Dimensions of design vehicles (m)», p. B 3-6, «Single unit truck (SU)»: las mismas batalla y voladizos, con 2,5 m de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,20 + 6,10 + 1,80 = 9,10 m. De los dos anchos que imprime el manual, 2,6 y 2,5 m, se toma el mayor (lado seguro)"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales. La Figure 3-2 (p. A 3-4) dibuja también las ruedas del camión a ras del costado"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3): «Minimum turning radius (m)», 12,8; Table 3-2 «Minimum turning circle radii at crawl speed (m)», p. A 3-3, «Single unit truck (SU)»: «Minimum Turning Radius Outer Wheel Path», 12,8 m, y «Minimum Turning Radius Inner Wheel Path», 8,64 m; Figure 3-2, p. A 3-4: «Min. turning radius = 12.80 m», «13.26 m max.», «8.64 m min.» y «Assumed steering angle is 31.7°»; Glossary of Terms, p. vi, «Minimum Turning Radius»: el de la trayectoria de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio mínimo de giro es, según el glosario del manual, el de la cara exterior del neumático delantero exterior. Se pone ahí, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,60 m y R = 12,80 m: atan(6,10 / (√(12,80² − 6,10²) − 1,30)) = 31,503°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Leído así, el costado interior pasa a 8,65 m, a 1 cm de los 8,64 m que el manual da a la rueda interior. La esquina delantera exterior pasa a 13,41 m, 0,15 m por fuera de los 13,26 m de la figura (prueba crates/steerline_engine/tests/lvrm.rs). La figura es la de un camión más angosto, de 2,44 m, el SU de AASHTO; su ángulo, 31,7°, es mayor que este"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3); Figure 3-2, p. A 3-4: dibuja la planta del camión como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -227,6 +227,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **HDM 2023 (California)**: basada en la Figure 202.2 del *Highway Design Manual* de Caltrans (capítulo 200, septiembre de 2023), con sus velocidades, en millas por hora, llevadas a km/h; de 32 a 129 km/h. Es la tabla de AASHTO en millas por hora: desde 32 km/h, **AASHTO (EE. UU.)**, la misma en km/h, no se aparta de ella más de 0,007.
 - **RGDM 2011 (Tanzania)**: basada en la Table 6-4 del *Road Geometric Design Manual* del Ministry of Works (edición de 2011); de 30 a 120 km/h. El manual calcula con ella los radios mínimos de las carreteras con capa bituminosa y no da valores para el ripio.
 - **RDA 2019 (Zambia)**: basada en la Table A1-2 del *Low Volume Roads Manual* de la Road Development Agency (volumen 2, noviembre de 2019), fila de los caminos pavimentados; de 30 a 120 km/h. En una calle, el manual da menos a 30 y a 40 km/h, 0,19 y 0,18, y en los caminos no pavimentados, menos a toda velocidad: escriba ese valor en la casilla **Fricción lateral**.
+- **LVRM 2020 (Malaui)**: basada en la Table A1-2 del *Low Volume Roads Manual*, volumen 2 (2020), el manual de los caminos y las calles de poco tránsito, fila de los caminos pavimentados; de 30 a 120 km/h. En los no pavimentados, el manual da menos, y en las calles urbanas, también a 30 y 40 km/h, 0,19 y 0,18: escriba ese valor en la casilla **Fricción lateral**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011) a 24,7 km/h (la SCT).
 
@@ -948,6 +949,14 @@ Y cuatro vehículos de diseño de Nigeria, los del *Highway Manual* de su Federa
 | `ng-fmw-camion` | Camión, 9,10 m | Single Unit (SU) |
 | `ng-fmw-bus` | Bus, 12,30 m | Single Unit Bus (BUS) |
 | `ng-fmw-semirremolque` | Tracto con semirremolque WB-15, 17,00 m | Semi-Trailer (WB – 15) |
+
+Y tres vehículos de diseño de Malaui, los del *Low Volume Roads Manual* (LVRM, volumen 2, 2020) de su Ministry of Transport and Public Works y su Roads Authority, el manual de los caminos y las calles de poco tránsito: un automóvil, un camión y un bus. Las tablas dan sus medidas y el radio de la rueda delantera exterior, y ahí la pone cada vehículo; en el automóvil y en el bus, donde dos tablas dan radios distintos, se toma el mayor. El costado interior del bus pasa 0,27 m por fuera del radio que el manual da a su rueda interior, y 0,35 m en un giro de 180°. La fila del automóvil suma 0,20 m menos que su largo: esa diferencia va en el voladizo delantero. El automóvil mide 2,12 m de alto, los del Toyota Land Cruiser 78 que se vende allá, y no los 1,2 m que imprime la tabla. Las plantillas de giro del manual son las de otros dos vehículos, el P y el SU de AASHTO: para ellos están `aashto-p` y `aashto-su-9`. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `mw-lvrm-automovil` | Automóvil DV1, 5,00 m | Passenger car |
+| `mw-lvrm-camion` | Camión DV3, 9,10 m | Single unit truck |
+| `mw-lvrm-bus` | Bus DV4, 12,30 m | Single unit bus |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

@@ -298,6 +298,8 @@ fn profile(id: &str) -> &'static Profile {
         | "zm-rda-automovil"
         | "zm-rda-utilitario"
         | "ng-fmw-automovil"
+        // El de Malaui, con la forma de la serie 70.
+        | "mw-lvrm-automovil"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

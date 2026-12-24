@@ -1175,6 +1175,135 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Malaui: el Low Volume Roads Manual de 2020, volumen 2, Table A1-2, p. A 6-17,
+/// fila de los caminos pavimentados. Las dos tablas de radios mínimos del manual,
+/// la de las calles urbanas (Table 7-9, p. B 7-9) y la de los caminos rurales
+/// (Table A2-1, p. A 6-22), llevan su propia f. Steerline no las mezcla: aquí
+/// quedan a la vista las velocidades en que difieren. En los caminos sin
+/// pavimentar, la misma Table A1-2 da menos.
+#[test]
+fn lvrm_2020_is_its_table_a1_2() {
+    let rows = [
+        (30.0, 0.21),
+        (40.0, 0.19),
+        (50.0, 0.17),
+        (60.0, 0.16),
+        (70.0, 0.14),
+        (80.0, 0.13),
+        (90.0, 0.12),
+        (100.0, 0.10),
+        (110.0, 0.10),
+        (120.0, 0.095),
+    ];
+    assert_eq!(Standard::MwLvrm2020.table(), &rows);
+    let unpaved = [
+        0.165, 0.15, 0.135, 0.125, 0.12, 0.11, 0.10, 0.095, 0.09, 0.09,
+    ];
+    for ((v, paved), unpaved) in rows.into_iter().zip(unpaved) {
+        assert!(paved > unpaved, "{v}");
+    }
+    let differ = |own: &[(f64, f64)]| -> Vec<(f64, f64)> {
+        let general = |v| table_friction(Standard::MwLvrm2020, v).0;
+        let differs = |&(v, f): &(f64, f64)| !close(general(v), f);
+        own.iter().copied().filter(differs).collect()
+    };
+    let urban = [
+        (30.0, 0.19),
+        (40.0, 0.18),
+        (50.0, 0.17),
+        (60.0, 0.16),
+        (70.0, 0.15),
+        (80.0, 0.14),
+    ];
+    assert_eq!(
+        differ(&urban),
+        [(30.0, 0.19), (40.0, 0.18), (70.0, 0.15), (80.0, 0.14)]
+    );
+    // A 85 km/h, que la Table A1-2 no trae, la interpolación da 0,125.
+    let rural = [
+        (30.0, 0.21),
+        (40.0, 0.19),
+        (50.0, 0.17),
+        (60.0, 0.16),
+        (70.0, 0.15),
+        (80.0, 0.13),
+        (85.0, 0.13),
+        (90.0, 0.12),
+        (100.0, 0.11),
+    ];
+    assert_eq!(differ(&rural), [(70.0, 0.15), (85.0, 0.13), (100.0, 0.11)]);
+    // Bajo la tabla rige su primera fila, y sobre ella, la última. En una curva
+    // de 15 m sin peralte da 20,0 km/h, la velocidad que da el RDM 1.3.
+    assert_eq!(table_friction(Standard::MwLvrm2020, 20.0), (0.21, false));
+    assert_eq!(table_friction(Standard::MwLvrm2020, 130.0), (0.095, true));
+    let slow = |standard| curve_speed(15.0, 0.0, None, standard);
+    assert!((19.95..20.05).contains(&slow(Standard::MwLvrm2020)));
+    assert!((slow(Standard::MwLvrm2020) - slow(Standard::KeRdm2025)).abs() < 1e-6);
+}
+
+/// Malaui: los radios mínimos que imprimen esas dos tablas, con la f de la
+/// general. Los rurales salen hasta 8,3 m menores, a 60 km/h y con un 4 % de
+/// peralte: los 150 m impresos corresponden a una f de 0,15, y las tres tablas
+/// dan 0,16. Los urbanos, hasta 7,7 m menores, a 30 km/h y con un −2 %, donde la
+/// tabla urbana da menos f. Los que más crecen son de velocidades en que esas
+/// tablas dan más f: hasta 42,4 m a 100 km/h en la rural y 38,1 m a 80 en la
+/// urbana. Pero cinco de esos veinte radios salen también menores, hasta 5,7 m, a
+/// 70 km/h y con un 4 %, donde las dos imprimen 220 m.
+#[test]
+fn lvrm_2020_against_the_radii_of_its_two_tables() {
+    // (km/h, radios impresos en m con cada peralte).
+    let rural: [(f64, [f64; 4]); 9] = [
+        (30.0, [30.0, 27.0, 25.0, 25.0]),
+        (40.0, [55.0, 53.0, 50.0, 50.0]),
+        (50.0, [95.0, 85.0, 80.0, 75.0]),
+        (60.0, [150.0, 135.0, 120.0, 110.0]),
+        (70.0, [220.0, 190.0, 175.0, 155.0]),
+        (80.0, [300.0, 265.0, 240.0, 210.0]),
+        (85.0, [350.0, 305.0, 280.0, 245.0]),
+        (90.0, [400.0, 350.0, 320.0, 285.0]),
+        (100.0, [520.0, 455.0, 415.0, 370.0]),
+    ];
+    let urban: [(f64, [f64; 4]); 6] = [
+        (30.0, [45.0, 35.0, 30.0, 30.0]),
+        (40.0, [80.0, 65.0, 60.0, 55.0]),
+        (50.0, [135.0, 105.0, 95.0, 85.0]),
+        (60.0, [205.0, 160.0, 145.0, 130.0]),
+        (70.0, [300.0, 230.0, 220.0, 185.0]),
+        (80.0, [420.0, 315.0, 300.0, 265.0]),
+    ];
+    // Cuánto sale cada radio mayor que el impreso, con su velocidad.
+    let gaps = |printed: &[(f64, [f64; 4])], slopes: [f64; 4]| -> Vec<(f64, f64)> {
+        let mut all = Vec::new();
+        for (v, radii) in printed {
+            let f = table_friction(Standard::MwLvrm2020, *v).0;
+            for (r, e) in radii.iter().zip(slopes) {
+                all.push((*v, min_radius(*v, e, f) - r));
+            }
+        }
+        all
+    };
+    let rural = gaps(&rural, [0.04, 0.06, 0.08, 0.10]);
+    let urban = gaps(&urban, [-0.02, 0.02, 0.04, 0.06]);
+    for (gaps, shortest, longest) in [(&rural, -8.3, 42.4), (&urban, -7.7, 38.1)] {
+        let least = gaps.iter().map(|g| g.1).fold(0.0, f64::min);
+        let most = gaps.iter().map(|g| g.1).fold(0.0, f64::max);
+        assert!((least - shortest).abs() < 0.05, "{least}");
+        assert!((most - longest).abs() < 0.05, "{most}");
+    }
+    // Donde esas tablas dan más f que la general: a 70, 85 y 100 km/h la rural, y a
+    // 70 y 80 la urbana.
+    let more: Vec<f64> = rural
+        .iter()
+        .filter(|(v, _)| [70.0, 85.0, 100.0].contains(v))
+        .chain(urban.iter().filter(|(v, _)| [70.0, 80.0].contains(v)))
+        .map(|g| g.1)
+        .collect();
+    let shorter = more.iter().filter(|g| **g < 0.0).count();
+    assert_eq!((more.len(), shorter), (20, 5));
+    let least = more.iter().copied().fold(0.0, f64::min);
+    assert!((least + 5.7).abs() < 0.05, "{least}");
+}
+
 /// Zambia: el manual de caminos de poco tránsito de la RDA (2019), Table A1-2,
 /// p. A 6-18, la de los caminos pavimentados. En los no pavimentados, la misma
 /// tabla da menos. La fila de los radios mínimos rurales (Table A2-1, p. A 6-23)
@@ -2058,7 +2187,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::MzAne2019,
             Standard::UsCaHdm2023,
             Standard::TzRgdm2011,
-            Standard::ZmRda2019
+            Standard::ZmRda2019,
+            Standard::MwLvrm2020
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -2091,6 +2221,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::UsCaHdm2023.id(), "hdm-2023");
     assert_eq!(Standard::TzRgdm2011.id(), "rgdm-2011");
     assert_eq!(Standard::ZmRda2019.id(), "rda-2019");
+    assert_eq!(Standard::MwLvrm2020.id(), "lvrm-2020");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

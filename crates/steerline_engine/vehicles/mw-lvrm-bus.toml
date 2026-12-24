@@ -1,0 +1,54 @@
+# Bus DV4 12,30 m (LVRM): el «Single unit bus», bus de dos ejes, vehículo de
+# diseño de Malaui, Low Volume Roads Manual, volumen 2 (2020), Table 3-1, DV4.
+id = "mw-lvrm-bus"
+name = "Bus DV4 12,30 m (LVRM)"
+class = "Single unit bus"
+# atan(7.60 / (sqrt(13.10² - 7.60²) - 1.30)) = 39.045°
+max_steer = 0.681469
+silueta = "bus"
+
+[[units]]
+length = 12.300
+width = 2.600
+height = { metres = 4.3, basis = "design", document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)", locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit bus» (DV4): «Height (m)», 4,3", derived = "El manual usa además 2,6 m para la distancia de visibilidad (p. B 3-7), que no es el alto del vehículo" }
+front_overhang = 2.100
+rear_overhang = 2.600
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit bus» (DV4): largo 12,3, ancho 2,6, voladizos 2,1 y 2,6 y batalla 7,6 m; Table 3-1 «Dimensions of design vehicles (m)», p. B 3-6, «Single unit bus (BUS)»: las mismas batalla, voladizos y ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,10 + 7,60 + 2,60 = 12,30 m"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit bus» (DV4): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-2 «Minimum turning circle radii at crawl speed (m)», p. A 3-3, «Single unit bus (BUS)»: «Minimum Turning Radius Outer Wheel Path», 13,1 m, y «Minimum Turning Radius Inner Wheel Path», 7,8 m; su nota: por el voladizo delantero, 1,0 m más que la trayectoria de la rueda exterior; la misma tabla, p. B 3-6; Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit bus» (DV4): «Minimum turning radius (m)», 12,8; Glossary of Terms, p. vi, «Minimum Turning Radius»: el de la trayectoria de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios a este bus, 13,1 y 12,8 m. Se toma el mayor, que da el ángulo menor (lado seguro). El radio mínimo de giro es, según el glosario del manual, el de la cara exterior del neumático delantero exterior. Se pone ahí, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 13,10 m: atan(7,60 / (√(13,10² − 7,60²) − 1,30)) = 39,045°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con 12,8 m serían 40,181°. En un giro sostenido, el costado interior pasa a 8,07 m, 0,27 m por fuera de los 7,8 m que el manual da a la rueda interior: con las ruedas a ras del costado, los dos radios de la Table 3-2 no salen de un mismo ángulo, y rige el menor. Con los 12,8 m de la Table 3-1 pasaría a 7,70 m. La esquina delantera exterior pasa a 14,42 m, 0,32 m por fuera de los 14,1 m que resultan de la nota. Barre así 6,35 m, y esas cifras dan 14,1 − 7,8 = 6,3 m. En un giro de 180°, que termina antes de llegar a ese régimen, el costado interior pasa a 8,15 m, y barre 6,26 m (prueba crates/steerline_engine/tests/lvrm.rs)"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Single unit bus» (DV4); Figures 3-1 y 3-2, p. A 3-4: dibujan las plantas de los otros dos vehículos como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

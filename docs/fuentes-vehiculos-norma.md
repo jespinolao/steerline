@@ -2824,6 +2824,64 @@ El manual no trae plantillas de giro. Lo que imprime son anchos de calzada, con 
 - **El WB-12,** que nombran las Tables 29 y 30 y el apartado 4.1.5. El manual no da sus cotas ni su radio. La biblioteca tiene el de AASHTO (`aashto-wb-12`).
 - **Una tabla de fricción lateral.** La del manual es la de AASHTO, valor por valor (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
+## Vehículos de diseño de Malaui (LVRM)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Transport and Public Works y Roads Authority de Malaui, *Low Volume Roads Manual*, volumen 2, *Geometric Design and Road Safety*, julio de 2020. Es el manual de los caminos y las calles de poco tránsito: los distritales, los comunitarios y los privados, y las calles de menor jerarquía (prólogo, p. i). En la red principal no rige, y remite al código de carreteras troncales de la SATCC, la comisión de transportes de África austral (*Code of Practice for the Geometric Design of Trunk Roads*, 1998; p. A 3-5), que no se leyó. Cada parte numera sus páginas por separado: la A es la de los caminos rurales; la B, la de las calles urbanas, y la C, la de la seguridad vial.
+- Table 3-1 «LVR Design vehicle characteristics», p. A 3-3: el alto, el ancho, el largo, los voladizos, la distancia entre ejes y el radio mínimo de giro de sus tres vehículos, el DV1, el DV3 y el DV4;
+- Table 3-1 «Dimensions of design vehicles (m)», p. B 3-6: las mismas cotas, sin el alto ni el largo, y con 2,5 m de ancho en el camión;
+- Table 3-2 «Minimum turning circle radii at crawl speed (m)», pp. A 3-3 y B 3-6: el radio de la rueda exterior y el de la interior, y una nota con lo que hay que dejar por el voladizo delantero;
+- glosario, p. vi: dónde se mide el radio mínimo de giro.
+
+El manual no lleva código, y se nombra por las siglas de su título. Se agregan los tres, con «(LVRM)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `mw-lvrm-automovil` | Passenger car | 1,80 | 5,00 | 2,12 | 0,90 | 3,10 | — | 1,00 | 6,8 | 31,034° |
+| `mw-lvrm-camion` | Single unit truck | 2,60 | 9,10 | 4,30 | 1,20 | 6,10 | — | 1,80 | 12,8 | 31,503° |
+| `mw-lvrm-bus` | Single unit bus | 2,60 | 12,30 | 4,30 | 2,10 | 7,60 | — | 2,60 | 13,1 | 39,045° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, y el radio es el de la cara exterior de la rueda delantera exterior.
+
+El automóvil y el bus tienen la planta y el ángulo de los de Zambia (`zm-rda-automovil` y `zm-rda-bus`): los dos manuales comparten la mayor parte de su texto. El bus tiene también el mismo alto. El automóvil de Zambia mide 1,95 m, porque allá los 4×4 tienen una fila propia. El camión tiene la planta y el ángulo del CO del DNIT brasileño (`br-dnit-co`).
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la cara exterior de la rueda delantera exterior,** puesta en el costado de la carrocería. El glosario define el radio mínimo de giro como el de «the outside of the outer front tyre». Con los 12,8 m del camión en ese punto, su costado interior pasa a 1 cm del radio que el manual da a la rueda interior.
+- **Las dos tablas dan radios distintos** a dos vehículos: 6,8 y 6,2 m al automóvil, y 12,8 y 13,1 m al bus. Rige el mayor, que da el ángulo menor (lado seguro). Con el otro, los ángulos serían de 34,746° y 40,181°.
+- **La fila del automóvil no cierra:** suma 4,8 m, y su largo impreso es de 5,0. Los 0,20 m que faltan van en el voladizo delantero, donde abren más el barrido que en la cola. La distancia entre ejes queda en los 3,1 m que dan las dos tablas.
+- **El ancho del camión:** la parte A da 2,6 m, y la B, 2,5. Se toma el mayor (lado seguro), aunque pasa de los 2,5 m que la agencia sudafricana C-BRTA da como máximo legal de los vehículos de carga en Malaui (*Malawi Country Profile*, 2016, Table 15, p. 54).
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla, 4,3 m, en el camión y en el bus. El automóvil toma 2,12 m, los del Toyota Land Cruiser 78 que vende allá Toyota Malawi, y no los 1,2 m que imprime la tabla (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Tiempo de tope a tope:** el manual no lo da. Son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantillas del manual.
+- **Dibujos:** el automóvil lleva la forma de la serie 70 de Toyota, con cuatro puertas y el techo alto. El camión, la del Hino Serie 500 con furgón de la biblioteca, una serie que vende allá el mismo importador. El bus es un autocar de piso alto, en blanco de flota, con la puerta a la izquierda, porque en Malaui se circula por ese lado.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/lvrm.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los voladizos, la distancia entre ejes, los anchos, las alturas, los ejes de la vista lateral y las ruedas. Y compara cada vehículo, a giro máximo, con su fila de la Table 3-2, en un giro sostenido y en uno de 180°:
+
+| A giro máximo | Rueda exterior, impreso | Modelo | Rueda interior, impreso | Costado interior, giro sostenido | Costado interior, 180° | Esquina, impreso | Modelo |
+|---|---|---|---|---|---|---|---|
+| Automóvil | 6,2 | 6,80 | 4,4 | 4,25 | 4,26 | 6,7 | 7,25 |
+| Camión | 12,8 | 12,80 | 8,64 | 8,65 | 8,67 | 13,3 | 13,41 |
+| Bus | 13,1 | 13,10 | 7,8 | 8,07 | 8,15 | 14,1 | 14,42 |
+
+En metros. La esquina es la delantera exterior de la carrocería. Su radio impreso es la suma del de la rueda exterior y de lo que la nota de la tabla pide dejar por el voladizo delantero: 0,5 m en el automóvil y en el camión, y 1,0 m en el bus.
+
+- **El costado interior del bus pasa 0,27 m por fuera de los 7,8 m impresos** en un giro sostenido, y 0,35 m en uno de 180°, que termina antes de llegar a él (`BUS_INNER_UNREACHED` y `BUS_INNER_UNREACHED_IN_180`). En uno de 90°, para el que el manual no da radio, no baja de 8,56 m (`BUS_INNER_IN_90`). Con las ruedas a ras del costado, los dos radios de su fila no salen de un mismo ángulo, y rige el menor. Entre las cifras impresas quedan 14,1 − 7,8 = 6,3 m: el bus barre 6,35 m en el giro sostenido, y 6,26, 4 cm menos, en el de 180° (`BUS_SWEPT`). Con los 12,8 m de la otra tabla, el costado pasaría a 7,70 m, y la esquina, a 14,15.
+- **La esquina pasa por fuera del espacio que da la nota** en los tres (`BEYOND_THE_CLEAR_SPACE`): 0,55 m en el automóvil, que gira 0,60 m más afuera que la rueda de esa tabla, y 0,11 y 0,32 m en el camión y en el bus, cuyos voladizos piden más que los 0,5 y los 1,0 m.
+- **El sobreancho de las curvas.** En un camino de un carril, la Table 6-9 (p. A 6-11) da 1,5, 1,0, 0,75 y 0,5 m en curvas de 20, 30, 40 y 60 m de radio. Es lo que el eje trasero del bus se corre hacia dentro con el centro del delantero en ese radio, a unos 2 cm o menos. El manual no dice cómo lo calculó.
+- **Las curvas cerradas.** El manual pide al menos 13 m de radio en el eje del camino para que pasen sus vehículos de diseño (6.4.5, p. A 6-13). Los tres pasan: a giro máximo, el centro de su eje delantero gira a 6,01, 11,67 y 12,06 m.
+- **La vía de giro para un bus** (8.4.3, p. B 8-14), de 25 m de radio interior y unos 6,0 m de ancho: el bus barre en ella 4,25 m.
+
+**Una cifra del manual no es la de su camión.** Para dar la vuelta en un sitio de recolección de basura pide un círculo de al menos 18,5 m de diámetro entre bordillos (p. C 5-4). El camión de diseño, con el que representa a los de la basura (p. B 3-6), necesita 25,6 m con los 12,8 m de radio de sus tablas.
+
+### Lo que no se agregó
+
+- **Los dos vehículos de las plantillas de giro** (Figures 3-1 y 3-2, p. A 3-4). El manual los presenta como su automóvil y su camión, pero no son los de sus tablas: son el P y el SU de AASHTO, de 2,13 y 2,44 m de ancho. La biblioteca ya los tiene, como `aashto-p` y `aashto-su-9`, y dan los radios de las plantillas a 2 cm o menos.
+- **Vehículos mayores.** El manual no da ninguno. Si pasan del 10 % del tránsito, remite a otros manuales (pp. A 3-3 y B 3-6).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

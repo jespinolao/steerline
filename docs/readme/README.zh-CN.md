@@ -86,6 +86,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 尼日利亚 | FMW | 4 | AASHTO |
 | 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |
 | 坦桑尼亚 | RGDM | 5 | RGDM 2011 |
+| 马拉维 | LVRM | 3 | LVRM 2020 |
 | 赞比亚 | RDA | 5 | RDA 2019 |
 | 莫桑比克 | ANE | 4 | ANE 2019 |
 | 南非 | Red Book 2000 | 5 | Red Book 2000 |

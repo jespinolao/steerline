@@ -1,0 +1,198 @@
+# Automóvil DV1 5,00 m (LVRM): ficha de forma del modelo 3D. Vehículo de
+# diseño de Malaui (LVRM, 2020), de 2,12 m de alto, los del Toyota Land
+# Cruiser 78: un 4×4 con la forma de la serie 70 de Toyota, con las cuatro
+# puertas del Land Cruiser 76 y el techo alto del 78, a las medidas de su
+# archivo. El frente es cuadrado, con los faros en las esquinas de una
+# máscara negra; el capó, plano, y los parachoques, negros. x en fracciones
+# del largo desde el frente, z en fracciones de la altura total, t en
+# fracciones del semiancho del contorno en planta y u en fracciones del
+# semiancho del vehículo.
+vehicles = ["mw-lvrm-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [226, 218, 200]
+paint_note = "color de catálogo: arena claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [206, 210, 214]
+headlamp = [232, 238, 242]
+taillamp = [214, 112, 106]
+
+[profile]
+upper = [[0.0, 0.311321], [0.0008, 0.330189], [0.004, 0.340566], [0.011, 0.346698], [0.014, 0.372642], [0.016, 0.448113], [0.0188, 0.514151], [0.0224, 0.544811], [0.0294, 0.563679], [0.05, 0.576415], [0.1, 0.588208], [0.19, 0.60283], [0.264, 0.614623], [0.288, 0.621698], [0.304, 0.660377], [0.328, 0.738208], [0.352, 0.818396], [0.372, 0.884434], [0.386, 0.923113], [0.4, 0.949528], [0.418, 0.967925], [0.452, 0.983491], [0.52, 0.99434], [0.62, 1.0], [0.88, 1.0], [0.92, 0.997642], [0.94, 0.990566], [0.952, 0.976415], [0.96, 0.948113], [0.964, 0.910377], [0.966, 0.882075], [0.969, 0.787736], [0.9719, 0.646226], [0.973, 0.589623], [0.975, 0.471698], [0.977, 0.377358], [0.98, 0.346698], [0.99, 0.339623], [0.998, 0.330189], [1.0, 0.311321]]
+lower = [[0.0, 0.221698], [0.006, 0.209906], [0.024, 0.200472], [0.07, 0.195755], [0.16, 0.195755], [0.3, 0.20283], [0.68, 0.20283], [0.82, 0.195755], [0.92, 0.198113], [0.97, 0.207547], [1.0, 0.226415]]
+shoulder = [[0.0, 0.292453], [0.012, 0.330189], [0.02, 0.448113], [0.06, 0.481132], [0.18, 0.490566], [0.4, 0.495283], [0.92, 0.495283], [0.964, 0.485849], [0.976, 0.358491], [1.0, 0.292453]]
+belt = [[0.0, 0.306604], [0.0008, 0.325472], [0.004, 0.335849], [0.011, 0.341981], [0.014, 0.365566], [0.016, 0.438679], [0.0188, 0.5], [0.0224, 0.528302], [0.0294, 0.54717], [0.05, 0.559906], [0.1, 0.571698], [0.19, 0.586321], [0.264, 0.596698], [0.288, 0.599057], [0.324, 0.595283], [0.424, 0.59434], [0.94, 0.59434], [0.964, 0.591981], [0.9723, 0.589623], [0.973, 0.575472], [0.975, 0.462264], [0.977, 0.372642], [0.98, 0.341981], [0.99, 0.334906], [0.998, 0.325472], [1.0, 0.306604]]
+rail = [[0.3, 0.606132], [0.316, 0.648585], [0.332, 0.698113], [0.348, 0.75], [0.364, 0.801887], [0.378, 0.84434], [0.39, 0.877358], [0.402, 0.9], [0.418, 0.915094], [0.444, 0.925472], [0.504, 0.931604], [0.88, 0.931604], [0.912, 0.93066], [0.932, 0.926887], [0.946, 0.918868], [0.956, 0.904717], [0.96, 0.892453], [0.964, 0.867925], [0.966, 0.846698], [0.969, 0.759434], [0.9719, 0.629717], [0.9725, 0.599057]]
+
+[plan]
+belt = [[0.0, 0.955], [0.012, 0.95], [0.06, 0.955], [0.19, 0.95], [0.304, 0.965], [0.46, 0.975], [0.72, 0.97], [0.88, 0.97], [0.97, 0.96], [1.0, 0.96]]
+rail = [[0.3, 0.965], [0.344, 0.952], [0.384, 0.938], [0.444, 0.927], [0.58, 0.922], [0.88, 0.917], [0.94, 0.92], [0.9725, 0.94]]
+
+[section]
+rocker = 0.94
+tuck = 0.04
+lower_inset = 0.015
+shoulder_crease = false
+crown = 3.2
+arch = 1.22
+arch_lip = 0.045
+
+[wheels]
+rim = "acero"
+spokes = 8
+
+# Espejos negros, al pie del pilar A.
+[mirror]
+x = 0.324
+z = 0.617925
+length = 0.03
+height = 0.127358
+color = "trim"
+
+# Vidrios laterales, de una sola pieza hundida, con su burlete oscuro, y
+# sobre ellos los pilares B y C, del color de la carrocería, hasta el borde
+# del techo. Los cuatro vértices de más de su borde alto ponen una estación
+# medio milímetro antes de cada borde de los pilares: sin esas estaciones
+# quedaba una rendija junto al vidrio.
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+sharp = true
+band = "side"
+rail_clear = 0.055
+frame = 0.02
+side = [[0.284, 0.622642], [0.92, 0.622642], [0.92, 0.900943], [0.7379, 0.900943], [0.7079, 0.900943], [0.5319, 0.900943], [0.5039, 0.900943], [0.284, 0.900943]]
+
+[[regions]]
+name = "pilar B"
+color = "paint"
+sharp = true
+band = "side"
+side = [[0.504, 0.566038], [0.532, 0.566038], [0.532, 0.971698], [0.504, 0.971698]]
+
+[[regions]]
+name = "pilar C"
+color = "paint"
+sharp = true
+band = "side"
+side = [[0.708, 0.566038], [0.738, 0.566038], [0.738, 0.971698], [0.708, 0.971698]]
+
+[[regions]]
+name = "base del espejo"
+color = "trim"
+sharp = true
+side = [[0.32, 0.575472], [0.356, 0.575472], [0.352, 0.641509], [0.326, 0.641509]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+x = [0.294, 0.394]
+band = "top"
+rail_clear = 0.04
+round = 0.05
+frame = 0.02
+
+# Cola: dos hojas casi verticales, cada una con su vidrio, y los pilotos en
+# las esquinas.
+[[regions]]
+name = "puertas traseras"
+x = [0.959, 0.979]
+sharp = true
+rear = [[-0.6, 0.367925], [0.9, 0.367925], [0.9, 0.915094], [-0.6, 0.915094]]
+
+[[regions]]
+name = "vidrios de las puertas traseras"
+color = "glass"
+x = [0.966, 0.9719]
+band = "top"
+rail_clear = 0.12
+
+[[regions]]
+name = "poste entre los vidrios"
+color = "paint"
+x = [0.96, 0.9725]
+sharp = true
+rear = [[-0.1, 0.566038], [0.035, 0.566038], [0.035, 0.95283], [-0.1, 0.95283]]
+
+[[regions]]
+name = "cierre de las puertas traseras"
+x = [0.9719, 0.979]
+sharp = true
+rear = [[-0.1, 0.367925], [0.035, 0.367925], [0.035, 0.660377], [-0.1, 0.660377]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+rear = [[0.9, 0.386792], [1.1, 0.386792], [1.1, 0.537736], [0.9, 0.537736]]
+side = [[0.952, 0.386792], [2.8, 0.386792], [2.8, 0.537736], [0.952, 0.537736]]
+
+# Frente: la máscara negra de lado a lado y los faros en las esquinas.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+x = [0.01, 0.027]
+sharp = true
+front = [[-0.1, 0.372642], [1.1, 0.372642], [1.1, 0.528302], [-0.1, 0.528302]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.01, 0.027]
+sharp = true
+front = [[0.64, 0.396226], [1.1, 0.396226], [1.1, 0.504717], [0.64, 0.504717]]
+
+# Parachoques negros, de acero, y estribos.
+[[regions]]
+name = "parachoques delantero"
+color = "trim"
+sharp = true
+side = [[-1.8, -4.245283], [0.068, -4.245283], [0.068, 0.346698], [-1.8, 0.346698]]
+
+[[regions]]
+name = "parachoques trasero"
+color = "trim"
+sharp = true
+side = [[0.928, -4.245283], [2.8, -4.245283], [2.8, 0.346698], [0.928, 0.346698]]
+
+[[regions]]
+name = "estribos"
+color = "trim"
+x = [0.292, 0.688]
+band = "rocker"
+arch_clear = true
+
+# Costuras: el capó y las puertas; la de atrás baja hasta el labio del paso
+# de la rueda trasera. Las manillas van en la línea de la sección que corre
+# entre el hombro y la cintura, a 1,165 m: fuera de ella no se verían.
+[[regions]]
+name = "capó"
+band = "top"
+side = [[-0.12, 0.0], [-0.12, 1.179245], [0.272, 1.179245], [0.272, 0.490566], [0.444, 0.0]]
+
+[[regions]]
+name = "puerta delantera"
+sharp = true
+band = "lower"
+arch_clear = true
+side = [[0.304, -0.09434], [0.518, -0.09434], [0.518, 0.858491], [0.304, 0.858491]]
+
+[[regions]]
+name = "costado trasero"
+sharp = true
+band = "lower"
+arch_clear = true
+side = [[0.722, -0.09434], [1.12, -0.09434], [1.12, 0.858491], [0.9239, 0.858491], [0.9199, 0.858491], [0.722, 0.858491]]
+
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.4996, 0.561321], [0.50164, 0.558019], [0.502, 0.549528], [0.50164, 0.541038], [0.4996, 0.537736], [0.4684, 0.537736], [0.46636, 0.541038], [0.466, 0.549528], [0.46636, 0.558019], [0.4684, 0.561321]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+side = [[0.7056, 0.561321], [0.70764, 0.558019], [0.708, 0.549528], [0.70764, 0.541038], [0.7056, 0.537736], [0.6744, 0.537736], [0.67236, 0.541038], [0.672, 0.549528], [0.67236, 0.558019], [0.6744, 0.561321]]

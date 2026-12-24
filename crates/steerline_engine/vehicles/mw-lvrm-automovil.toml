@@ -1,0 +1,56 @@
+# Automóvil DV1 5,00 m (LVRM): el «Passenger car», vehículo de diseño de
+# Malaui, Low Volume Roads Manual, volumen 2 (2020), Table 3-1, DV1. Su alto
+# es el del Toyota Land Cruiser 78 que se vende allá, y no los 1,2 m del
+# manual.
+id = "mw-lvrm-automovil"
+name = "Automóvil DV1 5,00 m (LVRM)"
+class = "Passenger car"
+# atan(3.10 / (sqrt(6.80² - 3.10²) - 0.90)) = 31.034°
+max_steer = 0.541651
+silueta = "auto"
+
+[[units]]
+length = 5.000
+width = 1.800
+height = { metres = 2.12, basis = "reference", document = "Toyota Malawi (CFAO Mobility Malawi) · Land Cruiser 78, ficha en línea del modelo en inglés (consultada el 24-12-2026)", locator = "«Model specifications», «HARD TOP», «Technical»: «Overall height: 2.120 mm (1HZ) / 2.115 mm (for 1GD)», con «Overall length. 5.130 mm» y «Overall width: 1.800 mm»", derived = "El manual imprime 1,2 m (Table 3-1, p. A 3-3) y usa 1,3 m para la distancia de visibilidad (p. B 3-7), altos de un sedán bajo. Es su único vehículo liviano, aunque en el tránsito cuenta también camionetas, 4×4 y minibuses (Table 4-2, p. A 4-6). Se toma, como en el automóvil P de AASHTO, el de un vehículo real: el Toyota Land Cruiser 78, de su mismo ancho y casi de su largo, el más alto de los 4×4 que vende allá Toyota Malawi entre las fichas que dan el alto: 2,120 m. El Land Cruiser 79 mide 1,960 m, y el 76, 1,955 m. No incluye una parrilla de techo, que esa ficha no trae; con ella, el mismo modelo llega a 2,330 m (Toyota, Land Cruiser 70 Series, Hard Top, Technical Characteristics, 2025). En las calles, el manual cuenta en la clase «Car» también los minibuses de menos de 16 asientos (Table 4-1, p. B 4-4), y uno de techo alto mide más, como el Toyota Hiace de 14 asientos que CFAO Mobility vende en Zambia: 2,285 m (HiAce, hoja de precios y especificaciones, octubre de 2026, p. 1). No se toma, porque la fila es la del automóvil de pasajeros: un minibús va en un vehículo propio, con el alto de su ficha. El máximo legal de Malaui para los vehículos de carga es de 4,6 m (Cross-Border Road Transport Agency, Sudáfrica, Malawi Country Profile, septiembre de 2016, Table 15, p. 54); el reglamento no se leyó" }
+front_overhang = 0.900
+rear_overhang = 1.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.000
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): largo 5,0, ancho 1,8, voladizos 0,7 y 1,0 y batalla 3,1 m; Table 3-1 «Dimensions of design vehicles (m)», p. B 3-6, «Passenger car (P)»: las mismas batalla, voladizos y ancho, sin el largo; Table 3-2 «Minimum turning circle radii at crawl speed (m)», p. A 3-3, nota: por el voladizo delantero, 0,5 m más que la trayectoria de la rueda exterior"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Las cotas de la fila no cierran: 0,70 + 3,10 + 1,00 = 4,80 m, 0,20 m menos que el largo impreso. Se toma el largo impreso, el mayor (lado seguro), y los 0,20 m que faltan van en el voladizo delantero: 0,70 + 0,20 = 0,90 m. La batalla queda en los 3,10 m que dan las dos tablas. Delante abren más el barrido que detrás: a giro máximo, la esquina delantera exterior pasa 0,11 m más afuera; puestos en la cola, la harían asomar a lo sumo 0,04 m más al entrar en la curva. Con 0,90 m, la esquina delantera pasa 0,45 m por fuera de la trayectoria de la rueda, dentro de los 0,5 m que el manual pide dejar por el voladizo delantero"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): la tabla da el ancho, 1,8 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): «Minimum turning radius (m)», 6,8; Table 3-2 «Minimum turning circle radii at crawl speed (m)», p. A 3-3, «Passenger car (P)»: «Minimum Turning Radius Outer Wheel Path», 6,2 m, y «Minimum Turning Radius Inner Wheel Path», 4,4 m; Figure 3-1, p. A 3-4: «Assumed steering angle is 31.6°»; Glossary of Terms, p. vi, «Minimum Turning Radius»: el de la trayectoria de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios a este automóvil, 6,8 y 6,2 m. Se toma el mayor, que da el ángulo menor (lado seguro). El radio mínimo de giro es, según el glosario del manual, el de la cara exterior del neumático delantero exterior. Se pone ahí, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,10 m, w = 1,80 m y R = 6,80 m: atan(3,10 / (√(6,80² − 3,10²) − 0,90)) = 31,034°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con 6,2 m serían 34,746°. El costado interior pasa a 4,25 m, 0,15 m por dentro de los 4,4 m que el manual da a la rueda interior, y la esquina delantera exterior, a 7,25 m (prueba crates/steerline_engine/tests/lvrm.rs). La figura del automóvil es la de otro más grande, de 2,13 m de ancho, el P de AASHTO, que gira a 7,31 m en la rueda; su ángulo, 31,6°, es mayor que este"
+
+[[sources]]
+document = "Ministry of Transport and Public Works (Malaui) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (julio de 2020)"
+locator = "Table 3-1 «LVR Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1); Figure 3-1, p. A 3-4: dibuja la planta de un automóvil como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

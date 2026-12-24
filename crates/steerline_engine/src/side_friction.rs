@@ -152,6 +152,10 @@ pub enum Standard {
     /// tabla general, la de los caminos rurales pavimentados.
     #[serde(rename = "rda-2019")]
     ZmRda2019,
+    /// Basada en el Low Volume Roads Manual de Malaui (LVRM, 2020): su tabla
+    /// general de fricción, fila de los caminos pavimentados.
+    #[serde(rename = "lvrm-2020")]
+    MwLvrm2020,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -836,9 +840,30 @@ const ZM_RDA2019: &[(f64, f64)] = &[
     (120.0, 0.095),
 ];
 
+/// La del *Low Volume Roads Manual* de Malaui, volumen 2 (Ministry of Transport
+/// and Public Works y Roads Authority, julio de 2020): Table A1-2 «Friction
+/// factors», p. A 6-17, fila «Side friction», «Paved», por velocidad de proyecto.
+/// Las dos tablas de radios mínimos del manual llevan su propia f, que no se
+/// mezcla con esta: la de las calles urbanas (Table 7-9, p. B 7-9), 0,19 y 0,18 a
+/// 30 y 40 km/h y 0,15 y 0,14 a 70 y 80; la de los caminos rurales (Table A2-1,
+/// p. A 6-22), 0,15 a 70 km/h y 0,11 a 100. No cubre bajo 30 km/h ni sobre
+/// 120 km/h.
+const MW_LVRM2020: &[(f64, f64)] = &[
+    (30.0, 0.21),
+    (40.0, 0.19),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.14),
+    (80.0, 0.13),
+    (90.0, 0.12),
+    (100.0, 0.1),
+    (110.0, 0.1),
+    (120.0, 0.095),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 34] = [
+    pub const ALL: [Standard; 35] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -873,6 +898,7 @@ impl Standard {
         Standard::UsCaHdm2023,
         Standard::TzRgdm2011,
         Standard::ZmRda2019,
+        Standard::MwLvrm2020,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -912,6 +938,7 @@ impl Standard {
             Standard::UsCaHdm2023 => US_CA_HDM2023,
             Standard::TzRgdm2011 => TZ_RGDM2011,
             Standard::ZmRda2019 => ZM_RDA2019,
+            Standard::MwLvrm2020 => MW_LVRM2020,
         }
     }
 
@@ -952,6 +979,7 @@ impl Standard {
             Standard::UsCaHdm2023 => "hdm-2023",
             Standard::TzRgdm2011 => "rgdm-2011",
             Standard::ZmRda2019 => "rda-2019",
+            Standard::MwLvrm2020 => "lvrm-2020",
         }
     }
 

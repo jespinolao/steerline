@@ -86,6 +86,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Nigeria | FMW | 4 | AASHTO |
 | Kenya | RDM 1.3 | 9 | RDM 1.3 |
 | Tanzanie | RGDM | 5 | RGDM 2011 |
+| Malawi | LVRM | 3 | LVRM 2020 |
 | Zambie | RDA | 5 | RDA 2019 |
 | Mozambique | ANE | 4 | ANE 2019 |
 | Afrique du Sud | Red Book 2000 | 5 | Red Book 2000 |

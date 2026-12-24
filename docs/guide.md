@@ -227,6 +227,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **HDM 2023 (California)**: based on Figure 202.2 of Caltrans's *Highway Design Manual* (chapter 200, September 2023), with its speeds, in miles per hour, converted to km/h; from 32 to 129 km/h. It is AASHTO's table in miles per hour: from 32 km/h up, **AASHTO (USA)**, the same one in km/h, differs from it by 0.007 at most.
 - **RGDM 2011 (Tanzania)**: based on Table 6-4 of the *Road Geometric Design Manual* of the Ministry of Works (2011 edition); from 30 to 120 km/h. From it the manual works out the minimum radii of roads with a bituminous surface; it gives no values for gravel.
 - **RDA 2019 (Zambia)**: based on Table A1-2 of the *Low Volume Roads Manual* of the Road Development Agency (volume 2, November 2019), the row for paved roads; from 30 to 120 km/h. On a street, the manual gives less at 30 and 40 km/h, 0.19 and 0.18, and on unpaved roads, less at every speed: write that value in the **Side friction** field.
+- **LVRM 2020 (Malawi)**: based on Table A1-2 of the *Low Volume Roads Manual*, volume 2 (2020), the manual for roads and streets with little traffic, the row for paved roads; from 30 to 120 km/h. On unpaved roads the manual gives less, and so it does on urban streets at 30 and 40 km/h, 0.19 and 0.18: write that value in the **Side friction** field.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013, the BC MoTI 2019 and the RGDM 2011) to 24.7 km/h (the SCT).
 
@@ -948,6 +949,14 @@ And four design vehicles of Nigeria, those of the *Highway Manual* of its Federa
 | `ng-fmw-camion` | Truck, 9.10 m | Single Unit (SU) |
 | `ng-fmw-bus` | Bus, 12.30 m | Single Unit Bus (BUS) |
 | `ng-fmw-semirremolque` | Tractor-semitrailer WB-15, 17.00 m | Semi-Trailer (WB – 15) |
+
+And three design vehicles of Malawi, those of the *Low Volume Roads Manual* (LVRM, volume 2, 2020) of its Ministry of Transport and Public Works and its Roads Authority, the manual for roads and streets with little traffic: a passenger car, a truck and a bus. The tables give their dimensions and the radius of the outer front wheel, and each vehicle puts its wheel there; on the car and the bus, where two tables give different radii, the larger one is taken. The inner side of the bus passes 0.27 m outside the radius that the manual gives its inner wheel, and 0.35 m in a 180° turn. The row of the car adds up to 0.20 m less than its length: that difference goes in the front overhang. The car is 2.12 m high, like the Toyota Land Cruiser 78 sold there, and not the 1.2 m that the table prints. The turning templates of the manual are those of two other vehicles, AASHTO's P and SU: for them, use `aashto-p` and `aashto-su-9`. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `mw-lvrm-automovil` | Passenger car DV1, 5.00 m | Passenger car |
+| `mw-lvrm-camion` | Truck DV3, 9.10 m | Single unit truck |
+| `mw-lvrm-bus` | Bus DV4, 12.30 m | Single unit bus |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

@@ -608,6 +608,24 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,095 |
 
+## LVRM 2020 (Malaui)
+
+**Basada en** el *Low Volume Roads Manual*, volumen 2, *Geometric Design and Road Safety*, del Ministry of Transport and Public Works y la Roads Authority de Malaui (julio de 2020): la Table A1-2 «Friction factors», p. A 6-17, fila «Side friction», «Paved», por velocidad de proyecto, de 30 a 120 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «LVRM 2020», las siglas del título del manual, que no lleva código, y su año.
+- **Para qué es.** Para los caminos y las calles de poco tránsito. En la red principal, el manual remite al código de carreteras troncales de la SATCC (1998; p. A 3-5), que no se leyó.
+- **La tabla.** La de los caminos pavimentados. En los no pavimentados, la misma tabla da menos, de 0,165 a 30 km/h a 0,09 a 110 y 120 km/h: en uno de ellos, la casilla **Fricción lateral** acepta ese valor. En las calles sin pavimentar, la Table 7-10 (p. B 7-10) imprime a 60, 70 y 80 km/h las f de las pavimentadas, 0,16, 0,15 y 0,14, pero sus radios mínimos corresponden a 0,12, 0,11 y 0,10, las que conviene escribir en esa casilla.
+- **Las otras f del manual.** Sus dos tablas de radios mínimos para vías pavimentadas llevan cada una su propia f, y Steerline no las mezcla con la general:
+  - la de las calles urbanas (Table 7-9, p. B 7-9, de 30 a 80 km/h) da menos a 30 y 40 km/h, 0,19 y 0,18, y más a 70 y 80, 0,15 y 0,14. En una calle, la casilla **Fricción lateral** acepta esos valores;
+  - la de los caminos rurales (Table A2-1, p. A 6-22, de 30 a 100 km/h) da más a 70 km/h, 0,15, y a 100, 0,11. A 85 km/h, que la general no trae, da 0,13, y la interpolación, 0,125.
+- **Los radios mínimos del manual.** La fórmula del manual es la de Steerline (Equation A2.1, p. A 6-22, y p. B 7-9). Con la f general, los radios rurales salen a lo más 8,3 m menores que los impresos: 142 m, y no 150, a 60 km/h y con un 4 % de peralte. Esos 150 m corresponden a una f de 0,15, y las tres tablas dan 0,16. Los urbanos salen a lo más 7,7 m menores: 37 m, y no 45, a 30 km/h y con el bombeo contrario, −2 %. Donde esas tablas dan más f, 15 de los 20 radios salen mayores, hasta 42 m, y los otros cinco, hasta 5,7 m menores (prueba `lvrm_2020_against_the_radii_of_its_two_tables`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,21, por su regla general. En una curva de 15 m sin peralte (véase abajo) da 20,0 km/h, como el RDM 1.3.
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,095, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,095 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

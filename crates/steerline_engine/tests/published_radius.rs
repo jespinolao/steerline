@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 380] = [
+const PUBLISHED: [(&str, f64, &str); 383] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1358,6 +1358,20 @@ const PUBLISHED: [(&str, f64, &str); 380] = [
         11.0,
         "«Semi-Trailer (WB – 15)»: «Radius (m)», 11,0",
     ),
+    // Malawi's Low Volume Roads Manual (volume 2, 2020), Tables 3-1 and 3-2: the
+    // minimum turning radius, at the outside of the outer front tyre, as its
+    // glossary defines it. Where the two tables differ, the larger one.
+    (
+        "mw-lvrm-automovil",
+        6.8,
+        "«Minimum turning radius (m)», 6,8",
+    ),
+    ("mw-lvrm-camion", 12.8, "«Minimum turning radius (m)», 12,8"),
+    (
+        "mw-lvrm-bus",
+        13.1,
+        "«Minimum Turning Radius Outer Wheel Path», 13,1 m",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1517,7 +1531,7 @@ const WALL: [(&str, f64, &str); 10] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 54] = [
+const CLEARANCE: [(&str, f64, &str); 55] = [
     // The same radius on Honduras's bus and T2-S2, where the wheel governs: the
     // square corner passes 1 cm outside it, and 12 cm on the T2-S2, whose plate
     // draws a shorter tractor than it labels (tests/soptravi.rs).
@@ -1752,6 +1766,9 @@ const CLEARANCE: [(&str, f64, &str); 54] = [
         6.2,
         "«Outside point, front bumper», 6,20 m",
     ),
+    // On the turning template of Malawi's truck, that of a narrower one, the
+    // front corner of the body: the model's passes 0,15 m outside.
+    ("mw-lvrm-camion", 13.26, "«13.26 m max.»"),
 ];
 
 /// Sheets whose only turning figure is traced by the body, as a

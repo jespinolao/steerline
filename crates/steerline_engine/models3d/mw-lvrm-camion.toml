@@ -1,0 +1,15 @@
+# Camión DV3 9,10 m (LVRM): ficha de forma del modelo 3D. Vehículo de diseño
+# de Malaui (LVRM, 2020), de dos ejes: la forma del camión CO del DNIT, de
+# su misma planta, un Hino Serie 500 de cabina ancha con furgón, a las
+# medidas de su archivo. Cambian los colores.
+base = "br-dnit-co"
+vehicles = ["mw-lvrm-camion"]
+style = "furgon"
+
+[colors]
+paint = [176, 202, 206]
+paint_note = "color de catálogo: celeste grisáceo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [230, 230, 225]
+cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"

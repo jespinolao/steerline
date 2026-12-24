@@ -86,6 +86,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 나이지리아 | FMW | 4 | AASHTO |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |
 | 탄자니아 | RGDM | 5 | RGDM 2011 |
+| 말라위 | LVRM | 3 | LVRM 2020 |
 | 잠비아 | RDA | 5 | RDA 2019 |
 | 모잠비크 | ANE | 4 | ANE 2019 |
 | 남아프리카공화국 | Red Book 2000 | 5 | Red Book 2000 |

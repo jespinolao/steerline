@@ -281,6 +281,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "mw-lvrm-camion"
             | "ng-fmw-camion"
             | "zm-rda-camion-11"
             | "zm-rda-camion-9"
@@ -638,6 +639,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // de las hojas de los Toyota cuyo alto toman, el Land Cruiser 300 y el 78.
         "zm-rda-automovil" => tyre(265., 65., 18.),
         "zm-rda-utilitario" => tyre(225., 95., 16.),
+        // El automóvil de Malaui, cuyo manual no da el neumático: el del Toyota Land
+        // Cruiser 78, cuyo alto toma.
+        "mw-lvrm-automovil" => tyre(225., 95., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

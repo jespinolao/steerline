@@ -206,6 +206,7 @@ standard =
     .us-ca-hdm-2023 = HDM 2023 (California)
     .tz-rgdm-2011 = RGDM 2011 (Tanzania)
     .zm-rda-2019 = RDA 2019 (Zambia)
+    .mw-lvrm-2020 = LVRM 2020 (Malaui)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -240,6 +241,7 @@ standard =
     .us-ca-hdm-2023-short = HDM 2023
     .tz-rgdm-2011-short = RGDM 2011
     .zm-rda-2019-short = RDA 2019
+    .mw-lvrm-2020-short = LVRM 2020
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -310,6 +312,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .mw-lvrm = Malaui — LVRM
     .ng-fmw = Nigeria — FMW
     .zm-rda = Zambia — RDA
     .tz-rgdm = Tanzania — RGDM
