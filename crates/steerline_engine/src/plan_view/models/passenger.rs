@@ -297,6 +297,7 @@ fn profile(id: &str) -> &'static Profile {
         // Los dos de Zambia, con la forma de ese SUV y la de la serie 70.
         | "zm-rda-automovil"
         | "zm-rda-utilitario"
+        | "ng-fmw-automovil"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

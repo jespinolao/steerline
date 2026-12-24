@@ -1,0 +1,55 @@
+# Bus 12,30 m (FMW): el «Single Unit Bus (BUS)», bus de dos ejes, vehículo de
+# diseño de Nigeria, Federal Ministry of Works, Highway Manual, parte 1,
+# volumen I (2013), Table 3.
+id = "ng-fmw-bus"
+name = "Bus 12,30 m (FMW)"
+class = "Single Unit Bus (BUS)"
+# atan(7.60 / (sqrt(11.50² - 7.60²) - 1.30)) = 46.033°
+max_steer = 0.803428
+silueta = "bus"
+
+[[units]]
+length = 12.300
+width = 2.600
+height = { metres = 3.95, basis = "reference", document = "Yutong · ZK6120D1, folleto en inglés para África (edición de agosto de 2023)", locator = "p. 2, «Overall height (mm)»: «3820(to the roof window)/3950(to A/C)»; «L*W*H (mm)»: 12000 mm de largo y 2550 mm de ancho", derived = "El manual no da el alto de sus buses: solo dice que la ley limita los vehículos a 3,353 m (p. 2-12). La clase incluye los interurbanos (p. 2-10). Se toma el del autocar de un piso, dos ejes y 12 m más alto de los que ofrece allá Kojo Motors Limited, distribuidor y armador de Yutong en Nigeria, con su aire acondicionado: 3,95 m, los mismos del D12 de la marca (folleto de mayo de 2025, p. 2). Es una excepción a la regla de no pasar el máximo legal, los 3,353 m del reglamento de tránsito (National Road Traffic Regulations 2012, Regulation 116, p. B 1573), que en las autopistas son 3,25 m (Regulation 183, p. B 1603): los autocares de 12 m de ese catálogo miden todos 3,82 m o más. El reglamento federal de 2018 que fija 4,50 m a los vehículos de carga («Federal Highways (Control of Dimensions, Weights and Axle Load of Heavy Duty Goods Transport Vehicles) Regulations, 2018», anexo 2, p. B 20) no rige para los buses (regulation 3, p. B 6). Con 3,353 m, el modelo quedaría más bajo que los autocares que se venden allá (lado seguro)" }
+front_overhang = 2.100
+rear_overhang = 2.600
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Single Unit Bus (BUS)»: batalla 7,6, voladizos 2,1 y 2,6 y ancho 2,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 2,10 + 7,60 + 2,60 = 12,30 m"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Single Unit Bus (BUS)»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Bus (B)»: «Radius (m)», 11,5; apartado 2.2.2, letra b, p. 2-11: son los radios «for the outer side of the vehicle», a paso de maniobra; letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el radio del costado exterior del vehículo y dice que el arco lo recorre la rueda delantera exterior. Las dos cosas se cumplen a la vez en la cara exterior de esa rueda, que aquí va en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 11,50 m: atan(7,60 / (√(11,50² − 7,60²) − 1,30)) = 46,033°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con el radio en la esquina delantera, que también es del costado exterior, el ángulo sería mayor, 57,309°: se toma el menor (lado seguro). La esquina pasa entonces a 12,98 m del centro de giro, y el costado interior, a 6,03 m"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Single Unit Bus (BUS)»: la tabla no describe la forma de la carrocería, y el manual no trae la figura de vehículos que anuncia en la p. 2-10"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

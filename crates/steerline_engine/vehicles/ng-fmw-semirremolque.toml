@@ -1,0 +1,70 @@
+# Tracto con semirremolque WB-15 17,00 m (FMW): el «Semi-Trailer (WB – 15)»,
+# tracto con semirremolque, vehículo de diseño de Nigeria, Federal Ministry of
+# Works, Highway Manual, parte 1, volumen I (2013), Table 3.
+id = "ng-fmw-semirremolque"
+name = "Tracto con semirremolque WB-15 17,00 m (FMW)"
+class = "Semi-Trailer (WB – 15)"
+# atan(6.10 / (sqrt(11.00² - 6.10²) - 1.25)) = 37.661°
+max_steer = 0.657302
+silueta = "semirremolque"
+
+[[units]]
+length = 8.350
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-hesderei tnua be-kirvat michsholei gova, directrices para los obstáculos de gálibo (2.ª edición, abril de 2026)", locator = "הנחיות להסדרי תנועה בקרבת מכשולי גובה: apartado 3.1, letra ב, p. 18: de 4,20 a 4,30 m con un contenedor «high cube»", derived = "El manual no da el alto de sus tractos con semirremolque: solo dice que la ley limita los vehículos a 3,353 m (p. 2-12). No se halló una hoja de un fabricante o de un carrocero que venda allá con el alto de uno cargado. Un tracto con semirremolque lleva contenedores, y el reglamento federal de los vehículos de carga de más de 3,5 t, de 2018, posterior al manual («Federal Highways (Control of Dimensions, Weights and Axle Load of Heavy Duty Goods Transport Vehicles) Regulations, 2018»), admite hasta 4,50 m con la carga (anexo 2, p. B 20): se cuenta uno alto («high cube»). Con él, la guía de gálibos que se cita da de 4,20 a 4,30 m, y se toma el mayor (lado seguro). La guía de diseño de Ghana, otro país de África Occidental, da 4,1 m a los suyos, sin decir con qué carga (RDG 2023, p. 5-198). El máximo legal que se sigue no es el del reglamento de tránsito de 2012, los 3,353 m, sino el de 2018, propio de los vehículos de carga. Se aplica también al tracto (lado seguro), como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 0.900
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 0.900
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.000
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 10.910
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Ministerio de Transporte (Israel) · Hanchayot le-hesderei tnua be-kirvat michsholei gova, directrices para los obstáculos de gálibo (2.ª edición, abril de 2026)", locator = "הנחיות להסדרי תנועה בקרבת מכשולי גובה: apartado 3.1, letra ב, p. 18: de 4,20 a 4,30 m con un contenedor «high cube»", derived = "El manual no da el alto de sus tractos con semirremolque: solo dice que la ley limita los vehículos a 3,353 m (p. 2-12). No se halló una hoja de un fabricante o de un carrocero que venda allá con el alto de uno cargado. Un tracto con semirremolque lleva contenedores, y el reglamento federal de los vehículos de carga de más de 3,5 t, de 2018, posterior al manual («Federal Highways (Control of Dimensions, Weights and Axle Load of Heavy Duty Goods Transport Vehicles) Regulations, 2018»), admite hasta 4,50 m con la carga (anexo 2, p. B 20): se cuenta uno alto («high cube»). Con él, la guía de gálibos que se cita da de 4,20 a 4,30 m, y se toma el mayor (lado seguro). La guía de diseño de Ghana, otro país de África Occidental, da 4,1 m a los suyos, sin decir con qué carga (RDG 2023, p. 5-198). El máximo legal que se sigue no es el del reglamento de tránsito de 2012, los 3,353 m, sino el de 2018, propio de los vehículos de carga" }
+front_overhang = 0.910
+rear_overhang = 0.600
+corner_chamfer = 0.0
+towed_from_hitch = 9.400
+
+[units.rear_axle]
+position = 10.310
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Semi-Trailer (WB – 15)»: batallas «6.1+9.4», voladizos 0,9 y 0,6 y ancho 2,5 m; apartado 2.2.2, letra a, p. 2-10: «an overall length of 17 m»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo que da el texto: 0,90 + 6,10 + 9,40 + 0,60 = 17,00 m. La tabla da una sola batalla a cada unidad, sin decir cuántos ejes lleva detrás. El manual trata un grupo de ejes como uno solo en el centro del grupo (p. 2-12), así que las dos batallas se toman hasta ese eje equivalente. Se dibuja un eje simple en cada unidad: detrás del eje del semirremolque solo quedan 0,60 m, y las ruedas de un par centrado ahí asomarían de la cola. Si los 9,40 m llegaran al último eje de un par, el equivalente iría más adelante y el conjunto barrería menos (lado seguro). El pivote, que el manual no acota, va sobre el eje trasero del tracto: ahí empieza la batalla de 9,40 m, porque solo así la suma da los 17 m, y ahí lo dibuja el manual de Tanzania en la plantilla de su WB-15 (Road Geometric Design Manual, 2011, Figure 4-2). Algo más adelante, el conjunto barrería algo más. El frente del semirremolque, 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje trasero, son los del WB-12 de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Semi-Trailer (WB – 15)»: la tabla da el ancho, 2,5 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Semi-Trailer (WB – 15)»: «Radius (m)», 11,0; apartado 2.2.2, letra b, p. 2-11: son los radios «for the outer side of the vehicle», a paso de maniobra; letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el radio del costado exterior del vehículo y dice que el arco lo recorre la rueda delantera exterior. Las dos cosas se cumplen a la vez en la cara exterior de esa rueda, que aquí va en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,50 m y R = 11,00 m: atan(6,10 / (√(11,00² − 6,10²) − 1,25)) = 37,661°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con el radio en la esquina delantera, que también es del costado exterior, el ángulo sería mayor, 40,134°: se toma el menor (lado seguro). La esquina pasa entonces a 11,52 m del centro de giro, y el costado interior del tracto, a 6,65 m. El manual no da un ángulo máximo de articulación, y no se fija. A giro máximo el conjunto no llega a un régimen: el eje trasero del tracto gira a 7,90 m del centro, menos que los 9,40 m del semirremolque, que se sigue cerrando mientras dura el giro: su radio es el de un giro corto, como el de una intersección. En una vía de giro de un carril con 15 m de radio interior barre 6,21 m de los 7,9 que el manual le da (p. 4-15). Y con el borde interior de unos 30 m de radio con que el manual dice que gira entre carriles de 3,65 m sin salir del suyo (p. 4-14), el modelo pasa con 0,20 m a cada lado, en un giro de 90°, un ángulo supuesto, porque el manual no lo dice (prueba crates/steerline_engine/tests/fmw.rs)"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Semi-Trailer (WB – 15)»: la tabla no describe la forma de la carrocería, y el manual no trae la figura de vehículos que anuncia en la p. 2-10"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

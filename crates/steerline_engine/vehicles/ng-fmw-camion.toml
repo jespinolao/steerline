@@ -1,0 +1,55 @@
+# Camión 9,10 m (FMW): el «Single Unit (SU)», camión de dos ejes, vehículo de
+# diseño de Nigeria, Federal Ministry of Works, Highway Manual, parte 1,
+# volumen I (2013), Table 3.
+id = "ng-fmw-camion"
+name = "Camión 9,10 m (FMW)"
+class = "Single Unit (SU)"
+# atan(6.10 / (sqrt(10.00² - 6.10²) - 1.25)) = 42.427°
+max_steer = 0.740492
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.500
+height = { metres = 4.1, basis = "reference", document = "Ministry of Roads and Highways (Ghana) · Ghana Road Design Guide 2023 (RDG 2023)", locator = "Table 5.26 «Specifications of design vehicles», p. 5-198, «Large Vehicle Type 1» (L-9), columna «Height»: 4,1 m", derived = "El manual no da el alto de sus camiones: solo dice que la ley limita los vehículos a 3,353 m (p. 2-12). No se halló una hoja de un fabricante o de un carrocero que venda allá con el alto de uno con su caja, y se toma el que la guía de diseño de Ghana, otro país de África Occidental, da a su camión de los mismos 9,10 m, con las mismas batalla y voladizos: 4,1 m. El máximo legal que se sigue es el del reglamento federal de los vehículos de carga de más de 3,5 t, de 2018, posterior al manual («Federal Highways (Control of Dimensions, Weights and Axle Load of Heavy Duty Goods Transport Vehicles) Regulations, 2018»): 4,50 m, con la carga (anexo 2, p. B 20). No es el del reglamento de tránsito de 2012, los 3,353 m" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Single Unit (SU)»: batalla 6,1, voladizos 1,2 y 1,8 y ancho 2,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 1,20 + 6,10 + 1,80 = 9,10 m"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Single Unit (SU)»: la tabla da el ancho, 2,5 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 4 «Minimum Turning Radii», p. 2-11, «Single Unit (SU)»: «Radius (m)», 10,0; apartado 2.2.2, letra b, p. 2-11: son los radios «for the outer side of the vehicle», a paso de maniobra; letra e, p. 2-12: en ese giro, «the outer front wheel follows the circular arc»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da el radio del costado exterior del vehículo y dice que el arco lo recorre la rueda delantera exterior. Las dos cosas se cumplen a la vez en la cara exterior de esa rueda, que aquí va en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,50 m y R = 10,00 m: atan(6,10 / (√(10,00² − 6,10²) − 1,25)) = 42,427°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con el radio en la esquina delantera, que también es del costado exterior, el ángulo sería mayor, 47,526°: se toma el menor (lado seguro). La esquina pasa entonces a 10,77 m del centro de giro, y el costado interior, a 5,42 m. El manual dice que, en los giros a la derecha de las intersecciones menores, un radio de 17 m acomoda a este vehículo (p. 4-13), sin decir en qué borde, con qué ángulo ni entre qué carriles. Puesto en el borde interior, donde va el del tracto con semirremolque (p. 4-14), y en un giro de 90° entre carriles de 3,65 m, que son supuestos, el modelo pasa con 0,18 m a cada lado (prueba crates/steerline_engine/tests/fmw.rs)"
+
+[[sources]]
+document = "Federal Ministry of Works (Nigeria) · Highway Manual, parte 1, volumen I: Geometric Design (2013)"
+locator = "Table 3 «Dimensions of Design Vehicles», p. 2-11, «Single Unit (SU)»: la tabla no describe la forma de la carrocería, y el manual no trae la figura de vehículos que anuncia en la p. 2-10"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

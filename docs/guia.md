@@ -940,6 +940,15 @@ Y cinco vehículos de diseño de Zambia, los del *Low Volume Roads Manual* de su
 | `zm-rda-camion-9` | Camión SU, 9,10 m | Single unit truck (SU) |
 | `zm-rda-bus` | Bus DV4, 12,30 m | Single unit bus |
 
+Y cuatro vehículos de diseño de Nigeria, los del *Highway Manual* de su Federal Ministry of Works (parte 1, volumen I, *Geometric Design*, 2013): un automóvil, un camión, un bus y un tracto con semirremolque. Dos tablas dan sus medidas y su radio mínimo, cuyo arco recorre la rueda delantera exterior, y ahí la pone cada vehículo. El del tracto con semirremolque es el de un giro corto, como el de un cruce: no lo sostiene en uno más largo, en que el semirremolque se cerraría hacia el centro. El manual no trae plantillas de giro: el automóvil, el camión y el tracto con semirremolque se comparan con los anchos de calzada y con los radios de las esquinas que les da. Al bus no le da ninguno. Tampoco da el alto de los vehículos. El automóvil mide 1,99 m, los de un furgón; el bus, 3,95 m, los de un autocar que se vende allá, más que los 3,353 m del reglamento de tránsito; el camión, 4,10 m, y el tracto con semirremolque, 4,30 m, los de uno con un contenedor alto. Queda fuera el camión con remolque, porque el manual no le da radio ni dice dónde va su enganche. La fricción lateral del manual es la de AASHTO: use **AASHTO (EE. UU.)**. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ng-fmw-automovil` | Automóvil, 4,80 m | Passenger car (P) |
+| `ng-fmw-camion` | Camión, 9,10 m | Single Unit (SU) |
+| `ng-fmw-bus` | Bus, 12,30 m | Single Unit Bus (BUS) |
+| `ng-fmw-semirremolque` | Tracto con semirremolque WB-15, 17,00 m | Semi-Trailer (WB – 15) |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

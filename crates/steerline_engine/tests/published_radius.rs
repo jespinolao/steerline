@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 376] = [
+const PUBLISHED: [(&str, f64, &str); 380] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1339,6 +1339,24 @@ const PUBLISHED: [(&str, f64, &str); 376] = [
         "zm-rda-bus",
         13.1,
         "«Minimum Turning Radius Outer Wheel Path», 13,1 m",
+    ),
+    // Nigeria's Highway Manual (2013), Table 4: the minimum turning radius, whose
+    // arc «the outer front wheel follows» (p. 2-12), at its outer edge.
+    (
+        "ng-fmw-automovil",
+        6.8,
+        "«Passenger car (P)»: «Radius (m)», 6,8",
+    ),
+    (
+        "ng-fmw-camion",
+        10.0,
+        "«Single Unit (SU)»: «Radius (m)», 10,0",
+    ),
+    ("ng-fmw-bus", 11.5, "«Bus (B)»: «Radius (m)», 11,5"),
+    (
+        "ng-fmw-semirremolque",
+        11.0,
+        "«Semi-Trailer (WB – 15)»: «Radius (m)», 11,0",
     ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),

@@ -940,6 +940,15 @@ And five design vehicles of Zambia, those of the *Low Volume Roads Manual* of it
 | `zm-rda-camion-9` | Truck SU, 9.10 m | Single unit truck (SU) |
 | `zm-rda-bus` | Bus DV4, 12.30 m | Single unit bus |
 
+And four design vehicles of Nigeria, those of the *Highway Manual* of its Federal Ministry of Works (part 1, volume I, *Geometric Design*, 2013): a passenger car, a truck, a bus and a tractor-semitrailer. Two tables give their dimensions and their minimum radius, whose arc the outer front wheel follows, and each vehicle puts its wheel there. That of the tractor-semitrailer is that of a short turn, like the one at an intersection: it cannot hold it in a longer one, where the semitrailer would close in toward the center. The manual has no turning templates: the passenger car, the truck and the tractor-semitrailer are compared with the roadway widths and the intersection corner radii that it gives them. It gives none for the bus. Nor does it give the heights of the vehicles. The passenger car is 1.99 m high, like a van; the bus, 3.95 m, like a coach sold there, more than the 3.353 m of the traffic regulations; the truck, 4.10 m; and the tractor-semitrailer, 4.30 m, like one with a high container. The truck with trailer is left out, because the manual gives it no radius and does not say where its hitch goes. The side friction of the manual is AASHTO's: use **AASHTO (USA)**. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `ng-fmw-automovil` | Passenger car, 4.80 m | Passenger car (P) |
+| `ng-fmw-camion` | Truck, 9.10 m | Single Unit (SU) |
+| `ng-fmw-bus` | Bus, 12.30 m | Single Unit Bus (BUS) |
+| `ng-fmw-semirremolque` | Tractor-semitrailer WB-15, 17.00 m | Semi-Trailer (WB – 15) |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

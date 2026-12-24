@@ -83,6 +83,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Australia | Austroads | 12 | Austroads 2026, MRWA 2026 (Länsi-Australia) |
 | Uusi-Seelanti | RTS 18 | 4 | — |
 | Ghana | RDG | 7 | RDG 2023 |
+| Nigeria | FMW | 4 | AASHTO |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 | Tansania | RGDM | 5 | RGDM 2011 |
 | Sambia | RDA | 5 | RDA 2019 |

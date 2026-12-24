@@ -2760,6 +2760,70 @@ Del 4×4 y del camión rural, el manual solo da el radio de la rueda.
 
 - **El recolector de basura de la p. C 5-4.** En los puntos de recolección, el manual pide lugar para un círculo de giro de al menos 18,5 m entre bordillos, o de 21,1 m entre límites, sin dar las medidas del vehículo. El camión SU, que en las calles residenciales representa a los recolectores (p. B 3-6), no cabe en él: en régimen necesita 25,3 m entre bordillos y 26,6 m entre límites.
 
+## Vehículos de diseño de Nigeria (FMW)
+
+Recopilado el 2026-12-24. Fuente: Federal Ministry of Works de Nigeria, *Highway Manual*, parte 1 (*Design*), volumen I, *Geometric Design*, 2013:
+- Table 3 «Dimensions of Design Vehicles», p. 2-11: la batalla, los voladizos y el ancho de sus cinco vehículos;
+- Table 4 «Minimum Turning Radii», p. 2-11: el radio mínimo de giro de cuatro de ellos;
+- apartado 2.2.2, pp. 2-10 a 2-12: el largo del WB-15, los dos altos que imprime el manual y qué rueda recorre el arco del radio;
+- Table 30, p. 4-15 (la página no trae su título), Table 16, p. 3-27, apartado 5.9.6, p. 5-33, y apartado 4.1.5, pp. 4-13 y 4-14: los anchos de calzada y los radios de las esquinas con que se comparan.
+
+El manual no lleva código, y se nombra por las siglas de su editor. Se agregan los cuatro vehículos que tienen radio, con «(FMW)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ng-fmw-automovil` | Passenger car (P) | 1,80 | 4,80 | 1,99 | 0,70 | 3,10 | — | 1,00 | 6,8 | 31,034° |
+| `ng-fmw-camion` | Single Unit (SU) | 2,50 | 9,10 | 4,10 | 1,20 | 6,10 | — | 1,80 | 10,0 | 42,427° |
+| `ng-fmw-bus` | Single Unit Bus (BUS) | 2,60 | 12,30 | 3,95 | 2,10 | 7,60 | — | 2,60 | 11,5 | 46,033° |
+| `ng-fmw-semirremolque` | Semi-Trailer (WB – 15) | 2,50 | 17,00 | 4,30 | 0,90 | 6,10 + 9,40 | 0 | 0,60 | 11,0 | 37,661° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote a su eje. «Enganches» da dónde va el pivote: sobre el eje trasero del tracto (0). El voladizo trasero es el de la última unidad.
+
+El camión tiene el largo, la batalla y los voladizos del SU-9 de AASHTO, en decímetros, y 0,06 m más de ancho. El bus tiene las cotas del de Kenia (RDM 1.3). Los dos giran más cerrado que ellos: con 10,0 m de radio, y no 12,73, y con 11,5 m, y no 12,8. El automóvil, el camión y el bus tienen las cotas y los radios que da a los suyos el manual de Tanzania (RGDM, 2011, Tables 4-1 y 4-2).
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. El manual dice que los radios son los del costado exterior del vehículo («for the outer side of the vehicle», p. 2-11) y que el arco del radio mínimo lo recorre esa rueda («the outer front wheel follows the circular arc», p. 2-12). Ahí se cumplen las dos frases. Las plantillas del manual de Tanzania (*Road Geometric Design Manual*, 2011, p. 4.2 y Figure 4-1, p. 4.3), que imprime los mismos cuatro radios con la misma frase (Table 4-2, p. 4.5), también llevan esa rueda por el arco. En la esquina delantera, los ángulos serían de 2,2 a 11,3° mayores, y se toma el menor (lado seguro). El del bus sería de 57,3°, y el bus rígido real que más gira en la biblioteca llega a 49,3°.
+- **Los largos** no están en la tabla: son la suma de sus cotas. El texto da el del WB-15, 17 m (p. 2-10), y la suma lo confirma. Los 12,30 m del bus pasan los 12 que el reglamento de tránsito de 2012 admite a un bus (National Road Traffic Regulations, Regulation 92, p. B 1564): se agrega como lo da la tabla.
+- **El tracto con semirremolque.** La tabla da una sola batalla a cada unidad, y el manual trata un grupo de ejes como uno solo en su centro (p. 2-12). Las dos se toman hasta ese eje, y se dibuja uno simple en cada unidad: con 0,60 m de cola, las ruedas de un par centrado ahí asomarían. El pivote, que el manual no acota, va sobre el eje trasero del tracto: ahí empieza la segunda batalla, porque solo así la suma da los 17 m, y ahí lo dibuja el manual de Tanzania en la plantilla de su WB-15 (Figure 4-2, p. 4.4). Algo más adelante, el conjunto barrería algo más. El frente del semirremolque, 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje, son los del WB-12 de AASHTO.
+- **El tracto con semirremolque no sostiene el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el semirremolque se cierra hacia el centro. En un giro de 180° a tope, su costado pasa a 1,27 m del centro, y la articulación llega a 63°. Los otros tres sí sostienen el suyo.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** el manual no da la de ninguno, solo un percentil 15 de los automóviles, 1,3 m, para la distancia de visibilidad, y el máximo legal, 3,353 m. El automóvil toma 1,99 m, los de un furgón; el camión, 4,10 m, los de uno de las mismas cotas de largo de la guía de Ghana; el tracto con semirremolque, 4,30 m, los de uno con un contenedor alto, y el bus, 3,95 m, los de un autocar que se vende allá, sobre ese máximo legal (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0). El manual no dibuja sus vehículos: remite a su Figure 4 (p. 2-10), que trata de otra cosa.
+- **Dibujos:** el automóvil es un utilitario deportivo, con la forma del Toyota Land Cruiser. El bus es un autocar interurbano de piso alto, con el blanco y el verde de la bandera, y no los colores de una empresa, y con la puerta a la derecha, porque en Nigeria se circula por ese lado. El camión y el tracto, de cabina avanzada, llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/fmw.rs` comprueba el nombre, la clase, que es su fila de la Table 3, el largo total y el de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, el pivote y las ruedas, y que solo el tracto con semirremolque no sostiene su círculo.
+
+El manual no trae plantillas de giro. Lo que imprime son anchos de calzada, con holguras que no da aparte, y radios de esquina, y ninguno es para el bus. La misma prueba compara con ellos los otros tres y deja a la vista lo que les sobra (`ROOM_ON_THE_ROADWAYS`, `WIDENING_TO_SPARE`, `ROOM_ON_THE_LOOP` y `RIGHT_TURNS`). Caben en todos, salvo en una errata de la Table 30 y en los sobreanchos más chicos de la Table 16.
+
+**Vías de giro de un carril (Table 30, «Case 1»),** con el costado interior en el borde interior:
+
+| Radio del borde interior | 15 | 22,5 | 30 | 45 | 60 | 90 | 120 | 150 |
+|---|---|---|---|---|---|---|---|---|
+| Ancho para el SU, impreso | 3,5 | 5,2 | 4,9 | 4,9 | 4,9 | 4,6 | 4,6 | 4,6 |
+| Ancho que barre el camión | 3,96 | 3,54 | 3,31 | 3,06 | 2,92 | 2,79 | 2,72 | 2,67 |
+| Ancho para el WB-15, impreso | 7,9 | 6,7 | 6,4 | 5,8 | 5,2 | 5,2 | 4,9 | 4,9 |
+| Ancho que barre el tracto con semirremolque | 6,21 | 5,19 | 4,60 | 3,95 | 3,60 | 3,25 | 3,06 | 2,95 |
+
+- **Los 3,5 m del SU a 15 m son una errata:** es menos que en la curva siguiente, que es más abierta. El camión barre 0,46 m más. Las demás vías le dejan de 1,59 a 1,98 m, y al tracto con semirremolque, de 1,51 a 1,95 m.
+- **La columna del automóvil está en pies,** 13 y 12, aunque la tabla la rotula en metros. Pasada a metros, le deja de 1,70 a 1,94 m.
+
+**Sobreancho en curva (Table 16),** calculado para el WB-15. En una calzada de 7,2 m y a 50 km/h, dos de estos vehículos, uno por carril, ocupan de más en la curva de 0,03 a 0,34 m menos que el sobreancho impreso, con radios de 70 a 500 m. Desde los 600 m, donde la tabla imprime 0,2 m o menos, que el manual permite no contar, ocupan hasta 0,09 m más, salvo a 700 m (`WIDENING_SHORT`).
+
+**Ramal de 50 m de radio (5.9.6).** Con el centro de su eje delantero en ese radio, el tracto con semirremolque barre 3,88 m de los 5,07 que el manual pide para su carril.
+
+**Giros a la derecha (4.1.5).** El manual da el radio de la esquina con que giran los tres: 10 m el automóvil, el mínimo en todos los casos; 17 m el camión, el de las intersecciones menores, y unos 30 m el tracto con semirremolque, entre carriles de 3,65 m. Este último es el del borde interior de la calzada. El manual no dice en qué borde van los otros dos, y se ponen también ahí. En un giro de 90° a tope entre carriles de ese ancho, los modelos pasan con 0,76, 0,18 y 0,20 m a cada lado. El manual no dice el ángulo del giro ni, en los dos primeros, el ancho de los carriles: son supuestos de esta comparación. Con ellos, el camión cabe desde un borde de 12,7 m, y el tracto con semirremolque, desde uno de 24,0 m.
+
+### Lo que no se agregó
+
+- **El camión con remolque,** «Single Unit + Trailer (SU+T)». La Table 4 no le da radio, y el manual no dice dónde va su enganche. Tampoco imprime la nota del asterisco de su batalla, que sale partida en dos líneas: «6.7+3, 4*+6.1».
+- **El WB-12,** que nombran las Tables 29 y 30 y el apartado 4.1.5. El manual no da sus cotas ni su radio. La biblioteca tiene el de AASHTO (`aashto-wb-12`).
+- **Una tabla de fricción lateral.** La del manual es la de AASHTO, valor por valor (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

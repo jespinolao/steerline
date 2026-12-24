@@ -1,0 +1,14 @@
+# Bus 12,30 m (FMW): ficha de forma del modelo 3D. Vehículo de diseño de
+# Nigeria (Highway Manual, 2013), de dos ejes y 3,95 m de alto, los de un
+# autocar interurbano con su equipo de climatización: la forma del autocar
+# de piso alto del BUS-12 de AASHTO, con la puerta a la derecha, a las
+# medidas de su archivo. Cambian los colores.
+base = "aashto-bus-12"
+vehicles = ["ng-fmw-bus"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [238, 240, 236]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en verde suave, los colores de la bandera del país, sin logos"
+livery = [146, 188, 152]

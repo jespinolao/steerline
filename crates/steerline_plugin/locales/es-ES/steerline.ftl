@@ -310,6 +310,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .ng-fmw = Nigeria — FMW
     .zm-rda = Zambia — RDA
     .tz-rgdm = Tanzania — RGDM
     .ca-on-mto = Canadá (Ontario) — MTO
