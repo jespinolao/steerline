@@ -194,9 +194,15 @@ const BODY_CIRCLES: [(&str, f64, f64); 5] = [
     ("hk-tpdm-bus-fleetline", 10.78, 5.01),
 ];
 
+/// How far outside the inner circle of its diagram the inner side of the public
+/// light bus passes, in metres: with the axles of Table 2.2.2.4, its three circles
+/// do not come from one steering angle. The gap stays in sight here.
+const LIGHT_BUS_INNER_OUTSIDE: f64 = 0.07;
+
 /// With its outer front wheel on the middle circle, each body runs on the
 /// other two: the front corner on the outer one, or up to 9 cm outside it,
-/// and the inner side within 10 cm of the inner one.
+/// and the inner side on the inner one, or up to 10 cm inside it, but for the
+/// light bus's.
 #[test]
 fn each_body_runs_on_the_other_two_circles_of_its_diagram() {
     let mut failures = Vec::new();
@@ -204,7 +210,13 @@ fn each_body_runs_on_the_other_two_circles_of_its_diagram() {
         let v = vehicle(id);
         let (o, i) = steady_radii(&v, v.min_front_axle_radius());
         println!("{id}: outer {o:.3} m against {outer} m, inner {i:.3} m against {inner} m");
-        if !(-0.0005..=0.09).contains(&(o - outer)) || (i - inner).abs() > 0.10 {
+        let outside = i - inner;
+        let kept = if id == "hk-tpdm-bus-ligero" {
+            (outside - LIGHT_BUS_INNER_OUTSIDE).abs() < 0.01
+        } else {
+            (-0.10..0.01).contains(&outside)
+        };
+        if !kept || !(-0.0005..=0.09).contains(&(o - outer)) {
             failures.push(format!(
                 "{id}: {o:.3} and {i:.3} m, not {outer} and {inner} m"
             ));

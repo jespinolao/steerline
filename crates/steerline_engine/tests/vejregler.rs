@@ -242,6 +242,28 @@ fn each_vehicle_runs_on_the_circle_of_its_plate_or_outside_it() {
     assert!(failures.is_empty(), "{failures:#?}");
 }
 
+/// How far outside the inner circle of its plate the inner side of two vehicles
+/// passes, in metres: the plates follow the angle in gon, and the library, the
+/// one in whole degrees, which is smaller and governs. The gaps stay in sight
+/// here.
+const INNER_CIRCLE_OUTSIDE: [(&str, f64); 2] = [("dk-vr-camion", 0.29), ("dk-vr-bus-13", 0.12)];
+
+/// The inner side of every other rigid vehicle runs on the circle of its plate, to
+/// the 2 cm of the reading.
+#[test]
+fn only_two_inner_sides_pass_outside_the_circles_of_their_plates() {
+    for (id, _, _, printed) in PLATES {
+        let Some(printed) = printed else { continue };
+        let (_, inner) = circles(&vehicle(id));
+        let outside = inner - printed;
+        println!("{id}: inner {inner:.3} m against {printed} m");
+        match INNER_CIRCLE_OUTSIDE.iter().find(|o| o.0 == id) {
+            Some(&(_, known)) => assert!((outside - known).abs() < 0.01, "{id}: {outside:.3} m"),
+            None => assert!(outside.abs() < 0.02, "{id}: {outside:.3} m"),
+        }
+    }
+}
+
 /// How far the body of `v` passes outside the line of its entry straight, in
 /// a 200 gon turn with its front wheels at full lock from the start: its first
 /// unit turns about one centre, on the line of its rear axle.

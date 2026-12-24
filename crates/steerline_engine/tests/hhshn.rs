@@ -187,8 +187,18 @@ const FROM_THE_CENTRE: [&str; 2] = ["am-hhshn-camion", "am-hhshn-semirremolque"]
 /// How far from its printed radii a model may trace, in metres: the widest gap is
 /// that of the outer radius of the semi-trailer, 0,12 m inside. Three front wheels
 /// trace 0,01 to 0,07 m inside their printed radius, those of the car and of the
-/// two combinations: on it, they would turn 0,02 to 0,23° less.
+/// two combinations (`LESS_ON_THE_TRACE`).
 const RADII_APART: f64 = 0.12;
+
+/// How much less those three would turn with half the width of the trace of their
+/// wheel on that radius, as the figures measure it, in degrees; the other two would
+/// turn more. The library puts the outer face of the wheel on it, as on almost
+/// every design vehicle read at that wheel. The gaps stay in sight here.
+const LESS_ON_THE_TRACE: [(&str, f64); 3] = [
+    ("am-hhshn-automovil", 0.16),
+    ("am-hhshn-semirremolque", 0.23),
+    ("am-hhshn-camion-remolque", 0.02),
+];
 
 /// How far outside its printed outer and inner radii the bus traces, in metres.
 /// Its figure measures them on a line that runs some 0,4 m ahead of the centre of
@@ -372,13 +382,13 @@ struct Traces {
     widest: f64,
 }
 
-/// What `v` traces in the 180° turn of the figures.
-fn half_turn(v: &Vehicle) -> Traces {
-    let frames = drive(v, 180.0);
-    let lines = lines(v, &frames);
-    // The line of the front axle where the turn starts: the vehicle crosses it on
-    // its way in, and on its way out, beyond the centre.
-    let start = (0.0, -1.0);
+/// The line of the front axle where the turn starts, from the centre: the vehicle
+/// crosses it on its way in, and on its way out, beyond the centre.
+const START: (f64, f64) = (0.0, -1.0);
+
+/// Half the width of the trace of the middle of the outer front tyre of `v` in
+/// `frames`, on that line, in metres.
+fn wheel_trace(v: &Vehicle, frames: &[Frame]) -> f64 {
     let half_track = v.units[0].steer_axle.as_ref().unwrap().track / 2.0;
     let tyre: Vec<(f64, f64)> = frames
         .iter()
@@ -386,14 +396,21 @@ fn half_turn(v: &Vehicle) -> Traces {
         .collect();
     let crossed: Vec<f64> = tyre
         .windows(2)
-        .filter_map(|w| crossing(w[0], w[1], start))
+        .filter_map(|w| crossing(w[0], w[1], START))
         .collect();
-    let wheel = (crossed[0] - crossed[crossed.len() - 1]) / 2.0;
+    (crossed[0] - crossed[crossed.len() - 1]) / 2.0
+}
+
+/// What `v` traces in the 180° turn of the figures.
+fn half_turn(v: &Vehicle) -> Traces {
+    let frames = drive(v, 180.0);
+    let lines = lines(v, &frames);
+    let wheel = wheel_trace(v, &frames);
     // The farthest and the nearest point of the bodies on that line, on each side
     // of the centre, and on the rays.
     let widen = |band: &mut (f64, f64), d: f64| *band = (band.0.max(d), band.1.min(d));
     let mut sides = [(0.0_f64, f64::INFINITY); 2];
-    for d in lines.iter().filter_map(|&(_, a, b)| crossing(a, b, start)) {
+    for d in lines.iter().filter_map(|&(_, a, b)| crossing(a, b, START)) {
         widen(&mut sides[usize::from(d < 0.0)], d.abs());
     }
     let mut widest = 0.0_f64;
@@ -474,6 +491,32 @@ fn each_vehicle_drives_the_turn_of_its_figure() {
                 narrower.abs() < WIDTHS_APART + 1e-9,
                 "{id}: {narrower:.2} m narrower"
             ),
+        }
+    }
+}
+
+/// With the trace of its wheel on the printed radius, each vehicle would turn that
+/// much less, or more.
+#[test]
+fn on_the_trace_of_their_wheel_three_vehicles_would_turn_less() {
+    for turn in &TURNS {
+        let v = vehicle(turn.id);
+        let (mut low, mut high) = (0.95 * v.max_steer, 1.05 * v.max_steer);
+        for _ in 0..12 {
+            let mut other = v.clone();
+            other.max_steer = (low + high) / 2.0;
+            // The trace opens as the angle closes.
+            if wheel_trace(&other, &drive(&other, 180.0)) > turn.printed[0] {
+                low = other.max_steer;
+            } else {
+                high = other.max_steer;
+            }
+        }
+        let less = (v.max_steer - low).to_degrees();
+        println!("{}: {less:+.3}° less on the trace", turn.id);
+        match LESS_ON_THE_TRACE.iter().find(|l| l.0 == turn.id) {
+            Some(&(_, known)) => assert!((less - known).abs() < 0.0075, "{}: {less:.4}°", turn.id),
+            None => assert!(less < 0.0, "{}: {less:.4}°", turn.id),
         }
     }
 }

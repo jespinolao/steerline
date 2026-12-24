@@ -361,6 +361,44 @@ fn the_inner_wheel_comes_in_to_the_printed_radii() {
     }
 }
 
+/// The radius of the path of the outer front wheel that Tabel 5-9 prints for each
+/// row («RPM»), in metres, in the order of `TURNS`.
+const WHEEL_RADII: [f64; 16] = [
+    5.49, 6.44, 7.41, 7.77, 6.80, 6.86, 7.00, 9.08, 7.69, 9.31, 10.53, 11.11, 11.49, 10.23, 11.04,
+    11.47,
+];
+
+/// How far outside the printed «Rmin» the inner rear wheel would pass at most in the
+/// 180° turn if the vehicles turned on that radius, in metres: on the 11,95 m truck
+/// of two axles. It asks for a smaller angle on fifteen of the sixteen, all but the
+/// 6,17 m minibus, but it is that of a path that has not come to its steady turn
+/// yet, and on it thirteen would sweep less on the inside than the guide prints. So
+/// the library takes the RPK, an exception to the smaller angle.
+const OUTSIDE_ON_THE_WHEEL_RADIUS: f64 = 0.29;
+
+#[test]
+fn on_the_radius_of_the_wheel_most_would_sweep_less_than_the_guide() {
+    let (mut smaller, mut outside, mut most) = (0, 0, 0.0_f64);
+    for ((id, _, inner), radius) in TURNS.into_iter().zip(WHEEL_RADII) {
+        let mut v = vehicle(id);
+        let taken = v.max_steer;
+        let (l, half) = (v.wheelbase(), v.units[0].width / 2.0);
+        v.max_steer = (l / ((radius * radius - l * l).sqrt() - half)).atan();
+        let short = inner_wheel(&v, 180.0) - inner[4];
+        let less = (taken - v.max_steer).to_degrees();
+        println!("{id}: {less:+.3}° less, {short:+.3} m from «Rmin»");
+        smaller += usize::from(less > 0.0);
+        // Beyond the centimetre to which the table prints its radii.
+        outside += usize::from(short > 0.01);
+        most = most.max(short);
+    }
+    assert_eq!((smaller, outside), (15, 13));
+    assert!(
+        (most - OUTSIDE_ON_THE_WHEEL_RADIUS).abs() < 0.0075,
+        "{most:.3} m"
+    );
+}
+
 /// The angles of the front wheels at the end of the turns of 45°, 90° and 180°
 /// that the four templates print («Sudut Kemudi»), in degrees.
 const ANGLES: [(&str, [f64; 3]); 4] = [

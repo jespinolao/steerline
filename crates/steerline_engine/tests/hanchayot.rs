@@ -353,7 +353,7 @@ fn only_the_long_semi_trailer_cannot_hold_its_circle() {
     ] {
         let v = vehicle(id);
         let (_, side) = steady_radii(&v, v.min_front_axle_radius());
-        println!("{id}: {side:.4} m in a full circle");
+        println!("{id}: {side:.4} m in a steady turn");
         assert!((side - inner).abs() < 0.0075, "{id}: {side:.4} m");
     }
 }

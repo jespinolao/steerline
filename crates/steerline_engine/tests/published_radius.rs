@@ -2041,13 +2041,12 @@ const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutsla
 /// turns are computed with (vehicle id, that angle in degrees, how a source
 /// locator quotes it, whether it governs). A rigid one takes the smaller of
 /// that angle and the one its printed radius asks for; an articulated one,
-/// the standard's angle, but for Iceland's and Ontario's, which take the smaller too. Where
-/// it governs, `max_steer` is that angle rounded
+/// the standard's angle, but for Iceland's, Ontario's and California's, which
+/// take the smaller too. Where it governs, `max_steer` is that angle rounded
 /// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
 /// radius on or outside it, never inside; the printed radius of the others is
 /// that of another turn, or, on Ontario's WB-20.5, that of the angle, rounded
 /// (`OWN_TEST`), or they have none (`NO_RADIUS`).
-/// California's, the articulated ones too, take the smaller of the two.
 const DESIGN_ANGLE: [(&str, f64, &str, bool); 63] = [
     ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
     ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),

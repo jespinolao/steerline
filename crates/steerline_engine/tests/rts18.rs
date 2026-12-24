@@ -10,6 +10,7 @@ mod common;
 
 use common::design::{assert_couplings, assert_keeps_its_table, assert_side_view_axles, Design};
 use common::vehicle;
+use steerline_engine::Vehicle;
 
 /// Each vehicle as the guide gives it: `row`, its name in the guide; the
 /// overall length (the figure's 17,90 m on the semi-trailer, whose text says
@@ -123,5 +124,40 @@ fn each_vehicle_steers_the_angle_of_its_tightest_sheet() {
             "{id}: {} rad, the sheet's {angle} rad",
             v.max_steer
         );
+    }
+}
+
+/// How much less than with a shorter wheelbase the tail of two vehicles swings out,
+/// in metres: (vehicle, that wheelbase, the gap). Of the wheelbase that the guide
+/// prints and the one that its sheets fit, each takes the longer, which sweeps more
+/// on the inside: the large truck, the printed 7,10 m, and not the 6,65 m of its
+/// sheets, and the coach, the 7,2 m of its sheets, and not the printed 6,70 m. The
+/// gaps stay in sight here.
+const TAIL_SWINGS_LESS: [(&str, f64, f64); 2] = [
+    ("nz-rts18-camion-grande", 6.65, 0.13),
+    ("nz-rts18-bus-turismo", 6.70, 0.14),
+];
+
+/// How far the outer rear corner of `v`, a rigid vehicle, goes beyond its side when
+/// it sets off with its wheels at full lock, in metres: with its rear axle
+/// `wheelbase` metres behind the front one, and its outer front corner on `radius`.
+fn tail_swing(v: &Vehicle, wheelbase: f64, radius: f64) -> f64 {
+    let unit = &v.units[0];
+    let ahead = unit.front_overhang + wheelbase;
+    // The outer side runs at this distance from the centre of the turn, which is on
+    // the line of the rear axle.
+    let side = (radius * radius - ahead * ahead).sqrt();
+    side.hypot(unit.length - ahead) - side
+}
+
+#[test]
+fn two_tails_swing_out_less_than_with_the_shorter_wheelbase() {
+    for (id, shorter, less) in TAIL_SWINGS_LESS {
+        let v = vehicle(id);
+        let &(_, radius) = TIGHTEST.iter().find(|t| t.0 == id).unwrap();
+        let here = tail_swing(&v, v.wheelbase(), radius);
+        let there = tail_swing(&v, shorter, radius);
+        println!("{id}: {here:.3} m, and {there:.3} m with {shorter} m");
+        assert!((there - here - less).abs() < 0.0075, "{id}: {here:.3} m");
     }
 }

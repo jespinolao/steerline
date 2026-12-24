@@ -173,9 +173,9 @@ fn each_vehicle_drives_the_turn_of_its_plate() {
 }
 
 /// How near the centre of the turn the inner side of each vehicle of the plates
-/// comes in a full circle at full lock, in metres: 0,02 m nearer than in the 180°
+/// comes in a steady turn at full lock, in metres: 0,02 m nearer than in the 180°
 /// turn on the truck, 0,33 m on the WB12 and 0,72 m on the WB15.
-const FULL_CIRCLE: [(&str, f64); 3] = [
+const STEADY_INNER: [(&str, f64); 3] = [
     ("la-rdm-camion", 8.65),
     ("la-rdm-semirremolque-wb12", 5.54),
     ("la-rdm-semirremolque-wb15", 5.31),
@@ -189,10 +189,10 @@ fn every_vehicle_holds_its_circle() {
         let steady = steady_rear_axles(&v, v.min_rear_axle_radius());
         assert!(steady.is_some(), "{}", d.id);
     }
-    for (id, inner) in FULL_CIRCLE {
+    for (id, inner) in STEADY_INNER {
         let v = vehicle(id);
         let (_, side) = steady_radii(&v, v.min_front_axle_radius());
-        println!("{id}: {side:.4} m in a full circle");
+        println!("{id}: {side:.4} m in a steady turn");
         assert!((side - inner).abs() < 0.0075, "{id}: {side:.4} m");
     }
 }
@@ -277,7 +277,7 @@ fn tail_swing(v: &Vehicle) -> f64 {
 /// The bus follows the table, which puts its rear axles farther back than the
 /// plan. With the outer front wheel on the printed 12,0 m in both, it steers the
 /// larger angle, 45,3° and not 41,6°, and sweeps this much more on the inside of
-/// a full circle, the safe side; but its tail swings out this much less on
+/// a steady turn, the safe side; but its tail swings out this much less on
 /// entering the turn, 0,09 m and not 0,17, in metres.
 const SWEEPS_MORE: f64 = 0.45;
 const TAIL_SWINGS_LESS: f64 = 0.07;

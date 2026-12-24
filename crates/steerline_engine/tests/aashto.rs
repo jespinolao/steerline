@@ -232,6 +232,12 @@ const A_BUS_ARTICULATION: f64 = 38.1;
 /// them to 1° in its turn; the WB-28D, on its wide one, stays well below.
 const DOUBLE_ARTICULATIONS: (f64, f64) = (45.0, 70.0);
 
+/// How far outside its printed inside radius the WB-28D passes in the 180° turn of
+/// its figure, in metres: the turn ends before its last trailer settles. That
+/// radius is the one of the sustained turn, and there the model comes in to it, on
+/// the printed centimetre. The gap stays in sight here.
+const WB_28D_OUTSIDE_IN_180: f64 = 0.12;
+
 #[test]
 fn the_minimum_turn_of_the_vehicles_from_paraguay_is_at_least_as_wide_as_the_published_path() {
     let mut failures = Vec::new();
@@ -247,10 +253,12 @@ fn the_minimum_turn_of_the_vehicles_from_paraguay_is_at_least_as_wide_as_the_pub
                 t.centreline
             ));
         }
-        // The inside radius of the WB-28D is that of the sustained turn: the
-        // 180° one ends before its last trailer settles, 0,12 m farther out.
-        // It comes out on the printed centimetre.
+        // The WB-28D is held to its inside radius in the sustained turn.
         let (inner, inside) = if id == "aashto-wb-28d" {
+            let outside = t.inner - inside;
+            if (outside - WB_28D_OUTSIDE_IN_180).abs() > 0.005 {
+                failures.push(format!("{id}: {outside:.4} m outside in the 180° turn"));
+            }
             let v = vehicle(id);
             let steady = steady_radii(&v, v.min_front_axle_radius()).1;
             (steady, inside + 0.002)

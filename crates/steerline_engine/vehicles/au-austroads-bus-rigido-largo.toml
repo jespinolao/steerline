@@ -38,7 +38,7 @@ document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G3
 locator = "Figure 2.5 «Long rigid bus (14.5 m)», p. 4: planta acotada con «2600» del frente al eje delantero, «8400» del eje delantero al centro del tándem, «3500» de ese centro a la cola, «1300» entre los ejes del tándem, «14500» de largo y «2500» de ancho; 2.1 «Austroads Design Vehicle Library», p. 3"
 variant = "Standard"
 fields = ["length", "width", "front_overhang", "wheelbase", "rear_overhang"]
-derived = "El tándem trasero, de 1,30 m entre ejes, se trata con un eje equivalente en su centro, al que la figura acota la distancia entre ejes y el voladizo trasero. La guía no dice si su eje trasero es dirigido: se toma fijo, el eje equivalente en el centro del tándem, como en los vehículos de la biblioteca. Cierre: 2,60 + 8,40 + 3,50 = 14,50 m; desde el último eje, la cola queda a 3,50 − 0,65 = 2,85 m."
+derived = "El tándem trasero, de 1,30 m entre ejes, se trata con un eje equivalente en su centro, al que la figura acota la distancia entre ejes y el voladizo trasero. La guía no dice si su eje trasero es dirigido: se toma fijo, el eje equivalente en el centro del tándem, como en la mayoría de los vehículos de la biblioteca. Cierre: 2,60 + 8,40 + 3,50 = 14,50 m; desde el último eje, la cola queda a 3,50 − 0,65 = 2,85 m."
 
 [[sources]]
 document = "Austroads · Design Vehicles and Turning Path Templates Guide (AP-G34-23, 4.ª edición, mayo de 2023)"

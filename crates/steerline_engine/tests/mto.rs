@@ -282,6 +282,22 @@ fn the_wb_20_5_turns_on_the_centreline_radius_of_the_guide() {
     assert!((0.0..0.01).contains(&outside), "{outside:.4} m");
 }
 
+/// The angle that the retired manual would ask of the WB-20.5, in degrees, with the
+/// 14 m that it gives its outer front wheel. It is smaller than the 29,2° of the
+/// guide, which governs because it is in force. The gap stays in sight here.
+const ON_THE_RETIRED_RADIUS: f64 = 28.85;
+
+#[test]
+fn the_retired_manual_would_turn_the_wb_20_5_less() {
+    let v = vehicle(WB_20_5);
+    let (l, half) = (v.wheelbase(), v.units[0].width / 2.0);
+    let angle = (l / ((14.0 * 14.0 - l * l).sqrt() - half)).atan();
+    println!("{:.4}° on 14 m", angle.to_degrees());
+    let apart = angle.to_degrees() - ON_THE_RETIRED_RADIUS;
+    assert!(apart.abs() < 0.0075, "{:.4}°", angle.to_degrees());
+    assert!(angle < v.max_steer);
+}
+
 /// Exhibit 9O of the supplement: the width of the pavement of a turning roadway of
 /// one lane by the radius of its inner edge, in metres, for «Design Traffic
 /// Condition C», that of the WB-15 and the WB-17.5 («Case I»). It is the width that

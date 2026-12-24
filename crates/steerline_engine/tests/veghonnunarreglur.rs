@@ -430,21 +430,25 @@ fn tail_swing(v: &Vehicle) -> f64 {
     -lowest - v.units[0].width / 2.0
 }
 
-/// The tail of each model swings out of the entry as far as on its plate, to 4
-/// cm. The articulated bus's, 2,90 m behind its third axle and not the 4,00 m of
-/// the plan of its plate, swings out 0,17 m, not 0,37 m.
+/// How much less than on its plate the tail of the articulated bus swings out, in
+/// metres: 0,17 m, not 0,37 m. It goes 2,90 m behind its third axle, and not the
+/// 4,00 m of the plan of that plate. The gap stays in sight here.
+const TAIL_SWINGS_LESS: f64 = 0.20;
+
+/// The tail of each other model swings out of the entry as far as on its plate, to
+/// 4 cm.
 #[test]
 fn each_tail_swings_out_as_on_its_plate_but_the_articulated_buss() {
     let mut failures = Vec::new();
     for p in &PLATES {
         let swing = tail_swing(&vehicle(p.id));
         println!("{}: {swing:.3} m against {} m", p.id, p.tail);
-        let expected = if p.id == ARTICULATED_BUS {
-            0.17
+        let kept = if p.id == ARTICULATED_BUS {
+            (p.tail - swing - TAIL_SWINGS_LESS).abs() < 0.01
         } else {
-            p.tail
+            (swing - p.tail).abs() <= 0.04
         };
-        if (swing - expected).abs() > 0.04 {
+        if !kept {
             failures.push(format!("{}: {swing:.3} m", p.id));
         }
     }

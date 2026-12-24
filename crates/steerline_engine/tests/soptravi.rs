@@ -277,7 +277,7 @@ fn the_king_pin_puts_the_t3_s2_on_its_inner_radius() {
     );
 }
 
-/// Every vehicle holds the circle of its radius. In a full circle the two
+/// Every vehicle holds the circle of its radius. In a steady turn the two
 /// combinations come nearer the centre than in the 180° turn of their plates: to
 /// 4,85 and 5,09 m.
 #[test]
@@ -296,7 +296,7 @@ fn every_vehicle_holds_the_circle_of_its_radius() {
     ] {
         let v = vehicle(id);
         let (_, side) = steady_radii(&v, v.min_front_axle_radius());
-        println!("{id}: {side:.4} m in a full circle");
+        println!("{id}: {side:.4} m in a steady turn");
         assert!((side - inner).abs() < ROUNDING, "{id}: {side:.4} m");
     }
 }

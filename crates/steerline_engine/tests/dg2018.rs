@@ -172,14 +172,14 @@ const STEER_SLACK: f64 = 0.1;
 /// 31,56° for the BA-1; 50,1° against 53,58° for the C2R1): in their tables
 /// the angle still rises from the 150° row to the 180° one, so it is the
 /// largest reached in that turn, not the lock. The radius rules: the model
-/// turns with the larger angle, the side on which the inner path is wider.
-/// Stated in each vehicle's file.
-const STEER_FROM_THE_RADIUS: [&str; 5] = [
-    "dg2018-b2",
-    "dg2018-b3-1",
-    "dg2018-b4-1",
-    "dg2018-ba-1",
-    "dg2018-c2r1",
+/// turns with the larger angle, by these degrees, the side on which the inner
+/// path is wider. Stated in each vehicle's file. The gaps stay in sight here.
+const STEER_FROM_THE_RADIUS: [(&str, f64); 5] = [
+    ("dg2018-b2", 0.83),
+    ("dg2018-b3-1", 0.24),
+    ("dg2018-b4-1", 0.35),
+    ("dg2018-ba-1", 0.16),
+    ("dg2018-c2r1", 3.48),
 ];
 
 /// The angle the tables print: that of the outer front wheel, the line from
@@ -242,10 +242,10 @@ fn the_180_degree_turn_is_at_least_as_wide_as_the_table() {
                 "{id}: fitted to the published inside radius, but the inside path {inner:.4} m is more than {INNER_FIT} m inside the published {inside} m"
             ));
         }
-        if STEER_FROM_THE_RADIUS.contains(&id) {
-            if angle <= steer {
+        if let Some(&(_, more)) = STEER_FROM_THE_RADIUS.iter().find(|s| s.0 == id) {
+            if (angle - steer - more).abs() > 0.0075 {
                 failures.push(format!(
-                    "{id}: steering {angle:.2}° not above the printed {steer}°"
+                    "{id}: steering {angle:.3}° not {more}° above the printed {steer}°"
                 ));
             }
         } else if (angle - steer).abs() > STEER_SLACK {
@@ -270,4 +270,20 @@ fn the_180_degree_turn_is_at_least_as_wide_as_the_table() {
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");
+}
+
+/// How far outside its published inside radius the truck with trailer passes in the
+/// library's turn, in metres: its row only comes out of the tables' own. Stated in
+/// its file. The gap stays in sight here.
+const C2R1_INNER_UNREACHED: f64 = 0.48;
+
+#[test]
+fn in_the_turn_of_the_library_the_truck_with_trailer_stays_outside_its_table() {
+    let row = TABLE.iter().find(|row| row.id == "dg2018-c2r1").unwrap();
+    let outside = minimum_turn(row.id).inner - row.inside;
+    println!("{outside:.4} m outside");
+    assert!(
+        (outside - C2R1_INNER_UNREACHED).abs() < ROUNDING,
+        "{outside:.4} m"
+    );
 }
