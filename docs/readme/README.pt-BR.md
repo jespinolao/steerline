@@ -28,7 +28,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 
 ## Destaques
 
-- **Mais de 300 veículos**: veículos de projeto das normas de mais de 20 países e regiões, e automóveis, ônibus, caminhões, motocicletas e máquinas com os dados do fabricante, além dos seus **veículos personalizados**.
+- **Mais de 300 veículos**: veículos de projeto das normas de mais de 30 países e regiões, e automóveis, ônibus, caminhões, motocicletas e máquinas com os dados do fabricante, além dos seus **veículos personalizados**.
 - **Cada medida tem a sua fonte**: cada valor diz de que documento vem.
 - **Reboques e veículos articulados**: caminhões-tratores com semirreboque, combinações de dois semirreboques e ônibus articulados, com as posições que passam do limite de articulação em vermelho.
 - **Direção traseira e articulação do chassi**: direção traseira em contrafase, direção somente traseira (empilhadeiras, reach stackers), carregadeiras e caminhões articulados no centro, motoniveladoras que esterçam as rodas dianteiras e articulam o chassi, e giro por deslizamento.
@@ -64,6 +64,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 | Letônia | LVC | 11 | — |
 | Polônia | WR-D-31-1 | 9 | WR-D-24-2 |
 | Tchéquia | Metodika 2015 | 4 | — |
+| Eslováquia | SSC | 8 | — |
 | Israel | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | China | JTG D20 | 3 | CJJ 37-2012 |
 | Hong Kong | TPDM | 11 | — |

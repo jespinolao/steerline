@@ -98,6 +98,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("za-redbook-camion", 0) => return commercial::truck_with_cab(sketch, 2.02),
         ("za-redbook-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.02),
         ("cz-metodika-camion", 0) => return commercial::truck_with_cab(sketch, 2.30),
+        ("sk-ssc-furgon", 0) => return commercial::van(sketch),
+        ("sk-ssc-camion-2-ejes", 0) => return commercial::truck_with_cab(sketch, 2.18),
+        ("sk-ssc-camion-3-ejes", 0) => return commercial::truck_with_cab(sketch, 2.12),
+        ("sk-ssc-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.12),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -145,6 +149,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("il-hanchayot-semirremolque-wb15", 0) => return commercial::cabover_tractor(sketch, 2.9),
         ("za-redbook-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         ("cz-metodika-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.39),
+        ("sk-ssc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.4),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -524,6 +529,15 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // El furgón de Letonia, cuya guía no da el neumático: el de los demás
         // furgones de diseño.
         "lv-lvc-furgon" => tyre(235., 65., 16.),
+        // El furgón y el camión de dos ejes de Eslovaquia, cuyo estudio no da el
+        // neumático: el de los demás furgones de diseño y uno corriente en los
+        // camiones de 12 t.
+        "sk-ssc-furgon" => tyre(235., 65., 16.),
+        "sk-ssc-camion-2-ejes" => tyre(265., 70., 19.5),
+        // Y sus buses: los que da el catálogo de su fabricante, en el articulado
+        // el de los ejes traseros.
+        "sk-ssc-bus" => tyre(285., 70., 19.5),
+        "sk-ssc-bus-articulado" => tyre(275., 70., 22.5),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

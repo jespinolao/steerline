@@ -1,0 +1,77 @@
+# Tracto con semirremolque 16,50 m (SSC): el vehículo de diseño de las
+# intersecciones, los enlaces y las turboglorietas de Eslovaquia, tracto de
+# dos ejes y semirremolque de tres, TP 73 6102 (2024), Tabuľka 18.
+id = "sk-ssc-semirremolque"
+name = "Tracto con semirremolque 16,50 m (SSC)"
+class = "Vozidlá s max. dĺžkou 16,5 m - súpravy ťahača s návesom, autobusy s 2, 3 a viac nápravami"
+# asin(3.80 / 8.30) = 27.247°
+max_steer = 0.475554
+silueta = "semirremolque"
+
+[[units]]
+length = 6.070
+width = 2.550
+height = { metres = 4.01, basis = "reference", document = "Schmitz Cargobull · S.KO COOL SMART EXECUTIVE PLUS (hoja S.KO-COOL-FLY-DE1GB-9249-2518)", locator = "p. 4, «Technical Data», «S.KO COOL SMART Box Semi-trailer»: «Overall height, unloaded (HA)» approx. 4,009 mm, con «Overall length (LA)» approx. 13,600 mm", derived = "El TP no da el alto de sus vehículos: su tabla los acota solo a lo largo. Se toma el del semirremolque más alto de los corrientes en Europa cuya hoja se pudo leer, el frigorífico S.KO COOL SMART de Schmitz Cargobull: 4009 mm en vacío, 4,009 m, redondeados hacia arriba al centímetro (lado seguro). Cabe en el máximo legal de un tracto con semirremolque en Eslovaquia, 4,08 m: los 4,00 m de cada vehículo y un 2 % más (Vyhláška č. 134/2018 Z. z., § 4 ods. 2 b)). Se toma solo su alto: sus 2,60 m de ancho son los que la ley permite a los isotérmicos, y el TP dibuja el conjunto de unos 2,50 m. El semirremolque de cortinas Profi Liner de Krone mide 4,000 m (hoja VF/Beu - 03/2020), y la metodología checa de curvas de barrido (2015, Tabulka 1, p. 7) da ese alto a un conjunto con estas mismas cotas; el estudio RÚ 3/2012 de la Slovenská správa ciest da 4,000 m al tracto del suyo y 3,950 m a su caja (Príloha 8, p. 68). Dos valores mayores pasan del máximo legal y no se toman: el dibujo de la tabla, leído con los 13,61 m de la caja como escala, la pone a 4,6 m, y el estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 4,20 m a sus conjuntos, el máximo legal de los portavehículos. Se aplica también al tracto, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.430
+rear_overhang = 0.840
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.730
+
+[units.steer_axle]
+position = 1.430
+track = 2.250
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.230
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 13.610
+width = 2.550
+height = { metres = 4.01, basis = "reference", document = "Schmitz Cargobull · S.KO COOL SMART EXECUTIVE PLUS (hoja S.KO-COOL-FLY-DE1GB-9249-2518)", locator = "p. 4, «Technical Data», «S.KO COOL SMART Box Semi-trailer»: «Overall height, unloaded (HA)» approx. 4,009 mm, con «Overall length (LA)» approx. 13,600 mm", derived = "El TP no da el alto de sus vehículos: su tabla los acota solo a lo largo. Se toma el del semirremolque más alto de los corrientes en Europa cuya hoja se pudo leer, el frigorífico S.KO COOL SMART de Schmitz Cargobull: 4009 mm en vacío, 4,009 m, redondeados hacia arriba al centímetro (lado seguro). Cabe en el máximo legal de un tracto con semirremolque en Eslovaquia, 4,08 m: los 4,00 m de cada vehículo y un 2 % más (Vyhláška č. 134/2018 Z. z., § 4 ods. 2 b)). Se toma solo su alto: sus 2,60 m de ancho son los que la ley permite a los isotérmicos, y el TP dibuja el conjunto de unos 2,50 m. El semirremolque de cortinas Profi Liner de Krone mide 4,000 m (hoja VF/Beu - 03/2020), y la metodología checa de curvas de barrido (2015, Tabulka 1, p. 7) da ese alto a un conjunto con estas mismas cotas; el estudio RÚ 3/2012 de la Slovenská správa ciest da 4,000 m al tracto del suyo y 3,950 m a su caja (Príloha 8, p. 68). Dos valores mayores pasan del máximo legal y no se toman: el dibujo de la tabla, leído con los 13,61 m de la caja como escala, la pone a 4,6 m, y el estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 4,20 m a sus conjuntos, el máximo legal de los portavehículos" }
+front_overhang = 1.610
+rear_overhang = 4.250
+corner_chamfer = 0.0
+towed_from_hitch = 7.750
+
+[units.rear_axle]
+position = 9.360
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerstvo dopravy SR (Eslovaquia) · TP 73 6102, Projektovanie ciest (vigente desde el 1 de abril de 2024)"
+locator = "Tabuľka 18 «Návrhové vozidlo pre základné skupiny vozidiel», p. 46, «Vozidlá s max. dĺžkou 16,5 m - súpravy ťahača s návesom, autobusy s 2, 3 a viac nápravami»: largo 16,5 m y vista lateral acotada: 1,43 y 3,80 m en el tracto; el pivote, 0,73 m delante del eje trasero; y el semirremolque, de 13,61 m, con 1,61 m del frente al pivote y 7,75 m del pivote al centro de sus tres ejes"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,43 + 3,80 − 0,73 + 7,75 + 4,25 = 16,50 m, con 13,61 − 1,61 − 7,75 = 4,25 m de voladizo trasero del semirremolque. Los tres ejes, a 1,33 m uno de otro en el dibujo, se tratan con uno equivalente en el del centro, donde los acota la tabla. La cola del tracto, que no acota, se lee en su dibujo, con los 13,61 m de la caja como escala, 0,84 m detrás de su eje trasero"
+
+[[sources]]
+document = "Ministerstvo dopravy SR (Eslovaquia) · TP 73 6102, Projektovanie ciest (vigente desde el 1 de abril de 2024)"
+locator = "Obrázok 48, p. 46: las dos plantas del conjunto, con su largo acotado, «16.50»; Tabuľka 8, p. 22, y su texto: las medidas de los grupos de vehículos salen de la Vyhláška č. 134/2018 Z. z., «Hodnoty vychádzajú z [Z27]»"
+variant = "Standard"
+fields = ["width"]
+derived = "El TP no acota el ancho. En las dos plantas, con los 16,50 m como escala, el conjunto mide 2,45 y 2,51 m, y la Vyhláška č. 134/2018 Z. z., de donde salen las medidas de los grupos, permite 2,55 m a estos vehículos, y 2,60 m solo a los isotérmicos (§ 4 ods. 2). Se toman los 2,55 m, más que en los dos dibujos (lado seguro)"
+
+[[sources]]
+document = "Ministerstvo dopravy SR (Eslovaquia) · TP 73 6102, Projektovanie ciest (vigente desde el 1 de abril de 2024)"
+locator = "Tabuľka 18 y Obrázok 48, p. 46: dibujan las ruedas sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el TP no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,55 − 0,30 = 2,250 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerstvo dopravy SR (Eslovaquia) · TP 73 6102, Projektovanie ciest (vigente desde el 1 de abril de 2024)"
+locator = "Obrázok 48 «Prejazdové krivky návrhového vozidla pre stanovenie minimálneho polomeru nárožia», a), p. 46: el barrido del conjunto en la esquina de 90° de menor radio, 9,0 m (Tabuľka 19), con la trayectoria del centro de su eje delantero dibujada; su arco más cerrado mide 8,3 m de radio, leídos a escala"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El TP no imprime un radio de giro. Se lee en la figura con que fija el menor radio de sus esquinas, con los 16,50 m del conjunto como escala: el círculo que mejor pasa por los 8 m más cerrados de la trayectoria del centro del eje delantero mide de 8,1 a 8,4 m de radio, según la lectura, y el de sus 4 m más cerrados, unos 8,0 m; se toman 8,30 m (lado seguro). δ = asin(L / R) = asin(3,80 / 8,30) = 27,247°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Un conjunto real puede girar más cerrado, pero el TP no lo dice. Con él, la esquina delantera exterior de la carrocería pasa a 10,11 m del centro, dentro de los 12,50 m del círculo legal (Vyhláška č. 134/2018 Z. z., § 10 ods. 4). Llevado por la trayectoria dibujada, el modelo barre la banda de la figura, a 0,1 m o menos (prueba crates/steerline_engine/tests/ssc.rs). El TP no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministerstvo dopravy SR (Eslovaquia) · TP 73 6102, Projektovanie ciest (vigente desde el 1 de abril de 2024)"
+locator = "Obrázok 48, p. 46: las plantas dibujan cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantas"

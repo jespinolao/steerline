@@ -1,0 +1,62 @@
+# Bus M3 11,79 m (SSC): el vehículo de la «kategória M3», bus de dos ejes,
+# vehículo de diseño de Eslovaquia, estudio RÚ 3/2012 de la Slovenská správa
+# ciest (SSC), Príloha 5.
+id = "sk-ssc-bus"
+name = "Bus M3 11,79 m (SSC)"
+class = "kategória M3"
+# atan(6.180 / (sqrt(11.10² - 8.530²) - 1.2650)) = 46.631°
+max_steer = 0.813868
+silueta = "bus"
+
+[[units]]
+length = 11.790
+width = 2.530
+height = { metres = 3.4, basis = "reference", document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)", locator = "p. 4, «Dimensions», eCitaro 2 doors y 3 doors: «Height [mm]» 3.400, con «Length [mm]» 12.135", derived = "El estudio imprime 2,950 m (p. 44), el alto de su bus, el SOR BN 12, sin el climatizador que ofrece su catálogo. Se toma el del bus de línea más alto de los corrientes de unos 12 m que se venden en la Unión Europea y cuya ficha cita la biblioteca, el Mercedes-Benz eCitaro, de 12,135 m: 3400 mm, 3,400 m (lado seguro). Su fabricante lo ofrece en Eslovaquia: la edición eslovaca de esa ficha («eCITARO. Prehľad o technických údajoch a výbavy.», p. 4) da el mismo alto. El Citaro LE, del mismo fabricante, llega a 3500 mm, pero solo con equipos opcionales, y no se toma. El estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 4,00 m a sus buses: toma el máximo legal (Vyhláška č. 134/2018 Z. z., § 4 ods. 2), no el alto de un bus de línea" }
+front_overhang = 2.350
+rear_overhang = 3.260
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.350
+track = 2.040
+tyre_width = 0.49
+
+[units.rear_axle]
+position = 8.530
+track = 2.040
+tyre_width = 0.49
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 5, p. 44, «kategória M3», «Technické parametre vozidla»: «dĺžka» 11,790, «šírka» 2,530, «previs predný» 2,350 y «rázvor 1 - 2» 6,180 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El estudio no acota el voladizo trasero: es lo que cierra el largo, 11,790 − 2,350 − 6,180 = 3,260 m"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 5, p. 44, «kategória M3»: «rozchod - náprava 1» 2,040 y «rozchod - náprava 2» 2,040 m; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,530 − 2,040 = 0,490 m en los dos ejes. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 5, plantilla de 40°, p. 45: el círculo rotulado «R11,1», por el que pasa la esquina delantera exterior de la carrocería; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La plantilla dibuja el círculo de ese radio, y la esquina delantera exterior de la carrocería lo recorre: leída con el círculo como escala, pasa entre 10,9 y 11,1 m de su centro. Se pone sobre él. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,180 m, a = 2,350 m, w = 2,530 m y R = 11,10 m: atan(6,180 / (√(11,10² − 8,530²) − 1,2650)) = 46,631°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 6,53 m de ancho, y la dibujada, a 6,47 m, leídos a ±0,10 m, con el bus dibujado de unos 3,0 m de ancho (prueba crates/steerline_engine/tests/ssc.rs)"
+
+[[sources]]
+document = "SOR Libchavy · SOR BN 10,5 / BN 12, Městský autobus, catálogo en checo (archivo de septiembre de 2018)"
+locator = "tabla «Parametry vozidel», columna «BN 12»: «Délka» 11 790 mm, «Rozvor náprav» 6 180 mm, «Šířka» 2 525 mm, «Výška» 2 950 mm y «Obrysový poloměr zatáčení» 11,1 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Es el bus del estudio: tiene su largo, su batalla, su ancho, que el estudio redondea a 2,530 m, y su alto. Su fabricante da el mismo radio que rotula la plantilla, 11,1 m, y dice que es el de la carrocería («obrysový»)"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 5, plantillas, pp. 45 a 51: dibujan la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

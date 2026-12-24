@@ -236,10 +236,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 324);
+    assert_eq!(ids.len(), 332);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 324);
+    assert_eq!(ids.len(), 332);
 }
 
 #[test]
@@ -390,6 +390,7 @@ fn every_builtin_names_its_silhouette() {
             | "il-hanchayot-automovil"
             | "za-redbook-automovil"
             | "cz-metodika-automovil"
+            | "sk-ssc-automovil"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -448,6 +449,7 @@ fn every_builtin_names_its_silhouette() {
             | "il-hanchayot-bus"
             | "za-redbook-bus"
             | "cz-metodika-bus-3-ejes"
+            | "sk-ssc-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -521,6 +523,10 @@ fn every_builtin_names_its_silhouette() {
             | "za-redbook-camion"
             | "za-redbook-camion-remolque"
             | "cz-metodika-camion"
+            | "sk-ssc-furgon"
+            | "sk-ssc-camion-2-ejes"
+            | "sk-ssc-camion-3-ejes"
+            | "sk-ssc-camion-remolque"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -582,6 +588,7 @@ fn every_builtin_names_its_silhouette() {
             | "il-hanchayot-semirremolque-wb15"
             | "za-redbook-semirremolque"
             | "cz-metodika-semirremolque"
+            | "sk-ssc-semirremolque"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
@@ -597,6 +604,7 @@ fn every_builtin_names_its_silhouette() {
             | "lv-lvc-bus-articulado"
             | "il-hanchayot-bus-articulado"
             | "il-hanchayot-bus-articulado-largo"
+            | "sk-ssc-bus-articulado"
             | "aashto-a-bus" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),

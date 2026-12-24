@@ -28,7 +28,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 
 ## Najważniejsze funkcje
 
-- **Ponad 300 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 20 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
+- **Ponad 300 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 30 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
 - **Każdy wymiar ma swoje źródło**: przy każdej wartości podano dokument, z którego pochodzi.
 - **Przyczepy, naczepy i pojazdy przegubowe**: ciągniki siodłowe z jedną lub dwiema naczepami i autobusy przegubowe; położenia, w których kąt w przegubie przekracza wartość maksymalną, są rysowane na czerwono.
 - **Skręt osi tylnej i przegub ramy**: koła tylne skręcające przeciwnie do przednich, skręt samą osią tylną (wózki widłowe, reach stackery), ładowarki i wozidła z przegubem środkowym, równiarki z kierowanymi kołami przednimi i przegubem ramy oraz sterowanie burtowe.
@@ -64,6 +64,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Łotwa | LVC | 11 | — |
 | Polska | WR-D-31-1 | 9 | WR-D-24-2 |
 | Czechy | Metodika 2015 | 4 | — |
+| Słowacja | SSC | 8 | — |
 | Izrael | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | Chiny | JTG D20 | 3 | CJJ 37-2012 |
 | Hongkong | TPDM | 11 | — |

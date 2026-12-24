@@ -787,6 +787,19 @@ Y cuatro vehículos de diseño de Chequia, los de la *Metodika pro rozšíření
 | `cz-metodika-semirremolque` | Tracto con semirremolque NS, 16,50 m | Návěsová souprava |
 | `cz-metodika-bus-3-ejes` | Bus de tres ejes BUS15, 14,95 m | Dálkový a linkový autobus |
 
+Y ocho vehículos de diseño de Eslovaquia: el tracto con semirremolque de 16,50 m del TP 73 6102 (*Projektovanie ciest*, 2024), el de sus intersecciones, y los siete del estudio de curvas de barrido que publicó su administración de carreteras, la Slovenská správa ciest (RÚ 3/2012): un automóvil, un furgón, dos camiones, dos buses, uno de ellos articulado, y un camión con remolque. Las plantillas del estudio dan el radio que traza la esquina delantera exterior de la carrocería, impreso en cinco vehículos y leído a escala en el camión de tres ejes y en el camión con remolque, y ahí pone esa esquina cada uno; el del tracto con semirremolque, en el centro del eje delantero, se lee en la figura de su norma. El automóvil, el furgón, el camión de dos ejes y los buses toman un alto mayor que el impreso, que es el de un sedán bajo, un furgón de techo bajo, una cabina sin su caja y un bus sin climatizador. Las normas eslovacas hacen depender la fricción lateral también del peralte, así que no hay una tabla. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `sk-ssc-automovil` | Automóvil M1, 4,57 m | kategória M1 |
+| `sk-ssc-furgon` | Furgón N1, 5,51 m | kategória N1 |
+| `sk-ssc-camion-2-ejes` | Camión N2, 8,68 m | kategória N2 |
+| `sk-ssc-camion-3-ejes` | Camión N3, 9,80 m | kategória N3 |
+| `sk-ssc-bus` | Bus M3, 11,79 m | kategória M3 |
+| `sk-ssc-bus-articulado` | Bus articulado M3, 18,75 m | kategória M3 – kĺbový autobus |
+| `sk-ssc-camion-remolque` | Camión con remolque N3, 18,75 m | kategória N3 prívesová súprava |
+| `sk-ssc-semirremolque` | Tracto con semirremolque, 16,50 m | Vozidlá s max. dĺžkou 16,5 m - súpravy ťahača s návesom, autobusy s 2, 3 a viac nápravami |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

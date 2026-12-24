@@ -1,0 +1,55 @@
+# Camión N2 8,68 m (SSC): el vehículo de la «kategória N2», camión de dos ejes
+# de 3,5 a 12 t, vehículo de diseño de Eslovaquia, estudio RÚ 3/2012 de la
+# Slovenská správa ciest (SSC), Príloha 4.
+id = "sk-ssc-camion-2-ejes"
+name = "Camión N2 8,68 m (SSC)"
+class = "kategória N2"
+# atan(4.815 / (sqrt(8.15² - 6.177²) - 1.1430)) = 49.081°
+max_steer = 0.856624
+silueta = "camion"
+
+[[units]]
+length = 8.682
+width = 2.286
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», de la caja M.KO para camiones: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm; y, entre sus ventajas, «M.KO motor vehicles from 12t»", derived = "El estudio imprime 2,550 m (p. 36), el alto de la cabina, y un camión de su clase, de hasta 12 t, lleva detrás una caja más alta. Se toma el más alto de los corrientes cuya hoja se pudo leer: el de un camión con la caja M.KO, que Schmitz Cargobull ofrece desde 12 t y desde 6,050 m de largo interior, hasta 4000 mm de alto total, 4,000 m. Es también el máximo legal de Eslovaquia (Vyhláška č. 134/2018 Z. z., § 4 ods. 2), que el estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) toma para sus camiones grandes, y el alto que imprime otra guía de diseño de la región, la letona de intersecciones (agosto de 2025, anexo B, B.1. tabula, p. 108), para un camión de dos ejes casi igual, de 9,22 m de largo, 2,30 m de ancho y 1,36 m de voladizo delantero. La metodología checa de curvas de barrido (2015, Tabulka 1, p. 7) da 3,80 m a su camión N2, de 10,10 m de largo: se toma el mayor (lado seguro)" }
+front_overhang = 1.362
+rear_overhang = 2.505
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.362
+track = 1.810
+tyre_width = 0.476
+
+[units.rear_axle]
+position = 6.177
+track = 1.660
+tyre_width = 0.626
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 4, p. 36, «kategória N2», «Technické parametre vozidla»: «dĺžka» 8,682, «šírka» 2,286, «previs predný» 1,362 y «rázvor 1 - 2» 4,815 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El estudio no acota el voladizo trasero: es lo que cierra el largo, 8,682 − 1,362 − 4,815 = 2,505 m"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 4, p. 36, «kategória N2»: «rozchod - náprava 1» 1,810 y «rozchod - náprava 2» 1,660 m; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,286 − 1,810 = 0,476 m delante; 2,286 − 1,660 = 0,626 m detrás. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 4, plantilla de 40°, p. 37: el círculo rotulado «R8,15», por el que pasa la esquina delantera exterior de la carrocería; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La plantilla dibuja el círculo de ese radio, y la esquina delantera exterior de la carrocería lo recorre: leída con el círculo como escala, pasa entre 8,2 y 8,4 m de su centro. Se pone sobre él. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 4,815 m, a = 1,362 m, w = 2,286 m y R = 8,15 m: atan(4,815 / (√(8,15² − 6,177²) − 1,1430)) = 49,081°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 5,12 m de ancho, y la dibujada, a 5,06 m, leídos a ±0,09 m (prueba crates/steerline_engine/tests/ssc.rs)"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 4, plantillas, pp. 37 a 43: dibujan la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

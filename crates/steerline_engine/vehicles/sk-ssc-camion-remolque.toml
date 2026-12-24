@@ -1,0 +1,87 @@
+# Camión con remolque N3 18,75 m (SSC): el conjunto de la «kategória N3
+# prívesová súprava», el camión N3 de tres ejes con un remolque O3 de dos,
+# vehículo de diseño de Eslovaquia, estudio RÚ 3/2012 de la Slovenská správa
+# ciest (SSC), Príloha 9. El remolque se modela con dos unidades, como gira:
+# su eje delantero, que dirige la lanza, y la caja sobre él.
+id = "sk-ssc-camion-remolque"
+name = "Camión con remolque N3 18,75 m (SSC)"
+class = "kategória N3 prívesová súprava"
+# atan(5.500 / (sqrt(10.30² - 6.800²) - 1.2750)) = 40.405°
+max_steer = 0.705204
+silueta = "camion"
+
+[[units]]
+length = 9.800
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)", locator = "Príloha 9, p. 76, «kategória N3 prívesová súprava», tabla del camión «N3»: «výška» 4,000 m" }
+front_overhang = 1.300
+rear_overhang = 3.000
+corner_chamfer = 0.0
+hitch_from_rear_axle = 3.000
+
+[units.steer_axle]
+position = 1.300
+track = 2.100
+tyre_width = 0.45
+
+[units.rear_axle]
+position = 6.800
+track = 1.830
+tyre_width = 0.72
+
+[[units]]
+length = 2.950
+width = 2.400
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: el estudio no da el alto de esta unidad, el eje delantero del remolque, que dirige la lanza. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.500
+corner_chamfer = 0.0
+towed_from_hitch = 2.450
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.450
+track = 2.100
+tyre_width = 0.30
+
+[[units]]
+length = 8.300
+width = 2.400
+height = { metres = 3.5, basis = "design", document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)", locator = "Príloha 9, p. 76, «kategória N3 prívesová súprava», tabla del remolque «O3»: «výška» 3,500 m" }
+front_overhang = 1.800
+rear_overhang = 0.800
+corner_chamfer = 0.0
+towed_from_hitch = 5.700
+
+[units.rear_axle]
+position = 7.500
+track = 2.100
+tyre_width = 0.30
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 9, p. 76, «kategória N3 prívesová súprava», «Technické parametre vozidla»: camión «N3»: «dĺžka» 9,800, «šírka» 2,550, «previs predný» 1,300, «rázvor 1 - 2» 4,800 y «rázvor 2 - 3» 1,400 m; remolque «O3»: «dĺžka» 8,300, «šírka» 2,400, «previs predný» 1,800 y «rázvor 1 - 2» 5,700 m; no acota el enganche, la lanza ni el largo del conjunto"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Camión: los dos ejes traseros, a 1,400 m uno de otro, se tratan con un eje equivalente en su centro: 4,800 + 0,700 = 5,500 m de batalla, y 9,800 − 1,300 − 5,500 = 3,000 m de voladizo trasero. Remolque: 8,300 − 1,800 − 5,700 = 0,800 m de voladizo trasero. En las plantillas de 40°, 90°, 120° y 140° (pp. 77, 80, 81 y 82), el conjunto en reposo tiene el enganche en la cola del camión, y de él al eje delantero del remolque hay de 2,27 a 2,38 m, leídos con la batalla de 5,700 m del remolque como escala. Se toman 2,450 m, los que cierran el largo máximo legal de un camión con un remolque, 18,75 m (Vyhláška č. 134/2018 Z. z., § 4 ods. 2), porque el estudio dice que respeta los largos máximos (p. 10): 9,800 + 2,450 + 5,700 + 0,800 = 18,750 m (lado seguro). El eje delantero, con su lanza, se cierra 0,500 m detrás, como supuesto del complemento, y queda bajo la caja"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 9, p. 76, «kategória N3 prívesová súprava»: camión, «rozchod - náprava 1» 2,100, «rozchod - náprava 2» 1,830 y «rozchod - náprava 3» 1,830 m; remolque, 2,100 m en sus dos ejes; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,550 − 2,100 = 0,450 m en el eje delantero del camión; 2,550 − 1,830 = 0,720 m en los traseros; 2,400 − 2,100 = 0,300 m en los del remolque. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 9, plantilla de 40°, p. 77: sin radio rotulado, la esquina delantera exterior del camión recorre un arco de 10,3 m de radio, leídos a escala; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El estudio no rotula el radio del conjunto: se lee en su plantilla más cerrada, con los largos del camión y del remolque en reposo como escala. El círculo que mejor pasa por las puntas de esa esquina mide de 10,1 a 10,4 m de radio, según el tramo que se tome, y se toman 10,3 m; es más abierto que el del camión solo. No se toma la lectura mayor, 10,4 m: con ella, el modelo barrería 0,13 m menos que la plantilla, y con 10,3 m, solo 0,06 m menos. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,500 m, a = 1,300 m, w = 2,550 m y R = 10,30 m: atan(5,500 / (√(10,30² − 6,800²) − 1,2750)) = 40,405°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 7,59 m de ancho, y la dibujada, a 7,65 m, leídos a ±0,12 m, con el camión dibujado de unos 2,7 m de ancho (prueba crates/steerline_engine/tests/ssc.rs). El estudio no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 9, plantillas, pp. 77 a 83: dibujan la planta como un rectángulo por unidad"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

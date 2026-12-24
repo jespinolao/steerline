@@ -1,0 +1,12 @@
+# Furgón N1 5,51 m (SSC): ficha de forma del modelo 3D. Vehículo de diseño
+# de Eslovaquia (SSC), de 2,79 m de alto: la forma del furgón de techo alto
+# IVECO Daily de la biblioteca, a las medidas de su archivo. Solo cambia el
+# color.
+base = "ficha-furgon-iveco-daily-42s-3520-2026"
+vehicles = ["sk-ssc-furgon"]
+style = "furgon techo alto"
+doors = 3
+
+[colors]
+paint = [232, 232, 226]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave"

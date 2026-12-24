@@ -1773,6 +1773,9 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         }
         // Los de Letonia, con los mismos equipos, sobre un techo a 3,40 m.
         _ if id.starts_with("lv-lvc-bus-") => Some((0.30, 0.66)),
+        // Los de Eslovaquia, con los mismos equipos, sobre un techo a 2,95 m,
+        // o a 2,90 m en el articulado.
+        "sk-ssc-bus" | "sk-ssc-bus-articulado" => Some((0.30, 0.66)),
         _ if interurban => Some((0.38, 0.62)),
         _ => Some((0.35, 0.57)),
     };

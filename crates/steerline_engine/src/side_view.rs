@@ -443,6 +443,11 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         // que dibuja la Obr. 9.
         ("cz-metodika-camion", 0) | ("cz-metodika-bus-3-ejes", 0) => &[-0.675, 0.675],
         ("cz-metodika-semirremolque", 1) => &[-1.27, 0.0, 1.27],
+        // Vehículos de Eslovaquia (SSC): los dos ejes traseros del camión de tres,
+        // a los 1,40 m que imprime el estudio RÚ 3/2012, y los tres del
+        // semirremolque, a los 1,33 m del dibujo del TP 73 6102 (2024).
+        ("sk-ssc-camion-3-ejes", 0) | ("sk-ssc-camion-remolque", 0) => &[-0.7, 0.7],
+        ("sk-ssc-semirremolque", 1) => &[-1.33, 0.0, 1.33],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -509,6 +514,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("lv-lvc-camion-remolque", 1)
             | ("il-hanchayot-camion-remolque", 1)
             | ("za-redbook-camion-remolque", 1)
+            | ("sk-ssc-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1708,7 +1714,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 324);
+        assert_eq!(vehicles.len(), 332);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

@@ -182,6 +182,7 @@ impl Style {
             | "il-hanchayot-automovil"
             | "za-redbook-automovil"
             | "cz-metodika-automovil"
+            | "sk-ssc-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

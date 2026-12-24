@@ -1,0 +1,55 @@
+# Furgón N1 5,51 m (SSC): el vehículo de la «kategória N1», de carga de hasta
+# 3,5 t, de 5,505 m de largo, vehículo de diseño de Eslovaquia, estudio RÚ
+# 3/2012 de la Slovenská správa ciest (SSC), Príloha 3.
+id = "sk-ssc-furgon"
+name = "Furgón N1 5,51 m (SSC)"
+class = "kategória N1"
+# atan(3.300 / (sqrt(6.23² - 4.326²) - 1.0000)) = 43.453°
+max_steer = 0.758404
+silueta = "camion"
+
+[[units]]
+length = 5.505
+width = 2.000
+height = { metres = 2.79, basis = "reference", document = "Ford (Summit Motors Slovakia) · Ford Transit, Cenník VAN & DCiVAN, lista de precios en eslovaco (febrero de 2026)", locator = "p. 8, «Rozmery (mm) - VAN», columna «L2 H3»: «Celková výška» 2729-789, con «Celková dĺžka» 5531, «Rázvor» 3300 y «Predný previs» 1023; el rango va del vehículo cargado al vacío", derived = "El estudio imprime 2,140 m (p. 28), el alto de un furgón de techo bajo, y su categoría N1 reúne todo vehículo de carga de hasta 3,5 t (Príloha 1, p. 15), también los furgones de techo alto. Se toma el más alto de los corrientes de su largo cuya hoja eslovaca se pudo leer, el Ford Transit de techo alto, de 5,531 m de largo y la misma batalla: 2789 mm en vacío, 2,789 m, redondeados hacia arriba al centímetro (lado seguro). El estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 2,80 m a sus camiones pequeños" }
+front_overhang = 1.026
+rear_overhang = 1.179
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.026
+track = 1.720
+tyre_width = 0.28
+
+[units.rear_axle]
+position = 4.326
+track = 1.710
+tyre_width = 0.29
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 3, p. 28, «kategória N1», «Technické parametre vozidla»: «dĺžka» 5,505, «šírka» 2,000, «previs predný» 1,026 y «rázvor 1 - 2» 3,300 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El estudio no acota el voladizo trasero: es lo que cierra el largo, 5,505 − 1,026 − 3,300 = 1,179 m"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 3, p. 28, «kategória N1»: «rozchod - náprava 1» 1,720 y «rozchod - náprava 2» 1,710 m; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,000 − 1,720 = 0,280 m delante; 2,000 − 1,710 = 0,290 m detrás. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 3, plantilla de 40°, p. 29: el círculo rotulado «R6,23», por el que pasa la esquina delantera exterior de la carrocería; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La plantilla dibuja el círculo de ese radio, y la esquina delantera exterior de la carrocería lo recorre: leída con el círculo como escala, pasa a unos 6,3 m de su centro. La plantilla dibuja el furgón con unos 2,3 m de ancho, más que los 2,000 m de su tabla; con 2,000 m, esa esquina pasaría por el círculo. Se pone sobre él. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,300 m, a = 1,026 m, w = 2,000 m y R = 6,23 m: atan(3,300 / (√(6,23² − 4,326²) − 1,0000)) = 43,453°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 3,75 m de ancho, y la dibujada, a 3,92 m, leídos a ±0,07 m, con el furgón dibujado de 2,3 m de ancho (prueba crates/steerline_engine/tests/ssc.rs)"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 3, plantillas, pp. 29 a 35: dibujan la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

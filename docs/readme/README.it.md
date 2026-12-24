@@ -28,7 +28,7 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 
 ## Punti di forza
 
-- **Più di 300 veicoli**: veicoli di progetto delle norme di oltre 20 paesi e regioni, e autovetture, autobus, autocarri, motocicli e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
+- **Più di 300 veicoli**: veicoli di progetto delle norme di oltre 30 paesi e regioni, e autovetture, autobus, autocarri, motocicli e macchine operatrici con i dati del costruttore, più i propri **veicoli personalizzati**.
 - **Ogni misura ha la sua fonte**: ogni valore indica il documento da cui proviene.
 - **Rimorchi e veicoli articolati**: autoarticolati, doppi semirimorchi e autosnodati, con le posizioni oltre il limite di articolazione disegnate in rosso.
 - **Sterzo posteriore e articolazione**: ruote posteriori sterzanti in controfase, sterzo sul solo asse posteriore (carrelli elevatori, reach stacker), pale e dumper ad articolazione centrale, motolivellatrici che sterzano le ruote anteriori e articolano il telaio, e sterzo a slittamento.
@@ -64,6 +64,7 @@ Steerline è un plugin nativo per [Open CAD Studio](https://www.opencadstudio.co
 | Lettonia | LVC | 11 | — |
 | Polonia | WR-D-31-1 | 9 | WR-D-24-2 |
 | Cechia | Metodika 2015 | 4 | — |
+| Slovacchia | SSC | 8 | — |
 | Israele | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | Cina | JTG D20 | 3 | CJJ 37-2012 |
 | Hong Kong | TPDM | 11 | — |

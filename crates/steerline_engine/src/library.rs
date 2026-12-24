@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 240] = [
+const BUILTIN_FILES: [(&str, &str); 248] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1118,6 +1118,38 @@ const BUILTIN_FILES: [(&str, &str); 240] = [
     (
         "cz-metodika-bus-3-ejes.toml",
         include_str!("../vehicles/cz-metodika-bus-3-ejes.toml"),
+    ),
+    (
+        "sk-ssc-automovil.toml",
+        include_str!("../vehicles/sk-ssc-automovil.toml"),
+    ),
+    (
+        "sk-ssc-furgon.toml",
+        include_str!("../vehicles/sk-ssc-furgon.toml"),
+    ),
+    (
+        "sk-ssc-camion-2-ejes.toml",
+        include_str!("../vehicles/sk-ssc-camion-2-ejes.toml"),
+    ),
+    (
+        "sk-ssc-camion-3-ejes.toml",
+        include_str!("../vehicles/sk-ssc-camion-3-ejes.toml"),
+    ),
+    (
+        "sk-ssc-bus.toml",
+        include_str!("../vehicles/sk-ssc-bus.toml"),
+    ),
+    (
+        "sk-ssc-bus-articulado.toml",
+        include_str!("../vehicles/sk-ssc-bus-articulado.toml"),
+    ),
+    (
+        "sk-ssc-camion-remolque.toml",
+        include_str!("../vehicles/sk-ssc-camion-remolque.toml"),
+    ),
+    (
+        "sk-ssc-semirremolque.toml",
+        include_str!("../vehicles/sk-ssc-semirremolque.toml"),
     ),
 ];
 

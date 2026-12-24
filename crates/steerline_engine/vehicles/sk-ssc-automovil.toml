@@ -1,0 +1,55 @@
+# Automóvil M1 4,57 m (SSC): el vehículo de la «kategória M1», automóvil de
+# pasajeros, vehículo de diseño de Eslovaquia, estudio RÚ 3/2012 de la
+# Slovenská správa ciest (SSC), Príloha 2.
+id = "sk-ssc-automovil"
+name = "Automóvil M1 4,57 m (SSC)"
+class = "kategória M1"
+# atan(2.580 / (sqrt(5.00² - 3.490²) - 0.8850)) = 43.746°
+max_steer = 0.763510
+silueta = "auto"
+
+[[units]]
+length = 4.570
+width = 1.770
+height = { metres = 1.94, basis = "reference", document = "Toyota Central Europe – Slovakia · Toyota Land Cruiser, Modelový cenník MY27, lista de precios en eslovaco (vigente desde el 5 de octubre de 2026)", locator = "p. 10, «Technické parametre», dibujo acotado: alto «1925–1935* mm» («* Platí pre výbavu Executive»), con 4925 mm de largo y 1980 mm de ancho", derived = "El estudio imprime 1,460 m (p. 20), el alto de un sedán bajo, y su categoría M1 reúne todo vehículo de pasajeros de hasta ocho asientos además del conductor (Príloha 1, p. 15), también los utilitarios deportivos y los monovolúmenes. Se toma, como en el automóvil P de AASHTO, el más alto de los corrientes cuya hoja eslovaca se pudo leer, el Toyota Land Cruiser que Toyota vende en Eslovaquia: 1935 mm, 1,935 m, redondeados hacia arriba al centímetro (lado seguro). El estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 1,90 m a su automóvil de 4,75 m" }
+front_overhang = 0.910
+rear_overhang = 1.080
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.910
+track = 1.540
+tyre_width = 0.23
+
+[units.rear_axle]
+position = 3.490
+track = 1.530
+tyre_width = 0.24
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 2, p. 20, «kategória M1», «Technické parametre vozidla»: «dĺžka» 4,570, «šírka» 1,770, «previs predný» 0,910 y «rázvor 1 - 2» 2,580 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El estudio no acota el voladizo trasero: es lo que cierra el largo, 4,570 − 0,910 − 2,580 = 1,080 m"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 2, p. 20, «kategória M1»: «rozchod - náprava 1» 1,540 y «rozchod - náprava 2» 1,530 m; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 1,770 − 1,540 = 0,230 m delante; 1,770 − 1,530 = 0,240 m detrás. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 2, plantilla de 40°, p. 21: el círculo rotulado «R5», por el que pasa la esquina delantera exterior de la carrocería; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La plantilla dibuja el círculo de ese radio, y la esquina delantera exterior de la carrocería lo recorre: leída con el círculo como escala, pasa a unos 5,0 m de su centro. Se pone sobre él. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 2,580 m, a = 0,910 m, w = 1,770 m y R = 5,00 m: atan(2,580 / (√(5,00² − 3,490²) − 0,8850)) = 43,746°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 3,19 m de ancho, y la dibujada, a 3,31 m, leídos a ±0,07 m (prueba crates/steerline_engine/tests/ssc.rs)"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 2, plantillas, pp. 21 a 27: dibujan la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

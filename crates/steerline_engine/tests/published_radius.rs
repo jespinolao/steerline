@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 295] = [
+const PUBLISHED: [(&str, f64, &str); 303] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1132,6 +1132,31 @@ const PUBLISHED: [(&str, f64, &str); 295] = [
         11.95,
         "«Obrysový poloměr zatáčení vnější (m)», 11,95",
     ),
+    // Slovakia's design vehicles: the radius that the templates of the study
+    // RÚ 3/2012 of the Slovenská správa ciest draw to the outer front corner of
+    // the body, printed or, on the three-axle truck and the truck with trailer,
+    // read to scale; and, on the tractor-semitrailer of the TP 73 6102, that of
+    // the centre of the front axle, read on its Obrázok 48 a).
+    ("sk-ssc-automovil", 5.0, "«R5»"),
+    ("sk-ssc-furgon", 6.23, "«R6,23»"),
+    ("sk-ssc-camion-2-ejes", 8.15, "«R8,15»"),
+    (
+        "sk-ssc-camion-3-ejes",
+        9.2,
+        "9,2 m de radio, leídos a escala",
+    ),
+    ("sk-ssc-bus", 11.1, "«R11,1»"),
+    ("sk-ssc-bus-articulado", 11.25, "«R11,25»"),
+    (
+        "sk-ssc-camion-remolque",
+        10.3,
+        "10,3 m de radio, leídos a escala",
+    ),
+    (
+        "sk-ssc-semirremolque",
+        8.3,
+        "8,3 m de radio, leídos a escala",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1522,7 +1547,7 @@ const CLEARANCE: [(&str, f64, &str); 50] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 55] = [
+const BODY_ONLY: [&str; 62] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1608,6 +1633,19 @@ const BODY_ONLY: [&str; 55] = [
     "cz-metodika-camion",
     "cz-metodika-semirremolque",
     "cz-metodika-bus-3-ejes",
+    // Slovakia's design vehicles: the templates of the study RÚ 3/2012 draw a
+    // circle with the printed radius, and the outer front corner of the body,
+    // a square one, runs on it; the catalogue of the bus's maker gives the same
+    // radius as that of the body («obrysový»). Those of the three-axle truck
+    // and of the truck with trailer have no circle: the arc of the same corner
+    // is read to scale.
+    "sk-ssc-automovil",
+    "sk-ssc-furgon",
+    "sk-ssc-camion-2-ejes",
+    "sk-ssc-camion-3-ejes",
+    "sk-ssc-bus",
+    "sk-ssc-bus-articulado",
+    "sk-ssc-camion-remolque",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which
@@ -2053,7 +2091,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 36] = [
+const AT_STEER_AXLE_CENTRE: [&str; 37] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -2101,6 +2139,9 @@ const AT_STEER_AXLE_CENTRE: [&str; 36] = [
     "id-pdgj-bus-12",
     "id-pdgj-semirremolque-4-ejes",
     "id-pdgj-semirremolque-6-ejes",
+    // Slovakia's tractor-semitrailer: the TP 73 6102 prints no radius, and its
+    // Obrázok 48 a) draws the path of the centre of the front axle.
+    "sk-ssc-semirremolque",
 ];
 
 /// A figure traced by the body alone, or checked in a test of its own, is

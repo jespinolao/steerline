@@ -787,6 +787,19 @@ And four design vehicles of Czechia, those of the *Metodika pro rozšíření j�
 | `cz-metodika-semirremolque` | Tractor-semitrailer NS, 16.50 m | Návěsová souprava |
 | `cz-metodika-bus-3-ejes` | 3-axle bus BUS15, 14.95 m | Dálkový a linkový autobus |
 
+And eight design vehicles of Slovakia: the 16.50 m tractor-semitrailer of the TP 73 6102 (*Projektovanie ciest*, 2024), the design vehicle of its intersections, and the seven of the swept-path study published by its road administration, the Slovenská správa ciest (RÚ 3/2012): a passenger car, a van, two trucks, two buses, one of them articulated, and a truck with trailer. The study's templates give the radius that the outer front corner of the body traces, printed on five vehicles and read to scale on the three-axle truck and on the truck with trailer, and each one puts that corner on it; that of the tractor-semitrailer, at the center of the front axle, is read on the figure of its standard. The car, the van, the two-axle truck and the buses take a height greater than the printed one, which is that of a low sedan, a low-roof van, a cab without its box and a bus without air conditioning. The Slovak standards make side friction depend on the superelevation too, so there is no table. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `sk-ssc-automovil` | Passenger car M1, 4.57 m | kategória M1 |
+| `sk-ssc-furgon` | Van N1, 5.51 m | kategória N1 |
+| `sk-ssc-camion-2-ejes` | Truck N2, 8.68 m | kategória N2 |
+| `sk-ssc-camion-3-ejes` | Truck N3, 9.80 m | kategória N3 |
+| `sk-ssc-bus` | Bus M3, 11.79 m | kategória M3 |
+| `sk-ssc-bus-articulado` | Articulated bus M3, 18.75 m | kategória M3 – kĺbový autobus |
+| `sk-ssc-camion-remolque` | Truck with trailer N3, 18.75 m | kategória N3 prívesová súprava |
+| `sk-ssc-semirremolque` | Tractor-semitrailer, 16.50 m | Vozidlá s max. dĺžkou 16,5 m - súpravy ťahača s návesom, autobusy s 2, 3 a viac nápravami |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

@@ -1,0 +1,55 @@
+# Camión N3 9,80 m (SSC): el vehículo de la «kategória N3», camión de tres
+# ejes de más de 12 t, vehículo de diseño de Eslovaquia, estudio RÚ 3/2012 de
+# la Slovenská správa ciest (SSC), Príloha 7.
+id = "sk-ssc-camion-3-ejes"
+name = "Camión N3 9,80 m (SSC)"
+class = "kategória N3"
+# atan(5.500 / (sqrt(9.20² - 6.800²) - 1.2750)) = 48.176°
+max_steer = 0.840823
+silueta = "camion"
+
+[[units]]
+length = 9.800
+width = 2.550
+height = { metres = 4.0, basis = "design", document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)", locator = "Príloha 7, p. 60, «kategória N3»: «výška» 4,000 m" }
+front_overhang = 1.300
+rear_overhang = 3.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.300
+track = 2.100
+tyre_width = 0.45
+
+[units.rear_axle]
+position = 6.800
+track = 1.830
+tyre_width = 0.72
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 7, p. 60, «kategória N3», «Technické parametre vozidla»: «dĺžka» 9,800, «šírka» 2,550, «previs predný» 1,300, «rázvor 1 - 2» 4,800 y «rázvor 2 - 3» 1,400 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Los dos ejes traseros, a 1,400 m uno de otro, se tratan con un eje equivalente en su centro: 4,800 + 0,700 = 5,500 m de batalla, y 9,800 − 1,300 − 5,500 = 3,000 m de voladizo trasero, que el estudio no acota"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 7, p. 60, «kategória N3»: «rozchod - náprava 1» 2,100, «rozchod - náprava 2» 1,830 y «rozchod - náprava 3» 1,830 m; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,550 − 2,100 = 0,450 m delante; 2,550 − 1,830 = 0,720 m detrás. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 7, plantilla de 40°, p. 61: sin radio rotulado, la esquina delantera exterior de la carrocería recorre un arco de 9,2 m de radio, leídos a escala; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El estudio no rotula el radio de este vehículo: se lee en su plantilla más cerrada, con los 9,800 m del camión en reposo como escala. Leído dos veces, el círculo que mejor pasa por las puntas de esa esquina mide 9,0 y 9,2 m de radio, y se toma el mayor (lado seguro). δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,500 m, a = 1,300 m, w = 2,550 m y R = 9,20 m: atan(5,500 / (√(9,20² − 6,800²) − 1,2750)) = 48,176°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 5,55 m de ancho, y la dibujada, a 5,77 m, leídos a ±0,11 m, con el camión dibujado de unos 2,7 m de ancho (prueba crates/steerline_engine/tests/ssc.rs)"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 7, plantillas, pp. 61 a 67: dibujan la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

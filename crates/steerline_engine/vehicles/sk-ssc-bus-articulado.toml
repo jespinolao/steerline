@@ -1,0 +1,78 @@
+# Bus articulado M3 18,75 m (SSC): el vehículo de la «kategória M3 – kĺbový
+# autobus», vehículo de diseño de Eslovaquia, estudio RÚ 3/2012 de la
+# Slovenská správa ciest (SSC), Príloha 6. El estudio no acota su tercer eje
+# ni su articulación: salen del catálogo de su fabricante.
+id = "sk-ssc-bus-articulado"
+name = "Bus articulado M3 18,75 m (SSC)"
+class = "kategória M3 – kĺbový autobus"
+# atan(6.180 / (sqrt(11.25² - 8.650²) - 1.2750)) = 46.240°
+max_steer = 0.807046
+silueta = "bus-articulado"
+
+[[units]]
+length = 10.270
+width = 2.550
+height = { metres = 3.4, basis = "reference", document = "Solaris · Solaris Urbino 18 hydrogen, datos técnicos en polaco (Bus of the Year 2025, septiembre de 2024)", locator = "hoja única, «Wymiary»: «dł. 18 000 mm, szer. 2 550 mm, wys. 3 400 mm»", derived = "El estudio imprime 2,900 m (p. 52), el alto de su bus, el SOR NB 18, sin climatizador; con él, su catálogo da 3 110 mm. Se toma el del articulado de línea más alto de los corrientes de unos 18 m que se venden en la Unión Europea y cuya ficha cita la biblioteca: 3400 mm, 3,400 m, en las dos unidades (lado seguro). Es el del Solaris Urbino 18 hydrogen, cuyo fabricante había entregado 50 buses a Bratislava hasta julio de 2022 (Solaris, nota de prensa del día 29 de ese mes); su hoja en inglés da 3300 mm, y se toma el mayor. Es también el del Mercedes-Benz eCitaro G, que su fabricante ofrece en Eslovaquia (edición eslovaca de su ficha, «eCITARO. Prehľad o technických údajoch a výbavy.», p. 4). El estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 4,00 m a su bus articulado: toma el máximo legal (Vyhláška č. 134/2018 Z. z., § 4 ods. 2), no el alto de un bus de línea" }
+front_overhang = 2.470
+rear_overhang = 1.620
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.460
+
+[units.steer_axle]
+position = 2.470
+track = 2.040
+tyre_width = 0.51
+
+[units.rear_axle]
+position = 8.650
+track = 2.250
+tyre_width = 0.30
+
+[[units]]
+length = 6.810
+width = 2.550
+height = { metres = 3.4, basis = "reference", document = "Solaris · Solaris Urbino 18 hydrogen, datos técnicos en polaco (Bus of the Year 2025, septiembre de 2024)", locator = "hoja única, «Wymiary»: «dł. 18 000 mm, szer. 2 550 mm, wys. 3 400 mm»", derived = "El estudio imprime 2,900 m (p. 52), el alto de su bus, el SOR NB 18, sin climatizador; con él, su catálogo da 3 110 mm. Se toma el del articulado de línea más alto de los corrientes de unos 18 m que se venden en la Unión Europea y cuya ficha cita la biblioteca: 3400 mm, 3,400 m, en las dos unidades (lado seguro). Es el del Solaris Urbino 18 hydrogen, cuyo fabricante había entregado 50 buses a Bratislava hasta julio de 2022 (Solaris, nota de prensa del día 29 de ese mes); su hoja en inglés da 3300 mm, y se toma el mayor. Es también el del Mercedes-Benz eCitaro G, que su fabricante ofrece en Eslovaquia (edición eslovaca de su ficha, «eCITARO. Prehľad o technických údajoch a výbavy.», p. 4). El estudio de la misma administración para la norma de estacionamientos (RÚ STN 73 6056, 2019, Tabuľka 1, p. 10) da 4,00 m a su bus articulado: toma el máximo legal (Vyhláška č. 134/2018 Z. z., § 4 ods. 2), no el alto de un bus de línea" }
+front_overhang = -0.830
+rear_overhang = 3.530
+corner_chamfer = 0.0
+towed_from_hitch = 4.110
+
+[units.rear_axle]
+position = 3.280
+track = 2.250
+tyre_width = 0.30
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "«Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií», estudio encargado y publicado por la administración de carreteras: Príloha 6, p. 52, «kategória M3 – kĺbový autobus», «Technické parametre vozidla»: «dĺžka» 18,750, «šírka» 2,550, «previs predný» 2,470 y «rázvor 1 - 2» 6,180 m, con tres ejes; no acota el tercero ni la articulación"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El voladizo trasero es lo que cierra el largo con la segunda batalla del catálogo de su fabricante (abajo): 18,750 − 2,470 − 6,180 − 6,570 = 3,530 m"
+
+[[sources]]
+document = "SOR Libchavy · SOR NB 12 / NB 18, Městský autobus, catálogo en checo (archivo de septiembre de 2018)"
+locator = "tabla «Parametry vozidel», columna «NB 18»: «Délka» 18 750 mm, «Rozvor náprav» 6 180 / 6 570 mm, «Šířka» 2 550 mm, «Výška (s klimatizací)» 2 900 (3 110) mm y «Obrysový poloměr zatáčení» 11,3 m; planta «NB 18 (3dveřový)», con la plataforma de la articulación y el fuelle dibujados"
+variant = "Standard"
+fields = ["hitch_from_rear_axle", "towed_from_hitch", "length", "rear_overhang"]
+derived = "Es el bus del estudio: tiene su largo, su ancho, su alto y su primera batalla, y en su planta los pasos de rueda caen a 2,47, 8,65 y 15,22 m del frente. De él salen la segunda batalla, 6,570 m, y la articulación: el centro de su plataforma se lee en la planta, con el largo de 18,750 m como escala, a 11,11 m del frente, 2,46 m detrás del segundo eje y 6,57 − 2,46 = 4,11 m delante del tercero. El fuelle va de 10,27 a 11,94 m: la carrocería delantera mide 10,27 m, y la trasera, 18,75 − 11,94 = 6,81 m. En la plantilla del estudio (p. 53), el tercer eje se lee a 15,2 m del frente"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 6, p. 52, «kategória M3 – kĺbový autobus»: «rozchod - náprava 1» 2,040 m; no da la de los otros dos ejes; el estudio no da los neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El estudio da las vías, pero no los neumáticos. Del lado seguro, el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos de diseño de la biblioteca, así que el ancho de neumático es el ancho menos la vía: 2,550 − 2,040 = 0,510 m delante; en los otros dos ejes, cuya vía no da, el neumático de 0,30 m de los demás vehículos de diseño, con una vía de 2,550 − 0,300 = 2,250 m. Cada par de gemelas cuenta como un solo neumático ancho. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 6, plantilla de 40°, p. 53: el círculo rotulado «R11,25», por el que pasa la esquina delantera exterior de la carrocería; p. 12: otro control de la simulación fue el mayor radio de giro que da el fabricante, «maximálny polomer otáčania udávaný výrobcom vozidla»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La plantilla dibuja el círculo de ese radio, y la esquina delantera exterior de la carrocería lo recorre: leída con el círculo como escala, pasa entre 10,9 y 11,2 m de su centro. Se pone sobre él. El catálogo de su fabricante da casi el mismo, 11,3 m, y dice que es el de la carrocería («obrysový»). δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,180 m, a = 2,470 m, w = 2,550 m y R = 11,25 m: atan(6,180 / (√(11,25² − 8,650²) − 1,2750)) = 46,240°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, en el giro de 140° de esa plantilla, con las ruedas a tope desde la partida, la banda del modelo llega a 7,79 m de ancho, y la dibujada, a 7,77 m, leídos a ±0,11 m (prueba crates/steerline_engine/tests/ssc.rs). El estudio no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Slovenská správa ciest (Eslovaquia) · Rozborová úloha RÚ 3/2012, Prejazdové krivky (octubre de 2012)"
+locator = "Príloha 6, plantillas, pp. 53 a 59: dibujan la planta como un rectángulo por unidad"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibujan las plantillas"

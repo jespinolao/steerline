@@ -1,0 +1,12 @@
+# Automóvil M1 4,57 m (SSC): ficha de forma del modelo 3D. Vehículo de
+# diseño de Eslovaquia (SSC), de 1,94 m de alto: la forma del SUV de techo
+# alto Toyota Land Cruiser de la biblioteca, a las medidas de su archivo.
+# Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["sk-ssc-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [186, 200, 214]
+paint_note = "color de catálogo: azul acero claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

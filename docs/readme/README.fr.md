@@ -28,7 +28,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 
 ## Points forts
 
-- **Plus de 300 véhicules** : véhicules de référence des normes de plus de 20 pays et régions, et voitures, bus, camions, motos et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
+- **Plus de 300 véhicules** : véhicules de référence des normes de plus de 30 pays et régions, et voitures, bus, camions, motos et engins avec les données du constructeur, plus vos propres **véhicules personnalisés**.
 - **Chaque dimension a sa source** : chaque valeur indique le document dont elle provient.
 - **Remorques et véhicules articulés** : tracteurs routiers avec semi-remorque, doubles semi-remorques et bus articulés, avec en rouge les positions qui dépassent la limite d'articulation.
 - **Direction arrière et articulation centrale** : roues arrière directrices en contre-phase, direction par l'essieu arrière seul (chariots élévateurs, reach stackers), chargeuses et tombereaux articulés au centre, niveleuses qui braquent leurs roues avant et plient leur châssis, et direction par ripage.
@@ -64,6 +64,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Lettonie | LVC | 11 | — |
 | Pologne | WR-D-31-1 | 9 | WR-D-24-2 |
 | Tchéquie | Metodika 2015 | 4 | — |
+| Slovaquie | SSC | 8 | — |
 | Israël | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | Chine | JTG D20 | 3 | CJJ 37-2012 |
 | Hong Kong | TPDM | 11 | — |

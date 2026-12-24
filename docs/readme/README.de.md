@@ -28,7 +28,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Mehr als 300 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 20 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Mehr als 300 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 30 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
@@ -64,6 +64,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Lettland | LVC | 11 | — |
 | Polen | WR-D-31-1 | 9 | WR-D-24-2 |
 | Tschechien | Metodika 2015 | 4 | — |
+| Slowakei | SSC | 8 | — |
 | Israel | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | China | JTG D20 | 3 | CJJ 37-2012 |
 | Hongkong | TPDM | 11 | — |

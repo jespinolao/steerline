@@ -1831,6 +1831,66 @@ En metros. Los anchos impresos son múltiplos de 5 cm. El documento no dice cóm
 - **Los demás vehículos del TP 171.** La Metodika nombra la furgoneta (O2, p. 21) y el bus articulado (pp. 8 y 15), sin sus medidas.
 - **Una tabla de fricción lateral.** El documento no la trae. La ČSN 73 6101, la norma checa de trazado de carreteras, es de pago y no se leyó.
 
+## Vehículos de diseño de Eslovaquia (SSC)
+
+Recopilado el 2026-12-24. Fuentes: dos documentos que publica la Slovenská správa ciest (SSC), la administración de carreteras de Eslovaquia:
+- *Projektovanie ciest*, TP 73 6102, del Ministerstvo dopravy SR, vigente desde el 1 de abril de 2024: Tabuľka 18 «Návrhové vozidlo pre základné skupiny vozidiel», p. 46, con la vista lateral acotada de cuatro vehículos, y Obrázok 48, p. 46, con la banda que barre el conjunto de 16,50 m en una esquina de 90°;
+- *Prejazdové krivky motorových vozidiel pre účely návrhu smerových prvkov komunikácií*, un estudio que encargó la SSC (Rozborová úloha RVT 2012, la n.º 3 de ese año, RÚ 3/2012; octubre de 2012): Prílohy 2 a 9, pp. 20 a 83, con las medidas de un vehículo por clase legal y sus plantillas de siete giros, de 20 a 140°. Cada uno se eligió en el registro policial del país, con un largo que cubre cerca del 85 % de los de su clase (p. 10).
+
+La norma vigente solo dibuja el giro de un vehículo, el conjunto de 16,50 m. Es el de diseño de sus intersecciones (p. 47), de sus enlaces (TP 73 6101, p. 52) y de sus turboglorietas (TP 100, p. 20). Los otros siete salen del estudio, que no es una norma. Se agregan los ocho, con «(SSC)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `sk-ssc-automovil` | kategória M1 | 1,77 | 4,57 | 1,94 | 0,91 | 2,58 | — | 1,08 | 5,0 | 43,746° |
+| `sk-ssc-furgon` | kategória N1 | 2,00 | 5,505 | 2,79 | 1,026 | 3,30 | — | 1,179 | 6,23 | 43,453° |
+| `sk-ssc-camion-2-ejes` | kategória N2 | 2,286 | 8,682 | 4,00 | 1,362 | 4,815 | — | 2,505 | 8,15 | 49,081° |
+| `sk-ssc-camion-3-ejes` | kategória N3 | 2,55 | 9,80 | 4,00 | 1,30 | 5,50 | — | 3,00 | 9,2 | 48,176° |
+| `sk-ssc-bus` | kategória M3 | 2,53 | 11,79 | 3,40 | 2,35 | 6,18 | — | 3,26 | 11,1 | 46,631° |
+| `sk-ssc-bus-articulado` | kategória M3 – kĺbový autobus | 2,55 | 18,75 | 3,40 | 2,47 | 6,18 + 4,11 | +2,46 | 3,53 | 11,25 | 46,240° |
+| `sk-ssc-camion-remolque` | kategória N3 prívesová súprava | 2,55 / 2,40 | 18,75 | 4,00 / 1,25 / 3,50 | 1,30 | 5,50 + 2,45 + 5,70 | +3,00 y 0 | 0,80 | 10,3 | 40,405° |
+| `sk-ssc-semirremolque` | Vozidlá s max. dĺžkou 16,5 m - súpravy ťahača s návesom, autobusy s 2, 3 a viac nápravami | 2,55 | 16,50 | 4,01 | 1,43 | 3,80 + 7,75 | −0,73 | 4,25 | 8,3 | 27,247° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote, su articulación o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio del estudio, en la esquina delantera exterior de la carrocería.** Cinco plantillas rotulan un radio y dibujan su círculo, y esa esquina lo recorre. El catálogo del fabricante del bus da el mismo radio, 11,1 m, y dice que es el de la carrocería («obrysový»).
+- **Dos radios leídos a escala.** Las plantillas del camión de 3 ejes y del camión con remolque no rotulan ninguno: las puntas de esa esquina trazan un círculo de 9,2 y de 10,3 m de radio. El del camión con remolque se lee de 10,1 a 10,4 m, según el tramo: con 10,4 m, el modelo barrería 0,13 m menos que su plantilla, y con 10,3 m, solo 0,06 m menos. El estudio dice que sus curvas están también en DXF (p. 13), pero solo se leyó el PDF, cuyas plantillas son imágenes.
+- **El radio del semirremolque, en el centro del eje delantero.** El TP no imprime ninguno. Su Obrázok 48 a) dibuja la trayectoria de ese punto en la esquina de menor radio, y su arco más cerrado mide 8,3 m, leídos a escala. Es el radio de una esquina: en un giro más largo, el semirremolque se cerraría hacia el centro. Un tracto real puede girar más cerrado, pero el TP no lo dice: la *Metodika* checa pone a 7,90 m la esquina delantera de un conjunto con las mismas cotas (`cz-metodika-semirremolque`), y este la lleva a 10,11 m.
+- **El tercer eje y la articulación del bus articulado.** El estudio no los acota. Sus medidas son las del SOR NB 18, y del catálogo de su fabricante salen la segunda batalla, 6,57 m, y la articulación, leída en su planta.
+- **El enganche del remolque,** en la cola del camión, como lo dibujan las plantillas. De él al eje delantero del remolque se toman 2,45 m, los que cierran el largo máximo legal, 18,75 m; en las plantillas se leen de 2,27 a 2,38 m. Ese eje y su lanza son una unidad aparte, como gira el remolque, con un voladizo trasero supuesto de 0,50 m.
+- **El ancho del conjunto del TP:** 2,55 m, el máximo legal, que solo pasan los isotérmicos, con 2,60 m. El TP no lo acota, y su figura lo dibuja de unos 2,50 m.
+- **La cola del tracto,** 0,84 m detrás de su eje trasero, y los tres ejes del semirremolque, a 1,33 m uno de otro, leídos en el dibujo de la tabla.
+- **Vías y neumáticos.** El borde exterior de cada rueda va en el costado. El estudio da las vías, y el ancho del neumático es lo que falta. No da las de los dos ejes traseros del bus articulado, y el TP no da ninguna: en ellos, el neumático es de 0,30 m.
+- **Alturas:** las impresas, en el camión de 3 ejes y en el camión con remolque. Las del automóvil, el furgón, el camión de 2 ejes y los dos buses son las de un sedán bajo, un furgón de techo bajo, una cabina sin su caja y un bus sin climatizador, y toman la de un vehículo corriente más alto: los buses, 3,40 m, los del Mercedes-Benz eCitaro y los del Solaris Urbino 18 hydrogen. El TP no da ninguna: su conjunto toma 4,01 m, los de un semirremolque frigorífico de Schmitz Cargobull, bajo los 4,08 m que la ley eslovaca permite a un tracto con semirremolque (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** ninguno de los dos documentos los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantillas.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de los siete del estudio en su radio, y el centro del eje delantero del tracto en el suyo, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/ssc.rs` comprueba el nombre, la clase, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Compara también la banda que barre cada vehículo del estudio, en su punto más ancho, con la de su plantilla más cerrada, un giro de 140°, leída a escala:
+
+| Id | Plantilla | Banda dibujada | Banda del modelo | Carrocería dibujada | Carrocería de la tabla |
+|---|---|---|---|---|---|
+| `sk-ssc-automovil` | p. 21 | 3,31 | 3,19 | 1,79 | 1,770 |
+| `sk-ssc-furgon` | p. 29 | 3,92 | 3,75 | 2,31 | 2,000 |
+| `sk-ssc-camion-2-ejes` | p. 37 | 5,06 | 5,12 | 2,38 | 2,286 |
+| `sk-ssc-camion-3-ejes` | p. 61 | 5,77 | 5,55 | 2,69 | 2,550 |
+| `sk-ssc-bus` | p. 45 | 6,47 | 6,53 | 2,96 | 2,530 |
+| `sk-ssc-bus-articulado` | p. 53 | 7,77 | 7,79 | 2,64 | 2,550 |
+| `sk-ssc-camion-remolque` | p. 77 | 7,65 | 7,59 | 2,67 | 2,550 |
+
+En metros. Las plantillas son imágenes, de 0,07 a 0,12 m por píxel, y dibujan las carrocerías más anchas que sus tablas. Cuatro modelos barren menos que su plantilla, y la prueba deja cada diferencia a la vista (`NARROWER`): 0,12 m el automóvil, 0,17 el furgón, 0,22 el camión de 3 ejes y 0,06 el camión con remolque. Con la carrocería del ancho dibujado, ninguno barre menos que su plantilla por más de dos píxeles.
+
+La misma prueba lleva el tracto con semirremolque por la trayectoria del Obrázok 48 a): barre la banda de la figura, con 9 cm de diferencia o menos, y llega a 6,40 m de ancho, frente a 6,44 m leídos (`NARROWER_THAN_THE_FIGURE`). Y pone la esquina delantera de cada uno en el círculo de 12,50 m que el estudio toma de base, el legal (p. 8): todos quedan por fuera de su círculo interior, de 5,3 m, salvo el tracto con semirremolque, que entra 0,09 m con el ancho máximo legal, y entraría 0,03 m con el de la figura.
+
+### Lo que no se agregó
+
+- **Los otros tres vehículos de la Tabuľka 18 del TP 73 6102.** El recolector de 9,0 m y el bus de 12,0 m, porque la tabla no da su ancho ni nada sobre su giro: en su lugar están, con medidas parecidas, el camión de 2 ejes y el bus del estudio. El conjunto de 22,0 m, porque es el WB-20D de AASHTO, que ya está en la biblioteca, con las mismas cotas a 1 cm.
+- **El tracto con semirremolque del estudio** (Príloha 8, p. 68): no da su pivote ni rotula un radio, y la norma vigente ya da el de su clase.
+- **Las cinco plantillas del TP 007** (2004, anexo 1, pp. 36 a 40): sin ancho ni alto, y con dibujos que no miden lo que dicen sus cotas.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -1850,4 +1910,5 @@ Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuent
 - **La norma taiwanesa de vías urbanas** («市區道路及附屬工程設計規範», del Ministerio del Interior), a la que remite la de carreteras: no se leyó.
 - **La guía canadiense de la TAC,** de pago: traería las medidas del I-BUS y del WB-20, a las que remite el suplemento de Columbia Británica.
 - **El TP 171,** las condiciones técnicas checas de las curvas de giro, de donde la Metodika de 2015 toma sus vehículos: no se leyó, y su revisión está anunciada (ver arriba).
+- **Las normas eslovacas STN 73 6101 y STN 73 6102,** de pago, que los TP complementan: no se leyeron.
 - **El triple WB-30T de AASHTO:** el manual paraguayo da sus medidas en la tabla, sin la figura de su giro.
