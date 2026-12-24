@@ -1256,6 +1256,7 @@ impl Body {
                 | "lv-lvc-furgon"
                 | "sk-ssc-furgon"
                 | "gh-rdg-furgon"
+                | "lt-r3601-furgon"
                 | "kr-gujo-vehiculo-pequeno" => return Self::Van,
                 "ficha-camion-hino-300-616-tolva-2525" | "ficha-camion-hino-300-717-tolva" => {
                     return Self::Tipper
@@ -2212,7 +2213,7 @@ mod tests {
     #[test]
     fn catalogue_has_3d_geometry_at_every_documented_height() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 416);
+        assert_eq!(vehicles.len(), 427);
         for v in vehicles {
             let model = VehicleModel::new(&v).unwrap_or_else(|| panic!("{}", v.id));
             let plan = PlanView::new(&v);
@@ -3427,7 +3428,7 @@ mod tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 54);
+        assert_eq!(checked, 55);
     }
 
     /// Puertas de cada automóvil: el GT86, la F-150 de cabina simple y los

@@ -563,6 +563,13 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("la-rdm-semirremolque-wb12", 1)
         | ("la-rdm-semirremolque-wb15", 0)
         | ("la-rdm-semirremolque-wb15", 1) => &[-0.6, 0.6],
+        // Vehículos de Lituania (R 36-01, 2001): los dos ejes traseros de los
+        // camiones, a 1,33 m, leídos en la lámina del recolector de tres ejes
+        // (p. 71), y los tres del semirremolque, a 1,31 m, supuestos.
+        ("lt-r3601-camion-3-ejes", 0)
+        | ("lt-r3601-recolector-3-ejes", 0)
+        | ("lt-r3601-camion-remolque", 0) => &[-0.665, 0.665],
+        ("lt-r3601-semirremolque", 1) => &[-1.31, 0.0, 1.31],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -647,6 +654,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("ca-ab-hgdg-doble-wb36", 2)
             | ("ca-on-mto-doble-lcv", 2)
             | ("tz-rgdm-camion-remolque", 1)
+            | ("lt-r3601-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1851,7 +1859,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 416);
+        assert_eq!(vehicles.len(), 427);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

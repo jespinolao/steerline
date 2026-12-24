@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 387] = [
+const PUBLISHED: [(&str, f64, &str); 398] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1387,6 +1387,59 @@ const PUBLISHED: [(&str, f64, &str); 387] = [
         13.7,
         "«Min. Turning Radius», 13,7 m",
     ),
+    // Lithuania's R 36-01 (2001), Tables F.1 and E.1: the outer turning
+    // radius, traced by the outer front corner of the body.
+    (
+        "lt-r3601-automovil",
+        5.8,
+        "«Išorinis posūkio spindulys» 5,80",
+    ),
+    ("lt-r3601-furgon", 6.1, "«Išorinis posūkio spindulys» 6,10"),
+    (
+        "lt-r3601-camion-3-ejes",
+        9.6,
+        "«Išorinis posūkio spindulys» 9,60",
+    ),
+    (
+        "lt-r3601-recolector-2-ejes",
+        7.8,
+        "«Išorinis posūkio spindulys» 7,80",
+    ),
+    (
+        "lt-r3601-recolector-3-ejes",
+        9.8,
+        "«Išorinis posūkio spindulys» 9,80",
+    ),
+    (
+        "lt-r3601-camion-remolque",
+        12.5,
+        "«Išorinis posūkio min. R = 12,50 m»",
+    ),
+    (
+        "lt-r3601-semirremolque",
+        6.65,
+        "«Išorinis posūkio spindulys» 6,65",
+    ),
+    (
+        "lt-r3601-bus-turismo",
+        11.5,
+        "«Išorinis posūkio spindulys» 11,50",
+    ),
+    (
+        "lt-r3601-bus-2-pisos",
+        10.2,
+        "«Išorinis posūkio spindulys» 10,20",
+    ),
+    (
+        "lt-r3601-bus-urbano",
+        11.2,
+        "«Išorinis posūkio min. R = 11,20 m»",
+    ),
+    (
+        "lt-r3601-bus-articulado",
+        12.0,
+        "«Išorinis posūkio spindulys» < 12,00",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1797,7 +1850,7 @@ const CLEARANCE: [(&str, f64, &str); 55] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 66] = [
+const BODY_ONLY: [&str; 77] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1906,6 +1959,23 @@ const BODY_ONLY: [&str; 66] = [
     "hr-hc-semirremolque",
     "hr-hc-camion-remolque-ejes-centrales",
     "hr-hc-camion-remolque",
+    // Lithuania's design vehicles: the templates of annex D of the R 36-01 draw
+    // the corridor of the body, from its square front corner, with the swing of
+    // the tail, and its arc is that of the printed radius: with the wheel on
+    // that radius it would be 5 to 13 % larger (tests/r3601.rs). The three-axle
+    // truck, the tractor-semitrailer, the coach and the double-decker, which
+    // have no template, are read in the same way.
+    "lt-r3601-automovil",
+    "lt-r3601-furgon",
+    "lt-r3601-camion-3-ejes",
+    "lt-r3601-recolector-2-ejes",
+    "lt-r3601-recolector-3-ejes",
+    "lt-r3601-camion-remolque",
+    "lt-r3601-semirremolque",
+    "lt-r3601-bus-turismo",
+    "lt-r3601-bus-2-pisos",
+    "lt-r3601-bus-urbano",
+    "lt-r3601-bus-articulado",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which

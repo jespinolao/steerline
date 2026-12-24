@@ -1,0 +1,88 @@
+# Camión con remolque 18,00 m (R 36-01): el «Transporto priemonių junginys»,
+# camión de 25 t y tres ejes con un remolque de 18 t y dos, vehículo de diseño
+# de las intersecciones de Lituania, R 36-01, Automobilių kelių sankryžos
+# (2001), F.1 lentelė, p. 77, y plantilla de la p. 74. El remolque se modela
+# con dos unidades, como gira: el eje delantero, que dirige la lanza, y la
+# caja sobre él.
+id = "lt-r3601-camion-remolque"
+name = "Camión con remolque 18,00 m (R 36-01)"
+class = "Transporto priemonių junginys"
+# atan(5.30 / (sqrt(12.50² - 6.80²) - 1.250)) = 29.842°
+max_steer = 0.520843
+silueta = "camion"
+
+[[units]]
+length = 9.500
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Transporto priemonių junginys», columna «aukštis»: 4,00", derived = "La tabla da el mismo alto a las dos unidades, 4,00 m, y el modelo 3D dibuja la cabina dentro de él" }
+front_overhang = 1.500
+rear_overhang = 2.700
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.450
+
+[units.steer_axle]
+position = 1.500
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.800
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 4.250
+width = 2.500
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la norma no da el alto de esta unidad, el eje delantero direccional del remolque con su lanza. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.500
+corner_chamfer = 0.0
+towed_from_hitch = 3.750
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.750
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 7.100
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Transporto priemonių junginys», columna «aukštis»: 4,00" }
+front_overhang = 1.100
+rear_overhang = 1.300
+corner_chamfer = 0.0
+towed_from_hitch = 4.700
+
+[units.rear_axle]
+position = 5.800
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Transporto priemonių junginys»: «ilgis» 18,00 y «plotis» 2,50; camión («automobilis-vilkikas (25 t, triašis)»), 9,50, 5,30 (nota 3), 1,50 y 2,70; remolque («priekaba (18 t, dviašė)»), 7,10, 4,70, 1,10 sin la lanza (nota 4, «be jungties ilgio») y 1,30; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 74: vista lateral con 1,30, 5,30, 2,90, 1,10, 5,00 y 1,20 m, y 18,00 m de largo total"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Camión: 1,50 + 5,30 + 2,70 = 9,50 m. La nota 3 dice que los dos ejes traseros van unidos («galinė ir vidinė ašys sublokuotos»), y la lámina del recolector de 3 ejes (p. 71) acota la batalla hasta el centro del par: se tratan con uno equivalente ahí. Su separación no se da: se dibujan a 1,33 m, la que se lee en esa lámina. La lámina del conjunto (p. 74) le dibuja un solo eje trasero: rige la tabla. Remolque: 1,10 + 4,70 + 1,30 = 7,10 m. Entre las dos cajas quedan 18,00 − 9,50 − 7,10 = 1,40 m, y del eje trasero del camión al delantero del remolque, 2,70 + 1,40 + 1,10 = 5,20 m, los mismos que salen de la lámina, 2,90 + 1,20 (lo que falta para los 18,00) + 1,10. La norma no acota el enganche, y la lámina lo dibuja bajo la cola del camión. En la planta, los costados de la lanza, prolongados bajo él, se juntan a 1,45 o a 1,49 m del eje trasero, según la plantilla; la vista lateral lo pone más atrás, a 2,13 m desde las líneas de cota o a 2,27 desde las ruedas, con esos 5,20 m como escala. Se toman 1,45 m, y 3,75 m de lanza hasta el eje delantero del remolque: cuanto más cerca del eje va el enganche, más hacia dentro se mete el remolque (lado seguro). Con él el modelo barre todo el corredor de la plantilla; con los 2,10 m de la vista lateral barrería hasta 0,15 m menos. La unidad de ese eje delantero termina 0,50 m detrás de él, el radio supuesto de su neumático, bajo la caja. La lámina también reparte las cotas de otro modo, con el mismo largo total. Cierre: 9,50 + 1,40 + 7,10 = 18,00 m"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Transporto priemonių junginys»: «plotis» 2,50; la tabla no da vías ni neumáticos, y la planta de la p. 74 no dibuja las ruedas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo E, E.1 lentelė, p. 76, «Transporto priemonių junginys»: «Išorinis posūkio min. R = 12,50 m»; anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Transporto priemonių junginys»: «Išorinis posūkio spindulys» < 10,50, en la fila del camión («automobilis-vilkikas»); anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,30 m, a = 1,50 m, w = 2,50 m y R = 12,50 m: atan(5,30 / (√(12,50² − 6,80²) − 1,25)) = 29,842°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 11,75 m del centro de giro, y el costado interior de la unidad que tira, a 7,99 m. Los 12,50 m son los que la tabla E.1 da al conjunto; la F.1 imprime «< 10,50» junto al camión: se toma el mayor, que da el ángulo menor (lado seguro). En el giro más cerrado de la plantilla, de 144°, y con las ruedas a tope desde la partida, la banda del modelo llega a 6,51 m, y la dibujada, a 6,29 m, leída con el largo del vehículo como escala (prueba crates/steerline_engine/tests/r3601.rs). A esa escala, la carrocería dibujada mide 2,51 m de ancho, en la franja recta con que parte el corredor, y no 2,50. La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 74: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

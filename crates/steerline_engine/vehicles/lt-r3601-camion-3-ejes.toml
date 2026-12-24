@@ -1,0 +1,56 @@
+# Camión de 3 ejes 9,50 m (R 36-01): el «Krovininiai automobiliai: sunkieji
+# (25 t, triašiai)», camión de 25 t y tres ejes, vehículo de diseño de las
+# intersecciones de Lituania, R 36-01, Automobilių kelių sankryžos (2001), F.1
+# lentelė, p. 77.
+id = "lt-r3601-camion-3-ejes"
+name = "Camión de 3 ejes 9,50 m (R 36-01)"
+class = "Krovininiai automobiliai: sunkieji (25 t, triašiai)"
+# atan(5.30 / (sqrt(9.60² - 6.80²) - 1.250)) = 43.802°
+max_steer = 0.764486
+silueta = "camion"
+
+[[units]]
+length = 9.500
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: sunkieji (25 t, triašiai)», columna «aukštis»: < 4,00", derived = "Se toma el extremo superior de lo que imprime la tabla: 4,00 m, el máximo legal de Lituania (Via Lietuva, «Didžiausieji leidžiami naudojantis keliais transporto priemonių ar jų junginių parametrai», de la orden n.º 3-66 del ministro de Transporte, de 2002)" }
+front_overhang = 1.500
+rear_overhang = 2.700
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.800
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: sunkieji (25 t, triašiai)»: «ilgis» 9,50, «atstumas tarp ratų» 5,30 (nota 3), «atstumas nuo ašies» «iki priekio» 1,50 e «iki galo» 2,70, y «plotis» 2,50, sin el espejo (nota 5)"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 5,30 + 2,70 = 9,50 m. La nota 3 dice que los dos ejes traseros van unidos («galinė ir vidinė ašys sublokuotos»), y la lámina del recolector de 3 ejes (p. 71) acota la batalla hasta el centro del par: se tratan con uno equivalente ahí. Su separación no se da: se dibujan a 1,33 m, la que se lee en esa lámina"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: sunkieji (25 t, triašiai)»: «plotis» 2,50; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: sunkieji (25 t, triašiai)»: «Išorinis posūkio spindulys» 9,60; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,30 m, a = 1,50 m, w = 2,50 m y R = 9,60 m: atan(5,30 / (√(9,60² − 6,80²) − 1,25)) = 43,802°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 8,60 m del centro de giro, y el costado interior, a 4,28 m. No está entre las plantillas del anexo D: se lee como los siete que sí están. Leído en la rueda delantera, el mismo radio daría 38,12°"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: sunkieji (25 t, triašiai)»: la tabla no dibuja el vehículo, y no está entre los del anexo D, cuyas plantas son rectángulos de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

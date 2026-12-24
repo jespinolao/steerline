@@ -67,6 +67,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Islanti | Veghönnunarreglur | 9 | — |
 | Suomi | Väylävirasto | 6 | LO 30/2013 |
 | Latvia | LVC | 11 | — |
+| Liettua | R 36-01 | 11 | — |
 | Puola | WR-D-31-1 | 9 | WR-D-24-2 |
 | Tšekki | Metodika 2015 | 4 | — |
 | Slovakia | SSC | 8 | — |

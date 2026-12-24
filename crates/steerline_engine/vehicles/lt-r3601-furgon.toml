@@ -1,0 +1,56 @@
+# Furgón 6,00 m (R 36-01): el «Krovininiai automobiliai: tiekimo», furgón de
+# reparto, vehículo de diseño de las intersecciones de Lituania, R 36-01,
+# Automobilių kelių sankryžos (2001), F.1 lentelė, p. 77, y plantilla de la p.
+# 69.
+id = "lt-r3601-furgon"
+name = "Furgón 6,00 m (R 36-01)"
+class = "Krovininiai automobiliai: tiekimo"
+# atan(3.50 / (sqrt(6.10² - 4.20²) - 1.050)) = 46.052°
+max_steer = 0.803755
+silueta = "camion"
+
+[[units]]
+length = 6.000
+width = 2.100
+height = { metres = 2.78, basis = "reference", document = "Ford Lietuva · Ford Transit, Kainoraštis, lista de precios en lituano (vigente desde el 1 de octubre de 2026)", locator = "p. 9 del PDF, «FORD TRANSIT VAN», «PAGRINDINIAI IŠMATAVIMAI», fila «Bendras transporto priemonės aukštis»: 2686 – 2771 mm en la columna «L2 H3 RWD / AWD», 2682 – 2769 en la «L3 H3 RWD / AWD» y 2680 – 2778 en la «L4 H3 RWD / AWD», de 5531, 5981 y 6704 mm de largo", derived = "La norma imprime 2,20 m, y su nota 6 dice que son los de la cabina («vairuotojo kabinos aukštis»): la caja es más alta. La lámina (p. 69) lo dibuja de 2,69 a 2,78 m de alto, según la cota que se tome como escala. Se toma el más alto de los furgones cuya hoja lituana se pudo leer, el Ford Transit de techo alto. El que tiene el largo de la norma, de 5,981 m, llega a 2769 mm; el corto, a 2771, y el largo, a 2778: 2,78 m, redondeados hacia arriba al centímetro, cubren los tres (lado seguro). El Toyota Proace Max de 5,998 m que muestra Toyota Lietuva mide 2,612 m" }
+front_overhang = 0.700
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.700
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.200
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: tiekimo»: «ilgis» 6,00, «atstumas tarp ratų» 3,50, «atstumas nuo ašies» «iki priekio» 0,70 e «iki galo» 1,80, y «plotis» 2,10; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 69: vista lateral con 0,72, 3,50 y 1,78 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,70 + 3,50 + 1,80 = 6,00 m. La lámina reparte los voladizos de otro modo, 0,72 y 1,78 m, con el mismo largo y la misma batalla: rige la tabla"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: tiekimo»: «plotis» 2,10; la tabla no da vías ni neumáticos, y la planta de la p. 69 no dibuja las ruedas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,10 − 0,30 = 1,800 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Krovininiai automobiliai: tiekimo»: «Išorinis posūkio spindulys» 6,10; anexo E, E.1 lentelė, p. 75, «Tiekimo automobilis»: «Išorinis posūkio min. R = 6,10 m»; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,50 m, a = 0,70 m, w = 2,10 m y R = 6,10 m: atan(3,50 / (√(6,10² − 4,20²) − 1,05)) = 46,052°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 5,64 m del centro de giro, y el costado interior, a 2,32 m. En el giro más cerrado de la plantilla, de 144°, y con las ruedas a tope desde la partida, la banda del modelo llega a 3,78 m, y la dibujada, a 3,62 m, leída con el largo del vehículo como escala (prueba crates/steerline_engine/tests/r3601.rs). A esa escala, la carrocería dibujada mide 2,01 m de ancho, en la franja recta con que parte el corredor, y no 2,10"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 69: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

@@ -967,6 +967,22 @@ And four design vehicles of Laos, those of the *Road Design Manual* (RDM) of its
 | `la-rdm-semirremolque-wb12` | Tractor-semitrailer WB12, 15.20 m | Trailer truck combination (WB12) |
 | `la-rdm-semirremolque-wb15` | Tractor-semitrailer WB15, 16.70 m | Trailer truck combination (WB15) |
 
+And eleven design vehicles of Lithuania, those of the recommendations for intersections of its road administration (*Automobilių kelių sankryžos*, R 36-01, 2001, with changes up to 2015): a passenger car, a van, a truck, two refuse collectors, a truck with trailer, a tractor-semitrailer, a tour coach, a double-decker bus, a city bus and an articulated bus. Their tables give the dimensions and the outer turning radius, of which the larger one is taken where they differ, and each vehicle puts the front corner of its body on it, where the templates draw it. Seven have a template, and they sweep more than what it draws. The other four are read in the same way, without a template to show it, and two of them turn very tightly: the double-decker bus, at 57.6°, and the tractor-semitrailer, at 51.3°. The radius of the latter is that of a short turn, like the one at an intersection: it cannot hold it in a longer one, where the semitrailer would close in toward the center. The passenger car, the van, the two refuse collectors, the tour coach and the two line buses take a height greater than the printed one, which is that of a low car or coach, of a cab without its box or of a bus without equipment on its roof. The recommendations give no side friction table. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `lt-r3601-automovil` | Passenger car, 4.70 m | Lengvasis automobilis |
+| `lt-r3601-furgon` | Van, 6.00 m | Krovininiai automobiliai: tiekimo |
+| `lt-r3601-camion-3-ejes` | 3-axle truck, 9.50 m | Krovininiai automobiliai: sunkieji (25 t, triašiai) |
+| `lt-r3601-recolector-2-ejes` | 2-axle refuse collector, 7.64 m | Šiukšliavežiai: dviašiai |
+| `lt-r3601-recolector-3-ejes` | 3-axle refuse collector, 9.45 m | Šiukšliavežiai: triašiai |
+| `lt-r3601-camion-remolque` | Truck with trailer, 18.00 m | Transporto priemonių junginys |
+| `lt-r3601-semirremolque` | Tractor-semitrailer, 15.39 m | Vilkikas su puspriekabe |
+| `lt-r3601-bus-turismo` | Tour coach, 12.00 m | Autobusai: turistinis |
+| `lt-r3601-bus-2-pisos` | Double-decker bus, 12.00 m | Autobusai: dviaukštis |
+| `lt-r3601-bus-urbano` | City bus, 11.48 m | Autobusai: standartinis linijos |
+| `lt-r3601-bus-articulado` | Articulated bus, 17.40 m | Autobusai: standartinis, dvigubas, su šarnyrine jungtimi |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

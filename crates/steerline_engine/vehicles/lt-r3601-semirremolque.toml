@@ -1,0 +1,71 @@
+# Tracto con semirremolque 15,39 m (R 36-01): el «Vilkikas su puspriekabe»,
+# tracto de 18 t y dos ejes con un semirremolque de 24 t y tres, vehículo de
+# diseño de las intersecciones de Lituania, R 36-01, Automobilių kelių
+# sankryžos (2001), F.1 lentelė, p. 77.
+id = "lt-r3601-semirremolque"
+name = "Tracto con semirremolque 15,39 m (R 36-01)"
+class = "Vilkikas su puspriekabe"
+# atan(3.80 / (sqrt(6.65² - 5.08²) - 1.250)) = 51.327°
+max_steer = 0.895831
+silueta = "semirremolque"
+
+[[units]]
+length = 6.120
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Vilkikas su puspriekabe», columna «aukštis»: 4,00", derived = "La tabla da el mismo alto a las dos unidades, 4,00 m, y el modelo 3D dibuja la cabina dentro de él" }
+front_overhang = 1.280
+rear_overhang = 1.040
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.520
+
+[units.steer_axle]
+position = 1.280
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.080
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 12.470
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Vilkikas su puspriekabe», columna «aukštis»: 4,00" }
+front_overhang = 1.640
+rear_overhang = 3.770
+corner_chamfer = 0.0
+towed_from_hitch = 7.060
+
+[units.rear_axle]
+position = 8.700
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Vilkikas su puspriekabe»: «ilgis» 15,39 y «plotis» 2,50; tracto («vilkikas (18 t, dviašis)»), 6,12, 3,80, 1,28 y 0,94; semirremolque («puspriekabė (24 t, triašė)»), 12,47, 7,06 (nota 10), 1,64 y 3,77"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Semirremolque: 1,64 + 7,06 + 3,77 = 12,47 m, con sus tres ejes tratados con uno equivalente en su centro, porque la nota 10 los da unidos («triašiai sublokuoti»). El pivote queda donde lo pone el largo total: 15,39 − 7,06 − 3,77 = 4,56 m del frente, 1,28 + 3,80 − 4,56 = 0,52 m delante del eje trasero del tracto. La tabla pone la nota 3, la de los dos ejes traseros unidos, también al tracto, que su propia fila da de dos ejes («dviašis»): se modela con dos. Sus cotas no cierran: 1,28 + 3,80 + 0,94 = 6,02 m, y la tabla imprime 6,12. Los 0,10 m que faltan van en la cola, 0,94 + 0,10 = 1,04 m, que queda bajo el semirremolque y no cambia el giro; en el voladizo delantero o entre los ejes darían 52,46 o 53,18°, ángulos mayores. La separación de los tres ejes del semirremolque no se da: se dibujan a 1,31 m, un supuesto que no cambia el barrido"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Vilkikas su puspriekabe»: «plotis» 2,50; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Vilkikas su puspriekabe»: «Išorinis posūkio spindulys» 6,65; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,80 m, a = 1,28 m, w = 2,50 m y R = 6,65 m: atan(3,80 / (√(6,65² − 5,08²) − 1,25)) = 51,327°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 5,73 m del centro de giro, y el costado interior de la unidad que tira, a 1,79 m. No está entre las plantillas del anexo D: se lee como los siete que sí están. Leído en la rueda delantera, el mismo radio daría 42,09°. El ángulo es grande, más que los 37,6° a que llegan los tractos de fabricante de la biblioteca, y sale de la cifra impresa. En régimen el conjunto no puede sostener ese círculo: es el de un giro corto, como el de una intersección. La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Vilkikas su puspriekabe»: la tabla no dibuja el vehículo, y no está entre los del anexo D, cuyas plantas son rectángulos de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

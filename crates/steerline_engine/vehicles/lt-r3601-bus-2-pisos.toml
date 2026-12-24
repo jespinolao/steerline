@@ -1,0 +1,55 @@
+# Bus de dos pisos 12,00 m (R 36-01): el «Autobusai: dviaukštis», bus de dos
+# pisos, vehículo de diseño de las intersecciones de Lituania, R 36-01,
+# Automobilių kelių sankryžos (2001), F.1 lentelė, p. 77.
+id = "lt-r3601-bus-2-pisos"
+name = "Bus de dos pisos 12,00 m (R 36-01)"
+class = "Autobusai: dviaukštis"
+# atan(6.30 / (sqrt(10.20² - 8.75²) - 1.250)) = 57.640°
+max_steer = 1.006011
+silueta = "bus"
+
+[[units]]
+length = 12.000
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: dviaukštis», columna «aukštis»: 4,00" }
+front_overhang = 2.450
+rear_overhang = 3.250
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.450
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.750
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: dviaukštis»: «ilgis» 12,00, «atstumas tarp ratų» 6,30, «atstumas nuo ašies» «iki priekio» 2,45 e «iki galo» 3,25, y «plotis» 2,50, sin el espejo (nota 5)"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,45 + 6,30 + 3,25 = 12,00 m"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: dviaukštis»: «plotis» 2,50; la tabla no da vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: dviaukštis»: «Išorinis posūkio spindulys» 10,20; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,30 m, a = 2,45 m, w = 2,50 m y R = 10,20 m: atan(6,30 / (√(10,20² − 8,75²) − 1,25)) = 57,640°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 8,20 m del centro de giro, y el costado interior, a 2,74 m. No está entre las plantillas del anexo D: se lee como los siete que sí están. Leído en la rueda delantera, el mismo radio daría 42,93°. El ángulo es grande, más que los 49,3° a que llegan los buses de fabricante de la biblioteca, y sale de la cifra impresa, el menor radio de los cuatro buses de la tabla"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: dviaukštis»: la tabla no dibuja el vehículo, y no está entre los del anexo D, cuyas plantas son rectángulos de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

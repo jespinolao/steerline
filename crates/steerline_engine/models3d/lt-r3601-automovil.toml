@@ -1,0 +1,12 @@
+# Automóvil 4,70 m (R 36-01): ficha de forma del modelo 3D. Vehículo de
+# diseño de Lituania (R 36-01), de 1,94 m de alto: la forma del utilitario
+# deportivo de techo alto Toyota Land Cruiser de la biblioteca, a las
+# medidas de su archivo. Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["lt-r3601-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [186, 204, 214]
+paint_note = "color de catálogo: celeste grisáceo claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

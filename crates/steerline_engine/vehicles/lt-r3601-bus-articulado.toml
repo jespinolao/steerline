@@ -1,0 +1,71 @@
+# Bus articulado 17,40 m (R 36-01): el «Autobusai: standartinis, dvigubas, su
+# šarnyrine jungtimi», bus articulado de tres ejes, vehículo de diseño de las
+# intersecciones de Lituania, R 36-01, Automobilių kelių sankryžos (2001), F.1
+# lentelė, p. 77, y plantilla de la p. 73.
+id = "lt-r3601-bus-articulado"
+name = "Bus articulado 17,40 m (R 36-01)"
+class = "Autobusai: standartinis, dvigubas, su šarnyrine jungtimi"
+# atan(5.63 / (sqrt(12.00² - 8.19²) - 1.250)) = 36.819°
+max_steer = 0.642609
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.090
+width = 2.500
+height = { metres = 3.4, basis = "reference", document = "Solaris · Solaris Urbino 18 hydrogen, datos técnicos en polaco (Bus of the Year 2025, septiembre de 2024)", locator = "hoja única, «Wymiary»: «dł. 18 000 mm, szer. 2 550 mm, wys. 3 400 mm»", derived = "La norma imprime 3,05 m, con la antena (nota 9, «šiuo atveju su antenos aukščiu»): es el de un bus sin los equipos que hoy van sobre el techo. Los que compran hoy las ciudades lituanas son más altos: 3,295 m el MAN Lion's City 18 G, un híbrido a gas de 18 m del que Kaunas contrató 25 en 2022 (MAN, hoja de datos en inglés; municipalidad de Kaunas, noticia del 8 de noviembre de 2022), y 3,300 m el eléctrico de la misma serie, del que Vilna encargó 28 en 2026 (MAN, hoja de datos en inglés y nota de prensa del 12 de mayo de 2026). Se toma el del Solaris Urbino 18 hydrogen, el bus de línea más alto de los corrientes de 18 m que se venden en la Unión Europea y cuya ficha cita la biblioteca, que los cubre: 3,40 m, bajo los 4,00 m del máximo legal (lado seguro). La hoja en inglés del mismo bus da 3300 mm, y se toma el mayor" }
+front_overhang = 2.560
+rear_overhang = 0.900
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.650
+
+[units.steer_axle]
+position = 2.560
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.190
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 6.810
+width = 2.500
+height = { metres = 3.4, basis = "reference", document = "Solaris · Solaris Urbino 18 hydrogen, datos técnicos en polaco (Bus of the Year 2025, septiembre de 2024)", locator = "hoja única, «Wymiary»: «dł. 18 000 mm, szer. 2 550 mm, wys. 3 400 mm»", derived = "La norma imprime 3,05 m, con la antena (nota 9, «šiuo atveju su antenos aukščiu»): es el de un bus sin los equipos que hoy van sobre el techo. Los que compran hoy las ciudades lituanas son más altos: 3,295 m el MAN Lion's City 18 G, un híbrido a gas de 18 m del que Kaunas contrató 25 en 2022 (MAN, hoja de datos en inglés; municipalidad de Kaunas, noticia del 8 de noviembre de 2022), y 3,300 m el eléctrico de la misma serie, del que Vilna encargó 28 en 2026 (MAN, hoja de datos en inglés y nota de prensa del 12 de mayo de 2026). Se toma el del Solaris Urbino 18 hydrogen, el bus de línea más alto de los corrientes de 18 m que se venden en la Unión Europea y cuya ficha cita la biblioteca, que los cubre: 3,40 m, bajo los 4,00 m del máximo legal (lado seguro). La hoja en inglés del mismo bus da 3300 mm, y se toma el mayor" }
+front_overhang = -0.750
+rear_overhang = 3.040
+corner_chamfer = 0.0
+towed_from_hitch = 4.520
+
+[units.rear_axle]
+position = 3.770
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: standartinis, dvigubas, su šarnyrine jungtimi»: «ilgis» 17,40, «atstumas tarp ratų» 5,63/6,17, «iki priekio» 2,56, «iki galo» 3,04 y «plotis» 2,50 (hasta 3,10 con el espejo, nota 7); anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 73: vista lateral de un bus de 17,26 m, con 2,45, 5,60, 6,15 y 3,06 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 2,56 + 5,63 + 6,17 + 3,04 = 17,40 m. La norma no acota la articulación. La lámina la dibuja en el centro del fuelle: con el largo acotado como escala se lee entre 1,65 y 1,83 m detrás del segundo eje en las vistas laterales, y 1,76 m en la planta. Se toma la menor, con la que la unidad trasera se mete más hacia dentro (lado seguro): 9,84 m del frente, y 6,17 − 1,65 = 4,52 m delante del tercer eje. El fuelle mide de 1,53 a 1,60 m: se toman 0,75 m a cada lado, para que las carrocerías rígidas salgan más largas (lado seguro). Delantera: 9,84 − 0,75 = 9,09 m, con 1,65 − 0,75 = 0,90 m de voladizo trasero; trasera: 17,40 − 9,84 − 0,75 = 6,81 m. La lámina dibuja uno de 17,26 m: rige la tabla"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: standartinis, dvigubas, su šarnyrine jungtimi»: «plotis» 2,50; la tabla no da vías ni neumáticos, y la planta de la p. 73 no dibuja las ruedas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,50 − 0,30 = 2,200 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Autobusai: standartinis, dvigubas, su šarnyrine jungtimi»: «Išorinis posūkio spindulys» < 12,00; anexo E, E.1 lentelė, p. 76, «Dvigubas autobusas»: «Išorinis posūkio min. R = 11,00 m»; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,63 m, a = 2,56 m, w = 2,50 m y R = 12,00 m: atan(5,63 / (√(12,00² − 8,19²) − 1,25)) = 36,819°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 10,42 m del centro de giro, y el costado interior de la unidad que tira, a 6,27 m. La tabla F.1 imprime «< 12,00», y se toma ese extremo; la E.1 da 11,00 m al articulado, el radio que mide también el arco de su plantilla: se toma el mayor, que da el ángulo menor (lado seguro). Con 11,00 m serían 42,74°, y su banda en el giro de 144°, de 7,75 m, 1,1 m más que la dibujada. En el giro más cerrado de la plantilla, de 144°, y con las ruedas a tope desde la partida, la banda del modelo llega a 7,03 m, y la dibujada, a 6,63 m, leída con el largo del vehículo como escala (prueba crates/steerline_engine/tests/r3601.rs). A esa escala, la carrocería dibujada mide 2,46 m de ancho, en la franja recta con que parte el corredor, y no 2,50. La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 73: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

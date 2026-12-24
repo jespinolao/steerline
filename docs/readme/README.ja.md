@@ -67,6 +67,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | アイスランド | Veghönnunarreglur | 9 | — |
 | フィンランド | Väylävirasto | 6 | LO 30/2013 |
 | ラトビア | LVC | 11 | — |
+| リトアニア | R 36-01 | 11 | — |
 | ポーランド | WR-D-31-1 | 9 | WR-D-24-2 |
 | チェコ | Metodika 2015 | 4 | — |
 | スロバキア | SSC | 8 | — |

@@ -67,6 +67,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 冰岛 | Veghönnunarreglur | 9 | — |
 | 芬兰 | Väylävirasto | 6 | LO 30/2013 |
 | 拉脱维亚 | LVC | 11 | — |
+| 立陶宛 | R 36-01 | 11 | — |
 | 波兰 | WR-D-31-1 | 9 | WR-D-24-2 |
 | 捷克 | Metodika 2015 | 4 | — |
 | 斯洛伐克 | SSC | 8 | — |

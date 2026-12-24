@@ -1,0 +1,345 @@
+# Camión recolector de dos ejes, de 7,64 m de largo, 2,50 m de ancho y 4,00
+# m de alto, vehículo de diseño de Lituania (R 36-01), con la cabina a los
+# 3,30 m de la tabla, caja compactadora y portón con tolva trasera; el alto
+# lo dan las bisagras del portón, sobre la caja. Largos en fracciones del
+# largo de la unidad desde su frente (x), alturas en fracciones de su alto
+# (z), anchos en fracciones de su semiancho; radios y retiros en metros.
+vehicles = ["lt-r3601-recolector-2-ejes"]
+style = "furgon"
+
+[colors]
+paint = [236, 238, 234]
+paint_note = "color de catálogo: blanco de los recolectores de una empresa de aseo de Vilna (Scania, nota de prensa del 8 de octubre de 2019), en un tono suave, sin logos"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "acero"
+inner_duals = true
+
+[heavy.colors]
+cargo = [186, 210, 176]
+cargo_note = "caja compactadora verde claro, como las de esos recolectores"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+[[heavy.shells]]
+name = "cabina"
+outline = 0
+x = [0.0, 0.31283]
+z = [0.09, 0.825]
+shoulder = 0.1875
+front = [[0.09, 0.0], [0.275, 0.0], [0.34016, 0.03], [0.42007, 0.055], [0.48743, 0.08], [0.61662, 0.145], [0.7125, 0.21], [0.76312, 0.273], [0.82, 0.489]]
+width = [[0.09, 1.0], [0.48743, 1.0], [0.825, 0.94]]
+round = [0.22, 0.1, 0.06]
+crown = 0.015
+arch = 1.3
+flare = 0.06
+
+[[heavy.shells.regions]]
+name = "parachoques"
+color = "chrome"
+view = "front"
+rect = [-1.4, 1.4, -0.2, 0.2475]
+
+[[heavy.shells.regions]]
+name = "labio inferior"
+color = "trim"
+view = "front"
+rect = [-1.4, 1.4, -0.2, 0.1075]
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+outline = [[-0.6256, 0.183], [-0.62097, 0.1784], [-0.61269, 0.17513], [-0.60074, 0.17315], [-0.58514, 0.1725], [0.58514, 0.1725], [0.60074, 0.17315], [0.61269, 0.17513], [0.62097, 0.1784], [0.6256, 0.183], [0.71226, 0.36466], [0.71264, 0.37224], [0.70602, 0.37767], [0.69241, 0.38091], [0.67181, 0.38199], [-0.67181, 0.38199], [-0.69241, 0.38091], [-0.70602, 0.37767], [-0.71264, 0.37224], [-0.71226, 0.36466]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "ranura superior de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.62295, 0.62295, 0.26244, 0.27291]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "ranura inferior de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.59016, 0.59016, 0.2, 0.20875]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "ranura alta de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.64754, 0.64754, 0.33418, 0.34464]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+outline = [[0.64733, 0.18066], [0.64799, 0.17709], [0.65229, 0.17454], [0.66024, 0.17301], [0.67183, 0.1725], [0.8908, 0.1725], [0.90379, 0.17305], [0.91354, 0.17472], [0.92007, 0.17748], [0.92337, 0.18134], [0.93575, 0.21384], [0.93531, 0.21872], [0.92973, 0.22221], [0.91902, 0.2243], [0.90318, 0.225], [0.68254, 0.225], [0.67256, 0.22457], [0.66515, 0.22329], [0.66031, 0.22115], [0.65804, 0.21815]]
+sharp = true
+frame = 0.015
+inset = 0.006
+
+[[heavy.shells.regions]]
+name = "intermitentes"
+color = "headlamp"
+view = "front"
+rect = [0.8, 0.95, 0.26, 0.295]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "neblineros"
+color = "headlamp"
+view = "front"
+rect = [0.74016, 0.85984, 0.1175, 0.1325]
+round = 0.025
+
+[[heavy.shells.regions]]
+name = "porta patente"
+color = "trim"
+view = "front"
+rect = [-0.2, 0.2, 0.1175, 0.165]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.8, 0.8, 0.505, 0.7125]
+round = 0.12
+frame = 0.03
+
+[[heavy.shells.regions]]
+name = "asidero"
+color = "trim"
+view = "front"
+rect = [-0.28033, 0.28033, 0.45521, 0.47132]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.18033, 0.27869, 0.75, 0.76]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.60656, 0.70492, 0.75, 0.76]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "bajos de la cabina"
+color = "trim"
+view = "rear"
+rect = [-1.4, 1.4, -0.1, 0.2375]
+
+[[heavy.shells.regions]]
+name = "luneta"
+color = "glass"
+view = "rear"
+rect = [-0.2536, 0.2536, 0.55938, 0.65383]
+round = 0.05
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "faldón de la cabina"
+color = "trim"
+view = "side"
+rect = [0.03534, 1.1, -0.1, 0.2]
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla bajo la puerta"
+color = "paint"
+view = "side"
+rect = [0.08105, 0.09152, 0.2425, 0.2625]
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla tras la puerta"
+color = "paint"
+view = "side"
+rect = [0.20026, 0.20812, 0.3175, 0.3325]
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+outline = [[0.06086, 0.215], [0.05654, 0.218], [0.05497, 0.2275], [0.0589, 0.34016], [0.06545, 0.48743], [0.07304, 0.60231], [0.07919, 0.6925], [0.08298, 0.705], [0.08822, 0.7075], [0.18194, 0.7075], [0.18482, 0.7055], [0.18586, 0.7], [0.18586, 0.60231], [0.18586, 0.48743], [0.18586, 0.32314], [0.18586, 0.30814], [0.17931, 0.30873], [0.17276, 0.30848], [0.16621, 0.30736], [0.15966, 0.30537], [0.1531, 0.30249], [0.14655, 0.29865], [0.14, 0.2938], [0.13345, 0.28785], [0.1269, 0.28067], [0.12034, 0.27208], [0.11379, 0.26182], [0.10724, 0.24947], [0.10069, 0.23433], [0.09414, 0.215]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+outline = [[0.0773, 0.52296], [0.07721, 0.51865], [0.07764, 0.51553], [0.07859, 0.51361], [0.08004, 0.51286], [0.08199, 0.5133], [0.16367, 0.55125], [0.16553, 0.55258], [0.16699, 0.55465], [0.16802, 0.55745], [0.16864, 0.56098], [0.16884, 0.56525], [0.16884, 0.66814], [0.16853, 0.67432], [0.16759, 0.67912], [0.16602, 0.68256], [0.16383, 0.68463], [0.161, 0.68531], [0.09396, 0.68531], [0.0919, 0.68482], [0.09022, 0.68336], [0.08891, 0.68091], [0.088, 0.6775], [0.08749, 0.6731]]
+sharp = true
+frame = 0.022
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "chrome"
+view = "side"
+rect = [0.13482, 0.15314, 0.42886, 0.44011]
+round = 0.008
+
+[[heavy.shells]]
+name = "caja compactadora"
+color = "cargo"
+outline = 1
+z = [0.255, 0.965]
+shoulder = 0.38
+width = [[0.255, 0.97], [0.3425, 1.0], [0.88, 1.0], [0.93, 0.98], [0.955, 0.94], [0.965, 0.88]]
+round = [0.0, 0.0, 0.0]
+floor = true
+lines = [0.305]
+seams = [0.45157, 0.5733, 0.69503]
+
+[[heavy.shells.regions]]
+name = "zócalo de la caja"
+color = "chassis"
+view = "side"
+rect = [-0.13089, 1.1, 0.0, 0.305]
+
+[[heavy.shells]]
+name = "portón y tolva"
+color = "paint"
+outline = 2
+z = [0.13, 0.95]
+shoulder = 0.3625
+rear = [[0.13, 0.3], [0.2, 0.1], [0.275, 0.0], [0.4875, 0.0], [0.6125, 0.3], [0.75, 0.72], [0.95, 0.95]]
+round = [0.0, 0.0, 0.0]
+floor = true
+
+[[heavy.shells.regions]]
+name = "boca de la tolva"
+color = "trim"
+view = "rear"
+rect = [-0.8, 0.8, 0.305, 0.545]
+round = 0.04
+inset = 0.05
+
+[[heavy.shells.regions]]
+name = "labio de carga"
+color = "chassis"
+view = "rear"
+rect = [-0.9, 0.9, 0.255, 0.29]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.74, 0.88, 0.185, 0.235]
+round = 0.02
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.03534
+z = 0.52217
+u = 1.0
+size = [0.08, 0.1, 0.54952]
+arm = 0.84
+
+[[heavy.parts]]
+kind = "caja"
+name = "bisagras del portón"
+color = "chassis"
+x = [0.77225, 0.84817]
+u = [0.46, 0.74]
+z = [0.945, 1.0]
+round = 0.0
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "cilindro del portón"
+color = "metal"
+axis = "z"
+center = [0.82984, 0.96]
+span = [0.5125, 0.7625]
+radius = 0.045
+pair = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "estribo del personal"
+color = "chassis"
+x = [0.94503, 0.99738]
+u = [0.66, 0.9]
+z = [0.1175, 0.13]
+round = 0.0
+pair = true
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "asidero del estribo"
+color = "metal"
+axis = "z"
+center = [0.99346, 0.97]
+span = [0.2875, 0.4875]
+radius = 0.016
+pair = true
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.15707, 0.84293]
+z = [0.185, 0.255]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.34293, 0.46073]
+u = 0.688
+z = 0.155
+radius = 0.29
+side = "izquierda"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.34293, 0.41623]
+u = [-0.904, -0.448]
+z = [0.1, 0.23]
+round = 0.02
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "silenciador"
+color = "metal"
+axis = "x"
+center = [-0.688, 0.155]
+span = [0.43194, 0.52356]
+radius = 0.22
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+width = 0.66
+clear = 0.06
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.07
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "baliza"
+color = "headlamp"
+axis = "z"
+center = [0.12435, 0.0]
+span = [0.82, 0.855]
+radius = 0.07

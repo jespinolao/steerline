@@ -67,6 +67,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 | Islândia | Veghönnunarreglur | 9 | — |
 | Finlândia | Väylävirasto | 6 | LO 30/2013 |
 | Letônia | LVC | 11 | — |
+| Lituânia | R 36-01 | 11 | — |
 | Polônia | WR-D-31-1 | 9 | WR-D-24-2 |
 | Tchéquia | Metodika 2015 | 4 | — |
 | Eslováquia | SSC | 8 | — |

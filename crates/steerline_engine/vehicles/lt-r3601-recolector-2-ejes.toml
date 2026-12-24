@@ -1,0 +1,56 @@
+# Camión recolector de 2 ejes 7,64 m (R 36-01): el «Šiukšliavežiai: dviašiai»,
+# recolector de basura de dos ejes, vehículo de diseño de las intersecciones
+# de Lituania, R 36-01, Automobilių kelių sankryžos (2001), F.1 lentelė, p.
+# 77, y plantilla de la p. 70.
+id = "lt-r3601-recolector-2-ejes"
+name = "Camión recolector de 2 ejes 7,64 m (R 36-01)"
+class = "Šiukšliavežiai: dviašiai"
+# atan(3.90 / (sqrt(7.80² - 5.26²) - 1.250)) = 40.854°
+max_steer = 0.713041
+silueta = "camion"
+
+[[units]]
+length = 7.640
+width = 2.500
+height = { metres = 4.0, basis = "design", document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)", locator = "anexo D, p. 70: vista lateral del recolector, con su largo acotado como escala; anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77: «aukštis» 3,30, con la llamada 6, «vairuotojo kabinos aukštis»; en la misma tabla, «Didžiausi matmenys», 4,00", derived = "La norma imprime 3,30 m, y su nota 6 dice que son los de la cabina («vairuotojo kabinos aukštis»). La lámina dibuja detrás de ella una caja más alta: de 4,04 a 4,10 m, con el largo acotado como escala, o a unos 4,2 m, con el alto impreso de la cabina. Rige la lectura mayor, sin pasar de 4,00 m, el máximo legal de Lituania (Via Lietuva, «Didžiausieji leidžiami naudojantis keliais transporto priemonių ar jų junginių parametrai», de la orden n.º 3-66 del ministro de Transporte, de 2002), el que da también la misma tabla entre las dimensiones máximas (lado seguro). Otros recolectores de la biblioteca son más bajos, 3,50 m uno con la caja Variopress, en el folleto polaco de FAUN y Ekocel, y 3,55 m el de la guía letona de intersecciones (2025); el de las Vejregler danesas (2023) mide también 4,00 m" }
+front_overhang = 1.360
+rear_overhang = 2.380
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.360
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.260
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Šiukšliavežiai: dviašiai»: «ilgis» 7,64, «atstumas tarp ratų» 3,90, «atstumas nuo ašies» «iki priekio» 1,36 e «iki galo» 2,38, y «plotis» 2,50; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 70: vista lateral con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,36 + 3,90 + 2,38 = 7,64 m"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Šiukšliavežiai: dviašiai»: «plotis» 2,50; la tabla no da vías ni neumáticos, y la planta de la p. 70 no dibuja las ruedas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Šiukšliavežiai: dviašiai»: «Išorinis posūkio spindulys» 7,80; anexo E, E.1 lentelė, p. 75, «Dviašis šiukšliavežis»: «Išorinis posūkio min. R = 7,80 m»; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,90 m, a = 1,36 m, w = 2,50 m y R = 7,80 m: atan(3,90 / (√(7,80² − 5,26²) − 1,25)) = 40,854°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 6,96 m del centro de giro, y el costado interior, a 3,26 m. En el giro más cerrado de la plantilla, de 144°, y con las ruedas a tope desde la partida, la banda del modelo llega a 4,54 m, y la dibujada, a 4,24 m, leída con el largo del vehículo como escala (prueba crates/steerline_engine/tests/r3601.rs). A esa escala, la carrocería dibujada mide 2,27 m de ancho, en la franja recta con que parte el corredor, y no 2,50"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 70: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

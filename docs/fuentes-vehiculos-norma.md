@@ -2951,6 +2951,77 @@ La misma prueba comprueba las dos filas que no se agregaron y la fricción later
 - **Una tabla de fricción lateral.** La del manual (Table 3.3.9, p. 3-34) es la de AASHTO, valor por valor: en un dibujo de Laos se elige esa norma (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 - **Nada de los apéndices F y G,** las normas de la ASEAN y de la red asiática, que el manual aplica a las carreteras internacionales (pp. 1-4 y 3-68). Los apéndices no se leyeron, pero sí esas normas: el anexo B del *Ministerial Understanding on the Development of the ASEAN Highway Network Project* (1999) y el anexo II del *Intergovernmental Agreement on the Asian Highway Network* (2004). Ninguna da vehículos de diseño. La primera recomienda otra fricción lateral (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
+## Vehículos de diseño de Lituania (R 36-01)
+
+Recopilado el 2026-12-24. Fuente: Lietuvos automobilių kelių direkcija, la administración de carreteras de Lituania, hoy Via Lietuva, *Automobilių kelių sankryžos* (intersecciones de carreteras), recomendaciones R 36-01, primera edición, Vilna, 2001:
+- anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77: el largo, la distancia entre ejes, los voladizos, el ancho, el alto y el radio exterior de giro de cada vehículo;
+- anexo D «Automobilių eismo posūkiuose koridorių šablonai», pp. 67 a 74: las plantillas de siete de ellos, con su vista lateral acotada, su planta y el corredor que ocupan en siete giros, de 36 a 144°;
+- anexo E, E.1 lentelė, pp. 75 y 76: el ancho de calzada que piden seis de ellos a la salida de una esquina de 70 a 110°, y el radio exterior de giro de cada uno.
+
+**Rige, según la lista de normas de Via Lietuva,** consultada el 24-12-2026. La trae con sus cambios de 2012 y de 2015, y sin la marca de derogada, «Neteko galios», que sí llevan otras cuatro recomendaciones de la misma lista, entre ellas la R 38-01, de trazado. Su vehículo de diseño para las carreteras es el conjunto de vehículos, «transporto priemonių junginys» (punto 65, p. 21), que en la tabla es el camión con remolque, y sus giros se revisan con las plantillas del anexo D (punto 69, p. 21).
+
+Se agregan los once vehículos de la tabla que traen sus ejes, con «(R 36-01)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `lt-r3601-automovil` | Lengvasis automobilis | 1,75 | 4,70 | 1,94 | 0,90 | 2,70 | — | 1,10 | 5,80 | 36,323° |
+| `lt-r3601-furgon` | Krovininiai automobiliai: tiekimo | 2,10 | 6,00 | 2,78 | 0,70 | 3,50 | — | 1,80 | 6,10 | 46,052° |
+| `lt-r3601-camion-3-ejes` | Krovininiai automobiliai: sunkieji (25 t, triašiai) | 2,50 | 9,50 | 4,00 | 1,50 | 5,30 | — | 2,70 | 9,60 | 43,802° |
+| `lt-r3601-recolector-2-ejes` | Šiukšliavežiai: dviašiai | 2,50 | 7,64 | 4,00 | 1,36 | 3,90 | — | 2,38 | 7,80 | 40,854° |
+| `lt-r3601-recolector-3-ejes` | Šiukšliavežiai: triašiai | 2,50 | 9,45 | 4,00 | 1,55 | 4,89 | — | 3,01 | 9,80 | 38,548° |
+| `lt-r3601-camion-remolque` | Transporto priemonių junginys | 2,50 | 18,00 | 4,00 / 1,25 | 1,50 | 5,30 + 3,75 + 4,70 | +1,45 y 0 | 1,30 | 12,50 | 29,842° |
+| `lt-r3601-semirremolque` | Vilkikas su puspriekabe | 2,50 | 15,39 | 4,00 | 1,28 | 3,80 + 7,06 | −0,52 | 3,77 | 6,65 | 51,327° |
+| `lt-r3601-bus-turismo` | Autobusai: turistinis | 2,50 | 12,00 | 4,00 | 2,55 | 6,30 | — | 3,15 | 11,50 | 45,954° |
+| `lt-r3601-bus-2-pisos` | Autobusai: dviaukštis | 2,50 | 12,00 | 4,00 | 2,45 | 6,30 | — | 3,25 | 10,20 | 57,640° |
+| `lt-r3601-bus-urbano` | Autobusai: standartinis linijos | 2,50 | 11,48 | 3,40 | 2,56 | 5,88 | — | 3,04 | 11,20 | 43,889° |
+| `lt-r3601-bus-articulado` | Autobusai: standartinis, dvigubas, su šarnyrine jungtimi | 2,50 | 17,40 | 3,40 | 2,56 | 5,63 + 4,52 | +1,65 | 3,04 | 12,00 | 36,819° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote, su articulación o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la esquina delantera exterior de la carrocería.** La norma no dice qué punto lo recorre, y dice que el corredor lo describen las ruedas (p. 67). Pero sus plantillas dibujan el de la carrocería: el borde exterior nace en la esquina delantera, y en seis de las siete se ve salir la cola al partir. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso, con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor. Con la rueda delantera en ese radio sería mayor en las siete, de 1,05 a 1,13 veces. δ = atan(L / (√(R² − (L + a)²) − w / 2)) (`BODY_ONLY`), con L la distancia entre ejes, a el voladizo delantero y w el ancho.
+- **Cuatro vehículos no tienen plantilla,** y se leen igual: el camión de 3 ejes, el tracto con semirremolque, el bus de turismo y el bus de dos pisos. Los radios de la tabla piden al de dos pisos 57,6°, y al tracto, 51,3°, más que los buses y los tractos de fabricante de la biblioteca, que llegan a 49,3 y a 37,6°. Leídos en la rueda, serían 42,9 y 42,1°.
+- **Qué radio rige.** Las dos tablas difieren en cuatro vehículos: 5,80 y 5,75 m el automóvil, 11,0 y 11,20 el bus urbano, «< 12,00» y 11,00 el articulado, y «< 10,50», en la fila del camión, y 12,50 el camión con remolque. Se toma el mayor, que da el ángulo menor (lado seguro). El arco de la plantilla del articulado, en cambio, mide unos 11,0 m: con ese radio giraría a 42,7°, y no a 36,8, y en el giro de 144° su banda pasaría de 7,03 a 7,75 m, contra los 6,63 dibujados.
+- **Rige la tabla, no las cotas de las plantillas,** que en cinco vehículos son otras: el automóvil, el furgón y el camión con remolque reparten las suyas de otro modo, el bus urbano mide 11,00 m, y no 11,48, y el articulado, 17,26, y no 17,40. La del camión con remolque le da además al camión un solo eje trasero.
+- **El tracto no suma su largo:** 1,28 + 3,80 + 0,94 son 6,02 m, y la tabla imprime 6,12. Los 0,10 m que faltan van en su cola, bajo el semirremolque, donde no cambian el giro: en otra parte darían un ángulo mayor. El pivote queda donde lo pone el largo del conjunto, a 4,56 m del frente.
+- **El tracto con semirremolque no sostiene el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el semirremolque se cerraría hacia el centro. Los otros diez sí sostienen el suyo.
+- **La articulación del bus articulado,** que la norma no acota, se leyó a escala en su plantilla (p. 73): de 1,65 a 1,83 m detrás del segundo eje. Se toma la menor, con la que la unidad trasera se mete más hacia dentro (lado seguro). El fuelle mide de 1,53 a 1,60 m, y las carrocerías terminan a 0,75 m de la articulación.
+- **El enganche del remolque,** tampoco acotado, va bajo la cola del camión (p. 74). En la planta, los costados de la lanza, prolongados bajo él, se juntan a 1,45 o a 1,49 m del centro de sus ejes traseros, y en la vista lateral se lee a 2,13 o a 2,27, según se midan las líneas de cota o las ruedas. Se toman 1,45 m, con los que el remolque se mete más hacia dentro (lado seguro), y 3,75 m de lanza hasta el eje delantero del remolque. Ese eje y su lanza son una unidad aparte, como gira el remolque, que termina 0,50 m detrás del eje.
+- **Los grupos de ejes,** con un eje equivalente en su centro, hasta donde la lámina del recolector de 3 ejes (p. 71) acota la batalla. Los dos de los camiones se dibujan a 1,33 m, leídos en esa lámina, y los tres del semirremolque, a 1,31 m, un supuesto que no cambia el barrido.
+- **Vías y neumáticos:** la norma no los da. El borde exterior de cada rueda va en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla en el camión de 3 ejes, los dos conjuntos y el bus de dos pisos, 4,00 m. Los otros siete toman una mayor que la impresa, la de un vehículo real o, en los dos recolectores, la de su propio dibujo, hasta el máximo legal, 4,00 m (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantillas.
+- **Dibujos:** el automóvil toma la forma del Toyota Land Cruiser de la biblioteca; el furgón, la del IVECO Daily, con sus guardabarros sobre las ruedas de este; y el bus de dos pisos, la del Marcopolo Paradiso 1800 DD. Los camiones, los dos conjuntos y el bus de turismo llevan la forma común de los vehículos de diseño de la biblioteca, y los dos autocares, la segunda puerta de los europeos, delante del eje motriz. Los recolectores llevan la cabina a los 3,30 m de la tabla y la caja más alta, como en sus láminas, con los colores de los de una empresa de aseo de Vilna. Los dos buses de línea, de piso bajo, llevan el rojo de los de Vilna y las puertas dobles de sus láminas, una delante de cada eje, a la derecha, porque se circula por ese lado: el techo va a 3,00 m, y los equipos, encima, hasta los 3,40 m.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/r3601.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y que solo el tracto con semirremolque no sostiene su círculo. Y compara los siete que tienen plantilla con el corredor de su segunda manera de girar («2 važiavimo būdas»), la más cerrada: muy despacio y girando el volante cada vez más rápido (p. 67). El corredor se leyó a escala, con el largo del vehículo:
+
+| Id | 36° | 54° | 72° | 90° | 108° | 126° | 144° | Carrocería | Cola |
+|---|---|---|---|---|---|---|---|---|---|
+| `lt-r3601-automovil` | 2,55 / 3,00 | 2,64 / 3,00 | 2,81 / 3,00 | 2,92 / 3,00 | 2,96 / 3,00 | 2,96 / 3,00 | 2,96 / 3,00 | 1,70 / 1,75 | 0,00 / 0,13 |
+| `lt-r3601-furgon` | 3,26 / 3,78 | 3,40 / 3,78 | 3,50 / 3,78 | 3,55 / 3,78 | 3,59 / 3,78 | 3,60 / 3,78 | 3,62 / 3,78 | 2,01 / 2,10 | 0,18 / 0,35 |
+| `lt-r3601-recolector-2-ejes` | 4,06 / 4,54 | 4,21 / 4,54 | 4,24 / 4,54 | 4,24 / 4,54 | 4,24 / 4,54 | 4,24 / 4,54 | 4,24 / 4,54 | 2,27 / 2,50 | 0,23 / 0,47 |
+| `lt-r3601-recolector-3-ejes` | 3,92 / 4,91 | 4,16 / 4,91 | 4,39 / 4,91 | 4,53 / 4,91 | 4,62 / 4,91 | 4,68 / 4,91 | 4,67 / 4,91 | 2,35 / 2,50 | 0,27 / 0,59 |
+| `lt-r3601-bus-urbano` | 4,52 / 6,34 | 4,85 / 6,34 | 5,15 / 6,34 | 5,38 / 6,34 | 5,56 / 6,34 | 5,70 / 6,34 | 5,71 / 6,34 | 2,37 / 2,50 | 0,22 / 0,60 |
+| `lt-r3601-bus-articulado` | 5,04 / 6,44 | 5,52 / 6,65 | 5,89 / 6,79 | 6,24 / 6,89 | 6,42 / 6,96 | 6,52 / 7,00 | 6,63 / 7,03 | 2,46 / 2,50 | 0,33 / 0,39 |
+| `lt-r3601-camion-remolque` | 5,28 / 5,56 | 5,61 / 5,88 | 5,92 / 6,11 | 6,06 / 6,27 | 6,17 / 6,38 | 6,26 / 6,46 | 6,29 / 6,51 | 2,51 / 2,50 | 0,31 / 0,34 |
+
+En metros, la lámina y el modelo. Bajo cada giro va el punto más ancho de la banda: del arco del borde exterior a donde el interior más se acerca a su centro. «Carrocería» es el ancho de la franja recta con que parte el corredor, y el de la tabla, y «Cola», lo que sale la cola de esa franja. El modelo parte con las ruedas ya a tope, y por eso barre más que la lámina al principio del giro.
+
+- **Los siete barren más que su plantilla** en los siete giros, de 0,04 a 1,82 m. El camión con remolque, con el enganche donde lo dibuja la vista lateral, barrería hasta 0,15 m menos que ella (`COUPLING_OF_THE_SIDE_VIEW`). Las láminas dibujan sus carrocerías hasta 0,23 m más angostas que la tabla: con el ancho dibujado, ninguno barre menos que su plantilla por más de 1 cm.
+- **La escala.** Las láminas no guardan la misma a lo largo y a lo ancho. Se usa el largo del vehículo porque, desde el giro de 72°, el punto más ancho de la banda cae más cerca de esa dirección que de la otra; con cada una a su escala, las bandas cambian hasta 0,05 m desde los 90°. Con el ancho en las dos, las bandas serían hasta un 10 % mayores, y el automóvil, el furgón y los dos recolectores barrerían menos que ellas, hasta unos 0,15 m.
+- **La tabla E.1 no se usa como prueba.** No dice entre qué puntos mide el ancho de salida ni con cuánta holgura; solo da aparte, en algunas esquinas, el del vehículo que va muy despacio. En las más cerradas pide bastante más que lo que ocupan sus propias plantillas, puestas sobre ellas: la del furgón y la del recolector de 2 ejes, las dos que se compararon. Calculada fuera del repositorio, para 90° y con una maniobra supuesta, los modelos necesitan menos que la tabla en 275 de sus 740 casos, hasta 4,9 m en las esquinas más cerradas, y en los demás, hasta 1,2 m más. El camión con remolque necesita menos en 91 de sus 120.
+
+### Lo que no se agregó
+
+- **Las filas de la tabla sin ejes,** que no dicen cómo giran: el coche de niño, la silla de ruedas, la bicicleta, el triciclo, el ciclomotor, la motocicleta, el camión liviano de 4,50 m («transporto»), el carro de bomberos de 9,45 m y el camión de mudanzas de 9,50 m. Tampoco la de las dimensiones máximas («Didžiausi matmenys»), que son límites legales.
+- **Una tabla de fricción lateral.** La R 36-01 no la trae (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+- **Lo que no se leyó:** el reglamento técnico de carreteras, KTR 1.01:2008, y el cambio de 2012 de la R 36-01. Del de 2015 se leyó su anexo, una figura de los accesos, que no toca los vehículos.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -2972,4 +3043,5 @@ Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuent
 - **El TP 171,** las condiciones técnicas checas de las curvas de giro, de donde la Metodika de 2015 toma sus vehículos: no se leyó, y su revisión está anunciada (ver arriba).
 - **Las normas eslovacas STN 73 6101 y STN 73 6102,** de pago, que los TP complementan: no se leyeron.
 - **La norma croata HRN U.C4.050,** de las intersecciones a nivel, de pago: no se leyó.
+- **El reglamento técnico de carreteras de Lituania, KTR 1.01:2008,** y el cambio de 2012 de su R 36-01: no se pudieron leer (ver arriba).
 - **El triple WB-30T de AASHTO:** el manual paraguayo da sus medidas en la tabla, sin la figura de su giro.

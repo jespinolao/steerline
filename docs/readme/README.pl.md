@@ -67,6 +67,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Islandia | Veghönnunarreglur | 9 | — |
 | Finlandia | Väylävirasto | 6 | LO 30/2013 |
 | Łotwa | LVC | 11 | — |
+| Litwa | R 36-01 | 11 | — |
 | Polska | WR-D-31-1 | 9 | WR-D-24-2 |
 | Czechy | Metodika 2015 | 4 | — |
 | Słowacja | SSC | 8 | — |

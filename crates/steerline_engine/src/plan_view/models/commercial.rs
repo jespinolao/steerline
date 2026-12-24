@@ -1707,6 +1707,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "ng-fmw-bus"
             | "mw-lvrm-bus"
             | "la-rdm-bus-3-ejes"
+            | "lt-r3601-bus-turismo"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {
@@ -1810,6 +1811,10 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         // Los de Eslovaquia, con los mismos equipos, sobre un techo a 2,95 m,
         // o a 2,90 m en el articulado.
         "sk-ssc-bus" | "sk-ssc-bus-articulado" => Some((0.30, 0.66)),
+        // Los de línea de Lituania, sobre un techo a 3,00 m; el de dos pisos, de
+        // techo corrido, no lleva equipos a la vista.
+        "lt-r3601-bus-urbano" | "lt-r3601-bus-articulado" => Some((0.30, 0.66)),
+        "lt-r3601-bus-2-pisos" => None,
         _ if interurban => Some((0.38, 0.62)),
         _ => Some((0.35, 0.57)),
     };

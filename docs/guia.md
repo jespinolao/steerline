@@ -967,6 +967,22 @@ Y cuatro vehículos de diseño de Laos, los del *Road Design Manual* (RDM) de su
 | `la-rdm-semirremolque-wb12` | Tracto con semirremolque WB12, 15,20 m | Trailer truck combination (WB12) |
 | `la-rdm-semirremolque-wb15` | Tracto con semirremolque WB15, 16,70 m | Trailer truck combination (WB15) |
 
+Y once vehículos de diseño de Lituania, los de las recomendaciones de intersecciones de su administración de carreteras (*Automobilių kelių sankryžos*, R 36-01, 2001, con cambios hasta 2015): un automóvil, un furgón, un camión, dos camiones recolectores, un camión con remolque, un tracto con semirremolque, un bus de turismo, un bus de dos pisos, un bus urbano y un bus articulado. Sus tablas dan las medidas y el radio exterior de giro, del que se toma el mayor donde difieren, y cada vehículo pone en él la esquina delantera de la carrocería, donde lo dibujan las plantillas. Siete tienen plantilla, y barren más que lo dibujado. Los otros cuatro se leen igual, sin plantilla que lo muestre, y dos de ellos giran muy cerrado: el bus de dos pisos, a 57,6°, y el tracto con semirremolque, a 51,3°. El radio de este último es el de un giro corto, como el de un cruce: no lo sostiene en uno más largo, en que el semirremolque se cerraría hacia el centro. El automóvil, el furgón, los dos recolectores, el bus de turismo y los dos buses de línea toman un alto mayor que el impreso, que es el de un automóvil o un autocar bajos, el de una cabina sin su caja o el de un bus sin equipos sobre el techo. Las recomendaciones no traen una tabla de fricción lateral. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `lt-r3601-automovil` | Automóvil, 4,70 m | Lengvasis automobilis |
+| `lt-r3601-furgon` | Furgón, 6,00 m | Krovininiai automobiliai: tiekimo |
+| `lt-r3601-camion-3-ejes` | Camión de 3 ejes, 9,50 m | Krovininiai automobiliai: sunkieji (25 t, triašiai) |
+| `lt-r3601-recolector-2-ejes` | Camión recolector de 2 ejes, 7,64 m | Šiukšliavežiai: dviašiai |
+| `lt-r3601-recolector-3-ejes` | Camión recolector de 3 ejes, 9,45 m | Šiukšliavežiai: triašiai |
+| `lt-r3601-camion-remolque` | Camión con remolque, 18,00 m | Transporto priemonių junginys |
+| `lt-r3601-semirremolque` | Tracto con semirremolque, 15,39 m | Vilkikas su puspriekabe |
+| `lt-r3601-bus-turismo` | Bus de turismo, 12,00 m | Autobusai: turistinis |
+| `lt-r3601-bus-2-pisos` | Bus de dos pisos, 12,00 m | Autobusai: dviaukštis |
+| `lt-r3601-bus-urbano` | Bus urbano, 11,48 m | Autobusai: standartinis linijos |
+| `lt-r3601-bus-articulado` | Bus articulado, 17,40 m | Autobusai: standartinis, dvigubas, su šarnyrine jungtimi |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

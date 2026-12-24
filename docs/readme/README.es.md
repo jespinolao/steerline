@@ -67,6 +67,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 | Islandia | Veghönnunarreglur | 9 | — |
 | Finlandia | Väylävirasto | 6 | LO 30/2013 |
 | Letonia | LVC | 11 | — |
+| Lituania | R 36-01 | 11 | — |
 | Polonia | WR-D-31-1 | 9 | WR-D-24-2 |
 | Chequia | Metodika 2015 | 4 | — |
 | Eslovaquia | SSC | 8 | — |

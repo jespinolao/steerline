@@ -141,6 +141,9 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             return commercial::tractor_with_covered_tanks(sketch, 4.81)
         }
         ("ca-on-mto-doble-lcv", 0) => return commercial::tractor_with_covered_tanks(sketch, 4.52),
+        ("lt-r3601-furgon", 0) => return commercial::van(sketch),
+        ("lt-r3601-recolector-2-ejes", 0) => return diseno::refuse_collector(sketch),
+        ("lt-r3601-recolector-3-ejes", 0) => return diseno::refuse_collector(sketch),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -211,6 +214,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("la-rdm-semirremolque-wb12" | "la-rdm-semirremolque-wb15", 0) => {
             return commercial::cabover_tractor(sketch, 2.6)
         }
+        ("lt-r3601-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -284,6 +288,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "lt-r3601-camion-3-ejes"
+            | "lt-r3601-camion-remolque"
             | "mw-lvrm-camion"
             | "ng-fmw-camion"
             | "zm-rda-camion-11"
@@ -645,6 +651,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // El automóvil de Malaui, cuyo manual no da el neumático: el del Toyota Land
         // Cruiser 78, cuyo alto toma.
         "mw-lvrm-automovil" => tyre(225., 95., 16.),
+        // El furgón de Lituania, cuya norma no da el neumático: el de los demás
+        // furgones de diseño.
+        "lt-r3601-furgon" => tyre(235., 65., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

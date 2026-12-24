@@ -176,7 +176,7 @@ impl std::fmt::Display for SaveError {
 }
 
 /// Archivos incluidos en el binario: (nombre, contenido).
-const BUILTIN_FILES: [(&str, &str); 332] = [
+const BUILTIN_FILES: [(&str, &str); 343] = [
     (
         "yutong-e12.toml",
         include_str!("../vehicles/yutong-e12.toml"),
@@ -1486,6 +1486,50 @@ const BUILTIN_FILES: [(&str, &str); 332] = [
     (
         "la-rdm-semirremolque-wb15.toml",
         include_str!("../vehicles/la-rdm-semirremolque-wb15.toml"),
+    ),
+    (
+        "lt-r3601-automovil.toml",
+        include_str!("../vehicles/lt-r3601-automovil.toml"),
+    ),
+    (
+        "lt-r3601-furgon.toml",
+        include_str!("../vehicles/lt-r3601-furgon.toml"),
+    ),
+    (
+        "lt-r3601-camion-3-ejes.toml",
+        include_str!("../vehicles/lt-r3601-camion-3-ejes.toml"),
+    ),
+    (
+        "lt-r3601-recolector-2-ejes.toml",
+        include_str!("../vehicles/lt-r3601-recolector-2-ejes.toml"),
+    ),
+    (
+        "lt-r3601-recolector-3-ejes.toml",
+        include_str!("../vehicles/lt-r3601-recolector-3-ejes.toml"),
+    ),
+    (
+        "lt-r3601-camion-remolque.toml",
+        include_str!("../vehicles/lt-r3601-camion-remolque.toml"),
+    ),
+    (
+        "lt-r3601-semirremolque.toml",
+        include_str!("../vehicles/lt-r3601-semirremolque.toml"),
+    ),
+    (
+        "lt-r3601-bus-turismo.toml",
+        include_str!("../vehicles/lt-r3601-bus-turismo.toml"),
+    ),
+    (
+        "lt-r3601-bus-2-pisos.toml",
+        include_str!("../vehicles/lt-r3601-bus-2-pisos.toml"),
+    ),
+    (
+        "lt-r3601-bus-urbano.toml",
+        include_str!("../vehicles/lt-r3601-bus-urbano.toml"),
+    ),
+    (
+        "lt-r3601-bus-articulado.toml",
+        include_str!("../vehicles/lt-r3601-bus-articulado.toml"),
     ),
 ];
 

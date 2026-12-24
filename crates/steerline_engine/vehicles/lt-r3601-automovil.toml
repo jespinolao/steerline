@@ -1,0 +1,55 @@
+# Automóvil 4,70 m (R 36-01): el «Lengvasis automobilis», vehículo de diseño
+# de las intersecciones de Lituania, R 36-01, Automobilių kelių sankryžos
+# (2001), F.1 lentelė, p. 77, y plantilla de la p. 68.
+id = "lt-r3601-automovil"
+name = "Automóvil 4,70 m (R 36-01)"
+class = "Lengvasis automobilis"
+# atan(2.70 / (sqrt(5.80² - 3.60²) - 0.875)) = 36.323°
+max_steer = 0.633954
+silueta = "auto"
+
+[[units]]
+length = 4.700
+width = 1.750
+height = { metres = 1.94, basis = "reference", document = "Toyota (importador polaco) · Toyota Land Cruiser, catálogo en polaco (S-KATALOG-LC250-2024, noviembre de 2025)", locator = "pp. 56-57 (p. 29 del PDF), «Wymiary zewnętrzne»: «Wysokość całkowita [mm]» 1925-1935, con «Długość całkowita [mm]» 4925 y «Szerokość całkowita [mm]» 1940-1980", derived = "La norma imprime 1,50 m, menos que un utilitario deportivo o un monovolumen, que también son automóviles de pasajeros; los furgones, en cambio, tienen sus propias filas en la tabla. Se toma el del Toyota Land Cruiser que vende Toyota Lietuva, un utilitario deportivo, el más alto de sus automóviles cuyo alto se pudo leer. Su ficha en línea de allá no lo trae: es el del catálogo polaco del mismo modelo, hasta 1935 mm, 1,935 m, que se redondean a 1,940 m, bajo los 4,00 m del máximo legal. En sus fichas lituanas, el Toyota Proace City Verso, un monovolumen, mide 1880 mm; el Subaru Forester, 1730, y el Toyota RAV4, 1680 (Toyota Lietuva y Subaru Lietuva, «Specifikacijos», fichas en línea consultadas el 24-12-2026). La lámina (p. 68) dibuja un sedán de 1,71 a 1,83 m de alto, según la cota que se tome como escala, pero no guarda la proporción a lo alto: sus ruedas medirían de 0,75 a 0,80 m, más que las de un automóvil de ese tamaño" }
+front_overhang = 0.900
+rear_overhang = 1.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.450
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.600
+track = 1.450
+tyre_width = 0.30
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "R 36-01 «Automobilių kelių sankryžos», de la administración de carreteras («Lietuvos automobilių kelių direkcija», hoy Via Lietuva); anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Lengvasis automobilis»: «ilgis» 4,70, «atstumas tarp ratų» 2,70, «atstumas nuo ašies» «iki priekio» 0,90 e «iki galo» 1,10, y «plotis» 1,75; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 68: vista lateral con 0,83, 2,70 y 1,17 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 2,70 + 1,10 = 4,70 m. La lámina reparte los voladizos de otro modo, 0,83 y 1,17 m, con el mismo largo y la misma batalla: rige la tabla"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Lengvasis automobilis»: «plotis» 1,75; la tabla no da vías ni neumáticos, y la planta de la p. 68 no dibuja las ruedas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca cuya norma no lo da: vía = 1,75 − 0,30 = 1,450 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo F, F.1 lentelė «Svarbesnių transporto priemonių konstrukciniai dydžiai», p. 77, fila «Lengvasis automobilis»: «Išorinis posūkio spindulys» 5,80 (nota 2, «manevravimo aikštelei nustatyti»); anexo E, E.1 lentelė, p. 75, «Lengvasis automobilis»: «Išorinis posūkio min. R = 5,75 m»; anexo D, «Automobilių eismo posūkiuose koridorių šablonai», pp. 68 a 74: el corredor de siete vehículos en siete giros, de 36° a 144°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma no dice qué punto del vehículo recorre ese radio exterior de giro. El anexo D dice que el corredor lo describen las ruedas («ratai apibrėžia skirtingo pločio eismo koridorių», p. 67), pero sus plantillas dibujan el de la carrocería: su borde exterior nace en la esquina delantera, y en seis de las siete se ve al partir lo que sale la cola. Entre los 30 y los 110° de giro, ese borde es un arco de 0,92 a 1,00 veces el radio impreso (el de la tabla E.1, si el vehículo está en ella), con el largo del vehículo como escala, y de 0,98 a 1,06 con el ancho de la franja recta con que parte el corredor; si el radio impreso fuera el de la rueda delantera, sería mayor en las siete plantillas, de 1,05 a 1,13 veces. La misma columna da 12,50 m a las dimensiones máximas: el círculo exterior de la Directiva 96/53/CE, que también recorre la carrocería. Se pone, entonces, en la esquina delantera exterior: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 2,70 m, a = 0,90 m, w = 1,75 m y R = 5,80 m: atan(2,70 / (√(5,80² − 3,60²) − 0,875)) = 36,323°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 5,29 m del centro de giro, y el costado interior, a 2,80 m. La tabla E.1 da 5,75 m al mismo automóvil: se toma el mayor, que da el ángulo menor (lado seguro). En el giro más cerrado de la plantilla, de 144°, y con las ruedas a tope desde la partida, la banda del modelo llega a 3,00 m, y la dibujada, a 2,96 m, leída con el largo del vehículo como escala (prueba crates/steerline_engine/tests/r3601.rs). A esa escala, la carrocería dibujada mide 1,70 m de ancho, en la franja recta con que parte el corredor, y no 1,75"
+
+[[sources]]
+document = "Lietuvos automobiliu keliu direkcija (Lituania) · R 36-01, Automobiliu keliu sankryzos (primera edición, 2001)"
+locator = "anexo D, «Automobilių eismo posūkiuose koridorių šablonai», p. 68: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"
