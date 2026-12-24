@@ -201,6 +201,7 @@ standard =
     .za-red-book-2000 = Red Book 2000 (Sudáfrica)
     .gh-rdg-2023 = RDG 2023 (Ghana)
     .hn-soptravi-1996 = SOPTRAVI 1996 (Honduras)
+    .am-hhshn-2022 = HHShN 32-01 (Armenia)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -230,6 +231,7 @@ standard =
     .za-red-book-2000-short = Red Book 2000
     .gh-rdg-2023-short = RDG 2023
     .hn-soptravi-1996-short = SOPTRAVI 1996
+    .am-hhshn-2022-short = HHShN 32-01
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -300,6 +302,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .am-hhshn = Armenia — HHShN 32-01
     .hr-hc = Croacia — HC
     .hn-soptravi = Honduras — SOPTRAVI
     .gh-rdg = Ghana — RDG

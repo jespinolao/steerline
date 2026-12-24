@@ -1,0 +1,56 @@
+# Automóvil 4,90 m (HHShN 32-01): el «Մարդատար ավտոմեքենա» (Л), vehículo de
+# diseño de las carreteras de Armenia, HHShN 32-01-2022, tablas 65, 66 y 68 y
+# figura 1. Su radio mínimo de giro, 6,55 m, es el de la traza de la rueda
+# delantera.
+id = "am-hhshn-automovil"
+name = "Automóvil 4,90 m (HHShN 32-01)"
+class = "Մարդատար ավտոմեքենա"
+# atan(2.90 / (sqrt(6.55² - 2.90²) - 0.95)) = 30.501°
+max_steer = 0.532342
+silueta = "auto"
+
+[[units]]
+length = 4.900
+width = 1.900
+height = { metres = 1.95, basis = "reference", document = "Toyota (Armenia) · Toyota Land Cruiser 300, especificaciones en línea en armenio (versión ZX 3.3, consultadas el 24-12-2026)", locator = "apartado «Չափեր և քաշ»: «Բարձրությունը` մմ» 1950, con «Երկարությունը` մմ» 5005, «Լայնությունը` մմ» 1980 y «Անվային հիմքը` մմ» 2850", derived = "La norma no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Armenia 4,0 m (decisión del Gobierno N 1106-N del 20 de julio de 2006, anexo N 2, punto 2; también el punto 18 de la misma norma). Se toma el Toyota Land Cruiser 300, el más alto de los automóviles que Toyota ofrece en Armenia: 1950 mm, 1,950 m. La vista lateral de la figura 1, leída a la escala de su largo, dibuja un sedán más bajo, de 1,48 m" }
+front_overhang = 0.900
+rear_overhang = 1.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.710
+tyre_width = 0.19
+
+[units.rear_axle]
+position = 3.800
+track = 1.710
+tyre_width = 0.19
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային ճանապարհներ» (ՀՀ քաղաքաշինության կոմիտե, orden N 28-Ն del 12-12-2022, modificada por la N 04-Ն del 03-02-2025): punto 411, tabla 66, fila «Մարդատար ավտոմեքենա» (Л): distancia entre ejes 2,9, largo 4,90, ancho 1,90 y distancias del eje delantero al frente, 0,90, y del trasero a la cola, 1,10 m; tabla 65 y figura 1 (punto 413), con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 2,90 + 1,10 = 4,90 m"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 1: la planta de partida, a la escala de su ancho acotado, 1,90 m, dibuja cada rueda con la cara exterior en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el ancho acotado como escala (±0,03 m, un píxel de la figura): neumáticos de 0,19 m en los dos ejes. La cara exterior de cada rueda va en el costado, como la dibuja la figura: vía 1,90 − 0,19 = 1,710 m"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, tabla 68, fila «Մարդատար ավտոմեքենա (Л)»: «Շրջադարձի նվազագույն շառավիղը, մ», 6,55; «Շրջադարձի արտաքին նվազագույն շառավիղը, մ», 6,85, y «Շրջադարձի ներքին նվազագույն շառավիղը, մ», 4,42; su nota 6: «առջևի անիվի շրջադարձի հետագիծ նվազագույն շառավիղը»; figura 1, con las trazas de los giros de 30° a 180°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La nota 6 de la tabla define el radio mínimo de giro como el de la traza de la rueda delantera, y la figura la dibuja junto con los bordes exterior e interior de la carrocería. Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre él: δ = atan(L / (√(R² − L²) − w / 2)), con L = 2,90 m, w = 1,90 m y R = 6,55 m: atan(2,90 / (√(6,55² − 2,90²) − 0,95)) = 30,501°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es menor que el ángulo que daría la esquina delantera exterior sobre los 6,85 m del radio exterior, 31,409° (lado seguro). Con los 30,501°, el centro del eje delantero gira a 5,71 m del centro; las trazas de la figura se ajustan con unos 5,75 m. La figura traza el centro de ese neumático, pero con él sobre el radio impreso el eje giraría a 5,80 m, más lejos de ella. Las cifras de la tabla no son distancias al centro a giro máximo, sino la mitad del ancho de cada traza en el giro de 180° de la figura, en la línea donde empieza: a escala, ±0,05 m, en ella miden 6,55, 6,86 y 4,38 m. El modelo da ahí 6,52 m con la rueda, 6,83 m por fuera y 4,35 m por dentro, frente a los 6,55, 6,85 y 4,42 m impresos, y barre 3,01 m, frente a los 3,02 m de la figura (prueba crates/steerline_engine/tests/hhshn.rs)"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 1: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la figura"

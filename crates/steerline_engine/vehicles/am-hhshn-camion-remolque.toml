@@ -1,0 +1,89 @@
+# Camión con remolque 19,80 m (HHShN 32-01): el «Ավտոգնացք, բաղկացած
+# բեռնատարից և կցորդից» (А20), vehículo de diseño de las carreteras de
+# Armenia, HHShN 32-01-2022, tablas 65, 66 y 68 y figura 5, camión de tres
+# ejes y remolque de dos. Su radio mínimo de giro, 12,06 m, es el de la traza
+# de la rueda delantera. El remolque se modela con dos unidades, como gira: su
+# eje delantero, que dirige la lanza, y la caja sobre él. Se engancha bajo la
+# caja del camión, como en las vistas laterales de la norma.
+id = "am-hhshn-camion-remolque"
+name = "Camión con remolque 19,80 m (HHShN 32-01)"
+class = "Ավտոգնացք, բաղկացած բեռնատարից և կցորդից"
+# atan(6.40 / (sqrt(12.06² - 6.40²) - 1.25)) = 35.502°
+max_steer = 0.619631
+silueta = "camion"
+
+[[units]]
+length = 12.000
+width = 2.500
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "La norma no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Armenia 4,0 m (decisión del Gobierno N 1106-N del 20 de julio de 2006, anexo N 2, punto 2; también el punto 18 de la misma norma). Schmitz Cargobull, que atiende a Armenia desde su filial de Georgia, ofrece su caja para camión y la de su remolque hasta los 4000 mm de alto total, 4,000 m, también el máximo legal. Las vistas laterales de la norma no sirven para medirlo: la de la figura 5, a la escala de su largo, daría 4,20 m, con ruedas de 1,19 m de diámetro" }
+front_overhang = 1.500
+rear_overhang = 4.100
+corner_chamfer = 0.0
+hitch_from_rear_axle = 2.400
+
+[units.steer_axle]
+position = 1.500
+track = 2.240
+tyre_width = 0.26
+
+[units.rear_axle]
+position = 7.900
+track = 1.740
+tyre_width = 0.76
+
+[[units]]
+length = 5.040
+width = 2.500
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la norma no da el alto de esta unidad, el eje delantero del remolque con su lanza. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 0.540
+corner_chamfer = 0.0
+towed_from_hitch = 4.500
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 4.500
+track = 2.240
+tyre_width = 0.26
+
+[[units]]
+length = 7.600
+width = 2.500
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "La norma no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Armenia 4,0 m (decisión del Gobierno N 1106-N del 20 de julio de 2006, anexo N 2, punto 2; también el punto 18 de la misma norma). Schmitz Cargobull, que atiende a Armenia desde su filial de Georgia, ofrece su caja para camión y la de su remolque hasta los 4000 mm de alto total, 4,000 m, también el máximo legal. Las vistas laterales de la norma no sirven para medirlo: la de la figura 5, a la escala de su largo, daría 4,20 m, con ruedas de 1,19 m de diámetro" }
+front_overhang = 2.600
+rear_overhang = 0.700
+corner_chamfer = 0.0
+towed_from_hitch = 4.300
+
+[units.rear_axle]
+position = 6.900
+track = 1.740
+tyre_width = 0.76
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային ճանապարհներ» (ՀՀ քաղաքաշինության կոմիտե, orden N 28-Ն del 12-12-2022, modificada por la N 04-Ն del 03-02-2025): punto 411, tabla 66, fila «Ավտոգնացք, բաղկացած բեռնատարից և կցորդից» (А20): distancias entre ejes 5,70/1,40/6,20/4,30, largo 19,80, ancho 2,50 y distancias al frente, 1,50, y a la cola, 0,70 m; dibujos acotados de la tabla 65 y de la figura 5 (punto 413), con las mismas cotas y además el camión, 12,0 m, y la caja del remolque, 7,60 m; las vistas laterales de los dos terminan la barra del remolque bajo la caja del camión, y la planta de la figura dibuja el enganche en el centro del borde trasero del camión, y el pivote del remolque, sobre su eje delantero"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,50 + 5,70 + 1,40 + 6,20 + 4,30 + 0,70 = 19,80 m. Camión: los dos ejes traseros se tratan con uno equivalente en su centro, a 5,70 + 1,40 / 2 = 6,40 m del delantero, con 12,00 − 1,50 − 6,40 = 4,10 m de voladizo trasero. La norma no acota el enganche, y lo dibuja en dos lugares: las vistas laterales de la tabla 65 y de la figura 5 terminan la barra del remolque bajo la caja del camión, y la planta de la figura 5 lo pone en su borde trasero. Se toma el de las vistas laterales, que da la huella mayor. En las dos, con los 6,20 m acotados entre el último eje del camión y el delantero del remolque como escala, la barra termina a 1,70 m de ese último eje (±0,04 m, un píxel): a 1,40 / 2 + 1,70 = 2,40 m del eje equivalente. La lanza mide lo que queda hasta el eje delantero del remolque, 6,20 − 1,70 = 4,50 m; con él forma una unidad que termina en el borde de sus neumáticos, 0,54 m detrás, leídos en la planta. La caja, de 7,60 m, empieza 7,60 − 4,30 − 0,70 = 2,60 m delante de ese eje, a 0,20 m de la cola del camión: 12,00 + 0,20 + 7,60 = 19,80 m. Con el enganche en la cola del camión y estas cotas, el conjunto barrería 5,95 m en el giro de 180°, menos que los 6,64 m de la figura, cuya planta no sigue las cotas: dibuja un conjunto de unos 23 m, a la escala del largo de su camión (prueba crates/steerline_engine/tests/hhshn.rs)"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 5: la planta de partida, a la escala de su ancho acotado, 2,50 m, dibuja cada rueda con la cara exterior en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el ancho acotado como escala (±0,03 m, un píxel de la figura): neumáticos de 0,26 m en los ejes delanteros del camión y del remolque, y pares de gemelas de 0,76 m en los demás, de la cara exterior de uno a la interior del otro. La cara exterior de cada rueda va en el costado, como la dibuja la figura, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: neumático simple, 2,50 − 0,26 = 2,240 m; gemelas, 2,50 − 0,76 = 1,740 m"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, tabla 68, fila «Ավտոգնացք (А20)»: «Շրջադարձի նվազագույն շառավիղը, մ», 12,06; «Շրջադարձի արտաքին նվազագույն շառավիղը, մ», 12,63, y «Շրջադարձի ներքին նվազագույն շառավիղը, մ», 8,50; su nota 6: «առջևի անիվի շրջադարձի հետագիծ նվազագույն շառավիղը»; figura 5, con las trazas de los giros de 30° a 180°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La nota 6 de la tabla define el radio mínimo de giro como el de la traza de la rueda delantera, y la figura la dibuja junto con los bordes exterior e interior de la carrocería. Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre él: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,40 m, w = 2,50 m y R = 12,06 m: atan(6,40 / (√(12,06² − 6,40²) − 1,25)) = 35,502°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es menor que el ángulo que daría la esquina delantera exterior sobre los 12,63 m del radio exterior, 36,642° (lado seguro). Con los 35,502°, el centro del eje delantero gira a 11,02 m del centro; las trazas de la figura se ajustan con unos 10,94 m. La figura traza el centro de ese neumático, pero con él sobre el radio impreso el eje giraría a 11,13 m, más lejos de ella. Las dos primeras cifras de la tabla no son distancias al centro a giro máximo, sino la mitad del ancho de cada traza en el giro de 180° de la figura, en la línea donde empieza: a escala, ±0,05 m, en ella miden 11,99 y 12,56 m. El modelo da ahí 12,05 m con la rueda y 12,64 m por fuera, frente a los 12,06 y 12,63 m impresos. La interior impresa, 8,50 m, no es la de su figura, que a escala mide 7,95 m. El modelo da 7,71 m, 0,79 m por dentro de la impresa: es el costo de llevar el enganche bajo la caja del camión. Barre 7,06 m, 0,42 m más que los 6,64 m de la figura, y en sus seis giros, de 30° a 180°, su borde interior pasa de 0,03 a 0,34 m más cerca del centro que el dibujado (prueba crates/steerline_engine/tests/hhshn.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 5: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la figura"

@@ -2162,6 +2162,76 @@ En metros. La guía sombrea la columna de 12,0 m sin decir por qué. Aquí es so
 - **El bus de 15,00 m, el bus articulado de 18,75 y el portavehículos de 21,00** (Dodatak D, p. 1): la guía solo da su largo.
 - **Una tabla de fricción lateral.** La del reglamento de trazado depende también del peralte (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
+## Vehículos de diseño de Armenia (HHShN 32-01)
+
+Recopilado el 2026-12-24. Fuente: Comité de Desarrollo Urbano de Armenia, *Avtomobilayin chanaparhner* (ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային ճանապարհներ»), las normas de construcción de carreteras del país, aprobadas por la orden N 28-Ն del 12 de diciembre de 2022, en su texto consolidado, vigente desde el 20 de febrero de 2025. Rigen fuera de los poblados (puntos 1 y 2). El documento no tiene páginas fijas, así que se citan sus puntos, sus tablas y sus figuras:
+- punto 411, tabla 65, con el dibujo acotado de cada uno de sus cinco vehículos, y tabla 66: el largo, el ancho, las distancias entre ejes y las del primer eje al frente y del último a la cola;
+- punto 413, tabla 68: el radio mínimo de giro, el exterior y el interior de cada uno; y figuras 1 a 5 («Գծ.»): su vista lateral acotada, su planta y las trazas de sus giros, de 30° a 180°;
+- punto 41, tabla 12, y punto 124, tabla 27: el ancho de los carriles de las horquillas y de los ramales, dimensionados para el camión con remolque, el «A 20».
+
+«HHShN» son las letras latinas de ՀՀՇՆ, la sigla de las normas de construcción de la República de Armenia. Se agregan los cinco, con «(HHShN 32-01)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `am-hhshn-automovil` | Մարդատար ավտոմեքենա | 1,90 | 4,90 | 1,95 | 0,90 | 2,90 | — | 1,10 | 6,55 | 30,501° |
+| `am-hhshn-bus` | Ավտոբուս | 2,50 | 15,00 | 4,00 | 2,60 | 6,90 | — | 5,50 | 10,32 | 47,045° |
+| `am-hhshn-camion` | Բեռնատար ավտոմեքենա | 2,50 | 12,00 | 4,00 | 1,50 | 6,40 | — | 4,10 | 11,07 | 39,433° |
+| `am-hhshn-semirremolque` | Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից | 2,50 | 16,50 | 4,00 | 1,43 | 3,80 + 7,75 | −0,73 | 4,25 | 9,69 | 26,374° |
+| `am-hhshn-camion-remolque` | Ավտոգնացք, բաղկացած բեռնատարից և կցորդից | 2,50 | 19,80 | 4,00 / 1,25 | 1,50 | 6,40 + 4,50 + 4,30 | +2,40 y 0 | 0,70 | 12,06 | 35,502° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de los dos traseros, salvo en el bus, donde va al segundo de sus ejes; y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la cara exterior de la rueda delantera exterior.** La nota 6 de la tabla 68 define el radio mínimo como el de la traza de la rueda delantera, sin decir en qué punto del neumático, y no define los otros dos. Con la cara exterior del neumático sobre él, a giro máximo, el centro del eje delantero gira en el círculo que ajusta las trazas de cada figura, a 0,08 m o menos. Las figuras trazan el centro de ese neumático, pero con él sobre el radio impreso el círculo saldría de 0,05 a 0,19 m mayor que el de ellas. La esquina delantera de la carrocería sobre el radio exterior daría un ángulo mayor en los cinco.
+- **Qué miden los tres radios.** No son distancias al centro a giro máximo, sino la mitad del ancho de cada traza en el giro de 180° de la figura, en la línea donde empieza: así se leen en las figuras, a escala, a 0,2 m o menos de lo impreso. Con el radio de la rueda leído así, el ángulo sería 0,16° menor en el automóvil, 0,23° en el tracto con semirremolque y 0,02° en el camión con remolque, y 0,11 y 0,55° mayor en el camión y en el bus: se deja la lectura con que la biblioteca toma el radio de la rueda de un vehículo de diseño, en la cara exterior. Tres radios interiores se apartan:
+  - el del camión, 6,15 m, es la distancia al centro, que en la figura mide unos 6,3;
+  - el del tracto con semirremolque, 6,20 m, parece una errata de 2,20: la traza de su figura pasa a 2,2 m del centro. Sería anterior a esta norma: la misma cifra está ya en un proyecto de norma de calles de Mongolia de diciembre de 2020 («Хот суурины гудамж, зам төсөллөлт», tabla Х1.3, p. 91), que trae los mismos cinco vehículos con los mismos radios;
+  - el del camión con remolque, 8,50 m, mide 7,95 en su figura, y 7,71 en el modelo, por su enganche (abajo).
+- **El bus gira sobre el segundo de sus tres ejes.** La norma no lo dice, pero la figura 2 dibuja el tercero direccional: en el bus a mitad del giro, sus ruedas van vueltas unos 10° en sentido contrario a las delanteras, y las del segundo, paralelas al costado. Sus trazas se ajustan con 7,0 m entre ejes, cerca de los 6,90 del segundo eje. Con el giro en el centro de los dos traseros, a 7,55 m, barrería 7,4 m, medio metro más que la figura.
+- **Las colas del camión y del semirremolque,** 3,40 y 2,92 m tras su último eje, son las de los dibujos acotados, que cierran los largos impresos. Con los 3,70 y 2,98 m de la tabla 66 sumarían 12,30 y 16,56 m.
+- **El largo del bus,** 15,00 m, pasa de los 12 que el punto 18 de la misma norma y la decisión del Gobierno N 1106-N, de 20 de julio de 2006 (anexo N 2, punto 2), ponen a un vehículo solo: se agrega como lo da la tabla 66.
+- **El enganche del remolque va bajo la caja del camión.** La norma no lo acota, y lo dibuja en dos lugares. Las vistas laterales de la tabla 65 y de la figura 5 terminan la barra del remolque bajo la caja, a 1,70 m del último eje del camión, leídos con los 6,20 m acotados entre ese eje y el delantero del remolque como escala. La planta de la figura 5 lo pone en la cola del camión, a 3,40 m de ese eje. Entre dos valores posibles, la biblioteca toma el que da la huella mayor, aquí el de las vistas laterales: el enganche queda a 2,40 m del eje equivalente, y la lanza mide 4,50 m. El conjunto barre así 7,06 m, frente a los 6,64 de la figura; con el enganche en la cola barrería 5,95. El costo es el radio interior, de 7,71 m, y no de los 8,50 impresos, que la propia figura tampoco alcanza: mide 7,95.
+- **El remolque** se modela con dos unidades, como gira: su eje delantero, con la lanza, y la caja sobre él. Con las cotas impresas, la caja empieza a solo 0,20 m de la cola del camión, y en las curvas cerradas las dos cajas se superponen en el dibujo.
+- **Ejes equivalentes:** en el centro de los dos ejes traseros de los camiones y en el del medio de los tres del semirremolque.
+- **Lo demás que la norma no acota,** leído a escala en sus dibujos: la cola del tracto, 0,86 m detrás de su eje trasero, y las vías y los neumáticos, con la cara exterior de cada rueda en el costado y cada par de gemelas como un solo neumático ancho.
+- **Alturas:** la norma no las da. Son las de vehículos reales, de las fichas de sus fabricantes: 1,95 m el automóvil y 4,00 m los demás, que es también el máximo legal. No se halló un documento que diga qué autocares de tres ejes circulan en Armenia: el bus toma el alto del Scania Irizar i8, que se ofrece hasta los 15,0 m de largo (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no da un tiempo.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantas.
+- **Dibujos:** el automóvil toma la forma del Toyota Land Cruiser de la biblioteca; el bus, la de un autocar de piso alto con dos puertas a la derecha, en el blanco y el verde de los buses municipales de Ereván; los camiones y el tracto, la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior de cada uno en su radio mínimo, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/hhshn.rs` comprueba el nombre, la clase, que es su fila de la tabla 66, el largo total y el de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y hace los seis giros de cada figura, de 30° a 180°. En el de 180°:
+
+| Vehículo | Rueda, tabla 68 | Modelo | Exterior, tabla 68 | Modelo | Interior, tabla 68 | Modelo | Ancho barrido, figura | Modelo |
+|---|---|---|---|---|---|---|---|---|
+| Л, automóvil | 6,55 | 6,52 | 6,85 | 6,83 | 4,42 | 4,35 | 3,02 | 3,01 |
+| А, bus | 10,32 | 10,41 | 11,52 | 11,73 | 6,40 | 6,67 | 6,89 | 6,79 |
+| Г, camión | 11,07 | 11,09 | 11,82 | 11,71 | 6,15 | 6,60 | 5,71 | 5,39 |
+| А16, tracto con semirremolque | 9,69 | 9,62 | 10,19 | 10,07 | 6,20 | 2,28 | 8,09 | 8,05 |
+| А20, camión con remolque | 12,06 | 12,05 | 12,63 | 12,64 | 8,50 | 7,71 | 6,64 | 7,06 |
+
+En metros. En el modelo, los radios son la mitad del ancho de cada traza en la línea donde empieza el giro, salvo el interior del camión y el del tracto con semirremolque, que son la distancia al centro. La norma no imprime el ancho barrido: se leyó en cada figura, a su escala, a unos 0,05 m. Salvo la 1, las figuras salen estiradas a lo alto, de un 3 a un 7 %: a lo ancho se leen con su regla, y a lo alto, con el largo de la planta de su vehículo, o el de su camión en la 5. En los seis giros, lo más cerca del centro que pasa el borde interior, en la figura, a la misma escala, y en el modelo:
+
+| Vehículo | 30° | 60° | 90° | 120° | 150° | 180° |
+|---|---|---|---|---|---|---|
+| Л | 4,35 / 4,36 | 4,15 / 4,15 | 4,05 / 4,05 | 4,01 / 4,01 | 4,00 / 3,99 | 4,01 / 3,98 |
+| А | 6,96 / 7,10 | 6,27 / 6,41 | 5,83 / 5,96 | 5,50 / 5,68 | 5,33 / 5,49 | 5,21 / 5,37 |
+| Г | 7,75 / 7,86 | 7,11 / 7,29 | 6,69 / 6,96 | 6,44 / 6,77 | 6,32 / 6,66 | 6,29 / 6,60 |
+| А16 | 5,80 / 5,85 | 4,73 / 4,76 | 3,88 / 3,92 | 3,23 / 3,25 | 2,68 / 2,72 | 2,22 / 2,28 |
+| А20 | 8,37 / 8,34 | 7,50 / 7,38 | 6,95 / 6,73 | 6,58 / 6,31 | 6,33 / 6,03 | 6,19 / 5,85 |
+
+La prueba deja a la vista cada diferencia mayor que 0,12 m en los radios impresos, que 0,10 m en el ancho y que 0,06 m en el borde interior:
+
+- **El camión barre 0,32 m menos que su figura** (`TRUCK_NARROWER`). La planta de la figura 3 no sigue las cotas de la norma, que mandan: dibuja el centro de los dos ejes traseros a 6,83 m del delantero, y no a 6,40. Con esa planta, el modelo barrería 5,72 m, como la figura, y en los seis giros su borde interior quedaría a 0,11 m o menos del dibujado. Por la misma razón, el borde interior del camión pasa hasta 0,34 m más lejos del centro que el dibujado (`INNER_OUTSIDE`), 0,27 en el giro de 90°, y 0,45 m por fuera del radio interior que imprime la tabla (`TRUCK_INNER_OUTSIDE`).
+- **El camión con remolque barre 0,42 m más que su figura** (`TRAIN_WIDER`), por su enganche bajo la caja del camión. En los seis giros, su borde interior pasa de 0,03 a 0,34 m más cerca del centro que el dibujado (`TRAIN_INNER_NEARER`), 0,22 en el de 90°, y a mitad del giro de 180° va hasta unos 0,5 m por dentro de la línea. Pasa 0,79 m por dentro del radio interior impreso (`TRAIN_INNER_INSIDE`).
+- **Con el enganche en la cola del camión,** donde lo dibuja la planta de la figura 5, y las cotas impresas, el conjunto barrería 5,95 m, 0,69 menos que la figura, y pasaría hasta 0,77 m más lejos del centro, aunque su radio interior sería de 8,44 m. Esa planta no sigue las cotas: dibuja un conjunto de unos 23 m, y no de 19,80, que barrería 6,93 m, con el borde interior a 0,17 m o menos del dibujado. La prueba `the_coupling_of_the_plan_sweeps_less` muestra las dos cosas.
+- **El bus pasa 0,21 m por fuera de su radio exterior impreso y 0,27 m por fuera del interior** (`BUS_OUTER_OUTSIDE` y `BUS_INNER_OUTSIDE`). La figura los mide en una línea que pasa unos 0,4 m delante del centro del giro que trazan sus curvas, y en ella la diferencia interior baja a 0,12 m. En los seis giros, medidos desde ese centro, el bus pasa hasta 0,18 m más lejos que el borde interior dibujado (`INNER_OUTSIDE`), 0,13 en el de 90°. La figura sale de 7,0 m entre ejes, y no de 6,90, y de un círculo del eje delantero de 9,36 m, y no de 9,43: con ellos, el modelo da ese borde a 0,06 m o menos y barre 6,91 m.
+- **El tracto con semirremolque pasa 3,92 m por dentro de los 6,20 impresos** (`SEMITRAILER_INNER_INSIDE`), como en su figura. No puede sostener el círculo de su radio, que es el de un giro corto; los demás sí sostienen el suyo.
+- **En los carriles que la norma dimensiona para el «A 20»,** los siete ramales de la tabla 27 y los de dentro y de fuera de las ocho horquillas de la tabla 12, el camión con remolque cabe en giro sostenido y deja libres de 0,21 a 1,74 m. El más justo es el carril de dentro de la horquilla de 15 m, donde barre 6,29 m de 6,50. En el ramal de 15 m de radio interior barre 5,10 m de 6,00.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

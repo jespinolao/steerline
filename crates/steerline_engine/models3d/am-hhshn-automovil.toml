@@ -1,0 +1,12 @@
+# Automóvil 4,90 m (HHShN 32-01): ficha de forma del modelo 3D. Vehículo de
+# diseño de Armenia (HHShN 32-01), de 1,95 m de alto: la forma del SUV de
+# techo alto Toyota Land Cruiser de la biblioteca, a las medidas de su
+# archivo. Solo cambia el color.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["am-hhshn-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [186, 194, 198]
+paint_note = "color de catálogo: gris plata claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

@@ -1328,6 +1328,10 @@ mod tests {
                 Standard::HnSoptravi1996,
                 "Fricción: según la tabla SOPTRAVI 1996",
             ),
+            (
+                Standard::AmHhshn2022,
+                "Fricción: según la tabla HHShN 32-01",
+            ),
         ] {
             let settings = SpeedSettings {
                 standard,

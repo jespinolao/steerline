@@ -1175,6 +1175,47 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Armenia: la tabla 7 de la HHShN 32-01-2022 (punto 31). Con un 6 % de peralte,
+/// el mayor de su tabla 17, su fórmula (1), la de Steerline, da a menos de un 10 %
+/// los radios mínimos que imprime su tabla 6 para los tramos accidentados y de
+/// montaña, de 40 a 100 km/h. A 120 y 150 km/h la tabla 6 los imprime más cortos:
+/// 600 y 1000 m, y no 756 y 1265. En las calles, la tabla 9 de las reglas ՀՀԿՆ
+/// 30-101-2025 da 0,01 menos de 40 a 60 km/h, y desde 70 km/h, lo mismo.
+#[test]
+fn hhshn_32_01_is_its_table_7() {
+    let table = Standard::AmHhshn2022.table();
+    let rows = [
+        (40.0, 0.18),
+        (50.0, 0.17),
+        (60.0, 0.16),
+        (70.0, 0.15),
+        (80.0, 0.14),
+        (90.0, 0.13),
+        (100.0, 0.12),
+        (120.0, 0.09),
+        (150.0, 0.08),
+    ];
+    assert_eq!(table, &rows);
+    // El radio de la tabla 6 a cada velocidad de la tabla 7, en metros.
+    let printed = [50.0, 90.0, 125.0, 175.0, 250.0, 325.0, 400.0, 600.0, 1000.0];
+    for ((v, f), printed) in rows.into_iter().zip(printed) {
+        let model = min_radius(v, 0.06, f);
+        if v <= 100.0 {
+            assert!((model / printed - 1.0).abs() < 0.10, "{v} km/h: {model}");
+        } else {
+            let computed = if v == 120.0 { 756.0 } else { 1265.0 };
+            assert!((model - computed).abs() < 0.5, "{v} km/h: {model}");
+            assert!(model > 1.2 * printed, "{v} km/h: {model}");
+        }
+    }
+    // La tabla 9 de las reglas de las calles, a las mismas velocidades hasta 120 km/h.
+    let streets = [0.17, 0.16, 0.15, 0.15, 0.14, 0.13, 0.12, 0.09];
+    for ((v, f), street) in rows.into_iter().zip(streets) {
+        let less = if v <= 60.0 { 0.01 } else { 0.0 };
+        assert!((f - street - less).abs() < 1e-9, "{v} km/h");
+    }
+}
+
 /// Honduras: la Tabla 3-I-6 del Manual de Carreteras de la SOPTRAVI (1996,
 /// capítulo I, p. 11). Los 72 radios mínimos de la misma tabla, con peraltes de 2
 /// a 10 %, salen con esa f, a 0,5 m o menos. A 90 km/h la tabla imprime «13», por
@@ -1672,7 +1713,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::IlHanchayot2020,
             Standard::ZaRedBook2000,
             Standard::GhRdg2023,
-            Standard::HnSoptravi1996
+            Standard::HnSoptravi1996,
+            Standard::AmHhshn2022
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1700,6 +1742,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::ZaRedBook2000.id(), "red-book-2000");
     assert_eq!(Standard::GhRdg2023.id(), "rdg-2023");
     assert_eq!(Standard::HnSoptravi1996.id(), "soptravi-1996");
+    assert_eq!(Standard::AmHhshn2022.id(), "hhshn-32-01-2022");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

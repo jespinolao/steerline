@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 326] = [
+const PUBLISHED: [(&str, f64, &str); 331] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1206,6 +1206,33 @@ const PUBLISHED: [(&str, f64, &str); 326] = [
         "hr-hc-camion-remolque",
         12.5,
         "«vanjskog polumjera 12.50 m»",
+    ),
+    // Armenia's HHShN 32-01 (2022), Table 68: the minimum turning radius, which
+    // its note 6 gives to the path of the front wheel.
+    (
+        "am-hhshn-automovil",
+        6.55,
+        "«Շրջադարձի նվազագույն շառավիղը, մ», 6,55",
+    ),
+    (
+        "am-hhshn-bus",
+        10.32,
+        "«Շրջադարձի նվազագույն շառավիղը, մ», 10,32",
+    ),
+    (
+        "am-hhshn-camion",
+        11.07,
+        "«Շրջադարձի նվազագույն շառավիղը, մ», 11,07",
+    ),
+    (
+        "am-hhshn-semirremolque",
+        9.69,
+        "«Շրջադարձի նվազագույն շառավիղը, մ», 9,69",
+    ),
+    (
+        "am-hhshn-camion-remolque",
+        12.06,
+        "«Շրջադարձի նվազագույն շառավիղը, մ», 12,06",
     ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),

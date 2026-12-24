@@ -69,6 +69,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 斯洛伐克 | SSC | 8 | — |
 | 克罗地亚 | HC | 3 | — |
 | 以色列 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
+| 亚美尼亚 | ՀՀՇՆ 32-01 (HHShN 32-01) | 5 | HHShN 32-01 |
 | 中国 | JTG D20 | 3 | CJJ 37-2012 |
 | 香港 | TPDM | 11 | — |
 | 台湾 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |

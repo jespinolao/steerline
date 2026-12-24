@@ -527,6 +527,21 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|
 | f | 0,18 | 0,17 | 0,16 | 0,15 | 0,15 | 0,14 | 0,13 | 0,13 |
 
+## HHShN 32-01 (Armenia)
+
+**Basada en** las normas de construcción de carreteras de Armenia, ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային ճանապարհներ» (*Avtomobilayin chanaparhner*), del Comité de Desarrollo Urbano, texto consolidado vigente desde el 20 de febrero de 2025: la tabla 7 (punto 31), fila «Լայնական ուժի գործակից» (coeficiente de fuerza transversal), por velocidad de proyecto, de 40 a 150 km/h. Recopilada el 2026-12-24. El documento no tiene páginas fijas: se citan sus puntos y sus tablas.
+
+- **Su nombre.** «HHShN 32-01», el código de la norma en letras latinas.
+- **La relación.** La misma de Steerline: la fórmula (1) del punto 31, R = V² / (127 · (μ ± i)), con i el peralte.
+- **Los radios mínimos de la tabla 6.** Con esta f y un 6 % de peralte, el mayor de la tabla 17, la fórmula da a menos de un 10 % los de los tramos accidentados y de montaña, de 40 a 100 km/h. A 120 y 150 km/h la tabla 6 los imprime más cortos, 600 y 1000 m, donde la fórmula da 756 y 1265: Steerline sigue la tabla 7 (prueba `hhshn_32_01_is_its_table_7`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Las calles.** La norma rige fuera de los poblados (puntos 1 y 2). Para las calles y los caminos de las ciudades y de los poblados rurales, las reglas ՀՀԿՆ 30-101-2025, de uso voluntario, usan la misma fórmula con otra tabla (punto 65, tabla 9): 0,01 menos de 40 a 60 km/h, con 0,17, 0,16 y 0,15; 0,18 a 30 km/h y menos, y lo mismo desde 70 km/h. En una calle, la casilla **Fricción lateral** acepta ese valor.
+- **Bajo 40 km/h** Steerline aplica la primera fila, 0,18, por su regla general: es también el valor de las calles a 30 km/h y menos. En una curva de 15 m sin peralte da 18,5 km/h, como la Norma 3.1-IC.
+- **Sobre 150 km/h** Steerline aplica la última fila, 0,08, y la nota del cuadro nombra los 150 km/h.
+
+| km/h | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 120 | 150 |
+|---|---|---|---|---|---|---|---|---|---|
+| f | 0,18 | 0,17 | 0,16 | 0,15 | 0,14 | 0,13 | 0,12 | 0,09 | 0,08 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

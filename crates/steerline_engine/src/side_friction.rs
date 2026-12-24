@@ -131,6 +131,10 @@ pub enum Standard {
     /// tabla de los radios mínimos absolutos.
     #[serde(rename = "soptravi-1996")]
     HnSoptravi1996,
+    /// Basada en las normas de construcción de carreteras de Armenia (HHShN
+    /// 32-01-2022): su tabla del coeficiente de fuerza transversal.
+    #[serde(rename = "hhshn-32-01-2022")]
+    AmHhshn2022,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -714,9 +718,27 @@ const HN_SOPTRAVI1996: &[(f64, f64)] = &[
     (100.0, 0.13),
 ];
 
+/// La del Comité de Desarrollo Urbano de Armenia, ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային
+/// ճանապարհներ», normas de construcción de carreteras, texto consolidado vigente
+/// desde el 20-02-2025: punto 31, tabla 7, fila «Լայնական ուժի գործակից», por
+/// velocidad de proyecto. Es la f de su fórmula (1), la de Steerline. Rige fuera de
+/// los poblados: en las calles, las reglas ՀՀԿՆ 30-101-2025 (punto 65, tabla 9) dan
+/// 0,01 menos de 40 a 60 km/h. No cubre sobre 150 km/h ni bajo 40 km/h.
+const AM_HHSHN2022: &[(f64, f64)] = &[
+    (40.0, 0.18),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.15),
+    (80.0, 0.14),
+    (90.0, 0.13),
+    (100.0, 0.12),
+    (120.0, 0.09),
+    (150.0, 0.08),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 29] = [
+    pub const ALL: [Standard; 30] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -746,6 +768,7 @@ impl Standard {
         Standard::ZaRedBook2000,
         Standard::GhRdg2023,
         Standard::HnSoptravi1996,
+        Standard::AmHhshn2022,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -780,6 +803,7 @@ impl Standard {
             Standard::ZaRedBook2000 => ZA_RED_BOOK2000,
             Standard::GhRdg2023 => GH_RDG2023,
             Standard::HnSoptravi1996 => HN_SOPTRAVI1996,
+            Standard::AmHhshn2022 => AM_HHSHN2022,
         }
     }
 
@@ -815,6 +839,7 @@ impl Standard {
             Standard::ZaRedBook2000 => "red-book-2000",
             Standard::GhRdg2023 => "rdg-2023",
             Standard::HnSoptravi1996 => "soptravi-1996",
+            Standard::AmHhshn2022 => "hhshn-32-01-2022",
         }
     }
 

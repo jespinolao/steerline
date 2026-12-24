@@ -1,0 +1,57 @@
+# Bus de tres ejes 15,00 m (HHShN 32-01): el «Ավտոբուս» (А), vehículo de
+# diseño de las carreteras de Armenia, HHShN 32-01-2022, tablas 65, 66 y 68 y
+# figura 2. Su radio mínimo de giro, 10,32 m, es el de la traza de la rueda
+# delantera. Gira sobre su segundo eje, como en la figura, que dibuja el
+# tercero dirigido.
+id = "am-hhshn-bus"
+name = "Bus de tres ejes 15,00 m (HHShN 32-01)"
+class = "Ավտոբուս"
+# atan(6.90 / (sqrt(10.32² - 6.90²) - 1.25)) = 47.045°
+max_steer = 0.821097
+silueta = "bus"
+
+[[units]]
+length = 15.000
+width = 2.500
+height = { metres = 4.0, basis = "reference", document = "Scania · Scania Irizar i6, i6S & i8, especificación técnica en inglés (21MC256, edición 2022.04)", locator = "p. 2, «Dimensions»: «Height» «i8: 4.0 m», con «i8: 12.4, 13.2, 14.1, 15.0 m» de largo y «Width: 2.55 m»; «Axles and suspensions»: «Configurations: 2-axle, 3-axle with tag axle (steered or non-steered)»", derived = "La norma no da el alto de sus vehículos de diseño. Un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Armenia 4,0 m (decisión del Gobierno N 1106-N del 20 de julio de 2006, anexo N 2, punto 2; también el punto 18 de la misma norma). No se halló un documento que diga qué autocares de tres ejes circulan en Armenia. Por eso se toma, del lado seguro, el alto del Scania Irizar i8, un autocar de un piso, como el que dibuja la norma, que se ofrece con tres ejes y hasta los 15,0 m de largo de este bus: 4,0 m, 4,000 m, también el máximo legal. Es el autocar que da el alto a los buses de tres ejes de Polonia y Noruega en la biblioteca. El MAN Lion's Coach L, de la marca de los buses urbanos de 12 m que la Municipalidad de Ereván puso en servicio en 2023, mide 3,87 m de alto, pero llega solo a 13,90 m de largo. La vista lateral de la figura 2 no sirve para medirlo: a la escala de su largo, daría 3,85 m, con ruedas de 1,45 m de diámetro" }
+front_overhang = 2.600
+rear_overhang = 5.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.600
+track = 2.230
+tyre_width = 0.27
+
+[units.rear_axle]
+position = 9.500
+track = 1.780
+tyre_width = 0.72
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային ճանապարհներ» (ՀՀ քաղաքաշինության կոմիտե, orden N 28-Ն del 12-12-2022, modificada por la N 04-Ն del 03-02-2025): punto 411, tabla 66, fila «Ավտոբուս» (А): distancias entre ejes 6,90/1,30, largo 15,0, ancho 2,50 y distancias al frente, 2,60, y a la cola, 4,20 m; tabla 65 y figura 2 (punto 413), con las mismas cotas; la figura dibuja además el bus a mitad del giro, con las ruedas del tercer eje vueltas respecto del costado"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,60 + 6,90 + 1,30 + 4,20 = 15,00 m. El tercer eje es direccional: en el bus que la figura dibuja girando, los neumáticos del segundo eje van paralelos al costado, y los del tercero, vueltos unos 10° en sentido contrario a los delanteros; para rodar sin arrastre, un giro sobre el segundo eje a tope les pide 11°. Las trazas de la figura lo confirman: la de la rueda y la del borde interior salen de una batalla de 7,0 m (±0,1 m), y no de los 7,55 m del centro de los dos ejes traseros. Por eso el eje del modelo va sobre el segundo, a 6,90 m del delantero, con 1,30 + 4,20 = 5,50 m de voladizo trasero, como en el bus sueco de eje trasero direccional y en los de tres ejes de Noruega, Dinamarca y Letonia de la biblioteca. La vista lateral, la planta y el modelo 3D dibujan los tres ejes donde los acota la norma"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 2: la planta de partida, a la escala de su ancho acotado, 2,50 m, dibuja cada rueda con la cara exterior en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el ancho acotado como escala (±0,03 m, un píxel de la figura): neumáticos delanteros de 0,27 m y pares de gemelas de 0,72 m en los dos ejes traseros, de la cara exterior de uno a la interior del otro. La cara exterior de cada rueda va en el costado, como la dibuja la figura, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: delante, 2,50 − 0,27 = 2,230 m; detrás, 2,50 − 0,72 = 1,780 m"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, tabla 68, fila «Ավտոբուս (А), հանրային ավտոտրանսպորտային միջոց»: «Շրջադարձի նվազագույն շառավիղը, մ», 10,32; «Շրջադարձի արտաքին նվազագույն շառավիղը, մ», 11,52, y «Շրջադարձի ներքին նվազագույն շառավիղը, մ», 6,40; su nota 6: «առջևի անիվի շրջադարձի հետագիծ նվազագույն շառավիղը»; figura 2, con las trazas de los giros de 30° a 180°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La nota 6 de la tabla define el radio mínimo de giro como el de la traza de la rueda delantera, y la figura la dibuja junto con los bordes exterior e interior de la carrocería. Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre él: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,90 m, w = 2,50 m y R = 10,32 m: atan(6,90 / (√(10,32² − 6,90²) − 1,25)) = 47,045°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es menor que el ángulo que daría la esquina delantera exterior sobre los 11,52 m del radio exterior, 52,649° (lado seguro). Con los 47,045°, el centro del eje delantero gira a 9,43 m del centro; las trazas de la figura se ajustan con unos 9,36 m. La figura traza el centro de ese neumático, pero con él sobre el radio impreso el eje giraría a 9,52 m, más lejos de ella. Las cifras de la tabla no son distancias al centro a giro máximo, sino la mitad del ancho de cada traza en el giro de 180° de la figura, en la línea donde empieza: a escala, ±0,05 m, en ella miden 10,29, 11,55 y 6,34 m. El modelo da ahí 10,41 m con la rueda, 11,73 m por fuera y 6,67 m por dentro, frente a los 10,32, 11,52 y 6,40 m impresos. La diferencia por dentro, 0,27 m, baja a la mitad al medir donde lo hace la figura, en una línea que pasa unos 0,4 m delante del centro del giro que trazan sus curvas. El ancho barrido no depende de esa línea: el modelo barre 6,79 m, frente a los 6,9 m de la figura, y en sus seis giros pasa hasta 0,18 m más lejos del centro que el borde interior dibujado. La figura sale de 7,0 m entre ejes y de un círculo de 9,36 m: con ellos, el modelo da ese borde a 0,06 m o menos, y el ancho. Con el eje en el centro de los dos traseros barrería 7,4 m (prueba crates/steerline_engine/tests/hhshn.rs)"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 2: la planta dibuja la carrocería como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la figura"

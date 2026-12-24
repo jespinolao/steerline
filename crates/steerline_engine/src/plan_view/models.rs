@@ -166,6 +166,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("hn-soptravi-semirremolque-t2-s2", 0) => return commercial::cabover_tractor(sketch, 3.25),
         ("hn-soptravi-semirremolque-t3-s2", 0) => return commercial::cabover_tractor(sketch, 3.9),
         ("hr-hc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.26),
+        ("am-hhshn-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.4),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -237,6 +238,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "am-hhshn-camion"
+            | "am-hhshn-camion-remolque"
             | "gh-rdg-camion-9"
             | "gh-rdg-camion-12"
             | "lv-lvc-camion-2-ejes"

@@ -1,0 +1,72 @@
+# Tracto con semirremolque 16,50 m (HHShN 32-01): el «Ավտոգնացք, բաղկացած
+# թամբային քարշակից և կիսակցորդից» (А16), vehículo de diseño de las carreteras
+# de Armenia, HHShN 32-01-2022, tablas 65, 66 y 68 y figura 4, tracto de dos
+# ejes y semirremolque de tres. Su radio mínimo de giro, 9,69 m, es el de la
+# traza de la rueda delantera.
+id = "am-hhshn-semirremolque"
+name = "Tracto con semirremolque 16,50 m (HHShN 32-01)"
+class = "Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից"
+# atan(3.80 / (sqrt(9.69² - 3.80²) - 1.25)) = 26.374°
+max_steer = 0.460311
+silueta = "semirremolque"
+
+[[units]]
+length = 6.090
+width = 2.500
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "La norma no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Armenia 4,0 m (decisión del Gobierno N 1106-N del 20 de julio de 2006, anexo N 2, punto 2; también el punto 18 de la misma norma). Se toma un semirremolque europeo corriente, el de cortinas Profi Liner de Krone: 4000 mm, 4,000 m, también el máximo legal. Las vistas laterales de la norma no sirven para medirlo: la de la figura 4, a la escala de su largo, daría 4,99 m, con ruedas de 1,25 m de diámetro. Se aplica también al tracto, como en los demás tractos de la biblioteca: la cabina de un tracto, con su deflector de techo, llega a 3,5 a 4,1 m, y una cota menor podría quedar bajo la real; el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.430
+rear_overhang = 0.860
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.730
+
+[units.steer_axle]
+position = 1.430
+track = 2.220
+tyre_width = 0.28
+
+[units.rear_axle]
+position = 5.230
+track = 1.690
+tyre_width = 0.81
+
+[[units]]
+length = 13.610
+width = 2.500
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "La norma no da el alto de sus vehículos de diseño. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Armenia 4,0 m (decisión del Gobierno N 1106-N del 20 de julio de 2006, anexo N 2, punto 2; también el punto 18 de la misma norma). Se toma un semirremolque europeo corriente, el de cortinas Profi Liner de Krone: 4000 mm, 4,000 m, también el máximo legal. Las vistas laterales de la norma no sirven para medirlo: la de la figura 4, a la escala de su largo, daría 4,99 m, con ruedas de 1,25 m de diámetro" }
+front_overhang = 1.610
+rear_overhang = 4.250
+corner_chamfer = 0.0
+towed_from_hitch = 7.750
+
+[units.rear_axle]
+position = 9.360
+track = 1.790
+tyre_width = 0.71
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "ՀՀՇՆ 32-01-2022 «Ավտոմոբիլային ճանապարհներ» (ՀՀ քաղաքաշինության կոմիտե, orden N 28-Ն del 12-12-2022, modificada por la N 04-Ն del 03-02-2025): punto 411, tabla 66, fila «Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից» (А16): distancias entre ejes 3,80/5,69/1,33/1,33, largo 16,50, ancho 2,50 y distancias al frente, 1,43, y a la cola, 2,98 m; dibujos acotados de la tabla 65 y de la figura 4 (punto 413): 1,43, 3,80, 0,73, 1,61, 7,75, 1,33, 1,33, 2,92, 13,61 y 16,50 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "La distancia a la cola de la tabla 66, 2,98 m, no cierra el largo: da 16,56 m. La de los dos dibujos sí, y es la que se toma: 1,43 + 3,80 − 0,73 + 7,75 + 1,33 + 2,92 = 16,50 m; con ellos también salen los 5,69 m de la tabla entre el eje motriz y el primero del semirremolque: 7,75 − 0,73 − 1,33. El pivote va 0,73 m delante del eje trasero del tracto. Los tres ejes del semirremolque se tratan con uno equivalente en el del centro, a 7,75 m del pivote, con 1,33 + 2,92 = 4,25 m de voladizo trasero, y su frente va 1,61 m delante del pivote: 1,61 + 7,75 + 4,25 = 13,61 m. La norma no acota la cola del tracto, que se lee en las dos vistas laterales, con el largo total como escala, a 6,09 m del frente (±0,03 m): 6,09 − 1,43 − 3,80 = 0,86 m detrás de su eje trasero"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 4: la planta de partida, a la escala de su ancho acotado, 2,50 m, dibuja cada rueda con la cara exterior en el costado; la norma no acota vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Lectura del dibujo, con el ancho acotado como escala (±0,03 m, un píxel de la figura): neumáticos delanteros de 0,28 m y pares de gemelas, de la cara exterior de uno a la interior del otro, de 0,81 m en el eje motriz y de 0,71 m en los del semirremolque. La cara exterior de cada rueda va en el costado, como la dibuja la figura, y cada par de gemelas se trata como un solo neumático ancho, como en la biblioteca: delante, 2,50 − 0,28 = 2,220 m; en el eje motriz, 2,50 − 0,81 = 1,690 m; en el semirremolque, 2,50 − 0,71 = 1,790 m"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, tabla 68, fila «Ավտոգնացք (А16)»: «Շրջադարձի նվազագույն շառավիղը, մ», 9,69; «Շրջադարձի արտաքին նվազագույն շառավիղը, մ», 10,19, y «Շրջադարձի ներքին նվազագույն շառավիղը, մ», 6,20; su nota 6: «առջևի անիվի շրջադարձի հետագիծ նվազագույն շառավիղը»; figura 4, con las trazas de los giros de 30° a 180°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La nota 6 de la tabla define el radio mínimo de giro como el de la traza de la rueda delantera, y la figura la dibuja junto con los bordes exterior e interior de la carrocería. Se pone el borde exterior del neumático delantero exterior, en el costado de la carrocería, sobre él: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,80 m, w = 2,50 m y R = 9,69 m: atan(3,80 / (√(9,69² − 3,80²) − 1,25)) = 26,374°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es menor que el ángulo que daría la esquina delantera exterior sobre los 10,19 m del radio exterior, 26,884° (lado seguro). Con los 26,374°, el centro del eje delantero gira a 8,55 m del centro; las trazas de la figura se ajustan con unos 8,54 m. La figura traza el centro de ese neumático, pero con él sobre el radio impreso el eje giraría a 8,68 m, más lejos de ella. Las dos primeras cifras de la tabla no son distancias al centro a giro máximo, sino la mitad del ancho de cada traza en el giro de 180° de la figura, en la línea donde empieza: a escala, ±0,05 m, en ella miden 9,58 y 10,03 m. El modelo da ahí 9,62 m con la rueda y 10,07 m por fuera, frente a los 9,69 y 10,19 m impresos. La interior impresa, 6,20 m, no es la de su figura, cuya traza pasa, a escala, a 2,2 m del centro y mide 4,2 m de mitad de ancho: parece una errata de 2,20. El borde interior del modelo pasa a 2,28 m del centro, y en todo el giro va a 0,1 m o menos del dibujado; barre 8,05 m, frente a los 8,1 m de la figura (prueba crates/steerline_engine/tests/hhshn.rs). La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Comité de Desarrollo Urbano de Armenia · Avtomobilayin chanaparhner, normas de construcción de carreteras (HHShN 32-01-2022, texto consolidado vigente desde el 20 de febrero de 2025)"
+locator = "punto 413, figura 4: la planta dibuja cada unidad como un rectángulo de esquinas vivas"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la figura"

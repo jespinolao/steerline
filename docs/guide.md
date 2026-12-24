@@ -222,6 +222,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **Red Book 2000 (South Africa)**: based on Table 7.12 of the *Guidelines for Human Settlement Planning and Design*, the "Red Book" (volume 2, chapter 7, 2000), the one of the minimum radii of urban roads; from 30 to 120 km/h. The guide that replaced that edition in 2019 gives no side friction.
 - **RDG 2023 (Ghana)**: based on Table 7.2 of the *Ghana Road Design Guide 2023* of the Ministry of Roads and Highways, the side friction that it recommends for design; from 20 to 120 km/h. It is the same as the Japanese one, value by value. On the ramps of interchanges, the guide allows tighter curves, without saying with what friction: there, the **Side friction** field accepts another value.
 - **SOPTRAVI 1996 (Honduras)**: based on Tabla 3-I-6 of SOPTRAVI's *Manual de Carreteras*, volume 3, *Instrucciones de Diseño* (December 1996), the one of the absolute minimum radii, which gives the same friction with any superelevation; from 30 to 100 km/h. On the curves of an intersection, the manual says that a higher friction is accepted, and gives no figures.
+- **HHShN 32-01 (Armenia)**: based on Table 7 of Armenia's construction norms for roads (*Avtomobilayin chanaparhner*, HHShN 32-01-2022); from 40 to 150 km/h. It applies outside towns and villages: on streets, the Armenian rules (HHKN 30-101-2025, Table 9) give 0.01 less from 40 to 60 km/h; write that value in the **Side friction** field.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
@@ -844,6 +845,16 @@ And three design vehicles of Croatia, those of the guide on roundabouts of Hrvat
 | `hr-hc-semirremolque` | Tractor-semitrailer, 16.50 m | Mjerodavno vozilo s poluprikolicom |
 | `hr-hc-camion-remolque-ejes-centrales` | Truck with center-axle trailer, 18.75 m | Vučno vozilo s poluprikolicom |
 | `hr-hc-camion-remolque` | Truck with trailer, 18.75 m | vučno vozilo s prikolicom |
+
+And five design vehicles of Armenia, those of its construction norms for roads, by its Urban Development Committee (*Avtomobilayin chanaparhner*, HHShN 32-01-2022, consolidated text of 2025): a passenger car, a 3-axle bus, a truck, a tractor-semitrailer and a truck with trailer. Their tables and drawings give the dimensions and the minimum turning radius, that of the path of the front wheel, and each vehicle puts the outer face of its outer front wheel there. The bus turns on the second of its axles, because its figure draws the third one steered. The truck sweeps 0.32 m less than its figure, and on the inner side it passes up to 0.34 m farther from the center: the plan of that figure does not follow the dimensions of the norms, which govern. The truck with trailer sweeps 0.42 m more than its own: the norms do not dimension its coupling, which goes under the truck's box, as in its side view. The norms give no heights: they are those of real vehicles, from their makers' sheets, and none exceeds the legal maximum, 4.00 m. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `am-hhshn-automovil` | Passenger car, 4.90 m | Մարդատար ավտոմեքենա |
+| `am-hhshn-bus` | 3-axle bus, 15.00 m | Ավտոբուս |
+| `am-hhshn-camion` | Truck, 12.00 m | Բեռնատար ավտոմեքենա |
+| `am-hhshn-semirremolque` | Tractor-semitrailer, 16.50 m | Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից |
+| `am-hhshn-camion-remolque` | Truck with trailer, 19.80 m | Ավտոգնացք, բաղկացած բեռնատարից և կցորդից |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

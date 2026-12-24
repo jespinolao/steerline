@@ -222,6 +222,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **Red Book 2000 (Sudáfrica)**: basada en la Table 7.12 de las *Guidelines for Human Settlement Planning and Design*, el «Red Book» (volumen 2, capítulo 7, 2000), la de los radios mínimos de las vías urbanas; de 30 a 120 km/h. La guía que reemplazó esa edición en 2019 no trae fricción lateral.
 - **RDG 2023 (Ghana)**: basada en la Table 7.2 de la *Ghana Road Design Guide 2023* del Ministry of Roads and Highways, la de la fricción que recomienda para el diseño; de 20 a 120 km/h. Es la misma que la japonesa, valor por valor. En los ramales de los enlaces, la guía admite curvas más cerradas, sin decir con qué fricción: en ellos, la casilla **Fricción lateral** acepta otro valor.
 - **SOPTRAVI 1996 (Honduras)**: basada en la Tabla 3-I-6 del *Manual de Carreteras* de la SOPTRAVI, tomo 3, *Instrucciones de Diseño* (diciembre de 1996), la de los radios mínimos absolutos, que da la misma fricción con cualquier peralte; de 30 a 100 km/h. En las curvas de una intersección, el manual dice que se acepta una fricción mayor, y no da cifras.
+- **HHShN 32-01 (Armenia)**: basada en la tabla 7 de las normas de construcción de carreteras de Armenia (*Avtomobilayin chanaparhner*, HHShN 32-01-2022); de 40 a 150 km/h. Rige fuera de los poblados: en las calles, las reglas armenias (HHKN 30-101-2025, tabla 9) dan 0,01 menos de 40 a 60 km/h, y ese valor se escribe en la casilla **Fricción lateral**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
@@ -844,6 +845,16 @@ Y tres vehículos de diseño de Croacia, los de la guía de rotondas de Hrvatske
 | `hr-hc-semirremolque` | Tracto con semirremolque, 16,50 m | Mjerodavno vozilo s poluprikolicom |
 | `hr-hc-camion-remolque-ejes-centrales` | Camión con remolque de ejes centrales, 18,75 m | Vučno vozilo s poluprikolicom |
 | `hr-hc-camion-remolque` | Camión con remolque, 18,75 m | vučno vozilo s prikolicom |
+
+Y cinco vehículos de diseño de Armenia, los de sus normas de construcción de carreteras, del Comité de Desarrollo Urbano (*Avtomobilayin chanaparhner*, HHShN 32-01-2022, texto consolidado de 2025): un automóvil, un bus de tres ejes, un camión, un tracto con semirremolque y un camión con remolque. Sus tablas y sus dibujos dan las cotas y el radio mínimo de giro, el de la traza de la rueda delantera, y ahí pone cada vehículo la cara exterior de su rueda delantera exterior. El bus gira sobre el segundo de sus ejes, porque su figura dibuja el tercero direccional. El camión barre 0,32 m menos que su figura, y por dentro pasa hasta 0,34 m más lejos del centro: la planta de esa figura no sigue las cotas de la norma, que mandan. El camión con remolque barre 0,42 m más que la suya: la norma no acota su enganche, que va bajo la caja del camión, como en su vista lateral. La norma no da los altos: son los de vehículos reales, de las fichas de sus fabricantes, sin pasar los 4,00 m del máximo legal. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `am-hhshn-automovil` | Automóvil, 4,90 m | Մարդատար ավտոմեքենա |
+| `am-hhshn-bus` | Bus de tres ejes, 15,00 m | Ավտոբուս |
+| `am-hhshn-camion` | Camión, 12,00 m | Բեռնատար ավտոմեքենա |
+| `am-hhshn-semirremolque` | Tracto con semirremolque, 16,50 m | Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից |
+| `am-hhshn-camion-remolque` | Camión con remolque, 19,80 m | Ավտոգնացք, բաղկացած բեռնատարից և կցորդից |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

@@ -69,6 +69,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 슬로바키아 | SSC | 8 | — |
 | 크로아티아 | HC | 3 | — |
 | 이스라엘 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
+| 아르메니아 | ՀՀՇՆ 32-01 (HHShN 32-01) | 5 | HHShN 32-01 |
 | 중국 | JTG D20 | 3 | CJJ 37-2012 |
 | 홍콩 | TPDM | 11 | — |
 | 대만 | 公路路線設計規範 (MOTC) | 6 | MOTC 2026 |

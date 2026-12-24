@@ -287,6 +287,7 @@ fn profile(id: &str) -> &'static Profile {
         | "za-redbook-automovil"
         | "sk-ssc-automovil"
         | "gh-rdg-automovil"
+        | "am-hhshn-automovil"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

@@ -172,6 +172,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::ZaRedBook2000 => tr!("standard", "za-red-book-2000"),
         Standard::GhRdg2023 => tr!("standard", "gh-rdg-2023"),
         Standard::HnSoptravi1996 => tr!("standard", "hn-soptravi-1996"),
+        Standard::AmHhshn2022 => tr!("standard", "am-hhshn-2022"),
     }
 }
 
@@ -208,6 +209,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::ZaRedBook2000 => tr!("standard", "za-red-book-2000-short"),
         Standard::GhRdg2023 => tr!("standard", "gh-rdg-2023-short"),
         Standard::HnSoptravi1996 => tr!("standard", "hn-soptravi-1996-short"),
+        Standard::AmHhshn2022 => tr!("standard", "am-hhshn-2022-short"),
     }
 }
 
@@ -372,7 +374,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 29]| {
+        let named = |options: [&str; 30]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -403,8 +405,9 @@ mod tests {
                 "Red Book 2000",
                 "RDG 2023",
                 "SOPTRAVI 1996",
+                "HHShN 32-01",
             ];
-            std::array::from_fn::<_, 29, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 30, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -438,6 +441,7 @@ mod tests {
                 "Red Book 2000 (Sudáfrica)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenia)",
             ])
         );
         assert_eq!(
@@ -472,6 +476,7 @@ mod tests {
                 "Red Book 2000 (South Africa)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenia)",
             ])
         );
         assert_eq!(
@@ -506,6 +511,7 @@ mod tests {
                 "Red Book 2000 (Afrique du Sud)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Arménie)",
             ])
         );
         assert_eq!(
@@ -540,6 +546,7 @@ mod tests {
                 "Red Book 2000 (Südafrika)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenien)",
             ])
         );
         assert_eq!(
@@ -574,6 +581,7 @@ mod tests {
                 "Red Book 2000 (Sudafrica)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenia)",
             ])
         );
         assert_eq!(
@@ -608,6 +616,7 @@ mod tests {
                 "Red Book 2000 (南非)",
                 "RDG 2023 (加纳)",
                 "SOPTRAVI 1996 (洪都拉斯)",
+                "HHShN 32-01 (亚美尼亚)",
             ])
         );
         assert_eq!(
@@ -642,6 +651,7 @@ mod tests {
                 "Red Book 2000 (南アフリカ)",
                 "RDG 2023 (ガーナ)",
                 "SOPTRAVI 1996 (ホンジュラス)",
+                "HHShN 32-01 (アルメニア)",
             ])
         );
         assert_eq!(
@@ -676,6 +686,7 @@ mod tests {
                 "Red Book 2000 (남아프리카공화국)",
                 "RDG 2023 (가나)",
                 "SOPTRAVI 1996 (온두라스)",
+                "HHShN 32-01 (아르메니아)",
             ])
         );
         assert_eq!(
@@ -710,6 +721,7 @@ mod tests {
                 "Red Book 2000 (África do Sul)",
                 "RDG 2023 (Gana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armênia)",
             ])
         );
         assert_eq!(
@@ -744,6 +756,7 @@ mod tests {
                 "Red Book 2000 (Republika Południowej Afryki)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenia)",
             ])
         );
         assert_eq!(
@@ -778,6 +791,7 @@ mod tests {
                 "Red Book 2000 (Etelä-Afrikka)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenia)",
             ])
         );
     }

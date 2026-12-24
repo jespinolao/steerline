@@ -501,7 +501,8 @@ mod tests {
                 "Hanchayot 2020 (Israel)",
                 "Red Book 2000 (Sudáfrica)",
                 "RDG 2023 (Ghana)",
-                "SOPTRAVI 1996 (Honduras)"
+                "SOPTRAVI 1996 (Honduras)",
+                "HHShN 32-01 (Armenia)"
             ]
         );
         assert_eq!(index, 0);

@@ -481,6 +481,12 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         | ("hr-hc-camion-remolque", 0) => &[-0.685, 0.685],
         ("hr-hc-semirremolque", 1) => &[-2.62, -1.31, 0.0],
         ("hr-hc-camion-remolque-ejes-centrales", 1) => &[-0.9, 0.9],
+        // Vehículos de Armenia (HHShN 32-01, 2022, tablas 65 y 66), con los ejes
+        // donde los acota la norma. El bus gira sobre el segundo de los tres, porque
+        // su figura dibuja el último dirigido.
+        ("am-hhshn-bus", 0) => &[0.0, 1.3],
+        ("am-hhshn-camion", 0) | ("am-hhshn-camion-remolque", 0) => &[-0.7, 0.7],
+        ("am-hhshn-semirremolque", 1) => &[-1.33, 0.0, 1.33],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -553,6 +559,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("is-vhr-camion-remolque-22", 1)
             | ("is-vhr-camion-remolque-25", 1)
             | ("hr-hc-camion-remolque", 1)
+            | ("am-hhshn-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1752,7 +1759,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 355);
+        assert_eq!(vehicles.len(), 360);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
