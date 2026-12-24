@@ -1,0 +1,56 @@
+# Camión N2 10,10 m (Metodika 2015): el «Velký nákladní automobil», el camión
+# grande que representa al recolector de basura, al de carga y al de bomberos,
+# vehículo de diseño de Chequia, Metodika pro rozšíření jízdních pruhů (Brno
+# 2015), Tabulka 1, N2, con los parámetros del TP 171.
+id = "cz-metodika-camion"
+name = "Camión N2 10,10 m (Metodika 2015)"
+class = "Velký nákladní automobil"
+# atan(5.30 / (sqrt(10.05² - 6.78²) - 1.25)) = 40.669°
+max_steer = 0.709813
+silueta = "camion"
+
+[[units]]
+length = 10.100
+width = 2.500
+height = { metres = 3.8, basis = "design", document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)", locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Velký nákladní automobil» (N2), columna «Výška (m)»: 3,80" }
+front_overhang = 1.480
+rear_overhang = 3.320
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.480
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.780
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "«Metodika pro rozšíření jízdních pruhů ve směrových obloucích a aplikaci vlečných křivek vozidel» (ISBN 978-80-214-5308-1); Tabulka 1 «Návrhová vozidla», p. 7, fila «Velký nákladní automobil» (N2; «vozidlo pro odvoz odpadu, nákladní automobil, vozidlo hasičského záchranného sboru»): «Délka» 10,10, «Rozvor» 5,30, «Převis vpředu» 1,48, «Převis vzadu» 3,32 y «Šířka» 2,50 m, sin espejos («Bez vnějších zrcátek»); nota de la tabla: «Návrhová vozidla s parametry dle TP 171»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,48 + 5,30 + 3,32 = 10,10 m. El documento no dice cuántos ejes lleva. Supuesto del complemento, que no cambia el barrido: la vista lateral y el modelo 3D lo dibujan con dos ejes traseros, a 1,35 m uno de otro, y la batalla hasta el centro de los dos, donde lo hace girar la Tabulka 4"
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Velký nákladní automobil» (N2): la tabla da el ancho, 2,50 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el documento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Velký nákladní automobil» (N2): «Obrysový poloměr zatáčení vnější (m)», 10,05; Tabulka 4 «Šířky vlečných křivek (aVK) v závislosti na poloměru a středovém úhlu směrového oblouku pro návrhové vozidlo N2», p. 11: radio menor, 8,14 m, y anchos de 5° a 90°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el del contorno («obrysový poloměr»), el que recorre la esquina delantera exterior de la carrocería: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,30 m, a = 1,48 m, w = 2,50 m y R = 10,05 m: atan(5,30 / (√(10,05² − 6,78²) − 1,25)) = 40,669°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, el borde exterior de la rueda delantera exterior pasa a 9,12 m. Lo confirma la Tabulka 4: a ese ángulo el centro del eje delantero gira a 8,13 m, y el radio menor de la tabla es 8,14 m. En régimen, con ese centro a 10, 15, 20, 25, 30 y 50 m, el camión barre 4,63, 3,94, 3,59, 3,38, 3,24 y 2,95 m, frente a los 4,65, 4,00, 3,65, 3,40, 3,25 y 3,00 m que la tabla da a 90°, múltiplos de 5 cm, al parecer redondeados hacia arriba. Los 130 anchos de la tabla, de 5° a 90°, salen a 7 cm o menos con una maniobra que el documento no describe y que se dedujo de los mismos anchos: la dirección gira a ritmo constante, de tope a tope en 6 s a 10 km/h, y el eje delantero sigue recto cuando sus ruedas ya apuntan a la salida (prueba crates/steerline_engine/tests/metodika.rs)"
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Velký nákladní automobil» (N2); el documento no dibuja este vehículo; sus figuras dibujan los demás como rectángulos (Obr. 1, 2, 4, 5, 9 a 14, 16 y 17)"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

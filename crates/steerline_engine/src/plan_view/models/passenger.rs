@@ -266,6 +266,8 @@ fn profile(id: &str) -> &'static Profile {
         | "nl-crow-automovil"
         | "nl-crow-automovil-caballos"
         | "nl-crow-automovil-remolque"
+        // El de Chequia, de 4,74 × 1,76 × 1,66 m, también.
+        | "cz-metodika-automovil"
         | "nl-crow-automovil-bote" => &HIGHLANDER,
         // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
         // alto, y los de las WR-D polacas, de la N100 noruega y de las

@@ -437,6 +437,12 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
             &[-0.635, 0.635]
         }
         ("il-hanchayot-camion-remolque", 0) => &[-0.64, 0.64],
+        // Vehículos de Chequia (Metodika de 2015): los dos ejes traseros del bus,
+        // a 1,35 m, con su centro donde lo pide su tabla de anchos barridos; los del
+        // camión, a los mismos, supuestos, y los tres del semirremolque, a los 1,27 m
+        // que dibuja la Obr. 9.
+        ("cz-metodika-camion", 0) | ("cz-metodika-bus-3-ejes", 0) => &[-0.675, 0.675],
+        ("cz-metodika-semirremolque", 1) => &[-1.27, 0.0, 1.27],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1702,7 +1708,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 320);
+        assert_eq!(vehicles.len(), 324);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

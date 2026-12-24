@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 291] = [
+const PUBLISHED: [(&str, f64, &str); 295] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1110,6 +1110,28 @@ const PUBLISHED: [(&str, f64, &str); 291] = [
     ("za-redbook-bus", 13.1, "«Min radius (m)», 13,1"),
     ("za-redbook-camion-remolque", 14.0, "«Min radius (m)», 14,0"),
     ("za-redbook-semirremolque", 13.7, "«Min radius (m)», 13,7"),
+    // Czechia's Metodika (Brno, 2015), Tabulka 1, p. 7: the outer turning
+    // radius of the vehicle's outline.
+    (
+        "cz-metodika-automovil",
+        5.85,
+        "«Obrysový poloměr zatáčení vnější (m)», 5,85",
+    ),
+    (
+        "cz-metodika-camion",
+        10.05,
+        "«Obrysový poloměr zatáčení vnější (m)», 10,05",
+    ),
+    (
+        "cz-metodika-semirremolque",
+        7.9,
+        "«Obrysový poloměr zatáčení vnější (m)», 7,90",
+    ),
+    (
+        "cz-metodika-bus-3-ejes",
+        11.95,
+        "«Obrysový poloměr zatáčení vnější (m)», 11,95",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1500,7 +1522,7 @@ const CLEARANCE: [(&str, f64, &str); 50] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 51] = [
+const BODY_ONLY: [&str; 55] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1578,6 +1600,14 @@ const BODY_ONLY: [&str; 51] = [
     "il-hanchayot-semirremolque-wb12",
     "il-hanchayot-semirremolque-wb15",
     "il-hanchayot-camion-remolque",
+    // Czechia's design vehicles: the radius of the Metodika is that of the
+    // outline («obrysový»). With the front corner on it, the centre of the
+    // front axle turns on the smallest radius of its tables of swept widths
+    // (tests/metodika.rs).
+    "cz-metodika-automovil",
+    "cz-metodika-camion",
+    "cz-metodika-semirremolque",
+    "cz-metodika-bus-3-ejes",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which
@@ -2242,7 +2272,14 @@ fn at_full_lock_the_outer_front_wheel_is_not_inside_the_published_radius() {
         // Settle turns to the left at full lock; centre (0, radius). Ultra-tight
         // industrial turns (radius < 1 m, δ > 70°) need four turns (4 · 2π cot δ > 6)
         // for the tractrix transient to settle within 0,1 mm of its steady circle.
-        let settle_turns = if radius < 1.0 { 4.0 } else { 2.0 };
+        // So do those that turn more than 60°: after two turns, the corner of Czechia's
+        // bus, at 62,2° the steepest of the design vehicles, still passes 0,005 mm
+        // inside its radius, and its angle, rounded down, puts it 0,001 mm outside.
+        let settle_turns = if radius < 1.0 || v.max_steer > 60f64.to_radians() {
+            4.0
+        } else {
+            2.0
+        };
         let path = Path {
             start: Pose {
                 x: 0.0,

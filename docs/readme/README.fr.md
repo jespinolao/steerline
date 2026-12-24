@@ -63,6 +63,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Finlande | Väylävirasto | 6 | LO 30/2013 |
 | Lettonie | LVC | 11 | — |
 | Pologne | WR-D-31-1 | 9 | WR-D-24-2 |
+| Tchéquie | Metodika 2015 | 4 | — |
 | Israël | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | Chine | JTG D20 | 3 | CJJ 37-2012 |
 | Hong Kong | TPDM | 11 | — |

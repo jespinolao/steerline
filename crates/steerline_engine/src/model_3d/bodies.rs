@@ -157,7 +157,7 @@ impl Style {
             // noruega y de las Vejregler danesas, de más de 1,80 m, como el
             // Land Cruiser (sus fichas de forma). El de la VGU, solo o con
             // su casa rodante, y el de los Países Bajos, solo o con su
-            // remolque, como el Highlander.
+            // remolque, y el de Chequia, como el Highlander.
             "redevu-auto-579"
             | "br-dnit-vp"
             | "au-austroads-automovil"
@@ -181,6 +181,7 @@ impl Style {
             | "lv-lvc-automovil"
             | "il-hanchayot-automovil"
             | "za-redbook-automovil"
+            | "cz-metodika-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

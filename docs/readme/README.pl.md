@@ -63,6 +63,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Finlandia | Väylävirasto | 6 | LO 30/2013 |
 | Łotwa | LVC | 11 | — |
 | Polska | WR-D-31-1 | 9 | WR-D-24-2 |
+| Czechy | Metodika 2015 | 4 | — |
 | Izrael | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | Chiny | JTG D20 | 3 | CJJ 37-2012 |
 | Hongkong | TPDM | 11 | — |

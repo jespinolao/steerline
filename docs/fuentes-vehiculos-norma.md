@@ -1763,6 +1763,74 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en cada
   - en las trazas de las ruedas de la UTG 1 (Figures 3.1 y 3.2, pp. 13 y 14), con la rueda delantera exterior en cada uno de sus cinco radios, el costado interior del camión sigue la rueda interior, con hasta 8 cm por dentro, y el del semirremolque pasa de 0,10 a 0,43 m por dentro. Su batalla es 0,25 m mayor que la de la figura, y con la de ella pasaría de 0,05 a 0,26 m: la fórmula de la figura es aproximada, porque suma las batallas en el costado exterior de cada unidad, y no en su centro;
   - el costado interior del camión con remolque pasa **de 0,63 a 2,10 m por fuera** de esas trazas: el modelo barre menos. La UTG 1 toma el camión y la lanza como una sola pieza de 10,10 m, y en el modelo la lanza gira en su enganche, como en un remolque real. El Red Book no trae esas figuras. La prueba deja la diferencia a la vista (`TRAILER_INNER_UNREACHED`).
 
+## Vehículos de diseño de Chequia (Metodika 2015)
+
+Recopilado el 2026-12-24. Fuente: Vysoké učení technické v Brně, Fakulta stavební, y HBH projekt spol. s r.o., *Metodika pro rozšíření jízdních pruhů ve směrových obloucích a aplikaci vlečných křivek vozidel* (metodología para el ensanche de los carriles en curva y el uso de las curvas de giro de los vehículos), Brno, 2015, ISBN 978-80-214-5308-1. El Ministerstvo dopravy, el ministerio de transportes de Chequia, la publica entre sus metodologías certificadas y aprobadas («Certifikované a schválené metodiky»):
+- Tabulka 1 «Návrhová vozidla», p. 7: el largo, la distancia entre ejes, los voladizos, el ancho (sin espejos en los tres pesados; del automóvil no lo dice), el alto y el radio exterior de giro de sus cuatro vehículos;
+- Tabulky 4, 5 y 6, pp. 11 y 12: el ancho que barren el camión, el tracto con semirremolque y el bus, según el radio del eje del carril y el ángulo de la curva;
+- Obr. 9 «Vlečná křivka vozidla», p. 15: la planta del tracto con semirremolque, con sus ruedas.
+
+**Las medidas de la tabla son las del TP 171** («Návrhová vozidla s parametry dle TP 171», nota de la Tabulka 1): *Vlečné křivky pro ověřování průjezdnosti směrových prvků pozemních komunikací*, las condiciones técnicas checas de las curvas de giro. No se pudo leer, y su revisión está anunciada: cuando salga, habrá que cotejar los cuatro vehículos con ella. Por eso llevan en su nombre «(Metodika 2015)», el documento leído, y no «(TP 171)».
+
+Se agregan los cuatro:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `cz-metodika-automovil` | Osobní automobil | 1,76 | 4,74 | 1,66 | 0,94 | 2,70 | — | 1,10 | 5,85 | 36,122° |
+| `cz-metodika-camion` | Velký nákladní automobil | 2,50 | 10,10 | 3,80 | 1,48 | 5,30 | — | 3,32 | 10,05 | 40,669° |
+| `cz-metodika-semirremolque` | Návěsová souprava | 2,50 | 16,50 | 4,00 | 1,43 | 3,80 + 7,75 | −0,73 | 4,25 | 7,90 | 39,130° |
+| `cz-metodika-bus-3-ejes` | Dálkový a linkový autobus | 2,50 | 14,95 | 3,77 | 3,10 | 7,625 | — | 4,225 | 11,95 | 62,199° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en el semirremolque, de su pivote a su eje equivalente. «Enganches» da dónde va el pivote desde el eje trasero del tracto: por delante (−). El voladizo trasero es el de la última unidad. En el bus, la distancia entre ejes y el voladizo trasero se miden al centro de sus dos ejes traseros; la Tabulka 1 imprime 6,95 y 4,90 m, al primero.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la esquina delantera exterior de la carrocería.** La columna es «Obrysový poloměr zatáčení vnější», el radio exterior del contorno: δ = atan(L / (√(R² − (L + a)²) − w / 2)) (`BODY_ONLY`), con L la distancia entre ejes, a el voladizo delantero y w el ancho. Lo confirman las tablas de anchos: con la esquina ahí, el centro del eje delantero gira a 8,13, 6,02 y 8,62 m, y ellas empiezan en 8,14, 6,02 y 8,62 m.
+- **El bus gira sobre el centro de sus dos ejes traseros,** a 7,625 m del delantero. La Tabulka 1 acota 6,95 m, que se leen hasta el primero de los dos. Pero el radio menor de la Tabulka 6 pide 7,62 m, y sus anchos a 90°, de 15 a 30 m de radio, de 7,58 a 7,62 m. Se toman 7,625 m, los que dan dos ejes a 1,35 m uno de otro, la separación de los autocares de tres ejes S 516 HD y S 517 HD de Setra (ficha checa de la ComfortClass 500, 12/2026, p. 4); el S 519 HD, del largo del bus, los lleva a 1,60 m, más de lo que pide la tabla. Sobre el primer eje, a 53,115°, el bus barrería de 0,23 a 0,77 m menos que la tabla (`NARROWER_ON_ITS_FIRST_REAR_AXLE`).
+- **La cola del bus, en cambio, sale menos que si girara sobre el primer eje,** como gira un autocar real de ese largo, el S 519 HD, que dirige el tercero (la misma ficha, p. 6), y como gira el bus de 14,95 m de la guía letona (ver su sección). Con el giro ahí y los 4,90 m de voladizo de la Tabulka 1, la cola saldría de la recta de entrada hasta 0,26 m más a tope, y 0,24 m más con el eje delantero a 10 m (`TAIL_SWINGS_LESS`). Por dentro es al revés: el modelo barre más, lo que piden los anchos de la norma.
+- **Cuántos ejes llevan:** el documento no lo dice. El camión se dibuja con dos traseros, a 1,35 m, alrededor del punto donde lo hace girar la Tabulka 4; no cambia lo que barre. El bus, con tres en total, los que la ley checa pide a uno de más de 13,50 m (vyhláška č. 209/2018 Sb., § 7, odst. 1). El semirremolque, con los tres que dibuja la Obr. 9, a 1,27 m uno de otro.
+- **El pivote del semirremolque** no se acota. Sale de los largos: el semirremolque empieza a 16,50 − 13,61 = 2,89 m del frente, y el pivote va 1,61 m detrás, a 4,50 m, 0,73 m delante del eje trasero del tracto. La Obr. 9, leída con su largo como escala, lo dibuja en el mismo lugar (±0,03 m).
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como lo dibujan las figuras del automóvil y del semirremolque, con un neumático de 0,30 m.
+- **Alturas:** las de la tabla en el camión, 3,80 m, y en el tracto con semirremolque, 4,00 m. El automóvil y el bus toman la de un vehículo real, más alta que la impresa: 1,66 m el automóvil, los del Škoda Kodiaq, y no 1,51; y 3,77 m el bus, los del Setra S 519 HD, un autocar de su mismo largo, y no 3,70 (`HIGHER_THAN_PRINTED`). Las razones están en [alturas-vehiculos.md](alturas-vehiculos.md).
+- **Articulación y tiempo de tope a tope:** el documento no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las figuras.
+- **Dibujos:** el automóvil toma la forma del Toyota Highlander de la biblioteca, un utilitario deportivo, porque su alto es el de uno. El bus, la del autobús rígido de 3 ejes de la Norma 3.1-IC, un autocar de piso alto, con una segunda puerta y en los colores de la red integrada de Praga (PID), en tonos suaves y sin logos. El camión y el tracto con semirremolque llevan la forma común de los camiones de diseño de la biblioteca, y el tracto, la cabina de 2,39 m que dibuja la Obr. 9.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en el radio de la Tabulka 1, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/metodika.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y el pivote, y que ningún alto baja del impreso. Y compara los tres pesados con sus tablas de anchos barridos; el documento no trae una para el automóvil.
+
+**El radio menor de cada tabla,** el de su primera columna, es el del centro del eje delantero a giro máximo, a menos de 1 cm. El documento lo mide en el eje del carril (p. 10) y no dice qué punto del vehículo lo recorre: por esa coincidencia se lee que es ese centro.
+
+**El ancho en un giro sostenido,** con ese centro en el radio de cada columna, frente a la fila de 90°:
+
+| Radio | Camión, tabla | Camión, modelo | Semirremolque, tabla | Semirremolque, modelo | Bus, tabla | Bus, modelo |
+|---|---|---|---|---|---|---|
+| 10 | 4,65 | 4,63 | — | — | 7,95 | 7,99 |
+| 15 | 4,00 | 3,94 | — | — | 6,10 | 6,10 |
+| 20 | 3,65 | 3,59 | 4,70 | 4,72 | 5,25 | 5,23 |
+| 25 | 3,40 | 3,38 | 4,30 | 4,26 | 4,70 | 4,70 |
+| 30 | 3,25 | 3,24 | 4,00 | 3,96 | 4,35 | 4,34 |
+| 40 | 3,10 | 3,06 | 3,60 | 3,59 | — | — |
+| 50 | 3,00 | 2,95 | 3,40 | 3,37 | — | — |
+| 75 | 2,85 | 2,80 | 3,10 | 3,08 | — | — |
+| 100 | 2,75 | 2,73 | 2,95 | 2,93 | — | — |
+| 150 | 2,70 | 2,65 | 2,80 | 2,79 | — | — |
+| 200 | 2,65 | 2,61 | 2,75 | 2,72 | — | — |
+| 250 | 2,60 | 2,59 | 2,70 | 2,67 | — | — |
+
+En metros. Los anchos impresos son múltiplos de 5 cm. El documento no dice cómo los redondea, pero el modelo queda por debajo de casi todos: se lee que redondea hacia arriba, y que un modelo exacto queda hasta 5 cm por debajo. Dos diferencias no salen del redondeo. El camión se queda todavía 1,4 cm más corto a 15 m, 1,0 a 20 m y 0,1 a 50 m. Y el bus a 10 m y el semirremolque a 20 m barren 4,5 y 2,4 cm más que la tabla, porque su giro de 90° termina poco antes de sostenerse (`STEADY_GAPS`). El semirremolque no se compara así a 6,02, 10 y 15 m: a 90° está lejos del giro sostenido, y el círculo de su radio menor no lo puede sostener.
+
+**Las tablas enteras,** de 5° a 90°. El documento no dice con qué maniobra se calcularon. La que sigue es una deducción, hecha a partir de los mismos anchos, y con dos velocidades los da todos: el conductor gira el volante a ritmo constante, de tope a tope en 6 s, hasta el ángulo del radio, lo mantiene, y sigue recto con el eje delantero cuando las ruedas ya apuntan hacia la salida. A 10 km/h, la dirección va del centro al tope en 8,33 m de recorrido del eje delantero; así salen los 130 anchos del camión, entre 6,4 cm menos y 0,2 más, y los 130 del semirremolque, entre 7,3 y 0,4 cm menos. A 1 km/h, con el bus casi detenido, salen sus 60, entre 4,9 cm menos y 1,7 más (`TABLE_GAPS`). La de 10 km/h es la misma maniobra, con los mismos 8,33 m hasta el tope, que se dedujo aparte de las láminas de la guía letona. Como la maniobra sale de los anchos, la prueba no la demuestra: lo que comprueba es que, con las medidas y el ángulo de cada vehículo, una sola explica todos los anchos que se comparan.
+
+**Las columnas de la Tabulka 6 que no se usan,** las siete de 40 m en adelante. No son las de ningún vehículo: las seis de 50 a 250 m repiten los mismos anchos, 3,50 m a 90°, y un vehículo barre menos cuanto mayor es el radio. El modelo barre 0,30 m más que la tabla a 40 m, y 0,77 m menos a 250 m; la prueba deja cada diferencia a la vista (`LEFT_OUT`).
+
+### Lo que no se agregó
+
+- **Los demás vehículos del TP 171.** La Metodika nombra la furgoneta (O2, p. 21) y el bus articulado (pp. 8 y 15), sin sus medidas.
+- **Una tabla de fricción lateral.** El documento no la trae. La ČSN 73 6101, la norma checa de trazado de carreteras, es de pago y no se leyó.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -1781,4 +1849,5 @@ Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuent
 - **La cosechadora con remolque de la VGU** (S): su dirección trasera, con un remolque (ver arriba).
 - **La norma taiwanesa de vías urbanas** («市區道路及附屬工程設計規範», del Ministerio del Interior), a la que remite la de carreteras: no se leyó.
 - **La guía canadiense de la TAC,** de pago: traería las medidas del I-BUS y del WB-20, a las que remite el suplemento de Columbia Británica.
+- **El TP 171,** las condiciones técnicas checas de las curvas de giro, de donde la Metodika de 2015 toma sus vehículos: no se leyó, y su revisión está anunciada (ver arriba).
 - **El triple WB-30T de AASHTO:** el manual paraguayo da sus medidas en la tabla, sin la figura de su giro.

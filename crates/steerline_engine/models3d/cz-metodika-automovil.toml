@@ -1,0 +1,12 @@
+# Automóvil O1 4,74 m (Metodika 2015): ficha de forma del modelo 3D.
+# Vehículo de diseño de Chequia (Metodika 2015), de 1,66 m de alto: un
+# utilitario deportivo de cinco puertas, con la forma del Toyota Highlander
+# de la biblioteca, a las medidas de su archivo. Cambia el color.
+base = "ficha-suv-toyota-highlander-2021"
+vehicles = ["cz-metodika-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [222, 212, 168]
+paint_note = "color de catálogo: amarillo paja claro (vehículo de diseño, sin catálogo), en un tono claro y suave"

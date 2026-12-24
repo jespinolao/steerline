@@ -1,0 +1,58 @@
+# Bus de tres ejes BUS15 14,95 m (Metodika 2015): el «Dálkový a linkový
+# autobus», autocar de línea y de larga distancia, vehículo de diseño de
+# Chequia, Metodika pro rozšíření jízdních pruhů (Brno 2015), Tabulka 1,
+# BUS15, con los parámetros del TP 171. Gira sobre el centro de sus dos ejes
+# traseros, como en la Tabulka 6 del documento. Su alto es el de un autocar de
+# su largo, el Setra S 519 HD, y no los 3,70 m del documento.
+id = "cz-metodika-bus-3-ejes"
+name = "Bus de tres ejes BUS15 14,95 m (Metodika 2015)"
+class = "Dálkový a linkový autobus"
+# atan(7.625 / (sqrt(11.95² - 10.725²) - 1.25)) = 62.199°
+max_steer = 1.085577
+silueta = "bus"
+
+[[units]]
+length = 14.950
+width = 2.500
+height = { metres = 3.77, basis = "reference", document = "Setra (Daimler Buses) · ComfortClass 500, «Technické údaje a výbava» (ficha en checo, 12/2026)", locator = "p. 4, «Dimenze», S 519 HD: «Výška vozidla [mm]», 3 770, y «Délka vozidla [mm]», 14 945", derived = "El documento imprime 3,70 m (Tabulka 1 «Návrhová vozidla», p. 7, fila «Dálkový a linkový autobus» (BUS15), columna «Výška (m)»), y no se toman: un autocar de tres ejes de su mismo largo que Setra ofrece en su ficha checa, el S 519 HD, de 14,945 m, es más alto. Se toma el suyo: 3 770 mm, 3,77 m, bajo el máximo legal checo, 4,00 m (vyhláška č. 209/2018 Sb., § 7, odst. 1, písm. b), punto 1)" }
+front_overhang = 3.100
+rear_overhang = 4.225
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 3.100
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.725
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "«Metodika pro rozšíření jízdních pruhů ve směrových obloucích a aplikaci vlečných křivek vozidel» (ISBN 978-80-214-5308-1); Tabulka 1 «Návrhová vozidla», p. 7, fila «Dálkový a linkový autobus» (BUS15): «Délka» 14,95, «Rozvor» 6,95, «Převis vpředu» 3,10, «Převis vzadu» 4,90 y «Šířka» 2,50 m, sin espejos («Bez vnějších zrcátek»); nota de la tabla: «Návrhová vozidla s parametry dle TP 171»; Tabulka 6 «Šířky vlečných křivek (aVK) …», p. 12: radio menor, 8,62 m, y anchos a 90°"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Las cotas de la tabla cierran el largo total: 3,10 + 6,95 + 4,90 = 14,95 m. El documento no dice cuántos ejes lleva; la ley checa pide tres o más a un bus de más de 13,50 m (vyhláška č. 209/2018 Sb., § 7, odst. 1, písm. c), puntos 2 y 3). El «Rozvor» de la tabla se lee hasta el primero de los dos ejes traseros, pero la Tabulka 6 hace girar el bus más atrás, y es la que se sigue, porque así barre más por dentro. Con la esquina delantera en los 11,95 m del contorno, el centro del eje delantero pasa por los 8,62 m del radio menor de la tabla si la batalla es de 7,62 m (de 7,48 a 7,83 m con el redondeo de los dos radios); y los anchos que ella da a 90°, de 15 a 30 m de radio, piden de 7,58 a 7,62 m, si redondean hacia arriba a 5 cm, como parecen hacerlo las tres tablas. Se toma 7,625 m, el centro de dos ejes a 1,35 m uno de otro: 6,95 + 1,35 / 2 = 7,625 m. Esa es la separación que Setra da en su ficha checa a los autocares de tres ejes S 516 HD y S 517 HD, 1 350 mm (ComfortClass 500, «Technické údaje a výbava», 12/2026, p. 4, «Rozvor (hnací náprava – vlečená náprava)»); los 1 600 mm del S 519 HD, el del largo de este bus, darían 7,75 m, más de lo que pide la tabla. Con la batalla de 6,95 m, el centro del eje delantero pasaría a 8,69 m y el bus barrería menos que la tabla (abajo, en el ángulo de dirección). Voladizo trasero, desde ese centro: 4,90 − 0,675 = 4,225 m. La vista lateral y el modelo 3D dibujan los dos ejes en su lugar, a 10,05 y 11,40 m del frente"
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Dálkový a linkový autobus» (BUS15): la tabla da el ancho, 2,50 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el documento no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Dálkový a linkový autobus» (BUS15): «Obrysový poloměr zatáčení vnější (m)», 11,95; Tabulka 6 «Šířky vlečných křivek (aVK) v závislosti na poloměru a středovém úhlu směrového oblouku pro návrhové vozidlo BUS15», p. 12: radio menor, 8,62 m, y anchos de 5° a 90°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el del contorno («obrysový poloměr»), el que recorre la esquina delantera exterior de la carrocería: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 7,625 m, a = 3,10 m, w = 2,50 m y R = 11,95 m: atan(7,625 / (√(11,95² − 10,725²) − 1,25)) = 62,199°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con él, el borde exterior de la rueda delantera exterior pasa a 9,27 m. Lo confirma la Tabulka 6: a ese ángulo el centro del eje delantero gira a 8,62 m, el radio menor de la tabla. En régimen, con ese centro a 10, 15, 20, 25 y 30 m, el bus barre 7,99, 6,10, 5,23, 4,70 y 4,34 m, frente a los 7,95, 6,10, 5,25, 4,70 y 4,35 m que la tabla da a 90°, múltiplos de 5 cm, al parecer redondeados hacia arriba. Los 60 anchos de sus columnas de 8,62 a 30 m, de 5° a 90°, salen a 5 cm o menos con una maniobra que el documento no describe y que se dedujo de los mismos anchos: la dirección gira a ritmo constante, de tope a tope en 6 s a 1 km/h, y el eje delantero sigue recto cuando sus ruedas ya apuntan a la salida (prueba crates/steerline_engine/tests/metodika.rs). Las columnas de 40 m en adelante no se usan: las de 50 a 250 m repiten los mismos anchos, y un vehículo barre menos cuanto mayor es el radio. Con el giro sobre el primero de sus ejes traseros serían 53,115°, y el bus no pasaría de 8,04 m con ese centro a 8,62 m, donde la tabla imprime 8,75 m. Se toma el ángulo mayor porque va con la batalla mayor. Con la esquina en el mismo radio, el bus barre así más por dentro (lado seguro): a tope, un anillo de 9,18 m, frente a los 7,98 m del giro sobre el primer eje y a los 7 358 mm que declara un autocar real de ese largo, el Setra S 519 HD, de 14,945 m, que dirige el tercer eje (ficha checa de la ComfortClass 500, «Technické údaje a výbava», 12/2026, pp. 4 y 6). Por fuera es al revés: la cola sale hasta 0,26 m menos que si girara sobre el primer eje, con los 4,90 m de voladizo de la tabla, como gira un autocar así"
+
+[[sources]]
+document = "Ministerstvo dopravy (Chequia) · Metodika pro rozsireni jizdnich pruhu ve smerovych obloucich a aplikaci vlecnych krivek vozidel (VUT v Brne y HBH projekt, Brno 2015)"
+locator = "Tabulka 1 «Návrhová vozidla», p. 7, fila «Dálkový a linkový autobus» (BUS15); el documento no dibuja este vehículo; sus figuras dibujan los demás como rectángulos (Obr. 1, 2, 4, 5, 9 a 14, 16 y 17)"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"
