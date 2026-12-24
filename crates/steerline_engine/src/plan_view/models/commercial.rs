@@ -1802,6 +1802,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         // articulado, con la forma de los de línea de los Países Bajos.
         "us-ca-hdm-bus-12" => None,
         "us-ca-hdm-bus-articulado" => Some((0.30, 0.66)),
+        // El de Etiopía, con el carenado de sus baterías.
+        "et-era-bus" => Some((0.25, 0.78)),
         // Los de línea de los Países Bajos, en cada unidad del articulado.
         "nl-crow-bus-2-ejes" | "nl-crow-bus-3-ejes" | "nl-crow-bus-articulado" => {
             Some((0.30, 0.66))

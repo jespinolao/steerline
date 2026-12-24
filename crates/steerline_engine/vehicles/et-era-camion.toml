@@ -1,0 +1,55 @@
+# Camión DV2 11,00 m (ERA): el «Single unit truck», camión de dos ejes,
+# vehículo de diseño de Etiopía, Geometric Design Manual de la ERA (2013),
+# Table 5-2, DV2.
+id = "et-era-camion"
+name = "Camión DV2 11,00 m (ERA)"
+class = "Single unit truck"
+# atan(6.50 / (sqrt(12.80² - 6.50²) - 1.30)) = 33.753°
+max_steer = 0.589103
+silueta = "camion"
+
+[[units]]
+length = 11.000
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)", locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV2, columna «Height (m)»: 4,1" }
+front_overhang = 1.500
+rear_overhang = 3.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.000
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV2, «Single unit truck»: largo 11,0, ancho 2,6, voladizos 1,5 y 3,0 y batalla 6,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 6,50 + 3,00 = 11,00 m"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV2, «Single unit truck»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV2, «Single unit truck»: «Minimum turning radius (m)», 12,8; apartado 8.4, p. 8-14, con la misma cifra; el manual no dibuja este vehículo, y la Figure 5-3, p. 5-7, la del DV4, traza el radio hasta la trayectoria «OUTER FRONT WHEEL», la de la rueda delantera exterior; apartado 8.9, p. 8-18: radio exterior mínimo de 12,5 m e interior de 8 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en la Figure 5-3 del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,50 m, w = 2,60 m y R = 12,80 m: atan(6,50 / (√(12,80² − 6,50²) − 1,30)) = 33,753°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El apartado de las curvas de retorno le da 12,5 m por fuera y 8 m por dentro, y remite a una figura del camión que esta edición no trae. Con 12,5 m en esa rueda, el costado interior pasaría a 8,08 m. Se toma el radio de la tabla, el mayor, que da el ángulo menor (lado seguro): el costado interior pasa a 8,43 m, 0,43 m por fuera de esos 8, y la esquina delantera exterior, a 13,62 m (prueba crates/steerline_engine/tests/era.rs)"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV2, «Single unit truck»; Figures 5-2 y 5-3, pp. 5-6 y 5-7: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

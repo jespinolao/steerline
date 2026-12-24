@@ -70,11 +70,11 @@ pub fn link_marks_in(text: &str) -> Vec<(usize, &'static str)> {
 /// de las fuentes. Faltan `md`, `rs`, `sh` y `py`, que son también
 /// extensiones de archivo (`README.md`, `lock_to_lock.rs`, `instalar.sh`,
 /// `avisos_terceros.py`).
-const HOST_ENDINGS: [&str; 60] = [
+const HOST_ENDINGS: [&str; 61] = [
     "com", "org", "net", "edu", "gov", "info", "io", "co", "biz", "eu", "cl", "ar", "pe", "mx",
     "br", "es", "de", "uk", "au", "nz", "jp", "cn", "fr", "it", "us", "ca", "nl", "be", "ch", "at",
     "se", "no", "dk", "fi", "pt", "ie", "za", "kr", "ru", "pl", "cz", "tw", "hk", "ke", "lv", "il",
-    "mw", "sk", "is", "gh", "hn", "hr", "am", "mz", "ua", "tz", "zm", "ng", "la", "lt",
+    "mw", "sk", "is", "gh", "hn", "hr", "am", "mz", "ua", "tz", "zm", "ng", "la", "lt", "et",
 ];
 
 /// Sitios que alojan copias de documentos: una fuente no los nombra, tampoco

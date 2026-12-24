@@ -156,6 +156,11 @@ pub enum Standard {
     /// general de fricción, fila de los caminos pavimentados.
     #[serde(rename = "lvrm-2020")]
     MwLvrm2020,
+    /// Basada en el manual de diseño geométrico de la administración de carreteras
+    /// de Etiopía (ERA, 2013): la menor de sus dos tablas de las carreteras
+    /// pavimentadas.
+    #[serde(rename = "era-2013")]
+    EtEra2013,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -861,9 +866,30 @@ const MW_LVRM2020: &[(f64, f64)] = &[
     (120.0, 0.095),
 ];
 
+/// La de la Ethiopian Roads Authority (ERA), *Geometric Design Manual – 2013*:
+/// Table 8-1 «Minimum Radii for Horizontal Curves for Paved Roads», p. 8-11, fila
+/// «Side Friction Factor (f)», por velocidad de proyecto; es la misma con los
+/// cuatro peraltes de la tabla. El apéndice B lleva otra, la Table B-1 (p. B-2), y
+/// dice que sus valores son los que usa el manual: da 0,005 menos a 25, 30, 40 y
+/// 60 km/h, y de 0,005 a 0,015 más a 70, 85, 100 y 120. Se toma la menor de las
+/// dos (lado seguro). No cubre bajo 20 km/h ni sobre 120 km/h.
+const ET_ERA2013: &[(f64, f64)] = &[
+    (20.0, 0.23),
+    (25.0, 0.215),
+    (30.0, 0.205),
+    (40.0, 0.185),
+    (50.0, 0.17),
+    (60.0, 0.155),
+    (70.0, 0.14),
+    (80.0, 0.13),
+    (85.0, 0.12),
+    (100.0, 0.11),
+    (120.0, 0.1),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 35] = [
+    pub const ALL: [Standard; 36] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -899,6 +925,7 @@ impl Standard {
         Standard::TzRgdm2011,
         Standard::ZmRda2019,
         Standard::MwLvrm2020,
+        Standard::EtEra2013,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -939,6 +966,7 @@ impl Standard {
             Standard::TzRgdm2011 => TZ_RGDM2011,
             Standard::ZmRda2019 => ZM_RDA2019,
             Standard::MwLvrm2020 => MW_LVRM2020,
+            Standard::EtEra2013 => ET_ERA2013,
         }
     }
 
@@ -980,6 +1008,7 @@ impl Standard {
             Standard::TzRgdm2011 => "rgdm-2011",
             Standard::ZmRda2019 => "rda-2019",
             Standard::MwLvrm2020 => "lvrm-2020",
+            Standard::EtEra2013 => "era-2013",
         }
     }
 

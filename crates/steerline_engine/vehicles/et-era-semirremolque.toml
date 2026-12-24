@@ -1,0 +1,70 @@
+# Tracto con semirremolque DV4 15,00 m (ERA): el «Truck + semi-trailer»,
+# tracto de dos ejes y semirremolque de dos, vehículo de diseño de Etiopía,
+# Geometric Design Manual de la ERA (2013), Table 5-2, DV4.
+id = "et-era-semirremolque"
+name = "Tracto con semirremolque DV4 15,00 m (ERA)"
+class = "Truck + semi-trailer"
+# atan(4.80 / (sqrt(13.70² - 4.80²) - 1.30)) = 22.599°
+max_steer = 0.394433
+silueta = "semirremolque"
+
+[[units]]
+length = 7.350
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)", locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, columna «Height (m)»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los demás de la biblioteca" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.630
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.000
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.500
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)", locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, columna «Height (m)»: 4,1" }
+front_overhang = 0.870
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 8.430
+
+[units.rear_axle]
+position = 9.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, «Truck + semi-trailer»: largo 15,2, ancho 2,6, voladizos 1,2 y 1,8 y batallas «4.8+8.4 =13.2» m; Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7: «1.2», «4.8», «7.2», «1.2», «0.6» y «15.0m», y «2.5m» de ancho; su pie: «15m overall»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Se toman las cotas de la figura, que cierran su largo: 1,20 + 4,80 + 7,20 + 1,20 + 0,60 = 15,00 m. La fila de la tabla no cierra: suma 1,2 + 13,2 + 1,8 = 16,2 m, y su largo impreso es 15,2. Cuenta dos veces la separación del par: sus 8,4 m llegan al último eje (7,2 + 1,2), y su voladizo trasero sale del penúltimo (1,2 + 0,6 = 1,8 m). Con 15,2 m de largo, la cola iría 0,20 m más atrás y al girar saldría menos de 1 cm más, y el barrido interior sería el mismo (prueba crates/steerline_engine/tests/era.rs). De ancho, la tabla da 2,6 m y la figura rotula 2,5 m: se toma el mayor (lado seguro). El par del semirremolque se trata con un eje equivalente en su centro, a 7,20 + 0,60 = 7,80 m del eje trasero del tracto y a 0,60 + 0,60 = 1,20 m de la cola. El manual no acota el pivote, pero la figura dibuja con un arco el giro del frente del semirremolque. Leído a ±0,05 m, con los 15,0 m de largo como escala, su centro queda a 5,41 m del frente del tracto y corta los costados a 4,47 m. La misma figura, más nítida en el manual de Mozambique (Manual de Dimensionamento Geométrico de la ANE, 2019, Figura 4-3, p. 43), da 5,38 y 4,50 m, y se toman estos: el pivote, 0,62 m delante del eje trasero del tracto, redondeado a 0,63 m, hacia el lado que más barre, y el frente del semirremolque, 0,87 m delante del pivote. Del pivote al eje equivalente hay 7,80 + 0,63 = 8,43 m. La traza interior que dibuja la figura pide, con los 2,5 m de ancho que rotula, un pivote de 0,4 a 0,7 m delante del eje, según la salida. Con este y los 2,60 m de la tabla, el modelo barre por dentro más que ella en las salidas de 60° a 180°; con el pivote sobre el eje, barrería menos (prueba crates/steerline_engine/tests/era.rs). La cola del tracto, que la figura no acota, va 1,35 m detrás del centro de su eje trasero, como en los de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, «Truck + semi-trailer»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos; la Figure 5-3 dibuja las ruedas a ras del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, «Truck + semi-trailer»: «Minimum turning radius (m)», 13,7; apartado 8.4, p. 8-14, con la misma cifra; Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7: «R2 = 12.5», hasta la trayectoria «OUTER FRONT WHEEL», y «B=0.5m», de ella a la de «OVERHANG»; apartado 8.9, p. 8-18: radio exterior mínimo de 12,5 m e interior de 6 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en la Figure 5-3 del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,80 m, w = 2,60 m y R = 13,70 m: atan(4,80 / (√(13,70² − 4,80²) − 1,30)) = 22,599°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura y el texto de las curvas de retorno trazan el giro con 12,5 m en esa rueda, y la tabla da 13,7 m: se toma el mayor, que da el ángulo menor (lado seguro). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 14,17 m, y en el giro de 180° el conjunto barre 7,24 m: más que los 13,0 − 6 = 7,0 m que salen de las cifras impresas, y 0,28 m menos que lo que dibuja la figura, que gira más cerrado; en su salida de 150°, 0,40 m menos. Con los 12,5 m de la figura, esa esquina pasaría a 13,01 m, los 12,5 + 0,5 = 13,0 m que ella da, y el conjunto barrería más que lo dibujado en las salidas de 60° a 180° (prueba crates/steerline_engine/tests/era.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, «Truck + semi-trailer»; Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7: dibuja la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

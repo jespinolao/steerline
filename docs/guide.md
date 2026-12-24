@@ -228,6 +228,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **RGDM 2011 (Tanzania)**: based on Table 6-4 of the *Road Geometric Design Manual* of the Ministry of Works (2011 edition); from 30 to 120 km/h. From it the manual works out the minimum radii of roads with a bituminous surface; it gives no values for gravel.
 - **RDA 2019 (Zambia)**: based on Table A1-2 of the *Low Volume Roads Manual* of the Road Development Agency (volume 2, November 2019), the row for paved roads; from 30 to 120 km/h. On a street, the manual gives less at 30 and 40 km/h, 0.19 and 0.18, and on unpaved roads, less at every speed: write that value in the **Side friction** field.
 - **LVRM 2020 (Malawi)**: based on Table A1-2 of the *Low Volume Roads Manual*, volume 2 (2020), the manual for roads and streets with little traffic, the row for paved roads; from 30 to 120 km/h. On unpaved roads the manual gives less, and so it does on urban streets at 30 and 40 km/h, 0.19 and 0.18: write that value in the **Side friction** field.
+- **ERA 2013 (Ethiopia)**: based on the *Geometric Design Manual – 2013* of the Ethiopian Roads Authority, the smaller of its two tables for paved roads, Table 8-1 and Table B-1; from 20 to 120 km/h. On unpaved roads the manual gives less: write that value in the **Side friction** field.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013, the BC MoTI 2019 and the RGDM 2011) to 24.7 km/h (the SCT).
 
@@ -982,6 +983,15 @@ And eleven design vehicles of Lithuania, those of the recommendations for inters
 | `lt-r3601-bus-2-pisos` | Double-decker bus, 12.00 m | Autobusai: dviaukštis |
 | `lt-r3601-bus-urbano` | City bus, 11.48 m | Autobusai: standartinis linijos |
 | `lt-r3601-bus-articulado` | Articulated bus, 17.40 m | Autobusai: standartinis, dvigubas, su šarnyrine jungtimi |
+
+And four design vehicles of Ethiopia, all those of the *Geometric Design Manual – 2013* of its Ethiopian Roads Authority (ERA): a 4×4, a truck, a bus and a tractor-semitrailer. The table gives their dimensions and the radius of the outer front wheel, and each vehicle puts its wheel there. The row of the tractor-semitrailer does not add up to its length: it takes the dimensions of its figure, on which the position of the kingpin is also read. The inner side of the bus passes 0.30 m outside the radius that its figure prints, like that of Kenya's bus. At full lock, the tractor-semitrailer sweeps less than its own figure draws, which turns tighter than the table: 0.28 m less in the 180° turn and up to 0.40 m in the 150° one. The 4×4 is 2.33 m high, like the Toyota Land Cruiser 78 with its roof rack, and not the 1.3 m that the table prints. The 4×4 and the bus are almost AASHTO's P and CITY-BUS. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `et-era-utilitario` | 4×4 utility vehicle DV1, 5.80 m | 4x4 Utility |
+| `et-era-camion` | Truck DV2, 11.00 m | Single unit truck |
+| `et-era-bus` | Bus DV3, 12.10 m | Single unit bus |
+| `et-era-semirremolque` | Tractor-semitrailer DV4, 15.00 m | Truck + semi-trailer |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

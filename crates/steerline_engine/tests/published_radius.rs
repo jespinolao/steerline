@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 398] = [
+const PUBLISHED: [(&str, f64, &str); 402] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1440,6 +1440,20 @@ const PUBLISHED: [(&str, f64, &str); 398] = [
         12.0,
         "«Išorinis posūkio spindulys» < 12,00",
     ),
+    // Ethiopia's manual (ERA, 2013), Table 5-2: the minimum turning radius, which
+    // its Figure 5-3 draws as the path of the outer front wheel.
+    (
+        "et-era-utilitario",
+        7.3,
+        "«Minimum turning radius (m)», 7,3",
+    ),
+    ("et-era-camion", 12.8, "«Minimum turning radius (m)», 12,8"),
+    ("et-era-bus", 12.8, "«Minimum turning radius (m)», 12,8"),
+    (
+        "et-era-semirremolque",
+        13.7,
+        "«Minimum turning radius (m)», 13,7",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1599,7 +1613,7 @@ const WALL: [(&str, f64, &str); 10] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 55] = [
+const CLEARANCE: [(&str, f64, &str); 56] = [
     // The same radius on Honduras's bus and T2-S2, where the wheel governs: the
     // square corner passes 1 cm outside it, and 12 cm on the T2-S2, whose plate
     // draws a shorter tractor than it labels (tests/soptravi.rs).
@@ -1823,6 +1837,9 @@ const CLEARANCE: [(&str, f64, &str); 55] = [
     ("hk-tpdm-bus-fleetline", 10.78, "«10780»"),
     ("hk-tpdm-bus-metro", 12.34, "«12340»"),
     ("ke-rdm-bus", 14.1, "«14.1 m Maximum»"),
+    // And in that of Ethiopia's bus, which prints the same radii: its square
+    // corner passes 48 mm outside.
+    ("et-era-bus", 14.1, "«14.1m MAX.»"),
     // And in that of Mozambique's bus, which prints the same radii: its square
     // corner passes 48 mm outside.
     ("mz-ane-bus", 14.1, "«14,1m MAX»"),

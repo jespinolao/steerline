@@ -1175,6 +1175,94 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Etiopía: el manual de la ERA de 2013, fila de f de la Table 8-1, p. 8-11, la de
+/// los radios mínimos, y la de la Table B-1 de su apéndice B, p. B-2, las dos de
+/// las carreteras pavimentadas. A 25, 30, 40 y 60 km/h la del apéndice da 0,005
+/// menos, y a 70, 85, 100 y 120, de 0,005 a 0,015 más: Steerline toma la menor.
+#[test]
+fn era_2013_is_the_smaller_of_its_two_tables() {
+    // (km/h, f de la Table 8-1, f de la Table B-1, que no tiene columna de 80).
+    let rows: [(f64, f64, Option<f64>); 11] = [
+        (20.0, 0.23, Some(0.23)),
+        (25.0, 0.22, Some(0.215)),
+        (30.0, 0.21, Some(0.205)),
+        (40.0, 0.19, Some(0.185)),
+        (50.0, 0.17, Some(0.17)),
+        (60.0, 0.16, Some(0.155)),
+        (70.0, 0.14, Some(0.145)),
+        (80.0, 0.13, None),
+        (85.0, 0.12, Some(0.13)),
+        (100.0, 0.11, Some(0.125)),
+        (120.0, 0.10, Some(0.105)),
+    ];
+    let smaller = rows.map(|(v, a, b)| (v, b.map_or(a, |b| a.min(b))));
+    assert_eq!(Standard::EtEra2013.table(), &smaller);
+}
+
+/// Etiopía: la Table 8-1 da el radio mínimo por velocidad y peralte, con la fórmula
+/// de Steerline (p. 8-10). Desde 25 km/h, con la f de Steerline sale a lo más 4,8 m
+/// menor, a 80 km/h y con un 6 % de peralte, y hasta 29,9 m mayor, a 120 km/h y con
+/// un 4 %. A 25, 30, 60, 70, 85 y 100 km/h los impresos se acercan más a los de la
+/// menor de las dos f; a 40, casi lo mismo a los de las dos, y a 120, a los de la
+/// mayor. Con la Table B-1 sola, los de 100 km/h saldrían de 25 a 38 m menores. A
+/// 20 km/h, la tabla pone los 15 m que el manual pide como mínimo a todos los
+/// caminos (apartado 8.4, p. 8-14), y la fórmula da menos de 12.
+#[test]
+fn era_2013_against_the_radii_of_its_table_8_1() {
+    // (km/h, radios impresos en m con un 4, 6, 8 y 10 % de peralte).
+    let printed = [
+        (25.0, [19.0, 18.0, 17.0, 16.0]),
+        (30.0, [30.0, 27.0, 25.0, 25.0]),
+        (40.0, [55.0, 50.0, 50.0, 45.0]),
+        (50.0, [95.0, 85.0, 80.0, 75.0]),
+        (60.0, [145.0, 135.0, 120.0, 110.0]),
+        (70.0, [215.0, 195.0, 175.0, 160.0]),
+        (80.0, [300.0, 270.0, 240.0, 220.0]),
+        (85.0, [350.0, 310.0, 280.0, 255.0]),
+        (100.0, [515.0, 455.0, 410.0, 375.0]),
+        (120.0, [780.0, 685.0, 610.0, 555.0]),
+    ];
+    let slopes = [0.04, 0.06, 0.08, 0.10];
+    let (mut shorter, mut longer) = (0.0_f64, 0.0_f64);
+    for (v, radii) in printed {
+        let f = table_friction(Standard::EtEra2013, v).0;
+        for (r, e) in radii.into_iter().zip(slopes) {
+            let gap = min_radius(v, e, f) - r;
+            shorter = shorter.max(-gap);
+            longer = longer.max(gap);
+            if v == 100.0 {
+                let other = r - min_radius(v, e, 0.125);
+                assert!((25.0..38.0).contains(&other), "{e}: {other}");
+            }
+        }
+    }
+    assert!((shorter - 4.8).abs() < 0.05, "{shorter}");
+    assert!((longer - 29.9).abs() < 0.05, "{longer}");
+    // Cuánto se apartan los radios de una f de los impresos a `v`, sumados.
+    let apart = |v: f64, f: f64| -> f64 {
+        let radii = printed.iter().find(|row| row.0 == v).unwrap().1;
+        let gaps = radii.into_iter().zip(slopes);
+        gaps.map(|(r, e)| (min_radius(v, e, f) - r).abs()).sum()
+    };
+    // (km/h, la mayor de las dos f, si la menor da los radios más cercanos).
+    for (v, larger, to_the_smaller) in [
+        (25.0, 0.22, true),
+        (30.0, 0.21, true),
+        (60.0, 0.16, true),
+        (70.0, 0.145, true),
+        (85.0, 0.13, true),
+        (100.0, 0.125, true),
+        (120.0, 0.105, false),
+    ] {
+        let f = table_friction(Standard::EtEra2013, v).0;
+        assert_eq!(apart(v, f) < apart(v, larger), to_the_smaller, "{v} km/h");
+    }
+    let gap = apart(40.0, 0.185) - apart(40.0, 0.19);
+    assert!(gap.abs() < 0.2, "{gap}");
+    let f = table_friction(Standard::EtEra2013, 20.0).0;
+    assert!(slopes.into_iter().all(|e| min_radius(20.0, e, f) < 12.0));
+}
+
 /// Malaui: el Low Volume Roads Manual de 2020, volumen 2, Table A1-2, p. A 6-17,
 /// fila de los caminos pavimentados. Las dos tablas de radios mínimos del manual,
 /// la de las calles urbanas (Table 7-9, p. B 7-9) y la de los caminos rurales
@@ -2188,7 +2276,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::UsCaHdm2023,
             Standard::TzRgdm2011,
             Standard::ZmRda2019,
-            Standard::MwLvrm2020
+            Standard::MwLvrm2020,
+            Standard::EtEra2013
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -2222,6 +2311,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::TzRgdm2011.id(), "rgdm-2011");
     assert_eq!(Standard::ZmRda2019.id(), "rda-2019");
     assert_eq!(Standard::MwLvrm2020.id(), "lvrm-2020");
+    assert_eq!(Standard::EtEra2013.id(), "era-2013");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

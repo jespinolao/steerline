@@ -86,6 +86,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Neuseeland | RTS 18 | 4 | — |
 | Ghana | RDG | 7 | RDG 2023 |
 | Nigeria | FMW | 4 | AASHTO |
+| Äthiopien | ERA | 4 | ERA 2013 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 | Tansania | RGDM | 5 | RGDM 2011 |
 | Malawi | LVRM | 3 | LVRM 2020 |

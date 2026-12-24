@@ -1,0 +1,54 @@
+# Bus DV3 12,10 m (ERA): el «Single unit bus», bus de dos ejes, vehículo de
+# diseño de Etiopía, Geometric Design Manual de la ERA (2013), Table 5-2, DV3.
+id = "et-era-bus"
+name = "Bus DV3 12,10 m (ERA)"
+class = "Single unit bus"
+# atan(7.60 / (sqrt(12.80² - 7.60²) - 1.30)) = 40.181°
+max_steer = 0.701286
+silueta = "bus"
+
+[[units]]
+length = 12.100
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)", locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV3, columna «Height (m)»: 4,1" }
+front_overhang = 2.100
+rear_overhang = 2.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV3, «Single unit bus»: largo 12,1, ancho 2,6, voladizos 2,1 y 2,4 y batalla 7,6 m; Figure 5-2 «Dimensions and Turning Radius Path for Single Unit Bus (DV3)», p. 5-6, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,10 + 7,60 + 2,40 = 12,10 m"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV3, «Single unit bus»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos; la Figure 5-2 dibuja las ruedas a caballo del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento: el manual no da vías ni neumáticos. El borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. La figura las dibuja a caballo del costado, con la cara exterior de 0,05 a 0,20 m por fuera, según cuál de sus dos plantas se mida. No se sigue ese dibujo, porque pide un ángulo mayor (ver la fuente de max_steer), y las ruedas de un bus no asoman de su carrocería"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV3, «Single unit bus»: «Minimum turning radius (m)», 12,8; apartado 8.4, p. 8-14, con la misma cifra; Figure 5-2 «Dimensions and Turning Radius Path for Single Unit Bus (DV3)», p. 5-6: «12.8m TURNING RADIUS», «14.1m MAX.» y «7.4m MIN.»; Figure 5-3, p. 5-7: el radio de giro es el de la trayectoria «OUTER FRONT WHEEL»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en la Figure 5-3 del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 12,80 m: atan(7,60 / (√(12,80² − 7,60²) − 1,30)) = 40,181°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura da además el radio máximo, 14,1 m, el de la esquina delantera de la carrocería, y el mínimo, 7,4 m, el de la rueda trasera interior. Con las ruedas a ras del costado, las tres cifras no salen de un mismo ángulo, y rige el menor, el del radio de giro (lado seguro): la esquina delantera exterior pasa a 14,15 m, y el costado interior, a 7,70 m, 0,30 m por fuera del impreso, como en el bus de Kenia, cuya figura imprime los mismos tres radios. Con la cara exterior de las ruedas 0,13 m por fuera del costado saldrían las tres, a 5 cm, de un ángulo mayor, 40,592° (prueba crates/steerline_engine/tests/era.rs)"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV3, «Single unit bus»; Figure 5-2 «Dimensions and Turning Radius Path for Single Unit Bus (DV3)», p. 5-6: dibuja la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

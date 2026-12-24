@@ -228,6 +228,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **RGDM 2011 (Tanzania)**: basada en la Table 6-4 del *Road Geometric Design Manual* del Ministry of Works (edición de 2011); de 30 a 120 km/h. El manual calcula con ella los radios mínimos de las carreteras con capa bituminosa y no da valores para el ripio.
 - **RDA 2019 (Zambia)**: basada en la Table A1-2 del *Low Volume Roads Manual* de la Road Development Agency (volumen 2, noviembre de 2019), fila de los caminos pavimentados; de 30 a 120 km/h. En una calle, el manual da menos a 30 y a 40 km/h, 0,19 y 0,18, y en los caminos no pavimentados, menos a toda velocidad: escriba ese valor en la casilla **Fricción lateral**.
 - **LVRM 2020 (Malaui)**: basada en la Table A1-2 del *Low Volume Roads Manual*, volumen 2 (2020), el manual de los caminos y las calles de poco tránsito, fila de los caminos pavimentados; de 30 a 120 km/h. En los no pavimentados, el manual da menos, y en las calles urbanas, también a 30 y 40 km/h, 0,19 y 0,18: escriba ese valor en la casilla **Fricción lateral**.
+- **ERA 2013 (Etiopía)**: basada en el *Geometric Design Manual – 2013* de la Ethiopian Roads Authority, la menor de sus dos tablas de las carreteras pavimentadas, la Table 8-1 y la Table B-1; de 20 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011) a 24,7 km/h (la SCT).
 
@@ -982,6 +983,15 @@ Y once vehículos de diseño de Lituania, los de las recomendaciones de intersec
 | `lt-r3601-bus-2-pisos` | Bus de dos pisos, 12,00 m | Autobusai: dviaukštis |
 | `lt-r3601-bus-urbano` | Bus urbano, 11,48 m | Autobusai: standartinis linijos |
 | `lt-r3601-bus-articulado` | Bus articulado, 17,40 m | Autobusai: standartinis, dvigubas, su šarnyrine jungtimi |
+
+Y cuatro vehículos de diseño de Etiopía, todos los del *Geometric Design Manual – 2013* de su Ethiopian Roads Authority (ERA): un 4×4, un camión, un bus y un tracto con semirremolque. La tabla da sus medidas y el radio de la rueda delantera exterior, y ahí la pone cada vehículo. La fila del tracto con semirremolque no suma su largo: se toman las cotas de su figura, en la que se lee también dónde va el pivote. El costado interior del bus pasa 0,30 m por fuera del radio que imprime su figura, como el del bus de Kenia. A giro máximo, el tracto con semirremolque barre menos que lo que dibuja la suya, que gira más cerrado que la tabla: 0,28 m menos en el giro de 180° y hasta 0,40 en el de 150°. El 4×4 mide 2,33 m de alto, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla. El 4×4 y el bus son casi el P y el CITY-BUS de AASHTO. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `et-era-utilitario` | Utilitario 4×4 DV1, 5,80 m | 4x4 Utility |
+| `et-era-camion` | Camión DV2, 11,00 m | Single unit truck |
+| `et-era-bus` | Bus DV3, 12,10 m | Single unit bus |
+| `et-era-semirremolque` | Tracto con semirremolque DV4, 15,00 m | Truck + semi-trailer |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

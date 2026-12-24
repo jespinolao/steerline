@@ -626,6 +626,22 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,095 |
 
+## ERA 2013 (Etiopía)
+
+**Basada en** el *Geometric Design Manual – 2013* de la Ethiopian Roads Authority (ERA), la administración de carreteras de Etiopía, por velocidad de proyecto, de 20 a 120 km/h: la Table 8-1 «Minimum Radii for Horizontal Curves for Paved Roads», p. 8-11, fila «Side Friction Factor (f)», y, donde da menos, la Table B-1 «Friction factors for paved roads» de su apéndice B, p. B-2, fila «Side Friction Factor». Recopilada el 2026-12-24.
+
+- **Su nombre.** «ERA», las siglas de la administración de carreteras, porque el manual no lleva código, y su año.
+- **La tabla.** La de las carreteras pavimentadas, con la misma f para los cuatro peraltes de la Table 8-1, de 4 a 10 %. El manual no recomienda subirla en las ciudades (p. B-2). En las no pavimentadas, la Table 8-2 (p. 8-11) da menos, de 0,19 a 20 km/h a 0,09 a 100 km/h, y la Table B2 del apéndice B (p. B-2), 0,005 menos todavía a 20 y a 50 km/h: para una de esas carreteras, la casilla **Fricción lateral** acepta ese valor.
+- **Las dos f del manual.** La Table 8-1, la de los radios mínimos, lleva su propia fila, y el apéndice B dice que los valores que usa el manual son los de su Table B-1. Esta da 0,215 y no 0,22 a 25 km/h, 0,205 y no 0,21 a 30, 0,185 y no 0,19 a 40, y 0,155 y no 0,16 a 60. A 70, 85, 100 y 120 km/h da de 0,005 a 0,015 más, y no tiene columna de 80. Steerline toma la menor de las dos (lado seguro): hasta 60 km/h, la de la Table B-1, y desde 70, la de la Table 8-1.
+- **Los radios de la Table 8-1.** La fórmula del manual es la de Steerline (p. 8-10). Desde 25 km/h, con esta f salen a lo más 4,8 m menores que los impresos: a 80 km/h y con un 6 % de peralte, 265 m, y no 270. También salen mayores, hasta 30 m: a 120 km/h y con un 4 %, 810 m, y no 780, que corresponden a una f de 0,105, la de la Table B-1. A 25, 30, 60, 70, 85 y 100 km/h, los impresos se acercan más a los de la menor de las dos f; a 40, casi lo mismo a los de las dos, y a 120, a los de la mayor. Con la Table B-1 sola, los de 100 km/h saldrían de 25 a 38 m menores (prueba `era_2013_against_the_radii_of_its_table_8_1`, en `crates/steerline_engine/tests/side_friction.rs`). A 20 km/h la fórmula da de 9,5 a 11,7 m, y la tabla, los 15 m que el manual pide como mínimo a todos los caminos (apartado 8.4, p. 8-14). Las tablas de cada clase de camino pavimentado repiten los radios de la 8-1 (por ejemplo, la Table 2-6, p. 2-7), salvo el de 25 km/h con un 4 % de peralte, de 20 m en ellas y de 19 en la 8-1.
+- **Las curvas del apéndice B.** La Figure B-2 (p. B-2) reúne las de varios investigadores, de 1936 a 1949. Las más bajas dan unos 0,16 a 40 y a 50 km/h, 0,15 a 60 y 0,09 a 120: menos que las dos tablas. El manual las da como ilustración (p. B-1), y rigen sus tablas.
+- **Bajo 20 km/h** Steerline aplica la primera fila, 0,23, por su regla general. En una curva de 15 m sin peralte da 20,8 km/h (véase abajo).
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,10, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 20 | 25 | 30 | 40 | 50 | 60 | 70 | 80 | 85 | 100 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,23 | 0,215 | 0,205 | 0,185 | 0,17 | 0,155 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

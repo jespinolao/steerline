@@ -301,6 +301,8 @@ fn profile(id: &str) -> &'static Profile {
         // El de Malaui, con la forma de la serie 70.
         | "mw-lvrm-automovil"
         | "lt-r3601-automovil"
+        // El 4×4 de Etiopía, con la forma de la serie 70.
+        | "et-era-utilitario"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

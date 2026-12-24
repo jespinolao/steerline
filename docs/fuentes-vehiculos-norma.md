@@ -3022,6 +3022,64 @@ En metros, la lámina y el modelo. Bajo cada giro va el punto más ancho de la b
 - **Una tabla de fricción lateral.** La R 36-01 no la trae (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 - **Lo que no se leyó:** el reglamento técnico de carreteras, KTR 1.01:2008, y el cambio de 2012 de la R 36-01. Del de 2015 se leyó su anexo, una figura de los accesos, que no toca los vehículos.
 
+## Vehículos de diseño de Etiopía (ERA)
+
+Recopilado el 2026-12-24. Fuente: Ethiopian Roads Authority (ERA), la administración de carreteras de Etiopía, *Geometric Design Manual – 2013*, que reemplazó al de 2002 (p. i):
+- Table 5-2 «Design Vehicle Characteristics», p. 5-5: el alto, el ancho, el largo, los voladizos, la batalla y el radio mínimo de giro de sus cuatro vehículos, del DV1 al DV4;
+- Figures 5-2 y 5-3, pp. 5-6 y 5-7: la planta acotada y el giro del bus (DV3) y del tracto con semirremolque (DV4), con seis salidas, de 30° a 180°. El pie de la segunda la da también para un camión con remolque, sin acotarlo;
+- apartado 8.4, p. 8-14, que repite los radios de la tabla, y apartado 8.9, pp. 8-18 y 8-19, sobre las curvas de retorno («Switchback Curves»): los radios mínimos por fuera y por dentro del DV2 al DV4, y la calzada para un solo DV4;
+- Table 11-7, p. 11-19: el ancho de los ramales de giro.
+
+El manual no lleva código, y se nombra por las siglas de su editor. Los dos manuales de la misma administración para las carreteras de bajo volumen repiten las cuatro filas (2011, Part D, Table D.4.1, p. D-48, y 2016, Part B, Table B.6.7, p. B-81). Se agregan los cuatro, con «(ERA)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `et-era-utilitario` | 4x4 Utility | 2,10 | 5,80 | 2,33 | 0,90 | 3,40 | — | 1,50 | 7,3 | 32,149° |
+| `et-era-camion` | Single unit truck | 2,60 | 11,00 | 4,10 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,753° |
+| `et-era-bus` | Single unit bus | 2,60 | 12,10 | 4,10 | 2,10 | 7,60 | — | 2,40 | 12,8 | 40,181° |
+| `et-era-semirremolque` | Truck + semi-trailer | 2,60 | 15,00 | 4,10 | 1,20 | 4,80 + 8,43 | −0,63 | 1,20 | 13,7 | 22,599° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote al centro de sus dos ejes. «Enganches» da dónde va el pivote desde el eje trasero del tracto: por delante (−). El voladizo trasero es el de la última unidad.
+
+El 4×4 (DV1) tiene las medidas, el radio y el alto del de Kenia (RDM 1.3), y el camión (DV2), los de su DV4, salvo el alto: 4,1 m, y no 4,3. El DV1 y el bus (DV3) son casi el P y el CITY-BUS de AASHTO: sus cotas difieren en 9 cm a lo más, y su radio, en 12. Se agregan igual, porque quien proyecta en Etiopía los busca entre los de su país.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería: la Figure 5-3 lo traza hasta la trayectoria «OUTER FRONT WHEEL».
+- **Rige el radio de la tabla,** 12,8 m en el camión y 13,7 m en el tracto con semirremolque, que el apartado 8.4 repite. El apartado 8.9 los gira con 12,5 m por fuera, y la Figure 5-3, también el tracto: pedirían un ángulo mayor. Para el camión, el apartado remite a una figura que esta edición no trae.
+- **El bus lleva las ruedas a ras del costado,** como el de Kenia, cuya figura imprime los mismos tres radios. La Figure 5-2 las dibuja a caballo del costado, sin acotarlas. Con la cara exterior 0,13 m por fuera, los tres radios salen de un mismo ángulo, 40,592°, a 5 cm. No se sigue ese dibujo, porque pide un ángulo mayor y las ruedas de un bus no asoman de su carrocería. A ras del costado, los tres no salen de un mismo ángulo, y rige el menor, el del radio de giro, 40,181°.
+- **La fila del tracto con semirremolque no cierra:** suma 16,2 m, y su largo impreso es 15,2. Cuenta dos veces los 1,2 m que separan los dos ejes del semirremolque: sus 8,4 m llegan al último eje, y su voladizo trasero, 1,8 m, sale del penúltimo. Se toman las cotas de la figura, que suman los 15,0 m que ella imprime. Con los 15,2 m de la tabla, la cola iría 0,20 m más atrás y al girar saldría menos de 1 cm más, y el barrido por dentro sería el mismo.
+- **El ancho:** la tabla da 2,6 m al tracto con semirremolque, y su figura rotula 2,5. Se toma el mayor.
+- **El pivote del semirremolque,** que el manual no acota, va 0,63 m delante del eje trasero del tracto, en el centro del arco con que la figura dibuja el giro del frente del semirremolque. En la de este manual, ese centro se lee 0,59 m delante del eje, a ±0,05 m. La misma figura, más nítida en el manual de Mozambique (*Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas, 2019, Figura 4-3, p. 43), da 0,62 m, y se toman estos, redondeados hacia el lado que más barre. El frente del semirremolque va donde el arco corta los costados, 0,87 m delante del pivote. La traza interior de la figura pide, con los 2,5 m de ancho que rotula, uno de 0,4 a 0,7 m delante del eje, según la salida.
+- **La cola del tracto,** que la figura no acota, va 1,35 m detrás de su eje trasero, como en los de AASHTO.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla, 4,1 m, en el camión, en el bus y en el tracto con semirremolque, con un solo alto por conjunto. El 4×4 toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las figuras.
+- **Dibujos:** el 4×4 toma la forma de la serie 70 de Toyota. El bus es uno urbano eléctrico, como los de Adís Abeba, con sus colores, verde menta y blanco, y las puertas a la derecha, porque en Etiopía se circula por ese lado. Su techo va a 3,50 m, y el carenado de las baterías completa los 4,1 m de la norma. El camión y el tracto llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/era.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y el de cada carrocería, los anchos, las alturas, que son las de la tabla salvo la del 4×4, los ejes de la vista lateral, el pivote y las ruedas, que los cuatro sostienen el círculo de su radio, y que el tracto con semirremolque mide 0,20 m menos que lo que imprime la tabla (`SHORTER_THAN_ITS_TABLE`). Y los compara con otras cifras del manual:
+  - **El tracto con semirremolque, con su figura.** Hace su giro hasta cinco de las seis salidas, con la rueda delantera exterior en el radio desde el inicio. En los 12,5 m de la figura, la esquina pasa a 3 cm o menos de los 13,0 m impresos, y el conjunto barre más que lo dibujado en todas: con el pivote sobre el eje del tracto barrería menos.
+  - **A giro máximo, con los 13,7 m de la tabla, barre menos que la figura,** que gira más cerrado: 0,28 m menos en la salida de 180° y hasta 0,40 en la de 150° (`SEMITRAILER_NARROWER`).
+
+| Salida | Interior, figura | Interior, modelo en 12,5 m | Barrido, figura | Barrido, modelo a giro máximo | Diferencia |
+|---|---|---|---|---|---|
+| 60° | 7,38 | 7,21 | 5,62 | 5,62 | 0 |
+| 90° | 6,63 | 6,44 | 6,37 | 6,31 | −0,06 |
+| 120° | 6,01 | 5,89 | 6,99 | 6,76 | −0,23 |
+| 150° | 5,55 | 5,50 | 7,45 | 7,05 | −0,40 |
+| 180° | 5,48 | 5,23 | 7,52 | 7,24 | −0,28 |
+
+En metros. «Interior» es lo más cerca del centro que pasa la rueda trasera interior. La figura no lo imprime: se leyó en el dibujo, a 5 cm, con los 12,5 m de la rueda y los 15,0 m del vehículo como escalas. «Barrido» va de ahí al círculo de la esquina delantera. En la salida de 30° la esquina no llega a ese círculo, y no se compara.
+
+- **El costado interior del bus pasa 0,30 m por fuera de los 7,4 m impresos** en un giro sostenido, y 0,35 m en el de 180° de su figura, que termina antes de llegar a él (`BUS_INNER_UNREACHED` y `BUS_INNER_UNREACHED_IN_180`). La esquina delantera pasa a 14,15 m, frente a los 14,1 impresos.
+- **Curvas de retorno (apartado 8.9).** Con la rueda en sus 12,5 m, el costado interior del camión pasa a 8,08 m, que redondean a los 8 impresos, y el del tracto con semirremolque, a 5,23 m, por dentro de sus 6. A giro máximo, con el radio de la tabla, pasan 0,43 y 0,92 m por fuera (`SWITCHBACK_INNER_UNREACHED`). El tracto barre entonces 7,24 m, más que los 7,0 que hay entre los 6 y los 13,0 m impresos.
+- **La calzada de una curva de retorno para un solo DV4,** de 6 a 14 m de radio (p. 8-19), sale de superponer la figura del vehículo, que gira más cerrado que la tabla: a giro máximo, la esquina delantera pasa 0,17 m por fuera de su borde (`OVER_THE_SWITCHBACK`). El manual de las carreteras de bajo volumen de 2016 pide más, 13 m en el eje y 8 de ancho (p. B-104), y ahí cabe, con 1,64 m libres por dentro.
+- **Ramales de giro (Table 11-7).** Cada vehículo cabe en la calzada de su condición de tránsito (A, el 4×4; B, el camión y el bus; C, el tracto con semirremolque), en los ocho radios de la tabla, con un carril y sin espacio para pasar a un vehículo detenido (caso 1). El que menos espacio deja es el bus, 0,40 m con 15 m de radio interior.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

@@ -215,6 +215,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             return commercial::cabover_tractor(sketch, 2.6)
         }
         ("lt-r3601-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        ("et-era-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.6),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como
@@ -288,6 +289,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "et-era-camion"
             | "lt-r3601-camion-3-ejes"
             | "lt-r3601-camion-remolque"
             | "mw-lvrm-camion"
@@ -654,6 +656,9 @@ fn tyre_diameter(vehicle: &Vehicle, index: usize) -> f64 {
         // El furgón de Lituania, cuya norma no da el neumático: el de los demás
         // furgones de diseño.
         "lt-r3601-furgon" => tyre(235., 65., 16.),
+        // El 4×4 de Etiopía, cuyo manual no da el neumático: el del Toyota Land
+        // Cruiser 78, cuyo alto toma.
+        "et-era-utilitario" => tyre(225., 95., 16.),
         "ficha-minero-cat-777-05" => 2.730,
         "ficha-minero-cat-798-ac" => 4.029,
         "ficha-grua-tadano-gr-500exl" => tyre(505., 95., 25.),

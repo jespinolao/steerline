@@ -59,6 +59,7 @@ pub enum Category {
     Malawi,
     Laos,
     Lithuania,
+    Ethiopia,
     Car,
     Suv,
     Pickup,
@@ -79,7 +80,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 64] = [
+const CATEGORIES: [Category; 65] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -126,6 +127,7 @@ const CATEGORIES: [Category; 64] = [
     Category::Malawi,
     Category::Laos,
     Category::Lithuania,
+    Category::Ethiopia,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -196,6 +198,7 @@ impl Category {
             Category::Malawi => tr!("category", "mw-lvrm"),
             Category::Laos => tr!("category", "la-rdm"),
             Category::Lithuania => tr!("category", "lt-r3601"),
+            Category::Ethiopia => tr!("category", "et-era"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -370,6 +373,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Laos
     } else if v.id.starts_with("lt-r3601-") {
         Category::Lithuania
+    } else if v.id.starts_with("et-era-") {
+        Category::Ethiopia
     } else {
         Category::Custom
     }
@@ -459,6 +464,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Malawi => " (LVRM)",
         Category::Laos => " (RDM Laos)",
         Category::Lithuania => " (R 36-01)",
+        Category::Ethiopia => " (ERA)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1206,6 +1212,10 @@ mod tests {
             "Utilitario 4×4 DV1 5,80 m (RDM 1.3)"
         );
         assert_eq!(
+            label("et-era-utilitario"),
+            "Utilitario 4×4 DV1 5,80 m (ERA)"
+        );
+        assert_eq!(
             label("mz-ane-utilitario"),
             "Utilitario 4×4 DV1 5,80 m (ANE)"
         );
@@ -1500,6 +1510,7 @@ mod tests {
             "mw-lvrm-mio",
             "la-rdm-mio",
             "lt-r3601-mio",
+            "et-era-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",
