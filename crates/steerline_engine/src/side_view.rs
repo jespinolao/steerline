@@ -1,6 +1,6 @@
 //! Vista lateral de los vehículos, independiente del dibujo CAD.
 use std::sync::{
-    atomic::{AtomicUsize, Ordering},
+    atomic::{AtomicBool, AtomicUsize, Ordering},
     Mutex, OnceLock,
 };
 
@@ -740,19 +740,23 @@ fn side_view_from(kept: &KeptViews, vehicle: &Vehicle) -> SideView {
 
 /// Genera y guarda las vistas de `vehicles`, repartidas entre hasta cuatro
 /// núcleos, para que después se entreguen al instante: el complemento lo hace
-/// en segundo plano al cargarse, y el cuadro de la biblioteca no espera.
-pub fn prepare_side_views(vehicles: &[Vehicle]) {
-    prepare_into(&PROJECTED, vehicles);
+/// en segundo plano al abrirse la biblioteca, y su cuadro no espera. Con
+/// `stop` en `true` deja las que falten: se generarán al pedirlas.
+pub fn prepare_side_views(vehicles: &[Vehicle], stop: &AtomicBool) {
+    prepare_into(&PROJECTED, vehicles, stop);
 }
 
 /// `prepare_side_views` en `kept`.
-fn prepare_into(kept: &KeptViews, vehicles: &[Vehicle]) {
+fn prepare_into(kept: &KeptViews, vehicles: &[Vehicle], stop: &AtomicBool) {
     let next = AtomicUsize::new(0);
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(1, 4));
     std::thread::scope(|scope| {
         for _ in 0..workers {
             scope.spawn(|| {
                 while let Some(vehicle) = vehicles.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    if stop.load(Ordering::Relaxed) {
+                        break;
+                    }
                     if !unimog::keeps_drawing(vehicle) {
                         projected_view(kept, vehicle);
                     }
@@ -2634,7 +2638,12 @@ mod tests {
         let mut vehicles = builtin();
         let coupled = vehicles.iter().filter(|v| v.units.len() > 1).count();
         vehicles.push(with_manual_bogie("aashto-wb-19"));
-        prepare_into(&kept, &vehicles);
+        prepare_into(&kept, &vehicles, &AtomicBool::new(true));
+        assert!(
+            kept.lock().unwrap().is_empty(),
+            "cortada, no prepara ninguna"
+        );
+        prepare_into(&kept, &vehicles, &AtomicBool::new(false));
         let prepared = kept.lock().unwrap().len();
         // Con lugar para todas, y para las de los que se ofrecen también sin
         // remolque: ninguna se olvida.
@@ -2715,7 +2724,7 @@ mod tests {
         vehicle.units[0].length += 0.1;
         vehicle.units[0].rear_overhang += 0.1;
         assert_eq!(vehicle.validate(), Ok(()));
-        prepare_side_views(std::slice::from_ref(&vehicle));
+        prepare_side_views(std::slice::from_ref(&vehicle), &AtomicBool::new(false));
         let key = view_key(&vehicle);
         // Enseguida: para que se olvide antes, las pruebas en paralelo tendrían
         // que guardar entre medio otras `KEPT_VIEWS` vistas.
@@ -2744,7 +2753,7 @@ mod tests {
         use std::time::{Duration, Instant};
         // Todas juntas, como las prepara el complemento al cargarse.
         let t = Instant::now();
-        prepare_side_views(&builtin());
+        prepare_side_views(&builtin(), &AtomicBool::new(false));
         let prepared = t.elapsed();
         let mut slowest = (Duration::ZERO, String::new());
         let mut slowest_projection = (Duration::ZERO, String::new());

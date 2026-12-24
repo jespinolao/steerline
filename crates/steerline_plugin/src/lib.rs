@@ -14,6 +14,7 @@ mod edit;
 mod engine_text;
 mod follow;
 mod geometry;
+mod library_views;
 mod lock_to_lock_choice;
 mod mailbox;
 mod names;
@@ -42,6 +43,7 @@ use drive::{Drive, Live, Mode, Resume, DEFAULT_FRAME_EVERY};
 use edit::{
     Change, ChangeVehicle, Couple, Delete, EditNodes, PlaceStamp, RemoveLast, ToggleModel, Uncouple,
 };
+use library_views::LibraryViews;
 use mailbox::Mailbox;
 use ocs_plugin_api::host::{BuiltinPlugin, HostApi, InteractiveCommand};
 use ocs_plugin_api::manifest::{ApiVersion, PluginManifest};
@@ -139,20 +141,8 @@ pub struct Steerline {
     profile_settings: profile::LastSettings,
     /// Archivo donde se recuerda el vehículo actual entre sesiones.
     memory: Option<PathBuf>,
-    /// La preparación de las vistas laterales de la biblioteca, que corre en
-    /// segundo plano desde que OCS carga el complemento.
-    prepared: Mutex<Option<std::thread::JoinHandle<()>>>,
-}
-
-impl Drop for Steerline {
-    /// Antes de soltar el complemento, la preparación de las vistas termina
-    /// (toma unos segundos desde que se carga).
-    fn drop(&mut self) {
-        let handle = self.prepared.get_mut().ok().and_then(Option::take);
-        if let Some(handle) = handle {
-            let _ = handle.join();
-        }
-    }
+    /// Las vistas laterales de la biblioteca, que se preparan al abrirla.
+    views: LibraryViews,
 }
 
 impl Default for Steerline {
@@ -269,16 +259,19 @@ impl Steerline {
     /// el vehículo actual entre sesiones.
     fn loaded() -> Steerline {
         i18n::language();
-        let plugin = Steerline::remembering(remember::path());
-        // Las vistas laterales de la biblioteca, en segundo plano: el cuadro
-        // las muestra al elegir cada vehículo sin esperar a generarlas.
-        let preparing = std::thread::Builder::new()
-            .name("steerline-vistas".into())
-            .spawn(|| side_view::prepare_side_views(&library_vehicles().0));
-        if let (Ok(handle), Ok(mut slot)) = (preparing, plugin.prepared.lock()) {
-            *slot = Some(handle);
+        Steerline {
+            views: LibraryViews::waiting(),
+            ..Steerline::remembering(remember::path())
         }
-        plugin
+    }
+
+    /// El cuadro de la biblioteca, con el vehículo `current` elegido. La
+    /// primera vez empieza a preparar las vistas laterales de los demás en
+    /// segundo plano, para mostrarlas al elegir cada uno sin esperar.
+    fn library_dialog(&self, vehicles: Vec<Vehicle>, current: String) -> SelectVehicleDialog {
+        self.views
+            .start(|stop| side_view::prepare_side_views(&library_vehicles().0, stop));
+        SelectVehicleDialog::new(vehicles, current)
     }
 
     /// El complemento con el vehículo actual recordado en `memory` (el
@@ -294,7 +287,7 @@ impl Steerline {
             simulation_settings: simulate_command::LastSettings::default(),
             profile_settings: profile::LastSettings::default(),
             memory,
-            prepared: Mutex::new(None),
+            views: LibraryViews::on_demand(),
         }
     }
 
@@ -342,7 +335,7 @@ impl Steerline {
     ) -> Option<SelectVehicleDialog> {
         let id = self.current_id();
         let gone = !vehicles.is_empty() && !vehicles.iter().any(|v| v.id == id);
-        gone.then(|| SelectVehicleDialog::new(vehicles.to_vec(), id).then(then))
+        gone.then(|| self.library_dialog(vehicles.to_vec(), id).then(then))
     }
 
     /// Pone en `vehicles` el vehículo actual como se eligió (con su dirección
@@ -638,7 +631,7 @@ impl Steerline {
                 let current = self
                     .configure_current(&mut vehicles, &rejected)
                     .unwrap_or_else(|_| self.current_id());
-                let library = SelectVehicleDialog::new(vehicles, current).changing();
+                let library = self.library_dialog(vehicles, current).changing();
                 ChangeVehicle::choosing(doc, library, ticket)
             }
         }
@@ -929,7 +922,7 @@ impl Steerline {
                         None => return host.push_error(&error),
                     },
                 };
-                let dialog = SelectVehicleDialog::new(vehicles, current);
+                let dialog = self.library_dialog(vehicles, current);
                 host.start_interactive(Box::new(dialog));
             }
             Some(id) => {
@@ -2187,6 +2180,25 @@ mod tests {
         assert!(!simulate.needs_object_pick());
         assert_eq!(host.fake.selected, selected);
         assert!(host.fake.errors.is_empty(), "{:?}", host.fake.errors);
+    }
+
+    /// Las vistas laterales de la biblioteca no se preparan al cargarse el
+    /// complemento ni con los demás comandos, sino al abrir su cuadro.
+    #[test]
+    fn the_side_views_wait_for_the_library_to_open() {
+        let plugin = Steerline {
+            views: LibraryViews::waiting(),
+            ..Steerline::default()
+        };
+        let mut host = empty_host();
+        for line in ["STLN COMMANDS", "STLN LIBRARY aashto-p"] {
+            assert!(plugin.dispatch(&mut host, line), "{line}");
+            assert!(!plugin.views.started(), "{line}");
+        }
+        host.started.clear();
+        assert!(plugin.dispatch(&mut host, "STLN LIBRARY"));
+        assert!(host.started.pop().is_some(), "el cuadro de la biblioteca");
+        assert!(plugin.views.started());
     }
 
     /// La selección guardada al escribir `STLN` es solo para la línea que
