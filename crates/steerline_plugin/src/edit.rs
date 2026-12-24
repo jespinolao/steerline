@@ -929,6 +929,15 @@ impl EditNodes {
                 }
             }
         }
+        // Desde un comienzo nuevo, el vehículo parte con la dirección que lleva
+        // ahí la línea.
+        if self.node == 0 && after.steering.first() == Some(&Steering::Line) {
+            let trail = geometry::trail_of(&after.trails, 0).iter().copied();
+            let ahead: Vec<Click> = trail.chain([after.clicks[0]]).take(2).collect();
+            if let [a, b] = ahead[..] {
+                after.start.heading = (b.y - a.y).atan2(b.x - a.x);
+            }
+        }
         after
     }
 
@@ -2216,8 +2225,25 @@ mod tests {
             "{long}"
         );
         assert!(later.trails[0].iter().all(|p| p.x > 50.0));
-        // Otro vehículo que la toma por su recorrido sigue la línea ya acortada.
         assert_eq!(store::load(&doc, &later.id).unwrap(), later);
+    }
+
+    /// Al llevar el comienzo a otro tramo de la línea, el vehículo parte con la
+    /// dirección de ese tramo, y no con la que tenía.
+    #[test]
+    fn a_moved_start_of_a_followed_line_takes_its_direction() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let line = [(0.0, 0.0), (60.0, 0.0), (60.0, 80.0)];
+        let t = following(&mut doc, "mercedes-benz-o500u", &line, false);
+        let first = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let (_, step) = edit(&mut doc, &mailbox, &first, (0.0, 1.0), (60.0, 30.0));
+        let later = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let (long, end) = driven(&later);
+        let up = std::f64::consts::FRAC_PI_2;
+        assert!((later.start.heading - up).abs() < 1e-6, "{:?}", later.start);
+        assert!((long - 50.0).abs() < 1e-6, "{long}");
+        assert!((end.heading - up).abs() < 1e-6, "{end:?}");
     }
 
     /// Si no se alcanza a llegar al final que se mueve, va en rojo solo lo que

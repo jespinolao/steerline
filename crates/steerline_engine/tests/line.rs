@@ -1,10 +1,10 @@
 //! Una línea del dibujo que el vehículo recorre de punta a punta
 //! (`line::solve`).
 
-use std::f64::consts::{FRAC_PI_2, PI};
+use std::f64::consts::{FRAC_PI_2, FRAC_PI_8, PI};
 
 use steerline_engine::library::builtin;
-use steerline_engine::line::{solve, trimmed, LOST};
+use steerline_engine::line::{short_of_a_turn, solve, trimmed, LOST};
 use steerline_engine::path::{end_pose, length, Click, Pose, Segment, Solved};
 use steerline_engine::pursuit::Settings;
 use steerline_engine::Vehicle;
@@ -423,6 +423,67 @@ fn two_opposite_corners_too_close_are_an_s() {
     }
 }
 
+/// Una S no se salta el tramo entre los dos giros: en un zigzag con retornos
+/// opuestos, el vehículo lo recorre o la línea se rechaza.
+#[test]
+fn an_s_does_not_skip_a_leg() {
+    let zigzag = |out: f64, first: f64, back: f64, second: f64| {
+        let (x, y) = (out - back, -first - second);
+        Pen::through(&[
+            (0.0, 0.0),
+            (out, 0.0),
+            (out, -first),
+            (x, -first),
+            (x, y),
+            (x + 90.0, y),
+        ])
+    };
+    let mut driven_whole = 0;
+    for (id, line) in [
+        ("aashto-wb-28d", zigzag(86.6, 32.4, 59.4, 12.4)),
+        (BUS, zigzag(60.0, 3.0, 28.0, 3.0)),
+        (BUS, zigzag(60.0, 3.0, 20.0, 3.0)),
+        (BUS, zigzag(60.0, 16.0, 40.0, 16.0)),
+        ("nl-crow-semirremolque", zigzag(80.0, 6.0, 40.0, 6.0)),
+    ] {
+        let v = vehicle(id);
+        let Solved::Segments(segments) = line.driven(&v) else {
+            continue;
+        };
+        driven_whole += 1;
+        let path = driven(&segments);
+        let far = |p: &Click| {
+            path.iter()
+                .map(|&q| distance(*p, q))
+                .fold(f64::MAX, f64::min)
+        };
+        let missed = line.points.iter().map(far).fold(0.0, f64::max);
+        let most = 1.3 * v.min_front_axle_radius();
+        assert!(missed < most, "{id}: {missed:.1} m de {most:.1}");
+    }
+    assert!(driven_whole >= 3, "{driven_whole}");
+}
+
+/// Lo que a una línea le falta antes de su primer giro para tomarlo por dentro:
+/// el radio del vehículo por la tangente de medio giro.
+#[test]
+fn a_corner_right_at_the_start_is_short_of_room() {
+    let v = vehicle(BUS);
+    let radius = 1.02 * v.min_front_axle_radius();
+    let short = |ahead: f64, corner: f64| {
+        let line = Pen::straight(ahead).corner(corner).ahead(60.0);
+        short_of_a_turn(&v, &line.points)
+    };
+    close(short(1.0, 90.0), radius - 1.0, 0.01);
+    close(short(3.0, -90.0), radius - 3.0, 0.01);
+    close(short(1.0, 45.0), radius * FRAC_PI_8.tan() - 1.0, 0.01);
+    close(short(radius + 0.1, 90.0), 0.0, 0.0);
+    close(short(200.0, 90.0), 0.0, 0.0);
+    // Una curva que el vehículo puede tomar no le pide nada.
+    let curve = Pen::straight(1.0).curve(1.1 * radius, 90.0);
+    close(short_of_a_turn(&v, &curve.points), 0.0, 0.0);
+}
+
 /// Un nudo de centímetros, como los que deja una línea calcada, no se recorre.
 #[test]
 fn a_tiny_knot_is_not_driven() {
@@ -590,6 +651,24 @@ fn a_trail_is_trimmed_at_the_point_nearest_to_its_new_end() {
     let (points, start, _) = trail(square);
     let a_bit_on = trimmed(&points, start, Click { x: 0.4, y: 0.0 });
     assert_eq!(a_bit_on, points);
+    // Un final corrido hacia adelante, o un comienzo hacia atrás, la prolongan,
+    // aunque la línea vuelva a pasar por ahí.
+    let ring = Pen::straight(1.0).curve(30.0, 355.0);
+    let (around, end) = ring.trail(0.25);
+    let on = Click {
+        x: 6.0,
+        y: end.y + 0.3,
+    };
+    assert_eq!(trimmed(&around, ring.points[0], on), around);
+    let behind = Click { x: -4.0, y: 0.5 };
+    assert_eq!(trimmed(&around, behind, end), around);
+    // Más lejos y encima de la línea, es un punto de ella, y la acorta; fuera de
+    // ella, la prolonga.
+    let ahead = around[around.len() / 6];
+    let first = trimmed(&around, ring.points[0], ahead);
+    close(first.len() as f64, around.len() as f64 / 6.0, 3.0);
+    let out = Click { x: 40.0, y: -5.0 };
+    assert_eq!(trimmed(&around, ring.points[0], out), around);
     let a_bit_less = trimmed(&points, start, Click { x: 0.0, y: 3.0 });
     close(a_bit_less.len() as f64 * 0.25, 157.0, 0.6);
 }

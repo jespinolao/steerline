@@ -18,6 +18,7 @@ use codec::types::Vector3;
 use codec::{EntityType, Handle};
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand, ObjectPickRef};
 use steerline_engine::free::Steering;
+use steerline_engine::line;
 use steerline_engine::path::{Click, Pose};
 use steerline_engine::pursuit::MIN_STEP;
 use steerline_engine::simulation::SimulationOptions;
@@ -708,20 +709,7 @@ impl Course {
         let points = &self.run.points;
         let ends = between(points[0], points[points.len() - 1]);
         if self.closed || (ends <= meets && length(points) > 2.0 * meets) {
-            let size = v[0].hypot(v[1]);
-            let along = [v[0] / size, v[1] / size];
-            let mut turned = vec![at];
-            turned.extend(&points[i + 1..]);
-            turned.extend(&points[1..=i]);
-            turned.push(at);
-            return Course {
-                run: Run {
-                    points: turned,
-                    leaves: along,
-                    arrives: along,
-                },
-                closed: true,
-            };
+            return self.lap_from(i, at, v);
         }
         let before = length(&points[..=i]) + between(points[i], at);
         if before <= length(points) / 2.0 {
@@ -736,6 +724,81 @@ impl Course {
             },
             closed: false,
         }
+    }
+
+    /// La vuelta de un camino cerrado desde `at`, un punto de su tramo `i`, de
+    /// dirección `v`.
+    fn lap_from(&self, i: usize, at: Point, v: Point) -> Course {
+        let points = &self.run.points;
+        let size = v[0].hypot(v[1]);
+        let along = [v[0] / size, v[1] / size];
+        let mut turned = vec![at];
+        turned.extend(&points[i + 1..]);
+        turned.extend(&points[1..=i]);
+        turned.push(at);
+        Course {
+            run: Run {
+                points: turned,
+                leaves: along,
+                arrives: along,
+            },
+            closed: true,
+        }
+    }
+
+    /// El camino cerrado, desde donde `vehicle` alcanza a tomar su primer giro:
+    /// si el comienzo quedó tan cerca de él que el arco no cabe
+    /// (`line::short_of_a_turn`), desde lo que falta más atrás. Igual si no cabe
+    /// en la vuelta, como en una más chica que su círculo de giro.
+    fn with_room(self, vehicle: &Vehicle, meters_per_unit: f64) -> Course {
+        if !self.closed {
+            return self;
+        }
+        let total = length(&self.run.points);
+        let mut back = 0.0;
+        let mut lap = self.clone();
+        // Más atrás, el giro que sigue puede ser otro: se mira de nuevo.
+        for _ in 0..8 {
+            let near: Vec<Click> = lap
+                .run
+                .points
+                .iter()
+                .map(|p| meters(*p, meters_per_unit))
+                .collect();
+            let short = line::short_of_a_turn(vehicle, &near) / meters_per_unit;
+            if short <= 0.0 {
+                return lap;
+            }
+            back += short;
+            let Some((i, at, v)) = self.behind(back).filter(|_| back < total / 2.0) else {
+                break;
+            };
+            lap = self.lap_from(i, at, v);
+        }
+        self
+    }
+
+    /// El punto del camino a `back` de su final, con su tramo y la dirección de
+    /// este.
+    fn behind(&self, back: f64) -> Option<(usize, Point, Point)> {
+        let mut left = back;
+        for (i, w) in self.run.points.windows(2).enumerate().rev() {
+            let (v, size) = ([w[1][0] - w[0][0], w[1][1] - w[0][1]], between(w[0], w[1]));
+            if size > 0.0 && left <= size {
+                let t = 1.0 - left / size;
+                return Some((i, [w[0][0] + v[0] * t, w[0][1] + v[1] * t], v));
+            }
+            left -= size;
+        }
+        None
+    }
+}
+
+/// El punto `p` (unidades del dibujo), en metros.
+fn meters(p: Point, meters_per_unit: f64) -> Click {
+    Click {
+        x: p[0] * meters_per_unit,
+        y: p[1] * meters_per_unit,
     }
 }
 
@@ -971,16 +1034,11 @@ pub fn trajectory<D: Doc + ?Sized>(
     // Primero a grandes rasgos: una línea desmedida, como la de un plano en
     // milímetros leído en metros, no se alcanza a dividir en puntos.
     measured(f64::INFINITY)?;
-    let course = measured(FINE / meters_per_unit)?.starting_near(near, MEETS / meters_per_unit);
-    let points: Vec<Click> = course
-        .run
-        .points
-        .iter()
-        .map(|p| Click {
-            x: p[0] * meters_per_unit,
-            y: p[1] * meters_per_unit,
-        })
-        .collect();
+    let course = measured(FINE / meters_per_unit)?
+        .starting_near(near, MEETS / meters_per_unit)
+        .with_room(&vehicle, meters_per_unit);
+    let points = course.run.points.iter();
+    let points: Vec<Click> = points.map(|p| meters(*p, meters_per_unit)).collect();
     let points = rounded(&points);
     let mut trail = trail(&points);
     let (start, behind) = departure(&course, points[0], &trail);
@@ -1376,6 +1434,46 @@ mod tests {
         close(last.x, t.start.x, 1e-9);
         close(last.y, t.start.y, 1e-9);
         assert!(deviation(&t, &course) < 0.05);
+    }
+
+    /// Una manzana se recorre igual desde cualquier lugar: si el clic cae tan
+    /// cerca de una esquina que el arco no cabe, el vehículo parte de más atrás.
+    #[test]
+    fn a_closed_line_picked_before_a_corner_starts_with_room() {
+        for (id, side) in [(BUS, 60.0), (BUS, 25.0), ("nl-crow-semirremolque", 80.0)] {
+            let corners = [(0.0, 0.0), (side, 0.0), (side, side), (0.0, side)];
+            let p = polyline(&corners.map(|(x, y)| (x, y, 0.0)), true);
+            let mut doc = metric();
+            let p = EntityType::LwPolyline(p);
+            let course = course(&p, FINE).unwrap();
+            let h = add(&mut doc, p);
+            let from = |x: f64| trajectory(&doc, h, [x, 0.1, 0.0], vehicle(id)).unwrap();
+            let half = from(side / 2.0);
+            close(half.start.x, side / 2.0, 1e-9);
+            let usual = deviation(&half, &course);
+            for before in [0.2, 1.0, 3.0, 6.0, 9.0] {
+                let t = from(side - before);
+                let far = deviation(&t, &course);
+                assert!(
+                    far < usual + 0.02,
+                    "{id}, {side}, {before}: {far:.2} m, {usual:.2}"
+                );
+                let back = side - before - t.start.x;
+                let room = 1.02 * t.vehicle.min_front_axle_radius();
+                close(back, (room - before).max(0.0), 0.02);
+                close(t.start.y, 0.0, 1e-9);
+                let last = t.clicks[0];
+                close(last.x, t.start.x, 1e-9);
+                close(last.y, t.start.y, 1e-9);
+            }
+        }
+        // Una vuelta más chica que el círculo de giro parte del clic, como sea.
+        let small = polyline(&[(-3.0, 0.0, 1.0), (3.0, 0.0, 1.0)], true);
+        let small = course(&EntityType::LwPolyline(small), FINE).unwrap();
+        let bus = vehicle(BUS);
+        let lap = small.starting_near([0.0, 3.1], MEETS);
+        let start = lap.run.points[0];
+        assert_eq!(lap.with_room(&bus, 1.0).run.points[0], start);
     }
 
     /// Una spline cúbica por sus puntos de control: la de un solo tramo es una

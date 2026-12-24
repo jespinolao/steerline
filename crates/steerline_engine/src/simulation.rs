@@ -387,13 +387,15 @@ struct Grid {
 
 impl Grid {
     /// Rechaza un final de clic no finito, negativo, menor que el anterior o
-    /// más allá del largo dibujado (`INVALID_STEPS`).
+    /// más allá del largo dibujado (`INVALID_STEPS`), con holgura de redondeo: en
+    /// una línea de kilómetros, sumar los largos clic por clic y tramo por tramo
+    /// difiere en nanómetros.
     fn new(drawn: &Path, steps: &[DrawnStep], wheel: &Wheel) -> Result<Grid, &'static str> {
         let step = STEP.min(wheel.wheelbase / 100.0).max(1e-3);
         let total: f64 = drawn.segments.iter().map(length).sum();
         let mut previous = 0.0;
         for s_end in steps.iter().filter_map(|s| s.s_end) {
-            if !(s_end.is_finite() && s_end >= previous && s_end <= total + 1e-9) {
+            if !(s_end.is_finite() && s_end >= previous && s_end <= total + 1e-6) {
                 return Err(INVALID_STEPS);
             }
             previous = s_end;

@@ -21,7 +21,7 @@
 //! un gancho al final (`Route::unhooked`), una púa que vuelve sobre sus pasos
 //! (`Route::unfolded`) o un escalón entre dos líneas mal unidas (`eased`).
 
-use std::f64::consts::{FRAC_PI_2, FRAC_PI_3, PI, TAU};
+use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, FRAC_PI_3, PI, TAU};
 
 use crate::path::{self, end_pose, Click, Pose, Segment, Solved, EXACT_RADIUS};
 use crate::pursuit::{
@@ -74,6 +74,9 @@ const INSIDE_LEG: f64 = 1.5;
 const OPEN_LEGS: (f64, f64) = (2.5, 4.0);
 /// Los puntos desde los que se prueba abrirse, cada tantos radios.
 const OPEN_EVERY: f64 = 0.25;
+/// Cuántos radios de línea ahorra a lo más una S que toma dos giros juntos: más es
+/// saltarse el tramo que los separa, como el de vuelta de un zigzag.
+const SHORTCUT: f64 = 3.5;
 /// Cuántos radios después de un giro que quedó como está dibujado vuelve el
 /// vehículo a la línea: antes no puede empezar otro.
 const RECOVERS: f64 = 2.0;
@@ -90,6 +93,10 @@ const HOOK: f64 = 1.0;
 const FOLDS: f64 = 20.0;
 /// Cuánto (rad) se puede desviar del vehículo el recto que lo une a la línea.
 const JOINS: f64 = 0.35;
+/// Hasta cuántos metros se corre un extremo que prolonga la línea, aunque ella
+/// vuelva a pasar por ahí, y a cuántos de ella un punto está encima (`trimmed`).
+const EXTENDS: f64 = 10.0;
+const ON_LINE: f64 = 1.0;
 /// Los trozos de línea más cortos que esto (m) son restos de redondeo.
 const CRUMB: f64 = 1e-4;
 
@@ -300,11 +307,27 @@ fn follow(
 /// El rastro `trail` de una línea que ahora va de `start` a `end`, porque se
 /// movió uno de sus extremos: sin los puntos que quedaron más allá de él. Llega
 /// hasta el más cercano; donde la línea vuelve a pasar casi igual de cerca,
-/// hasta el del lado de ese extremo.
+/// hasta el del lado de ese extremo. Si el extremo se corrió hacia afuera, a
+/// menos de 45° de como termina ahí la línea, la prolonga y no se quita ninguno,
+/// salvo que esté a más de `EXTENDS` m y encima de la línea, que vuelve a pasar
+/// por ahí: es un punto de ella.
 pub fn trimmed(trail: &[Click], start: Click, end: Click) -> Vec<Click> {
+    // Cuántos puntos quedan más allá de `at`, desde ese extremo hacia adentro.
     let beyond = |points: &mut dyn Iterator<Item = &Click>, at: Click| {
-        let apart: Vec<f64> = points.map(|&p| distance(p, at)).collect();
+        let points: Vec<Click> = points.copied().collect();
+        let apart: Vec<f64> = points.iter().map(|&p| distance(p, at)).collect();
         let least = apart.iter().copied().fold(f64::MAX, f64::min);
+        if let [last, before, ..] = points[..] {
+            let (u, v) = (
+                (last.x - before.x, last.y - before.y),
+                (at.x - last.x, at.y - last.y),
+            );
+            let outwards =
+                u.0 * v.0 + u.1 * v.1 >= FRAC_1_SQRT_2 * distance(before, last) * apart[0];
+            if outwards && (apart[0] <= EXTENDS || least > ON_LINE) {
+                return 0;
+            }
+        }
         let mut k = apart.iter().position(|&d| d <= least + 1.0).unwrap_or(0);
         while apart.get(k + 1).is_some_and(|&d| d < apart[k]) {
             k += 1;
@@ -320,6 +343,29 @@ pub fn trimmed(trail: &[Click], start: Click, end: Click) -> Vec<Click> {
     let after = beyond(&mut trail.iter().rev(), end);
     let kept = before..trail.len().saturating_sub(after);
     trail.get(kept).unwrap_or(&[]).to_vec()
+}
+
+/// Cuánta línea (m) le falta a la de `points` antes de su primer giro más
+/// cerrado que `vehicle` para que alcance a tomarlo por dentro, partiendo de su
+/// comienzo. En una cerrada, que parte donde sea, se retrocede eso.
+pub fn short_of_a_turn(vehicle: &Vehicle, points: &[Click]) -> f64 {
+    let radius = Settings::track(vehicle, None).limit(vehicle);
+    if !(radius.is_finite() && radius > 0.0) {
+        return 0.0;
+    }
+    let mut along = 0.0;
+    let near = points.windows(2).take_while(|w| {
+        along += distance(w[0], w[1]);
+        along <= AROUND * radius
+    });
+    let near = points.iter().take(near.count() + 2).copied().collect();
+    let route = Route::new(dense(near));
+    let turns = route.tight(radius * TIGHT);
+    let first = turns
+        .into_iter()
+        .find(|&t| route.asks(t, radius) >= COUNTS_FROM);
+    let needs = |turn| route.legs(turn, RADII[0] * radius).0 - route.along[turn.0];
+    first.map_or(0.0, |turn| needs(turn).max(0.0))
 }
 
 /// La línea que recorre un vehículo que está en `at`: la de los puntos `trail`
@@ -645,6 +691,13 @@ impl Route {
         (leg(to), leg(from))
     }
 
+    /// Cuánto (m) se aparta un giro que queda como está dibujado: lo que pide su
+    /// esquina a un vehículo de radio mínimo `radius`.
+    fn asks(&self, (first, last): (usize, usize), radius: f64) -> f64 {
+        let half = self.turn(first, last).abs().min(2.0 * FRAC_PI_3) / 2.0;
+        radius * (1.0 / half.cos() - 1.0)
+    }
+
     /// Cuánto gira la línea del vértice `first` al `last`, los dos incluidos.
     fn turn(&self, first: usize, last: usize) -> f64 {
         self.turned[last] - self.turned[first - 1]
@@ -675,12 +728,7 @@ impl Route {
 /// S, si así se aparta menos. Queda igual donde no cabe ninguno: ahí el vehículo
 /// hace lo que puede (`follow`).
 fn eased(route: &Route, radius: f64) -> Route {
-    // Cuánto se aparta un giro que queda como está dibujado: lo que pide su
-    // esquina.
-    let asks = |(first, last): (usize, usize)| {
-        let half = route.turn(first, last).abs().min(2.0 * FRAC_PI_3) / 2.0;
-        radius * (1.0 / half.cos() - 1.0)
-    };
+    let asks = |turn: (usize, usize)| route.asks(turn, radius);
     let turns: Vec<(usize, usize)> = route
         .tight(radius * TIGHT)
         .into_iter()
@@ -708,7 +756,10 @@ fn eased(route: &Route, radius: f64) -> Route {
             return None;
         }
         let room = room.until(first_of(k + 2));
-        fits(&|radius| Turn::open(route, (a.0, b.1), side, room, radius))
+        fits(&|radius| {
+            Turn::open(route, (a.0, b.1), side, room, radius)
+                .filter(|(_, turn)| turn.arrives - turn.leaves - turn.length() <= SHORTCUT * radius)
+        })
     };
     // Dónde puede ir el giro que sigue al `k`, cambiado por `turn` o igual.
     let after = |k: usize, room: Room, turn: Option<&Turn>| match turn {
@@ -838,6 +889,12 @@ struct Turn {
 }
 
 impl Turn {
+    /// Su largo (m).
+    fn length(&self) -> f64 {
+        let long = |b: &Bend| b.radius * b.sweep.abs();
+        self.bends.iter().map(long).sum()
+    }
+
     /// Sus puntos, repartidos por igual en la parte de la línea que reemplaza.
     fn points(&self) -> Vec<(Click, f64)> {
         let points: Vec<Click> = self.bends.iter().flat_map(|b| b.points(MIN_STEP)).collect();

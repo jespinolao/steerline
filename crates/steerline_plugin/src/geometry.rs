@@ -44,6 +44,14 @@ const TRANSITION_VERTEX_STEP: f64 = 0.25;
 pub const PREVIEW_REACH: f64 = 1000.0;
 /// Puntos del eje del recorrido más allá de lo que se simula.
 const PREVIEW_AXIS_POINTS: f64 = 200.0;
+/// Hasta cuántos metros simula la vista previa a `STEP`: un recorrido más largo,
+/// como el de una línea seguida, va a pasos más largos en proporción, hasta
+/// ocho veces, y sin los puntos que no apartan sus líneas ni `THINNED` m, para
+/// que mover el cursor cueste lo mismo.
+const FINE_PREVIEW: f64 = 2000.0;
+const THINNED: f64 = 0.005;
+/// Cuántos puntos seguidos se quitan a lo más.
+const THINNED_RUN: usize = 64;
 
 /// Recorrido máximo, en metros, del tramo de un solo clic. Un clic más lejos
 /// es un clic perdido, no un tramo que simular: dibujarlo costaría minutos.
@@ -1068,20 +1076,31 @@ impl<'a> Parts<'a> {
         initial: Option<&[UnitPose]>,
         cut: Option<f64>,
     ) -> Parts<'a> {
+        Parts::every(STEP, vehicle, path, initial, cut)
+    }
+
+    /// `of`, con una postura cada `step` m.
+    fn every(
+        step: f64,
+        vehicle: &'a Vehicle,
+        path: &Path,
+        initial: Option<&[UnitPose]>,
+        cut: Option<f64>,
+    ) -> Parts<'a> {
         let travel: f64 = path.segments.iter().map(length).sum();
         let split = cut
             .filter(|&c| c <= travel + S_EPS)
             .and_then(|c| Some((c, vehicle.without_trailers()?)));
         if let Some((c, tractor)) = split {
             let (first, rest) = split_at(path, c);
-            let mut before = simulate_start(vehicle, &first, STEP, initial);
+            let mut before = simulate_start(vehicle, &first, step, initial);
             if first.segments.is_empty() {
                 // Sin recorrido, `simulate` da dos posturas iguales.
                 before.truncate(1);
             }
             let at_cut = before.last().map(|last| (last.s, last.units[..1].to_vec()));
             if let Some((from, lead)) = at_cut {
-                let mut after = simulate_from(&tractor, &rest, STEP, &lead);
+                let mut after = simulate_from(&tractor, &rest, step, &lead);
                 // El tractor tiene la unidad delantera del conjunto, así que
                 // sigue donde este siguió. Si no diera posturas, el conjunto
                 // entero hasta el final (abajo), el lado seguro.
@@ -1100,7 +1119,7 @@ impl<'a> Parts<'a> {
         }
         Parts {
             vehicle,
-            before: simulate_start(vehicle, path, STEP, initial),
+            before: simulate_start(vehicle, path, step, initial),
             after: None,
         }
     }
@@ -1511,6 +1530,30 @@ pub fn path_wires_with_clicks(
     path_wires_from(vehicle, frame_every, scale, path, click_ends, None, None)
 }
 
+/// `points` sin los que quedan a no más de `THINNED` m del recto entre los que
+/// los rodean.
+fn thinned(points: &[(f64, f64)]) -> Vec<(f64, f64)> {
+    let off = |p: (f64, f64), a: (f64, f64), b: (f64, f64)| {
+        let (d, q) = ((b.0 - a.0, b.1 - a.1), (p.0 - a.0, p.1 - a.1));
+        let size = (d.0 * d.0 + d.1 * d.1).max(f64::MIN_POSITIVE);
+        let t = ((q.0 * d.0 + q.1 * d.1) / size).clamp(0.0, 1.0);
+        (q.0 - d.0 * t).hypot(q.1 - d.1 * t)
+    };
+    let mut out: Vec<(f64, f64)> = points.first().copied().into_iter().collect();
+    let mut from = 0;
+    for k in 1..points.len() {
+        let bends = || (from + 1..k).any(|j| off(points[j], points[from], points[k]) > THINNED);
+        if k - from > THINNED_RUN || bends() {
+            from = k - 1;
+            out.push(points[from]);
+        }
+    }
+    if points.len() > 1 {
+        out.extend(points.last());
+    }
+    out
+}
+
 /// `path_wires_with_clicks`, con el vehículo partiendo en las posturas
 /// `initial` en vez de alineado, y desenganchado a `cut` m del inicio de
 /// `path`, como al dibujarlo (`Parts`): hasta ahí el vehículo entero, sus
@@ -1524,7 +1567,9 @@ pub fn path_wires_from(
     initial: Option<&[UnitPose]>,
     cut: Option<f64>,
 ) -> Vec<PreviewWire> {
-    let parts = Parts::of(vehicle, path, initial, cut);
+    let travel: f64 = path.segments.iter().map(length).sum();
+    let step = STEP * (travel / FINE_PREVIEW).clamp(1.0, 8.0);
+    let parts = Parts::every(step, vehicle, path, initial, cut);
     // El vehículo que termina el recorrido (el tractor, si va desenganchado)
     // y su última postura.
     let Some((ends_with, last)) = parts.last() else {
@@ -1533,12 +1578,17 @@ pub fn path_wires_from(
     let end_plan = PlanView::new(ends_with);
     let frames = parts.frames();
     let sw = parts.sweep(sweep::preview, frame_every);
-    let line = |points: &[(f64, f64)], color| PreviewWire::Polyline {
-        points: points
-            .iter()
-            .map(|&(x, y)| [x * scale, y * scale, 0.0])
-            .collect(),
-        color,
+    let line = |points: &[(f64, f64)], color| {
+        let points = if travel > FINE_PREVIEW {
+            Cow::Owned(thinned(points))
+        } else {
+            Cow::Borrowed(points)
+        };
+        let drawing = |&(x, y): &(f64, f64)| [x * scale, y * scale, 0.0];
+        PreviewWire::Polyline {
+            points: points.iter().map(drawing).collect(),
+            color,
+        }
     };
     let mut wires = vec![line(&sw.body_left, None), line(&sw.body_right, None)];
     for (left, right) in &sw.later_sides {
@@ -1818,6 +1868,62 @@ mod tests {
     use steerline_engine::kinematics::lead_steer_after;
     use steerline_engine::path::rear_guide_with_ratio;
     use steerline_engine::sweep::unit_outline;
+
+    /// La vista previa de una línea de kilómetros va a pasos más largos: no
+    /// pesa más que la de una de dos, termina en el mismo lugar y no se aparta.
+    #[test]
+    fn a_long_preview_is_as_light_as_a_short_one() {
+        let library = steerline_engine::library::builtin();
+        let v = library
+            .into_iter()
+            .find(|v| v.id == "mercedes-benz-o500u")
+            .unwrap();
+        let bends = |km: usize| {
+            let bend = |k: usize| Segment::Arc {
+                radius: 40.0,
+                sweep: if k.is_multiple_of(2) { 1.25 } else { -1.25 },
+            };
+            Path {
+                start: Pose {
+                    x: 0.0,
+                    y: 0.0,
+                    heading: 0.0,
+                },
+                segments: (0..20 * km).map(bend).collect(),
+            }
+        };
+        let points = |wires: &[PreviewWire]| -> usize {
+            let count = |w: &PreviewWire| match w {
+                PreviewWire::Polyline { points, .. } => points.len(),
+                _ => 0,
+            };
+            wires.iter().map(count).sum()
+        };
+        let (short, long) = (bends(2), bends(8));
+        let [near, far] = [&short, &long].map(|path| path_wires(&v, 5.0, 1.0, path));
+        let (near, all) = (points(&near), points(&far));
+        assert!(all < near + near / 10, "{near} {all}");
+        let fine = simulate(&v, &long, STEP);
+        let coarse = Parts::every(STEP * 4.0, &v, &long, None, None);
+        let (a, b) = (fine.last().unwrap(), coarse.last().unwrap().1);
+        let apart = |p: &UnitPose, q: &UnitPose| (p.axle.0 - q.axle.0).hypot(p.axle.1 - q.axle.1);
+        assert!(apart(&a.units[0], &b.units[0]) < 0.01);
+        // Un cuarto de vuelta sin los puntos que no la apartan.
+        let on = |k: usize| (k as f64 * 0.05 / 40.0).sin_cos();
+        let arc: Vec<(f64, f64)> = (0..1257)
+            .map(on)
+            .map(|(s, c)| (40.0 * s, 40.0 * c))
+            .collect();
+        let few = thinned(&arc);
+        assert!(few.len() < 60, "{}", few.len());
+        assert_eq!((few[0], few[few.len() - 1]), (arc[0], arc[1256]));
+        for w in few.windows(2) {
+            let mid = ((w[0].0 + w[1].0) / 2.0, (w[0].1 + w[1].1) / 2.0);
+            assert!((mid.0.hypot(mid.1) - 40.0).abs() < 0.006);
+        }
+        assert_eq!(thinned(&arc[..1]), arc[..1]);
+        assert!(thinned(&[]).is_empty());
+    }
 
     #[test]
     fn a_transition_is_cut_and_drawn_as_straight_vertices() {

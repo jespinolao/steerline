@@ -492,7 +492,10 @@ fn click_ends_must_be_finite_increasing_and_within_the_path() {
     assert_eq!(with(12, f64::INFINITY), Err(INVALID_STEPS));
     // Huge: refused before any grid is built.
     assert_eq!(with(12, 1e15), Err(INVALID_STEPS));
-    assert_eq!(with(12, total + 1e-6), Err(INVALID_STEPS));
+    assert_eq!(with(12, total + 1e-5), Err(INVALID_STEPS));
+    // The sum of the clicks and that of the segments differ by nanometres on a
+    // path of kilometres.
+    assert!(with(12, total + 5e-9).is_ok());
     // Decreasing.
     assert_eq!(with(6, middle - 0.5), Err(INVALID_STEPS));
     // The real total, up to rounding, is accepted.

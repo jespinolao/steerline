@@ -75,10 +75,15 @@ const BIN: f64 = 0.05;
 const REF_SPACING: f64 = 0.02;
 /// Holgura en `s` al elegir los `Frame` que se dibujan, en metros.
 const S_EPS: f64 = 1e-6;
-/// Giros de rumbo menores que esto (rad) entre dos `Frame` cuentan como nulos.
-const NO_TURN: f64 = 1e-12;
-/// Distancia del polo de un paso sin giro, en metros (en el infinito).
-const FAR: f64 = 1e9;
+/// Giros de rumbo menores que esto (rad) entre dos `Frame` cuentan como nulos: en
+/// un paso de 5 cm, los de una curva de 5.000 km de radio. En las coordenadas de
+/// un plano georreferenciado, el redondeo ya da unos 2e-10 rad por paso: contado
+/// como giro, cambiaba de lado a cada paso, y un recto tardaba segundos.
+const NO_TURN: f64 = 1e-8;
+/// Distancia del polo de un paso sin giro, en metros: casi en el infinito, y no
+/// tan lejos que el redondeo de la dirección del paso, en esas coordenadas,
+/// corra el pie (`foot_along`) metros por el costado.
+const FAR: f64 = 1e6;
 /// Holgura (rad) sobre el tope de la articulación de una dirección delantera
 /// con articulación, que el giro mínimo alcanza con su redondeo.
 const ARTICULATION_SLACK: f64 = 1e-9;
@@ -1734,6 +1739,8 @@ fn over_articulation(vehicle: &Vehicle, frames: &[Frame]) -> Vec<(f64, f64)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::kinematics::simulate;
+    use crate::path::{Path, Pose, Segment};
 
     /// Una unidad con su eje en `at(x)`, cada 5 cm de x, 5 m.
     fn moving(at: fn(f64) -> (f64, f64, f64)) -> Vec<Frame> {
@@ -1784,6 +1791,37 @@ mod tests {
             }
         });
         assert_eq!(runs(&corner), [(0, 40), (40, 100)]);
+    }
+
+    /// En las coordenadas de un plano georreferenciado, el redondeo gira cada
+    /// unidad unos 2e-10 rad por paso. En un recto, eso no cuenta como un giro
+    /// que cambia de sentido, ni corre el pie de los costados lejos del eje.
+    #[test]
+    fn rounding_far_from_the_origin_is_not_a_turn() {
+        let library = crate::library::builtin();
+        let v = library.iter().find(|v| v.id == "aashto-wb-33d").unwrap();
+        for heading in [0.0, 0.61, 2.2, -1.1] {
+            let path = Path {
+                start: Pose {
+                    x: 345_678.123,
+                    y: 6_298_765.432,
+                    heading,
+                },
+                segments: vec![Segment::Straight { length: 100.0 }],
+            };
+            let frames = simulate(v, &path, 0.05);
+            let whole = whole_outline_frames(&frames);
+            let marked = whole.iter().filter(|&&whole| whole).count();
+            assert_eq!(marked, 2 * v.units.len(), "{heading}: solo los extremos");
+            for pair in frames.windows(2) {
+                for (a, b) in pair[0].units.iter().zip(&pair[1].units) {
+                    let (sin, cos) = a.heading.sin_cos();
+                    let (x, y) = pole(a, b);
+                    let foot = (x - a.axle.0) * cos + (y - a.axle.1) * sin;
+                    assert!(foot.abs() < 0.2, "{heading}: a {foot} m del eje");
+                }
+            }
+        }
     }
 
     /// Una curva muy abierta se une por tramos en que ningún punto se aparta más
