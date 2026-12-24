@@ -39,7 +39,7 @@ document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜�
 locator = "figura 1.5.1 «小客車最小轉向軌跡», p. 1-6: planta del vehículo a escala 1:300, con sus ruedas dibujadas y acotadas a lo ancho: 0,15 + 1,80 + 0,15 = 2,10 m; la norma no da los neumáticos"
 variant = "Standard"
 fields = ["track", "tyre_width"]
-derived = "La lámina acota las ruedas a 0,15 m de cada costado: sus caras exteriores quedan a 1,80 m una de otra. No da el ancho de los neumáticos: supuesto del complemento, el de 0,30 m de los demás vehículos de diseño de la biblioteca, con su borde exterior en esa cara: vía = 1,80 − 0,30 = 1,500 m en los dos ejes"
+derived = "La lámina acota las ruedas a 0,15 m de cada costado: sus caras exteriores quedan a 1,80 m una de otra. No da el ancho de los neumáticos: supuesto del complemento, el de 0,30 m de la mayoría de los vehículos de diseño de la biblioteca, con su borde exterior en esa cara: vía = 1,80 − 0,30 = 1,500 m en los dos ejes"
 
 [[sources]]
 document = "MOTC (交通部, Taiwán) · 公路路線設計規範 (orden 交綜（一）字第11586004125號, vigente desde el 28-07-2026)"

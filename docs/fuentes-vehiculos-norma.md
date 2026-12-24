@@ -76,13 +76,22 @@ Cada valor va marcado como derivado o supuesto, con su regla, en el archivo de c
 - **Esquinas:** vivas (chaflán 0), como las dibujan las láminas.
 - **Ángulo máximo de articulación:** la lámina no lo da, así que no se fija y no se marca ningún tramo por pasarlo.
 
-La lámina G dibuja un giro en U: una recta de entrada, media vuelta y una recta de salida. El tracto con semirremolque no llega a un giro estable en ella, así que no se comprueba en régimen como los vehículos rígidos, sino con ese giro, como los tractos de AASHTO (prueba `the_semitrailer_u_turn_is_at_least_as_wide_as_the_sheet`, en `crates/steerline_engine/tests/redevu.rs`):
+La lámina G dibuja un giro en U: una recta de entrada, media vuelta y una recta de salida. El tracto con semirremolque no llega a un giro estable en ella, así que no se comprueba en régimen como los vehículos rígidos, sino con ese giro, como los tractos de AASHTO, con el centro del eje delantero en su círculo (prueba `the_semitrailer_u_turn_is_at_least_as_wide_as_the_sheet`, en `crates/steerline_engine/tests/redevu.rs`):
 
 | Id | Parachoque exterior (lámina) | Línea interior (lámina) | Radio del eje delantero (lámina) | Articulación |
 |---|---|---|---|---|
 | `redevu-tracto-semirremolque` | 14,008 (14,0) | 5,869 (5,87) | 12,442 (24,9 / 2 = 12,45) | 48,3° (la lámina no la da) |
 
 La prueba exige que el parachoque no quede por dentro del de la lámina por más de 3 cm, y que la línea interior no quede por fuera, ni más de 3 mm por dentro.
+
+## Los dos giros de 180° de las pruebas
+
+Las pruebas de muchas normas repiten, como la de la lámina G, el giro de 180° que la norma dibuja o acota. Lo hacen de una de estas dos maneras, y cada sección dice cuál usa:
+
+- **Con el centro del eje delantero en su círculo** (`minimum_turn`, en `crates/steerline_engine/tests/common/mod.rs`). Ese centro va por una recta, da media vuelta por el círculo de su giro a tope y sale por otra recta. La rueda delantera exterior comienza el giro por fuera de su radio y se cierra hasta él.
+- **Con la rueda delantera exterior en su radio desde el inicio** (`table_turn`, en el mismo archivo). La que va por la recta, la media vuelta y la otra recta es la cara exterior de esa rueda, y la dirección toma en cada punto el ángulo que hace falta.
+
+En un giro sostenido las dos dan lo mismo; en uno de 180°, no. Un mismo bus, el DV3 de Etiopía y el DV-3 de Uganda, pasa por dentro a 7,79 m del centro con la primera y a 7,75 m con la segunda, 4 cm menos. Los giros de otros ángulos se hacen de las mismas dos maneras. Las secciones que usan otra maniobra la describen.
 
 ## Tractos con semirremolque de AASHTO
 
@@ -297,7 +306,7 @@ Medidas en metros. En los conjuntos, «Entre ejes» sigue con la distancia de ca
 
 ### Cómo se comprueban
 
-La prueba `the_minimum_turn_of_the_vehicles_from_paraguay_is_at_least_as_wide_as_the_published_path`, en `crates/steerline_engine/tests/aashto.rs`, reproduce el giro mínimo de 180° de cada figura:
+La prueba `the_minimum_turn_of_the_vehicles_from_paraguay_is_at_least_as_wide_as_the_published_path`, en `crates/steerline_engine/tests/aashto.rs`, reproduce el giro mínimo de 180° de cada figura, con el centro del eje delantero en su círculo, como en los tractos:
 
 | Id | Línea central (publicada) | Interior (publicado) | Exterior (publicado) |
 |---|---|---|---|
@@ -516,7 +525,7 @@ Medidas en metros. La figura 1-3 dibuja el tracto con un eje delantero de ruedas
 
 - **Radio mínimo, en el centro de la rueda delantera exterior,** donde lo mide el comentario (p. 51): con δ = atan(L / (√(R² − L²) − t / 2)) salen 29,833° en el turismo, 35,736° en el vehículo pequeño, 35,427° en el camión y 22,202° en el tracto. Es también donde mide la ley coreana el tope de 12 m de todo vehículo (자동차 및 자동차부품의 성능과 기준에 관한 규칙, art. 9 ①).
 - **Vías: las de la figura 1-3, en su lectura probable.** La figura acota, a lo ancho, 0,2 + 1,3 + 0,2 m en el turismo, 0,2 + 1,6 + 0,2 m en el vehículo pequeño y 0,3 + 1,9 + 0,3 m en el camión y el semirremolque, con 0,3 m de cada costado al centro de las ruedas delanteras del camión y del tracto. Sus líneas de cota pasan por los centros de las ruedas (en las gemelas, entre las dos de cada par), así que se leen como vías entre centros de rueda; la figura no dice qué miden.
-- **Neumáticos: ancho − vía, supuesto.** La figura no da su ancho. El borde exterior de cada rueda se pone en el costado de la carrocería, como en los demás vehículos de diseño: 0,40 m en el turismo y el vehículo pequeño y 0,60 m en el camión y el semirremolque, donde cada par de gemelas cuenta como una sola huella.
+- **Neumáticos: ancho − vía, supuesto.** La figura no da su ancho. El borde exterior de cada rueda se pone en el costado de la carrocería, como en la mayoría de los vehículos de diseño: 0,40 m en el turismo y el vehículo pequeño y 0,60 m en el camión y el semirremolque, donde cada par de gemelas cuenta como una sola huella.
 - **Tándems:** el del camión y el del semirremolque se tratan con un eje equivalente en su centro, al que la figura lleva el 축간거리 y desde donde mide el 뒷내민길이. La vista lateral dibuja sus dos ejes a 1,05 m, medidos a escala en la figura 1-3, en el camión, que la figura dibuja a escala (13,0 m en 331,4 px; sus ejes traseros, a 26,8 px). La figura dibuja el tándem del semirremolque igual, pero el semirremolque no está a escala: sus 9,0 y 2,2 m miden 8,0 y 3,2 m.
 - **Semirremolque:**
   - **Pivote sobre el eje trasero del tracto,** el «as = 0» del comentario (pp. 262–263).
@@ -572,7 +581,7 @@ Medidas en metros, como las da la tabla 2.1.3; la CJJ 37 da las mismas, con las 
 ### Lo que la biblioteca deriva o supone
 
 - **Ángulo de dirección: asen(L / Rc).** Rc se mide en el centro del eje director, como el radio de la Guía de nudos viarios española: a giro máximo, ese centro gira con radio Rc = L / sen δ, con L la distancia del eje delantero al trasero, o al medio en el bus articulado. Salen 31,41694° en el turismo, 31,61396° en el camión y 38,29117° en el bus articulado, redondeados hacia abajo: los «车最大转向角» de las figuras, sin redondear. Con el rótulo de 31,4°, el centro del eje del turismo quedaría 3,5 mm por fuera de Rc. El ángulo del giro de 180° («180°转弯用到的最大转向角»: 31,4°, 31,5° y 37,8°) no es el tope.
-- **Vía delantera, ajustada a Rw,** como la del SU-12 de AASHTO. Ninguna de las dos normas da vías ni neumáticos. Con la regla de los demás vehículos de diseño (neumático de 0,30 m y el borde exterior de cada rueda en el costado), el borde de la rueda delantera exterior pasaría 0,11 m por dentro de Rw en el camión (13,48 frente a 13,59 m) y 0,13 m en el bus articulado (10,39 frente a 10,52 m): una huella menor que la de la norma. Por eso la vía delantera se ajusta para que ese borde pase por Rw, redondeada hacia arriba al milímetro: 1,497 m en el turismo, 2,450 m en el camión y 2,561 m en el bus articulado. En el camión y el bus, los bordes exteriores de las ruedas delanteras quedan 0,125 y 0,156 m por fuera del costado, como en el SU-12 (0,103 m); en el turismo, 1,5 mm por dentro.
+- **Vía delantera, ajustada a Rw,** como la del SU-12 de AASHTO. Ninguna de las dos normas da vías ni neumáticos. Con la regla de la mayoría de los vehículos de diseño (neumático de 0,30 m y el borde exterior de cada rueda en el costado), el borde de la rueda delantera exterior pasaría 0,11 m por dentro de Rw en el camión (13,48 frente a 13,59 m) y 0,13 m en el bus articulado (10,39 frente a 10,52 m): una huella menor que la de la norma. Por eso la vía delantera se ajusta para que ese borde pase por Rw, redondeada hacia arriba al milímetro: 1,497 m en el turismo, 2,450 m en el camión y 2,561 m en el bus articulado. En el camión y el bus, los bordes exteriores de las ruedas delanteras quedan 0,125 y 0,156 m por fuera del costado, como en el SU-12 (0,103 m); en el turismo, 1,5 mm por dentro.
 - **Vía trasera, con la regla de siempre:** el borde exterior de cada rueda en el costado, vía = ancho − 0,30. El borde interior de la rueda trasera interior pasa entonces por dentro de Rn: a 5,321 m en el turismo y a 9,310 m en el camión, frente a 5,33 y 9,32 m, y a 4,602 m en el bus articulado, frente a 4,80 m, porque la figura dibuja un giro de 180°, que no llega al giro estacionario que calcula la biblioteca. La huella cubre así el interior que dibuja la norma.
 - **Rmax, una holgura.** El de las figuras es menor que el de la esquina viva de la planta: 8,44, 14,18 y 11,27 m, frente a 8,478, 14,264 y 11,427 m de la esquina delantera exterior. Las figuras parecen redondear el frente; la biblioteca conserva las esquinas vivas (chaflán 0), del lado seguro.
 - **Camión: dos ejes.** Las dos tablas le dan un solo 轴距, que la nota 5 de la CJJ 37 mide en el vehículo de dos ejes. La figura 10-6 dibuja un camión de tres ejes, con el centro de su tándem 6,5 m detrás del eje delantero: el giro es el mismo, porque la biblioteca gira un tándem en torno a su centro, como un eje equivalente.
@@ -581,7 +590,7 @@ Medidas en metros, como las da la tabla 2.1.3; la CJJ 37 da las mismas, con las 
   - **Carrocerías.** La tabla no dice dónde terminan. El esquema del giro de la figura 10-8, dibujado a escala, termina la carrocería delantera en la articulación y empieza la trasera unos 0,58 m detrás de ella, medidos con la cota de 4,80 m como escala, que se redondean hacia abajo a 0,55 m, la carrocería más larga: 9,40 + 0,55 + 8,05 = 18,00 m. La huella cubre el fuelle con la envolvente de las caras de las dos carrocerías.
   - **Altura: 4 m en las dos unidades,** la del vehículo.
   - **Articulación:** ninguna de las dos normas da un tope, así que no se fija.
-- **Alturas:** las de la tabla 2.1.3, del vehículo de diseño (`basis = "design"`, como los demás vehículos de norma).
+- **Alturas:** las de la tabla 2.1.3, del vehículo de diseño (`basis = "design"`).
 - **Dibujos:** el turismo, de 2,0 m de alto, toma la forma del Toyota Land Cruiser de la biblioteca, en planta y en 3D, como el turismo japonés; el camión, la del camión de 2 ejes de REDEVU, y el bus articulado, la del bus articulado clase C de REDEVU. Cambian los colores.
 
 ### Cómo se comprueban
@@ -708,7 +717,7 @@ Medidas en metros, de las figuras. «Entre ejes» va del eje delantero al eje tr
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior del neumático delantero exterior de cada uno en R, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/dnit.rs` comprueba el nombre, que termina en «(DNIT)», la clase, que es su fila de la Tabela 25, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral y dónde va cada enganche. Comprueba además que cada uno gire menos que el ángulo del RED, con el centro del eje delantero por fuera del RED y a lo más 0,33 m, y que trace el giro de 180° de su figura: su trayectoria interior pasa por el mínimo o por dentro (en el CA y el CG, que abren su vía, a lo más 3 mm por dentro), salvo en el O, el OR y los bitrenes, que pasan por fuera a lo más lo que da la tabla de abajo, redondeado hacia arriba (0,70, 0,53, 0,58, 1,42 y 1,52 m), y la prueba avisa si lo alcanzan; y su esquina delantera exterior no pasa más de 3 cm por dentro del máximo del VP y del CO, ni más de 0,27 m por dentro del del O.
+- `crates/steerline_engine/tests/dnit.rs` comprueba el nombre, que termina en «(DNIT)», la clase, que es su fila de la Tabela 25, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral y dónde va cada enganche. Comprueba además que cada uno gire menos que el ángulo del RED, con el centro del eje delantero por fuera del RED y a lo más 0,33 m, y que trace el giro de 180° de su figura, con el centro del eje delantero en su círculo: su trayectoria interior pasa por el mínimo o por dentro (en el CA y el CG, que abren su vía, a lo más 3 mm por dentro), salvo en el O, el OR y los bitrenes, que pasan por fuera a lo más lo que da la tabla de abajo, redondeado hacia arriba (0,70, 0,53, 0,58, 1,42 y 1,52 m), y la prueba avisa si lo alcanzan; y su esquina delantera exterior no pasa más de 3 cm por dentro del máximo del VP y del CO, ni más de 0,27 m por dentro del del O.
 
 | Id | L | Ángulo del RED | Ángulo de R, el del modelo | Centro del eje delantero (RED) | Mín.: figura / modelo | Esquina del. ext.: figura / modelo | Articulación |
 |---|---|---|---|---|---|---|---|
@@ -759,7 +768,7 @@ Medidas en metros, de las figuras. «Entre ejes» va del eje delantero al eje tr
 
 ### Lo que la biblioteca deriva o supone
 
-- **El radio, en el borde exterior del neumático.** La guía mide el radio de sus plantillas en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21) se lee en el borde exterior, como en los vehículos de diseño de las otras normas, salvo los de Japón y Corea, que se leen en el centro de la huella (`AT_TYRE_CENTRE`), los de la Norma 3.1-IC, la JTG D20 y la guía finlandesa de Väylävirasto, en el centro del eje director (`AT_STEER_AXLE_CENTRE`), y los de la RTS 18 y la VGU sueca, en la carrocería (`BODY_ONLY`), y como mide la ADR 43/04 su círculo de giro, que la guía iguala al radio mínimo absoluto de 12,5 m que fija al camión o bus rígido y al tracto con semirremolque de 19 m (p. 11). Las ruedas delanteras de los pesados llegan al costado, así que ese borde queda a 1,25 m del centro del eje; las del automóvil, a 0,92 m, la mitad de su cota de 1,84 m. Leído en el centro de la huella, cada ángulo sería de 0,1° a 0,6° menor.
+- **El radio, en el borde exterior del neumático.** La guía mide el radio de sus plantillas en la rueda delantera exterior, sin decir en qué punto del neumático. Por decisión del mantenedor (2026-12-21) se lee en el borde exterior, como en muchos de los vehículos de diseño de las otras normas (cada sección dice dónde se lee el suyo), y como mide la ADR 43/04 su círculo de giro, que la guía iguala al radio mínimo absoluto de 12,5 m que fija al camión o bus rígido y al tracto con semirremolque de 19 m (p. 11). Las ruedas delanteras de los pesados llegan al costado, así que ese borde queda a 1,25 m del centro del eje; las del automóvil, a 0,92 m, la mitad de su cota de 1,84 m. Leído en el centro de la huella, cada ángulo sería de 0,1° a 0,6° menor.
 - **El ángulo, del radio menor de sus plantillas.** δ = atan(L / (√(R² − L²) − d)), redondeado hacia abajo, con R el radio menor de las plantillas del vehículo, L la distancia entre ejes (al centro del grupo trasero) y d la distancia de ese borde al centro del eje (decisión del mantenedor, 2026-12-21). El radio de una plantilla no es el giro a tope: la guía dice que en el radio mínimo absoluto, que solo fija, en 12,5 m, para el camión o bus rígido y el tracto con semirremolque de 19 m, el vehículo casi se detiene, pero el conductor no necesita detenerse y llegar al tope de la dirección en el sitio antes de girar (p. 11), y que ese radio admite giros con distintos ángulos de dirección (nota 1). El ángulo que sale de él es el menor que da la guía, del lado seguro, y el real de cada vehículo puede ser mayor; el archivo de cada uno lo dice.
 - **El automóvil con remolque gira con su plantilla de 12,5 m** (15,231°), la menor del conjunto; el mismo automóvil, solo, gira en 6,3 m (33,589°). Es el ángulo menor, como en el P/T de AASHTO, que gira con el radio de su propia fila (decisión del mantenedor, 2026-12-21).
 - **El tren de carretera tipo I y el tritrén giran con sus plantillas de 15 m,** las únicas que tienen bajo 20 m (decisión del mantenedor, 2026-12-21). Así sus tractos giran en unos 30 m de diámetro, medidos en el borde exterior del neumático, más que los 25 m que la ADR 43/04 exige a todo vehículo. Como vehículos de diseño, quedan fuera de esa prueba (`tests/adr_43.rs`), que es para los vehículos de carretera con ficha australiana. Con 12,5 m, el radio que la guía fija al camión rígido y al tracto con semirremolque de 19 m, saldrían 28,87° y 26,10°.
@@ -841,7 +850,7 @@ Medidas en metros, de las figuras y de las láminas. «Entre ejes» da las cotas
 - **Tándems y grupos.** Cada grupo de ejes se trata con un eje equivalente (arriba): en el centro del tándem del camión grande y del tracto, cuyos ejes van a 1,40 m; 1,55 m detrás del primer eje del grupo del semirremolque, de cuatro ejes a 1,30 m, y 0,95 m detrás del eje motriz del bus, cuyo eje de arrastre va 1,35 m detrás de este. La vista lateral, la planta y el modelo 3D dibujan cada eje donde lo acota la figura.
 - **El semirremolque.** El tracto mide 1,40 + 3,70 + 1,40 + 0,80 = 7,30 m, la suma de sus cotas (la planta de las láminas lo dibuja de unos 7,2 m, bajo el semirremolque). El pivote va 0,30 m detrás del primer eje motriz, la cota que termina donde empieza la «8500*»: a 5,40 m del frente, 0,40 m delante del centro del tándem. El frente del semirremolque va 1,61 m delante del pivote, y su primer eje, 7,85 m detrás. La figura imprime «8500*» del pivote al punto medio de los dos primeros ejes del grupo, el máximo legal de entonces, y remite al texto, que da los 9,4 m.
 - **Alturas.** Ninguna figura acota el alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)). Por la regla del mantenedor (2026-12-21), sin una ficha de fabricante o carrocero neozelandesa legible, el camión grande y el bus toman, como alto de referencia, el que imprime Auckland Transport para sus vehículos de la misma clase (*Transport Design Manual – Vehicle Tracking Envelopes*, versión 2), redondeado hacia arriba al centímetro: 4,25 m (su camión de 11,5 m de dos ejes delanteros, VT0410) y 3,89 m (3,886 m de su autocar interurbano de 14,5 m, VT0303). El camión mediano toma el de su propio dibujo, medido a escala con su largo impreso: 3,76 m en la lámina 1 (3,75 m en la figura de la p. 6), más que los 3,471 m del camión de 8,3 m de Auckland Transport (lámina VT0102). Los demás altos dibujados quedan por debajo de los tomados. El semirremolque, en sus dos unidades, toma el máximo legal, 4,3 m (*Land Transport Rule: Vehicle Dimensions and Mass 2016*, Schedule 2, p. 86): los 4,371 m que imprime Auckland Transport para su semirremolque de comprobación de las mismas cotas de largo, aunque de 2,55 m de ancho (lámina VT0204, p. 13 del PDF), lo pasan.
-- **Tiempo de tope a tope.** La RTS 18 no da ninguno: toman los 6 s de la norma, como los demás vehículos de diseño (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
+- **Tiempo de tope a tope.** La RTS 18 no da ninguno: toman los 6 s de Austroads, como los demás vehículos de diseño cuya norma no lo da (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
 - **Articulación:** la figura del semirremolque no da un tope, así que no se fija.
 - **Esquinas:** vivas (chaflán 0), como las dibujan las láminas.
 - **Dibujos:** el camión mediano toma la forma del camión de 2 ejes de REDEVU, con los cascos del vehículo de servicio de Austroads en las mismas fracciones de su alto (la cabina, hasta 2,97 m, y el piso del furgón, a 1,19 m, quedan un 8 % más altos que en aquel), y la baranda lateral 0,27 m antes de su rueda trasera, como en REDEVU; el grande, la del SU-12 de AASHTO, con la baranda 0,18 m antes de su tándem y la caja del paso de rueda centrada sobre su eje delantero, como en el SU-12; el semirremolque, el tracto y el semirremolque del vehículo articulado de la Norma 3.1-IC, con los estanques y la caja de baterías del tracto 0,11 m antes de su tándem, como en el tracto del BT7 del DNIT; el bus de turismo, la del autobús rígido de 3 ejes de la Norma 3.1-IC. Cambian los colores.
@@ -990,7 +999,7 @@ Medidas en metros, de la Kuva 2. «Entre ejes» va del eje delantero al centro d
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje delantero de cada uno en el radio de los modos B a D.
-- `crates/steerline_engine/tests/vayla.rs` comprueba el nombre, que termina en «(Väylävirasto)», la clase, que es su nombre en la guía, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y la anchura de paso en el giro de 200 gon (180°) de las plantillas de la guía a 1:200 (Kuvat 6, 8, 10 y 12 del Liite 18), leída con la barra de 10 m que dibuja cada una:
+- `crates/steerline_engine/tests/vayla.rs` comprueba el nombre, que termina en «(Väylävirasto)», la clase, que es su nombre en la guía, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y la anchura de paso en el giro de 200 gon (180°), con el centro del eje delantero en su círculo, frente a la de las plantillas de la guía a 1:200 (Kuvat 6, 8, 10 y 12 del Liite 18), leída con la barra de 10 m que dibuja cada una:
 
 | Id | Plantilla | Radio | Anchura leída | Anchura del modelo |
 |---|---|---|---|---|
@@ -1042,7 +1051,7 @@ Medidas en metros. El largo, el ancho y los radios son los de la tabla (el corre
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior del neumático delantero exterior de cada uno en su radio exterior mínimo, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/wrd31.rs` comprueba el nombre, que termina en «(WR-D-31-1)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, que la esquina delantera exterior no pase por dentro del corredor de la tabla y que el ancho barrido no sea menor que el suyo, salvo en el tractor agrícola, cuya fila no da radio interior.
+- `crates/steerline_engine/tests/wrd31.rs` comprueba el nombre, que termina en «(WR-D-31-1)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y que en el giro de 180°, con el centro del eje delantero en su círculo, la esquina delantera exterior no pase por dentro del corredor de la tabla ni el ancho barrido sea menor que el suyo, salvo en el tractor agrícola, cuya fila no da radio interior.
 
 ### Lo que no se agregó
 
@@ -1087,7 +1096,7 @@ Medidas en metros. El largo, el ancho y el radio son los de la tabla, y lo demá
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/n100.rs` comprueba el nombre, que termina en «(N100)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y el ancho barrido en el giro de 180°, frente al de la curva de la norma medido en su DWG:
+- `crates/steerline_engine/tests/n100.rs` comprueba el nombre, que termina en «(N100)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y el ancho barrido en el giro de 180°, con el centro del eje delantero en su círculo, frente al de la curva de la norma medido en su DWG:
 
 | Id | Curva | Ancho de la curva | Ancho del modelo |
 |---|---|---|---|
@@ -1141,7 +1150,7 @@ Medidas en metros. El largo, el ancho, el alto y los voladizos son los de la tab
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior de cada uno en su radio mínimo, con hasta 1 mm por fuera, y comprueba que la esquina delantera exterior no pase por dentro de su radio impreso.
-- `crates/steerline_engine/tests/motc.rs` comprueba el nombre, que termina en «(MOTC)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y los otros dos radios de cada lámina en el giro de 180°:
+- `crates/steerline_engine/tests/motc.rs` comprueba el nombre, que termina en «(MOTC)», la clase, que es su nombre en la tabla, el largo, el ancho y la altura de cada unidad, los ejes que dibuja la vista lateral, dónde va cada enganche, y los otros dos radios de cada lámina en el giro de 180°, con el centro del eje delantero en su círculo:
 
 | Id | MAX. de la lámina | MAX. del modelo | MIN. de la lámina | MIN. del modelo |
 |---|---|---|---|---|
@@ -1266,8 +1275,8 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 | `ca-bc-doble-rmd32` | 3,24 | 3,26 |
 | `ca-bc-doble-tpd41` | 3,22 | 3,21 |
 
-En metros, cada giro con su radio de la tabla.
-- La misma prueba comprueba que, en el giro sostenido, el soporte trasero del LG3 describe el círculo que da su geometría. Y `crates/steerline_engine/tests/reach.rs`, que los ejes de los dos remolques ruedan hacia donde apuntan sin resbalar, hacia adelante y en marcha atrás, y que las unidades siguen los rumbos de un cálculo aparte, a menos de 0,002°. El remolque del LG3 se aparta de los troncos hasta 20° en un giro de 90° a tope, y 29° en uno de 180°.
+En metros, cada giro con el centro del eje delantero en su radio de la tabla.
+- La misma prueba comprueba que, en el giro sostenido, el soporte trasero del LG3 describe el círculo que da su geometría. Y `crates/steerline_engine/tests/reach.rs`, que los ejes de los dos remolques ruedan hacia donde apuntan sin resbalar, hacia adelante y en marcha atrás, y que las unidades siguen los rumbos de un cálculo aparte, a menos de 0,002°. El remolque del LG3 se aparta de los troncos hasta 20° en un giro de 90° a tope, y 29° en uno de 180°, los dos con el centro del eje delantero en su círculo.
 
 ### Lo que no se agregó
 
@@ -1337,7 +1346,7 @@ En metros. En los que llevan espacios libres comprueba la holgura de la carrocer
 | `hk-tpdm-bomberos` | 13,00 | 0,63 | 6,10 | 0,94 |
 | `hk-tpdm-contenedor` | 12,80 | 0,60 | 3,00 | 1,12 |
 
-Y en el portacontenedor, la trayectoria de la rueda trasera interior del semirremolque que traza el diagrama, Ø 7,6 m: en el giro de 180°, la del modelo pasa a 4,13 m del centro, **0,33 m por fuera de los 3,80 m**. La esquina delantera, que manda, y esa rueda no salen de un mismo ángulo. La prueba deja esa diferencia a la vista (`CONTAINER_INNER_UNREACHED`).
+Y en el portacontenedor, la trayectoria de la rueda trasera interior del semirremolque que traza el diagrama, Ø 7,6 m: en el giro de 180°, con el centro del eje delantero en su círculo, la del modelo pasa a 4,13 m de su centro, **0,33 m por fuera de los 3,80 m**. La esquina delantera, que manda, y esa rueda no salen de un mismo ángulo. La prueba deja esa diferencia a la vista (`CONTAINER_INNER_UNREACHED`).
 
 ### Lo que no se agregó
 
@@ -1438,17 +1447,17 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 El pedido da números sin decir entre qué puntos los mide. Se leyeron así:
 - **El ángulo («Steering lock»),** en el centro del eje directriz, y **la trocha («Track»),** entre los bordes exteriores de los neumáticos. Con las dos lecturas salen círculos que el pedido no menciona: la esquina delantera exterior de los tres camiones rígidos, del camión con remolque, del tracto y del tractor agrícola gira a 13,30 m, con menos de 3 cm de diferencia, y ese es el «draaicirkel» que CROW imprime para su camión y su carro de bomberos, (publicación 279, tablas 9.1 y 10.2). En el camión son 12,50 m de radio exterior y 0,80 m que sale la carrocería (tabla 9.1, nota 4, según el autor del pedido): con la esquina a 13,30 m, los camiones giran más abiertos (lado seguro); la rueda delantera exterior de los tres buses gira a 11,00 m, y la del automóvil, a 5,79 m, la mitad de los 11,58 m de «draaicirkel» de la ASVV 2012. La trocha se comprueba también con la de CROW («spoorbreedte»), que va entre centros: 1,56 m en el automóvil y 2,15 m en el camión, 0,18 y 0,26 m menos que la del pedido, el ancho de un neumático. La prueba `the_front_of_each_vehicle_turns_on_a_known_circle` lo comprueba.
 - **Las distancias a un grupo de ejes,** al centro del grupo. Así mide CROW la batalla de un tracto (publicación 279, tabla 9.2, nota 5). Lo confirma también el camión: CROW le da 1,60 m de voladizo delantero, 6,45 m de batalla y 3,35 m de voladizo trasero (SWOV, tablas 3.7 y 3.12), que solo suman sus 12,00 m si los 6,45 m van al centro de los dos ejes traseros y los 3,35 m salen del último, 0,60 m más atrás.
-- **El remolque del camión:** el pedido dice a la vez que sus dos ejes giran y que su dirección es «rear-fixed». El trasero se toma fijo, como en los demás remolques de la biblioteca: barre más (lado seguro).
+- **El remolque del camión:** el pedido dice a la vez que sus dos ejes giran y que su dirección es «rear-fixed». El trasero se toma fijo, como en casi todos los remolques de la biblioteca: barre más (lado seguro).
 - **Las cifras de los conjuntos,** de la única forma en que cierran con su largo total. Los siete cierran al centímetro; el cálculo de cada uno está en su ficha.
 
 ### Lo que la biblioteca supone
 
 - **El final del tracto del semirremolque,** que el pedido no da: 1,30 m detrás del centro de sus dos ejes. En recto queda bajo el semirremolque.
 - **La distancia entre los ejes de un grupo,** solo para dibujarlos: 1,30 m en los demás tándems, 1,31 m en el semirremolque, 1,50 m en el remolque agrícola y 0,72 m en los remolques de automóvil. La del camión no se supone, sale de su voladizo trasero (arriba): 1,20 m, y la misma en el de rescate, de su mismo largo y su misma batalla.
-- **Los neumáticos:** de 0,30 m de ancho, como en los demás vehículos de diseño, salvo en el automóvil (0,18 m) y en los tres camiones rígidos (0,26 m), que salen de la trocha de CROW, en el scooter (0,10 m), en los remolques de automóvil (0,20 m), en el tractor (0,55 y 0,65 m) y su remolque (0,50 m) y en la cosechadora (0,60 m).
+- **Los neumáticos:** de 0,30 m de ancho, como en la mayoría de los vehículos de diseño, salvo en el automóvil (0,18 m) y en los tres camiones rígidos (0,26 m), que salen de la trocha de CROW, en el scooter (0,10 m), en los remolques de automóvil (0,20 m), en el tractor (0,55 y 0,65 m) y su remolque (0,50 m) y en la cosechadora (0,60 m).
 - **Los remolques de los automóviles:** sus ruedas asoman de la caja o del bote, así que la planta los escalona, y el ancho de la unidad es el de las ruedas.
 - **Alturas:** el pedido no las da. Siguen la regla de los vehículos de diseño sin alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)), salvo cuatro, que toman el que CROW imprime: 1,73 m el automóvil, el percentil 95 de los neerlandeses; 1,30 m el scooter, el extremo superior de su rango, y 4,00 m el camión y el carro de bomberos. A los buses y a los vehículos agrícolas CROW les da el máximo legal, 4,00 m, y no el alto de un vehículo: por eso siguen la regla. Los tres buses toman el de los buses de línea más altos de los comunes en el registro neerlandés de matrículas (RDW).
-- **Tiempo de tope a tope:** los 6 s del pedido, que son también los de los demás vehículos de diseño.
+- **Tiempo de tope a tope:** los 6 s del pedido, que son también los de la mayoría de los vehículos de diseño.
 - **Esquinas:** vivas (chaflán 0).
 
 ### Lo que hay que cotejar con la norma
@@ -1509,7 +1518,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 - **El semirremolque de 6 ejes:** la tabla y la figura difieren, 16,40 y 16,20 m de largo y 8,73 y 8,60 m del pivote al centro de los ejes. Mandan las cotas de la tabla, las mayores; de la figura salen el pivote y el frente del semirremolque. Las cotas de la fila suman 16,50 m. Los 0,10 m que sobran salen de la cola, que queda a 1,30 m del último eje y no a los 1,40 impresos. La huella del giro no cambia con eso: la cola solo asoma al entrar en él, y con esos 0,10 m asomaría 1 cm más.
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
 - **Alturas:** las de la tabla en el automóvil, el minibús de 5,38 m y los buses. En los camiones y en el minibús de 6,17 m la tabla imprime el alto del chasis con cabina, sin carrocería: toman el de un vehículo carrozado. Los dos semirremolques toman el máximo legal, 4,20 m, al que llegan con un contenedor. Los dos carros de bomberos, sin alto en la tabla, toman el de los camiones con caja, por una excepción declarada (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
-- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
 - **Esquinas:** vivas (chaflán 0).
 
 ### Cómo se comprueban
@@ -1635,7 +1644,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de cada uno en el radio de la tabla, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/lvc.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Y repite el giro de 180° de cada lámina, con ese mismo ángulo:
+- `crates/steerline_engine/tests/lvc.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Y repite el giro de 180° de cada lámina, con la maniobra que se dedujo de ellas y con ese mismo ángulo:
 
 | Id | Rueda, lámina | Rueda, modelo | Cola, lámina | Cola, modelo | Interior, lámina | Interior, modelo |
 |---|---|---|---|---|---|---|
@@ -1700,13 +1709,13 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 - **Lo que la norma no acota,** leído a escala en sus dibujos: la cola de los tractos, 0,68 m detrás del eje en el WB-12 y 1,21 m detrás del centro del tándem en el WB-15, y los ejes de los tándems, a 1,27 m uno de otro en el tracto con semirremolque WB-15 y a 1,28 m en el camión con remolque.
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m. Así las dibuja la norma, salvo las del automóvil, que van algo metidas.
 - **Alturas:** la norma solo da el máximo legal de los camiones y los buses, 4,00 m. El automóvil toma 2,00 m, los de las directrices de estacionamientos del Ministerio de Transporte; los buses, 3,35 y 3,33 m, los de los buses eléctricos de un carrocero israelí, con sus equipos de techo, el camión, el vehículo de servicio y el camión con remolque, 4,00 m, y los dos tractos con semirremolque, 4,30 m, los de uno con un contenedor alto (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
-- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
 - **Esquinas:** vivas (chaflán 0), como las dibuja.
 
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera de cada uno en su radio, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/hanchayot.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y hace el giro de 180° de cada gráfico de dos maneras:
+- `crates/steerline_engine/tests/hanchayot.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y hace dos veces el giro de 180° de cada gráfico, siempre con el centro del eje delantero en un círculo:
   - **Sobre la línea que dibuja el gráfico,** el modelo barre el ancho impreso, en el mismo lugar donde lo acota, a 7 cm o menos. El vehículo de servicio, 13 cm menos: sus 5,70 m miden unos 5,6 en su propio dibujo (`SERVICE_VEHICLE_NARROWER`).
   - **A giro máximo,** con la esquina en el radio impreso, barre el ancho impreso, a 6 cm, o más: hasta 0,68 m más en el tracto con semirremolque WB-15.
   - **El camión con remolque barre 6,19 m, 0,36 m menos que los 6,55 impresos.** Su gráfico rotula 12,50 m y dibuja un giro más cerrado, con la esquina a 10,88 m, y el ancho impreso es el de ese giro. La prueba deja la diferencia a la vista (`TRAILER_NARROWER`).
@@ -1825,7 +1834,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 - **El pivote del semirremolque** no se acota. Sale de los largos: el semirremolque empieza a 16,50 − 13,61 = 2,89 m del frente, y el pivote va 1,61 m detrás, a 4,50 m, 0,73 m delante del eje trasero del tracto. La Obr. 9, leída con su largo como escala, lo dibuja en el mismo lugar (±0,03 m).
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como lo dibujan las figuras del automóvil y del semirremolque, con un neumático de 0,30 m.
 - **Alturas:** las de la tabla en el camión, 3,80 m, y en el tracto con semirremolque, 4,00 m. El automóvil y el bus toman la de un vehículo real, más alta que la impresa: 1,66 m el automóvil, los del Škoda Kodiaq, y no 1,51; y 3,77 m el bus, los del Setra S 519 HD, un autocar de su mismo largo, y no 3,70 (`HIGHER_THAN_PRINTED`). Las razones están en [alturas-vehiculos.md](alturas-vehiculos.md).
-- **Articulación y tiempo de tope a tope:** el documento no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Articulación y tiempo de tope a tope:** el documento no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
 - **Esquinas:** vivas (chaflán 0), como las dibujan las figuras.
 - **Dibujos:** el automóvil toma la forma del Toyota Highlander de la biblioteca, un utilitario deportivo, porque su alto es el de uno. El bus, la del autobús rígido de 3 ejes de la Norma 3.1-IC, un autocar de piso alto, con una segunda puerta y en los colores de la red integrada de Praga (PID), en tonos suaves y sin logos. El camión y el tracto con semirremolque llevan la forma común de los camiones de diseño de la biblioteca, y el tracto, la cabina de 2,39 m que dibuja la Obr. 9.
 
@@ -1902,7 +1911,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de los siete del estudio en su radio, y el centro del eje delantero del tracto en el suyo, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/ssc.rs` comprueba el nombre, la clase, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Compara también la banda que barre cada vehículo del estudio, en su punto más ancho, con la de su plantilla más cerrada, un giro de 140°, leída a escala:
+- `crates/steerline_engine/tests/ssc.rs` comprueba el nombre, la clase, el largo, los anchos, las alturas, los ejes de la vista lateral y los enganches. Compara también la banda que barre cada vehículo del estudio, en su punto más ancho, con la de su plantilla más cerrada, un giro de 140°, leída a escala. El modelo lo hace como las carrocerías que dibuja el estudio: llega recto, lleva las ruedas al tope detenido, gira en su círculo y sale recto:
 
 | Id | Plantilla | Banda dibujada | Banda del modelo | Carrocería dibujada | Carrocería de la tabla |
 |---|---|---|---|---|---|
@@ -1971,7 +1980,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, o la esquina delantera en el automóvil, con hasta 1 mm por fuera. Y comprueba que ninguno pasa del ángulo de la guía.
-- `crates/steerline_engine/tests/veghonnunarreglur.rs` comprueba el nombre, la clase, que es el título de su apartado, el largo, los anchos, las alturas, los ejes de la vista lateral, los enganches, la articulación máxima y el diámetro de las ruedas. Y compara el giro de 180° con el de cada lámina:
+- `crates/steerline_engine/tests/veghonnunarreglur.rs` comprueba el nombre, la clase, que es el título de su apartado, el largo, los anchos, las alturas, los ejes de la vista lateral, los enganches, la articulación máxima y el diámetro de las ruedas. Y compara el giro de 180°, con el centro del eje delantero en su círculo, con el de cada lámina:
 
 | Id | Interior impreso | Interior del modelo | Diferencia | Barrido de la lámina | Barrido del modelo |
 |---|---|---|---|---|---|
@@ -2184,7 +2193,7 @@ En metros. La guía sombrea la columna de 12,0 m sin decir por qué. Aquí es so
 
 - **El tracto con semirremolque** barre los siete anchos de la tabla y deja libres sus siete radios interiores, al decímetro. No es una comprobación aparte: su eje y su ancho salen de esos números. Girando sobre el eje central barrería de 0,48 a 2,86 m menos (`NARROWER_AS_DRAWN`), y su cola saldría 0,18 m más (`TAIL_SWINGS_LESS`).
 - **La isla de 5,30 m.** El anexo dice que sus vehículos giran alrededor de ella. Los dos camiones con remolque la dejan libre: su costado interior pasa a 5,67 y a 6,67 m del centro. El del tracto con semirremolque pasa a 2,81 m, 2,49 m por dentro, porque su propia tabla solo deja libres 2,8 (`INSIDE_THE_ISLAND`). Sobre el eje central pasaría a 4,99, también por dentro.
-- **Una sola vuelta.** La tabla se lee como la de un giro sostenido, el de la fórmula que la guía da para los vehículos de dos ejes (Slika D.1). Entrando desde una recta, el costado interior del semirremolque pasa a 5,76 m del centro en un giro de 90°, a 4,21 en uno de 180° y a 3,15 en una vuelta completa. A los 2,81 solo llega si sigue girando (`FROM_A_STRAIGHT_ROAD`).
+- **Una sola vuelta.** La tabla se lee como la de un giro sostenido, el de la fórmula que la guía da para los vehículos de dos ejes (Slika D.1). Entrando desde una recta, con el centro del eje delantero en su círculo, el costado interior del semirremolque pasa a 5,76 m del centro en un giro de 90°, a 4,21 en uno de 180° y a 3,15 en una vuelta completa. A los 2,81 solo llega si sigue girando (`FROM_A_STRAIGHT_ROAD`).
 - **Los dos camiones con remolque** barren menos que el tracto con semirremolque en todos los radios, como dice la guía (Dodatak D, p. 3), que no tabula los suyos. El de lanza, con los ejes que la figura dibuja punteados, barrería 0,66 m más en el círculo de 12,50 m (`DOTTED_SWEEPS_MORE`), todavía menos que él.
 - **El camión solo,** con el centro de sus ejes traseros a 6,945 m del parachoques, barre de 0,05 a 0,11 m más que la fila de 7,00 m de la Tabela 5.3.2 (p. 36), que es de vehículos de 2,50 m de ancho (`WIDER`).
 - **El reglamento de trazado** (NN 110/2001, 5.4.1) ensancha cada carril 42 / R para un camión con remolque o un tracto con semirremolque, en las curvas de 45 m de radio o más, medido en el eje de la calzada: 0,93 m en la de 45. Con la esquina delantera en ese radio, el camión con remolque de ejes centrales barre 0,94 m más que su ancho; el de lanza, 0,76; y el tracto con semirremolque, 1,28, que son 0,35 más que el reglamento. Girando sobre el eje central serían 1,02 (`BEYOND_THE_WIDENING`).
@@ -2236,7 +2245,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior de cada uno en su radio mínimo, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/hhshn.rs` comprueba el nombre, la clase, que es su fila de la tabla 66, el largo total y el de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y hace los seis giros de cada figura, de 30° a 180°. En el de 180°:
+- `crates/steerline_engine/tests/hhshn.rs` comprueba el nombre, la clase, que es su fila de la tabla 66, el largo total y el de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas, y hace los seis giros de cada figura, de 30° a 180°, con el centro del eje delantero en su círculo. En el de 180°:
 
 | Vehículo | Rueda, tabla 68 | Modelo | Exterior, tabla 68 | Modelo | Interior, tabla 68 | Modelo | Ancho barrido, figura | Modelo |
 |---|---|---|---|---|---|---|---|---|
@@ -2382,7 +2391,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje delantero de los dos buses y de los dos camiones con remolque en su radio, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/hbn555.rs` pone el costado interior del automóvil y del camión en el suyo, con la misma tolerancia. Comprueba además el nombre, la clase, que es su fila de la tabla, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Y hace los cuatro giros de la tabla con los dos radios de cada vehículo. El ancho se mide como en la fórmula de la norma, el radio exterior menos el interior, sobre un mismo rayo desde el centro del giro y donde es mayor:
+- `crates/steerline_engine/tests/hbn555.rs` pone el costado interior del automóvil y del camión en el suyo, con la misma tolerancia. Comprueba además el nombre, la clase, que es su fila de la tabla, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Y hace los cuatro giros de la tabla con los dos radios de cada vehículo, siempre con el centro del eje delantero en un círculo. El ancho se mide como en la fórmula de la norma, el radio exterior menos el interior, sobre un mismo rayo desde el centro del giro y donde es mayor:
 
 | Id | Rп | 50 gon | 70 gon | 130 gon | 200 gon |
 |---|---|---|---|---|---|
@@ -2454,7 +2463,7 @@ El tracto con semirremolque STAA lleva el nombre de la ley federal de 1982 que a
 - `crates/steerline_engine/tests/lock_to_lock.rs` comprueba los 6 s de tope a tope.
 - `crates/steerline_engine/tests/hdm.rs` comprueba el nombre, la clase, que es la de su lámina, el largo total y el de cada cuerpo, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Además:
   - **El radio.** Donde empieza la curva, la cara exterior de la rueda delantera exterior pasa por el radio impreso, con hasta 1 mm por fuera.
-  - **Las siete plantillas.** El modelo repite sus curvas y sus anchos barridos, leídos a escala, a 3,5 cm o menos. Las láminas son imágenes, y un píxel vale de 7 a 8 cm. El STAA repite además los anchos de sus seis giros, de 30° a 180°.
+  - **Las siete plantillas.** El modelo, con el centro del eje delantero en su círculo, repite sus curvas y sus anchos barridos, leídos a escala, a 3,5 cm o menos. Las láminas son imágenes, y un píxel vale de 7 a 8 cm. El STAA repite además los anchos de sus seis giros, de 30° a 180°.
   - **Los ramales.** Con la rueda delantera exterior en el borde del carril, los neumáticos de los dos tractos con semirremolque caben en los anchos que la Table 504.3 (p. 500-17) da a los carriles de los ramales para los camiones. En el radio menor de cada fila, al STAA le sobran de 0,23 a 0,35 m, y 0,09 m en la última, la del carril de 12 pies, desde los 350 pies de radio. La primera fila, bajo 150 pies, no tiene un radio menor y no se comprueba.
   - **La articulación.** Los tres articulados sostienen el círculo de su giro a tope sin llegar al tope impreso. El CA Legal se queda a 0,2° del suyo.
   - **Los dos buses que el manual toma de AASHTO,** el de 40 pies y el articulado, tienen las medidas del CITY-BUS y del A-BUS de la biblioteca, con un radio de giro mayor.
@@ -2534,7 +2543,7 @@ A tope, cada vehículo gira con su radio mínimo. Para usar el medio o el máxim
 - **Ejes:** los grupos se tratan con uno equivalente, donde los acotan las plantas: en el centro, salvo en el primer semirremolque del WB-23, que va en el segundo de sus tres. Los pares que la guía no acota se dibujan a 1,20 m, como los que acota en el WB-12, el WB-15 y el WB-17, salvo los de la casa rodante y los del maderero, leídos en sus plantas. La segunda caja del WB-28 y las dos últimas del WB-33 llevan dos ejes en la planta, que se toma, y uno solo en la vista lateral de la Figure D-5b.
 - **Vías y neumáticos:** la guía no los da. El borde exterior de cada rueda, en el costado, con un neumático de 0,30 m. Las plantas dibujan las ruedas algo por dentro.
 - **Alturas:** las de la guía, 4,15 m, en el camión, el bus interurbano, los semirremolques, los dobles y el triple. El automóvil no toma los 1,30 m impresos, los de un sedán bajo, y los dos buses urbanos y la casa rodante no llevan alto en la guía: toman el de un vehículo real (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
-- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño de las normas.
+- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
 - **Esquinas:** vivas (chaflán 0). Las plantas dibujan redondeadas las delanteras, y las plantillas trazan una viva.
 - **Dibujos:** el automóvil es una camioneta de media tonelada y doble cabina; los buses urbanos, el New Flyer Xcelsior, con los colores de Calgary Transit y las puertas a la derecha; el interurbano, un autocar de tres ejes; y el camión y los tractos, de capó, como los de allá.
 
@@ -2754,7 +2763,7 @@ Las cotas del 4×4 (DV2), del camión rural (DV3) y del bus son las mismas que e
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, y en el camión SU, el centro de su eje delantero en el suyo, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/rda.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, el ancho, la batalla, los voladizos, las alturas, los ejes de la vista lateral y las ruedas. Y compara el giro de tres de ellos con los demás radios del manual:
+- `crates/steerline_engine/tests/rda.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, el ancho, la batalla, los voladizos, las alturas, los ejes de la vista lateral y las ruedas. Y compara el giro de tres de ellos con los demás radios del manual, el de 180° con el centro del eje delantero en su círculo:
 
 | Vehículo y giro | Rueda exterior, impresa | Modelo | Esquina, impresa | Modelo | Interior, impreso | Modelo |
 |---|---|---|---|---|---|---|
@@ -2803,7 +2812,7 @@ El camión tiene el largo, la batalla y los voladizos del SU-9 de AASHTO, en dec
 - **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. El manual dice que los radios son los del costado exterior del vehículo («for the outer side of the vehicle», p. 2-11) y que el arco del radio mínimo lo recorre esa rueda («the outer front wheel follows the circular arc», p. 2-12). Ahí se cumplen las dos frases. Las plantillas del manual de Tanzania (*Road Geometric Design Manual*, 2011, p. 4.2 y Figure 4-1, p. 4.3), que imprime los mismos cuatro radios con la misma frase (Table 4-2, p. 4.5), también llevan esa rueda por el arco. En la esquina delantera, los ángulos serían de 2,2 a 11,3° mayores, y se toma el menor (lado seguro). El del bus sería de 57,3°, y el bus rígido real que más gira en la biblioteca llega a 49,3°.
 - **Los largos** no están en la tabla: son la suma de sus cotas. El texto da el del WB-15, 17 m (p. 2-10), y la suma lo confirma. Los 12,30 m del bus pasan los 12 que el reglamento de tránsito de 2012 admite a un bus (National Road Traffic Regulations, Regulation 92, p. B 1564): se agrega como lo da la tabla.
 - **El tracto con semirremolque.** La tabla da una sola batalla a cada unidad, y el manual trata un grupo de ejes como uno solo en su centro (p. 2-12). Las dos se toman hasta ese eje, y se dibuja uno simple en cada unidad: con 0,60 m de cola, las ruedas de un par centrado ahí asomarían. El pivote, que el manual no acota, va sobre el eje trasero del tracto: ahí empieza la segunda batalla, porque solo así la suma da los 17 m, y ahí lo dibuja el manual de Tanzania en la plantilla de su WB-15 (Figure 4-2, p. 4.4). Algo más adelante, el conjunto barrería algo más. El frente del semirremolque, 0,91 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje, son los del WB-12 de AASHTO.
-- **El tracto con semirremolque no sostiene el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el semirremolque se cierra hacia el centro. En un giro de 180° a tope, su costado pasa a 1,27 m del centro, y la articulación llega a 63°. Los otros tres sí sostienen el suyo.
+- **El tracto con semirremolque no sostiene el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el semirremolque se cierra hacia el centro. En un giro de 180° a tope, con el centro del eje delantero en su círculo, su costado pasa a 1,27 m de su centro, y la articulación llega a 63°. Los otros tres sí sostienen el suyo.
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
 - **Alturas:** el manual no da la de ninguno, solo un percentil 15 de los automóviles, 1,3 m, para la distancia de visibilidad, y el máximo legal, 3,353 m. El automóvil toma 1,99 m, los de un furgón; el camión, 4,10 m, los de uno de las mismas cotas de largo de la guía de Ghana; el tracto con semirremolque, 4,30 m, los de uno con un contenedor alto, y el bus, 3,95 m, los de un autocar que se vende allá, sobre ese máximo legal (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
 - **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
@@ -2833,7 +2842,7 @@ El manual no trae plantillas de giro. Lo que imprime son anchos de calzada, con 
 
 **Ramal de 50 m de radio (5.9.6).** Con el centro de su eje delantero en ese radio, el tracto con semirremolque barre 3,88 m de los 5,07 que el manual pide para su carril.
 
-**Giros a la derecha (4.1.5).** El manual da el radio de la esquina con que giran los tres: 10 m el automóvil, el mínimo en todos los casos; 17 m el camión, el de las intersecciones menores, y unos 30 m el tracto con semirremolque, entre carriles de 3,65 m. Este último es el del borde interior de la calzada. El manual no dice en qué borde van los otros dos, y se ponen también ahí. En un giro de 90° a tope entre carriles de ese ancho, los modelos pasan con 0,76, 0,18 y 0,20 m a cada lado. El manual no dice el ángulo del giro ni, en los dos primeros, el ancho de los carriles: son supuestos de esta comparación. Con ellos, el camión cabe desde un borde de 12,7 m, y el tracto con semirremolque, desde uno de 24,0 m.
+**Giros a la derecha (4.1.5).** El manual da el radio de la esquina con que giran los tres: 10 m el automóvil, el mínimo en todos los casos; 17 m el camión, el de las intersecciones menores, y unos 30 m el tracto con semirremolque, entre carriles de 3,65 m. Este último es el del borde interior de la calzada. El manual no dice en qué borde van los otros dos, y se ponen también ahí. En un giro de 90° a tope entre carriles de ese ancho, con el centro del eje delantero en su círculo, los modelos pasan con 0,76, 0,18 y 0,20 m a cada lado. El manual no dice el ángulo del giro ni, en los dos primeros, el ancho de los carriles: son supuestos de esta comparación. Con ellos, el camión cabe desde un borde de 12,7 m, y el tracto con semirremolque, desde uno de 24,0 m.
 
 ### Lo que no se agregó
 
@@ -2876,7 +2885,7 @@ El automóvil y el bus tienen la planta y el ángulo de los de Zambia (`zm-rda-a
 ### Cómo se comprueban
 
 - `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
-- `crates/steerline_engine/tests/lvrm.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los voladizos, la distancia entre ejes, los anchos, las alturas, los ejes de la vista lateral y las ruedas. Y compara cada vehículo, a giro máximo, con su fila de la Table 3-2, en un giro sostenido y en uno de 180°:
+- `crates/steerline_engine/tests/lvrm.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los voladizos, la distancia entre ejes, los anchos, las alturas, los ejes de la vista lateral y las ruedas. Y compara cada vehículo, a giro máximo, con su fila de la Table 3-2, en un giro sostenido y en uno de 180°, con el centro del eje delantero en su círculo:
 
 | A giro máximo | Rueda exterior, impreso | Modelo | Rueda interior, impreso | Costado interior, giro sostenido | Costado interior, 180° | Esquina, impreso | Modelo |
 |---|---|---|---|---|---|---|---|
@@ -3092,7 +3101,7 @@ El 4×4 (DV1) tiene las medidas, el radio y el alto del de Kenia (RDM 1.3), y el
 
 En metros. «Interior» es lo más cerca del centro que pasa la rueda trasera interior. La figura no lo imprime: se leyó en el dibujo, a 5 cm, con los 12,5 m de la rueda y los 15,0 m del vehículo como escalas. «Barrido» va de ahí al círculo de la esquina delantera. En la salida de 30° la esquina no llega a ese círculo, y no se compara.
 
-- **El costado interior del bus pasa 0,30 m por fuera de los 7,4 m impresos** en un giro sostenido, y 0,35 m en el de 180° de su figura, que termina antes de llegar a él (`BUS_INNER_UNREACHED` y `BUS_INNER_UNREACHED_IN_180`). La esquina delantera pasa a 14,15 m, frente a los 14,1 impresos.
+- **El costado interior del bus pasa 0,30 m por fuera de los 7,4 m impresos** en un giro sostenido, y 0,35 m en el de 180° de su figura, que lleva la rueda delantera exterior por su radio desde el inicio y termina antes de llegar a él (`BUS_INNER_UNREACHED` y `BUS_INNER_UNREACHED_IN_180`). La esquina delantera pasa a 14,15 m, frente a los 14,1 impresos.
 - **Curvas de retorno (apartado 8.9).** Con la rueda en sus 12,5 m, el costado interior del camión pasa a 8,08 m, que redondean a los 8 impresos, y el del tracto con semirremolque, a 5,23 m, por dentro de sus 6. A giro máximo, con el radio de la tabla, pasan 0,43 y 0,92 m por fuera (`SWITCHBACK_INNER_UNREACHED`). El tracto barre entonces 7,24 m, más que los 7,0 que hay entre los 6 y los 13,0 m impresos.
 - **La calzada de una curva de retorno para un solo DV4,** de 6 a 14 m de radio (p. 8-19), sale de superponer la figura del vehículo, que gira más cerrado que la tabla: a giro máximo, la esquina delantera pasa 0,17 m por fuera de su borde (`OVER_THE_SWITCHBACK`). El manual de las carreteras de bajo volumen de 2016 pide más, 13 m en el eje y 8 de ancho (p. B-104), y ahí cabe, con 1,64 m libres por dentro.
 - **Ramales de giro (Table 11-7).** Cada vehículo cabe en la calzada de su condición de tránsito (A, el 4×4; B, el camión y el bus; C, el tracto con semirremolque), en los ocho radios de la tabla, con un carril y sin espacio para pasar a un vehículo detenido (caso 1). El que menos espacio deja es el bus, 0,40 m con 15 m de radio interior.

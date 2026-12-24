@@ -1,6 +1,6 @@
 # Fuentes de vehículos comerciales
 
-Steerline incorpora 21 configuraciones comerciales en ocho tipos. Cada TOML incluye las dimensiones, las fuentes del fabricante, el neumático nominal y el cálculo del ángulo de dirección equivalente. Los vehículos corresponden a los mercados indicados.
+Este documento reúne 21 vehículos comerciales de la biblioteca, de ocho tipos. Cada TOML incluye las dimensiones, las fuentes del fabricante, el neumático nominal y el cálculo del ángulo de dirección equivalente. Los vehículos corresponden a los mercados indicados.
 
 ## Seleccionar en Steerline
 
