@@ -130,7 +130,8 @@ edges = false
 kind = "caja"
 name = "contrapeso frontal"
 color = "trim"
-x = [0.0, 0.10635]
+# A 1 cm de la cara del enganche: en el mismo plano, las dos se mezclarían.
+x = [0.00172, 0.10635]
 u = [-0.2807, 0.2807]
 z = [0.20308, 0.38154]
 round = 0.06
