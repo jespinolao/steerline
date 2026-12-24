@@ -288,6 +288,8 @@ fn profile(id: &str) -> &'static Profile {
         | "sk-ssc-automovil"
         | "gh-rdg-automovil"
         | "am-hhshn-automovil"
+        // El 4×4 de Mozambique, con la forma de la serie 70.
+        | "mz-ane-utilitario"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

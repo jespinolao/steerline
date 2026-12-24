@@ -1771,6 +1771,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "il-hanchayot-bus"
         | "il-hanchayot-bus-articulado"
         | "il-hanchayot-bus-articulado-largo" => Some((0.30, 0.66)),
+        // El de Mozambique, con el carenado de sus cilindros de gas.
+        "mz-ane-bus" => Some((0.25, 0.78)),
         // Los de línea de los Países Bajos, en cada unidad del articulado.
         "nl-crow-bus-2-ejes" | "nl-crow-bus-3-ejes" | "nl-crow-bus-articulado" => {
             Some((0.30, 0.66))

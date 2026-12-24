@@ -135,6 +135,11 @@ pub enum Standard {
     /// 32-01-2022): su tabla del coeficiente de fuerza transversal.
     #[serde(rename = "hhshn-32-01-2022")]
     AmHhshn2022,
+    /// Basada en el manual de trazado de la administración de carreteras de
+    /// Mozambique (ANE, 2019): la menor de sus dos tablas de las carreteras
+    /// pavimentadas.
+    #[serde(rename = "ane-2019")]
+    MzAne2019,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -736,9 +741,29 @@ const AM_HHSHN2022: &[(f64, f64)] = &[
     (150.0, 0.08),
 ];
 
+/// La de la Administração Nacional de Estradas (ANE) de Mozambique, *Manual de
+/// Dimensionamento Geométrico* (2019): Tabela 4-3 «Factores de fricção», p. 45,
+/// fila «Factores de atrito lateral», «Revestida», por velocidad. La fórmula de
+/// los radios mínimos del manual (Equação 5.1, p. 52) remite a la sección de esa
+/// tabla, pero la Tabela 5-1 (p. 53), la de esos radios, lleva su propia fila de
+/// f: difieren a 70, 100 y 120 km/h, y se toma la menor (lado seguro). No cubre
+/// bajo 30 km/h ni sobre 120 km/h.
+const MZ_ANE2019: &[(f64, f64)] = &[
+    (30.0, 0.21),
+    (40.0, 0.19),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.14),
+    (80.0, 0.13),
+    (90.0, 0.12),
+    (100.0, 0.1),
+    (110.0, 0.1),
+    (120.0, 0.09),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 30] = [
+    pub const ALL: [Standard; 31] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -769,6 +794,7 @@ impl Standard {
         Standard::GhRdg2023,
         Standard::HnSoptravi1996,
         Standard::AmHhshn2022,
+        Standard::MzAne2019,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -804,6 +830,7 @@ impl Standard {
             Standard::GhRdg2023 => GH_RDG2023,
             Standard::HnSoptravi1996 => HN_SOPTRAVI1996,
             Standard::AmHhshn2022 => AM_HHSHN2022,
+            Standard::MzAne2019 => MZ_ANE2019,
         }
     }
 
@@ -840,6 +867,7 @@ impl Standard {
             Standard::GhRdg2023 => "rdg-2023",
             Standard::HnSoptravi1996 => "soptravi-1996",
             Standard::AmHhshn2022 => "hhshn-32-01-2022",
+            Standard::MzAne2019 => "ane-2019",
         }
     }
 

@@ -80,6 +80,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Neuseeland | RTS 18 | 4 | — |
 | Ghana | RDG | 7 | RDG 2023 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
+| Mosambik | ANE | 4 | ANE 2019 |
 | Südafrika | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ Maße aus der Anfrage eines Nutzers. Bisher sind fünf der 17 Fahrzeuge mit den Angaben von CROW abgeglichen.

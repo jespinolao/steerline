@@ -173,6 +173,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::GhRdg2023 => tr!("standard", "gh-rdg-2023"),
         Standard::HnSoptravi1996 => tr!("standard", "hn-soptravi-1996"),
         Standard::AmHhshn2022 => tr!("standard", "am-hhshn-2022"),
+        Standard::MzAne2019 => tr!("standard", "mz-ane-2019"),
     }
 }
 
@@ -210,6 +211,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::GhRdg2023 => tr!("standard", "gh-rdg-2023-short"),
         Standard::HnSoptravi1996 => tr!("standard", "hn-soptravi-1996-short"),
         Standard::AmHhshn2022 => tr!("standard", "am-hhshn-2022-short"),
+        Standard::MzAne2019 => tr!("standard", "mz-ane-2019-short"),
     }
 }
 
@@ -374,7 +376,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 30]| {
+        let named = |options: [&str; 31]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -406,8 +408,9 @@ mod tests {
                 "RDG 2023",
                 "SOPTRAVI 1996",
                 "HHShN 32-01",
+                "ANE 2019",
             ];
-            std::array::from_fn::<_, 30, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 31, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -442,6 +445,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
+                "ANE 2019 (Mozambique)",
             ])
         );
         assert_eq!(
@@ -477,6 +481,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
+                "ANE 2019 (Mozambique)",
             ])
         );
         assert_eq!(
@@ -512,6 +517,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Arménie)",
+                "ANE 2019 (Mozambique)",
             ])
         );
         assert_eq!(
@@ -547,6 +553,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenien)",
+                "ANE 2019 (Mosambik)",
             ])
         );
         assert_eq!(
@@ -582,6 +589,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
+                "ANE 2019 (Mozambico)",
             ])
         );
         assert_eq!(
@@ -617,6 +625,7 @@ mod tests {
                 "RDG 2023 (加纳)",
                 "SOPTRAVI 1996 (洪都拉斯)",
                 "HHShN 32-01 (亚美尼亚)",
+                "ANE 2019 (莫桑比克)",
             ])
         );
         assert_eq!(
@@ -652,6 +661,7 @@ mod tests {
                 "RDG 2023 (ガーナ)",
                 "SOPTRAVI 1996 (ホンジュラス)",
                 "HHShN 32-01 (アルメニア)",
+                "ANE 2019 (モザンビーク)",
             ])
         );
         assert_eq!(
@@ -687,6 +697,7 @@ mod tests {
                 "RDG 2023 (가나)",
                 "SOPTRAVI 1996 (온두라스)",
                 "HHShN 32-01 (아르메니아)",
+                "ANE 2019 (모잠비크)",
             ])
         );
         assert_eq!(
@@ -722,6 +733,7 @@ mod tests {
                 "RDG 2023 (Gana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armênia)",
+                "ANE 2019 (Moçambique)",
             ])
         );
         assert_eq!(
@@ -757,6 +769,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
+                "ANE 2019 (Mozambik)",
             ])
         );
         assert_eq!(
@@ -792,6 +805,7 @@ mod tests {
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
                 "HHShN 32-01 (Armenia)",
+                "ANE 2019 (Mosambik)",
             ])
         );
     }

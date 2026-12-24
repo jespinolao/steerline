@@ -2232,6 +2232,78 @@ La prueba deja a la vista cada diferencia mayor que 0,12 m en los radios impreso
 - **El tracto con semirremolque pasa 3,92 m por dentro de los 6,20 impresos** (`SEMITRAILER_INNER_INSIDE`), como en su figura. No puede sostener el círculo de su radio, que es el de un giro corto; los demás sí sostienen el suyo.
 - **En los carriles que la norma dimensiona para el «A 20»,** los siete ramales de la tabla 27 y los de dentro y de fuera de las ocho horquillas de la tabla 12, el camión con remolque cabe en giro sostenido y deja libres de 0,21 a 1,74 m. El más justo es el carril de dentro de la horquilla de 15 m, donde barre 6,29 m de 6,50. En el ramal de 15 m de radio interior barre 5,10 m de 6,00.
 
+## Vehículos de diseño de Mozambique (ANE)
+
+Recopilado el 2026-12-24. Fuente: Administração Nacional de Estradas (ANE), la administración de carreteras de Mozambique, *Manual de Dimensionamento Geométrico*, 2019:
+- Tabela 4-1 «Características do veículo de projecto», p. 40: el alto, el ancho, el largo, los voladizos, la batalla y el radio mínimo de giro de sus seis vehículos, del DV1 al DV6;
+- Figuras 4-1 a 4-3, pp. 41 a 43: la planta acotada y el giro del camión (DV2), del bus (DV3) y del tracto con semirremolque (DV4), con seis salidas, de 30° a 180°;
+- apartado 5.6, p. 60, que repite los radios de la tabla, y apartado 5.9, p. 65, que da el radio exterior mínimo del DV3 y del DV4 en las curvas cerradas;
+- Tabela 10-1, p. 179, con la Figura 10-6, p. 178, y Figura 10-7, p. 180: los anillos de las rotondas y el ancho de su calzada.
+
+El manual no lleva código, y se nombra por las siglas de su editor. Se agregan cuatro de los seis vehículos, con «(ANE)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `mz-ane-utilitario` | Utilitário 4x4 | 2,10 | 5,80 | 2,33 | 0,90 | 3,40 | — | 1,50 | 7,3 | 32,149° |
+| `mz-ane-camion` | Camião simples | 2,60 | 11,00 | 4,30 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,753° |
+| `mz-ane-bus` | autocarro simples | 2,60 | 12,10 | 4,30 | 2,10 | 7,60 | — | 2,40 | 12,8 | 40,181° |
+| `mz-ane-semirremolque` | camião + semi-reboque | 2,60 | 15,00 | 4,30 | 1,20 | 4,80 + 8,43 | −0,63 | 1,20 | 13,7 | 22,599° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote al centro de sus dos ejes. «Enganches» da dónde va el pivote desde el eje trasero del tracto: por delante (−). El voladizo trasero es el de la última unidad.
+
+Las cotas y el radio del 4×4 (DV1) y del camión (DV2) son los mismos que en Kenia (RDM 1.3), cuyo manual dibuja también el giro del camión, del bus y del tracto con semirremolque.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería: las Figuras 4-1 y 4-3 lo trazan hasta la trayectoria de esa rueda.
+- **Rige el radio de la tabla,** 12,8 m en el camión y 13,7 m en el tracto con semirremolque, que el apartado 5.6 repite. Sus figuras trazan el giro con 12,5 m en esa rueda, los mismos que el apartado 5.9 da al tracto en las curvas cerradas, y pedirían un ángulo mayor.
+- **El bus lleva las ruedas a ras del costado,** como el de Kenia, cuya figura imprime los mismos tres radios. La Figura 4-2 las dibuja a caballo del costado, sin acotarlas. Con la cara exterior 0,13 m por fuera, los tres radios salen, a 5 cm, de un mismo ángulo, 40,592°. No se sigue ese dibujo, porque pide un ángulo mayor y las ruedas de un bus no asoman de su carrocería. A ras del costado, los tres no salen de un mismo ángulo, y rige el menor, el del radio de giro, 40,181°.
+- **La fila del bus no cierra:** suma 12,3 m, y su largo impreso es 12,1. La figura acota 2,4 m de voladizo trasero, y no 2,6, y con ellos cierra. Con 2,6 m, la cola saldría 2 cm más al entrar en el giro de la figura, y 5 cm más con el volante a tope antes de partir.
+- **La fila del tracto con semirremolque tampoco cierra:** suma 16,2 m, y su largo impreso es 15,2. Se toman las cotas de la figura, que suman sus 15,0 m. Son 0,20 m menos que en la tabla; con ellos en la cola, esta saldría menos de 1 cm más al girar.
+- **El ancho:** la tabla da 2,6 m, y las figuras del camión y del tracto con semirremolque, 2,5. Se toma el mayor.
+- **El pivote del semirremolque,** que el manual no acota, va 0,63 m delante del eje trasero del tracto. Es el centro del arco con que la Figura 4-3 dibuja el giro del frente del semirremolque, leído a escala: 0,62 m, redondeados hacia el lado que más barre. Ese frente va donde el arco corta los costados, 0,87 m delante del pivote. La traza interior de la figura, con sus 2,5 m de ancho, pide uno de 0,5 a 0,7 m delante del eje, según la salida. Con el que se toma y el ancho de la tabla, el modelo barre por dentro más que ella en las seis.
+- **La cola del tracto,** que la figura no acota, va 1,35 m detrás de su eje trasero, como en los de AASHTO.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla, 4,3 m, en el camión, en el bus y en el tracto con semirremolque, con un solo alto por conjunto. El 4×4 toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las figuras.
+- **Dibujos:** el 4×4 toma la forma de la serie 70 de Toyota. El bus es uno urbano a gas natural, como los que el Gobierno entrega a los municipios, con sus colores, verde y blanco, y las puertas a la izquierda, porque en Mozambique se circula por ese lado. Su techo va a 3,68 m, y el carenado de los cilindros de gas completa los 4,3 m de la norma. El camión y el tracto llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/ane.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, el pivote y las ruedas. Y hace el giro de 180° de las tres figuras, con la rueda delantera exterior en el radio desde el inicio:
+
+| Giro de 180° | Esquina, figura | Esquina, modelo | Interior, figura | Interior, modelo | Barrido, figura | Barrido, modelo |
+|---|---|---|---|---|---|---|
+| Camión, en los 12,5 m de su figura | 13,3 | 13,34 | 8,22 | 8,09 | 5,08 | 5,24 |
+| Camión, a giro máximo, en 12,8 m | 13,3 | 13,62 | 8,22 | 8,44 | 5,08 | 5,18 |
+| Bus, a giro máximo, en 12,8 m | 14,1 | 14,14 | 7,4 | 7,75 | 6,7 | 6,38 |
+| Tracto con semirremolque, en los 12,5 m de su figura | 13,0 | 13,01 | 5,48 | 5,23 | 7,52 | 7,78 |
+| Tracto con semirremolque, a giro máximo, en 13,7 m | 13,0 | 14,17 | 5,48 | 6,92 | 7,52 | 7,24 |
+
+En metros; el barrido sale de las cifras sin redondear. «Esquina» es el radio de la esquina delantera de la carrocería, e «Interior», lo más cerca del centro que pasa la rueda trasera interior. Los del bus están impresos. Los interiores de los otros dos se leyeron en el dibujo, a 5 cm, con los 12,5 m como escala.
+
+- **En la línea de su figura,** el camión y el tracto con semirremolque barren por dentro 0,13 y 0,25 m más que lo dibujado, por el ancho de la tabla y, en el segundo, también por el pivote. Con el pivote sobre el eje del tracto, el semirremolque pasaría 0,27 m por fuera de su traza.
+- **A giro máximo, el tracto con semirremolque barre menos que su figura,** que gira más cerrado que la tabla. La mayor diferencia no es la de la salida de 180°, sino la de 150° (`SEMITRAILER_NARROWER`):
+
+  | Salida | 60° | 90° | 120° | 150° | 180° |
+  |---|---|---|---|---|---|
+  | Interior de la figura, leído a 5 cm | 7,36 | 6,62 | 5,95 | 5,55 | 5,48 |
+  | Interior del modelo | 8,52 | 7,85 | 7,40 | 7,11 | 6,92 |
+  | Barrido que le falta | 0,02 | 0,07 | 0,29 | **0,40** | 0,28 |
+
+- **A giro máximo, el camión barre 0,10 m más que su figura** en la salida de 180°.
+- **El costado interior del bus pasa 0,30 m por fuera de los 7,4 m impresos** en un giro sostenido, y 0,35 m en el de la figura, que termina antes de llegar a él (`BUS_INNER_UNREACHED` y `BUS_INNER_UNREACHED_IN_180`). Lo que su cola sale de menos por el voladizo de la figura está en `BUS_TAIL_SHORTER`.
+- **Rotondas (Tabela 10-1).** El costado interior de los cuatro queda por fuera del radio interior en los ocho anillos. En los menores, el camión, el bus y el tracto con semirremolque no pueden girar tan cerrado: a tope, su esquina pasa por fuera del radio exterior hasta 0,62, 1,15 y 1,17 m (`OVER_THE_RING`). La tabla es la de otro vehículo, un articulado de 15,5 m con un solo eje al final de su semirremolque (p. 179). La misma página dice que los demás, también los rígidos de 11 y de 12 m, piden menos espacio, pero con los radios de la Tabela 4-1 no es así en esos anillos. La tabla deja 1 m de holgura: en la rotonda menor, de 28 m, el bus y el tracto con semirremolque pasarían 0,15 y 0,17 m por fuera del borde. En su anillo, el bus y el tracto caben desde la de 30,8 m, y el camión, desde la de 29,8 m.
+- **Ancho de la calzada en rotonda (Figura 10-7),** un gráfico de la administración de carreteras noruega, leído a 5 cm de 30 a 60 m de diámetro. El camión y el bus ocupan entre 0,19 m menos y 1 cm más que la calzada de su clase, y el tracto con semirremolque, de 0,18 a 0,88 m menos.
+
+Las trazas del modelo se superpusieron además a las Figuras 4-1 y 4-3, en sus seis salidas. Con la rueda en los 12,5 m, la interior pasa por dentro de la dibujada: en la mediana de cada salida, de 0,08 a 0,21 m en el tracto con semirremolque, y de 0,06 a 0,20 m en el camión, salvo en la de 30°, donde coinciden a 2 cm. Es una lectura sobre las imágenes, y no una prueba del repositorio.
+
+### Lo que no se agregó
+
+- **El DV5 y el DV6,** «Camião Típico de 5 eixos» y «Camião Típico de 6 eixos com Reboque». La tabla da su batalla en un solo número, 18,9 y 20,4 m, sin decir cómo se reparte entre el vehículo que tira y lo que arrastra, y no tienen figura: no se sabe cómo giran. Sus cotas tampoco cierran: suman 21,9 y 23,4 m, y sus largos impresos son 20,9 y 22 m. En las carreteras de gran volumen, el manual pide como vehículo de proyecto un camión con remolque («camião com atrelado»), salvo en terreno muy sinuoso (p. 39). La biblioteca no trae el de Mozambique: hay que tomar el de otra norma o crear uno propio.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

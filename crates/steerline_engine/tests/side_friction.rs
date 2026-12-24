@@ -1175,6 +1175,69 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Mozambique: el manual de la ANE de 2019, Tabela 4-3, p. 45, y la fila de f de
+/// su Tabela 5-1, p. 53, la de los radios mínimos, las dos de las carreteras
+/// pavimentadas. Difieren a 70, 100 y 120 km/h, y Steerline toma la menor.
+#[test]
+fn ane_2019_is_the_smaller_of_its_two_tables() {
+    // (km/h, f de la Tabela 4-3, f de la Tabela 5-1).
+    let rows: [(f64, f64, f64); 10] = [
+        (30.0, 0.21, 0.21),
+        (40.0, 0.19, 0.19),
+        (50.0, 0.17, 0.17),
+        (60.0, 0.16, 0.16),
+        (70.0, 0.14, 0.15),
+        (80.0, 0.13, 0.13),
+        (90.0, 0.12, 0.12),
+        (100.0, 0.10, 0.11),
+        (110.0, 0.10, 0.10),
+        (120.0, 0.095, 0.09),
+    ];
+    let smaller = rows.map(|(v, a, b)| (v, a.min(b)));
+    assert_eq!(Standard::MzAne2019.table(), &smaller);
+    // La Tabela 5-1 lleva además una columna de 85 km/h, con 0,13: la
+    // interpolación da algo menos.
+    let f = table_friction(Standard::MzAne2019, 85.0).0;
+    assert!((f - 0.125).abs() < 1e-9, "{f}");
+}
+
+/// Mozambique: la Tabela 5-1 da el radio mínimo por velocidad y peralte. Con la f
+/// de Steerline sale a lo más 8,3 m menor, a 60 km/h y con un 4 % de peralte: los
+/// 150 m impresos corresponden a una f de 0,15, y las dos tablas dan 0,16. A
+/// 100 km/h, donde la Tabela 5-1 lleva una f mayor, sale de 22 a 42 m mayor, y a
+/// 120 km/h, hasta 62 m.
+#[test]
+fn ane_2019_against_the_radii_of_its_table_5_1() {
+    // (km/h, radios impresos en m con un 4, 6, 8 y 10 % de peralte).
+    let printed = [
+        (30.0, [30.0, 27.0, 25.0, 25.0]),
+        (40.0, [55.0, 53.0, 50.0, 50.0]),
+        (50.0, [95.0, 85.0, 80.0, 75.0]),
+        (60.0, [150.0, 135.0, 120.0, 110.0]),
+        (70.0, [220.0, 190.0, 175.0, 155.0]),
+        (80.0, [300.0, 265.0, 240.0, 210.0]),
+        (85.0, [350.0, 305.0, 280.0, 245.0]),
+        (90.0, [400.0, 350.0, 320.0, 285.0]),
+        (100.0, [520.0, 455.0, 415.0, 370.0]),
+        (110.0, [660.0, 580.0, 530.0, 475.0]),
+        (120.0, [810.0, 720.0, 660.0, 605.0]),
+    ];
+    let (mut shorter, mut longer) = (0.0_f64, 0.0_f64);
+    for (v, radii) in printed {
+        let f = table_friction(Standard::MzAne2019, v).0;
+        for (r, e) in radii.into_iter().zip([0.04, 0.06, 0.08, 0.10]) {
+            let gap = min_radius(v, e, f) - r;
+            if v == 100.0 {
+                assert!((22.0..43.0).contains(&gap), "{e}: {gap}");
+            }
+            shorter = shorter.max(-gap);
+            longer = longer.max(gap);
+        }
+    }
+    assert!((shorter - 8.3).abs() < 0.05, "{shorter}");
+    assert!((longer - 62.2).abs() < 0.05, "{longer}");
+}
+
 /// Armenia: la tabla 7 de la HHShN 32-01-2022 (punto 31). Con un 6 % de peralte,
 /// el mayor de su tabla 17, su fórmula (1), la de Steerline, da a menos de un 10 %
 /// los radios mínimos que imprime su tabla 6 para los tramos accidentados y de
@@ -1714,7 +1777,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::ZaRedBook2000,
             Standard::GhRdg2023,
             Standard::HnSoptravi1996,
-            Standard::AmHhshn2022
+            Standard::AmHhshn2022,
+            Standard::MzAne2019
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1743,6 +1807,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::GhRdg2023.id(), "rdg-2023");
     assert_eq!(Standard::HnSoptravi1996.id(), "soptravi-1996");
     assert_eq!(Standard::AmHhshn2022.id(), "hhshn-32-01-2022");
+    assert_eq!(Standard::MzAne2019.id(), "ane-2019");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

@@ -502,7 +502,8 @@ mod tests {
                 "Red Book 2000 (Sudáfrica)",
                 "RDG 2023 (Ghana)",
                 "SOPTRAVI 1996 (Honduras)",
-                "HHShN 32-01 (Armenia)"
+                "HHShN 32-01 (Armenia)",
+                "ANE 2019 (Mozambique)"
             ]
         );
         assert_eq!(index, 0);

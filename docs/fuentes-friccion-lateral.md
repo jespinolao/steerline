@@ -542,6 +542,22 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|
 | f | 0,18 | 0,17 | 0,16 | 0,15 | 0,14 | 0,13 | 0,12 | 0,09 | 0,08 |
 
+## ANE 2019 (Mozambique)
+
+**Basada en** el *Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas (ANE) de Mozambique, 2019, por velocidad, de 30 a 120 km/h: la Tabela 4-3 «Factores de fricção», p. 45, fila «Factores de atrito lateral», «Revestida», y, donde da menos, la fila «Factor de atrito lateral (f)» de la Tabela 5-1 «Raios mínimos de curvas horizontais para estradas revestidas (m)», p. 53. Recopilada el 2026-12-24.
+
+- **Su nombre.** «ANE», las siglas de la administración de carreteras, porque el manual no lleva código, y su año.
+- **La tabla.** La de las carreteras pavimentadas. En las no pavimentadas, la Tabela 4-3 da menos, de 0,165 a 30 km/h a 0,09 a 110 km/h, y lo mismo a 120. La Tabela 5-2 (p. 53), la de sus radios mínimos, baja algo más a 60, 80 y 100 km/h: 0,12, 0,10 y 0,09. En una de ellas, la casilla **Fricción lateral** acepta ese valor.
+- **Las dos f del manual.** La fórmula del manual, que es la de Steerline (Equação 5.1, p. 52), remite para f a la sección de la Tabela 4-3. La Tabela 5-1, la de los radios mínimos, lleva además una fila propia: 0,15 y no 0,14 a 70 km/h, 0,11 y no 0,10 a 100 km/h, y 0,09 y no 0,095 a 120 km/h. Steerline toma la menor de las dos (lado seguro). A 85 km/h, que solo está en la Tabela 5-1, con 0,13, la interpolación da 0,125.
+- **Los radios de la Tabela 5-1.** Con esta f salen a lo más 8,3 m menores que los impresos: a 60 km/h y con un 4 % de peralte, 142 m, y no 150. Esos 150 m corresponden a una f de 0,15, y las dos tablas dan 0,16. También salen mayores, hasta 62 m: a 120 km/h y con un 4 %, 872 m, y no 810, que corresponden a una f de 0,10 (prueba `ane_2019_against_the_radii_of_its_table_5_1`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Las curvas del apéndice D.** La Figura D2 (p. 268) reúne las de varios investigadores, de 1938 a 1949. La más baja pasa por debajo de las dos tablas de 40 a 60 km/h, con unos 0,167 a 40, 0,160 a 50 y 0,153 a 60. El manual las da como ilustración (apartado 4.3.2, p. 44), y rigen sus tablas.
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,21, por su regla general. En una curva de 15 m sin peralte da 20,0 km/h, como el RDM 1.3.
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,09, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,09 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013 y la BC MoTI 2019, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

@@ -1,0 +1,55 @@
+# Bus DV3 12,10 m (ANE): el «autocarro simples», bus de dos ejes, vehículo de
+# diseño de Mozambique, Manual de Dimensionamento Geométrico de la ANE (2019),
+# Tabela 4-1, DV3.
+id = "mz-ane-bus"
+name = "Bus DV3 12,10 m (ANE)"
+class = "autocarro simples"
+# atan(7.60 / (sqrt(12.80² - 7.60²) - 1.30)) = 40.181°
+max_steer = 0.701286
+silueta = "bus"
+
+[[units]]
+length = 12.100
+width = 2.600
+height = { metres = 4.3, basis = "design", document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)", locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV3, columna «Altura (m)»: 4,3" }
+front_overhang = 2.100
+rear_overhang = 2.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV3, «autocarro simples»: largo 12,1, ancho 2,6, voladizos 2,1 y 2,6 y batalla 7,6 m; Figura 4-2 «Dimensões e raio de viragem para um autocarro simples (DV3)», p. 42: «2,4m», «7,6m» y «2,1m», y «2,6m» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La fila de la tabla no cierra: 2,10 + 7,60 + 2,60 = 12,30 m, y el largo impreso es 12,1. La figura acota 2,4 m donde la tabla dice 2,6, y con esa cota cierra: 2,10 + 7,60 + 2,40 = 12,10 m. Con 2,60 m, la cola saldría 2 cm más al entrar en el giro de la figura, y 5 cm más con el volante a tope antes de partir (prueba crates/steerline_engine/tests/ane.rs). El voladizo de 2,1 m es el delantero, como en la tabla: lo es en la planta con que la figura empieza el giro, y la planta acotada lleva el frente a la derecha"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV3, «autocarro simples»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos; la Figura 4-2 dibuja las ruedas a caballo del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento: el manual no da vías ni neumáticos. El borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), como en los demás vehículos del manual y en el bus de Kenia, cuya figura imprime los mismos radios, con un neumático de 0,30 m, como en ese bus: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. La Figura 4-2 las dibuja con la cara exterior de 0,09 a 0,17 m por fuera del costado, y los tres radios que imprime salen, a 5 cm, de un mismo ángulo, 40,592°, con 0,13 m por fuera. No se sigue ese dibujo, porque pide un ángulo mayor y las ruedas de un bus no asoman de su carrocería. Por eso, la rueda trasera interior pasa más lejos del centro que en la figura (ver la fuente de max_steer)"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV3, «autocarro simples»: «Raio de giro mínimo (m)», 12,8; apartado 5.6, p. 60, con la misma cifra; Figura 4-2 «Dimensões e raio de viragem para um autocarro simples (DV3)», p. 42: «12,8m RAIO DE VIRAGEM», «14,1m MAX» y «7,4m MIN»; apartado 5.9, p. 65: los 14,1 m son el radio exterior mínimo del DV3"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como en las figuras del manual. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 12,80 m: atan(7,60 / (√(12,80² − 7,60²) − 1,30)) = 40,181°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura da además el radio máximo, 14,1 m, el de la esquina delantera de la carrocería, y el mínimo, 7,4 m, el de la rueda trasera interior. Con las ruedas a ras del costado, las tres cifras no salen de un mismo ángulo, y rige el menor, el del radio de giro: la esquina delantera exterior pasa a 14,15 m, y el costado interior, a 7,70 m, 0,30 m por fuera del impreso (prueba crates/steerline_engine/tests/ane.rs)"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV3, «autocarro simples»; Figuras 4-1 a 4-3, pp. 41 a 43: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -1332,6 +1332,7 @@ mod tests {
                 Standard::AmHhshn2022,
                 "Fricción: según la tabla HHShN 32-01",
             ),
+            (Standard::MzAne2019, "Fricción: según la tabla ANE 2019"),
         ] {
             let settings = SpeedSettings {
                 standard,

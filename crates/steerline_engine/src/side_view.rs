@@ -487,6 +487,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("am-hhshn-bus", 0) => &[0.0, 1.3],
         ("am-hhshn-camion", 0) | ("am-hhshn-camion-remolque", 0) => &[-0.7, 0.7],
         ("am-hhshn-semirremolque", 1) => &[-1.33, 0.0, 1.33],
+        // El semirremolque de Mozambique (ANE, 2019), con los 1,2 m entre sus dos
+        // ejes que acota la Figura 4-3.
+        ("mz-ane-semirremolque", 1) => &[-0.6, 0.6],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1759,7 +1762,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 360);
+        assert_eq!(vehicles.len(), 364);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

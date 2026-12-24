@@ -1,0 +1,70 @@
+# Tracto con semirremolque DV4 15,00 m (ANE): el «camião + semi-reboque»,
+# tracto de dos ejes y semirremolque de dos, vehículo de diseño de Mozambique,
+# Manual de Dimensionamento Geométrico de la ANE (2019), Tabela 4-1, DV4.
+id = "mz-ane-semirremolque"
+name = "Tracto con semirremolque DV4 15,00 m (ANE)"
+class = "camião + semi-reboque"
+# atan(4.80 / (sqrt(13.70² - 4.80²) - 1.30)) = 22.599°
+max_steer = 0.394433
+silueta = "semirremolque"
+
+[[units]]
+length = 7.350
+width = 2.600
+height = { metres = 4.3, basis = "design", document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)", locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV4, columna «Altura (m)»: 4,3", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en los de Kenia" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.630
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.000
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.500
+width = 2.600
+height = { metres = 4.3, basis = "design", document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)", locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV4, columna «Altura (m)»: 4,3" }
+front_overhang = 0.870
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 8.430
+
+[units.rear_axle]
+position = 9.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV4, «camião + semi-reboque»: largo 15,2, ancho 2,6, voladizos 1,2 y 1,8 y batalla 13,2 m; Figura 4-3 «Dimensões e raio de viragem para uma combinação Semi-Reboque», p. 43: «1,2», «4,8», «7,2», «1,2», «0,6» y «15,0m», y «2,5m» de ancho; su título: «15m global»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Se toman las cotas de la figura, que cierran su largo: 1,20 + 4,80 + 7,20 + 1,20 + 0,60 = 15,00 m. La fila de la tabla no cierra, 1,2 + 13,2 + 1,8 = 16,2 m frente a los 15,2 impresos: su batalla llega al último eje (4,8 + 7,2 + 1,2 = 13,2 m), y su voladizo trasero sale del penúltimo (1,2 + 0,6 = 1,8 m). El conjunto queda 0,20 m más corto que en la tabla; con ellos en la cola, esta saldría menos de 1 cm más al girar. De ancho, la tabla da 2,6 m y la figura rotula 2,5 m: se toma el mayor (lado seguro). El par del semirremolque se trata con un eje equivalente en su centro, a 7,20 + 0,60 = 7,80 m del eje trasero del tracto y a 0,60 + 0,60 = 1,20 m de la cola. El manual no acota el pivote, pero la figura dibuja con un arco el giro del frente del semirremolque: leído a ±0,02 m, con los 15,0 m de largo como escala, su centro queda a 5,38 m del frente del tracto y corta los costados a 4,50 m. El pivote va en ese centro, 0,62 m delante del eje trasero del tracto, redondeado a 0,63 m, hacia el lado que más barre, y el frente del semirremolque, donde el arco corta los costados, 0,87 m delante del pivote: 7,80 + 0,63 = 8,43 m del pivote al eje equivalente. La traza interior que dibuja la figura, con sus 2,5 m de ancho, pide un pivote de 0,5 a 0,7 m delante del eje, según la salida. Con este y los 2,60 m de la tabla, el modelo barre por dentro más que ella en las seis; con el pivote sobre el eje, en el giro de 180° barrería 0,27 m menos (prueba crates/steerline_engine/tests/ane.rs). La cola del tracto, que la figura no acota, va 1,35 m detrás del centro de su eje trasero, como en los de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV4, «camião + semi-reboque»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos; la Figura 4-3 dibuja las ruedas a ras del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento: el manual no da vías ni neumáticos. El borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), donde lo dibuja la figura, con un neumático de 0,30 m, como en los vehículos de diseño de Kenia: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV4, «camião + semi-reboque»: «Raio de giro mínimo (m)», 13,7; apartado 5.6, p. 60, con la misma cifra; Figura 4-3 «Dimensões e raio de viragem para uma combinação Semi-Reboque», p. 43: «R2 = 12,5», hasta la trayectoria «RODA DIANTEIRA EXTERIOR», y «B = 0,5m», de ella a la de «SALIÊNCIA»; apartado 5.9, p. 65, sobre las curvas cerradas: 12,5 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como rotula la figura. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,80 m, w = 2,60 m y R = 13,70 m: atan(4,80 / (√(13,70² − 4,80²) − 1,30)) = 22,599°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura traza el giro con 12,5 m en esa rueda, y la tabla y el texto dan 13,7 m: se toma el radio mayor, que da el ángulo menor. A ese ángulo, la esquina delantera exterior de la carrocería pasa a 14,17 m, y en el giro de 180° el conjunto barre 7,24 m, 0,28 m menos que la figura, que gira más cerrado; en el de 150° es donde más le falta, 0,40 m. Con los 12,5 m de la figura, esa esquina pasaría a 13,01 m, los 12,5 + 0,5 = 13,0 m que ella da, y el conjunto barrería más que lo que ella dibuja (prueba crates/steerline_engine/tests/ane.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV4, «camião + semi-reboque»; Figuras 4-1 a 4-3, pp. 41 a 43: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

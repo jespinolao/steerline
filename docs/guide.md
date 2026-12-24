@@ -223,6 +223,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **RDG 2023 (Ghana)**: based on Table 7.2 of the *Ghana Road Design Guide 2023* of the Ministry of Roads and Highways, the side friction that it recommends for design; from 20 to 120 km/h. It is the same as the Japanese one, value by value. On the ramps of interchanges, the guide allows tighter curves, without saying with what friction: there, the **Side friction** field accepts another value.
 - **SOPTRAVI 1996 (Honduras)**: based on Tabla 3-I-6 of SOPTRAVI's *Manual de Carreteras*, volume 3, *Instrucciones de Diseño* (December 1996), the one of the absolute minimum radii, which gives the same friction with any superelevation; from 30 to 100 km/h. On the curves of an intersection, the manual says that a higher friction is accepted, and gives no figures.
 - **HHShN 32-01 (Armenia)**: based on Table 7 of Armenia's construction norms for roads (*Avtomobilayin chanaparhner*, HHShN 32-01-2022); from 40 to 150 km/h. It applies outside towns and villages: on streets, the Armenian rules (HHKN 30-101-2025, Table 9) give 0.01 less from 40 to 60 km/h; write that value in the **Side friction** field.
+- **ANE 2019 (Mozambique)**: based on the *Manual de Dimensionamento Geométrico* of the Administração Nacional de Estradas (2019), the smaller of its two tables for paved roads, Tabela 4-3 and Tabela 5-1; from 30 to 120 km/h. On unpaved roads the manual gives less: write that value in the **Side friction** field.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013 and the BC MoTI 2019) to 24.7 km/h (the SCT).
 
@@ -855,6 +856,15 @@ And five design vehicles of Armenia, those of its construction norms for roads, 
 | `am-hhshn-camion` | Truck, 12.00 m | Բեռնատար ավտոմեքենա |
 | `am-hhshn-semirremolque` | Tractor-semitrailer, 16.50 m | Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից |
 | `am-hhshn-camion-remolque` | Truck with trailer, 19.80 m | Ավտոգնացք, բաղկացած բեռնատարից և կցորդից |
+
+And four design vehicles of Mozambique, those of the *Manual de Dimensionamento Geométrico* of its Administração Nacional de Estradas (ANE, 2019): a 4×4, a truck, a bus and a tractor-semitrailer. The table gives their dimensions and the radius of the outer front wheel, and each vehicle puts its wheel there. The rows of the bus and of the tractor-semitrailer do not add up to their lengths: they are completed with the dimensions of their figures, and the position of the kingpin is also read on that of the latter. The inner side of the bus passes 0.30 m outside the radius that its figure prints, like that of Kenya's bus, and the tractor-semitrailer sweeps less than its own figure, which turns tighter than the table: 0.28 m in the 180° turn and 0.40 m in the 150° one. The 4×4 is 2.33 m high, like the Toyota Land Cruiser 78 with its roof rack, and not the 1.3 m that the table prints. The other two, the DV5 and the DV6, are left out, because the table does not say how their wheelbase is split. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `mz-ane-utilitario` | 4×4 utility vehicle DV1, 5.80 m | Utilitário 4x4 |
+| `mz-ane-camion` | Truck DV2, 11.00 m | Camião simples |
+| `mz-ane-bus` | Bus DV3, 12.10 m | autocarro simples |
+| `mz-ane-semirremolque` | Tractor-semitrailer DV4, 15.00 m | camião + semi-reboque |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

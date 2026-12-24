@@ -223,6 +223,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **RDG 2023 (Ghana)**: basada en la Table 7.2 de la *Ghana Road Design Guide 2023* del Ministry of Roads and Highways, la de la fricción que recomienda para el diseño; de 20 a 120 km/h. Es la misma que la japonesa, valor por valor. En los ramales de los enlaces, la guía admite curvas más cerradas, sin decir con qué fricción: en ellos, la casilla **Fricción lateral** acepta otro valor.
 - **SOPTRAVI 1996 (Honduras)**: basada en la Tabla 3-I-6 del *Manual de Carreteras* de la SOPTRAVI, tomo 3, *Instrucciones de Diseño* (diciembre de 1996), la de los radios mínimos absolutos, que da la misma fricción con cualquier peralte; de 30 a 100 km/h. En las curvas de una intersección, el manual dice que se acepta una fricción mayor, y no da cifras.
 - **HHShN 32-01 (Armenia)**: basada en la tabla 7 de las normas de construcción de carreteras de Armenia (*Avtomobilayin chanaparhner*, HHShN 32-01-2022); de 40 a 150 km/h. Rige fuera de los poblados: en las calles, las reglas armenias (HHKN 30-101-2025, tabla 9) dan 0,01 menos de 40 a 60 km/h, y ese valor se escribe en la casilla **Fricción lateral**.
+- **ANE 2019 (Mozambique)**: basada en el *Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas (2019), la menor de sus dos tablas de las carreteras pavimentadas, la Tabela 4-3 y la Tabela 5-1; de 30 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013 y la BC MoTI 2019) a 24,7 km/h (la SCT).
 
@@ -855,6 +856,15 @@ Y cinco vehículos de diseño de Armenia, los de sus normas de construcción de 
 | `am-hhshn-camion` | Camión, 12,00 m | Բեռնատար ավտոմեքենա |
 | `am-hhshn-semirremolque` | Tracto con semirremolque, 16,50 m | Ավտոգնացք, բաղկացած թամբային քարշակից և կիսակցորդից |
 | `am-hhshn-camion-remolque` | Camión con remolque, 19,80 m | Ավտոգնացք, բաղկացած բեռնատարից և կցորդից |
+
+Y cuatro vehículos de diseño de Mozambique, los del *Manual de Dimensionamento Geométrico* de su Administração Nacional de Estradas (ANE, 2019): un 4×4, un camión, un bus y un tracto con semirremolque. La tabla da sus medidas y el radio de la rueda delantera exterior, y ahí la pone cada vehículo. Las filas del bus y del tracto con semirremolque no suman su largo: se completan con las cotas de sus figuras, y en la del segundo se lee también dónde va el pivote. El costado interior del bus pasa 0,30 m por fuera del radio que imprime su figura, como el del bus de Kenia, y el tracto con semirremolque barre menos que la suya, que gira más cerrado que la tabla: 0,28 m en el giro de 180° y 0,40 m en el de 150°. El 4×4 mide 2,33 m de alto, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla. Quedan fuera los otros dos, el DV5 y el DV6, porque la tabla no dice cómo se reparte su batalla. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `mz-ane-utilitario` | Utilitario 4×4 DV1, 5,80 m | Utilitário 4x4 |
+| `mz-ane-camion` | Camión DV2, 11,00 m | Camião simples |
+| `mz-ane-bus` | Bus DV3, 12,10 m | autocarro simples |
+| `mz-ane-semirremolque` | Tracto con semirremolque DV4, 15,00 m | camião + semi-reboque |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

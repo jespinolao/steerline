@@ -80,6 +80,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 新西兰 | RTS 18 | 4 | — |
 | 加纳 | RDG | 7 | RDG 2023 |
 | 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |
+| 莫桑比克 | ANE | 4 | ANE 2019 |
 | 南非 | Red Book 2000 | 5 | Red Book 2000 |
 
 ¹ 尺寸来自用户的请求。目前 17 种车辆中有 5 种已与 CROW 的数据核对。

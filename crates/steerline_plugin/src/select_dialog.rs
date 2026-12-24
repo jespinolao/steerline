@@ -48,6 +48,7 @@ pub enum Category {
     Honduras,
     Croatia,
     Armenia,
+    Mozambique,
     Car,
     Suv,
     Pickup,
@@ -68,7 +69,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 53] = [
+const CATEGORIES: [Category; 54] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -104,6 +105,7 @@ const CATEGORIES: [Category; 53] = [
     Category::Honduras,
     Category::Croatia,
     Category::Armenia,
+    Category::Mozambique,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -163,6 +165,7 @@ impl Category {
             Category::Honduras => tr!("category", "hn-soptravi"),
             Category::Croatia => tr!("category", "hr-hc"),
             Category::Armenia => tr!("category", "am-hhshn"),
+            Category::Mozambique => tr!("category", "mz-ane"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -315,6 +318,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Croatia
     } else if v.id.starts_with("am-hhshn-") {
         Category::Armenia
+    } else if v.id.starts_with("mz-ane-") {
+        Category::Mozambique
     } else {
         Category::Custom
     }
@@ -393,6 +398,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Honduras => " (SOPTRAVI)",
         Category::Croatia => " (HC)",
         Category::Armenia => " (HHShN 32-01)",
+        Category::Mozambique => " (ANE)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1135,7 +1141,14 @@ mod tests {
             label("hk-tpdm-contenedor"),
             "Tracto con semirremolque portacontenedor 16,00 m"
         );
-        assert_eq!(label("ke-rdm-utilitario"), "Utilitario 4×4 DV1 5,80 m");
+        assert_eq!(
+            label("ke-rdm-utilitario"),
+            "Utilitario 4×4 DV1 5,80 m (RDM 1.3)"
+        );
+        assert_eq!(
+            label("mz-ane-utilitario"),
+            "Utilitario 4×4 DV1 5,80 m (ANE)"
+        );
         assert_eq!(label("nl-crow-automovil"), "Automóvil 4,88 m (CROW)");
         assert_eq!(label("nl-crow-camion"), "Camión 12,00 m (CROW)");
         assert_eq!(
@@ -1416,6 +1429,7 @@ mod tests {
             "hn-soptravi-mio",
             "hr-hc-mio",
             "am-hhshn-mio",
+            "mz-ane-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

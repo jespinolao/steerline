@@ -1,0 +1,55 @@
+# Camión DV2 11,00 m (ANE): el «Camião simples», camión de dos ejes, vehículo
+# de diseño de Mozambique, Manual de Dimensionamento Geométrico de la ANE
+# (2019), Tabela 4-1, DV2.
+id = "mz-ane-camion"
+name = "Camión DV2 11,00 m (ANE)"
+class = "Camião simples"
+# atan(6.50 / (sqrt(12.80² - 6.50²) - 1.30)) = 33.753°
+max_steer = 0.589103
+silueta = "camion"
+
+[[units]]
+length = 11.000
+width = 2.600
+height = { metres = 4.3, basis = "design", document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)", locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV2, columna «Altura (m)»: 4,3" }
+front_overhang = 1.500
+rear_overhang = 3.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.000
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV2, «Camião simples»: largo 11,0, ancho 2,6, voladizos 1,5 y 3,0 y batalla 6,5 m; Figura 4-1 «Dimensões e raio de viragem para um camião simples (DV2)», p. 41: «1,5», «6,5», «3,0» y «11,0m», y «2,5m» de ancho"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 6,50 + 3,00 = 11,00 m. De ancho, la tabla da 2,6 m y la figura rotula 2,5 m: se toma el mayor (lado seguro)"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV2, «Camião simples»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos; la Figura 4-1 dibuja las ruedas a ras del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento: el manual no da vías ni neumáticos. El borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), donde lo dibuja la figura, con un neumático de 0,30 m, como en los vehículos de diseño de Kenia: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV2, «Camião simples»: «Raio de giro mínimo (m)», 12,8; apartado 5.6, p. 60, con la misma cifra; Figura 4-1 «Dimensões e raio de viragem para um camião simples (DV2)», p. 41: «R2 = 12.5m», hasta la trayectoria «RODA DIANTEIRA EXTERIOR», y «B = 0,8m», de ella a la de «SALIÊNCIA»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior, como rotula la figura. Se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,50 m, w = 2,60 m y R = 12,80 m: atan(6,50 / (√(12,80² − 6,50²) − 1,30)) = 33,753°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura traza el giro con 12,5 m en esa rueda, y la tabla y el texto dan 12,8 m: se toma el radio mayor, que da el ángulo menor (lado seguro). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 13,62 m, y el costado interior, a 8,43 m, y en el giro de 180° barre 5,18 m, 0,10 m más que la figura. Con los 12,5 m de la figura, esa esquina pasaría a 13,34 m, los 12,5 + 0,8 = 13,3 m que ella da (prueba crates/steerline_engine/tests/ane.rs)"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Tabela 4-1 «Características do veículo de projecto», p. 40, fila DV2, «Camião simples»; Figuras 4-1 a 4-3, pp. 41 a 43: dibujan las plantas como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"
