@@ -88,6 +88,8 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("nl-crow-casa-rodante", 0) => return commercial::integral_motor_home(sketch),
         ("id-pdgj-bomberos-2-ejes", 0) => return diseno::pumper(sketch),
         ("id-pdgj-bomberos-3-ejes", 0) => return diseno::pumper(sketch),
+        ("ie-dngeo-camion", 0) => return commercial::truck_with_cab(sketch, 2.07),
+        ("ie-dngeo-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.185),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -128,6 +130,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ) => return commercial::cabover_tractor(sketch, 2.35),
         ("id-pdgj-semirremolque-4-ejes", 0) => return commercial::cabover_tractor(sketch, 2.7),
         ("id-pdgj-semirremolque-6-ejes", 0) => return commercial::cabover_tractor(sketch, 2.35),
+        ("ie-dngeo-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.35),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como

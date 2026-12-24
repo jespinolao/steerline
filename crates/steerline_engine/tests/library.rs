@@ -128,6 +128,8 @@ fn only_the_sources_of_a_body_plan_name_it() {
 /// their sheet gives the width over the rear wheels: the O 500 U's rear view gives
 /// 2 464 mm over them, narrower than the 2 515 mm of its front view; Sweden's VGU
 /// prints the 2,6 m of the plough truck, narrower than its 3,7 m blade;
+/// Ireland's DN-GEO-03060 prints the track of each vehicle, up to 0,10 m inside
+/// each side of its body;
 /// Taiwan's MOTC draws the car's wheels 0,15 m inside each side of its body; and
 /// request no. 28 gives the outer width of the wheels of the Netherlands'
 /// vehicles.
@@ -159,6 +161,7 @@ fn rear_wheel_traces_match_the_documented_width() {
             && !matches!(v.class.as_str(), "Bus" | "Camión"))
             || unit.rear_axle.track == 0.0
             || v.id.starts_with("nl-crow-")
+            || v.id.starts_with("ie-dngeo-")
             || WIDTH_OVER_THE_REAR_WHEELS.contains(&v.id.as_str());
         let half = if has_documented_wheel_envelope {
             (unit.rear_axle.track + unit.rear_axle.tyre_width) / 2.0
@@ -233,10 +236,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 289);
+    assert_eq!(ids.len(), 295);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 289);
+    assert_eq!(ids.len(), 295);
 }
 
 #[test]
@@ -382,6 +385,7 @@ fn every_builtin_names_its_silhouette() {
             | "nl-crow-automovil-remolque"
             | "nl-crow-automovil-bote"
             | "id-pdgj-automovil"
+            | "ie-dngeo-automovil"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -433,6 +437,7 @@ fn every_builtin_names_its_silhouette() {
             | "id-pdgj-bus-8"
             | "id-pdgj-bus-urbano-12"
             | "id-pdgj-bus-12"
+            | "ie-dngeo-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -493,6 +498,8 @@ fn every_builtin_names_its_silhouette() {
             | "id-pdgj-bomberos-3-ejes"
             | "id-pdgj-camion-3-ejes"
             | "id-pdgj-camion-12"
+            | "ie-dngeo-camion"
+            | "ie-dngeo-camion-remolque"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -548,6 +555,7 @@ fn every_builtin_names_its_silhouette() {
             | "aashto-wb-28d"
             | "id-pdgj-semirremolque-4-ejes"
             | "id-pdgj-semirremolque-6-ejes"
+            | "ie-dngeo-semirremolque"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"
@@ -559,6 +567,7 @@ fn every_builtin_names_its_silhouette() {
             | "dk-vr-bus-biarticulado"
             | "ke-rdm-bus-articulado"
             | "nl-crow-bus-articulado"
+            | "ie-dngeo-bus-articulado"
             | "aashto-a-bus" => BusArticulado,
             id if id.starts_with("ficha-") => silhouette_of_class(&v.class)
                 .unwrap_or_else(|| panic!("{id}: clase inesperada {}", v.class)),

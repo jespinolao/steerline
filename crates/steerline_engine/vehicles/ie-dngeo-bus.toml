@@ -1,0 +1,57 @@
+# Bus 12,00 m (DN-GEO-03060): el «'Standard' Rigid Bus», bus de dos ejes y un
+# piso, vehículo de diseño de las intersecciones de Irlanda, Transport
+# Infrastructure Ireland, Geometric Design of Junctions, DN-GEO-03060 (mayo de
+# 2023), Appendix A, p. 171. Su alto es el del BYD ADL Enviro200EV que circula
+# allá, y no los 3,069 m de la norma.
+id = "ie-dngeo-bus"
+name = "Bus 12,00 m (DN-GEO-03060)"
+class = "'Standard' Rigid Bus"
+# atan(6.000 / (sqrt(10.771² - 8.800²) - 1.275)) = 50.558°
+max_steer = 0.882402
+silueta = "bus"
+
+[[units]]
+length = 12.000
+width = 2.550
+height = { metres = 3.4, basis = "reference", document = "BYD y Alexander Dennis · «BYD ADL Enviro200EV — United Kingdom & Ireland», ficha técnica, edición 02/21", locator = "hoja única, «Dimensions»: «9.6m, 10.2m, 10.9m or 11.6m length / 2.47m width / 3.4m height»", derived = "La norma imprime 3,069 m («Overall Body Height», Appendix A «Design Vehicles», p. 171, «'Standard' Rigid Bus»), menos que el bus eléctrico de un piso y unos 12 m que circula en Irlanda. Se toma el alto de ese bus, el BYD ADL Enviro200EV, que hace el servicio urbano de Athlone desde enero de 2023 (Alexander Dennis, nota de prensa del 23 de enero de 2023): 3,4 m, 3,400 m, el que su ficha para el Reino Unido e Irlanda da a todos sus largos, que llegan a 11,6 m. Queda bajo el máximo legal de Irlanda, 4,65 m (S.I. No. 366/2008). El Enviro200EV que lo siguió, con otro tren motriz, mide 3,3 m (Alexander Dennis, ficha técnica, edición 11/24, p. 2)" }
+front_overhang = 2.800
+rear_overhang = 3.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.800
+track = 2.050
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.800
+track = 2.050
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «'Standard' Rigid Bus»: lámina acotada: «12», «2.8» y «6»; «Overall Length», 12,000 m, y «Overall Width», 2,550 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La lámina no acota el voladizo trasero, que es lo que cierra el largo: 12,00 − 2,80 − 6,00 = 3,20 m"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «'Standard' Rigid Bus»: «Track Width», 2,350 m, y «Overall Width», 2,550 m; la lámina no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina no dice entre qué puntos mide la vía. Se lee entre las caras exteriores de los neumáticos, porque en tres vehículos del mismo apéndice, entre ellos el camión rígido y el bus articulado, es igual al ancho de la carrocería, y entre centros los neumáticos asomarían de ella. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,350 − 0,30 = 2,050 m en los dos ejes. Las caras exteriores quedan 0,100 m por dentro del costado, donde las pone la norma"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «'Standard' Rigid Bus»: «Wall to Wall Turning Radius», 10,771 m; apartado 4.2.5, p. 30, y Figure 4.2 «Tracking Width and Swept Path of Vehicle», p. 31: qué recorren los neumáticos y qué la carrocería"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina solo da el radio entre muros, el que recorre la carrocería («Swept Path»), y no el de la rueda. Lo traza su punto más exterior, la esquina delantera, que en un vehículo de diseño es viva: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,00 m, a = 2,80 m, w = 2,55 m y R = 10,771 m: atan(6,00 / (√(10,771² − 8,80²) − 1,275)) = 50,558°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 8,56 m del centro de giro, y el costado interior, a 3,66 m. Un bus real de casi las mismas medidas cabe en ese radio: la ficha del Mercedes-Benz eCitaro de la biblioteca da 21,214 m al círculo de giro de su carrocería, 10,607 m de radio. El ángulo sale mayor que el de ese bus, 49,190°, porque su frente es redondeado: con esquinas como las suyas, de 0,40 m de radio, estos 10,771 m pedirían 49,044°"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «'Standard' Rigid Bus»: la lámina solo dibuja la vista lateral"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

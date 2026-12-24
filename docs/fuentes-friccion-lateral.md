@@ -465,6 +465,7 @@ Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velo
 
 ## Lo que falta
 
+- **Irlanda:** no está. La *Rural Road Link Design* de Transport Infrastructure Ireland (DN-GEO-03031, mayo de 2023), como el CD 109 británico, da radios mínimos por velocidad y peralte (Table 1.3, p. 10, y Table 9.3, p. 83), no una fricción por velocidad. La que se deduce de ellos depende del escalón de radio, no de la velocidad: unos 0,06 en el mínimo deseable, con 5 % de peralte, y unos 0,37 cuatro escalones más abajo, con 7 %. Su Figure 3.1 (p. 23) rotula la fuerza lateral que toma el pavimento, de 0,04 a 0,12, también según el peralte.
 - **Nueva Zelanda:** no está. La Part 3 de Austroads pide a los proyectistas neozelandeses seguir usando, hasta nuevo aviso, el capítulo 2 del *State Highway Geometric Design Manual (Draft)* de la NZ Transport Agency (2000) (apartado 7.7.2, p. 204), que no se leyó.
 - **Hong Kong:** el *Transport Planning and Design Manual* (volumen 2, capítulo 3, agosto de 2026) no trae fricción lateral. Da radios y peraltes por velocidad (Table 3.3.3.1) y la relación entre los dos (apartado 3.3.3), que, como en el CD 109 británico, no fijan una f por velocidad: no está.
 - **La JTG D20-2017** (China), la norma de trazado de carreteras: no trae tabla de fricción lateral. La que se deduce de los radios mínimos de su tabla 7.3.2 sube y baja con la velocidad, porque sus radios pequeños están redondeados, y Steerline pide una f que no suba con la velocidad: no está.

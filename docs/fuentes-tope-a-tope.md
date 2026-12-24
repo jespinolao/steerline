@@ -5,13 +5,13 @@ Recopilado entre el 2026-11-30 y el 2026-12-24. El tiempo de tope a tope es lo q
 Los valores están en el código (`crates/steerline_engine/src/lock_to_lock.rs`), en una tabla por id de vehículo y otra por clase, cada uno con su fuente. No van en los archivos de los vehículos, así que el formato de los vehículos y de las trayectorias no cambia. El orden es este:
 
 1. la norma, la opción por defecto;
-2. el valor del vehículo: el que publica su fabricante; en un camión o un bus de diseño de la VGU sueca y en un vehículo tipo de las Vejregler danesas, el que da su propia norma, o, si no hay ninguno de los dos, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
+2. el valor del vehículo: el que publica su fabricante; en un vehículo de diseño de la norma irlandesa, en un camión o un bus de diseño de la VGU sueca y en un vehículo tipo de las Vejregler danesas, el que da su propia norma, o, si no hay ninguno de los dos, el de su clase en una guía oficial, solo si el vehículo cabe en esa clase como la define la guía, por su tipo y por su largo. Un vehículo sin un valor publicado no tiene ninguno: no se le supone.
 
 ## 1. La norma: Austroads AP-G34-23, §3.5
 
 Austroads, *Design Vehicles and Turning Path Templates Guide*, AP-G34-23, ed. 4.0 (mayo de 2023), §3.5 «Software Parameters», p. 14. Dice que el tiempo de tope a tope (lo que tarda el conductor en llevar la dirección de un tope al otro en un solo movimiento continuo) se fija en **6 s**, para todos los vehículos. Según §3.1, los giros se trazan a **5 km/h**, la velocidad inicial de **Simular**.
 
-La guía danesa de las curvas de giro recomienda el mismo, 6,0 s, para todos los suyos (abajo). La VGU sueca da uno para los camiones y buses rígidos y otro para los articulados (abajo), y las demás normas consultadas no fijan ninguno:
+La guía danesa de las curvas de giro recomienda el mismo, 6,0 s, para todos los suyos (abajo). La norma irlandesa imprime uno por vehículo, de 3 a 6 s (abajo). La VGU sueca da uno para los camiones y buses rígidos y otro para los articulados (abajo), y las demás normas consultadas no fijan ninguno:
 
 - el Manual de Carreteras, Vol. 3 (MOP, 2020), y REDEVU (MINVU, 2009) dimensionan la clotoide por la tasa de aceleración transversal, no por el volante;
 - AASHTO (Green Book, 2011) y Caltrans (Highway Design Manual, cap. 400) no fijan un valor;
@@ -52,9 +52,24 @@ Vejdirektoratet, Vejregler, *Anvendelse af arealbehovskurver for typekøretøjer
 
 Lo toman los 13 vehículos tipo daneses de la biblioteca, por su id, y también su camión o su tracto sin remolques. Es el mismo tiempo que fija Austroads: en ellos, **Norma** y **Vehículo** dan lo mismo.
 
+### De su norma: la DN-GEO-03060 irlandesa (2023)
+
+Transport Infrastructure Ireland, *Geometric Design of Junctions* (DN-GEO-03060, mayo de 2023), Appendix A «Design Vehicles», pp. 170 y 171: la lámina de cada vehículo imprime su «Lock to Lock Time».
+
+| Vehículo | Lámina | Tiempo |
+|---|---|---|
+| `ie-dngeo-automovil` | DB32 Private Car, p. 170 | 4,00 s |
+| `ie-dngeo-bus` | 'Standard' Rigid Bus, p. 171 | 4,00 s |
+| `ie-dngeo-bus-articulado` | Bendi-Bus, p. 171 | 6,00 s |
+| `ie-dngeo-camion` | 11m (Large) Rigid Truck (12.5m min. radius), p. 170 | 6,00 s |
+| `ie-dngeo-semirremolque` | FTA Design Articulated Vehicle (1998), p. 170 | 3,00 s |
+| `ie-dngeo-camion-remolque` | FTA Design Drawbar Vehicle (1998), p. 170 | 3,00 s |
+
+Lo toman los seis, por su id, y también el tracto y el camión de los dos conjuntos sin su remolque. La norma no dice de dónde salen los tiempos. Pide comprobar las trayectorias a no menos de 5 km/h en los accesos directos y de 15 km/h en las intersecciones con prioridad, y en las demás, a su velocidad de diseño (4.3, p. 30). Con 3 o 4 s la dirección gira más rápido que con los 6 s de Austroads, y la curva sale más cerrada. **Norma** sigue siendo la opción por defecto, como en los demás vehículos, y **Vehículo** ofrece el de su lámina.
+
 ### De su clase: Auckland Transport (2024)
 
-Auckland Transport, *Transport Design Manual – Vehicle Tracking Envelopes*, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024). Cada lámina trae su tiempo de tope a tope y se traza a 5 km/h, con otra versión a 10 km/h. Es la única fuente oficial consultada que asigna el tiempo por clase a vehículos de toda clase; la VGU sueca solo lo da para sus camiones y buses (arriba).
+Auckland Transport, *Transport Design Manual – Vehicle Tracking Envelopes*, versión 2 (láminas VT0100 a VT1414, aprobadas el 14-08-2024). Cada lámina trae su tiempo de tope a tope y se traza a 5 km/h, con otra versión a 10 km/h. Es la única fuente oficial consultada que asigna el tiempo por clase a vehículos de toda clase; la VGU sueca solo lo da para sus camiones y buses (arriba), y la norma irlandesa, para cada uno de sus vehículos de diseño (arriba).
 
 Los largos y los tiempos se leyeron en la versión 2 (índice VT0000, revisión D del 10-07-2025), en las láminas trazadas a 5 km/h (pp. 2 a 39 del PDF; las de 10 km/h, VT1100 a VT1414, repiten los mismos datos): 4,00 s en los autos y el furgón, 6,00 s en los camiones, recolectores, dobles semirremolques, buses y carros de bomberos, y 2,00 s en el scooter de movilidad y en la bicicleta de carga (VT0106, p. 8 del PDF). Coinciden con los del índice de láminas del 08-08-2021, un borrador de revisión que se usó antes, aunque los números de lámina cambiaron. Los números de lámina de esta tabla son los de la versión 2.
 
@@ -126,10 +141,10 @@ Además de los 28 de la tabla anterior, estos vehículos de la biblioteca no tie
 
 ### Vehículos propios y del usuario
 
-- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante, de la VGU, de las Vejregler o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
+- Un **vehículo propio** («Crear vehículo») hereda el valor del fabricante, de la DN-GEO-03060, de la VGU, de las Vejregler o de la norma del vehículo de la biblioteca del que sale, aunque sea copia de otra copia. La fuente que agrega cada copia lo nombra: «copia de «id» …» y, en la copia de una copia, «copia de «id» (de «id de la biblioteca») …». Así la cadena no se corta aunque una copia quite la fuente de la anterior, como pasa cuando las dos cambian las mismas medidas. Una copia de una copia hecha antes de esta versión puede haber perdido ese rastro.
 - El valor de una clase se juzga por el tipo y el largo de la propia copia: un Yaris alargado a 5,2 m ya no cabe en los autos, y un Hino 300 alargado a 9 m cabe en los camiones.
 - Un vehículo del usuario que no es copia toma el de su clase si cabe en ella, por su tipo y su largo (la clase, sin distinguir mayúsculas). Si no, no tiene tiempo publicado.
-- Un vehículo **(sin remolque)** toma el del fabricante, el de las Vejregler o el de la norma del completo, y uno de la VGU, los 7,4 s de sus rígidos; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
+- Un vehículo **(sin remolque)** toma el del fabricante, el de la DN-GEO-03060, el de las Vejregler o el de la norma del completo, y uno de la VGU, los 7,4 s de sus rígidos; el de una clase se juzga por el tracto solo, y un tracto solo no tiene tiempo publicado.
 
 ## Lo que queda abierto
 

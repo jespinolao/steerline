@@ -1509,6 +1509,72 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 
 - **El n.º 15,** «Truk Gandengan Hino 5 sumbu (T1.22+2.2)», de 16,80 m: sus ejes no corresponden a su código, sus cotas no suman su largo, tampoco en el artículo, y dos vehículos distintos describen sus radios.
 
+## Vehículos de diseño de Irlanda (DN-GEO-03060)
+
+Recopilado el 2026-12-24. Fuente: Transport Infrastructure Ireland (TII), que administra las carreteras nacionales y los tranvías de Irlanda, *Geometric Design of Junctions (priority junctions, direct accesses, roundabouts, grade separated and compact grade separated junctions)*, DN-GEO-03060, mayo de 2023:
+- Appendix A «Design Vehicles», pp. 170 y 171: una lámina por vehículo, con su vista lateral acotada, su largo, su ancho, su alto, su vía, su tiempo de tope a tope y su radio de giro, entre bordillos («Curb to Curb») o entre muros («Wall to Wall»);
+- apartado 4.2.5, p. 30, y Figure 4.2, p. 31: qué recorren los neumáticos («Tracking») y qué la carrocería («Swept Path»);
+- Table 6.1, p. 75, con la Figure 6.6, p. 74, y Table 5.6, p. 53: los anillos de las rotondas de un carril y el ancho de un carril en curva.
+
+La norma pide comprobar con esos vehículos las trayectorias de las intersecciones (apartados 4.2.5 y 4.3, p. 30). Se agregan seis de los siete, con «(DN-GEO-03060)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ie-dngeo-automovil` | DB32 Private Car | 1,715 | 4,223 | 1,94 | 0,762 | 2,692 | — | 0,769 | 5,78 | 32,046° |
+| `ie-dngeo-bus` | 'Standard' Rigid Bus | 2,55 | 12,00 | 3,40 | 2,80 | 6,00 | — | 3,20 | 10,77 | 50,558° |
+| `ie-dngeo-bus-articulado` | Bendi-Bus | 2,50 | 17,87 | 3,40 | 2,65 | 6,20 + 5,10 | +1,00 | 2,92 | 11,50 | 36,315° |
+| `ie-dngeo-camion` | 11m (Large) Rigid Truck (12.5m min. radius) | 2,50 | 11,00 | 4,25 | 1,25 | 6,55 | — | 3,20 | 12,50 | 37,559° |
+| `ie-dngeo-semirremolque` | FTA Design Articulated Vehicle (1998) | 2,55 | 16,48 | 3,87 | 1,36 | 3,80 + 7,80 | −0,68 | 4,20 | 6,55 | 42,825° |
+| `ie-dngeo-camion-remolque` | FTA Design Drawbar Vehicle (1998) | 2,55 | 18,751 | 3,745 | 1,365 | 5,588 + 6,15 | +1,788 | 3,86 | 10,00 | 38,369° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote, su enganche o su articulación a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. El radio es entre muros en el bus, donde la lámina imprime 10,771 m, y en el camión, y entre bordillos en los demás.
+
+### Lo que la biblioteca deriva o supone
+
+- **Dónde se mide el radio.** Entre bordillos, en la cara exterior del neumático delantero exterior. Entre muros, en la esquina delantera de la carrocería. Son las dos trazas que distingue la norma.
+- **El bus gira muy cerrado:** 50,6°, más que cualquier bus real de unos 12 m de la biblioteca; el que más gira, el Mercedes-Benz eCitaro, llega a 49,2°. El radio impreso, 10,771 m entre muros, se lee sin duda en la lámina y se usa tal cual. Un bus real lo alcanza: la ficha del eCitaro, de casi las mismas medidas, da 10,607 m a su carrocería. El ángulo sale mayor porque la esquina de un vehículo de diseño es viva y la del eCitaro, redondeada: con un frente como el suyo, de 0,40 m de radio, serían 49,0°.
+- **El tracto con semirremolque no sostiene el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el semirremolque se cerraría hacia el centro. Los otros cinco sí sostienen el suyo.
+- **La vía.** La lámina no dice entre qué puntos la mide. Se lee entre las caras exteriores de los neumáticos, porque en el camión, en el bus articulado y en el autocar es igual al ancho de la carrocería. Por eso las ruedas van por dentro del costado en cuatro vehículos: 0,043 m en el automóvil, 0,10 m en el bus y 0,04 m en los dos conjuntos. En el automóvil y en los dos conjuntos, la lámina da la mayor de sus ejes («Max Track Width») sin decir de cuál, y se toma en todos: si la delantera fuera 0,10 m más angosta, el ángulo sería de 0,20 a 0,35° menor. El neumático, que la norma no da, se supone de 0,30 m.
+- **Los voladizos traseros** del automóvil, del bus y del camión no están acotados: son lo que falta para el largo.
+- **Los grupos de ejes:** un eje equivalente en su centro.
+- **El bus articulado.** La lámina acota cada cuerpo hasta la articulación y dibuja el fuelle centrado en ella, de 0,60 a 0,64 m a cada lado. La carrocería trasera empieza 0,60 m detrás de la articulación. La delantera termina 0,50 m antes, y no 0,60: la lámina dibuja la rueda del segundo eje sobre el fuelle, y así la carrocería la cubre.
+- **El camión con remolque.** El remolque es de ejes centrales y no lleva eje delantero, así que es una sola unidad. Su caja empieza 2,19 m detrás del enganche.
+- **Alturas:** la impresa en el camión, en el tracto con semirremolque y en el camión con remolque. La norma da una sola por conjunto, que se aplica a sus dos unidades, aunque dibuja el remolque más bajo, a unos 3,39 m. El automóvil y los dos buses toman la de un vehículo real, más alta que la impresa: 1,94 m el automóvil, y no 1,392; 3,40 m el bus, y no 3,069, y 3,40 m el articulado, y no 2,751. Las razones están en [alturas-vehiculos.md](alturas-vehiculos.md).
+- **Articulación:** las láminas rotulan «Max Horiz» y «Max Vert» junto al enganche, sin cifras. No se fija.
+- **Tiempo de tope a tope:** el que imprime cada lámina, 3, 4 o 6 s (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)).
+- **Esquinas:** vivas (chaflán 0). Las láminas solo dibujan la vista lateral.
+- **Dibujos:** el automóvil es un utilitario deportivo corto, con la forma del Toyota Land Cruiser; el bus, el BYD ADL Enviro200EV que circula en Athlone, y el articulado, uno urbano de piso bajo. Los dos buses llevan los colores de Transport for Ireland, la red de transporte público del país, y las puertas a la izquierda, porque en Irlanda se circula por ese lado. Los camiones y el tracto llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior de cada uno en su radio, o, en el bus y en el camión, la esquina delantera de la carrocería, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/lock_to_lock.rs` comprueba los seis tiempos de tope a tope.
+- `crates/steerline_engine/tests/dn_geo_03060.rs` comprueba el nombre, la clase, que es el título de su lámina, el largo total y el de cada carrocería, los anchos, las alturas, los ejes de la vista lateral, los enganches y la vía, y que solo el tracto con semirremolque no sostiene su círculo. Y compara cada vehículo, en un giro en régimen, con las dos tablas:
+  - **Rotondas de un carril (Table 6.1).** Con la esquina delantera en el radio exterior de cada anillo, el costado interior de los seis queda por fuera del radio interior en los ocho anillos. En el menor, el bus articulado no puede girar tan cerrado: a tope, su esquina pasa a 13,12 m, **0,12 m por fuera de los 13,0 m**. La norma admite que el vehículo entre hasta 0,3 m en el metro de holgura (p. 73). La diferencia queda a la vista en `ARTICULATED_BUS_OVER_THE_SMALLEST_RING`.
+  - **Ancho de un carril en curva (Table 5.6).** Los seis caben en los nueve radios.
+
+El tracto con semirremolque barre bastante menos que las dos tablas:
+
+| Radio exterior del anillo | 13,0 | 13,4 | 13,9 | 14,4 | 15,0 | 15,6 | 16,3 | 17,0 |
+|---|---|---|---|---|---|---|---|---|
+| Radio interior impreso | 3,0 | 4,0 | 5,0 | 6,0 | 7,0 | 8,0 | 9,0 | 10,0 |
+| Radio interior del semirremolque | 6,02 | 6,64 | 7,38 | 8,09 | 8,91 | 9,70 | 10,59 | 11,47 |
+
+| Radio interior de la curva | 10 | 15 | 20 | 25 | 30 | 40 | 50 | 75 | 100 |
+|---|---|---|---|---|---|---|---|---|---|
+| Ancho del carril impreso | 8,4 | 7,1 | 6,2 | 5,7 | 5,3 | 4,7 | 4,4 | 4,0 | 3,8 |
+| Ancho que barre el semirremolque | 5,83 | 4,99 | 4,47 | 4,14 | 3,90 | 3,58 | 3,39 | 3,12 | 2,98 |
+
+- **La Table 6.1 no es de este vehículo.** Viene de la norma irlandesa anterior de rotondas (*Geometric Design of Roundabouts*, DN-GEO-03033, enero de 2009, retirada). Su vehículo de diseño es un articulado de 15,5 m con un solo eje al final del semirremolque, y ella misma dice que uno de 16,5 m pide menos (7.15, p. 7/3). La prueba arma ese vehículo con el tracto de la lámina, y el modelo barre los ocho anillos a 5 cm o menos. Para eso ajusta una sola medida, la del pivote al eje, que ninguna de las dos normas da: con 9,80 m salen los ocho, y con 0,10 m más o menos, el menor se aparta 0,27 o 0,19 m.
+- **La Table 5.6 da anchos de carril,** no de barrido, y no dice cuánta holgura llevan. La Table F.2 (p. 201) los repite, como suficientes para la trayectoria de un vehículo pesado, y la norma dimensiona las intersecciones con prioridad, las de esa tabla, para un articulado de 16,5 m que gira más ancho que los permitidos (4.3, p. 30).
+
+La prueba deja las dos diferencias a la vista, valor por valor (`SEMITRAILER_CLEAR_OF_THE_RING` y `SEMITRAILER_ROOM_IN_THE_LANE`).
+
+### Lo que no se agregó
+
+- **El autocar de 15 m,** «15m 6WS Luxury Coach» (p. 171). La lámina da sus cotas y su radio entre muros, 12,490 m, pero no qué ejes giran: su nombre dice seis ruedas directrices, tres ejes de los cuatro, y el dibujo marca iguales los cuatro. Según qué eje se tome fijo, el ángulo de la dirección va de 52° a 70°.
+- **Una tabla de fricción lateral.** La norma de trazado (*Rural Road Link Design*, DN-GEO-03031, mayo de 2023) da radios mínimos por velocidad y peralte (Table 1.3, p. 10, y Table 9.3, p. 83), y la fuerza lateral que toma el pavimento, de 0,04 a 0,12, según el peralte (Figure 3.1, p. 23). No da una fricción por velocidad.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

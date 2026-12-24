@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 260] = [
+const PUBLISHED: [(&str, f64, &str); 266] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -975,6 +975,39 @@ const PUBLISHED: [(&str, f64, &str); 260] = [
     ("id-pdgj-bus-12", 9.03, "«RPK» 9,03"),
     ("id-pdgj-semirremolque-4-ejes", 9.81, "«RPK» 9,81"),
     ("id-pdgj-semirremolque-6-ejes", 10.24, "«RPK» 10,24"),
+    // Ireland's DN-GEO-03060 (2023), Appendix A: the kerb-to-kerb radius, at
+    // the outer edge of the outer front tyre, or, on the bus and the truck, the
+    // wall-to-wall one, at the outer front corner of the body.
+    (
+        "ie-dngeo-automovil",
+        5.78,
+        "«Curb to Curb Turning Radius», 5,780 m",
+    ),
+    (
+        "ie-dngeo-bus",
+        10.771,
+        "«Wall to Wall Turning Radius», 10,771 m",
+    ),
+    (
+        "ie-dngeo-bus-articulado",
+        11.5,
+        "«Curb to Curb Turning Radius», 11,500 m",
+    ),
+    (
+        "ie-dngeo-camion",
+        12.5,
+        "«Wall to Wall Turning Radius», 12,500 m",
+    ),
+    (
+        "ie-dngeo-semirremolque",
+        6.55,
+        "«Curb to Curb Turning Radius», 6,550 m",
+    ),
+    (
+        "ie-dngeo-camion-remolque",
+        10.0,
+        "«Curb to Curb Turning Radius», 10,000 m",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1357,7 +1390,7 @@ const CLEARANCE: [(&str, f64, &str); 49] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 29] = [
+const BODY_ONLY: [&str; 31] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1404,6 +1437,10 @@ const BODY_ONLY: [&str; 29] = [
     "no-n100-bus-3-ejes",
     "no-n100-camion-remolque",
     "no-n100-tren-modular",
+    // Ireland's rigid bus and truck: the DN-GEO-03060 prints for them only
+    // the «Wall to Wall Turning Radius», which the body traces.
+    "ie-dngeo-bus",
+    "ie-dngeo-camion",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which

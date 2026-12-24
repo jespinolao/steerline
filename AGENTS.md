@@ -64,7 +64,9 @@ cargo test --workspace
   If the standard's own drawing, read to scale, shows the vehicle higher, that reading governs, rounded up to the centimetre: `basis = "design"`, with the drawing and the printed dimension used as scale in `derived`. A height taken from another vehicle or document is `basis = "reference"`, with its rule in `derived`. A user who needs the legal maximum creates a custom vehicle («Crear vehículo»).
 
   Some vehicles take a height above the one their standard prints, because the tallest common vehicle of their class is higher, and two, which have no printed height, do not take the legal maximum. They are `basis = "reference"`, and their `derived` says what the standard prints and why another height is taken:
-  - the printed height is that of a low sedan, and the class includes sport utility vehicles and vans: AASHTO's P (1,30 m printed) takes the Chevrolet Suburban's, and Kenya's DV1 (1,3 m printed), the Toyota Land Cruiser 78's;
+  - the printed height is that of a low sedan, and the class includes sport utility vehicles and vans: AASHTO's P (1,30 m printed) takes the Chevrolet Suburban's, Ireland's car (1,392 m printed; its standard has no other light vehicle), the Toyota Land Cruiser's, and Kenya's DV1 (1,3 m printed), the Toyota Land Cruiser 78's;
+  - the bus that runs in the country is higher than the printed height: Ireland's 12 m bus (3,069 m printed) takes that of the BYD ADL Enviro200EV;
+  - the printed height is lower than that of any bus of its class: Ireland's articulated bus (2,751 m printed) takes that of Mercedes-Benz's eCitaro G;
   - the printed height is that of a chassis with its cab, and the truck carries a box: Indonesia's trucks and its 6,17 m minibus;
   - the printed height is not that of a loaded combination: Indonesia's two tractors with semi-trailer take the legal maximum, 4,20 m, which a container reaches;
   - the standard prints none, and no maker's or bodybuilder's sheet of a fire truck was found: Indonesia's two take the height of a truck with a box on a chassis like theirs, and not the legal maximum, which none of the bodies that the makers draw on those chassis reaches.

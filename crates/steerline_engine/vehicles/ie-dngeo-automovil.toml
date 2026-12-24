@@ -1,0 +1,57 @@
+# Automóvil 4,22 m (DN-GEO-03060): el «DB32 Private Car», vehículo de diseño
+# de las intersecciones de Irlanda, Transport Infrastructure Ireland,
+# Geometric Design of Junctions, DN-GEO-03060 (mayo de 2023), Appendix A, p.
+# 170. Su alto es el del Toyota Land Cruiser que se vende allá, y no los 1,392
+# m de la norma.
+id = "ie-dngeo-automovil"
+name = "Automóvil 4,22 m (DN-GEO-03060)"
+class = "DB32 Private Car"
+# atan(2.692 / (sqrt(5.780² - 2.692²) - 0.8145)) = 32.046°
+max_steer = 0.559316
+silueta = "auto"
+
+[[units]]
+length = 4.223
+width = 1.715
+height = { metres = 1.94, basis = "reference", document = "Toyota Ireland · Land Cruiser, guía del modelo en inglés («Product Guide», 05/2026/LANDCRUISER/IRE)", locator = "p. 9 del PDF, «Performance and efficiency», vista lateral acotada: «1925-1935 mm» de alto, con «4925 mm» de largo", derived = "La norma imprime 1,392 m («Overall Body Height», Appendix A «Design Vehicles», p. 170, «DB32 Private Car»), el alto de un automóvil bajo: menos que los 1,460 m del Corolla Hatchback en su propia guía irlandesa (Toyota Ireland, 02/25/Corolla HB/IRE, p. 9 del PDF). Es el único vehículo liviano de la norma, así que su alto tiene que servir también para un utilitario deportivo o un furgón pequeño. Se toma el del Toyota Land Cruiser que vende Toyota Ireland, un utilitario deportivo: hasta 1935 mm, 1,935 m, que se redondean a 1,940 m, bajo el máximo legal de Irlanda, 4,65 m (S.I. No. 366/2008)" }
+front_overhang = 0.762
+rear_overhang = 0.769
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.762
+track = 1.329
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 3.454
+track = 1.329
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «DB32 Private Car»: lámina acotada: «4.223», «0.762» y «2.692»; «Overall Length», 4,223 m, y «Overall Width», 1,715 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La lámina no acota el voladizo trasero, que es lo que cierra el largo: 4,223 − 0,762 − 2,692 = 0,769 m"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «DB32 Private Car»: «Max Track Width», 1,629 m, y «Overall Width», 1,715 m; la lámina no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina no dice entre qué puntos mide la vía. Se lee entre las caras exteriores de los neumáticos, porque en tres vehículos del mismo apéndice, entre ellos el camión rígido y el bus articulado, es igual al ancho de la carrocería, y entre centros los neumáticos asomarían de ella. Es la mayor de sus ejes, sin decir de cuál, y se toma en todos: así ninguna rueda traza por dentro de la real. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 1,629 − 0,30 = 1,329 m en los dos ejes. Las caras exteriores quedan 0,043 m por dentro del costado, donde las pone la norma"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «DB32 Private Car»: «Curb to Curb Turning Radius», 5,780 m; apartado 4.2.5, p. 30, y Figure 4.2 «Tracking Width and Swept Path of Vehicle», p. 31: qué recorren los neumáticos y qué la carrocería"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio entre bordillos lo recorren los neumáticos («Tracking»), y el bordillo lo toca la cara exterior del delantero exterior, a d = 1,629 / 2 = 0,8145 m del centro del eje: δ = atan(L / (√(R² − L²) − d)), con L = 2,692 m y R = 5,78 m: atan(2,692 / (√(5,78² − 2,692²) − 0,8145)) = 32,046°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 6,21 m del centro de giro, y el costado interior, a 3,44 m. La vía impresa es la mayor de los ejes: si la delantera fuera más angosta, el ángulo sería algo menor, 0,30° por cada 0,10 m"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «DB32 Private Car»: la lámina solo dibuja la vista lateral"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

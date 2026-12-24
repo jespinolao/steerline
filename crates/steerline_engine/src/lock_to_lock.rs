@@ -13,6 +13,9 @@
 //!   ella para su clase: 7 s en los articulados y 7,4 s en los rígidos,
 //!   también en el camión de un articulado sin sus remolques; en uno de
 //!   las Vejregler danesas, los 6 s que recomienda su guía;
+//! - en un vehículo de diseño de la DN-GEO-03060 irlandesa, el que imprime su
+//!   lámina: 3 s los dos conjuntos, 4 s el automóvil y el bus, y 6 s el camión y
+//!   el bus articulado;
 //! - si no hay ninguno de esos, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
@@ -22,7 +25,8 @@
 //!
 //! Los demás no tienen un tiempo publicado, y no se les supone ninguno. Una
 //! copia de un vehículo de la biblioteca, aunque sea copia de otra copia,
-//! hereda el valor del fabricante, el de la VGU, el de las Vejregler o el de
+//! hereda el valor del fabricante, el de la DN-GEO-03060,
+//! el de la VGU, el de las Vejregler o el de
 //! la norma; el de una clase de las láminas se juzga por el tipo y el largo
 //! de la copia. Los valores van en estas tablas, por id y por clase, y no en
 //! los archivos de los vehículos, así que el formato de los vehículos y de las
@@ -170,12 +174,39 @@ const VEJREGLER: LockToLock = LockToLock {
     locator: "apartado 6.1, p. 15: recomienda poner en 6,0 s el tiempo de tope a tope («lock to lock time») de las curvas de giro, el que tarda un conductor medio, en condiciones normales, en llevar el volante de un tope al otro; lo considera de validez general, según estudios canadienses",
 };
 
+const DN_GEO: &str = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)";
+
+/// El tracto con semirremolque y el camión con remolque de la norma irlandesa.
+const DN_GEO_COMBINATIONS: LockToLock = LockToLock {
+    seconds: 3.0,
+    basis: Basis::Class,
+    document: DN_GEO,
+    locator: "Appendix A «Design Vehicles», p. 170, láminas «FTA Design Articulated Vehicle (1998)» y «FTA Design Drawbar Vehicle (1998)»: «Lock to Lock Time», 3,00 s",
+};
+
+/// El automóvil y el bus de 12 m de la norma irlandesa.
+const DN_GEO_CAR_AND_BUS: LockToLock = LockToLock {
+    seconds: 4.0,
+    basis: Basis::Class,
+    document: DN_GEO,
+    locator: "Appendix A «Design Vehicles», láminas «DB32 Private Car», p. 170, y «'Standard' Rigid Bus», p. 171: «Lock to Lock Time», 4,00 s",
+};
+
+/// El camión y el bus articulado de la norma irlandesa.
+const DN_GEO_TRUCK_AND_ARTICULATED_BUS: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: DN_GEO,
+    locator: "Appendix A «Design Vehicles», láminas «11m (Large) Rigid Truck (12.5m min. radius)», p. 170, y «Bendi-Bus», p. 171: «Lock to Lock Time», 6,00 s",
+};
+
 /// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
-/// láminas, por id: la Cat 745, con el de su fabricante; los camiones y buses
+/// láminas, por id: la Cat 745, con el de su fabricante; los de
+/// Irlanda, los camiones y buses
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-const BY_ID: [(&str, LockToLock); 203] = [
+const BY_ID: [(&str, LockToLock); 209] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -379,6 +410,12 @@ const BY_ID: [(&str, LockToLock); 203] = [
     ("id-pdgj-bus-12", STANDARD),
     ("id-pdgj-semirremolque-4-ejes", STANDARD),
     ("id-pdgj-semirremolque-6-ejes", STANDARD),
+    ("ie-dngeo-automovil", DN_GEO_CAR_AND_BUS),
+    ("ie-dngeo-bus", DN_GEO_CAR_AND_BUS),
+    ("ie-dngeo-bus-articulado", DN_GEO_TRUCK_AND_ARTICULATED_BUS),
+    ("ie-dngeo-camion", DN_GEO_TRUCK_AND_ARTICULATED_BUS),
+    ("ie-dngeo-semirremolque", DN_GEO_COMBINATIONS),
+    ("ie-dngeo-camion-remolque", DN_GEO_COMBINATIONS),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

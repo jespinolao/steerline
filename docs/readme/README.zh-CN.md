@@ -55,6 +55,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 西班牙 | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | 法国 | — | — | Sétra 2006 |
 | 意大利 | — | — | DM 2001 |
+| 爱尔兰 | DN-GEO-03060 | 6 | — |
 | 荷兰 | CROW ¹ | 17 | — |
 | 丹麦 | Vejregler | 13 | Vejregler 2023 |
 | 瑞典 | VGU | 18 | VGU 2024 |

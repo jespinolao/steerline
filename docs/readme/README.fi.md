@@ -55,6 +55,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Espanja | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | Ranska | — | — | Sétra 2006 |
 | Italia | — | — | DM 2001 |
+| Irlanti | DN-GEO-03060 | 6 | — |
 | Alankomaat | CROW ¹ | 17 | — |
 | Tanska | Vejregler | 13 | Vejregler 2023 |
 | Ruotsi | VGU | 18 | VGU 2024 |

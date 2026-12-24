@@ -1,0 +1,56 @@
+# Camión 11,00 m (DN-GEO-03060): el «11m (Large) Rigid Truck (12.5m min.
+# radius)», camión de tres ejes, vehículo de diseño de las intersecciones de
+# Irlanda, Transport Infrastructure Ireland, Geometric Design of Junctions,
+# DN-GEO-03060 (mayo de 2023), Appendix A, p. 170.
+id = "ie-dngeo-camion"
+name = "Camión 11,00 m (DN-GEO-03060)"
+class = "11m (Large) Rigid Truck (12.5m min. radius)"
+# atan(6.550 / (sqrt(12.500² - 7.800²) - 1.250)) = 37.559°
+max_steer = 0.655536
+silueta = "camion"
+
+[[units]]
+length = 11.000
+width = 2.500
+height = { metres = 4.25, basis = "design", document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)", locator = "Appendix A «Design Vehicles», p. 170, «11m (Large) Rigid Truck (12.5m min. radius)»: «Overall Body Height», 4,250 m, desde el suelo, como lo dibuja la lámina, a escala" }
+front_overhang = 1.250
+rear_overhang = 3.200
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.250
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.800
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «11m (Large) Rigid Truck (12.5m min. radius)»: lámina acotada: «11», «1.25», «5.85» y «1.4»; «Overall Length», 11,000 m, y «Overall Width», 2,500 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La lámina no acota lo que queda detrás del último eje, que es lo que cierra el largo: 11,00 − 1,25 − 5,85 − 1,40 = 2,50 m. Los dos ejes traseros se tratan con uno equivalente en su centro: 5,85 + 1,40 / 2 = 6,55 m de batalla y 1,40 / 2 + 2,50 = 3,20 m de voladizo trasero"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «11m (Large) Rigid Truck (12.5m min. radius)»: «Track Width», 2,500 m, y «Overall Width», 2,500 m; la lámina no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina no dice entre qué puntos mide la vía. Se lee entre las caras exteriores de los neumáticos, porque es igual al ancho de la carrocería: entre centros, los neumáticos asomarían de ella. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,500 − 0,30 = 2,200 m en los dos ejes. Las caras exteriores quedan en el costado"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «11m (Large) Rigid Truck (12.5m min. radius)»: «Wall to Wall Turning Radius», 12,500 m; apartado 4.2.5, p. 30, y Figure 4.2 «Tracking Width and Swept Path of Vehicle», p. 31: qué recorren los neumáticos y qué la carrocería"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La lámina solo da el radio entre muros, el que recorre la carrocería («Swept Path»), y no el de la rueda. Lo traza su punto más exterior, la esquina delantera, que en un vehículo de diseño es viva: δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 6,55 m, a = 1,25 m, w = 2,50 m y R = 12,50 m: atan(6,55 / (√(12,50² − 7,80²) − 1,25)) = 37,559°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la cara exterior de la rueda delantera exterior pasa a 11,76 m del centro de giro, y el costado interior, a 7,27 m"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «11m (Large) Rigid Truck (12.5m min. radius)»: la lámina solo dibuja la vista lateral"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

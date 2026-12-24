@@ -3,6 +3,7 @@
 //! diseño de las normas, la norma (Austroads AP-G34-23, §3.5), salvo los
 //! camiones y buses de la VGU sueca y los vehículos tipo daneses, cuyas
 //! normas dan el suyo. Los demás no tienen un tiempo publicado.
+//! También dan el de cada uno las láminas de la norma irlandesa.
 
 use steerline_engine::library::{builtin, origin};
 use steerline_engine::lock_to_lock::{for_vehicle, Basis, STANDARD};
@@ -40,6 +41,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(TPDM)",
         "(RDM 1.3)",
         "(PDGJ)",
+        "(DN-GEO-03060)",
         "(CROW)",
     ]
     .iter()
@@ -160,12 +162,17 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 /// para los suyos, toman la norma: los 6 s de la AP-G34-23, §3.5. De la VGU, solo los
 /// autos y el tractor agrícola: sus camiones y buses, el de ella, y los vehículos tipo
 /// daneses, el de la guía de los suyos.
+/// Los de Irlanda, el de su lámina.
 #[test]
 fn design_vehicles_take_the_standard() {
     let design: Vec<Vehicle> = builtin()
         .into_iter()
         .filter(is_design)
-        .filter(|v| VGU.iter().all(|&(id, _)| id != v.id) && !v.id.starts_with("dk-vr-"))
+        .filter(|v| {
+            VGU.iter().all(|&(id, _)| id != v.id)
+                && !v.id.starts_with("dk-vr-")
+                && !v.id.starts_with("ie-dngeo-")
+        })
         .collect();
     assert!(!design.is_empty());
     for v in &design {
@@ -197,6 +204,37 @@ fn the_danish_vehicles_take_the_time_of_their_guide() {
             assert_eq!(for_vehicle(&alone), Some(t), "{}", alone.id);
         }
     }
+}
+
+/// Las láminas de la norma irlandesa (DN-GEO-03060, Appendix A, pp. 170 y 171)
+/// dan el tiempo de tope a tope de cada vehículo («Lock to Lock Time»): 3 s los
+/// dos conjuntos, 4 s el automóvil y el bus, y 6 s el camión y el bus articulado.
+/// El tracto y el camión de los conjuntos, sin su remolque, conservan el suyo.
+#[test]
+fn the_irish_vehicles_take_the_times_of_their_sheets() {
+    let times = [
+        ("ie-dngeo-automovil", 4.0),
+        ("ie-dngeo-bus", 4.0),
+        ("ie-dngeo-bus-articulado", 6.0),
+        ("ie-dngeo-camion", 6.0),
+        ("ie-dngeo-semirremolque", 3.0),
+        ("ie-dngeo-camion-remolque", 3.0),
+    ];
+    for (id, seconds) in times {
+        let v = vehicle(id);
+        let t = for_vehicle(&v).unwrap_or_else(|| panic!("{id} sin tiempo"));
+        assert_eq!((t.seconds, t.basis), (seconds, Basis::Class), "{id}");
+        assert!(t.document.contains("DN-GEO-03060"), "{id}: {}", t.document);
+        let sheet = format!("«{}»", v.class);
+        assert!(t.locator.contains(&sheet), "{id}: {}", t.locator);
+        if let Some(alone) = v.without_trailers() {
+            assert_eq!(for_vehicle(&alone), Some(t), "{}", alone.id);
+        }
+    }
+    let irish = builtin()
+        .into_iter()
+        .filter(|v| v.id.starts_with("ie-dngeo-"));
+    assert_eq!(irish.count(), times.len());
 }
 
 /// La Tabell 3.4 de la VGU sueca (p. 16 del PDF) da, para los programas de

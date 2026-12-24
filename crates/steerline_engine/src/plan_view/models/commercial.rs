@@ -1757,6 +1757,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         "ficha-bus-wrightbus-new-routemaster" => Some((0.392, 0.513)),
         "ficha-bus-wrightbus-streetdeck-106" => None,
         _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
+        // El de Irlanda, con la forma del Enviro200EV, de techo corrido.
+        "ie-dngeo-bus" => None,
         // Los de dos pisos de Hong Kong, con la forma del Enviro400.
         "hk-tpdm-bus-fleetline" | "hk-tpdm-bus-metro" | "hk-tpdm-bus-12" => None,
         // Los de línea de los Países Bajos, en cada unidad del articulado.

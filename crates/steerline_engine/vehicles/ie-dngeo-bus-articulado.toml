@@ -1,0 +1,72 @@
+# Bus articulado 17,87 m (DN-GEO-03060): el «Bendi-Bus», de tres ejes,
+# vehículo de diseño de las intersecciones de Irlanda, Transport
+# Infrastructure Ireland, Geometric Design of Junctions, DN-GEO-03060 (mayo de
+# 2023), Appendix A, p. 171. Su alto es el del más alto de los de 18 m cuya
+# ficha de fabricante cita la biblioteca, y no los 2,751 m de la norma.
+id = "ie-dngeo-bus-articulado"
+name = "Bus articulado 17,87 m (DN-GEO-03060)"
+class = "Bendi-Bus"
+# atan(6.200 / (sqrt(11.500² - 6.200²) - 1.250)) = 36.315°
+max_steer = 0.633821
+silueta = "bus-articulado"
+
+[[units]]
+length = 9.350
+width = 2.500
+height = { metres = 3.4, basis = "reference", document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)", locator = "p. 4, «Dimensions», eCitaro G 3 doors y 4 doors: «Height [mm]» 3.400", derived = "La norma imprime 2,751 m («Overall Body Height», Appendix A «Design Vehicles», p. 171, «Bendi-Bus»), menos que cualquier articulado de la biblioteca: el más bajo de los que toman su alto de la ficha de su fabricante mide 3,212 m. No se halló ninguno en servicio en Irlanda, así que se toma el del más alto de los de unos 18 m que se venden en la Unión Europea y cuya ficha de fabricante ya cita la biblioteca: 3400 mm, 3,400 m, los del Mercedes-Benz eCitaro G, que son también los del Irizar ie tram de 18 m y los del Solaris Urbino 18 hydrogen, bajo el máximo legal de Irlanda, 4,65 m (S.I. No. 366/2008). Vale para las dos unidades" }
+front_overhang = 2.650
+rear_overhang = 0.500
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.000
+
+[units.steer_axle]
+position = 2.650
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.850
+track = 2.200
+tyre_width = 0.30
+
+[[units]]
+length = 7.420
+width = 2.500
+height = { metres = 3.4, basis = "reference", document = "Daimler Buses · «THE eCITARO. Technical data and equipment at a glance.» (ficha internacional, en inglés)", locator = "p. 4, «Dimensions», eCitaro G 3 doors y 4 doors: «Height [mm]» 3.400", derived = "La norma imprime 2,751 m («Overall Body Height», Appendix A «Design Vehicles», p. 171, «Bendi-Bus»), menos que cualquier articulado de la biblioteca: el más bajo de los que toman su alto de la ficha de su fabricante mide 3,212 m. No se halló ninguno en servicio en Irlanda, así que se toma el del más alto de los de unos 18 m que se venden en la Unión Europea y cuya ficha de fabricante ya cita la biblioteca: 3400 mm, 3,400 m, los del Mercedes-Benz eCitaro G, que son también los del Irizar ie tram de 18 m y los del Solaris Urbino 18 hydrogen, bajo el máximo legal de Irlanda, 4,65 m (S.I. No. 366/2008). Vale para las dos unidades" }
+front_overhang = -0.600
+rear_overhang = 2.920
+corner_chamfer = 0.0
+towed_from_hitch = 5.100
+
+[units.rear_axle]
+position = 4.500
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «Bendi-Bus»: lámina acotada: «9.85» y «8.02» los dos cuerpos, hasta la articulación, «2.65», «6.2», «5.1» y «2.92»; «Overall Length», 17,870 m, y «Overall Width», 2,500 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 9,85 + 8,02 = 17,87 m, y 9,85 + 5,10 + 2,92 = 17,87 m. La articulación va 9,85 − 2,65 − 6,20 = 1,00 m detrás del segundo eje. La lámina acota cada cuerpo hasta ella y dibuja el fuelle centrado en ella; leído con el largo total como escala, mide de 0,60 a 0,64 m a cada lado (±0,03 m). Detrás se toman 0,60 m, la lectura que deja la carrocería más larga (lado seguro): 8,02 − 0,60 = 7,42 m. Delante, la lámina dibuja la rueda del segundo eje sobre el fuelle, hasta 9,33 m del frente: la carrocería se toma hasta 9,35 m, para que la cubra, con 9,35 − 2,65 − 6,20 = 0,50 m de voladizo trasero. El fuelle que queda, de 1,10 m, lo cubre la huella, con la envolvente de las caras de las dos carrocerías"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «Bendi-Bus»: «Track Width», 2,500 m, y «Overall Width», 2,500 m; la lámina no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina no dice entre qué puntos mide la vía. Se lee entre las caras exteriores de los neumáticos, porque es igual al ancho de la carrocería: entre centros, los neumáticos asomarían de ella. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,500 − 0,30 = 2,200 m en todos los ejes. Las caras exteriores quedan en el costado"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «Bendi-Bus»: «Curb to Curb Turning Radius», 11,500 m; apartado 4.2.5, p. 30, y Figure 4.2 «Tracking Width and Swept Path of Vehicle», p. 31: qué recorren los neumáticos y qué la carrocería"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio entre bordillos lo recorren los neumáticos («Tracking»), y el bordillo lo toca la cara exterior del delantero exterior, a d = 2,500 / 2 = 1,250 m del centro del eje: δ = atan(L / (√(R² − L²) − d)), con L = 6,20 m y R = 11,50 m: atan(6,20 / (√(11,50² − 6,20²) − 1,250)) = 36,315°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 13,12 m del centro de giro, y el costado interior de la unidad que tira, a 7,19 m. La lámina rotula «Max Horiz» y «Max Vert» junto al enganche, sin cifras: no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 171, «Bendi-Bus»: la lámina solo dibuja la vista lateral"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

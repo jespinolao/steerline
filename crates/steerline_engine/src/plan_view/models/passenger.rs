@@ -273,6 +273,8 @@ fn profile(id: &str) -> &'static Profile {
         // Land Cruiser (sus fichas de forma).
         "ficha-suv-toyota-land-cruiser-48v-2026"
         | "pl-wrd31-automovil"
+        // El de Irlanda, con el alto de ese SUV.
+        | "ie-dngeo-automovil"
         | "no-n100-automovil"
         | "dk-vr-automovil"
         | "jp-kozorei-turismo"

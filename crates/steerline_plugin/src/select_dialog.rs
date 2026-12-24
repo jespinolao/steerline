@@ -37,6 +37,7 @@ pub enum Category {
     KeRdm,
     NlCrow,
     Indonesia,
+    Ireland,
     Car,
     Suv,
     Pickup,
@@ -57,7 +58,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 42] = [
+const CATEGORIES: [Category; 43] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -82,6 +83,7 @@ const CATEGORIES: [Category; 42] = [
     Category::KeRdm,
     Category::NlCrow,
     Category::Indonesia,
+    Category::Ireland,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -130,6 +132,7 @@ impl Category {
             Category::KeRdm => tr!("category", "ke-rdm"),
             Category::NlCrow => tr!("category", "nl-crow"),
             Category::Indonesia => tr!("category", "id-pdgj"),
+            Category::Ireland => tr!("category", "ie-dngeo"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -260,6 +263,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Commercial
     } else if v.id.starts_with("id-pdgj-") {
         Category::Indonesia
+    } else if v.id.starts_with("ie-dngeo-") {
+        Category::Ireland
     } else {
         Category::Custom
     }
@@ -327,6 +332,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::KeRdm => " (RDM 1.3)",
         Category::NlCrow => " (CROW)",
         Category::Indonesia => " (PDGJ)",
+        Category::Ireland => " (DN-GEO-03060)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1336,6 +1342,7 @@ mod tests {
             "hk-tpdm-mio",
             "ke-rdm-mio",
             "id-pdgj-mio",
+            "ie-dngeo-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

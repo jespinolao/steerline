@@ -1,0 +1,304 @@
+# Bus articulado 17,87 m (DN-GEO-03060): ficha de forma del modelo 3D.
+# Vehículo de diseño de Irlanda, donde no se halló ninguno en servicio: un
+# articulado urbano de piso bajo, con la construcción del de CROW (dos
+# unidades unidas por un fuelle), a las medidas de su archivo y con los
+# colores de la red: frente amarillo con su máscara negra, banda de ventanas
+# negra, y costados, techo y cola verdes. El segundo eje va casi en la cola
+# del cuerpo delantero, como en la lámina de la norma. Lleva tres puertas
+# dobles a la izquierda, el lado de la vereda en Irlanda. x en fracciones
+# del largo de cada unidad desde su frente, z en fracciones de la altura
+# total (con los equipos del techo) y u en fracciones del semiancho.
+base = "nl-crow-bus-articulado"
+vehicles = ["ie-dngeo-bus-articulado"]
+style = "bus articulado urbano de piso bajo"
+doors = 3
+
+[colors]
+paint = [124, 190, 134]
+paint_note = "color de catálogo: verde y amarillo de Transport for Ireland (TFI), la red de transporte público de Irlanda, los de los buses eléctricos de Athlone (Alexander Dennis, nota de prensa del 23 de enero de 2023), en tonos suaves, sin logos"
+livery = [242, 218, 118]
+trim = [62, 66, 72]
+glass = [104, 113, 124]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [214, 120, 116]
+
+# Techo a 3,02 m, con su borde a 2,86 m; el resto de la altura lo dan los
+# equipos. La cintura, a 1,12 m, sube en la tapa del frente hasta el borde
+# alto del parabrisas.
+[profile]
+upper = [[0.0, 0.861765], [0.004278, 0.870588], [0.010695, 0.879412], [0.02139, 0.885294], [0.042781, 0.888235], [1.0, 0.888235]]
+lower = [[0.0, 0.094118], [0.042781, 0.085294], [1.0, 0.085294]]
+shoulder = [[0.0, 0.282353], [0.02139, 0.288235], [1.0, 0.288235]]
+belt = [[0.0, 0.688235], [0.012299, 0.329412], [1.0, 0.329412]]
+rail = [[0.0, 0.829412], [0.029947, 0.841176], [1.0, 0.841176]]
+
+[shell]
+roof_radius = 0.16
+
+[bellows]
+bottom = 0.1
+top = 0.858824
+folds = 7
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.002139
+z = 0.582353
+length = 0.012299
+height = 0.141176
+color = "trim"
+width = 0.07
+arm = [[0.01818, 0.93, 0.84706], [0.00909, 0.955, 0.85294], [0.00695, 0.965, 0.81176], [0.00802, 0.968, 0.70588]]
+
+# Techo: la carcasa de los equipos (baterías y climatizador) y dos
+# escotillas en cada unidad.
+[[pods]]
+name = "carcasa de equipos"
+x = [0.35, 0.57]
+width = 0.58
+top = 1.0
+round = 0.2
+edge = 0.1
+vents = [[0.372, 0.4248], [0.4336, 0.4864], [0.4952, 0.548]]
+
+[[pods]]
+name = "escotilla delantera"
+x = [0.18, 0.22]
+width = 0.34
+top = 0.905882
+round = 0.05
+edge = 0.02
+color = "livery"
+
+[[pods]]
+name = "escotilla trasera"
+x = [0.82, 0.85]
+width = 0.34
+top = 0.905882
+round = 0.05
+edge = 0.02
+
+# El amarillo: el frente, que dobla la esquina, y el primer tramo del techo,
+# con su corte inclinado.
+[[regions]]
+name = "frente amarillo"
+color = "livery"
+sharp = true
+side = [[-0.962567, -2.647059], [0.029947, -2.647059], [0.029947, 0.782353], [0.320856, 0.782353], [0.342246, 0.841176], [0.342246, 2.647059], [-0.962567, 2.647059]]
+
+[[regions]]
+name = "tapa amarilla"
+color = "livery"
+cap = true
+sharp = true
+front = [[-0.1, -2.647059], [1.1, -2.647059], [1.1, 2.647059], [-0.1, 2.647059]]
+
+# Banda negra de ventanas y sus vidrios entre pilares.
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.029947, 0.317647], [0.986096, 0.317647], [0.986096, 0.788235], [0.029947, 0.788235]]
+
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+mullion = 0.08
+mullions = [0.173262, 0.299465, 0.419251, 0.536898, 0.682353, 0.823529]
+side = [[0.039572, 0.347059], [0.96, 0.347059], [0.96, 0.758824], [0.039572, 0.758824]]
+
+# Frente amarillo: la máscara negra del parabrisas y del letrero, los dos, y
+# en las esquinas del parachoques, los faros sobre su ángulo oscuro.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+cap = true
+sharp = true
+splits = [0.9, -0.9]
+front = [[-0.1, 0.3], [0.9, 0.3], [0.9, 0.835294], [-0.1, 0.835294]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+splits = [0.86, -0.86]
+front = [[-0.1, 0.329412], [0.86, 0.329412], [0.86, 0.688235], [-0.1, 0.688235]]
+
+[[regions]]
+name = "letrero de destino"
+color = "glass"
+cap = true
+sharp = true
+front = [[-0.1, 0.717647], [0.72, 0.717647], [0.72, 0.811765], [-0.1, 0.811765]]
+
+[[regions]]
+name = "ángulo de los faros"
+color = "trim"
+x = [0.0, 0.01711]
+sharp = true
+splits = [0.58, -0.58]
+front = [[0.58, 0.176471], [1.05, 0.176471], [1.05, 0.282353], [0.58, 0.235294]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+cap = true
+sharp = true
+splits = [0.63, -0.63, 0.83, -0.83]
+front = [[0.63, 0.189706], [0.83, 0.189706], [0.83, 0.227941], [0.63, 0.227941]]
+
+# Puertas a la izquierda.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.097326]
+side = [[0.029947, -0.088235], [0.164706, -0.088235], [0.164706, 0.694118], [0.029947, 0.694118]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "left"
+sharp = true
+mullion = 0.05
+mullions = [0.097326]
+side = [[0.039572, 0.111765], [0.158289, 0.111765], [0.158289, 0.676471], [0.039572, 0.676471]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.609626]
+side = [[0.543316, -0.088235], [0.675936, -0.088235], [0.675936, 0.694118], [0.543316, 0.694118]]
+
+[[regions]]
+name = "vidrios de la puerta central"
+color = "glass"
+sides = "left"
+sharp = true
+mullion = 0.05
+mullions = [0.609626]
+side = [[0.549733, 0.111765], [0.669519, 0.111765], [0.669519, 0.676471], [0.549733, 0.676471]]
+
+# Cola de la unidad delantera: la pared oscura donde se toma el fuelle.
+[[regions]]
+name = "marco del fuelle"
+color = "trim"
+cap = true
+sharp = true
+rear = [[-0.1, -2.647059], [1.1, -2.647059], [1.1, 2.647059], [-0.1, 2.647059]]
+
+# Unidad trasera: su frente toma el fuelle.
+[[units]]
+[units.profile]
+upper = [[0.0, 0.888235], [0.959569, 0.888235], [0.983827, 0.885294], [1.0, 0.873529]]
+lower = [[0.0, 0.085294], [0.946092, 0.085294], [1.0, 0.108824]]
+shoulder = [[0.0, 0.288235], [1.0, 0.288235]]
+belt = [[0.0, 0.329412], [0.986523, 0.329412], [1.0, 0.505882]]
+rail = [[0.0, 0.841176], [0.979784, 0.841176], [1.0, 0.832353]]
+
+[[units.pods]]
+name = "carcasa de equipos de atrás"
+x = [0.35, 0.57]
+width = 0.58
+top = 1.0
+round = 0.2
+edge = 0.1
+vents = [[0.372, 0.4248], [0.4336, 0.4864], [0.4952, 0.548]]
+
+[[units.pods]]
+name = "escotilla delantera de atrás"
+x = [0.18, 0.22]
+width = 0.34
+top = 0.905882
+round = 0.05
+edge = 0.02
+
+[[units.pods]]
+name = "escotilla trasera de atrás"
+x = [0.82, 0.85]
+width = 0.34
+top = 0.905882
+round = 0.05
+edge = 0.02
+
+[[units.regions]]
+name = "banda de ventanas"
+color = "trim"
+band = "side"
+sharp = true
+side = [[0.020216, 0.317647], [0.978437, 0.317647], [0.978437, 0.788235], [0.020216, 0.788235]]
+
+[[units.regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+mullion = 0.08
+mullions = [0.191375, 0.374663, 0.545822, 0.714286, 0.849057]
+side = [[0.032345, 0.347059], [0.96, 0.347059], [0.96, 0.758824], [0.032345, 0.758824]]
+
+[[units.regions]]
+name = "marco del fuelle"
+color = "trim"
+cap = true
+sharp = true
+front = [[-0.1, -2.647059], [1.1, -2.647059], [1.1, 2.647059], [-0.1, 2.647059]]
+
+[[units.regions]]
+name = "puerta trasera"
+color = "trim"
+sides = "left"
+sharp = true
+mullions = [0.283019]
+side = [[0.199461, -0.088235], [0.366577, -0.088235], [0.366577, 0.694118], [0.199461, 0.694118]]
+
+[[units.regions]]
+name = "vidrios de la puerta trasera"
+color = "glass"
+sides = "left"
+sharp = true
+mullion = 0.05
+mullions = [0.283019]
+side = [[0.207547, 0.111765], [0.358491, 0.111765], [0.358491, 0.676471], [0.207547, 0.676471]]
+
+# Cola verde: la luneta sobre la rejilla del motor, oscuras las dos, la tapa
+# del motor y los pilotos, que doblan la esquina.
+[[units.regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+frame = 0.03
+splits = [0.78, -0.78]
+rear = [[-0.1, 0.505882], [0.78, 0.505882], [0.78, 0.782353], [-0.1, 0.782353]]
+
+[[units.regions]]
+name = "rejilla del motor"
+color = "trim"
+cap = true
+sharp = true
+splits = [0.78, -0.78]
+rear = [[-0.1, 0.364706], [0.78, 0.364706], [0.78, 0.488235], [-0.1, 0.488235]]
+
+[[units.regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+splits = [0.7, -0.7]
+rear = [[-0.1, 0.182353], [0.7, 0.182353], [0.7, 0.335294], [-0.1, 0.335294]]
+
+[[units.regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+frame = 0.015
+rear = [[0.86, 0.235294], [1.05, 0.235294], [1.05, 0.476471], [0.86, 0.476471]]
+side = [[0.981132, 0.235294], [1.134771, 0.235294], [1.134771, 0.476471], [0.981132, 0.476471]]

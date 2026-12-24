@@ -55,6 +55,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 스페인 | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | 프랑스 | — | — | Sétra 2006 |
 | 이탈리아 | — | — | DM 2001 |
+| 아일랜드 | DN-GEO-03060 | 6 | — |
 | 네덜란드 | CROW ¹ | 17 | — |
 | 덴마크 | Vejregler | 13 | Vejregler 2023 |
 | 스웨덴 | VGU | 18 | VGU 2024 |

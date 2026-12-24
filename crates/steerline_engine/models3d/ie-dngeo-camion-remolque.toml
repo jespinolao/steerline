@@ -1,0 +1,414 @@
+# Camión con remolque de 18,75 m, vehículo de diseño de Irlanda
+# (DN-GEO-03060): un camión de tres ejes con su furgón, sin defensa trasera,
+# que la lanza cruzaría al girar, y un remolque de dos ejes centrales, con
+# su lanza bajo la cola del camión. Largos en fracciones del largo de la
+# unidad desde su frente (x), alturas en fracciones de su alto (z), anchos
+# en fracciones de su semiancho; radios y retiros en metros.
+vehicles = ["ie-dngeo-camion-remolque"]
+style = "furgon"
+
+[colors]
+paint = [214, 190, 196]
+paint_note = "color de catálogo: malva rosado claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+trim = [84, 88, 94]
+glass = [172, 190, 204]
+chrome = [214, 217, 221]
+headlamp = [232, 238, 242]
+taillamp = [206, 108, 108]
+
+[heavy.wheels]
+rim = "acero"
+inner_duals = true
+
+[heavy.colors]
+cargo = [231, 230, 228]
+cargo_note = "furgón y remolque blanco grisáceo (vehículo de diseño, sin catálogo)"
+chassis = [94, 98, 104]
+metal = [200, 204, 208]
+
+[[heavy.shells]]
+name = "cabina"
+outline = 0
+x = [0.0, 0.21966]
+z = [0.09613, 0.81442]
+shoulder = 0.20027
+front = [[0.09613, 0.0], [0.29372, 0.0], [0.3532, 0.03], [0.43027, 0.055], [0.49563, 0.08], [0.61898, 0.145], [0.71028, 0.21], [0.75714, 0.2646], [0.80908, 0.4518]]
+width = [[0.09613, 1.0], [0.49563, 1.0], [0.81442, 0.94]]
+round = [0.22, 0.1, 0.06]
+crown = 0.015
+arch = 1.3
+flare = 0.06
+
+[[heavy.shells.regions]]
+name = "parachoques"
+color = "chrome"
+view = "front"
+rect = [-1.4, 1.4, -0.21362, 0.26435]
+
+[[heavy.shells.regions]]
+name = "labio inferior"
+color = "trim"
+view = "front"
+rect = [-1.4, 1.4, -0.21362, 0.11482]
+
+[[heavy.shells.regions]]
+name = "parrilla"
+color = "trim"
+view = "front"
+outline = [[-0.6256, 0.19546], [-0.62097, 0.19055], [-0.61269, 0.18705], [-0.60074, 0.18494], [-0.58514, 0.18424], [0.58514, 0.18424], [0.60074, 0.18494], [0.61269, 0.18705], [0.62097, 0.19055], [0.6256, 0.19546], [0.71226, 0.3767], [0.71264, 0.38397], [0.70602, 0.38917], [0.69241, 0.39228], [0.67181, 0.39332], [-0.67181, 0.39332], [-0.69241, 0.39228], [-0.70602, 0.38917], [-0.71264, 0.38397], [-0.71226, 0.3767]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "ranura superior de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.62295, 0.62295, 0.27868, 0.28871]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "ranura inferior de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.59016, 0.59016, 0.21362, 0.22296]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "ranura alta de la parrilla"
+color = "chassis"
+view = "front"
+rect = [-0.64754, 0.64754, 0.34747, 0.3575]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "faros"
+color = "headlamp"
+view = "front"
+outline = [[0.64733, 0.19296], [0.64799, 0.18915], [0.65229, 0.18643], [0.66024, 0.18479], [0.67183, 0.18424], [0.8908, 0.18424], [0.90379, 0.18483], [0.91354, 0.18661], [0.92007, 0.18956], [0.92337, 0.19369], [0.93575, 0.2284], [0.93531, 0.23362], [0.92973, 0.23734], [0.91902, 0.23958], [0.90318, 0.24032], [0.68254, 0.24032], [0.67256, 0.23986], [0.66515, 0.23849], [0.66031, 0.23621], [0.65804, 0.233]]
+sharp = true
+frame = 0.015
+inset = 0.006
+
+[[heavy.shells.regions]]
+name = "intermitentes"
+color = "headlamp"
+view = "front"
+rect = [0.8, 0.95, 0.2777, 0.31509]
+round = 0.03
+frame = 0.012
+
+[[heavy.shells.regions]]
+name = "neblineros"
+color = "headlamp"
+view = "front"
+rect = [0.74016, 0.85984, 0.1255, 0.14152]
+round = 0.025
+
+[[heavy.shells.regions]]
+name = "porta patente"
+color = "trim"
+view = "front"
+rect = [-0.2, 0.2, 0.1255, 0.17623]
+round = 0.012
+
+[[heavy.shells.regions]]
+name = "parabrisas"
+color = "glass"
+view = "front"
+rect = [-0.8, 0.8, 0.51268, 0.71028]
+round = 0.12
+frame = 0.03
+
+[[heavy.shells.regions]]
+name = "asidero"
+color = "trim"
+view = "front"
+rect = [-0.28033, 0.28033, 0.46437, 0.48]
+round = 0.02
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.18033, 0.27869, 0.73431, 0.74499]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "luces de gálibo"
+color = "headlamp"
+view = "front"
+rect = [0.60656, 0.70492, 0.73431, 0.74499]
+round = 0.01
+
+[[heavy.shells.regions]]
+name = "bajos de la cabina"
+color = "trim"
+view = "rear"
+rect = [-1.4, 1.4, -0.10681, 0.25367]
+
+[[heavy.shells.regions]]
+name = "luneta"
+color = "glass"
+view = "rear"
+rect = [-0.24863, 0.24863, 0.56447, 0.65441]
+round = 0.05
+frame = 0.02
+
+[[heavy.shells.regions]]
+name = "faldón de la cabina"
+color = "trim"
+view = "side"
+rect = [0.02654, 1.1, -0.10681, 0.21362]
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla bajo la puerta"
+color = "paint"
+view = "side"
+rect = [0.06135, 0.06921, 0.25901, 0.28037]
+
+[[heavy.shells.regions]]
+name = "apoyo de la malla tras la puerta"
+color = "paint"
+view = "side"
+rect = [0.15037, 0.15627, 0.33912, 0.35514]
+
+[[heavy.shells.regions]]
+name = "puerta"
+view = "side"
+outline = [[0.0457, 0.22964], [0.04246, 0.23284], [0.04128, 0.24299], [0.04423, 0.3532], [0.04914, 0.49563], [0.05484, 0.60535], [0.05946, 0.68892], [0.06231, 0.70227], [0.06624, 0.70494], [0.13661, 0.70494], [0.13877, 0.7028], [0.13956, 0.69693], [0.13956, 0.60535], [0.13956, 0.49563], [0.13956, 0.34524], [0.13956, 0.32922], [0.13467, 0.32977], [0.12979, 0.32941], [0.1249, 0.32816], [0.12002, 0.32598], [0.11514, 0.32285], [0.11025, 0.31872], [0.10537, 0.31352], [0.10048, 0.30715], [0.0956, 0.29948], [0.09071, 0.29032], [0.08583, 0.27939], [0.08094, 0.26625], [0.07606, 0.25016], [0.07117, 0.22964]]
+sharp = true
+
+[[heavy.shells.regions]]
+name = "vidrio de la puerta"
+color = "glass"
+view = "side"
+outline = [[0.05804, 0.52978], [0.05798, 0.52568], [0.0583, 0.52271], [0.05901, 0.52088], [0.0601, 0.52017], [0.06156, 0.52059], [0.12289, 0.55672], [0.12429, 0.55799], [0.12538, 0.55996], [0.12616, 0.56263], [0.12663, 0.56599], [0.12678, 0.57005], [0.12678, 0.66803], [0.12654, 0.67393], [0.12583, 0.6785], [0.12466, 0.68177], [0.12301, 0.68374], [0.12089, 0.68439], [0.07055, 0.68439], [0.069, 0.68392], [0.06774, 0.68253], [0.06676, 0.6802], [0.06608, 0.67695], [0.06569, 0.67276]]
+sharp = true
+frame = 0.022
+
+[[heavy.shells.regions]]
+name = "manilla"
+color = "chrome"
+view = "side"
+rect = [0.10123, 0.11499, 0.43879, 0.45081]
+round = 0.008
+
+[[heavy.shells]]
+name = "deflector de techo"
+x = [0.06093, 0.21081]
+half = 0.9
+corners = [0.3, 0.22]
+z = [0.80107, 0.96796]
+front = [[0.80107, 0.0], [0.82193, 0.03618], [0.84279, 0.09868], [0.86365, 0.17763], [0.88451, 0.26974], [0.90537, 0.37303], [0.92623, 0.48553], [0.9471, 0.60724], [0.96796, 0.73684]]
+width = [[0.80107, 1.0], [0.96796, 0.96]]
+round = [0.18, 0.08, 0.03]
+
+[[heavy.shells]]
+name = "furgón"
+color = "cargo"
+outline = 1
+z = [0.29372, 1.0]
+round = [0.03, 0.03, 0.02]
+floor = true
+lines = [0.9733]
+seams = [0.36062, 0.48849, 0.61637, 0.74425, 0.87212]
+
+[[heavy.shells.regions]]
+name = "zócalo del furgón"
+color = "chassis"
+view = "side"
+rect = [-0.1, 1.1, 0.0, 0.3231]
+
+[[heavy.shells.regions]]
+name = "puertas traseras"
+view = "rear"
+rect = [0.015, 0.93, 0.33645, 0.95461]
+
+[[heavy.shells.regions]]
+name = "barras de cierre"
+color = "chrome"
+view = "rear"
+rect = [0.4, 0.425, 0.34713, 0.94927]
+
+[[heavy.shells.regions]]
+name = "barras de cierre"
+color = "chrome"
+view = "rear"
+rect = [0.12, 0.145, 0.34713, 0.94927]
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.66, 0.88, 0.33912, 0.36315]
+round = 0.02
+
+[[heavy.parts]]
+kind = "espejo"
+x = 0.02654
+z = 0.52904
+u = 0.99922
+size = [0.08, 0.1, 0.48993]
+arm = 0.84
+
+[[heavy.parts]]
+kind = "bastidor"
+x = [0.1027, 0.98722]
+z = [0.1976, 0.29372]
+half = 0.43
+web = 0.07
+
+[[heavy.parts]]
+kind = "estanque"
+x = [0.24226, 0.33071]
+u = 0.67451
+z = 0.16555
+radius = 0.29
+side = "izquierda"
+rectangular = true
+
+[[heavy.parts]]
+kind = "caja"
+name = "caja de baterías"
+x = [0.24226, 0.2973]
+u = [-0.88627, -0.43922]
+z = [0.10681, 0.24566]
+round = 0.02
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "silenciador"
+color = "metal"
+axis = "x"
+center = [-0.67451, 0.16555]
+span = [0.30909, 0.37789]
+radius = 0.22
+
+[[heavy.parts]]
+kind = "baranda"
+x = [0.39951, 0.53219]
+z = [0.14686, 0.22964]
+u = 0.985
+top = 0.29372
+
+[[heavy.parts]]
+kind = "guardabarros"
+axles = "traseros"
+flat = true
+width = 0.66
+clear = 0.06
+
+[[heavy.parts]]
+kind = "faldones"
+axles = "traseros"
+bottom = 0.07477
+
+[[heavy.parts]]
+kind = "cilindro"
+name = "bulón del enganche"
+color = "chassis"
+axis = "z"
+center = [0.85907, 0.0]
+span = [0.20294, 0.25634]
+radius = 0.04
+
+[[heavy.parts]]
+kind = "caja"
+name = "travesaño del enganche"
+x = [0.85317, 0.87872]
+u = [-0.28235, 0.28235]
+z = [0.25634, 0.29372]
+
+[[heavy.shells]]
+unit = 1
+name = "caja seca"
+color = "cargo"
+outline = 0
+z = [0.33645, 1.0]
+round = [0.03, 0.03, 0.02]
+floor = true
+lines = [0.97597]
+seams = [0.16667, 0.33333, 0.5, 0.66667, 0.83333]
+
+[[heavy.shells.regions]]
+name = "larguero inferior"
+color = "chassis"
+view = "side"
+rect = [-0.1, 1.1, 0.0, 0.37116]
+
+[[heavy.shells.regions]]
+name = "postes del marco trasero"
+color = "metal"
+view = "rear"
+rect = [0.96, 1.1, 0.33645, 1.0]
+
+[[heavy.shells.regions]]
+name = "cabezal trasero"
+color = "metal"
+view = "rear"
+rect = [-1.1, 1.1, 0.96529, 1.0]
+
+[[heavy.shells.regions]]
+name = "umbral trasero"
+color = "chassis"
+view = "rear"
+rect = [-1.1, 1.1, 0.33645, 0.37383]
+
+[[heavy.shells.regions]]
+name = "puertas traseras"
+view = "rear"
+rect = [0.015, 0.93, 0.37917, 0.95461]
+
+[[heavy.shells.regions]]
+name = "barras de cierre"
+color = "metal"
+view = "rear"
+rect = [0.4, 0.425, 0.38985, 0.94927]
+
+[[heavy.shells.regions]]
+name = "barras de cierre"
+color = "metal"
+view = "rear"
+rect = [0.12, 0.145, 0.38985, 0.94927]
+
+[[heavy.shells.regions]]
+name = "pilotos"
+color = "taillamp"
+view = "rear"
+rect = [0.62, 0.86, 0.34446, 0.36849]
+round = 0.02
+
+[[heavy.parts]]
+unit = 1
+kind = "bastidor"
+x = [0.02, 0.98338]
+z = [0.29105, 0.33645]
+half = 0.5
+web = 0.08
+
+[[heavy.parts]]
+unit = 1
+kind = "faldones"
+axles = "traseros"
+bottom = 0.07477
+
+[[heavy.parts]]
+unit = 1
+kind = "defensa"
+x = [0.98338, 0.99744]
+u = 0.88
+z = [0.14686, 0.17623]
+top = 0.33645
+
+# Lanza en A, del enganche al bastidor del remolque: recta, de 0,56 a 0,70 m
+# de alto, hasta el final del bastidor del camión, y desde ahí sube hasta
+# tocar por debajo los largueros del remolque. Sin gato: al girar, cruzaría
+# los largueros del camión.
+
+[[heavy.parts]]
+unit = 1
+kind = "lanza"
+x = 0.03
+z = [0.14953, 0.18692]
+knee = 1.304
+rise = 0.10414
+jack = false

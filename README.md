@@ -55,6 +55,7 @@ Steerline is a native plugin for [Open CAD Studio](https://www.opencadstudio.com
 | Spain | Norma 3.1-IC | 7 | Norma 3.1-IC |
 | France | — | — | Sétra 2006 |
 | Italy | — | — | DM 2001 |
+| Ireland | DN-GEO-03060 | 6 | — |
 | Netherlands | CROW ¹ | 17 | — |
 | Denmark | Vejregler | 13 | Vejregler 2023 |
 | Sweden | VGU | 18 | VGU 2024 |

@@ -416,6 +416,14 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("id-pdgj-semirremolque-4-ejes", 1) => &[-0.65, 0.65],
         ("id-pdgj-semirremolque-6-ejes", 0) => &[-0.6, 0.6],
         ("id-pdgj-semirremolque-6-ejes", 1) => &[-1.3, 0.0, 1.3],
+        // Vehículos de Irlanda (DN-GEO-03060, 2023, Appendix A), a las cotas de
+        // su lámina: los dos ejes traseros del camión, a 1,4 m; los tres del
+        // semirremolque, a 1,33 m; y en el camión con remolque, los del camión, a
+        // 1,376 m, y los de su remolque de ejes centrales, a 1,5 m.
+        ("ie-dngeo-camion", 0) => &[-0.7, 0.7],
+        ("ie-dngeo-semirremolque", 1) => &[-1.33, 0.0, 1.33],
+        ("ie-dngeo-camion-remolque", 0) => &[-0.688, 0.688],
+        ("ie-dngeo-camion-remolque", 1) => &[-0.75, 0.75],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -1677,7 +1685,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 289);
+        assert_eq!(vehicles.len(), 295);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

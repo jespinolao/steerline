@@ -177,6 +177,7 @@ impl Style {
             | "jp-kozorei-turismo"
             | "kr-gujo-turismo"
             | "id-pdgj-automovil"
+            | "ie-dngeo-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

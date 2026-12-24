@@ -1,0 +1,72 @@
+# Camión con remolque 18,75 m (DN-GEO-03060): el «FTA Design Drawbar Vehicle
+# (1998)», camión de tres ejes con un remolque de dos ejes centrales, vehículo
+# de diseño de las intersecciones de Irlanda, Transport Infrastructure
+# Ireland, Geometric Design of Junctions, DN-GEO-03060 (mayo de 2023),
+# Appendix A, p. 170.
+id = "ie-dngeo-camion-remolque"
+name = "Camión con remolque 18,75 m (DN-GEO-03060)"
+class = "FTA Design Drawbar Vehicle (1998)"
+# atan(5.588 / (sqrt(10.000² - 5.588²) - 1.235)) = 38.369°
+max_steer = 0.669673
+silueta = "camion"
+
+[[units]]
+length = 10.175
+width = 2.550
+height = { metres = 3.745, basis = "design", document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)", locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Drawbar Vehicle (1998)»: «Overall Body Height», 3,745 m, desde el suelo, como lo dibuja la lámina, a escala" }
+front_overhang = 1.365
+rear_overhang = 3.222
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.788
+
+[units.steer_axle]
+position = 1.365
+track = 2.170
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.953
+track = 2.170
+tyre_width = 0.30
+
+[[units]]
+length = 7.820
+width = 2.550
+height = { metres = 3.745, basis = "design", document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)", locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Drawbar Vehicle (1998)»: «Overall Body Height», 3,745 m, desde el suelo, como lo dibuja la lámina, a escala", derived = "La lámina da un solo alto para el conjunto; se aplica también al remolque (lado seguro), aunque su dibujo lo pone más bajo, a unos 3,39 m en su escala" }
+front_overhang = -2.190
+rear_overhang = 3.860
+corner_chamfer = 0.0
+towed_from_hitch = 6.150
+
+[units.rear_axle]
+position = 3.960
+track = 2.170
+tyre_width = 0.30
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Drawbar Vehicle (1998)»: lámina acotada: «10.175», «1.365», «4.9», «1.376» y «8.741» el camión, y «7.82», «5.4», «1.5» y «3.11» el remolque; «Overall Length», 18,751 m, y «Overall Width», 2,550 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 8,741 + 5,40 + 1,50 + 3,11 = 18,751 m. Camión: los dos ejes traseros se tratan con uno equivalente en su centro, a 4,90 + 1,376 / 2 = 5,588 m del delantero, con 10,175 − 1,365 − 5,588 = 3,222 m de voladizo trasero; el enganche, 8,741 − 1,365 − 5,588 = 1,788 m detrás de ese eje. Remolque: sus dos ejes van bajo la caja y no giran respecto de ella, así que es una sola unidad, con un eje equivalente en su centro, a 5,40 + 1,50 / 2 = 6,15 m del enganche, y 1,50 / 2 + 3,11 = 3,86 m de voladizo trasero; la caja, de 7,82 m, empieza 6,15 + 3,86 − 7,82 = 2,19 m detrás del enganche, y 0,756 m detrás de la del camión"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Drawbar Vehicle (1998)»: «Max Track Width», 2,470 m, y «Overall Width», 2,550 m; la lámina no da neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La lámina no dice entre qué puntos mide la vía. Se lee entre las caras exteriores de los neumáticos, porque en tres vehículos del mismo apéndice, entre ellos el camión rígido y el bus articulado, es igual al ancho de la carrocería, y entre centros los neumáticos asomarían de ella. Es la mayor de sus ejes, sin decir de cuál, y se toma en todos: así ninguna rueda traza por dentro de la real. El neumático se supone de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,470 − 0,30 = 2,170 m en todos los ejes. Las caras exteriores quedan 0,040 m por dentro del costado, donde las pone la norma"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Drawbar Vehicle (1998)»: «Curb to Curb Turning Radius», 10,000 m; apartado 4.2.5, p. 30, y Figure 4.2 «Tracking Width and Swept Path of Vehicle», p. 31: qué recorren los neumáticos y qué la carrocería"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio entre bordillos lo recorren los neumáticos («Tracking»), y el bordillo lo toca la cara exterior del delantero exterior, a d = 2,470 / 2 = 1,235 m del centro del eje: δ = atan(L / (√(R² − L²) − d)), con L = 5,588 m y R = 10,00 m: atan(5,588 / (√(10,00² − 5,588²) − 1,235)) = 38,369°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 10,85 m del centro de giro, y el costado interior de la unidad que tira, a 5,78 m. La vía impresa es la mayor de los ejes: si la delantera fuera más angosta, el ángulo sería algo menor, 0,20° por cada 0,10 m. La lámina rotula «Max Horiz» y «Max Vert» junto al enganche, sin cifras: no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Transport Infrastructure Ireland (Irlanda) · Geometric Design of Junctions (DN-GEO-03060, mayo de 2023)"
+locator = "Appendix A «Design Vehicles», p. 170, «FTA Design Drawbar Vehicle (1998)»: la lámina solo dibuja la vista lateral"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"
