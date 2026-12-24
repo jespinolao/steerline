@@ -837,6 +837,14 @@ Y cuatro vehículos de diseño de Honduras, los del *Manual de Carreteras* de su
 | `hn-soptravi-semirremolque-t2-s2` | Tracto con semirremolque T2-S2, 16,00 m | vehículo tipo T2-S2 |
 | `hn-soptravi-semirremolque-t3-s2` | Tracto con semirremolque T3-S2, 17,90 m | vehículo tipo T3-S2 |
 
+Y tres vehículos de diseño de Croacia, los de la guía de rotondas de Hrvatske ceste (HC), la empresa que administra sus carreteras estatales (*Smjernice za projektiranje kružnih raskrižja na državnim cestama*, 2014, Dodatak D): un tracto con semirremolque, un camión con remolque de ejes centrales y un camión con un remolque cuyo eje delantero dirige la lanza. Los tres giran con la esquina delantera de la carrocería en el círculo de 12,50 m de radio que da la guía. El semirremolque gira sobre su último eje, porque solo así, con las demás cotas de su figura, barre los anchos que la guía tabula para él; la guía no lo dice, y es una deducción de esos anchos. Sobre el eje central, el que acota su figura, barrería 2,19 m menos en ese círculo, y su cola saldría 0,18 m más al empezar el giro. La guía no da el ancho ni el alto: se toman 2,60 m, los que piden esos anchos, y 4,00 m, los de los remolques que se venden en el país. La fricción lateral del reglamento croata de trazado depende también del peralte, y no se agrega. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `hr-hc-semirremolque` | Tracto con semirremolque, 16,50 m | Mjerodavno vozilo s poluprikolicom |
+| `hr-hc-camion-remolque-ejes-centrales` | Camión con remolque de ejes centrales, 18,75 m | Vučno vozilo s poluprikolicom |
+| `hr-hc-camion-remolque` | Camión con remolque, 18,75 m | vučno vozilo s prikolicom |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

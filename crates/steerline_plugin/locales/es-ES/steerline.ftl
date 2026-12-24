@@ -300,6 +300,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .hr-hc = Croacia — HC
     .hn-soptravi = Honduras — SOPTRAVI
     .gh-rdg = Ghana — RDG
     .is-vhr = Islandia — Veghönnunarreglur

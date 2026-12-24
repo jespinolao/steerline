@@ -2101,6 +2101,67 @@ Las láminas dibujan también los giros de 30° a 150°, sin rotular sus radios 
 - **El camión C-2** de las tablas de bordes de las intersecciones (pp. 88 a 91). El manual no da sus cotas ni una lámina de su giro; solo 9 m de largo (p. 100). Para un camión así está el `aashto-su-9`.
 - **Los demás camiones y conjuntos del Gráfico 3-I-12,** que los dibuja sin cotas.
 
+## Vehículos de diseño de Croacia (HC)
+
+Recopilado el 2026-12-24. Fuente: Hrvatske ceste (HC), la empresa que administra las carreteras estatales de Croacia, *Smjernice za projektiranje kružnih raskrižja na državnim cestama* (guía para el proyecto de rotondas en las carreteras estatales), elaborada por la Facultad de Ingeniería Civil de la Universidad de Rijeka, julio de 2014:
+- Dodatak D «Provjera provoznosti mjerodavnog vozila kroz kružno raskrižje», pp. 1 a 3: el círculo completo en que giran sus vehículos, de 12,50 m de radio exterior y 5,30 m de radio interior, y las Slike D.2 y D.3, con el alzado y la planta acotados de tres conjuntos;
+- Tabela 5.3.3 «Širine provoznosti za mjerodavno vozilo duljine 16.50 m», p. 36: el ancho que barre el tracto con semirremolque, según el radio que recorre su parachoques delantero.
+
+La guía es obligatoria en las rotondas de un carril de esas carreteras (p. 5). El tracto con semirremolque es su vehículo largo de proyecto (p. 36). De los otros dos conjuntos dice que son los más comunes en las carreteras de la Unión Europea (Dodatak D, p. 3).
+
+Se agregan los tres, con «(HC)» en su nombre: la guía no lleva código, y se nombra por las siglas de su editor.
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `hr-hc-semirremolque` | Mjerodavno vozilo s poluprikolicom | 2,60 | 16,50 | 4,00 | 1,36 | 3,685 + 9,28 | −0,545 | 2,72 | 12,50 | 19,978° |
+| `hr-hc-camion-remolque-ejes-centrales` | Vučno vozilo s poluprikolicom | 2,60 | 18,75 | 4,00 | 1,36 | 5,585 + 6,11 | +1,785 | 3,91 | 12,50 | 31,558° |
+| `hr-hc-camion-remolque` | vučno vozilo s prikolicom | 2,60 | 18,75 | 4,00 / 1,25 | 1,36 | 5,585 + 3,12 + 4,35 | +3,085 y 0 | 1,25 | 12,50 | 31,558° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al centro de los dos traseros y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente, que en el semirremolque es el último de los tres. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la esquina delantera exterior de la carrocería.** La guía lo mide en el parachoques delantero («R1 - polumjer opisan prednjim branikom vozila», Slika 5.3.3), y dibuja esa esquina sobre él: δ = atan(L / (√(R² − (L + a)²) − w / 2)) (`BODY_ONLY`), con L la distancia entre ejes, a el voladizo delantero y w el ancho. Es el giro de diseño de la guía, el mismo para los tres, y no el tope de la dirección, que no da. Un radio menor pide justificarlo (p. 35).
+- **El semirremolque gira sobre su último eje.** La Slika D.2 acota 7,97 m del pivote al eje central del trídem, y la Slika 5.3.3 lo dibuja girando sobre él. Pero los anchos de la Tabela 5.3.3 no salen de ahí: con la esquina delantera en 12,50 m barrería 7,51 m, y la tabla pide 9,7. Con las demás cotas de la figura, y redondeados al decímetro más cercano, como los de la otra tabla de la guía, los siete piden un eje a entre 9,25 y 9,30 m del pivote, y el último del trídem va a 9,28. Con otro redondeo cambiaría el ancho del vehículo, pero no el eje. Se toma ese, porque la tabla fija el ancho que la rotonda debe dejarle. La guía no lo dice: el eje se deduce de esos mismos anchos, y que el modelo los barra no lo prueba. Es el lado seguro por dentro del giro, pero no por fuera: al empezar a girar, la cola sale 0,07 m del costado, y saldría 0,25 si girara sobre el central.
+- **Los anchos, 2,60 m.** La guía los rotula «šv», sin cifra, y los dibuja de 2,50 m. Con 2,50 y las demás cotas de la figura no salen los anchos de su tabla, que piden de 2,57 a 2,61: también es una deducción. Los 2,60 son además los del vehículo de proyecto del reglamento de trazado de las carreteras (*Pravilnik*, NN 110/2001, 5.1.3) y el máximo legal de una caja frigorífica (NN 85/2016, čl. 8).
+- **El camión con remolque de ejes centrales.** La guía llama «poluprikolica» (semirremolque) a su remolque, aunque no se apoya en un pivote del camión: va enganchado bajo su cola. Es una sola unidad, con el eje equivalente en el centro de sus dos ejes, donde lo acota la figura.
+- **Los medios centímetros.** La guía redondea hacia arriba las cotas «a» y «c», que llegan al centro de dos ejes a 1,37 m uno de otro: en la Slika D.2 imprime 5,05 m donde las suyas suman 5,045, y en la D.3, 1,79 donde suman 1,785. Por eso los 6,95 m de los camiones son 6,945, con 1,36 m de voladizo delantero, el que tiene la misma cabina en la Slika D.2, y el enganche de la lanza va 3,085 m detrás de ese centro, que la guía imprime 3,09. Así las demás distancias salen en centímetros enteros, y la caja del remolque de lanza vuela 1,25 m por delante y por detrás de sus ejes.
+- **El camión con remolque de lanza** lleva tres unidades, como gira: el camión, el eje delantero del remolque con la lanza, y la caja sobre él. La guía advierte que la lanza mide de 2,50 a 3,20 m, y que entre los ejes del remolque hay de 4,20 a 5,70. Se toman los que acota, 3,12 y 4,35 m. Con la lanza más corta y los ejes más separados, los que dibuja punteados, barrería 0,66 m más en el círculo de 12,50 m.
+- **Lo que las figuras no acotan,** leído en ellas con el largo total como escala (±0,03 m): la cola del bastidor del tracto, a 6,75 m de su frente; la separación de los tres ejes del semirremolque, 1,31 m, los mismos 1310 mm del S.CS UNIVERSAL que Schmitz Cargobull vende en el país; y el frente de la caja del remolque de lanza, 1,25 m delante de su primer eje. El alzado dibuja esa caja 0,17 m más larga que la planta, y se toma la mayor.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como lo dibujan las plantas, con un neumático de 0,30 m.
+- **Alturas:** la guía no las da. Se toman 4,00 m, los de los remolques que se venden en el país, que son también el máximo legal, y en el eje delantero del remolque de lanza, 1,25 m, los de los demás antetrenes (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la guía no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantas.
+- **Dibujos:** los tres llevan la forma común de los camiones de diseño de la biblioteca. La cabina del tracto termina a 2,26 m del frente, como en su figura, y la de los camiones, a 2,23 m, para que su caja mida los 7,82 m que acota la suya.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la esquina delantera exterior de los tres en el círculo de 12,50 m, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/hrvatske_ceste.rs` comprueba el nombre, la clase, que es su rótulo en las figuras, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Y calcula lo que barre cada uno en un giro sostenido, con esa esquina en los radios de la Tabela 5.3.3:
+
+| Radio del parachoques | 12,0 | 12,5 | 15,0 | 17,5 | 20,0 | 22,5 | 25,0 |
+|---|---|---|---|---|---|---|---|
+| Tracto con semirremolque, tabla | 10,8 | 9,7 | 7,4 | 6,4 | 5,8 | 5,4 | 5,0 |
+| Tracto con semirremolque, modelo | 10,83 | 9,69 | 7,43 | 6,43 | 5,80 | 5,37 | 5,05 |
+| El mismo, si girara sobre el eje central | 7,94 | 7,51 | 6,24 | 5,54 | 5,09 | 4,77 | 4,52 |
+| Camión con remolque de ejes centrales | 7,15 | 6,83 | 5,82 | 5,24 | 4,85 | 4,57 | 4,35 |
+| Camión con remolque de lanza | 6,03 | 5,83 | 5,13 | 4,70 | 4,40 | 4,18 | 4,01 |
+
+En metros. La guía sombrea la columna de 12,0 m sin decir por qué. Aquí es solo un cálculo: el modelo no gira más cerrado que 12,50 m.
+
+- **El tracto con semirremolque** barre los siete anchos de la tabla y deja libres sus siete radios interiores, al decímetro. No es una comprobación aparte: su eje y su ancho salen de esos números. Girando sobre el eje central barrería de 0,48 a 2,86 m menos (`NARROWER_AS_DRAWN`), y su cola saldría 0,18 m más (`TAIL_SWINGS_LESS`).
+- **La isla de 5,30 m.** El anexo dice que sus vehículos giran alrededor de ella. Los dos camiones con remolque la dejan libre: su costado interior pasa a 5,67 y a 6,67 m del centro. El del tracto con semirremolque pasa a 2,81 m, 2,49 m por dentro, porque su propia tabla solo deja libres 2,8 (`INSIDE_THE_ISLAND`). Sobre el eje central pasaría a 4,99, también por dentro.
+- **Una sola vuelta.** La tabla se lee como la de un giro sostenido, el de la fórmula que la guía da para los vehículos de dos ejes (Slika D.1). Entrando desde una recta, el costado interior del semirremolque pasa a 5,76 m del centro en un giro de 90°, a 4,21 en uno de 180° y a 3,15 en una vuelta completa. A los 2,81 solo llega si sigue girando (`FROM_A_STRAIGHT_ROAD`).
+- **Los dos camiones con remolque** barren menos que el tracto con semirremolque en todos los radios, como dice la guía (Dodatak D, p. 3), que no tabula los suyos. El de lanza, con los ejes que la figura dibuja punteados, barrería 0,66 m más en el círculo de 12,50 m (`DOTTED_SWEEPS_MORE`), todavía menos que él.
+- **El camión solo,** con el centro de sus ejes traseros a 6,945 m del parachoques, barre de 0,05 a 0,11 m más que la fila de 7,00 m de la Tabela 5.3.2 (p. 36), que es de vehículos de 2,50 m de ancho (`WIDER`).
+- **El reglamento de trazado** (NN 110/2001, 5.4.1) ensancha cada carril 42 / R para un camión con remolque o un tracto con semirremolque, en las curvas de 45 m de radio o más, medido en el eje de la calzada: 0,93 m en la de 45. Con la esquina delantera en ese radio, el camión con remolque de ejes centrales barre 0,94 m más que su ancho; el de lanza, 0,76; y el tracto con semirremolque, 1,28, que son 0,35 más que el reglamento. Girando sobre el eje central serían 1,02 (`BEYOND_THE_WIDENING`).
+
+### Lo que no se agregó
+
+- **Los vehículos de dos ejes** (Slika D.1 y Tabela 5.3.2): la guía solo da la distancia del parachoques al eje trasero, de 3,00 a 9,70 m, sin la posición del eje delantero ni el largo.
+- **El bus de 15,00 m, el bus articulado de 18,75 y el portavehículos de 21,00** (Dodatak D, p. 1): la guía solo da su largo.
+- **Una tabla de fricción lateral.** La del reglamento de trazado depende también del peralte (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -2121,4 +2182,5 @@ Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuent
 - **La guía canadiense de la TAC,** de pago: traería las medidas del I-BUS y del WB-20, a las que remite el suplemento de Columbia Británica.
 - **El TP 171,** las condiciones técnicas checas de las curvas de giro, de donde la Metodika de 2015 toma sus vehículos: no se leyó, y su revisión está anunciada (ver arriba).
 - **Las normas eslovacas STN 73 6101 y STN 73 6102,** de pago, que los TP complementan: no se leyeron.
+- **La norma croata HRN U.C4.050,** de las intersecciones a nivel, de pago: no se leyó.
 - **El triple WB-30T de AASHTO:** el manual paraguayo da sus medidas en la tabla, sin la figura de su giro.

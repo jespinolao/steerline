@@ -67,6 +67,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 波兰 | WR-D-31-1 | 9 | WR-D-24-2 |
 | 捷克 | Metodika 2015 | 4 | — |
 | 斯洛伐克 | SSC | 8 | — |
+| 克罗地亚 | HC | 3 | — |
 | 以色列 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | 中国 | JTG D20 | 3 | CJJ 37-2012 |
 | 香港 | TPDM | 11 | — |

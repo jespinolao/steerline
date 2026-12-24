@@ -67,6 +67,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 폴란드 | WR-D-31-1 | 9 | WR-D-24-2 |
 | 체코 | Metodika 2015 | 4 | — |
 | 슬로바키아 | SSC | 8 | — |
+| 크로아티아 | HC | 3 | — |
 | 이스라엘 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | 중국 | JTG D20 | 3 | CJJ 37-2012 |
 | 홍콩 | TPDM | 11 | — |

@@ -1,0 +1,79 @@
+# Camión con remolque de ejes centrales 18,75 m (HC): el «Vučno vozilo s
+# poluprikolicom», camión de tres ejes con un remolque de dos ejes centrales,
+# que la guía llama semirremolque, vehículo de diseño de las rotondas de las
+# carreteras estatales de Croacia, Hrvatske ceste, Smjernice za projektiranje
+# kružnih raskrižja na državnim cestama (julio de 2014), Dodatak D, Slika D.3.
+id = "hr-hc-camion-remolque-ejes-centrales"
+name = "Camión con remolque de ejes centrales 18,75 m (HC)"
+class = "Vučno vozilo s poluprikolicom"
+# atan(5.585 / (sqrt(12.50² - 6.945²) - 1.300)) = 31.558°
+max_steer = 0.550795
+silueta = "camion"
+
+[[units]]
+length = 10.230
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Motorwagen-Kofferaufbau M.KO, hoja en alemán (M.KO-FLY-DE-10553-3222)", locator = "p. 4, «Technische Daten», de la caja para camión M.KO y del remolque de ejes centrales Z.KO: «Gesamthöhe», «bis 4.000 mm», con «Aufbaulänge im Lichten (L1)» de 6.050 a 8.900 mm", derived = "La guía no da el alto de sus vehículos, y sus alzados no sirven para leerlo: con el largo total como escala, el techo de la caja quedaría a 4,33 m, más que el máximo legal de Croacia, 4,00 m (Pravilnik o tehničkim uvjetima vozila, NN 85/2016, članak 9). Se toma el de las cajas que Schmitz Cargobull ofrece en Croacia para camiones y remolques de este largo: hasta 4000 mm, 4,000 m, que es también el máximo legal" }
+front_overhang = 1.360
+rear_overhang = 3.285
+corner_chamfer = 0.0
+hitch_from_rear_axle = 1.785
+
+[units.steer_axle]
+position = 1.360
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.945
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 7.820
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Motorwagen-Kofferaufbau M.KO, hoja en alemán (M.KO-FLY-DE-10553-3222)", locator = "p. 4, «Technische Daten», de la caja para camión M.KO y del remolque de ejes centrales Z.KO: «Gesamthöhe», «bis 4.000 mm», con «Aufbaulänge im Lichten (L1)» de 6.050 a 8.900 mm", derived = "La guía no da el alto de sus vehículos, y sus alzados no sirven para leerlo: con el largo total como escala, el techo de la caja quedaría a 4,33 m, más que el máximo legal de Croacia, 4,00 m (Pravilnik o tehničkim uvjetima vozila, NN 85/2016, članak 9). Se toma el de las cajas que Schmitz Cargobull ofrece en Croacia para camiones y remolques de este largo: hasta 4000 mm, 4,000 m, que es también el máximo legal" }
+front_overhang = -2.200
+rear_overhang = 3.910
+corner_chamfer = 0.0
+towed_from_hitch = 6.110
+
+[units.rear_axle]
+position = 3.910
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "«Smjernice za projektiranje kružnih raskrižja na državnim cestama», Dodatak D, Slika D.3 «Vučno vozilo s poluprikolicom i vučno vozilo s prikolicom», p. 3: alzado y planta acotados: dibujo izquierdo, «Vučno vozilo s poluprikolicom»: «18.75», las dos cajas de «7.82», «4.90», «1.37», «1.10», «1.50», «7.68» y «1.80», «a=6.95», «c=1.79» y «b=6.11»"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Camión: el centro de sus dos ejes traseros va a 4,90 + 1,37 / 2 = 5,585 m del delantero, que queda a 1,36 m del frente, como con la misma cabina en la Slika D.2 (p. 2), donde sale de sus cotas: 16,50 − 12,00 − 3,14. La cota a mide entonces 6,945 m, que la guía imprime 6,95: redondea hacia arriba los medios centímetros de las cotas que llegan al centro de dos ejes, como los 5,045 m de la Slika D.2, que imprime 5,05. El enganche va 1,10 m detrás del último eje, 0,685 + 1,10 = 1,785 m detrás del centro de los dos, la cota c, y la caja termina 1,50 m más atrás: 0,685 + 1,10 + 1,50 = 3,285 m de voladizo trasero y 1,36 + 5,585 + 3,285 = 10,23 m de camión. Remolque: sus dos ejes van bajo la caja y no giran respecto de ella, así que es una sola unidad, con un eje equivalente en su centro, a 7,68 − 1,37 − 1,10 + 1,80 / 2 = 6,11 m del enganche, la cota b, y a 18,75 − 6,945 − 1,785 − 6,11 = 3,91 m de la cola. La caja, de 7,82 m, empieza 6,11 + 3,91 − 7,82 = 2,20 m detrás del enganche, y 0,70 m detrás de la del camión"
+
+[[sources]]
+document = "Ministarstvo pomorstva, prometa i veza (Croacia) · Pravilnik o osnovnim uvjetima kojima javne ceste izvan naselja i njihovi elementi moraju udovoljavati sa stajališta sigurnosti prometa (NN 110/2001)"
+locator = "točka 5.1.3 «Prometni trakovi»: «mjerodavnim vozilom u mirovanju širine 2,6 m»; en la guía: Dodatak D, Slika D.3 «Vučno vozilo s poluprikolicom i vučno vozilo s prikolicom», p. 3: «šv»; p. 2: «maksimalne širine 2.50 m»; Tabele 5.3.2 y 5.3.3, p. 36"
+variant = "Standard"
+fields = ["width"]
+derived = "La figura rotula el ancho «šv», sin cifra, y lo dibuja de 2,50 m, el que el anexo da a los vehículos largos de dos ejes. Con 2,50 m y las demás cotas de su figura no salen los anchos que la guía tabula para el tracto con semirremolque, cuyo ancho rotula igual (Tabela 5.3.3), gire sobre el eje que gire: redondeados al decímetro más cercano, como los de su tabla de dos ejes (Tabela 5.3.2), piden de 2,57 a 2,61 m. La guía no dice con qué ancho los calculó: se deduce de ellos. Se toman 2,60 m (lado seguro), que son también el ancho del vehículo de proyecto en el reglamento de trazado de las carreteras del país, el máximo legal de una caja frigorífica (NN 85/2016, članak 8) y el de las cajas M.KO y Z.KO de Schmitz Cargobull, 2600 mm, en la misma hoja de donde sale el alto"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, Slika D.3 «Vučno vozilo s poluprikolicom i vučno vozilo s prikolicom», p. 3: la planta dibuja las ruedas con su cara exterior en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, apartado D.1, p. 1: círculo completo «vanjskog polumjera 12.50 m», con 5,30 m de radio interior; texto principal, p. 35: giro completo de «polumjera R ≤ 12.50», y Slika 5.3.3, p. 36: «R1 - polumjer opisan prednjim branikom vozila»; Tabela 5.3.3, p. 36"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía define cómo giran sus vehículos por ese círculo, y mide su radio en el parachoques delantero: lo recorre la esquina delantera exterior de la carrocería, como la dibujan sus figuras. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 5,585 m, a = 1,36 m, w = 2,60 m y R = 12,50 m: atan(5,585 / (√(12,50² − 6,945²) − 1,30)) = 31,558°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el giro de diseño de la guía, y no el tope de la dirección, que ella no da; un radio menor pide justificarlo (p. 35). Con él, en un giro sostenido, el costado interior del remolque pasa a 5,67 m, por fuera de los 5,30 m que el anexo pide dejar libres, y el conjunto barre 6,83 m. La guía no tabula sus anchos, pero dice que son menores que los del semirremolque, 9,7 m en ese círculo, y lo son en todos los radios de su tabla (prueba crates/steerline_engine/tests/hrvatske_ceste.rs). La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, Slika D.3 «Vučno vozilo s poluprikolicom i vučno vozilo s prikolicom», p. 3: la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

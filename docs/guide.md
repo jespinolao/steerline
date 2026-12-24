@@ -837,6 +837,14 @@ And four design vehicles of Honduras, those of the *Manual de Carreteras* of its
 | `hn-soptravi-semirremolque-t2-s2` | Tractor-semitrailer T2-S2, 16.00 m | vehículo tipo T2-S2 |
 | `hn-soptravi-semirremolque-t3-s2` | Tractor-semitrailer T3-S2, 17.90 m | vehículo tipo T3-S2 |
 
+And three design vehicles of Croatia, those of the guide on roundabouts of Hrvatske ceste (HC), the company that manages its state roads (*Smjernice za projektiranje kružnih raskrižja na državnim cestama*, 2014, Dodatak D): a tractor-semitrailer, a truck with center-axle trailer and a truck with a trailer whose front axle is steered by its drawbar. All three turn with the front corner of the body on the circle of 12.50 m radius that the guide gives. The semitrailer turns on its last axle, because only then, with the other dimensions of its figure, does it sweep the widths that the guide tabulates for it; the guide does not say so, and it is deduced from those widths. On the middle axle, the one its figure dimensions, it would sweep 2.19 m less on that circle, and its tail would swing out 0.18 m more at the start of the turn. The guide gives neither the width nor the height: they take 2.60 m, which those widths ask for, and 4.00 m, that of the trailers sold in the country. The side friction of the Croatian road design regulation depends on the superelevation too, and is not added. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `hr-hc-semirremolque` | Tractor-semitrailer, 16.50 m | Mjerodavno vozilo s poluprikolicom |
+| `hr-hc-camion-remolque-ejes-centrales` | Truck with center-axle trailer, 18.75 m | Vučno vozilo s poluprikolicom |
+| `hr-hc-camion-remolque` | Truck with trailer, 18.75 m | vučno vozilo s prikolicom |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

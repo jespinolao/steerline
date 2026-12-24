@@ -107,6 +107,10 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("is-vhr-camion-remolque-22", 0) => return commercial::truck_with_cab(sketch, 2.42),
         ("is-vhr-camion-remolque-25", 0) => return commercial::truck_with_cab(sketch, 2.42),
         ("gh-rdg-furgon", 0) => return commercial::van(sketch),
+        ("hr-hc-camion-remolque-ejes-centrales", 0) => {
+            return commercial::truck_with_cab(sketch, 2.23)
+        }
+        ("hr-hc-camion-remolque", 0) => return commercial::truck_with_cab(sketch, 2.23),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
@@ -161,6 +165,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         ("gh-rdg-semirremolque-21", 0) => return commercial::cabover_tractor(sketch, 3.04),
         ("hn-soptravi-semirremolque-t2-s2", 0) => return commercial::cabover_tractor(sketch, 3.25),
         ("hn-soptravi-semirremolque-t3-s2", 0) => return commercial::cabover_tractor(sketch, 3.9),
+        ("hr-hc-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.26),
         // El de los Países Bajos, con los 2,30 m de cabina del pedido.
         ("nl-crow-semirremolque", 0) => return commercial::cabover_tractor(sketch, 2.30),
         // El del WB-33D de AASHTO, de cabina avanzada y corta (1,98 m), como

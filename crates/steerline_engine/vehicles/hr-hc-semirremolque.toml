@@ -1,0 +1,88 @@
+# Tracto con semirremolque 16,50 m (HC): el «Mjerodavno vozilo s
+# poluprikolicom», tracto de tres ejes con un semirremolque de tres, vehículo
+# de diseño de las rotondas de las carreteras estatales de Croacia, Hrvatske
+# ceste, Smjernice za projektiranje kružnih raskrižja na državnim cestama
+# (julio de 2014), Dodatak D, Slika D.2. El semirremolque gira sobre su último
+# eje, el que reproduce los anchos de la Tabela 5.3.3, y no sobre el central
+# que acota la figura.
+id = "hr-hc-semirremolque"
+name = "Tracto con semirremolque 16,50 m (HC)"
+class = "Mjerodavno vozilo s poluprikolicom"
+# atan(3.685 / (sqrt(12.50² - 5.045²) - 1.300)) = 19.978°
+max_steer = 0.348677
+silueta = "semirremolque"
+
+[[units]]
+length = 6.750
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "La guía no da el alto de sus vehículos, y sus alzados no sirven para leerlo: con el largo total como escala, el techo de la caja quedaría a 4,37 m, más que el máximo legal de Croacia, 4,00 m (Pravilnik o tehničkim uvjetima vozila, NN 85/2016, članak 9). Se toma el de un semirremolque corriente en Europa, el de cortinas Profi Liner de Krone, cuyo grupo tiene venta y servicio en Sesvete, Zagreb, con Schwarzmüller Croatia: 4000 mm, 4,000 m, que es también el máximo legal. El S.CS UNIVERSAL que Schmitz Cargobull ofrece en Croacia llega a lo mismo: 1150 mm de quinta rueda, 150 de bastidor y 2680 de alto interior, 3980 mm hasta la cara interior del techo. Se aplica también al tracto, como en los demás de la biblioteca: el modelo 3D dibuja la cabina dentro de ese alto" }
+front_overhang = 1.360
+rear_overhang = 1.705
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.545
+
+[units.steer_axle]
+position = 1.360
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 5.045
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 13.600
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Krone · Profi Liner, Typ: SDP 27 eLB4-CS, hoja de datos en alemán (VF/Beu - 03/2020)", locator = "hoja única, dibujo lateral «Profi Liner 4 in Schiebegardinenausführung»: alto total «4.000 mm», con «13.620 mm i.L.» de largo interior y «2.550 mm» de ancho", derived = "La guía no da el alto de sus vehículos, y sus alzados no sirven para leerlo: con el largo total como escala, el techo de la caja quedaría a 4,37 m, más que el máximo legal de Croacia, 4,00 m (Pravilnik o tehničkim uvjetima vozila, NN 85/2016, članak 9). Se toma el de un semirremolque corriente en Europa, el de cortinas Profi Liner de Krone, cuyo grupo tiene venta y servicio en Sesvete, Zagreb, con Schwarzmüller Croatia: 4000 mm, 4,000 m, que es también el máximo legal. El S.CS UNIVERSAL que Schmitz Cargobull ofrece en Croacia llega a lo mismo: 1150 mm de quinta rueda, 150 de bastidor y 2680 de alto interior, 3980 mm hasta la cara interior del techo" }
+front_overhang = 1.600
+rear_overhang = 2.720
+corner_chamfer = 0.0
+towed_from_hitch = 9.280
+
+[units.rear_axle]
+position = 10.880
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "«Smjernice za projektiranje kružnih raskrižja na državnim cestama», Dodatak D, Slika D.2 «Mjerodavno vozilo s poluprikolicom», p. 2: alzado y planta acotados: «16.50», «13.60», «3.14» y «12.00», «3.00» y «1.37», «a=5.05» y «c=0.55»"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle"]
+derived = "Sus cotas cierran el largo total. El pivote va a 16,50 − 12,00 = 4,50 m del frente, y el eje delantero, a 4,50 − 3,14 = 1,36 m. Los dos ejes motrices se tratan con uno equivalente en su centro, a 3,00 + 1,37 / 2 = 3,685 m del delantero y a 5,045 m del frente, la cota a; el pivote queda 3,685 − 3,14 = 0,545 m delante de él, la cota c. La guía imprime las dos redondeadas hacia arriba, 5,05 y 0,55. El frente del semirremolque va 13,60 − 12,00 = 1,60 m delante del pivote. La figura no acota la cola del bastidor del tracto: se lee en su planta a 6,74 m del frente, con el largo total como escala (±0,03 m), y se toma a 6,75 m, con 6,75 − 5,045 = 1,705 m de voladizo trasero"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, Slika D.2, p. 2: «b=7.97» y «8.11», hasta el eje central del trídem, sin acotar la separación de sus ejes; Tabela 5.3.3 «Širine provoznosti za mjerodavno vozilo duljine 16.50 m», p. 36: R1 12,0; 12,5; 15,0; 17,5; 20,0; 22,5 y 25,0 m, con «šv+Δv'» 10,8; 9,7; 7,4; 6,4; 5,8; 5,4 y 5,0 m"
+variant = "Standard"
+fields = ["towed_from_hitch", "unit2.rear_overhang"]
+derived = "La figura acota 7,97 m del pivote al eje central del trídem, sobre el que la Slika 5.3.3 (p. 36) dibuja girando el semirremolque, pero los anchos de la tabla no salen de él: con la esquina delantera en 12,50 m, el conjunto barrería 7,51 m, y la tabla pide 9,7 m. Con las demás cotas de la figura, y redondeados al decímetro más cercano, los siete piden un eje a entre 9,25 y 9,30 m del pivote, y ahí va el último: a 7,97 + 1,31 = 9,28 m, y a 12,00 − 9,28 = 2,72 m de la cola. La guía no lo dice: el eje se deduce de esos mismos anchos, y que el conjunto los barra no lo prueba. Como la tabla fija el ancho que la rotonda debe dejarle, el semirremolque gira sobre el último: por dentro del giro, el lado seguro. A cambio, al empezar el giro la cola sale 0,07 m por fuera del costado, y saldría 0,25 m si girara sobre el central. La separación de los tres ejes se lee en el alzado, con el largo total como escala (±0,02 m): 1,31 m entre los dos primeros y 1,29 m entre los dos últimos. Se toma la mayor, los 1310 mm del S.CS UNIVERSAL que Schmitz Cargobull ofrece en Croacia (hoja S.CS-FLY-DEGB-9627-0619, p. 2). La planta los dibuja a 1,37 m, con los que barrería hasta 0,12 m más que la tabla desde 12,50 m de radio. La vista lateral lleva los tres en su sitio (prueba crates/steerline_engine/tests/hrvatske_ceste.rs)"
+
+[[sources]]
+document = "Ministarstvo pomorstva, prometa i veza (Croacia) · Pravilnik o osnovnim uvjetima kojima javne ceste izvan naselja i njihovi elementi moraju udovoljavati sa stajališta sigurnosti prometa (NN 110/2001)"
+locator = "točka 5.1.3 «Prometni trakovi»: «mjerodavnim vozilom u mirovanju širine 2,6 m»; en la guía: Dodatak D, Slika D.2 «Mjerodavno vozilo s poluprikolicom», p. 2: «šv»; p. 2: «maksimalne širine 2.50 m»; Tabele 5.3.2 y 5.3.3, p. 36"
+variant = "Standard"
+fields = ["width"]
+derived = "La figura rotula el ancho «šv», sin cifra, y lo dibuja de 2,50 m, el que el anexo da a los vehículos largos de dos ejes. Con 2,50 m y las demás cotas de la figura no salen los anchos que la guía tabula para este conjunto (Tabela 5.3.3), gire sobre el eje que gire: redondeados al decímetro más cercano, como los de su tabla de dos ejes (Tabela 5.3.2), piden de 2,57 a 2,61 m. La guía no dice con qué ancho los calculó: se deduce de ellos. Se toman 2,60 m (lado seguro), que son también el ancho del vehículo de proyecto en el reglamento de trazado de las carreteras del país y el máximo legal de una caja frigorífica (NN 85/2016, članak 8)"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, Slika D.2 «Mjerodavno vozilo s poluprikolicom», p. 2: la planta dibuja las ruedas con su cara exterior en el costado, sin acotar vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la guía no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, apartado D.1, p. 1: círculo completo «vanjskog polumjera 12.50 m», con 5,30 m de radio interior; texto principal, p. 35: giro completo de «polumjera R ≤ 12.50», y Slika 5.3.3, p. 36: «R1 - polumjer opisan prednjim branikom vozila»; Tabela 5.3.3, p. 36"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía define cómo giran sus vehículos por ese círculo, y mide su radio en el parachoques delantero: lo recorre la esquina delantera exterior de la carrocería, como la dibujan sus figuras. δ = atan(L / (√(R² − (L + a)²) − w / 2)), con L = 3,685 m, a = 1,36 m, w = 2,60 m y R = 12,50 m: atan(3,685 / (√(12,50² − 5,045²) − 1,30)) = 19,978°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Es el giro de diseño de la guía, y no el tope de la dirección, que ella no da; un radio menor pide justificarlo (p. 35). Con él, en un giro sostenido, el conjunto barre 9,69 m, y la tabla pide 9,7 m; su costado interior pasa a 2,81 m, y no a los 5,30 m que el anexo pide dejar libres, porque tampoco los deja la tabla, que imprime 2,8 m (prueba crates/steerline_engine/tests/hrvatske_ceste.rs). La guía no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Hrvatske ceste (Croacia) · Smjernice za projektiranje kruznih raskrizja na drzavnim cestama (julio de 2014)"
+locator = "Dodatak D, Slika D.2 «Mjerodavno vozilo s poluprikolicom», p. 2: la planta dibuja cada unidad como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Esquinas vivas (chaflán 0), como las dibuja la planta"

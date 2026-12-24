@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 323] = [
+const PUBLISHED: [(&str, f64, &str); 326] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1193,6 +1193,20 @@ const PUBLISHED: [(&str, f64, &str); 323] = [
         13.7,
         "«13.7 Radio de giro»",
     ),
+    // Croatia's guide on roundabouts (Hrvatske ceste, 2014), Dodatak D, p. 1:
+    // the outer radius of the full circle that its vehicles run, measured at
+    // their front bumper.
+    ("hr-hc-semirremolque", 12.5, "«vanjskog polumjera 12.50 m»"),
+    (
+        "hr-hc-camion-remolque-ejes-centrales",
+        12.5,
+        "«vanjskog polumjera 12.50 m»",
+    ),
+    (
+        "hr-hc-camion-remolque",
+        12.5,
+        "«vanjskog polumjera 12.50 m»",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1593,7 +1607,7 @@ const CLEARANCE: [(&str, f64, &str); 52] = [
 /// this reading turns a little tighter than the bus, as each file's
 /// `derived` says. The wheel passes inside the body and is not checked
 /// against it.
-const BODY_ONLY: [&str; 63] = [
+const BODY_ONLY: [&str; 66] = [
     "ficha-bus-menarini-citymood-10",
     "ficha-bus-menarini-citymood-12e",
     // Alexander Dennis's turning radius, read at the body for the diesel
@@ -1695,6 +1709,13 @@ const BODY_ONLY: [&str; 63] = [
     // Iceland's car: its plate draws one outer curve, that of the body, and
     // the arrow of the radius ends on it.
     "is-vhr-automovil",
+    // Croatia's design vehicles: the guide measures the radius at the front
+    // bumper («R1 - polumjer opisan prednjim branikom vozila»), and its figures
+    // draw the outer front corner of a square plan on it. So read, the
+    // semi-trailer sweeps the widths of its table (tests/hrvatske_ceste.rs).
+    "hr-hc-semirremolque",
+    "hr-hc-camion-remolque-ejes-centrales",
+    "hr-hc-camion-remolque",
 ];
 
 /// How a source locator quotes the angle of the front wheels with which

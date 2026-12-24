@@ -471,6 +471,16 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("hn-soptravi-semirremolque-t2-s2", 1)
         | ("hn-soptravi-semirremolque-t3-s2", 0)
         | ("hn-soptravi-semirremolque-t3-s2", 1) => &[-0.6, 0.6],
+        // Vehículos de Croacia (Hrvatske ceste, 2014, Slike D.2 y D.3): los dos
+        // ejes traseros de los camiones y del tracto, a los 1,37 m que acota la
+        // guía, y los del remolque de ejes centrales, a sus 1,80 m. Los tres del
+        // semirremolque, a 1,31 m, leídos en su alzado: gira sobre el último, el
+        // que da los anchos de la tabla de la guía.
+        ("hr-hc-semirremolque", 0)
+        | ("hr-hc-camion-remolque-ejes-centrales", 0)
+        | ("hr-hc-camion-remolque", 0) => &[-0.685, 0.685],
+        ("hr-hc-semirremolque", 1) => &[-2.62, -1.31, 0.0],
+        ("hr-hc-camion-remolque-ejes-centrales", 1) => &[-0.9, 0.9],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -542,6 +552,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("sk-ssc-camion-remolque", 1)
             | ("is-vhr-camion-remolque-22", 1)
             | ("is-vhr-camion-remolque-25", 1)
+            | ("hr-hc-camion-remolque", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1741,7 +1752,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 352);
+        assert_eq!(vehicles.len(), 355);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;
