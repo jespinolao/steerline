@@ -1,0 +1,56 @@
+# Camión SU 9,10 m (RDA): el «Single unit truck (SU)», camión de dos ejes,
+# vehículo de diseño de Zambia, Low Volume Roads Manual, volumen 2 (2019),
+# Table 3-1 de la parte urbana. El manual lo usa en las calles residenciales,
+# en representación de los recolectores de basura.
+id = "zm-rda-camion-9"
+name = "Camión SU 9,10 m (RDA)"
+class = "Single unit truck (SU)"
+# asin(6.10 / 11.58) = 31.787°
+max_steer = 0.554796
+silueta = "camion"
+
+[[units]]
+length = 9.100
+width = 2.500
+height = { metres = 4.3, basis = "reference", document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)", locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «Single unit truck» (DV3): «Height (m)», 4,3", derived = "La parte urbana, que define este camión, no da su alto: los 2,6 m que le pone (p. B 3-7) son para la distancia de visibilidad. Se toma el que el mismo manual da al camión de dos ejes de la parte rural (DV3), 4,300 m. Es también el que el manual de Malaui, con una tabla casi igual, imprime para un camión de las mismas cotas de largo que este (Low Volume Roads Manual, volumen 2, julio de 2020, Table 3-1, p. A 3-3). El máximo legal de Zambia es de 4,80 m (The Public Roads (Maximum Weight of Vehicles) Regulations, 2007, Statutory Instrument No. 28, regulation 10)" }
+front_overhang = 1.200
+rear_overhang = 1.800
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.200
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.300
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Dimensions of Design Vehicles (m)», p. B 3-6, «Single unit truck (SU)»: batalla 6,1, voladizos 1,2 y 1,8 y ancho 2,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La tabla no imprime el largo, que es la suma de sus cotas: 1,20 + 6,10 + 1,80 = 9,10 m. No es el camión de la parte rural (DV3), que mide 1,90 m más y tiene 0,40 m más de batalla"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Dimensions of Design Vehicles (m)», p. B 3-6, «Single unit truck (SU)»: la tabla da el ancho, 2,5 m, pero no vías ni neumáticos; Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: dibuja las ruedas de ese camión a ras del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos. La plantilla del camión SU (Figure 3-4) dibuja las ruedas a ras del costado, y ahí se ponen: el borde exterior de cada rueda, en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: «CTR = 11.58 m», trazado desde el centro del eje delantero, «Min. turning radius = 12.80 m», «13.26 m max.» y «8.64 m min.»; Table 3-2 «Minimum Turning Circle Radii at Crawl Speed (m)», p. B 3-6, «Single unit truck (SU)»: «Minimum Turning Radius Outer Wheel Path», 12,8 m, y «Minimum Turning Radius Inner Wheel Path», 8,64 m"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La plantilla da cuatro radios de un mismo giro: 11,58 m el del centro del eje delantero (CTR), 12,80 m el de la rueda delantera exterior, 13,26 m el de la esquina y 8,64 m el del interior. Se lee el del centro del eje, el que reproduce los otros tres, a 3 cm o menos: δ = asin(L / R), con L = 6,10 m y R = 11,58 m: asin(6,10 / 11,58) = 31,787°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). En el giro de 180°, la rueda delantera exterior empieza a 12,83 m y baja a 12,66; la esquina pasa a 13,28 m, y el costado interior, a 8,61 m (prueba crates/steerline_engine/tests/rda.rs). La plantilla dibuja la rueda también así, de 12,78 m al comienzo a 12,63 a mitad del giro, leída con los 11,58 m del eje como escala. Es una excepción a la regla de tomar el ángulo menor: con los 12,80 m en la rueda durante todo el giro serían 31,376°, 0,41° menos, y el costado interior pasaría a 8,77 m, 0,13 m por fuera del impreso, y la esquina, a 13,41 m, 0,15 m por fuera del suyo"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Dimensions of Design Vehicles (m)», p. B 3-6, «Single unit truck (SU)»: la tabla no describe la forma de la carrocería; Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: dibuja la planta de ese camión como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

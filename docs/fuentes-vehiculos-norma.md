@@ -2698,6 +2698,68 @@ La tabla da, en régimen, cuánto pasa el costado interior de cada vehículo por
 - **El bus articulado de la Figure 4-2,** con 5,49 y 7,32 m entre ejes y 2,6 m de ancho: no está en la Table 4-1, y el manual no da sus voladizos.
 - **El manual de caminos de bajo tránsito del ministerio,** el *Low Volume Roads Manual* (2016), no trae una tabla de vehículos de diseño en lo que se leyó de él, de la p. 9-6 en adelante: solo dice que el vehículo típico de esos caminos mide unos 13 m (p. 9-15).
 
+## Vehículos de diseño de Zambia (RDA)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Housing and Infrastructure Development y Road Development Agency (RDA), la agencia de carreteras de Zambia, *Low Volume Roads Manual*, volumen 2, *Geometric Design and Road Safety*, noviembre de 2019, el manual de los caminos y las calles de poco tránsito:
+- Table 3-1 «Design vehicle characteristics», p. A 3-3, de los caminos rurales: el alto, el ancho, el largo, los voladizos, la batalla y el radio mínimo de giro de cuatro vehículos, del DV1 al DV4;
+- Table 3-1 «Dimensions of Design Vehicles (m)» y Table 3-2 «Minimum Turning Circle Radii at Crawl Speed (m)», p. B 3-6, de las calles: la batalla, los voladizos y el ancho de tres, y los radios de su rueda exterior y de la interior;
+- Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: el giro de 180° del camión de las calles, con cuatro radios;
+- glosario, p. vii: dónde se mide el radio mínimo de giro, en «the outside of the outer front tyre».
+
+El manual no lleva código, y se nombra por las siglas de la agencia. No trae vehículos articulados: remite a otros manuales en los caminos primarios y secundarios (p. A 3-3) y, en las calles, si los vehículos mayores pasan del 10 % del tránsito (p. B 3-6). El automóvil y el bus salen en las dos partes con las mismas cotas, así que de sus siete vehículos se agregan cinco, con «(RDA)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `zm-rda-automovil` | Passenger car | 1,80 | 5,00 | 1,95 | 0,90 | 3,10 | — | 1,00 | 6,8 | 31,034° |
+| `zm-rda-utilitario` | 4x4 Utility | 2,10 | 5,80 | 2,33 | 0,90 | 3,40 | — | 1,50 | 7,3 | 32,149° |
+| `zm-rda-camion-11` | Single unit truck | 2,60 | 11,00 | 4,30 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,753° |
+| `zm-rda-camion-9` | Single unit truck (SU) | 2,50 | 9,10 | 4,30 | 1,20 | 6,10 | — | 1,80 | 11,58 | 31,787° |
+| `zm-rda-bus` | Single unit bus | 2,60 | 12,30 | 4,30 | 2,10 | 7,60 | — | 2,60 | 13,1 | 39,045° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al trasero. El radio es el de la cara exterior de la rueda delantera exterior, y en el camión SU, el del centro de su eje delantero.
+
+Las cotas del 4×4 (DV2), del camión rural (DV3) y del bus son las mismas que en Kenia (RDM 1.3), y los dos primeros giran también igual. Las del camión SU y las del bus son también las de Sudáfrica (Red Book 2000): el bus gira igual que el de allá, y el camión, 0,41° más, porque esa guía no trae plantillas de giro y sus 12,8 m se leen en la rueda durante todo el giro (véase abajo). El 4×4 y el camión SU son, además, casi el P y el SU-9 de AASHTO, que la biblioteca también trae: sus cotas difieren hasta 5 y 6 cm.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería: ahí lo mide el glosario, y la Table 3-2 rotula «Outer Wheel Path».
+- **El camión SU, en el centro de su eje delantero.** Su plantilla da cuatro radios de un mismo giro, y el del centro del eje, 11,58 m («CTR»), reproduce los otros tres a 3 cm o menos. Es una excepción a la regla de la biblioteca, que toma el ángulo menor: con la rueda en los 12,8 m de la Table 3-2 durante todo el giro serían 31,376°, y no 31,787°, y su costado interior pasaría 0,13 m por fuera del que imprime la plantilla.
+- **El radio del automóvil:** el manual le da dos, 6,8 m en los caminos rurales y 6,2 m en las calles. Rige el mayor, el del ángulo menor.
+- **El largo del automóvil.** Su fila rural suma 4,80 m, y el largo impreso es 5,0. Se toma el impreso, y los 0,20 m que faltan van en el voladizo delantero, donde abren el barrido más que en la cola. El manual no dice dónde van.
+- **El radio del bus:** también tiene dos, 13,1 m en las calles y 12,8 m en los caminos rurales, y rige el mayor. La Table 3-2 le da además 7,8 m a la rueda interior. En un giro en régimen, con las ruedas a ras del costado, los 13,1 y los 7,8 m no salen de un mismo ángulo. Saldrían de uno mayor, 40,096°, si los 13,1 m fueran los de la rueda al empezar el giro, como en la plantilla del camión SU. El manual no da al bus el radio del centro del eje, y se toma el ángulo menor, 39,045°.
+- **El largo del bus.** Su fila rural suma 12,30 m, y el largo impreso es 12,1. La de las calles repite las tres cotas: se toma la suma, la mayor.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como las dibuja la plantilla del camión SU, con un neumático de 0,30 m.
+- **Alturas:** los 4,3 m de la tabla en el camión rural y en el bus, y los mismos en el camión SU, al que el manual no da alto. El automóvil y el 4×4 toman 1,95 y 2,33 m, los de dos Toyota Land Cruiser que se venden allá, y no los 1,2 y 1,3 m impresos (ver [alturas-vehiculos.md](alturas-vehiculos.md)). Los 1,3 y 2,6 m de la p. B 3-7 son para la distancia de visibilidad.
+- **Tiempo de tope a tope:** el manual no lo da: son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0), como las dibuja la plantilla.
+- **Dibujos:** el automóvil lleva la forma del Toyota Land Cruiser de la biblioteca; el 4×4, la de la serie 70 de la misma marca, con su parrilla de techo; los camiones, la común de los camiones de diseño de la biblioteca, y el bus, la de un autocar de piso alto, blanco, con la cinta naranja que la agencia de tránsito (RTSA) pide a los vehículos de servicio público de la provincia de Lusaka, salvo a los autocares de lujo, y con la puerta a la izquierda, porque en Zambia se circula por ese lado.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, y en el camión SU, el centro de su eje delantero en el suyo, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/rda.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, el ancho, la batalla, los voladizos, las alturas, los ejes de la vista lateral y las ruedas. Y compara el giro de tres de ellos con los demás radios del manual:
+
+| Vehículo y giro | Rueda exterior, impresa | Modelo | Esquina, impresa | Modelo | Interior, impreso | Modelo |
+|---|---|---|---|---|---|---|
+| Camión SU, giro de 180° | 12,80 | de 12,83 a 12,66 | 13,26 | 13,28 | 8,64 | 8,61 |
+| Bus, en régimen | 13,1 y 12,8 | 13,10 | 14,1 | 14,42 | 7,8 | 8,07 |
+| Bus, giro de 180° | 13,1 y 12,8 | de 13,36 a 13,11 | 14,1 | 14,41 | 7,8 | 8,15 |
+| Automóvil, en régimen | 6,8 y 6,2 | 6,80 | 6,7 | 7,25 | 4,4 | 4,25 |
+
+En metros. La esquina impresa del bus y del automóvil es la suma de la Table 3-2 y de su nota, que pide dejar 1,0 y 0,5 m más por el voladizo delantero.
+
+- **El costado interior del bus pasa 0,27 m por fuera de los 7,8 m impresos** en un giro sostenido, y 0,35 m en el de 180°, que termina antes de llegar a él (`BUS_INNER_UNREACHED` y `BUS_INNER_UNREACHED_IN_180`). Por fuera, su esquina pasa 0,32 m más allá de los 14,1 (`BUS_CORNER_OUTSIDE`). El ancho que barre, 6,35 m en régimen y 6,26 en el de 180°, es 0,05 m mayor y 0,04 m menor que los 6,30 que salen de la tabla (`BUS_NARROWER_IN_180`).
+- **La rueda delantera del camión SU** entra al giro a 12,83 m y en régimen pasa a 12,66, 0,14 m por dentro de los 12,8 impresos (`SU_WHEEL_INSIDE`). La plantilla la dibuja también así: leída con el CTR como escala, va de 12,78 m al comienzo a 12,63 a mitad del giro, y a 12,49 al final. El dibujo no es exacto: leído así, la esquina llega a 13,37 m, y el interior, a 8,51, y no a los 13,26 y 8,64 que rotula. Por eso el modelo se compara con las cifras.
+- **El automóvil** gira más abierto que el de las calles, porque toma el radio de los caminos rurales, y aun así su costado interior pasa 0,15 m por dentro de los 4,4 m impresos (`CAR_INNER_INSIDE`).
+- **Sobreancho de las curvas de un carril (Table 6-9, p. A 6-11).** Los 1,5, 1,0, 0,75 y 0,5 m que el manual pide a 20, 30, 40 y 60 m de radio son, a 2,5 cm o menos, lo que el eje trasero del bus entra respecto del delantero. El manual no dice con qué vehículo los calculó.
+- **Los cinco caben en el ramal de giro, en la rotonda y en la curva más cerrada del manual.** En el ramal, de 25 m de radio interior y unos 6,0 m de ancho (p. B 8-14), el bus barre 4,25 m; en la rotonda de un carril, de 40 m de diámetro y con una isla de 25 m (p. B 8-11), 5,11 de sus 7,5 m. Y todos giran con el centro del eje delantero a menos de 13 m, el menor radio que el manual admite en el eje de un camino para que pasen (p. A 6-14): el que más pide es el bus, 12,06 m. El camión SU no cabe, en cambio, en el círculo que el manual pide para un recolector de basura (abajo).
+
+Del 4×4 y del camión rural, el manual solo da el radio de la rueda.
+
+### Lo que no se agregó
+
+- **El recolector de basura de la p. C 5-4.** En los puntos de recolección, el manual pide lugar para un círculo de giro de al menos 18,5 m entre bordillos, o de 21,1 m entre límites, sin dar las medidas del vehículo. El camión SU, que en las calles residenciales representa a los recolectores (p. B 3-6), no cabe en él: en régimen necesita 25,3 m entre bordillos y 26,6 m entre límites.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

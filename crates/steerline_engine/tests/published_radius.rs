@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 371] = [
+const PUBLISHED: [(&str, f64, &str); 376] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1318,6 +1318,28 @@ const PUBLISHED: [(&str, f64, &str); 371] = [
     ("tz-rgdm-bus", 11.5, "«Radius», 11,5"),
     ("tz-rgdm-camion-remolque", 11.0, "«Radius», 11,0"),
     ("tz-rgdm-semirremolque", 11.0, "«Radius», 11,0"),
+    // Zambia's Low Volume Roads Manual (RDA, 2019): the minimum turning radius of
+    // its Table 3-1 (p. A 3-3), or, on the bus, that of its Table 3-2 (p. B 3-6),
+    // which its glossary measures at the outside of the outer front tyre; and, on
+    // the SU truck, the radius of the centre of its front axle, which its turning
+    // template prints (Figure 3-4, p. B 3-7).
+    ("zm-rda-automovil", 6.8, "«Minimum turning radius (m)», 6,8"),
+    (
+        "zm-rda-utilitario",
+        7.3,
+        "«Minimum turning radius (m)», 7,3",
+    ),
+    (
+        "zm-rda-camion-11",
+        12.8,
+        "«Minimum turning radius (m)», 12,8",
+    ),
+    ("zm-rda-camion-9", 11.58, "«CTR = 11.58 m»"),
+    (
+        "zm-rda-bus",
+        13.1,
+        "«Minimum Turning Radius Outer Wheel Path», 13,1 m",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1477,7 +1499,7 @@ const WALL: [(&str, f64, &str); 10] = [
 /// Sheets that also publish a clearance diameter: (vehicle id, half of it,
 /// how a source locator quotes it). The outermost front point (as in
 /// `WALL`) passes on or outside it.
-const CLEARANCE: [(&str, f64, &str); 53] = [
+const CLEARANCE: [(&str, f64, &str); 54] = [
     // The same radius on Honduras's bus and T2-S2, where the wheel governs: the
     // square corner passes 1 cm outside it, and 12 cm on the T2-S2, whose plate
     // draws a shorter tractor than it labels (tests/soptravi.rs).
@@ -1687,6 +1709,10 @@ const CLEARANCE: [(&str, f64, &str); 53] = [
         14.14,
         "«前懸轉向軌跡», 14,14 MAX.",
     ),
+    // The front corner in the turning template of Zambia's SU truck: the radius of
+    // the centre of its front axle governs, and the square corner passes 20 mm
+    // outside it.
+    ("zm-rda-camion-9", 13.26, "«13.26 m max.»"),
     // The outer circle of the body in Hong Kong's diagrams, where it is not a
     // clearance (tests/tpdm.rs), and in the figure of Kenya's bus: the radius
     // of the wheel governs, and the square corner passes 1 to 79 mm outside
@@ -2355,7 +2381,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 49] = [
+const AT_STEER_AXLE_CENTRE: [&str; 50] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -2427,6 +2453,10 @@ const AT_STEER_AXLE_CENTRE: [&str; 49] = [
     // Ontario's long combination: its guide calls the 9,65 m «centreline
     // turning radius», and its template draws them to the centre of the axle.
     "ca-on-mto-doble-lcv",
+    // Zambia's SU truck: the turning template of its manual (Figure 3-4) traces
+    // the CTR from the centre of the front axle, and it is the radius that
+    // reproduces the other three of the same turn (tests/rda.rs).
+    "zm-rda-camion-9",
 ];
 
 /// A figure traced by the body alone, or checked in a test of its own, is

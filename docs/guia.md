@@ -226,6 +226,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **ANE 2019 (Mozambique)**: basada en el *Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas (2019), la menor de sus dos tablas de las carreteras pavimentadas, la Tabela 4-3 y la Tabela 5-1; de 30 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
 - **HDM 2023 (California)**: basada en la Figure 202.2 del *Highway Design Manual* de Caltrans (capítulo 200, septiembre de 2023), con sus velocidades, en millas por hora, llevadas a km/h; de 32 a 129 km/h. Es la tabla de AASHTO en millas por hora: desde 32 km/h, **AASHTO (EE. UU.)**, la misma en km/h, no se aparta de ella más de 0,007.
 - **RGDM 2011 (Tanzania)**: basada en la Table 6-4 del *Road Geometric Design Manual* del Ministry of Works (edición de 2011); de 30 a 120 km/h. El manual calcula con ella los radios mínimos de las carreteras con capa bituminosa y no da valores para el ripio.
+- **RDA 2019 (Zambia)**: basada en la Table A1-2 del *Low Volume Roads Manual* de la Road Development Agency (volumen 2, noviembre de 2019), fila de los caminos pavimentados; de 30 a 120 km/h. En una calle, el manual da menos a 30 y a 40 km/h, 0,19 y 0,18, y en los caminos no pavimentados, menos a toda velocidad: escriba ese valor en la casilla **Fricción lateral**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011) a 24,7 km/h (la SCT).
 
@@ -928,6 +929,16 @@ Y cinco vehículos de diseño de Tanzania, los del *Road Geometric Design Manual
 | `tz-rgdm-bus` | Bus, 12,30 m | Single unit bus (BUS) |
 | `tz-rgdm-camion-remolque` | Camión con remolque, 19,20 m | Single unit + trailer (SU + T) |
 | `tz-rgdm-semirremolque` | Tracto con semirremolque WB-15, 17,40 m | Semi-trailer (WB-15) |
+
+Y cinco vehículos de diseño de Zambia, los del *Low Volume Roads Manual* de su Road Development Agency (RDA, volumen 2, noviembre de 2019), el manual de los caminos y las calles de poco tránsito: un automóvil, un 4×4, dos camiones y un bus. Las tablas dan sus medidas y el radio de la rueda delantera exterior, y ahí la pone cada vehículo, salvo el camión SU, el de las calles: su plantilla da también el radio del centro del eje delantero, con el que salen, a 3 cm, los otros tres del mismo giro. El costado interior del bus pasa 0,27 m por fuera del radio que imprime la tabla, y en el giro de 180°, 0,35 m. Las cotas del automóvil y del bus no suman su largo impreso, y se toma el mayor de los dos. El automóvil mide 1,95 m de alto, los del Toyota Land Cruiser 300, y el 4×4, 2,33 m, los del Land Cruiser 78 con su parrilla de techo, y no los 1,2 y 1,3 m que imprime la tabla. El 4×4 y el camión SU son casi el P y el SU-9 de AASHTO. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `zm-rda-automovil` | Automóvil DV1, 5,00 m | Passenger car |
+| `zm-rda-utilitario` | Utilitario 4×4 DV2, 5,80 m | 4x4 Utility |
+| `zm-rda-camion-11` | Camión DV3, 11,00 m | Single unit truck |
+| `zm-rda-camion-9` | Camión SU, 9,10 m | Single unit truck (SU) |
+| `zm-rda-bus` | Bus DV4, 12,30 m | Single unit bus |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

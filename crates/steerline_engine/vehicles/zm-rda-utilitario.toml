@@ -1,0 +1,56 @@
+# Utilitario 4×4 DV2 5,80 m (RDA): el «4x4 Utility», automóvil o camioneta
+# 4×4, vehículo de diseño de Zambia, Low Volume Roads Manual, volumen 2
+# (2019), Table 3-1 de la parte rural, DV2. Su alto es el de un Toyota Land
+# Cruiser 78 con parrilla de techo, y no los 1,3 m del manual.
+id = "zm-rda-utilitario"
+name = "Utilitario 4×4 DV2 5,80 m (RDA)"
+class = "4x4 Utility"
+# atan(3.40 / (sqrt(7.30² - 3.40²) - 1.05)) = 32.149°
+max_steer = 0.561098
+silueta = "auto"
+
+[[units]]
+length = 5.800
+width = 2.100
+height = { metres = 2.33, basis = "reference", document = "Toyota · Land Cruiser 70 Series, Hard Top, Technical Characteristics (hoja en inglés, 2025)", locator = "p. 1, «Dimensions (Lxwxh) in mm», columnas «2.8L GD Hard Top 6-AT 4x4», 5235 x 1800 x 2330, y «2.8L GD Hard Top 5-MT 4x4», 5130 x 1800 x 2330; «Roof rack», de serie", derived = "El manual imprime 1,3 m, el alto del automóvil P de AASHTO, que no es el de un utilitario 4×4. Se toma, como en el 4×4 de Kenia, el del Toyota Land Cruiser 78 con parrilla de techo, 2,330 m. El distribuidor de la marca en Zambia vende ese modelo: sin parrilla le da 2,120 y 2,115 m, según el motor (CFAO Mobility Zambia, hoja del Land Cruiser 78, octubre de 2026), y en su versión de diez asientos ofrecía la parrilla (hoja de febrero de 2026). Se toma el mayor (lado seguro)" }
+front_overhang = 0.900
+rear_overhang = 1.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.300
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «4x4 Utility» (DV2): largo 5,8, ancho 2,1, voladizos 0,9 y 1,5 y batalla 3,4 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,40 + 1,50 = 5,80 m"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «4x4 Utility» (DV2): la tabla da el ancho, 2,1 m, pero no vías ni neumáticos; Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: dibuja las ruedas de ese camión a ras del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos. La plantilla del camión SU (Figure 3-4) dibuja las ruedas a ras del costado, y ahí se ponen: el borde exterior de cada rueda, en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,10 − 0,30 = 1,800 m en los dos ejes"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «4x4 Utility» (DV2): «Minimum turning radius (m)», 7,3; Glossary of Terms, p. vii, «Minimum Turning Radius»: el de la trayectoria de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El glosario del manual mide el radio de giro en la cara exterior del neumático delantero exterior: se pone en el borde exterior de esa rueda, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,40 m, w = 2,10 m y R = 7,30 m: atan(3,40 / (√(7,30² − 3,40²) − 1,05)) = 32,149°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La esquina delantera exterior pasa a 7,76 m, y el costado interior, a 4,36 m"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «4x4 Utility» (DV2): la tabla no describe la forma de la carrocería; Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: dibuja la planta de ese camión como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

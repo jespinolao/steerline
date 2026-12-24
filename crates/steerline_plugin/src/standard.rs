@@ -176,6 +176,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::MzAne2019 => tr!("standard", "mz-ane-2019"),
         Standard::UsCaHdm2023 => tr!("standard", "us-ca-hdm-2023"),
         Standard::TzRgdm2011 => tr!("standard", "tz-rgdm-2011"),
+        Standard::ZmRda2019 => tr!("standard", "zm-rda-2019"),
     }
 }
 
@@ -216,6 +217,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::MzAne2019 => tr!("standard", "mz-ane-2019-short"),
         Standard::UsCaHdm2023 => tr!("standard", "us-ca-hdm-2023-short"),
         Standard::TzRgdm2011 => tr!("standard", "tz-rgdm-2011-short"),
+        Standard::ZmRda2019 => tr!("standard", "zm-rda-2019-short"),
     }
 }
 
@@ -380,7 +382,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 33]| {
+        let named = |options: [&str; 34]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -415,8 +417,9 @@ mod tests {
                 "ANE 2019",
                 "HDM 2023",
                 "RGDM 2011",
+                "RDA 2019",
             ];
-            std::array::from_fn::<_, 33, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 34, _>(|i| (options[i].to_string(), short[i].to_string()))
         };
         assert_eq!(
             names(Language::Spanish),
@@ -454,6 +457,7 @@ mod tests {
                 "ANE 2019 (Mozambique)",
                 "HDM 2023 (California)",
                 "RGDM 2011 (Tanzania)",
+                "RDA 2019 (Zambia)",
             ])
         );
         assert_eq!(
@@ -492,6 +496,7 @@ mod tests {
                 "ANE 2019 (Mozambique)",
                 "HDM 2023 (California)",
                 "RGDM 2011 (Tanzania)",
+                "RDA 2019 (Zambia)",
             ])
         );
         assert_eq!(
@@ -530,6 +535,7 @@ mod tests {
                 "ANE 2019 (Mozambique)",
                 "HDM 2023 (Californie)",
                 "RGDM 2011 (Tanzanie)",
+                "RDA 2019 (Zambie)",
             ])
         );
         assert_eq!(
@@ -568,6 +574,7 @@ mod tests {
                 "ANE 2019 (Mosambik)",
                 "HDM 2023 (Kalifornien)",
                 "RGDM 2011 (Tansania)",
+                "RDA 2019 (Sambia)",
             ])
         );
         assert_eq!(
@@ -606,6 +613,7 @@ mod tests {
                 "ANE 2019 (Mozambico)",
                 "HDM 2023 (California)",
                 "RGDM 2011 (Tanzania)",
+                "RDA 2019 (Zambia)",
             ])
         );
         assert_eq!(
@@ -644,6 +652,7 @@ mod tests {
                 "ANE 2019 (莫桑比克)",
                 "HDM 2023 (加利福尼亚州)",
                 "RGDM 2011 (坦桑尼亚)",
+                "RDA 2019 (赞比亚)",
             ])
         );
         assert_eq!(
@@ -682,6 +691,7 @@ mod tests {
                 "ANE 2019 (モザンビーク)",
                 "HDM 2023 (カリフォルニア州)",
                 "RGDM 2011 (タンザニア)",
+                "RDA 2019 (ザンビア)",
             ])
         );
         assert_eq!(
@@ -720,6 +730,7 @@ mod tests {
                 "ANE 2019 (모잠비크)",
                 "HDM 2023 (캘리포니아주)",
                 "RGDM 2011 (탄자니아)",
+                "RDA 2019 (잠비아)",
             ])
         );
         assert_eq!(
@@ -758,6 +769,7 @@ mod tests {
                 "ANE 2019 (Moçambique)",
                 "HDM 2023 (Califórnia)",
                 "RGDM 2011 (Tanzânia)",
+                "RDA 2019 (Zâmbia)",
             ])
         );
         assert_eq!(
@@ -796,6 +808,7 @@ mod tests {
                 "ANE 2019 (Mozambik)",
                 "HDM 2023 (Kalifornia)",
                 "RGDM 2011 (Tanzania)",
+                "RDA 2019 (Zambia)",
             ])
         );
         assert_eq!(
@@ -834,6 +847,7 @@ mod tests {
                 "ANE 2019 (Mosambik)",
                 "HDM 2023 (Kalifornia)",
                 "RGDM 2011 (Tansania)",
+                "RDA 2019 (Sambia)",
             ])
         );
     }

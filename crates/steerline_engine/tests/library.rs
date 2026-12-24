@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 400);
+    assert_eq!(ids.len(), 405);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 400);
+    assert_eq!(ids.len(), 405);
 }
 
 #[test]
@@ -402,6 +402,8 @@ fn every_builtin_names_its_silhouette() {
             | "ca-ab-hgdg-automovil"
             | "ca-ab-hgdg-automovil-casa-rodante"
             | "tz-rgdm-automovil"
+            | "zm-rda-automovil"
+            | "zm-rda-utilitario"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -474,6 +476,7 @@ fn every_builtin_names_its_silhouette() {
             | "ca-ab-hgdg-bus-interurbano"
             | "ca-on-mto-bus"
             | "tz-rgdm-bus"
+            | "zm-rda-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -569,6 +572,8 @@ fn every_builtin_names_its_silhouette() {
             | "ca-ab-hgdg-camion"
             | "tz-rgdm-camion"
             | "tz-rgdm-camion-remolque"
+            | "zm-rda-camion-11"
+            | "zm-rda-camion-9"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"

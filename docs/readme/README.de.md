@@ -28,7 +28,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 
 ## Höhepunkte
 
-- **Mehr als 350 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 30 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
+- **Mehr als 400 Fahrzeuge**: Bemessungsfahrzeuge aus den Normen von mehr als 40 Ländern und Regionen sowie Pkw, Busse, Lkw, Motorräder und Maschinen mit den Herstellerdaten, dazu Ihre **eigenen Fahrzeuge**.
 - **Jedes Maß hat seine Quelle**: Jeder Wert nennt das Dokument, aus dem er stammt.
 - **Anhänger und Gelenkfahrzeuge**: Sattelzüge, Doppelsattelzüge und Gelenkbusse; Stellungen jenseits des größten Knickwinkels werden rot gezeichnet.
 - **Hinterachs- und Knicklenkung**: gegenläufige Hinterachslenkung, reine Hinterradlenkung (Gabelstapler, Reach Stacker), knickgelenkte Radlader und Dumper, Motorgrader, die ihre Vorderräder lenken und ihren Rahmen knicken, sowie Rutschlenkung.
@@ -85,6 +85,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Ghana | RDG | 7 | RDG 2023 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 | Tansania | RGDM | 5 | RGDM 2011 |
+| Sambia | RDA | 5 | RDA 2019 |
 | Mosambik | ANE | 4 | ANE 2019 |
 | Südafrika | Red Book 2000 | 5 | Red Book 2000 |
 

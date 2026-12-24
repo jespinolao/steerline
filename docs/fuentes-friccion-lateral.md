@@ -592,6 +592,22 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,17 | 0,17 | 0,16 | 0,15 | 0,14 | 0,14 | 0,13 | 0,12 | 0,11 | 0,09 |
 
+## RDA 2019 (Zambia)
+
+**Basada en** el *Low Volume Roads Manual*, volumen 2, *Geometric Design and Road Safety*, del Ministry of Housing and Infrastructure Development y la Road Development Agency (RDA) de Zambia, noviembre de 2019: la Table A1-2 «Friction factors», p. A 6-18, fila «Side friction», «Paved», por velocidad de proyecto, de 30 a 120 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «RDA 2019», las siglas de la agencia de carreteras, porque el manual no lleva código, y su año.
+- **La tabla.** La general del manual, la de los caminos rurales pavimentados, entera, sin mezclarla con otra. En los no pavimentados, la misma tabla da menos, de 0,165 a 30 km/h a 0,09 a 110 y a 120 km/h: en uno de ellos, la casilla **Fricción lateral** acepta ese valor.
+- **En una calle,** el manual usa otra fila, la de sus radios mínimos urbanos (Table 7-9, p. B 7-9), de 30 a 80 km/h: 0,19, 0,18, 0,17, 0,16, 0,15 y 0,14. Da menos que la general a 30 km/h (0,19, y no 0,21) y a 40 km/h (0,18, y no 0,19): a esas velocidades, en una calle, escriba el valor menor en la casilla **Fricción lateral**. A 50 y a 60 km/h da lo mismo, y a 70 y a 80, 0,01 más.
+- **Los radios mínimos rurales** (Table A2-1, p. A 6-23) llevan también su propia fila. Es la misma, salvo 0,15, y no 0,14, a 70 km/h, y 0,11, y no 0,10, a 100 km/h. Añade 0,13 a 85 km/h, donde la interpolación da 0,125.
+- **Los 60 radios que imprimen las dos tablas.** La fórmula del manual (p. B 7-9) es la de Steerline. Con la f de la tabla general salen a lo más 8,3 m menores que los impresos: a 60 km/h y con un 4 % de peralte, 142 m, y no 150, que corresponden a una f de 0,15. También salen mayores: a 100 km/h, de 22 a 42 m más que los de la Table A2-1 (prueba `rda_2019_against_the_radii_of_its_tables`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Bajo 30 km/h** Steerline aplica la primera fila, 0,21, por su regla general. En una curva de 15 m sin peralte da 20,0 km/h, como el RDM 1.3 (véase abajo). Con los 0,19 de las calles serían 19,0 km/h.
+- **Sobre 120 km/h** Steerline aplica la última fila, 0,095, y la nota del cuadro nombra los 120 km/h.
+
+| km/h | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f | 0,21 | 0,19 | 0,17 | 0,16 | 0,14 | 0,13 | 0,12 | 0,10 | 0,10 | 0,095 |
+
 ## Japón, Corea y China, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

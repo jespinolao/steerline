@@ -28,7 +28,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 
 ## Características destacadas
 
-- **Más de 350 vehículos**: vehículos de diseño de las normas de más de 30 países y regiones, y automóviles, buses, camiones, motocicletas y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
+- **Más de 400 vehículos**: vehículos de diseño de las normas de más de 40 países y regiones, y automóviles, buses, camiones, motocicletas y maquinaria con los datos del fabricante, además de sus **vehículos propios**.
 - **Cada medida tiene su fuente**: cada valor dice de qué documento viene.
 - **Remolques y vehículos articulados**: tractos con semirremolque, dobles semirremolques y buses articulados, con las posturas que pasan el límite de articulación en rojo.
 - **Dirección trasera y articulación central**: dirección trasera en contrafase, dirección solo trasera (grúas horquilla, portacontenedores), cargadores y camiones articulados al centro, motoniveladoras que giran sus ruedas delanteras y doblan el bastidor, y giro por deslizamiento.
@@ -85,6 +85,7 @@ Steerline es un complemento nativo de [Open CAD Studio](https://www.opencadstudi
 | Ghana | RDG | 7 | RDG 2023 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 | Tanzania | RGDM | 5 | RGDM 2011 |
+| Zambia | RDA | 5 | RDA 2019 |
 | Mozambique | ANE | 4 | ANE 2019 |
 | Sudáfrica | Red Book 2000 | 5 | Red Book 2000 |
 

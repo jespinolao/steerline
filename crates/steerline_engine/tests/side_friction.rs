@@ -1175,6 +1175,105 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Zambia: el manual de caminos de poco tránsito de la RDA (2019), Table A1-2,
+/// p. A 6-18, la de los caminos pavimentados. En los no pavimentados, la misma
+/// tabla da menos. La fila de los radios mínimos rurales (Table A2-1, p. A 6-23)
+/// da 0,01 más a 70 y a 100 km/h, y la de las calles (Table 7-9, p. B 7-9), menos
+/// a 30 y a 40 km/h y más a 70 y a 80.
+#[test]
+fn rda_2019_is_its_table_a1_2() {
+    // (km/h, f de los caminos pavimentados, f de los no pavimentados).
+    let rows = [
+        (30.0, 0.21, 0.165),
+        (40.0, 0.19, 0.15),
+        (50.0, 0.17, 0.135),
+        (60.0, 0.16, 0.125),
+        (70.0, 0.14, 0.12),
+        (80.0, 0.13, 0.11),
+        (90.0, 0.12, 0.10),
+        (100.0, 0.10, 0.095),
+        (110.0, 0.10, 0.09),
+        (120.0, 0.095, 0.09),
+    ];
+    assert_eq!(Standard::ZmRda2019.table(), &rows.map(|(v, f, _)| (v, f)));
+    assert!(rows.iter().all(|&(_, paved, unpaved)| unpaved < paved));
+    // Las otras dos filas, enteras, y cuánto más da cada una que la general: (km/h, f
+    // impresa, diferencia). A 85 km/h, la general se interpola.
+    let a2_1 = [
+        (30.0, 0.21, 0.0),
+        (40.0, 0.19, 0.0),
+        (50.0, 0.17, 0.0),
+        (60.0, 0.16, 0.0),
+        (70.0, 0.15, 0.01),
+        (80.0, 0.13, 0.0),
+        (85.0, 0.13, 0.005),
+        (90.0, 0.12, 0.0),
+        (100.0, 0.11, 0.01),
+    ];
+    let t7_9 = [
+        (30.0, 0.19, -0.02),
+        (40.0, 0.18, -0.01),
+        (50.0, 0.17, 0.0),
+        (60.0, 0.16, 0.0),
+        (70.0, 0.15, 0.01),
+        (80.0, 0.14, 0.01),
+    ];
+    for &(v, printed, more) in a2_1.iter().chain(&t7_9) {
+        let (f, over) = table_friction(Standard::ZmRda2019, v);
+        assert!(close(printed - f, more) && !over, "{v} km/h: {f}");
+    }
+}
+
+/// Zambia: los 60 radios mínimos que imprimen la Table A2-1 (p. A 6-23) y la
+/// Table 7-9 (p. B 7-9), por velocidad y peralte. Con la f de Steerline salen a lo
+/// más 8,3 m menores, a 60 km/h y con un 4 % de peralte: los 150 m impresos
+/// corresponden a una f de 0,15, y las tres filas del manual dan 0,16. También
+/// salen mayores, hasta 42 m: a 100 km/h, donde la Table A2-1 lleva una f mayor.
+#[test]
+fn rda_2019_against_the_radii_of_its_tables() {
+    let rural_slopes = [0.04, 0.06, 0.08, 0.10];
+    let rural = [
+        (30.0, [30.0, 27.0, 25.0, 25.0]),
+        (40.0, [55.0, 53.0, 50.0, 50.0]),
+        (50.0, [95.0, 85.0, 80.0, 75.0]),
+        (60.0, [150.0, 135.0, 120.0, 110.0]),
+        (70.0, [220.0, 190.0, 175.0, 155.0]),
+        (80.0, [300.0, 265.0, 240.0, 210.0]),
+        (85.0, [350.0, 305.0, 280.0, 245.0]),
+        (90.0, [400.0, 350.0, 320.0, 285.0]),
+        (100.0, [520.0, 455.0, 415.0, 370.0]),
+    ];
+    let street_slopes = [-0.02, 0.02, 0.04, 0.06];
+    let streets = [
+        (30.0, [45.0, 35.0, 30.0, 30.0]),
+        (40.0, [80.0, 65.0, 60.0, 55.0]),
+        (50.0, [135.0, 105.0, 95.0, 85.0]),
+        (60.0, [205.0, 160.0, 145.0, 130.0]),
+        (70.0, [300.0, 230.0, 220.0, 185.0]),
+        (80.0, [420.0, 315.0, 300.0, 265.0]),
+    ];
+    // Lo más que sale menor y mayor en cada una, en m.
+    for (radii, slopes, shorter, longer) in [
+        (&rural[..], rural_slopes, 8.3, 42.4),
+        (&streets[..], street_slopes, 7.7, 38.1),
+    ] {
+        let (mut below, mut above) = (0.0_f64, 0.0_f64);
+        for &(v, printed) in radii {
+            let f = table_friction(Standard::ZmRda2019, v).0;
+            for (r, e) in printed.into_iter().zip(slopes) {
+                let gap = min_radius(v, e, f) - r;
+                if v == 100.0 {
+                    assert!((22.0..43.0).contains(&gap), "{e}: {gap}");
+                }
+                below = below.max(-gap);
+                above = above.max(gap);
+            }
+        }
+        assert!((below - shorter).abs() < 0.05, "{below}");
+        assert!((above - longer).abs() < 0.05, "{above}");
+    }
+}
+
 /// Tanzania: el RGDM de 2011, Table 6-4, p. 6.9. Con esa f, los radios mínimos
 /// absolutos de su Table 6-5, p. 6.10, salen a 0,6 m o menos, su redondeo al
 /// metro; con un 6 % de peralte, a 100 y a 120 km/h, la tabla los sube a la
@@ -1958,7 +2057,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::AmHhshn2022,
             Standard::MzAne2019,
             Standard::UsCaHdm2023,
-            Standard::TzRgdm2011
+            Standard::TzRgdm2011,
+            Standard::ZmRda2019
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -1990,6 +2090,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::MzAne2019.id(), "ane-2019");
     assert_eq!(Standard::UsCaHdm2023.id(), "hdm-2023");
     assert_eq!(Standard::TzRgdm2011.id(), "rgdm-2011");
+    assert_eq!(Standard::ZmRda2019.id(), "rda-2019");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

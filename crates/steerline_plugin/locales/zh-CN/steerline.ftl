@@ -210,6 +210,7 @@ standard =
     .mz-ane-2019 = ANE 2019 (莫桑比克)
     .us-ca-hdm-2023 = HDM 2023 (加利福尼亚州)
     .tz-rgdm-2011 = RGDM 2011 (坦桑尼亚)
+    .zm-rda-2019 = RDA 2019 (赞比亚)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -243,6 +244,7 @@ standard =
     .mz-ane-2019-short = ANE 2019
     .us-ca-hdm-2023-short = HDM 2023
     .tz-rgdm-2011-short = RGDM 2011
+    .zm-rda-2019-short = RDA 2019
     .newer = 图形中横向力系数 f 的取值表由更新版本的 Steerline 保存。
 
 ## STLN LIBRARY：车辆库对话框
@@ -313,6 +315,7 @@ category =
     .hk-tpdm = 香港 — TPDM
     .ke-rdm = 肯尼亚 — RDM 1.3
     .nl-crow = 荷兰 — CROW
+    .zm-rda = 赞比亚 — RDA
     .tz-rgdm = 坦桑尼亚 — RGDM
     .ca-on-mto = 加拿大 (安大略省) — MTO
     .ca-ab-hgdg = 加拿大 (艾伯塔省) — HGDG
@@ -761,6 +764,11 @@ vehicle =
     .za-redbook-camion = 载重汽车 9.10 m (Red Book 2000)
     .za-redbook-camion-remolque = 全挂汽车列车 19.20 m (Red Book 2000)
     .za-redbook-semirremolque = 铰接列车 WB-15 17.00 m (Red Book 2000)
+    .zm-rda-automovil = 小客车 DV1 5.00 m (RDA)
+    .zm-rda-bus = 客车 DV4 12.30 m (RDA)
+    .zm-rda-camion-11 = 载重汽车 DV3 11.00 m (RDA)
+    .zm-rda-camion-9 = 载重汽车 SU 9.10 m (RDA)
+    .zm-rda-utilitario = 四驱多用途车 DV2 5.80 m (RDA)
 
 ## 车辆文件的市场，按其西班牙语名称的小写形式，去掉重音，用连字符
 ## （“Reino Unido”为 reino-unido）

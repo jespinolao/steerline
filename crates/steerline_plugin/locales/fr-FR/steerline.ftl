@@ -212,6 +212,7 @@ standard =
     .mz-ane-2019 = ANE 2019 (Mozambique)
     .us-ca-hdm-2023 = HDM 2023 (Californie)
     .tz-rgdm-2011 = RGDM 2011 (Tanzanie)
+    .zm-rda-2019 = RDA 2019 (Zambie)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -245,6 +246,7 @@ standard =
     .mz-ane-2019-short = ANE 2019
     .us-ca-hdm-2023-short = HDM 2023
     .tz-rgdm-2011-short = RGDM 2011
+    .zm-rda-2019-short = RDA 2019
     .newer = La table de frottement transversal du dessin a été enregistrée par un Steerline plus récent.
 
 ## STLN LIBRARY : la boîte de la bibliothèque de véhicules
@@ -316,6 +318,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenya — RDM 1.3
     .nl-crow = Pays-Bas — CROW
+    .zm-rda = Zambie — RDA
     .tz-rgdm = Tanzanie — RGDM
     .ca-on-mto = Canada (Ontario) — MTO
     .ca-ab-hgdg = Canada (Alberta) — HGDG
@@ -766,6 +769,11 @@ vehicle =
     .za-redbook-camion = Camion 9,10 m (Red Book 2000)
     .za-redbook-camion-remolque = Camion avec remorque 19,20 m (Red Book 2000)
     .za-redbook-semirremolque = Tracteur routier avec semi-remorque WB-15 17,00 m (Red Book 2000)
+    .zm-rda-automovil = Voiture particulière DV1 5,00 m (RDA)
+    .zm-rda-bus = Autobus DV4 12,30 m (RDA)
+    .zm-rda-camion-11 = Camion DV3 11,00 m (RDA)
+    .zm-rda-camion-9 = Camion SU 9,10 m (RDA)
+    .zm-rda-utilitario = Véhicule utilitaire 4×4 DV2 5,80 m (RDA)
 
 ## Les marchés des fichiers de véhicules, par leur nom espagnol en
 ## minuscules, sans accents et avec des tirets (« Reino Unido » donne

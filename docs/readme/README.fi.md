@@ -28,7 +28,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 
 ## Tärkeimmät ominaisuudet
 
-- **Yli 350 ajoneuvoa**: yli 30 maan ja alueen standardien ja ohjeiden mitoitusajoneuvot sekä henkilöautot, linja-autot, kuorma-autot, moottoripyörät ja työkoneet valmistajien tietojen mukaan, ja lisäksi **omat ajoneuvosi**.
+- **Yli 400 ajoneuvoa**: yli 40 maan ja alueen standardien ja ohjeiden mitoitusajoneuvot sekä henkilöautot, linja-autot, kuorma-autot, moottoripyörät ja työkoneet valmistajien tietojen mukaan, ja lisäksi **omat ajoneuvosi**.
 - **Jokaisella mitalla on lähde**: kunkin arvon kohdalla mainitaan asiakirja, josta se on peräisin.
 - **Perävaunut ja nivelajoneuvot**: puoliperävaunuyhdistelmät, kahden perävaunun yhdistelmät ja nivellinja-autot; asennot, joissa suurin nivelkulma ylittyy, piirretään punaisella.
 - **Takapyörä- ja runko-ohjaus**: nelipyöräohjaus, jossa takapyörät kääntyvät vastakkaiseen suuntaan kuin etupyörät, pelkkä takapyöräohjaus (haarukkatrukit, konttikurottajat), runko-ohjatut kuormaajat ja dumpperit, tiehöylät, joissa on sekä etupyörä- että runko-ohjaus, sekä liukuohjaus.
@@ -85,6 +85,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Ghana | RDG | 7 | RDG 2023 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 | Tansania | RGDM | 5 | RGDM 2011 |
+| Sambia | RDA | 5 | RDA 2019 |
 | Mosambik | ANE | 4 | ANE 2019 |
 | Etelä-Afrikka | Red Book 2000 | 5 | Red Book 2000 |
 

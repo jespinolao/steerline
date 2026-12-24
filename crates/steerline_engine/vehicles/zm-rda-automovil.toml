@@ -1,0 +1,57 @@
+# Automóvil DV1 5,00 m (RDA): el «Passenger car» (DV1), automóvil, vehículo de
+# diseño de Zambia, Low Volume Roads Manual, volumen 2 (2019), Table 3-1 de la
+# parte rural. Vale también por el «Passenger car (P)» de la parte urbana, que
+# tiene las mismas cotas, suma 4,80 m y gira más cerrado. Su alto es el de un
+# Toyota Land Cruiser 300 que se vende allá, y no los 1,2 m del manual.
+id = "zm-rda-automovil"
+name = "Automóvil DV1 5,00 m (RDA)"
+class = "Passenger car"
+# atan(3.10 / (sqrt(6.80² - 3.10²) - 0.90)) = 31.034°
+max_steer = 0.541651
+silueta = "auto"
+
+[[units]]
+length = 5.000
+width = 1.800
+height = { metres = 1.95, basis = "reference", document = "CFAO Mobility Zambia, distribuidor de Toyota · Land Cruiser 300, hoja de precios y especificaciones en inglés (octubre de 2026)", locator = "p. 1, «GX-R - STANDARD GRADE», «Technical»: «Overall height: 1.945 mm», con «Overall length: 4.950 mm» y «Overall width: 1.980 mm»; p. 2, vistas acotadas: «1905-1945 mm» de alto", derived = "El manual imprime 1,2 m (Table 3-1, p. A 3-3) y usa 1,3 m para la distancia de visibilidad (p. B 3-7), altos de un automóvil muy bajo. En la parte urbana es el único vehículo liviano, así que su alto tiene que servir también para un utilitario deportivo. Se toma el del Toyota Land Cruiser 300, el más alto de los utilitarios deportivos de las hojas de la marca en Zambia que se leyeron: 1945 mm, 1,945 m, redondeados hacia arriba al centímetro. El Prado llega a 1,935 m, y el Fortuner, a 1,835 m. Los de la serie 70, que llegan a 2,120 m sin parrilla, son de la clase del utilitario 4×4 (DV2). El manual cuenta también en la clase «Car» de su tabla de tránsito los minibuses de menos de 16 asientos (Table 4-1, p. B 4-4), más altos: no se toman, como en el automóvil P de AASHTO, cuyo alto en la biblioteca es el de un utilitario deportivo" }
+front_overhang = 0.900
+rear_overhang = 1.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.000
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): largo 5,0, ancho 1,8, voladizos 0,7 y 1,0 y batalla 3,1 m; Table 3-1 «Dimensions of Design Vehicles (m)», p. B 3-6, «Passenger car (P)»: la misma batalla, los mismos voladizos y el mismo ancho, sin el largo; Table 3-2 «Minimum Turning Circle Radii at Crawl Speed (m)», p. B 3-6, nota: por el voladizo delantero, 0,5 m más que la trayectoria de la rueda exterior"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Las cotas de la fila no cierran: 0,70 + 3,10 + 1,00 = 4,80 m, 0,20 m menos que el largo impreso. Se toma el largo impreso, el mayor (lado seguro). El manual no dice dónde van los 0,20 m que faltan: se ponen en el voladizo delantero, 0,70 + 0,20 = 0,90 m, donde abren el barrido más que en la cola; la batalla, de la que depende el giro, es la misma en las dos tablas. A giro máximo, la esquina delantera exterior pasa así 0,11 m más afuera; en la cola, solo harían salir la esquina trasera unos 0,02 m más al entrar en el giro. Con 0,90 m, la esquina pasa 0,45 m por fuera de la trayectoria de la rueda, dentro de los 0,5 m que la parte urbana pide dejar por ese voladizo"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): la tabla da el ancho, 1,8 m, pero no vías ni neumáticos; Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: dibuja las ruedas de ese camión a ras del costado, sin acotarlas"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos. La plantilla del camión SU (Figure 3-4) dibuja las ruedas a ras del costado, y ahí se ponen: el borde exterior de cada rueda, en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): «Minimum turning radius (m)», 6,8; Table 3-2 «Minimum Turning Circle Radii at Crawl Speed (m)», p. B 3-6, «Passenger car (P)»: «Minimum Turning Radius Outer Wheel Path», 6,2 m, y «Minimum Turning Radius Inner Wheel Path», 4,4 m; Glossary of Terms, p. vii, «Minimum Turning Radius»: el de la trayectoria de «the outside of the outer front tyre»"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual da dos radios a su automóvil: 6,8 m en la parte rural y 6,2 m en la urbana. Se toma el mayor, que da el ángulo menor (lado seguro). El glosario del manual mide el radio de giro en la cara exterior del neumático delantero exterior: se pone en el borde exterior de esa rueda, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,10 m, w = 1,80 m y R = 6,80 m: atan(3,10 / (√(6,80² − 3,10²) − 0,90)) = 31,034°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Con 6,2 m serían 34,746°. El costado interior pasa a 4,25 m, 0,15 m por dentro de los 4,4 m que la parte urbana da a la rueda interior, y la esquina delantera exterior, a 7,25 m (prueba crates/steerline_engine/tests/rda.rs)"
+
+[[sources]]
+document = "Ministry of Housing and Infrastructure Development y Road Development Agency, RDA (Zambia) · Low Volume Roads Manual, volumen 2: Geometric Design and Road Safety (noviembre de 2019)"
+locator = "Table 3-1 «Design vehicle characteristics», p. A 3-3, «Passenger car» (DV1): la tabla no describe la forma de la carrocería; Figure 3-4 «Turning template for single unit truck (SU)», p. B 3-7: dibuja la planta de ese camión como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

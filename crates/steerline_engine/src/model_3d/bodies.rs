@@ -192,6 +192,8 @@ impl Style {
             | "mz-ane-utilitario"
             | "ua-hbn-automovil"
             | "tz-rgdm-automovil"
+            | "zm-rda-automovil"
+            | "zm-rda-utilitario"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

@@ -505,7 +505,8 @@ mod tests {
                 "HHShN 32-01 (Armenia)",
                 "ANE 2019 (Mozambique)",
                 "HDM 2023 (California)",
-                "RGDM 2011 (Tanzania)"
+                "RGDM 2011 (Tanzania)",
+                "RDA 2019 (Zambia)"
             ]
         );
         assert_eq!(index, 0);

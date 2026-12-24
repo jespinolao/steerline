@@ -219,6 +219,7 @@ standard =
     .mz-ane-2019 = ANE 2019 (Mosambik)
     .us-ca-hdm-2023 = HDM 2023 (Kalifornia)
     .tz-rgdm-2011 = RGDM 2011 (Tansania)
+    .zm-rda-2019 = RDA 2019 (Sambia)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -252,6 +253,7 @@ standard =
     .mz-ane-2019-short = ANE 2019
     .us-ca-hdm-2023-short = HDM 2023
     .tz-rgdm-2011-short = RGDM 2011
+    .zm-rda-2019-short = RDA 2019
     .newer = Piirustuksen sivukitkataulukko on tallennettu uudemmalla Steerlinella.
 
 ## STLN LIBRARY: ajoneuvokirjaston valintaikkuna
@@ -322,6 +324,7 @@ category =
     .hk-tpdm = Hongkong – TPDM
     .ke-rdm = Kenia – RDM 1.3
     .nl-crow = Alankomaat – CROW
+    .zm-rda = Sambia – RDA
     .tz-rgdm = Tansania – RGDM
     .ca-on-mto = Kanada (Ontario) – MTO
     .ca-ab-hgdg = Kanada (Alberta) – HGDG
@@ -772,6 +775,11 @@ vehicle =
     .za-redbook-camion = Kuorma-auto 9,10 m (Red Book 2000)
     .za-redbook-camion-remolque = Kuorma-auto ja perävaunu 19,20 m (Red Book 2000)
     .za-redbook-semirremolque = Puoliperävaunuyhdistelmä WB-15 17,00 m (Red Book 2000)
+    .zm-rda-automovil = Henkilöauto DV1 5,00 m (RDA)
+    .zm-rda-bus = Linja-auto DV4 12,30 m (RDA)
+    .zm-rda-camion-11 = Kuorma-auto DV3 11,00 m (RDA)
+    .zm-rda-camion-9 = Kuorma-auto SU 9,10 m (RDA)
+    .zm-rda-utilitario = Maastoauto 4×4 DV2 5,80 m (RDA)
 
 ## Ajoneuvotiedostojen markkina-alueet espanjankielisen nimen mukaan, pienin
 ## kirjaimin, ilman aksentteja ja väliviivoin (”Reino Unido” on reino-unido)

@@ -54,6 +54,7 @@ pub enum Category {
     CaAbHgdg,
     Ontario,
     Tanzania,
+    Zambia,
     Car,
     Suv,
     Pickup,
@@ -74,7 +75,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 59] = [
+const CATEGORIES: [Category; 60] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -116,6 +117,7 @@ const CATEGORIES: [Category; 59] = [
     Category::CaAbHgdg,
     Category::Ontario,
     Category::Tanzania,
+    Category::Zambia,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -181,6 +183,7 @@ impl Category {
             Category::CaAbHgdg => tr!("category", "ca-ab-hgdg"),
             Category::Ontario => tr!("category", "ca-on-mto"),
             Category::Tanzania => tr!("category", "tz-rgdm"),
+            Category::Zambia => tr!("category", "zm-rda"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -345,6 +348,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Ontario
     } else if v.id.starts_with("tz-rgdm-") {
         Category::Tanzania
+    } else if v.id.starts_with("zm-rda-") {
+        Category::Zambia
     } else {
         Category::Custom
     }
@@ -429,6 +434,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::CaAbHgdg => " (HGDG)",
         Category::Ontario => " (MTO)",
         Category::Tanzania => " (RGDM)",
+        Category::Zambia => " (RDA)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1465,6 +1471,7 @@ mod tests {
             "ca-ab-hgdg-mio",
             "ca-on-mto-mio",
             "tz-rgdm-mio",
+            "zm-rda-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

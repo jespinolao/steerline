@@ -28,7 +28,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 
 ## Najważniejsze funkcje
 
-- **Ponad 350 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 30 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
+- **Ponad 400 pojazdów**: pojazdy miarodajne z norm i wytycznych ponad 40 krajów i regionów oraz samochody osobowe, autobusy, samochody ciężarowe, motocykle i maszyny z danymi producentów, a także **pojazdy własne** użytkownika.
 - **Każdy wymiar ma swoje źródło**: przy każdej wartości podano dokument, z którego pochodzi.
 - **Przyczepy, naczepy i pojazdy przegubowe**: ciągniki siodłowe z jedną lub dwiema naczepami i autobusy przegubowe; położenia, w których kąt w przegubie przekracza wartość maksymalną, są rysowane na czerwono.
 - **Skręt osi tylnej i przegub ramy**: koła tylne skręcające przeciwnie do przednich, skręt samą osią tylną (wózki widłowe, reach stackery), ładowarki i wozidła z przegubem środkowym, równiarki z kierowanymi kołami przednimi i przegubem ramy oraz sterowanie burtowe.
@@ -85,6 +85,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | Ghana | RDG | 7 | RDG 2023 |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |
 | Tanzania | RGDM | 5 | RGDM 2011 |
+| Zambia | RDA | 5 | RDA 2019 |
 | Mozambik | ANE | 4 | ANE 2019 |
 | Republika Południowej Afryki | Red Book 2000 | 5 | Red Book 2000 |
 

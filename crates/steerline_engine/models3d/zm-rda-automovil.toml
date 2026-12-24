@@ -1,0 +1,149 @@
+# Automóvil DV1 5,00 m (RDA): ficha de forma del modelo 3D. Vehículo de
+# diseño de Zambia (RDA, 2019), de 1,95 m de alto, los del Land Cruiser 300:
+# la forma del Toyota Land Cruiser de la biblioteca, el de la serie 250, a
+# las medidas de su archivo. El plástico de los pasos de rueda y de los
+# bajos sigue a sus ejes: el trasero va más atrás que en ese SUV. Cambia el
+# color. x en fracciones del largo desde el frente y z en fracciones de la
+# altura total.
+base = "ficha-suv-toyota-land-cruiser-48v-2026"
+vehicles = ["zm-rda-automovil"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [218, 208, 190]
+paint_note = "color de catálogo: champaña claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+# Las piezas de ese SUV, en su orden: la lista entera reemplaza la suya.
+[[regions]]
+name = "vidrios laterales"
+color = "glass"
+band = "side"
+rail_clear = 0.07
+round = 0.04
+frame = 0.02
+side = [[0.2944, 0.5685], [0.2944, 0.9225], [0.467, 0.9225], [0.6294, 0.9225], [0.7919, 0.9225], [0.8386, 0.9173], [0.8579, 0.9018], [0.8701, 0.8682], [0.8768, 0.8217], [0.88, 0.7649], [0.881, 0.7028], [0.8812, 0.6202], [0.731, 0.5426]]
+
+[[regions]]
+name = "pilar B"
+color = "trim"
+band = "side"
+sharp = true
+rail_clear = 0.096
+side = [[0.536, 0.5685], [0.5574, 0.5685], [0.5594, 1.0336], [0.5381, 1.0336]]
+
+[[regions]]
+name = "pilar C"
+color = "trim"
+band = "side"
+sharp = true
+rail_clear = 0.096
+side = [[0.6792, 0.5685], [0.7228, 0.5685], [0.7249, 1.0336], [0.6812, 1.0336]]
+
+[[regions]]
+name = "base del espejo"
+color = "trim"
+sharp = true
+side = [[0.3523, 0.615], [0.3858, 0.615], [0.3787, 0.6822], [0.3604, 0.6822]]
+
+[[regions]]
+name = "torpedo"
+color = "trim"
+band = "top"
+sharp = true
+side = [[0.2802, 0.6615], [0.3046, 0.8786], [0.3178, 0.8786], [0.3178, 0.6398]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+rail_clear = 0.035
+round = 0.04
+frame = 0.02
+x = [0.2995, 0.4102]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+band = "top"
+rail_clear = 0.18
+round = 0.04
+frame = 0.02
+x = [0.9405, 0.9807]
+
+[[regions]]
+name = "banda de faros"
+color = "trim"
+sharp = true
+x = [0.0, 0.0325]
+front = [[-0.101, 0.523], [1.1111, 0.523], [1.1111, 0.616], [-0.101, 0.616]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+sharp = true
+x = [0.0, 0.0305]
+front = [[0.6364, 0.5349], [1.1111, 0.5349], [1.1111, 0.6036], [0.6364, 0.6036]]
+
+# Plástico negro de los bajos: parachoques, pasos de rueda, a los ejes de
+# este automóvil, y zócalo, en una sola pieza.
+[[regions]]
+name = "revestimiento inferior"
+color = "trim"
+sharp = true
+side = [[-0.02, 0.4083], [0.0, 0.4083], [0.0588, 0.4444], [0.0868, 0.5452], [0.1088, 0.5643], [0.2468, 0.5643], [0.2668, 0.5452], [0.2908, 0.3127], [0.6928, 0.3127], [0.7168, 0.509], [0.7368, 0.5266], [0.8628, 0.5266], [0.8828, 0.509], [0.9068, 0.4341], [0.943, 0.4341], [0.955, 0.3928], [1.035, 0.3928], [1.035, 0.1034], [-0.02, 0.1034]]
+
+[[regions]]
+name = "centro del parachoques"
+color = "trim"
+sharp = true
+x = [0.0, 0.0122]
+front = [[-0.101, 0.155], [0.6061, 0.155], [0.6061, 0.5271], [-0.101, 0.5271]]
+
+[[regions]]
+name = "protector delantero"
+color = "chrome"
+sharp = true
+x = [0.0, 0.0122]
+front = [[-0.101, 0.2274], [0.5657, 0.2274], [0.6061, 0.292], [-0.101, 0.292]]
+
+[[regions]]
+name = "protector trasero"
+color = "chrome"
+sharp = true
+x = [0.9746, 1.0]
+rear = [[-0.101, 0.2429], [0.5051, 0.2429], [0.5051, 0.2791], [-0.101, 0.2791]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+rear = [[0.7879, 0.4625], [1.1111, 0.4625], [1.1111, 0.6253], [0.7879, 0.6253]]
+side = [[0.9523, 0.4625], [1.0152, 0.4625], [1.0152, 0.6253], [0.9523, 0.6253]]
+
+[[regions]]
+name = "manilla delantera"
+color = "trim"
+side = [[0.4822, 0.5953], [0.4796, 0.5926], [0.4785, 0.5858], [0.4796, 0.579], [0.4822, 0.5762], [0.5005, 0.5762], [0.5188, 0.5762], [0.5214, 0.579], [0.5225, 0.5858], [0.5214, 0.5926], [0.5188, 0.5953], [0.5005, 0.5953]]
+
+[[regions]]
+name = "manilla trasera"
+color = "trim"
+side = [[0.6731, 0.5917], [0.6704, 0.5889], [0.6693, 0.5822], [0.6704, 0.5754], [0.6731, 0.5726], [0.6914, 0.5726], [0.7096, 0.5726], [0.7123, 0.5754], [0.7134, 0.5822], [0.7123, 0.5889], [0.7096, 0.5917], [0.6914, 0.5917]]
+
+[[regions]]
+name = "puerta delantera"
+band = "lower"
+sharp = true
+side = [[0.3157, 0.0], [0.536, 0.0], [0.5371, 0.8786], [0.3178, 0.8786]]
+
+[[regions]]
+name = "costado trasero"
+band = "lower"
+sharp = true
+side = [[0.7371, 0.0], [1.0355, 0.0], [1.0355, 0.8786], [0.735, 0.8786]]
+
+[[regions]]
+name = "capó"
+sharp = true
+side = [[-0.0203, 0.616], [0.0325, 0.616], [0.067, 0.6382], [0.2171, 0.6574], [0.2802, 0.6615], [0.3046, 0.8786], [-0.0203, 0.8786]]

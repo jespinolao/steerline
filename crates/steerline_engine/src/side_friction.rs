@@ -148,6 +148,10 @@ pub enum Standard {
     /// tabla de fricción lateral.
     #[serde(rename = "rgdm-2011")]
     TzRgdm2011,
+    /// Basada en el manual de caminos de poco tránsito de Zambia (RDA, 2019): su
+    /// tabla general, la de los caminos rurales pavimentados.
+    #[serde(rename = "rda-2019")]
+    ZmRda2019,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -811,9 +815,30 @@ const TZ_RGDM2011: &[(f64, f64)] = &[
     (120.0, 0.09),
 ];
 
+/// La de la Road Development Agency (RDA) de Zambia, *Low Volume Roads Manual*,
+/// volumen 2, *Geometric Design and Road Safety* (noviembre de 2019): Table A1-2
+/// «Friction factors», p. A 6-18, fila «Side friction», «Paved», por velocidad
+/// de proyecto. Es la tabla general del manual, la de los caminos rurales
+/// pavimentados, entera. La de los radios mínimos rurales (Table A2-1, p. A 6-23)
+/// da 0,01 más a 70 y a 100 km/h, y la de las calles (Table 7-9, p. B 7-9), de 30
+/// a 80 km/h, 0,02 menos a 30 km/h, 0,01 menos a 40 y 0,01 más a 70 y a 80. No
+/// cubre bajo 30 km/h ni sobre 120 km/h.
+const ZM_RDA2019: &[(f64, f64)] = &[
+    (30.0, 0.21),
+    (40.0, 0.19),
+    (50.0, 0.17),
+    (60.0, 0.16),
+    (70.0, 0.14),
+    (80.0, 0.13),
+    (90.0, 0.12),
+    (100.0, 0.1),
+    (110.0, 0.1),
+    (120.0, 0.095),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 33] = [
+    pub const ALL: [Standard; 34] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -847,6 +872,7 @@ impl Standard {
         Standard::MzAne2019,
         Standard::UsCaHdm2023,
         Standard::TzRgdm2011,
+        Standard::ZmRda2019,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -885,6 +911,7 @@ impl Standard {
             Standard::MzAne2019 => MZ_ANE2019,
             Standard::UsCaHdm2023 => US_CA_HDM2023,
             Standard::TzRgdm2011 => TZ_RGDM2011,
+            Standard::ZmRda2019 => ZM_RDA2019,
         }
     }
 
@@ -924,6 +951,7 @@ impl Standard {
             Standard::MzAne2019 => "ane-2019",
             Standard::UsCaHdm2023 => "hdm-2023",
             Standard::TzRgdm2011 => "rgdm-2011",
+            Standard::ZmRda2019 => "rda-2019",
         }
     }
 

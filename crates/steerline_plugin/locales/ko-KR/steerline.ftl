@@ -213,6 +213,7 @@ standard =
     .mz-ane-2019 = ANE 2019 (모잠비크)
     .us-ca-hdm-2023 = HDM 2023 (캘리포니아주)
     .tz-rgdm-2011 = RGDM 2011 (탄자니아)
+    .zm-rda-2019 = RDA 2019 (잠비아)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -246,6 +247,7 @@ standard =
     .mz-ane-2019-short = ANE 2019
     .us-ca-hdm-2023-short = HDM 2023
     .tz-rgdm-2011-short = RGDM 2011
+    .zm-rda-2019-short = RDA 2019
     .newer = 도면의 횡방향미끄럼마찰계수 표가 더 새로운 Steerline으로 저장되었습니다.
 
 ## STLN LIBRARY: 차량 라이브러리 대화상자
@@ -317,6 +319,7 @@ category =
     .hk-tpdm = 홍콩 — TPDM
     .ke-rdm = 케냐 — RDM 1.3
     .nl-crow = 네덜란드 — CROW
+    .zm-rda = 잠비아 — RDA
     .tz-rgdm = 탄자니아 — RGDM
     .ca-on-mto = 캐나다 (온타리오주) — MTO
     .ca-ab-hgdg = 캐나다 (앨버타주) — HGDG
@@ -766,6 +769,11 @@ vehicle =
     .za-redbook-camion = 트럭 9.10 m (Red Book 2000)
     .za-redbook-camion-remolque = 풀트레일러 연결자동차 19.20 m (Red Book 2000)
     .za-redbook-semirremolque = 세미트레일러 WB-15 17.00 m (Red Book 2000)
+    .zm-rda-automovil = 승용차 DV1 5.00 m (RDA)
+    .zm-rda-bus = 버스 DV4 12.30 m (RDA)
+    .zm-rda-camion-11 = 트럭 DV3 11.00 m (RDA)
+    .zm-rda-camion-9 = 트럭 SU 9.10 m (RDA)
+    .zm-rda-utilitario = 사륜구동 다목적차 DV2 5.80 m (RDA)
 
 ## 차량 파일의 시장. 스페인어 이름을 소문자로 하고 악센트를 빼고
 ## 하이픈으로 이은 것("Reino Unido"는 reino-unido)

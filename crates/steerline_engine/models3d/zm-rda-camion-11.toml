@@ -1,0 +1,14 @@
+# Camión DV3 11,00 m (RDA): ficha de forma del modelo 3D. Vehículo de diseño
+# de Zambia (RDA, 2019): la forma del camión de dos ejes de Kenia, igual en
+# todas sus medidas, de cabina avanzada con furgón. Cambian los colores.
+base = "ke-rdm-camion"
+vehicles = ["zm-rda-camion-11"]
+style = "furgon"
+
+[colors]
+paint = [226, 194, 172]
+paint_note = "color de catálogo: durazno claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
+
+[heavy.colors]
+cargo = [230, 230, 226]
+cargo_note = "furgón blanco hueso (vehículo de diseño, sin catálogo)"

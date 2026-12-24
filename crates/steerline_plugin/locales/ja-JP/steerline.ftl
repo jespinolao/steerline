@@ -211,6 +211,7 @@ standard =
     .mz-ane-2019 = ANE 2019 (モザンビーク)
     .us-ca-hdm-2023 = HDM 2023 (カリフォルニア州)
     .tz-rgdm-2011 = RGDM 2011 (タンザニア)
+    .zm-rda-2019 = RDA 2019 (ザンビア)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -244,6 +245,7 @@ standard =
     .mz-ane-2019-short = ANE 2019
     .us-ca-hdm-2023-short = HDM 2023
     .tz-rgdm-2011-short = RGDM 2011
+    .zm-rda-2019-short = RDA 2019
     .newer = 図面の横すべり摩擦係数の表はより新しい Steerline で保存されています。
 
 ## STLN LIBRARY: 車両ライブラリのダイアログ
@@ -315,6 +317,7 @@ category =
     .hk-tpdm = 香港 — TPDM
     .ke-rdm = ケニア — RDM 1.3
     .nl-crow = オランダ — CROW
+    .zm-rda = ザンビア — RDA
     .tz-rgdm = タンザニア — RGDM
     .ca-on-mto = カナダ (オンタリオ州) — MTO
     .ca-ab-hgdg = カナダ (アルバータ州) — HGDG
@@ -764,6 +767,11 @@ vehicle =
     .za-redbook-camion = トラック 9.10 m (Red Book 2000)
     .za-redbook-camion-remolque = フルトレーラ連結車 19.20 m (Red Book 2000)
     .za-redbook-semirremolque = セミトレーラ連結車 WB-15 17.00 m (Red Book 2000)
+    .zm-rda-automovil = 乗用車 DV1 5.00 m (RDA)
+    .zm-rda-bus = バス DV4 12.30 m (RDA)
+    .zm-rda-camion-11 = トラック DV3 11.00 m (RDA)
+    .zm-rda-camion-9 = トラック SU 9.10 m (RDA)
+    .zm-rda-utilitario = 四輪駆動ユーティリティ車 DV2 5.80 m (RDA)
 
 ## 車両ファイルの市場。スペイン語の名前を小文字にし、アクセントを外して
 ## ハイフンでつないだもの (「Reino Unido」は reino-unido)

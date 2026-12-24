@@ -1,0 +1,12 @@
+# Utilitario 4×4 DV2 5,80 m (RDA): ficha de forma del modelo 3D. Vehículo de
+# diseño de Zambia (RDA, 2019), de 2,33 m de alto, los del Land Cruiser 78
+# con su parrilla de techo: la forma del 4×4 de Mozambique, igual en todas
+# sus medidas, la de la serie 70 de la marca. Solo cambia el color.
+base = "mz-ane-utilitario"
+vehicles = ["zm-rda-utilitario"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [192, 202, 174]
+paint_note = "color de catálogo: verde oliva claro (vehículo de diseño, sin catálogo), en un tono claro y suave"
