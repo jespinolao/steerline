@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 335] = [
+const PUBLISHED: [(&str, f64, &str); 341] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1244,6 +1244,25 @@ const PUBLISHED: [(&str, f64, &str); 335] = [
         13.7,
         "«Raio de giro mínimo (m)», 13,7",
     ),
+    // Ukraine's HBN V.2.3-37641918-555:2016, Table 4.2 (p. 10): the smaller of
+    // the two radii of each vehicle (Rп). The standard defines it at the inner
+    // side of the swept path, where the car and the truck are read
+    // (`OWN_TEST`); the widths it prints for the other four put it at the
+    // centre of the front axle (`AT_STEER_AXLE_CENTRE`).
+    ("ua-hbn-automovil", 6.0, "«Радіус повороту (Rп)» 6,0"),
+    ("ua-hbn-camion", 8.0, "«Радіус повороту (Rп)» 8,0"),
+    ("ua-hbn-bus-2-ejes", 10.0, "«Радіус повороту (Rп)» 10,0"),
+    ("ua-hbn-bus-3-ejes", 11.0, "«Радіус повороту (Rп)» 11,0"),
+    (
+        "ua-hbn-camion-remolque-22",
+        10.0,
+        "«Радіус повороту (Rп)» 10,0",
+    ),
+    (
+        "ua-hbn-camion-remolque-25",
+        10.0,
+        "«Радіус повороту (Rп)» 10,0",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1949,7 +1968,7 @@ const NO_RADIUS: [&str; 29] = [
 
 /// Design vehicles whose printed radius is not that of their outermost front
 /// point, nor of a wheel, at full lock: a test of its own checks each.
-const OWN_TEST: [&str; 8] = [
+const OWN_TEST: [&str; 10] = [
     // The VGU prints the radius of a turn with the inner side of the whole
     // combination on 10,0 m, which its 33° leave room for: tests/vgu.rs
     // drives that turn.
@@ -1964,6 +1983,11 @@ const OWN_TEST: [&str; 8] = [
     // is the front of the plan:
     // `the_ladder_truck_puts_its_body_on_the_radius_and_its_ladder_outside`.
     "se-vgu-bomberos-escala",
+    // Ukraine's car and truck: their radius is that of the inner side of the
+    // swept path, as the standard defines it. tests/hbn555.rs puts that side
+    // on it.
+    "ua-hbn-automovil",
+    "ua-hbn-camion",
 ];
 
 /// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,
@@ -2214,7 +2238,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 44] = [
+const AT_STEER_AXLE_CENTRE: [&str; 48] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -2274,6 +2298,15 @@ const AT_STEER_AXLE_CENTRE: [&str; 44] = [
     "gh-rdg-bus-12",
     "gh-rdg-semirremolque-17",
     "gh-rdg-semirremolque-21",
+    // Ukraine's two buses and two trucks with trailer: the standard defines
+    // the radius at the inner side of the swept path, but with it they would
+    // sweep 1,0 to 2,5 m less than its own Table 4.2 prints in the largest
+    // turn. With the radius at the centre of the front axle they sweep its
+    // widths, to 0,38 m (tests/hbn555.rs).
+    "ua-hbn-bus-2-ejes",
+    "ua-hbn-bus-3-ejes",
+    "ua-hbn-camion-remolque-22",
+    "ua-hbn-camion-remolque-25",
 ];
 
 /// A figure traced by the body alone, or checked in a test of its own, is

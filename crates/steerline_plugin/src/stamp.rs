@@ -1201,10 +1201,12 @@ mod tests {
                 // vehículos, «RDM 1.3», la keniana, que puede quedar partida
                 // entre dos líneas, y «LINER 2.0», la versión en el título de
                 // las fichas de Wrightbus («ULTROLINER 2.0», «ELECTROLINER
-                // 2.0»), llevan un punto que no es decimal.
+                // 2.0»), llevan un punto que no es decimal. También la clave de la
+                // norma ucraniana, «V.2.3-555».
                 let decimal_point = t
                     .value
                     .replace("3.1-IC", "")
+                    .replace("V.2.3-", "")
                     .replace("1.3)", "")
                     .replace("1.3, 2025)", "")
                     .replace("LINER 2.0", "")

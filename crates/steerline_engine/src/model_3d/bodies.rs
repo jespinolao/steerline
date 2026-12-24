@@ -155,7 +155,8 @@ impl Style {
             // Suburban, y los turismos de diseño de Japón, de Corea y de
             // China, de 2,0 m de alto, y los de las WR-D polacas, de la N100
             // noruega y de las Vejregler danesas, de más de 1,80 m, como el
-            // Land Cruiser (sus fichas de forma). El de la VGU, solo o con
+            // Land Cruiser (sus fichas de forma), y también el de la HBN
+            // ucraniana, de 5,79 m. El de la VGU, solo o con
             // su casa rodante, y el de los Países Bajos, solo o con su
             // remolque, y el de Chequia, como el Highlander.
             "redevu-auto-579"
@@ -188,6 +189,7 @@ impl Style {
             | "hn-soptravi-automovil"
             | "am-hhshn-automovil"
             | "mz-ane-utilitario"
+            | "ua-hbn-automovil"
             | "cn-jtg-d20-turismo" => Self::Suv,
             _ => match body {
                 Body::Suv => Self::Suv,

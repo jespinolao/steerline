@@ -304,6 +304,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .ua-hbn = Ucrania — HBN V.2.3-555
     .mz-ane = Mozambique — ANE
     .am-hhshn = Armenia — HHShN 32-01
     .hr-hc = Croacia — HC

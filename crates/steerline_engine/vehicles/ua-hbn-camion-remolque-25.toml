@@ -1,0 +1,95 @@
+# Camión con remolque 25,25 m (HBN V.2.3-555): el «Автопоїзд важкий (з
+# причепом)» (АПв), camión de tres ejes con un remolque de lanza de cuatro,
+# vehículo de diseño de las intersecciones a nivel de las carreteras de
+# Ucrania, HBN V.2.3-37641918-555:2016 (reedición de 2022), tabla 4.2 y figura
+# A.1, АПв. El remolque se modela con dos unidades, como gira: el bogie
+# delantero con su lanza y la caja sobre él.
+id = "ua-hbn-camion-remolque-25"
+name = "Camión con remolque 25,25 m (HBN V.2.3-555)"
+class = "Автопоїзд важкий (з причепом)"
+# asin(6.25 / 10.0) = 38.682°
+max_steer = 0.675131
+silueta = "camion"
+
+[[units]]
+length = 11.070
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "La norma no da el alto de sus vehículos: su figura solo acota las medidas horizontales. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Ucrania 4 m (reglas de tránsito, resolución del Consejo de Ministros n.º 1306 de 2001, sección 22). Schmitz Cargobull, con filial en Kiev, ofrece su caja para camión y la de su remolque hasta los 4000 mm de alto total, 4,000 m, también el máximo legal. El dibujo de la norma no guarda una sola escala; con su largo total como escala mide 3,81 m" }
+front_overhang = 1.400
+rear_overhang = 3.420
+corner_chamfer = 0.0
+hitch_from_rear_axle = 3.250
+
+[units.steer_axle]
+position = 1.400
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.650
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 4.620
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la norma no da el alto de esta unidad, el bogie delantero del remolque. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 1.170
+corner_chamfer = 0.0
+towed_from_hitch = 3.450
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 3.450
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 13.060
+width = 2.600
+height = { metres = 4.0, basis = "reference", document = "Schmitz Cargobull · Box Body truck M.KO (hoja M.KO-FLY-DEGB-10554-3222)", locator = "p. 1, «Technical Data», del camión con caja M.KO y su remolque Z.KO: «Total height up to 4,000mm», con «Body length in the light (L1)» de 6,050 a 8,900 mm", derived = "La norma no da el alto de sus vehículos: su figura solo acota las medidas horizontales. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Ucrania 4 m (reglas de tránsito, resolución del Consejo de Ministros n.º 1306 de 2001, sección 22). Schmitz Cargobull, con filial en Kiev, ofrece su caja para camión y la de su remolque hasta los 4000 mm de alto total, 4,000 m, también el máximo legal. El dibujo de la norma no guarda una sola escala; con su largo total como escala mide 3,81 m" }
+front_overhang = 2.160
+rear_overhang = 2.750
+corner_chamfer = 0.0
+towed_from_hitch = 8.150
+
+[units.rear_axle]
+position = 10.310
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "ГБН В.2.3-37641918-555:2016 «Автомобільні дороги. Транспортні розв’язки в одному рівні. Проектування»; Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Автопоїзд важкий (з причепом) (АПв)»: de adelante hacia atrás, «1.4» (hasta el eje delantero), «6.25» (hasta el centro del tándem), «3.25» (hasta el enganche), «3.45» (hasta el centro del bogie delantero del remolque), «8.15» (hasta el centro de sus dos ejes traseros) y «2.75» (hasta la cola); largo total, «25.25»; «ширина РТЗ (крім Л) – 2,6 м; ширина Л – 1,8 м»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,40 + 6,25 + 3,25 + 3,45 + 8,15 + 2,75 = 25,25 m. Los ejes de cada par se tratan con uno equivalente en su centro, donde los acota la figura. Lo que no acota se lee en ella con las cotas vecinas como escala, porque no guarda una sola: la caja del camión termina 0,17 m detrás del enganche, 3,25 + 0,17 = 3,42 m detrás del centro del tándem, y la del remolque empieza 2,16 m delante del centro de su bogie, 2,16 + 8,15 + 2,75 = 13,06 m de largo. El bogie llega hasta el borde de los neumáticos de su segundo eje, 0,67 + 0,50 = 1,17 m detrás de su centro, con ejes a 1,34 m, leídos en la figura, y neumáticos de 1,00 m. Los dos ejes traseros del camión se dibujan a 1,60 m uno del otro, y los del remolque, a 1,42 m, leídos igual, con unos 3 cm de precisión"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Автопоїзд важкий (з причепом) (АПв)»: la norma da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Таблиця 4.2 «Параметри повороту та динамічний габарит РТЗ», p. 10, fila «Автопоїзд важкий (з причепом)» (АПв): «Радіус повороту (Rп)» 10,0 y 12,0 m; con 10,0, «Динамічний габарит (Дг)» 5,6, 6,1, 8,2 y 9,5 m en giros de 50, 70, 130 y 200, y con 12,0, 5,2, 5,9, 7,4 y 8,1 m; punto 3.1.5, pp. 4 y 5: el Rп es el «Мінімальне значення радіусу дуги внутрішньої кривої динамічного габариту»; fórmula (А.1), p. 39: «Дг = Rз – Rв»; edición original de 2016, tabla 4.2, p. 7: las mismas cifras, con la unidad de los ángulos en blanco («залежно від кута повороту РТЗ,»)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma define el Rп como el radio mínimo del borde interior del barrido, pero su propia tabla lo desmiente en este vehículo: con ese borde a 10,0 m barrería 7,05 m en el giro mayor, y la tabla imprime 9,5. Con el Rп en el centro del eje delantero barre 5,55, 6,38, 8,23 y 9,66 m en giros de 50, 70, 130 y 200 gon, a 0,28 m o menos de los 5,6, 6,1, 8,2 y 9,5 impresos (prueba crates/steerline_engine/tests/hbn555.rs). Ahí miden el suyo las plantillas finlandesas, que traen esos cuatro giros. Se toma el menor de los dos radios, el mínimo: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R) = asen(6,25 / 10,00) = 38,682°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A giro máximo, el centro del eje trasero gira con radio 7,806 m, el borde exterior de la rueda delantera exterior pasa a 11,04 m y la esquina delantera exterior de la carrocería, a 11,89 m. En régimen, el conjunto no puede sostener ese círculo: es el de un giro corto, como el de una intersección. La norma no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Taulukko 2 «Mitoitusajoneuvojen kääntösäteet», p. 17: «kääntösäteet etuakselin keskelle»; Liite 18, pp. 202 a 209 del PDF: plantillas de giro a 1:200, con «Rk» y nueve giros de 50 a 200 gon, entre ellos los de 50, 70, 130 y 200"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Sirve para saber dónde se mide el radio de los cuatro vehículos largos de la tabla ucraniana, cuyos anchos no salen con la definición de la norma. Las plantillas finlandesas miden el suyo en el centro del eje delantero, sus giros van en gon (200 gon son 180°) e incluyen los cuatro de la tabla, y su camión modular con remolque es el АПв ucraniano, cota por cota, también con 12 y 10 m. La tabla ucraniana rotula los giros en grados desde 2022, y en la edición de 2016 dejaba la unidad en blanco: en gon sus anchos salen mejor, y en grados el modelo barre hasta 0,57 m más de lo impreso (prueba crates/steerline_engine/tests/hbn555.rs)"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.2, p. 39: el esquema del barrido dibuja la planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -1,0 +1,56 @@
+# Automóvil 5,79 m (HBN V.2.3-555): el «Легковий автомобіль (Л)», automóvil de
+# hasta nueve plazas, vehículo de diseño de las intersecciones a nivel de las
+# carreteras de Ucrania, HBN V.2.3-37641918-555:2016 (reedición de 2022),
+# tabla 4.2 y figura A.1, Л.
+id = "ua-hbn-automovil"
+name = "Automóvil 5,79 m (HBN V.2.3-555)"
+class = "Легковий автомобіль"
+# atan(3.35 / (6.00 + 0.90)) = 25.897°
+max_steer = 0.451986
+silueta = "auto"
+
+[[units]]
+length = 5.790
+width = 1.800
+height = { metres = 1.99, basis = "reference", document = "Hyundai (importador ucraniano) · ficha en línea del Hyundai STARIA, en ucraniano (consultada el 24-12-2026)", locator = "«Габарити», «Екстер’єр»: «Висота, мм» 1990, con «Довжина, мм» 5253, «Ширина, мм» 1997 y «Місць» 9", derived = "La norma no da el alto de sus vehículos: su figura solo acota las medidas horizontales. Por la regla del mantenedor (2026-12-21), un vehículo de diseño sin alto toma el del vehículo común más alto de su clase vendido o usado en su país, de la ficha oficial de su fabricante o carrocero; sin una ficha legible, el que imprime un documento oficial de diseño del país o de la región para un vehículo de diseño de su clase, y solo sin ninguno de los dos, el máximo legal; se redondea hacia arriba al centímetro y nunca pasa del máximo legal, en Ucrania 4 m (reglas de tránsito, resolución del Consejo de Ministros n.º 1306 de 2001, sección 22). La clase «легковий автомобіль» reúne allá los automóviles de hasta nueve plazas, con la del conductor (sección 1 de las mismas reglas), también los monovolúmenes. Se toma el Hyundai Staria, el más alto de los de su tamaño cuya hoja ucraniana se pudo leer: 1990 mm, 1,990 m; el Toyota Land Cruiser 300 llega allá a 1955 mm. El dibujo de la norma, el de un sedán bajo, mide 1,52 m leído a la escala de su largo" }
+front_overhang = 0.910
+rear_overhang = 1.530
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.910
+track = 1.500
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.260
+track = 1.500
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "ГБН В.2.3-37641918-555:2016 «Автомобільні дороги. Транспортні розв’язки в одному рівні. Проектування»; Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Легковий автомобіль (Л)»: «0,91», «3,35» y «1,52»; largo total, «5,79»; «ширина РТЗ (крім Л) – 2,6 м; ширина Л – 1,8 м»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Las cotas suman 0,91 + 3,35 + 1,52 = 5,78 m, 1 cm menos que el largo impreso: manda el largo, el mayor, y lo cierra la cola: 5,79 − 0,91 − 3,35 = 1,53 m"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Легковий автомобіль (Л)»: la norma da el ancho, 1,8 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 1,80 − 0,30 = 1,500 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Таблиця 4.2 «Параметри повороту та динамічний габарит РТЗ», p. 10, fila «Легковий автомобіль» (Л): «Радіус повороту (Rп)» 6,0 y 8,0 m; con 6,0, «Динамічний габарит (Дг)» 2,4, 2,7, 2,8 y 3,0 m en giros de 50, 70, 130 y 200, y con 8,0, 2,5, 2,6, 2,6 y 2,8 m; punto 3.1.5, pp. 4 y 5: el Rп es el «Мінімальне значення радіусу дуги внутрішньої кривої динамічного габариту»; fórmula (А.1), p. 39: «Дг = Rз – Rв»; edición original de 2016, tabla 4.2, p. 7: las mismas cifras, con la unidad de los ángulos en blanco («залежно від кута повороту РТЗ,»)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma define el Rп como el radio mínimo del borde interior del barrido, y en este vehículo se lee así: a giro máximo, el costado interior pasa a Rп, el menor de los dos de la tabla, δ = atan(L / (R + w / 2)), con L = 3,35 m, w = 1,80 m y R = 6,00 m: atan(3,35 / (6,00 + 0,90)) = 25,897°, redondeado hacia abajo (prueba crates/steerline_engine/tests/hbn555.rs). Así barre 2,62, 2,74, 2,86 y 2,88 m en los cuatro giros de la tabla, leídos en gon como en los vehículos largos, frente a los 2,4, 2,7, 2,8 y 3,0 m impresos: hasta 0,12 m menos, en el giro mayor (prueba crates/steerline_engine/tests/hbn555.rs). Es también el menor de los ángulos posibles (lado seguro): con el Rп en el centro del eje delantero, como en los vehículos largos de la misma tabla, serían 33,941° y barrería de 0,16 a 0,31 m más de lo impreso; en el centro del eje trasero, por donde la figura А.2 traza la trayectoria, 29,176°. A giro máximo, el centro del eje trasero gira con radio 6,900 m, el borde exterior de la rueda delantera exterior pasa a 8,49 m y la esquina delantera exterior de la carrocería, a 8,89 m"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.2, p. 39: el esquema del barrido dibuja la planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -272,7 +272,8 @@ fn profile(id: &str) -> &'static Profile {
         // Los turismos de diseño de Japón, de Corea y de China, de 2,0 m de
         // alto, y los de las WR-D polacas, de la N100 noruega y de las
         // Vejregler danesas y de Islandia, de más de 1,80 m, se modelan con la forma del
-        // Land Cruiser (sus fichas de forma).
+        // Land Cruiser (sus fichas de forma), y también el de la HBN
+        // ucraniana.
         "ficha-suv-toyota-land-cruiser-48v-2026"
         | "pl-wrd31-automovil"
         // El de Irlanda, con el alto de ese SUV.
@@ -290,6 +291,7 @@ fn profile(id: &str) -> &'static Profile {
         | "am-hhshn-automovil"
         // El 4×4 de Mozambique, con la forma de la serie 70.
         | "mz-ane-utilitario"
+        | "ua-hbn-automovil"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

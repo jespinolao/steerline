@@ -68,6 +68,7 @@ Steerline est une extension native d'[Open CAD Studio](https://www.opencadstudio
 | Tchéquie | Metodika 2015 | 4 | — |
 | Slovaquie | SSC | 8 | — |
 | Croatie | HC | 3 | — |
+| Ukraine | ГБН В.2.3-37641918-555 (HBN V.2.3-555) | 6 | — |
 | Israël | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | Arménie | ՀՀՇՆ 32-01 (HHShN 32-01) | 5 | HHShN 32-01 |
 | Chine | JTG D20 | 3 | CJJ 37-2012 |

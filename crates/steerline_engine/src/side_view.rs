@@ -490,6 +490,16 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         // El semirremolque de Mozambique (ANE, 2019), con los 1,2 m entre sus dos
         // ejes que acota la Figura 4-3.
         ("mz-ane-semirremolque", 1) => &[-0.6, 0.6],
+        // Vehículos de Ucrania (HBN V.2.3-37641918-555:2016, figura A.1): los dos
+        // ejes traseros del bus, a los 1,30 m que acota; los de los dos camiones
+        // con remolque, leídos en ella, porque solo acota el centro de cada par.
+        ("ua-hbn-bus-3-ejes", 0) => &[-0.65, 0.65],
+        ("ua-hbn-camion-remolque-22", 0) => &[-0.75, 0.75],
+        ("ua-hbn-camion-remolque-22", 1) => &[-0.68, 0.68],
+        ("ua-hbn-camion-remolque-22", 2) => &[-0.64, 0.64],
+        ("ua-hbn-camion-remolque-25", 0) => &[-0.8, 0.8],
+        ("ua-hbn-camion-remolque-25", 1) => &[-0.67, 0.67],
+        ("ua-hbn-camion-remolque-25", 2) => &[-0.71, 0.71],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -520,7 +530,9 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// de Austroads, el dolly de dos ejes del tren de carretera tipo I, su
 /// unidad 2; de la VGU sueca, los dollies de los trenes modulares y el bogie
 /// delantero del remolque forestal, y de Väylävirasto, los de sus tres
-/// remolques, todos de dos ejes; de las WR-D polacas, los ejes delanteros
+/// remolques, todos de dos ejes; de la HBN ucraniana, los bogies delanteros,
+/// con su lanza, de los remolques de sus dos camiones, también de dos; de las
+/// WR-D polacas, los ejes delanteros
 /// direccionales, con su lanza, del remolque del camión y de los dos del
 /// tractor agrícola; de la N100 noruega, el bogie delantero, con su lanza, del
 /// remolque del camión, de dos ejes; de las reglas islandesas, el eje
@@ -563,6 +575,8 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("is-vhr-camion-remolque-25", 1)
             | ("hr-hc-camion-remolque", 1)
             | ("am-hhshn-camion-remolque", 1)
+            | ("ua-hbn-camion-remolque-22", 1)
+            | ("ua-hbn-camion-remolque-25", 1)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1762,7 +1776,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 364);
+        assert_eq!(vehicles.len(), 370);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

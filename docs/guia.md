@@ -383,7 +383,7 @@ Las pruebas comprueban, con el paso de cálculo de 5 cm:
 - en los cuatro vehículos de largo especial de Columbia Británica, la rueda interior del último eje pasa a unos 3 m del centro (de 3,1 a 4,0 m) en los giros de 90° y de 180° del suplemento, cada uno con su radio; y en los dos madereros, cada eje del remolque rueda hacia donde apunta sin resbalar, hacia adelante y en marcha atrás, y las unidades siguen los rumbos de un cálculo aparte, a menos de 0,002°;
 - en cinco vehículos de Hong Kong, la huella pasa a 10 cm o menos de los otros dos círculos impresos; en los otros seis, que imprimen espacios libres, queda entre los dos, salvo la esquina delantera del Metro, que pasa 0,17 m por fuera del exterior, sobre el que la dibuja su diagrama; y la rueda trasera interior del portacontenedor pasa 0,33 m por fuera de la trayectoria del suyo;
 - en el bus de Kenia, la esquina delantera pasa a 5 cm o menos del radio impreso, y el costado interior, 0,30 m por fuera del suyo: los tres radios de su figura no salen de un mismo ángulo, y rige el menor;
-- cada vehículo de los países agregados desde el 24 de diciembre de 2026 pone en el radio de su norma el punto que ella mide, la rueda delantera exterior, el centro del eje delantero o la esquina delantera de la carrocería, con hasta 1 mm por fuera, y se compara con los demás radios, los anchos y las plantillas que ella imprime: el resultado, con sus mayores diferencias, está en «Cómo se comprueban», en la parte de su país de [fuentes-vehiculos-norma.md](fuentes-vehiculos-norma.md);
+- cada vehículo de los países agregados desde el 24 de diciembre de 2026 pone en el radio de su norma el punto que ella mide, o, en los buses y los camiones con remolque de Ucrania, el que piden los anchos de su tabla: el costado interior (en el automóvil y el camión de ese país), la rueda delantera exterior, el centro del eje delantero o la esquina delantera de la carrocería, con hasta 1 mm por fuera, y se compara con los demás radios, los anchos y las plantillas que ella imprime: el resultado, con sus mayores diferencias, está en «Cómo se comprueban», en la parte de su país de [fuentes-vehiculos-norma.md](fuentes-vehiculos-norma.md);
 - en un giro estable con el centro de su frente sobre el eje del carril, el vehículo pequeño, el camión y el semirremolque coreanos barren el ancho de las fórmulas del sobreancho de su comentario, a menos de 2 mm, y esas fórmulas dan la tabla de sobreancho del reglamento coreano;
 - en el giro mínimo de cada vehículo de la JTG D20 china, el borde exterior de la rueda delantera exterior pasa por el radio de la rueda exterior de su figura (Rw), con hasta 1 mm por fuera, y la traza más interior de las ruedas del lado interior pasa por el de la rueda interior (Rn) o por dentro;
 - la transición de dirección se integra con el volante limitado en velocidad, y la cinemática lo sigue a menos de 0,1°;
@@ -865,6 +865,17 @@ Y cuatro vehículos de diseño de Mozambique, los del *Manual de Dimensionamento
 | `mz-ane-camion` | Camión DV2, 11,00 m | Camião simples |
 | `mz-ane-bus` | Bus DV3, 12,10 m | autocarro simples |
 | `mz-ane-semirremolque` | Tracto con semirremolque DV4, 15,00 m | camião + semi-reboque |
+
+Y seis vehículos de diseño de Ucrania, los de su norma de intersecciones a nivel (ГБН В.2.3-37641918-555:2016, HBN V.2.3-555, reedición de 2022): un automóvil, un camión, dos buses y dos camiones con remolque. La norma da sus cotas, dos radios de giro y el ancho que barren con cada uno en cuatro giros. Define el radio en el borde interior del barrido, y ahí lo ponen el automóvil y el camión. Los otros cuatro lo ponen en el centro del eje delantero, porque con esa definición barrerían, en el giro mayor, de 1,0 a 2,5 m menos que lo que imprime su propia tabla. Con esas dos lecturas los anchos salen a 0,41 m o menos de los impresos, salvo uno que parece una errata. En 12 de los otros 47 el modelo barre menos que la tabla: hasta 0,34 m el camión, en el giro mayor, y hasta 0,32 m los buses, en uno de los intermedios. La norma no da los altos: 1,99 m el automóvil, 3,87 m el bus de dos ejes y 4,00 m los demás, el máximo legal. Tampoco trae una tabla de fricción lateral. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ua-hbn-automovil` | Automóvil, 5,79 m | Легковий автомобіль |
+| `ua-hbn-camion` | Camión, 9,15 m | Вантажний автомобіль |
+| `ua-hbn-bus-2-ejes` | Bus de dos ejes, 13,00 m | Автобус міжміський, міський (односкладний) |
+| `ua-hbn-bus-3-ejes` | Bus de tres ejes, 14,50 m | Автобус далекого прямування |
+| `ua-hbn-camion-remolque-22` | Camión con remolque, 22,00 m | Автопоїзд середній (з напівпричепом) |
+| `ua-hbn-camion-remolque-25` | Camión con remolque, 25,25 m | Автопоїзд важкий (з причепом) |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 

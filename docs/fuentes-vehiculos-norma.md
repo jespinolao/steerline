@@ -2304,6 +2304,80 @@ Las trazas del modelo se superpusieron además a las Figuras 4-1 y 4-3, en sus s
 
 - **El DV5 y el DV6,** «Camião Típico de 5 eixos» y «Camião Típico de 6 eixos com Reboque». La tabla da su batalla en un solo número, 18,9 y 20,4 m, sin decir cómo se reparte entre el vehículo que tira y lo que arrastra, y no tienen figura: no se sabe cómo giran. Sus cotas tampoco cierran: suman 21,9 y 23,4 m, y sus largos impresos son 20,9 y 22 m. En las carreteras de gran volumen, el manual pide como vehículo de proyecto un camión con remolque («camião com atrelado»), salvo en terreno muy sinuoso (p. 39). La biblioteca no trae el de Mozambique: hay que tomar el de otra norma o crear uno propio.
 
+## Vehículos de diseño de Ucrania (HBN V.2.3-555)
+
+Recopilado el 2026-12-24. Fuente: Ministerio de Infraestructura de Ucrania, ГБН В.2.3-37641918-555:2016 «Автомобільні дороги. Транспортні розв’язки в одному рівні. Проектування» (HBN V.2.3-37641918-555:2016), su norma de intersecciones a nivel de las carreteras, en la reedición de 2022 con el cambio n.º 1:
+- puntos 3.1.1 a 3.1.6, pp. 4 y 5: qué es el ancho barrido («динамічний габарит», Дг) y dónde se mide el radio de giro (Rп);
+- tabla 4.2 «Параметри повороту та динамічний габарит РТЗ», p. 10: dos radios por vehículo y, con cada uno, el ancho que barre en giros de 50, 70, 130 y 200;
+- anexo А: la figura А.1 «Геометричні параметри РТЗ», p. 38, con la vista lateral acotada y el ancho de sus seis vehículos, y la figura А.2, p. 39, con el esquema del ancho barrido y su fórmula, Дг = Rз − Rв.
+
+Se leyó también la edición original, de 2016, que trae las mismas cotas (p. 31) y los mismos anchos (p. 7).
+
+Se agregan los seis, con «(HBN V.2.3-555)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ua-hbn-automovil` | Легковий автомобіль | 1,80 | 5,79 | 1,99 | 0,91 | 3,35 | — | 1,53 | 6,0 | 25,897° |
+| `ua-hbn-camion` | Вантажний автомобіль | 2,60 | 9,15 | 4,00 | 1,22 | 6,10 | — | 1,83 | 8,0 | 33,261° |
+| `ua-hbn-bus-2-ejes` | Автобус міжміський, міський (односкладний) | 2,60 | 13,00 | 3,87 | 2,70 | 7,00 | — | 3,30 | 10,0 | 44,427° |
+| `ua-hbn-bus-3-ejes` | Автобус далекого прямування | 2,60 | 14,50 | 4,00 | 2,80 | 7,95 | — | 3,75 | 11,0 | 46,280° |
+| `ua-hbn-camion-remolque-22` | Автопоїзд середній (з напівпричепом) | 2,60 | 22,00 | 4,00 / 1,25 | 1,40 | 5,30 + 3,20 + 6,90 | +2,90 y 0 | 2,30 | 10,0 | 32,005° |
+| `ua-hbn-camion-remolque-25` | Автопоїзд важкий (з причепом) | 2,60 | 25,25 | 4,00 / 1,25 | 1,40 | 6,25 + 3,45 + 8,15 | +3,25 y 0 | 2,75 | 10,0 | 38,682° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su par, y, en cada unidad arrastrada, de su enganche a su eje equivalente. «Enganches» da dónde va cada uno, por detrás (+) del eje equivalente de la unidad que tira. El voladizo trasero es el de la última unidad. El radio es el menor de los dos que da la tabla, el que se toma como mínimo.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, leído de dos maneras.** La norma define el Rп como el radio menor de la curva interior del barrido: a esa distancia del centro del giro pasa el costado interior del vehículo. Pero ninguna lectura única da los anchos de su propia tabla:
+  - **En los dos buses y los dos camiones con remolque la definición no se sostiene.** Con el costado interior a 10 u 11 m barrerían en el giro mayor de 5,87 a 7,05 m, de 1,0 a 2,5 m menos que lo impreso. Con el Rп en el centro del eje delantero, los anchos salen a 0,38 m o menos. Ahí se leen: δ = asen(L / R), con L la distancia entre ejes (`AT_STEER_AXLE_CENTRE`). Es un ángulo mayor que el de la definición: en el giro de 200 gon su costado interior pasa a 5,99, 6,51, 4,09 y 2,23 m del centro, y no a los 10 u 11 m impresos.
+  - **En el automóvil y el camión se toma la definición.** Es la lectura que más se acerca a sus anchos, a 0,41 m o menos, y la del ángulo menor. Con el Rп en el centro del eje delantero barrerían más que lo impreso en los cuatro giros, de 0,16 a 0,31 m el automóvil y de 0,47 a 0,64 m el camión. El ángulo es δ = atan(L / (R + w / 2)), con w el ancho (`OWN_TEST`).
+  - **El centro del eje trasero, una tercera lectura, no se toma.** Por ahí traza la trayectoria el esquema de la figura А.2, sin rotular en ella el Rп. El automóvil y el camión barrerían en el giro mayor 3,00 y 5,08 m, casi lo impreso, pero con un ángulo mayor, 29,2° y 37,3°, y se apartarían más de la tabla en los otros tres giros, hasta 0,36 m. Los otros cuatro barrerían hasta 0,98 m menos.
+- **De dónde vendría la diferencia.** La norma no lo dice, y es una deducción nuestra. Los cuatro giros de la tabla y sus pares de radios están en la guía finlandesa de intersecciones (arriba), que mide el radio en el centro del eje delantero, y el camión con remolque de 25,25 m es su camión modular, cota por cota. El automóvil y el camión, en cambio, son más largos que los finlandeses: 3,35 y 6,10 m entre ejes, y no 2,90 y 4,70. Con la lectura finlandesa barren de más.
+- **Los giros, en gon.** La tabla los rotula en grados («град») desde 2022, y en 2016 dejaba la unidad en blanco. Se leen en gon, como los de la guía finlandesa, en los que 200 son 180°. En grados, los buses y los camiones con remolque barrerían hasta 0,57 m más que lo impreso, y sus ocho filas quedan más lejos de la tabla.
+- **Una cifra que parece una errata:** con el radio de 12,0 m, el bus de dos ejes lleva 3,9 m en el giro de 50, menos que los 4,8 m del radio menor. El modelo barre 4,90 m. No se compara.
+- **El camión con remolque de 22,00 m.** El cambio de 2022 lo rotula «з напівпричепом», con semirremolque. Pero su lámina, la misma de 2016, dibuja y acota un camión de tres ejes con un remolque de lanza de cuatro. Y 22 m es el largo máximo que las reglas de tránsito ucranianas dan a un camión con remolque; a un tracto con semirremolque le dan 18,75 m. Se modela lo que dibuja la lámina. El otro, de 25,25 m, pasa de ese máximo.
+- **Los dos remolques** llevan dos unidades, como giran: el bogie delantero con su lanza y la caja sobre él.
+- **El bus de tres ejes** gira sobre el centro de sus dos ejes traseros. La norma no dice si el último es direccional. Con el giro en el motriz, el primero de los dos, barrería hasta 0,56 m menos que lo impreso.
+- **El largo del automóvil:** sus cotas suman 5,78 m, y el largo impreso es de 5,79. Manda el largo, y el centímetro va en la cola.
+- **Lo que las láminas de los dos camiones con remolque no acotan** se lee en ellas entre las cotas vecinas, porque no guardan una sola escala. La caja de cada camión termina 0,04 y 0,17 m detrás del enganche, y la de cada remolque empieza 2,16 m delante del centro de su bogie. Los ejes de cada par van a 1,50, 1,36 y 1,28 m uno del otro en el de 22,00 m, y a 1,60, 1,34 y 1,42 m en el de 25,25; el centro de cada par sí está acotado.
+- **Vías y neumáticos:** la norma no los da. El borde exterior de cada rueda va en el costado, con un neumático de 0,30 m.
+- **Alturas:** la norma no las da. El automóvil toma 1,99 m, los de un monovolumen de nueve plazas; el bus de dos ejes, 3,87 m, los de un autocar casi igual en largo y en distancia entre ejes, y los demás, 4,00 m, que son también el máximo legal (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** la norma no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no da uno.
+- **Esquinas:** vivas (chaflán 0), como las dibuja la figura А.2.
+- **Dibujos:** el automóvil toma la forma del Toyota Land Cruiser de la biblioteca. Los dos buses son autocares de piso alto, con bodegas y dos puertas a la derecha: la fila del de dos ejes cubre el interurbano, y la del de tres, el de larga distancia. Los camiones llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el centro del eje delantero de los dos buses y de los dos camiones con remolque en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/hbn555.rs` pone el costado interior del automóvil y del camión en el suyo, con la misma tolerancia. Comprueba además el nombre, la clase, que es su fila de la tabla, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas. Y hace los cuatro giros de la tabla con los dos radios de cada vehículo. El ancho se mide como en la fórmula de la norma, el radio exterior menos el interior, sobre un mismo rayo desde el centro del giro y donde es mayor:
+
+| Id | Rп | 50 gon | 70 gon | 130 gon | 200 gon |
+|---|---|---|---|---|---|
+| `ua-hbn-automovil` | 6,0 | 2,62 / 2,4 | 2,74 / 2,7 | 2,86 / 2,8 | 2,88 / 3,0 |
+| `ua-hbn-automovil` | 8,0 | 2,53 / 2,5 | 2,61 / 2,6 | 2,68 / 2,6 | 2,69 / 2,8 |
+| `ua-hbn-camion` | 8,0 | 4,10 / 3,8 | 4,38 / 4,2 | 4,75 / 4,7 | 4,86 / 5,2 |
+| `ua-hbn-camion` | 10,0 | 4,01 / 3,6 | 4,24 / 4,0 | 4,51 / 4,5 | 4,56 / 4,7 |
+| `ua-hbn-bus-2-ejes` | 10,0 | 5,05 / 4,8 | 5,58 / 5,9 | 6,45 / 6,5 | 6,82 / 6,9 |
+| `ua-hbn-bus-2-ejes` | 12,0 | 4,90 / 3,9 | 5,35 / 5,4 | 5,99 / 5,9 | 6,19 / 6,3 |
+| `ua-hbn-bus-3-ejes` | 11,0 | 5,31 / 5,3 | 5,91 / 6,2 | 6,93 / 6,8 | 7,39 / 7,3 |
+| `ua-hbn-bus-3-ejes` | 13,0 | 5,16 / 5,0 | 5,68 / 5,8 | 6,45 / 6,2 | 6,72 / 6,5 |
+| `ua-hbn-camion-remolque-22` | 10,0 | 5,08 / 5,0 | 5,72 / 5,6 | 6,99 / 6,9 | 7,76 / 7,6 |
+| `ua-hbn-camion-remolque-22` | 12,0 | 4,94 / 4,8 | 5,48 / 5,1 | 6,42 / 6,3 | 6,83 / 6,7 |
+| `ua-hbn-camion-remolque-25` | 10,0 | 5,55 / 5,6 | 6,38 / 6,1 | 8,23 / 8,2 | 9,66 / 9,5 |
+| `ua-hbn-camion-remolque-25` | 12,0 | 5,41 / 5,2 | 6,14 / 5,9 | 7,56 / 7,4 | 8,41 / 8,1 |
+
+Modelo e impreso, en metros. Sin la cifra que parece una errata quedan 47. En 12 el modelo barre menos que lo impreso, hasta 0,34 m, y en los otros 35, más, hasta 0,41 m, del lado seguro. En 39 la diferencia, al centímetro, es de 0,25 m o menos. La prueba deja a la vista la mayor de cada vehículo (`NARROWER` y `WIDER`):
+- **El camión barre 0,34 m menos en el giro mayor** con el radio de 8,0 m: 4,86 m frente a 5,2. Ningún ángulo da sus cuatro anchos: uno mayor barrería más en los cuatro, y en los otros tres ya barre de 0,05 a 0,30 m más.
+- **Los buses barren 0,32 y 0,29 m menos en el giro de 70 gon** con el radio menor. En los otros tres giros quedan entre 0,08 m menos y 0,25 m más.
+- **El automóvil** barre 0,12 m menos en el giro mayor, y **el camión con remolque de 25,25 m,** 0,05 m menos en el de 50 gon. El de 22,00 m siempre barre más.
+
+La misma prueba comprueba lo que dan las lecturas que no se tomaron, y que el camión con remolque de 25,25 m no puede sostener el círculo de su radio, que es el de un giro corto, como el de una intersección. Los demás sí sostienen el suyo.
+
+### Lo que no se agregó
+
+- **El bus urbano articulado y el trolebús articulado,** que nombra la nota de la tabla 4.2: la norma no da sus medidas ni su radio.
+- **Una tabla de fricción lateral.** No la traen ni esta norma ni las de trazado de carreteras y de calles (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).

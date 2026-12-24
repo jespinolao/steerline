@@ -383,7 +383,7 @@ The tests check, with the calculation step of 5 cm:
 - on British Columbia's four over-length vehicles, the inner wheel of the last axle passes about 3 m from the center (3.1 to 4.0 m) in the supplement's 90° and 180° turns, each with its radius; and on the two logging trucks, each axle of the trailer rolls where it points without skidding, forward and in reverse, and the units follow the headings of a separate calculation, to less than 0.002°;
 - on five Hong Kong vehicles, the swept path passes 10 cm or less from the other two printed circles; on the other six, which print clearances, it stays between the two, except the front corner of the Metro, which passes 0.17 m outside the outer one, on which its diagram draws it; and the inner rear wheel of the container vehicle passes 0.33 m outside the path of its own;
 - on Kenya's bus, the front corner passes 5 cm or less from the printed radius, and the inner side, 0.30 m outside its own: the three radii of its figure do not come from one angle, and the smallest governs;
-- each vehicle of the countries added since December 24, 2026 puts on its standard's radius the point that the standard measures, the outer front wheel, the center of the front axle or the front corner of the body, with up to 1 mm outside, and is compared with the other radii, the widths and the templates that the standard prints: the result, with its largest differences, is under "Cómo se comprueban" in its country's part of [fuentes-vehiculos-norma.md](fuentes-vehiculos-norma.md) (in Spanish);
+- each vehicle of the countries added since December 24, 2026 puts on its standard's radius the point that the standard measures, or, on Ukraine's buses and trucks with trailer, the one that the widths of its table ask for: the inner side (on that country's car and truck), the outer front wheel, the center of the front axle or the front corner of the body, with up to 1 mm outside, and is compared with the other radii, the widths and the templates that the standard prints: the result, with its largest differences, is under "Cómo se comprueban" in its country's part of [fuentes-vehiculos-norma.md](fuentes-vehiculos-norma.md) (in Spanish);
 - in a steady turn with the center of their front on the center line of the lane, the Korean small vehicle, truck and semitrailer sweep the width of the widening formulas of their commentary, to within 2 mm, and those formulas give the widening table of the Korean rule;
 - in the minimum turn of each vehicle of China's JTG D20, the outer edge of the outer front wheel passes on the outer-wheel radius of its figure (Rw), with up to 1 mm outside, and the innermost trace of the inner wheels passes on the inner-wheel one (Rn) or inside it;
 - the steering transition is integrated with a rate-limited steering wheel, and the kinematics follow it within 0.1°;
@@ -865,6 +865,17 @@ And four design vehicles of Mozambique, those of the *Manual de Dimensionamento 
 | `mz-ane-camion` | Truck DV2, 11.00 m | Camião simples |
 | `mz-ane-bus` | Bus DV3, 12.10 m | autocarro simples |
 | `mz-ane-semirremolque` | Tractor-semitrailer DV4, 15.00 m | camião + semi-reboque |
+
+And six design vehicles of Ukraine, those of its standard for at-grade intersections (ГБН В.2.3-37641918-555:2016, HBN V.2.3-555, reissued in 2022): a passenger car, a truck, two buses and two trucks with trailer. The standard gives their dimensions, two turning radii and the width that they sweep with each one in four turns. It defines the radius at the inner edge of the swept path, and the car and the truck put it there. The other four put it at the center of the front axle, because with that definition they would sweep, in the largest turn, 1.0 to 2.5 m less than its own table prints. With those two readings the widths come out within 0.41 m of the printed ones, except for one that looks like a misprint. In 12 of the other 47, the model sweeps less than the table: up to 0.34 m on the truck, in the largest turn, and up to 0.32 m on the buses, in one of the intermediate ones. The standard gives no heights: 1.99 m for the car, 3.87 m for the 2-axle bus and 4.00 m for the others, the legal maximum. It has no side friction table either. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `ua-hbn-automovil` | Passenger car, 5.79 m | Легковий автомобіль |
+| `ua-hbn-camion` | Truck, 9.15 m | Вантажний автомобіль |
+| `ua-hbn-bus-2-ejes` | 2-axle bus, 13.00 m | Автобус міжміський, міський (односкладний) |
+| `ua-hbn-bus-3-ejes` | 3-axle bus, 14.50 m | Автобус далекого прямування |
+| `ua-hbn-camion-remolque-22` | Truck with trailer, 22.00 m | Автопоїзд середній (з напівпричепом) |
+| `ua-hbn-camion-remolque-25` | Truck with trailer, 25.25 m | Автопоїзд важкий (з причепом) |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

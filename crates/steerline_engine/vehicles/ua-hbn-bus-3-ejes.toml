@@ -1,0 +1,63 @@
+# Bus de tres ejes 14,50 m (HBN V.2.3-555): el «Автобус далекого прямування
+# (Адп)», autocar de larga distancia, vehículo de diseño de las intersecciones
+# a nivel de las carreteras de Ucrania, HBN V.2.3-37641918-555:2016 (reedición
+# de 2022), tabla 4.2 y figura A.1, Адп.
+id = "ua-hbn-bus-3-ejes"
+name = "Bus de tres ejes 14,50 m (HBN V.2.3-555)"
+class = "Автобус далекого прямування"
+# asin(7.95 / 11.0) = 46.280°
+max_steer = 0.807740
+silueta = "bus"
+
+[[units]]
+length = 14.500
+width = 2.600
+height = { metres = 4.0, basis = "design", document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)", locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Автобус далекого прямування (Адп)»: vista lateral, con su largo de 14,5 m como escala", derived = "La norma no da el alto de sus vehículos: su figura solo acota las medidas horizontales. Por la regla del mantenedor (2026-12-21), si el propio dibujo de la norma, leído a escala, muestra el vehículo más alto que los comunes de su clase, manda esa medida, sin pasar del máximo legal, en Ucrania 4 m (reglas de tránsito, resolución del Consejo de Ministros n.º 1306 de 2001, sección 22). El dibujo llega a 4,06 m en el equipo del techo, más que el máximo legal: se toma 4,00 m" }
+front_overhang = 2.800
+rear_overhang = 3.750
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.800
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 10.750
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "ГБН В.2.3-37641918-555:2016 «Автомобільні дороги. Транспортні розв’язки в одному рівні. Проектування»; Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Автобус далекого прямування (Адп)»: «2.8», «7.3», «1.3» y «3.1»; largo total, «14.5»; «ширина РТЗ (крім Л) – 2,6 м; ширина Л – 1,8 м»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,80 + 7,30 + 1,30 + 3,10 = 14,50 m. Los dos ejes traseros se tratan con uno equivalente en su centro: 7,30 + 1,30 / 2 = 7,95 m entre ejes y 1,30 / 2 + 3,10 = 3,75 m de voladizo trasero. La norma no dice que el último eje gire. Con el giro en el centro del par, los anchos quedan a 0,29 m o menos de los de su tabla; con el giro en el motriz barrería hasta 0,56 m menos que ellos (prueba crates/steerline_engine/tests/hbn555.rs)"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Автобус далекого прямування (Адп)»: la norma da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Таблиця 4.2 «Параметри повороту та динамічний габарит РТЗ», p. 10, fila «Автобус далекого прямування» (Адп): «Радіус повороту (Rп)» 11,0 y 13,0 m; con 11,0, «Динамічний габарит (Дг)» 5,3, 6,2, 6,8 y 7,3 m en giros de 50, 70, 130 y 200, y con 13,0, 5,0, 5,8, 6,2 y 6,5 m; punto 3.1.5, pp. 4 y 5: el Rп es el «Мінімальне значення радіусу дуги внутрішньої кривої динамічного габариту»; fórmula (А.1), p. 39: «Дг = Rз – Rв»; edición original de 2016, tabla 4.2, p. 7: las mismas cifras, con la unidad de los ángulos en blanco («залежно від кута повороту РТЗ,»)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma define el Rп como el radio mínimo del borde interior del barrido, pero su propia tabla lo desmiente en este vehículo: con ese borde a 11,0 m barrería 6,30 m en el giro mayor, y la tabla imprime 7,3. Con el Rп en el centro del eje delantero barre 5,31, 5,91, 6,93 y 7,39 m en giros de 50, 70, 130 y 200 gon, a 0,29 m o menos de los 5,3, 6,2, 6,8 y 7,3 impresos (prueba crates/steerline_engine/tests/hbn555.rs). Ahí miden el suyo las plantillas finlandesas, que traen esos cuatro giros. Se toma el menor de los dos radios, el mínimo: a giro máximo ese centro gira con radio L / sen δ, así que δ = asen(L / R) = asen(7,95 / 11,00) = 46,280°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A giro máximo, el centro del eje trasero gira con radio 7,602 m, el borde exterior de la rueda delantera exterior pasa a 11,94 m y la esquina delantera exterior de la carrocería, a 13,96 m"
+
+[[sources]]
+document = "Väylävirasto (Finlandia) · Tasoliittymien suunnittelu (Väyläviraston ohjeita 6/2026, vigente desde el 1 de febrero de 2026)"
+locator = "Taulukko 2 «Mitoitusajoneuvojen kääntösäteet», p. 17: «kääntösäteet etuakselin keskelle»; Liite 18, pp. 202 a 209 del PDF: plantillas de giro a 1:200, con «Rk» y nueve giros de 50 a 200 gon, entre ellos los de 50, 70, 130 y 200"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Sirve para saber dónde se mide el radio de los cuatro vehículos largos de la tabla ucraniana, cuyos anchos no salen con la definición de la norma. Las plantillas finlandesas miden el suyo en el centro del eje delantero, sus giros van en gon (200 gon son 180°) e incluyen los cuatro de la tabla, y su camión modular con remolque es el АПв ucraniano, cota por cota, también con 12 y 10 m. La tabla ucraniana rotula los giros en grados desde 2022, y en la edición de 2016 dejaba la unidad en blanco: en gon sus anchos salen mejor, y en grados el modelo barre hasta 0,57 m más de lo impreso (prueba crates/steerline_engine/tests/hbn555.rs)"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.2, p. 39: el esquema del barrido dibuja la planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

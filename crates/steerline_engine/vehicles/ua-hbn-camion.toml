@@ -1,0 +1,56 @@
+# Camión 9,15 m (HBN V.2.3-555): el «Вантажний автомобіль (В)», camión de dos
+# ejes, vehículo de diseño de las intersecciones a nivel de las carreteras de
+# Ucrania, HBN V.2.3-37641918-555:2016 (reedición de 2022), tabla 4.2 y figura
+# A.1, В.
+id = "ua-hbn-camion"
+name = "Camión 9,15 m (HBN V.2.3-555)"
+class = "Вантажний автомобіль"
+# atan(6.10 / (8.00 + 1.30)) = 33.261°
+max_steer = 0.580521
+silueta = "camion"
+
+[[units]]
+length = 9.150
+width = 2.600
+height = { metres = 4.0, basis = "design", document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)", locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Вантажний автомобіль (В)»: vista lateral, con su largo de 9,15 m como escala", derived = "La norma no da el alto de sus vehículos: su figura solo acota las medidas horizontales. Por la regla del mantenedor (2026-12-21), si el propio dibujo de la norma, leído a escala, muestra el vehículo más alto que los comunes de su clase, manda esa medida, sin pasar del máximo legal, en Ucrania 4 m (reglas de tránsito, resolución del Consejo de Ministros n.º 1306 de 2001, sección 22). El dibujo llega a 4,09 m en el techo de la caja, más que el máximo legal: se toma 4,00 m. Es también el alto hasta el que Schmitz Cargobull, con filial en Kiev, ofrece sus cajas para camión (hoja M.KO-FLY-DEGB-10554-3222)" }
+front_overhang = 1.220
+rear_overhang = 1.830
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.220
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.320
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "ГБН В.2.3-37641918-555:2016 «Автомобільні дороги. Транспортні розв’язки в одному рівні. Проектування»; Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Вантажний автомобіль (В)»: «1,22», «6,10» y «1,83»; largo total, «9,15»; «ширина РТЗ (крім Л) – 2,6 м; ширина Л – 1,8 м»"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,22 + 6,10 + 1,83 = 9,15 m"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.1 «Геометричні параметри РТЗ», p. 38, «Вантажний автомобіль (В)»: la norma da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: la norma no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Таблиця 4.2 «Параметри повороту та динамічний габарит РТЗ», p. 10, fila «Вантажний автомобіль» (В): «Радіус повороту (Rп)» 8,0 y 10,0 m; con 8,0, «Динамічний габарит (Дг)» 3,8, 4,2, 4,7 y 5,2 m en giros de 50, 70, 130 y 200, y con 10,0, 3,6, 4,0, 4,5 y 4,7 m; punto 3.1.5, pp. 4 y 5: el Rп es el «Мінімальне значення радіусу дуги внутрішньої кривої динамічного габариту»; fórmula (А.1), p. 39: «Дг = Rз – Rв»; edición original de 2016, tabla 4.2, p. 7: las mismas cifras, con la unidad de los ángulos en blanco («залежно від кута повороту РТЗ,»)"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La norma define el Rп como el radio mínimo del borde interior del barrido, y en este vehículo se lee así: a giro máximo, el costado interior pasa a Rп, el menor de los dos de la tabla, δ = atan(L / (R + w / 2)), con L = 6,10 m, w = 2,60 m y R = 8,00 m: atan(6,10 / (8,00 + 1,30)) = 33,261°, redondeado hacia abajo (prueba crates/steerline_engine/tests/hbn555.rs). Así barre 4,10, 4,38, 4,75 y 4,86 m en los cuatro giros de la tabla, leídos en gon como en los vehículos largos, frente a los 3,8, 4,2, 4,7 y 5,2 m impresos (prueba crates/steerline_engine/tests/hbn555.rs): 0,34 m menos en el giro mayor, y de 0,05 a 0,30 m más en los otros tres. Ningún ángulo da los cuatro: uno mayor barrería más en todos. Es también el menor de los posibles (lado seguro): con el Rп en el centro del eje delantero, como en los vehículos largos de la misma tabla, serían 49,685° y barrería de 0,47 a 0,64 m más de lo impreso; en el centro del eje trasero, por donde la figura А.2 traza la trayectoria, 37,326°. A giro máximo, el centro del eje trasero gira con radio 9,300 m, el borde exterior de la rueda delantera exterior pasa a 12,23 m y la esquina delantera exterior de la carrocería, a 12,88 m"
+
+[[sources]]
+document = "Ministerio de Infraestructura de Ucrania · HBN V.2.3-37641918-555:2016, Avtomobilni dorohy. Transportni rozviazky v odnomu rivni. Proektuvannia (reedición de 2022 con el cambio n.º 1)"
+locator = "Рисунок А.2, p. 39: el esquema del barrido dibuja la planta como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

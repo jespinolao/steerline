@@ -68,6 +68,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 捷克 | Metodika 2015 | 4 | — |
 | 斯洛伐克 | SSC | 8 | — |
 | 克罗地亚 | HC | 3 | — |
+| 乌克兰 | ГБН В.2.3-37641918-555 (HBN V.2.3-555) | 6 | — |
 | 以色列 | הנחיות לתכנון רחובות בערים (Hanchayot) | 9 | Hanchayot 2020 |
 | 亚美尼亚 | ՀՀՇՆ 32-01 (HHShN 32-01) | 5 | HHShN 32-01 |
 | 中国 | JTG D20 | 3 | CJJ 37-2012 |
