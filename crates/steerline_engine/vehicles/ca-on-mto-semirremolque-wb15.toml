@@ -1,0 +1,93 @@
+# Tracto con semirremolque WB-15 16,80 m (MTO): el «WB-15
+# Tractor-Semitrailer», tracto de tres ejes y semirremolque de dos, vehículo
+# de diseño de las carreteras de Ontario (Canadá), MTO Design Supplement
+# (noviembre de 2026), Exhibit 2A. El ancho y el radio de giro son los del
+# manual de 1994, retirado.
+id = "ca-on-mto-semirremolque-wb15"
+name = "Tracto con semirremolque WB-15 16,80 m (MTO)"
+class = "WB-15 Tractor-Semitrailer"
+# atan(5.50 / (sqrt(14.00² - 5.50²) - 1.30)) = 25.416°
+max_steer = 0.443600
+silueta = "semirremolque"
+
+[[units]]
+length = 8.030
+width = 2.600
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "Ni el suplemento en vigor, cuya lámina avisa que no está a escala, ni el manual de 1994, que solo dibuja la planta, dan alturas. Se toma el alto del VNL 860, un tracto de cabina alta que se vende en Canadá, el mayor de este manual: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 1.000
+rear_overhang = 1.530
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.000
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.500
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 11.410
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "Ni el suplemento en vigor, cuya lámina avisa que no está a escala, ni el manual de 1994, que solo dibuja la planta, dan alturas. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 1.110
+rear_overhang = 1.200
+corner_chamfer = 0.0
+towed_from_hitch = 9.100
+
+[units.rear_axle]
+position = 10.210
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · MTO Design Supplement for TAC Geometric Design Guide (noviembre de 2026)"
+locator = "Exhibit 2A, medidas del «WB-15 Tractor-Semitrailer», p. 2-8: 1,0, 5,5, 9,1 y 1,2 m, con el pivote sobre el centro de los ejes motrices («0.0»), y 16,8 m de largo; apartado 2.4.2 «Vehicle Classifications», p. 2-7: «axle spacing of 15.2 m»; Appendix A «Glossary», pp. A-10, A-11 y A-17: las batallas y los voladizos se miden hasta el centro de cada grupo de ejes («centroid»)"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,00 + 5,50 + 9,10 + 1,20 = 16,80 m. Cada batalla llega al centro de un grupo de ejes, que se trata con uno equivalente en él. El último eje va 1,00 + 15,20 = 16,20 m detrás del frente, 0,60 m detrás del centro de su par: los pares se dibujan a 1,20 m, como los acota la plantilla del manual de 1994 (Figure E5-4, p. E5-8). El pivote va en el centro del par motriz para que el barrido sea el mayor, como dice la nota de la lámina"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Table E5-1 «Design Vehicle Dimensions», p. E5-4, símbolo «WB-15», columna «Over all width»: 2,6 m; Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-15 DESIGN VEHICLE», con las mismas cotas de largo que el suplemento"
+variant = "Standard"
+fields = ["width"]
+derived = "El suplemento en vigor no da el ancho. Se toma el del manual que reemplazó, que da a este vehículo las mismas cotas de largo"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-15 DESIGN VEHICLE»: planta con el frente del semirremolque y la cola del tracto dibujados, sin acotar"
+variant = "Standard"
+fields = ["length", "rear_overhang", "unit2.front_overhang"]
+derived = "Con su largo como escala, el manual dibuja el frente del semirremolque de 1,08 a 1,11 m delante del pivote en sus tres tractos con semirremolque, y la cola del bastidor del tracto, 1,52 m detrás. Se toma el mayor, 1,11 m (lado seguro): 1,11 + 9,10 + 1,20 = 11,41 m de semirremolque. Tracto: 1,53 m de cola, redondeados hacia arriba, y 1,00 + 5,50 + 1,53 = 8,03 m. El suplemento avisa que sus láminas no están a escala"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-15 DESIGN VEHICLE»: planta con las ruedas en el costado, sin vías ni neumáticos acotados"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no acota vías ni neumáticos, pero dibuja la cara exterior de las ruedas en el costado de la carrocería: vía + ancho de neumático = ancho. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · MTO Design Supplement for TAC Geometric Design Guide (noviembre de 2026)"
+locator = "Appendix A «Glossary», p. A-15, «Minimum Turning Radius (TR)»: el de la cara exterior de la rueda delantera exterior; apartado 9.13.2, p. 9-10: el radio de giro es la curva que sigue la rueda delantera izquierda, y su ejemplo, «turning radius 14 m; turning capability 13.5 m»; apartado 2.4.3.1 «Length, Width, and Turning Radius», p. 2-7, que remite a la guía de la TAC"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El suplemento en vigor dice dónde se mide el radio mínimo y da uno de 14 m como ejemplo, sin decir de qué vehículo. Para el de cada uno remite a la guía de la TAC, que es de pago y no se leyó: se toma el del manual que el suplemento reemplazó, también de 14 m, en la fuente siguiente"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Table E5-2 «Minimum Turning Radii of Design Vehicles», p. E5-4, columna «WB-15»: 14 m; apartado E.5.4, p. E5-5, y Figure E5-2 «Turning Path of Design Vehicle»: el radio de giro es el de la rueda delantera izquierda, la exterior; Figure E5-4 «Truck Turning Templates», p. E5-8"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Es el radio del manual de 1994, retirado, que recorre la misma rueda. Se pone en la cara exterior de esa rueda, en el costado de la carrocería, donde la dibuja el manual: δ = atan(L / (√(R² − L²) − w / 2)), con L = 5,50 m, w = 2,60 m y R = 14,00 m: atan(5,50 / (√(14,00² − 5,50²) − 1,30)) = 25,416°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 12,81 m, y la esquina delantera exterior, a 14,42 m. En la plantilla del manual (Figure E5-4, p. E5-8), leída a escala (±0,1 m), el borde interior pasa a 7,3, 6,5 y 6,1 m del centro de giro en los giros de 90°, 135° y 180°, y el del modelo, a 7,73, 6,92 y 6,46 m: barre por dentro de 0,36 a 0,43 m menos (prueba crates/steerline_engine/tests/mto.rs). De eso, de 0,03 a 0,07 m vienen de la manera de conducir: la plantilla lleva la rueda exterior por los 14 m desde la entrada, y el modelo, el centro del eje por su círculo. El resto no se explica: el manual dice que sus plantillas nacieron de pruebas de campo (p. E5-5). Ninguno de los dos documentos da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-15 DESIGN VEHICLE»: dibuja cada unidad en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

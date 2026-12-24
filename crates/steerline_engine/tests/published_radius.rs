@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 361] = [
+const PUBLISHED: [(&str, f64, &str); 366] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1288,6 +1288,27 @@ const PUBLISHED: [(&str, f64, &str); 361] = [
     ("ca-ab-hgdg-triple-wb33", 15.5, "«Minimum», 15,5 m"),
     ("ca-ab-hgdg-doble-wb36", 18.5, "«Minimum», 18,5 m"),
     ("ca-ab-hgdg-tracto-maderero", 15.0, "«Minimum», 15,0 m"),
+    // Ontario's: the radius of the retired manual of 1994, Table E5-2, at the
+    // outer face of the outer front wheel, where the supplement in force
+    // defines it too; and the centreline radii of the guide of 2021 on long
+    // combination vehicles, at the centre of the front axle.
+    ("ca-on-mto-bus", 15.0, "columna «B-12»: 15 m"),
+    (
+        "ca-on-mto-semirremolque-wb15",
+        14.0,
+        "columna «WB-15»: 14 m",
+    ),
+    (
+        "ca-on-mto-semirremolque-wb175",
+        14.0,
+        "columna «WB-17.5»: 14 m",
+    ),
+    (
+        "ca-on-mto-semirremolque-wb205",
+        12.7,
+        "«12.7 m centreline radius»",
+    ),
+    ("ca-on-mto-doble-lcv", 9.65, "«Turning Radius: 9.65m»"),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (
@@ -1812,13 +1833,14 @@ const ARTICULATED_ANGLE: &str = "framhjul/styrhjul har dimensionerande hjulutsla
 /// turns are computed with (vehicle id, that angle in degrees, how a source
 /// locator quotes it, whether it governs). A rigid one takes the smaller of
 /// that angle and the one its printed radius asks for; an articulated one,
-/// the standard's angle, but for Iceland's, which take the smaller too. Where
+/// the standard's angle, but for Iceland's and Ontario's, which take the smaller too. Where
 /// it governs, `max_steer` is that angle rounded
 /// down, and a vehicle read at the body (`BODY_ONLY`) passes its printed
 /// radius on or outside it, never inside; the printed radius of the others is
-/// that of another turn (`OWN_TEST`), or they have none (`NO_RADIUS`).
+/// that of another turn, or, on Ontario's WB-20.5, that of the angle, rounded
+/// (`OWN_TEST`), or they have none (`NO_RADIUS`).
 /// California's, the articulated ones too, take the smaller of the two.
-const DESIGN_ANGLE: [(&str, f64, &str, bool); 61] = [
+const DESIGN_ANGLE: [(&str, f64, &str, bool); 63] = [
     ("se-vgu-automovil", 42.5, RIGID_ANGLE, false),
     ("se-vgu-minibus", 42.5, RIGID_ANGLE, false),
     ("se-vgu-camion-cisterna", 42.5, RIGID_ANGLE, false),
@@ -1983,6 +2005,21 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 61] = [
     ("is-vhr-semirremolque-18", 40.0, "«40.0 deg.»", false),
     ("is-vhr-camion-remolque-22", 33.3, "«33.3 deg.»", false),
     ("is-vhr-camion-remolque-25", 33.9, "«33.9 deg.»", false),
+    // Ontario's guide on long combination vehicles (2021, 3.2.5 and Figure A-1)
+    // gives the steering lock of two. On the WB-20.5 it governs; the 9,65 m of
+    // the long combination ask for a slightly smaller angle.
+    (
+        "ca-on-mto-semirremolque-wb205",
+        29.2,
+        "«steering lock angle of 29.2 degrees»",
+        true,
+    ),
+    (
+        "ca-on-mto-doble-lcv",
+        40.0,
+        "«Steering lock angle: 40.0 deg.»",
+        false,
+    ),
 ];
 
 /// Design vehicles whose standard prints no radius, only the angle of their
@@ -2027,7 +2064,7 @@ const NO_RADIUS: [&str; 29] = [
 
 /// Design vehicles whose printed radius is not that of their outermost front
 /// point, nor of a wheel, at full lock: a test of its own checks each.
-const OWN_TEST: [&str; 15] = [
+const OWN_TEST: [&str; 16] = [
     // The VGU prints the radius of a turn with the inner side of the whole
     // combination on 10,0 m, which its 33° leave room for: tests/vgu.rs
     // drives that turn.
@@ -2055,6 +2092,10 @@ const OWN_TEST: [&str; 15] = [
     "us-ca-hdm-bus-12",
     "us-ca-hdm-bus-14",
     "us-ca-hdm-bus-articulado",
+    // Ontario's WB-20.5: the guide on long combination vehicles prints the angle
+    // of its wheels, which governs, and the radius of the centre of its front
+    // axle at that angle, rounded: tests/mto.rs.
+    "ca-on-mto-semirremolque-wb205",
 ];
 
 /// Every bus whose own sheet names the ZF RL 82 EC front axle (vehicle id,
@@ -2305,7 +2346,7 @@ const AT_TYRE_CENTRE: [&str; 71] = [
 /// hypot(sqrt(R² − L²) + (t + w) / 2, L), with t the front track and w the
 /// tyre width. Its own test puts the centre of the steering axle on R
 /// (`the_centre_of_the_steering_axle_turns_on_the_published_radius`).
-const AT_STEER_AXLE_CENTRE: [&str; 48] = [
+const AT_STEER_AXLE_CENTRE: [&str; 49] = [
     // Spain's design vehicles: Table 2.3-D of the Guía de nudos viarios gives
     // the minimum radius of the path «referida al centro del eje director».
     "es31ic-turismo",
@@ -2374,6 +2415,9 @@ const AT_STEER_AXLE_CENTRE: [&str; 48] = [
     "ua-hbn-bus-3-ejes",
     "ua-hbn-camion-remolque-22",
     "ua-hbn-camion-remolque-25",
+    // Ontario's long combination: its guide calls the 9,65 m «centreline
+    // turning radius», and its template draws them to the centre of the axle.
+    "ca-on-mto-doble-lcv",
 ];
 
 /// A figure traced by the body alone, or checked in a test of its own, is

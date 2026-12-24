@@ -306,6 +306,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .ca-on-mto = Canadá (Ontario) — MTO
     .ca-ab-hgdg = Canadá (Alberta) — HGDG
     .us-ca-hdm = EE. UU. (California) — HDM
     .ua-hbn = Ucrania — HBN V.2.3-555

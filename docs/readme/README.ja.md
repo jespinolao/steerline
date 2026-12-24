@@ -49,6 +49,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | 米国 (カリフォルニア州) | HDM | 5 | HDM 2023 |
 | カナダ (ブリティッシュコロンビア州) | BC MoTI | 7 | BC MoTI 2019 |
 | カナダ (アルバータ州) | HGDG | 15 | BC MoTI 2019 |
+| カナダ (オンタリオ州) | MTO | 5 | — |
 | メキシコ | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | ホンジュラス | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | チリ | REDEVU | 8 | MOP |

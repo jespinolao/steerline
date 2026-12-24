@@ -49,6 +49,7 @@ Steerline to natywna wtyczka programu [Open CAD Studio](https://www.opencadstudi
 | USA (Kalifornia) | HDM | 5 | HDM 2023 |
 | Kanada (Kolumbia Brytyjska) | BC MoTI | 7 | BC MoTI 2019 |
 | Kanada (Alberta) | HGDG | 15 | BC MoTI 2019 |
+| Kanada (Ontario) | MTO | 5 | — |
 | Meksyk | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |

@@ -1,0 +1,88 @@
+# Tracto con semirremolque WB-20,5 22,30 m (MTO): el «WB-20.5
+# Tractor-Semitrailer», tracto de tres ejes y semirremolque de 53 pies,
+# también de tres, el más común en las carreteras de la provincia según su
+# ministerio, vehículo de diseño de las carreteras de Ontario (Canadá), MTO
+# Design Supplement (noviembre de 2026), Exhibit 2C. Su giro es el de la guía
+# de las combinaciones largas (septiembre de 2021), en vigor, y su ancho, el
+# del manual de 1994, retirado.
+id = "ca-on-mto-semirremolque-wb205"
+name = "Tracto con semirremolque WB-20,5 22,30 m (MTO)"
+class = "WB-20.5 Tractor-Semitrailer"
+# 29.2° = 0.509636141582 rad
+max_steer = 0.509636141582
+silueta = "semirremolque"
+
+[[units]]
+length = 8.730
+width = 2.600
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "Ni el suplemento en vigor, cuya lámina avisa que no está a escala, ni el manual de 1994, que solo dibuja la planta, dan alturas. Se toma el alto del VNL 860, un tracto de cabina alta que se vende en Canadá, el mayor de este manual: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 1.000
+rear_overhang = 1.530
+corner_chamfer = 0.0
+hitch_from_rear_axle = 0.000
+
+[units.steer_axle]
+position = 1.000
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.200
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.200
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "Ni el suplemento en vigor, cuya lámina avisa que no está a escala, ni el manual de 1994, que solo dibuja la planta, dan alturas. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 1.100
+rear_overhang = 2.600
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 13.600
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · MTO Design Supplement for TAC Geometric Design Guide (noviembre de 2026)"
+locator = "Exhibit 2C, medidas del «WB-20.5 Tractor-Semitrailer», p. 2-9: 1,0, 6,2, 12,5 y 2,6 m, con el pivote sobre el centro de los ejes motrices («0.0»), y 22,3 m de largo; apartado 2.4.2 «Vehicle Classifications», p. 2-7: «axle spacing of 20.5 m»; Appendix A «Glossary», pp. A-10, A-11 y A-17: las batallas y los voladizos se miden hasta el centro de cada grupo de ejes («centroid»)"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Sus cotas cierran el largo total: 1,00 + 6,20 + 12,50 + 2,60 = 22,30 m. Cada batalla llega al centro de un grupo de ejes, que se trata con uno equivalente en él. El semirremolque lleva tres ejes, y la lámina acota hasta el del centro: el último va 1,00 + 20,50 = 21,50 m detrás del frente, 1,80 m detrás de él, y el primero, a la misma distancia delante, como los dibuja la lámina. Los del tracto, a 1,20 m, como en los otros dos"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Table E5-1 «Design Vehicle Dimensions», p. E5-4, símbolo «WB-20.5», columna «Over all width»: 2,6 m; Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-20.5 DESIGN VEHICLE», con las mismas cotas de largo que el suplemento"
+variant = "Standard"
+fields = ["width"]
+derived = "El suplemento en vigor no da el ancho. Se toma el del manual que reemplazó, que da a este vehículo las mismas cotas de largo"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-20.5 DESIGN VEHICLE»: planta con el frente del semirremolque y la cola del tracto dibujados, sin acotar; apartado E.5.2, p. E5-1: «trailer length of 16.15 m»"
+variant = "Standard"
+fields = ["length", "rear_overhang", "unit2.front_overhang"]
+derived = "Con su largo como escala, el manual dibuja el frente del semirremolque de 1,08 a 1,11 m delante del pivote en sus tres tractos con semirremolque, y la cola del bastidor del tracto, 1,52 m detrás. Los semirremolques de 53 pies miden 16,20 m en la guía de las combinaciones largas (p. 8) y 16,15 m en el manual: con el mayor, el frente va 16,20 − 12,50 − 2,60 = 1,10 m delante del pivote. Tracto: 1,53 m de cola, redondeados hacia arriba, y 1,00 + 6,20 + 1,53 = 8,73 m. El suplemento avisa que sus láminas no están a escala"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-20.5 DESIGN VEHICLE»: planta con las ruedas en el costado, sin vías ni neumáticos acotados"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no acota vías ni neumáticos, pero dibuja la cara exterior de las ruedas en el costado de la carrocería: vía + ancho de neumático = ancho. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "apartado 3.2.5 «Truck Turning Characteristics», p. 10, el WB-20.5: «12.7 m centreline radius» y «steering lock angle of 29.2 degrees»; el radio mínimo es función de ese ángulo y de la batalla del tracto"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "La guía en vigor da dos veces el mismo giro: el ángulo de tope de las ruedas, 29,2°, y el radio del centro del eje delantero, 12,70 m, que pide asen(6,20 / 12,70) = 29,222°. Se toma el menor, 29,2°, redondeado hacia abajo (lado seguro): ese centro gira a 6,20 / sen 29,2° = 12,709 m, 9 mm por fuera del radio impreso, la cara exterior de su rueda, a 13,86 m, y la esquina delantera exterior, a 14,33 m (prueba crates/steerline_engine/tests/mto.rs). Los 12,70 m equivalen a los 14 m que el manual de 1994, retirado, da a la rueda delantera exterior, menos la mitad de los 2,60 m de ancho; con esa rueda sobre los 14 m, el ángulo sería de 28,85°. Rige la guía. En la plantilla del manual (Figure E5-6, p. E5-10), leída a escala (±0,1 m), el borde interior pasa a 5,3, 3,6 y 2,2 m del centro de giro en los giros de 90°, 135° y 180°, y el del modelo, a 5,66, 3,88 y 2,46 m: barre por dentro de 0,26 a 0,36 m menos (prueba crates/steerline_engine/tests/mto.rs). La plantilla lleva la rueda exterior por los 14 m, más abierta que la del modelo: por esa línea, él barrería por dentro de 0,39 a 0,42 m menos. La diferencia no se explica: el manual dice que sus plantillas nacieron de pruebas de campo (p. E5-5). Ningún documento da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «WB-20.5 DESIGN VEHICLE»: dibuja cada unidad en planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

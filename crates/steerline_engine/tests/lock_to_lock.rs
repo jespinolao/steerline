@@ -3,6 +3,7 @@
 //! diseño de las normas, la norma (Austroads AP-G34-23, §3.5), salvo los
 //! camiones y buses de la VGU sueca y los vehículos tipo daneses, cuyas
 //! normas dan el suyo. Los demás no tienen un tiempo publicado.
+//! También lo da la guía del doble de Ontario.
 //! También lo da la guía de los de Islandia.
 //! También dan el de cada uno las láminas de la norma irlandesa.
 //! Las del HDM de California dan 6 s a los cinco suyos.
@@ -58,6 +59,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(HBN V.2.3-555)",
         "(HDM)",
         "(HGDG)",
+        "(MTO)",
         "(CROW)",
     ]
     .iter()
@@ -178,6 +180,7 @@ fn every_library_time_has_a_source_and_only_unpublished_vehicles_have_none() {
 /// para los suyos, toman la norma: los 6 s de la AP-G34-23, §3.5. De la VGU, solo los
 /// autos y el tractor agrícola: sus camiones y buses, el de ella, y los vehículos tipo
 /// daneses, el de la guía de los suyos.
+/// El doble de Ontario, el de la suya.
 /// Los de Islandia, el de la suya.
 /// Los de Irlanda, el de su lámina.
 /// Los de California, también.
@@ -189,6 +192,7 @@ fn design_vehicles_take_the_standard() {
         .filter(|v| {
             VGU.iter().all(|&(id, _)| id != v.id)
                 && !v.id.starts_with("dk-vr-")
+                && v.id != "ca-on-mto-doble-lcv"
                 && !v.id.starts_with("us-ca-hdm-")
                 && !v.id.starts_with("is-vhr-")
                 && !v.id.starts_with("ie-dngeo-")
@@ -296,6 +300,31 @@ fn the_californian_vehicles_take_the_time_of_their_sheets() {
         if let Some(alone) = v.without_trailers() {
             assert_eq!(for_vehicle(&alone), Some(t), "{}", alone.id);
         }
+    }
+}
+
+/// La guía de las combinaciones largas de Ontario (MTO, septiembre de 2021, Figure
+/// A-1, p. A-1) da 6 s de tope a tope a su doble: los toma, también sin sus
+/// remolques. Los demás vehículos de Ontario toman la norma.
+#[test]
+fn the_ontario_double_takes_the_time_of_its_guide() {
+    let v = vehicle("ca-on-mto-doble-lcv");
+    let t = for_vehicle(&v).expect("el tiempo de su guía");
+    assert_eq!((t.seconds, t.basis), (6.0, Basis::Class));
+    assert!(
+        t.document.contains("Long Combination Vehicles"),
+        "{}",
+        t.document
+    );
+    assert!(t.locator.contains("«6.00 sec.»"), "{}", t.locator);
+    assert_eq!(for_vehicle(&v.without_trailers().unwrap()), Some(t));
+    let others: Vec<Vehicle> = builtin()
+        .into_iter()
+        .filter(|o| o.id.starts_with("ca-on-mto-") && o.id != v.id)
+        .collect();
+    assert_eq!(others.len(), 4);
+    for o in others {
+        assert_eq!(for_vehicle(&o), Some(STANDARD), "{}", o.id);
     }
 }
 

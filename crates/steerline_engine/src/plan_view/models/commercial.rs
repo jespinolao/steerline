@@ -1701,6 +1701,7 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
             | "us-ca-hdm-bus-12"
             | "us-ca-hdm-bus-14"
             | "ca-ab-hgdg-bus-interurbano"
+            | "ca-on-mto-bus"
             | "ke-rdm-bus"
     );
     let nose = if is_rosa {
@@ -1781,6 +1782,8 @@ pub(super) fn bus(sketch: &mut Sketch<'_>, id: &str, front: bool, tail: bool) {
         _ if id.starts_with("ficha-bus-alexander-dennis-") => None,
         // El de Irlanda, con la forma del Enviro200EV, de techo corrido.
         "ie-dngeo-bus" => None,
+        // El de Ontario, un autocar norteamericano: el climatizador va abajo.
+        "ca-on-mto-bus" => None,
         // Los de dos pisos de Hong Kong, con la forma del Enviro400.
         "hk-tpdm-bus-fleetline" | "hk-tpdm-bus-metro" | "hk-tpdm-bus-12" => None,
         // Los de Israel, con la forma de los de línea de los Países Bajos.
@@ -1905,7 +1908,8 @@ pub(super) fn sleeper_tractor(sketch: &mut Sketch<'_>, back: f64) {
     tractor_with_cab(sketch, back / sketch.unit.length, true);
 }
 
-/// Tracto de capó con litera larga, como los del WB-21 y del WB-33 de Alberta:
+/// Tracto de capó con litera, como los de Ontario y los del WB-21 y del WB-33 de
+/// Alberta:
 /// la cabina llega hasta `back` metros del frente, donde termina la litera de
 /// su modelo 3D, con la línea que la separa. Los estanques van bajo ella y no
 /// se ven desde arriba.

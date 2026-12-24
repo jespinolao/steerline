@@ -49,6 +49,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | USA (Kalifornia) | HDM | 5 | HDM 2023 |
 | Kanada (Brittiläinen Kolumbia) | BC MoTI | 7 | BC MoTI 2019 |
 | Kanada (Alberta) | HGDG | 15 | BC MoTI 2019 |
+| Kanada (Ontario) | MTO | 5 | — |
 | Meksiko | SCT | 5 | NOM-004-SEDATU-2023, SCT 2018 |
 | Honduras | SOPTRAVI | 4 | SOPTRAVI 1996 |
 | Chile | REDEVU | 8 | MOP |

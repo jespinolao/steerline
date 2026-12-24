@@ -1,0 +1,125 @@
+# Doble Turnpike LCV 40,00 m (MTO): el «LCV A-TRAIN», tracto de tres ejes con
+# dos semirremolques de 53 pies y un antetren de dos ejes entre ellos,
+# vehículo de diseño de la red de combinaciones largas de Ontario (Canadá),
+# Long Combination Vehicles, Best Practices for Design (septiembre de 2021),
+# Appendix A.
+id = "ca-on-mto-doble-lcv"
+name = "Doble Turnpike LCV 40,00 m (MTO)"
+class = "LCV A-TRAIN"
+# asin(6.20 / 9.65) = 39.977°
+max_steer = 0.697739
+# 70°, redondeado hacia abajo.
+max_articulation = 1.221730
+silueta = "semirremolque"
+
+[[units]]
+length = 8.500
+width = 2.600
+height = { metres = 4.1, basis = "reference", document = "Volvo Trucks North America · Body Builder Instructions, Volvo VN (4), sección 0, General Guidelines and Certification (USA190005819, septiembre de 2025)", locator = "p. 62, VNL 860: «Overall height OVH» 4098 mm", derived = "La guía no da alturas. El perfil de su Appendix E, a escala, dibuja la primera caja a unos 3,7 m de alto y la segunda, a unos 3,2. El de la Figure A-2 las dibuja más altas que el máximo legal, pero no está a escala: sus cotas cortas salen más largas de lo que dicen, como los 0,91 m, de cerca de 1,4. Se toma el alto del VNL 860, un tracto de cabina alta que se vende en Canadá, el mayor de este manual: 4,098 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 0.910
+rear_overhang = 1.390
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.200
+
+[units.steer_axle]
+position = 0.910
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 7.110
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.210
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "La guía no da alturas. El perfil de su Appendix E, a escala, dibuja la primera caja a unos 3,7 m de alto y la segunda, a unos 3,2. El de la Figure A-2 las dibuja más altas que el máximo legal, pero no está a escala: sus cotas cortas salen más largas de lo que dicen, como los 0,91 m, de cerca de 1,4. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 0.910
+rear_overhang = 2.800
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+hitch_from_rear_axle = 2.800
+
+[units.rear_axle]
+position = 13.410
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 3.690
+width = 2.600
+height = { metres = 1.25, basis = "reference", document = "Wabash, Converter Dolly, hoja de especificaciones VT-04-1.22 (2022)", locator = "General: «Fifth wheel height: 47″»", derived = "Supuesto del complemento: la guía no da el alto de esta unidad, el antetren. Se toma el del antetren convertidor del WB-20D de AASHTO en la biblioteca: 1,25 m hasta la cara de su quinta rueda, su punto más alto, algo más que las 47 pulgadas (1,194 m) de esta hoja, para no quedar bajo la altura real; la caja se apoya sobre ella" }
+front_overhang = 0.000
+rear_overhang = 1.190
+corner_chamfer = 0.0
+towed_from_hitch = 2.500
+hitch_from_rear_axle = 0.000
+
+[units.rear_axle]
+position = 2.500
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 16.200
+width = 2.600
+height = { metres = 4.12, basis = "reference", document = "Wabash · Dry Vans with DuraPlate HD Technology, hoja VT-02-5.25 (2025)", locator = "p. 2, General: «Dimensions: 53′ x 102-3/8″ x 13′6″»", derived = "La guía no da alturas. El perfil de su Appendix E, a escala, dibuja la primera caja a unos 3,7 m de alto y la segunda, a unos 3,2. El de la Figure A-2 las dibuja más altas que el máximo legal, pero no está a escala: sus cotas cortas salen más largas de lo que dicen, como los 0,91 m, de cerca de 1,4. Se toma el alto de los furgones corrientes de Norteamérica, 13 pies y 6 pulgadas, 4,115 m, redondeado hacia arriba al centímetro. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 0.910
+rear_overhang = 2.790
+corner_chamfer = 0.0
+towed_from_hitch = 12.500
+
+[units.rear_axle]
+position = 13.410
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "Figure A-1 «LCV Design Vehicle Input Parameters», p. A-1, el «LCV A-TRAIN», y Figure A-2 «LCV Profile and Template», p. A-1: tracto, 0,91 y 6,20 m, con el pivote 0,20 m delante del centro de sus ejes; dos semirremolques de 16,20 m, con 0,91 m delante del pivote y 12,50 m de este al centro de sus ejes; 2,80 m detrás en el primero; 2,50 m de su cola al centro del antetren; «Length: 40.00»"
+variant = "Standard"
+fields = ["length", "wheelbase", "front_overhang", "rear_overhang", "hitch_from_rear_axle", "towed_from_hitch"]
+derived = "Largo total: 0,91 + 6,20 − 0,20 + 12,50 + 2,80 + 2,50 + 12,50 + 2,79 = 40,00 m. Primer semirremolque: 0,91 + 12,50 + 2,80 = 16,21 m, los 16,20 impresos más el redondeo de sus cotas. Segundo: 16,20 − 0,91 − 12,50 = 2,79 m detrás. Cada grupo de ejes se trata con uno equivalente en su centro, donde lo acota la lámina; el enganche del antetren va en la cola del primer semirremolque, y el pivote del segundo, sobre el centro del antetren"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "Appendix E, «Long Combination Vehicles Manoeuvrability at Roundabouts», Figure 1, p. 2: tracto de 8,5 m; antetren, 1,817, 1,365 y 0,455 m; ejes a 1,313 m en el tracto y a 1,365 m en los demás grupos"
+variant = "Standard"
+fields = ["length", "rear_overhang"]
+derived = "Tracto: 8,50 − 0,91 − 6,20 = 1,39 m detrás del centro de sus ejes. Antetren: 1,817 + 1,365 / 2 = 2,50 m del enganche al centro de sus ejes. Detrás de ese centro, la lámina da 1,365 / 2 + 0,455 = 1,138 m, hasta el borde de sus últimas ruedas, que dibuja más chicas que las de la biblioteca: con estas, de 0,50 m de radio, se toman 1,19 m (lado seguro), y 2,50 + 1,19 = 3,69 m"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "Figure A-2 «LCV Profile and Template», p. A-1: «Tractor Width» y «Trailer Width», 2,60 m; Figure A-1 «LCV Design Vehicle Input Parameters», p. A-1, y Appendix E, «Long Combination Vehicles Manoeuvrability at Roundabouts», Figure 1, p. 2: 2,50 m el tracto y 2,60 los semirremolques"
+variant = "Standard"
+fields = ["width"]
+derived = "El tracto mide 2,60 m en la lámina de la plantilla y 2,50 en las otras dos: se toma el mayor (lado seguro), con el que salen los radios de esa plantilla. El antetren lleva el ancho de los semirremolques"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "Figure A-2 «LCV Profile and Template», p. A-1: «Tractor Track» y «Trailer Track», 2,60 m, el ancho de cada unidad; la planta dibuja las ruedas en el costado, sin dar neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "La vía impresa es igual al ancho: se lee entre las caras exteriores de los neumáticos, que la planta dibuja en el costado, porque entre centros asomarían de la carrocería. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "apartado 3.2.5 «Truck Turning Characteristics», p. 10, y Figure A-1 «LCV Design Vehicle Input Parameters», p. A-1: «Turning Radius: 9.65m» y «Steering lock angle: 40.0 deg.»; Figure A-2 «LCV Profile and Template», p. A-1: 9,65 m al centro del eje delantero, 10,68 a su rueda exterior, 11,23 a la esquina y 1,51 al borde interior del giro de 90°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio es el del centro del eje delantero, como lo dibuja la plantilla: δ = asen(L / R), con L = 6,20 m y R = 9,65 m: asen(6,20 / 9,65) = 39,977°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs), algo menos que los 40,0° de tope de la guía, que no rigen. Con él, la rueda delantera exterior gira a 10,68 m y la esquina, a 11,23 m, los de la plantilla, y en su giro de 90° el borde interior del último semirremolque llega a 1,50 m al otro lado del centro de giro, donde ella imprime 1,51 (prueba crates/steerline_engine/tests/mto.rs)"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "Figure A-2 «LCV Profile and Template», p. A-1: «Articulating Angle» 70.0; Figure A-1 «LCV Design Vehicle Input Parameters», p. A-1, y Appendix E, «Long Combination Vehicles Manoeuvrability at Roundabouts», Figure 1, p. 2: 90 grados"
+variant = "Standard"
+fields = ["max_articulation"]
+derived = "La guía imprime dos topes de articulación, 70° en la lámina de su plantilla y 90° en las otras dos. Se toma el menor (lado seguro), 1,221730 rad, redondeado hacia abajo, en las tres articulaciones. En el giro de 90° de la plantilla, el modelo llega a 43°; a giro máximo, pasa los 70° en un giro de unos 155°"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)"
+locator = "Figure A-2 «LCV Profile and Template», p. A-1: la planta dibuja los semirremolques como rectángulos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

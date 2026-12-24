@@ -2551,6 +2551,70 @@ Las otras cuatro plantillas quedan a la vista en la prueba, valor por valor (`IN
 - **El automóvil con remolque de bote (Pb) y el doble recreativo (Rd).** La Table D.5 solo da su radio, 7,3 m. Ninguna figura trae su planta, aunque el texto anuncia la plantilla del primero (p. D-39).
 - **Una tabla de fricción lateral.** La del capítulo B trae los mismos valores que la BC MoTI 2019, que ya está (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
 
+## Vehículos de diseño de Ontario, Canadá (MTO)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Transportation de Ontario (MTO). Son dos documentos en vigor y uno retirado, que completa lo que ellos no dan:
+- *MTO Design Supplement for TAC Geometric Design Guide (GDG) for Canadian Roads - 2017*, noviembre de 2026, el suplemento de la provincia a la guía nacional: Exhibits 2A a 2C, pp. 2-8 y 2-9, las cotas de largo de tres tractos con semirremolque; apartado 12.11.3.4.3, p. 12-170, que pide el bus B-12; Appendix A «Glossary», pp. A-10 a A-17, desde dónde se mide cada cota; Exhibit 9O, p. 9-26, el ancho de los ramales de giro, y Appendix B, pp. B-4 y B-5, los radios mínimos de las carreteras;
+- *Long Combination Vehicles, Best Practices for Design*, septiembre de 2021, la guía de las combinaciones largas, a la que remite el suplemento: Figures A-1 y A-2, p. A-1, y Appendix E, p. 2, las medidas y la plantilla de giro del doble, y apartados 3.2.5, p. 10, el giro del WB-20.5, y 3.3.1, p. 12, el radio con que el doble cabe en un carril;
+- *Geometric Design Standards for Ontario Highways*, revisión 94-06, de 1994, el manual que el suplemento reemplazó: Tables E5-1 y E5-2, p. E5-4, Figure E5-1, p. E5-3, y Figures E5-4 a E5-6, pp. E5-8 a E5-10, las plantillas de giro.
+
+Se agregan cinco vehículos, con «(MTO)» en su nombre, la sigla del ministerio:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ca-on-mto-bus` | Single Unit Inter-City Bus | 2,60 | 12,20 | 3,72 | 1,80 | 7,30 | — | 3,10 | 15,0 | 31,734° |
+| `ca-on-mto-semirremolque-wb15` | WB-15 Tractor-Semitrailer | 2,60 | 16,80 | 4,10 / 4,12 | 1,00 | 5,50 + 9,10 | 0 | 1,20 | 14,0 | 25,416° |
+| `ca-on-mto-semirremolque-wb175` | WB-17.5 Tractor-Semitrailer | 2,60 | 19,50 | 4,10 / 4,12 | 1,00 | 5,50 + 11,50 | 0 | 1,50 | 14,0 | 25,416° |
+| `ca-on-mto-semirremolque-wb205` | WB-20.5 Tractor-Semitrailer | 2,60 | 22,30 | 4,10 / 4,12 | 1,00 | 6,20 + 12,50 | 0 | 2,60 | 12,7 | 29,200° |
+| `ca-on-mto-doble-lcv` | LCV A-TRAIN | 2,60 | 40,00 | 4,10 / 4,12 / 1,25 | 0,91 | 6,20 + 12,50 + 2,50 + 12,50 | −0,20, +2,80 y 0 | 2,79 | 9,65 | 39,977° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al centro de su grupo, y, en cada unidad arrastrada, de su pivote o su enganche a su eje equivalente. «Enganches» da dónde va cada uno, desde el eje equivalente de la unidad que tira: por delante (−) o por detrás (+). El voladizo trasero es el de la última unidad. El radio es el de la rueda delantera exterior en el bus, el WB-15 y el WB-17.5, y el del centro del eje delantero en los otros dos.
+
+### Lo que la biblioteca deriva o supone
+
+- **De dónde sale cada medida.** De los tres tractos con semirremolque, el suplemento da los largos, y el manual retirado, el ancho, 2,6 m. Del bus, el suplemento dice que es el vehículo de diseño de los paraderos de transbordo de los enlaces («bus interfaces») y que gira con 15 m de radio al partir detenido, y sus medidas solo están en el manual. Del doble, todo es de su guía.
+- **El radio, en la cara exterior de la rueda delantera exterior,** donde lo definen el glosario del suplemento (p. A-15) y el manual (E.5.4, p. E5-5). El WB-15 y el WB-17.5 toman los 14 m del manual. El suplemento da ese radio solo como ejemplo (9.13.2, p. 9-10), y para el de cada vehículo remite a la guía nacional de la TAC (2.4.3.1, p. 2-7), que es de pago y no se leyó.
+- **El WB-20.5 gira con el ángulo que da la guía de 2021, 29,2°.** Ella da el mismo giro dos veces, con ese ángulo y con 12,7 m en el centro del eje delantero, que piden 29,222°. Rige el menor, y ese centro pasa a 12,709 m, 9 mm por fuera. El manual retirado da a este vehículo 14 m en la rueda delantera exterior, que pedirían un ángulo menor, 28,85°: rige la guía, que está en vigor.
+- **El doble** pone el centro de su eje delantero en los 9,65 m de su guía («centreline turning radius»). Así gira 39,977°, algo menos que los 40,0° de tope que ella imprime.
+- **La articulación del doble, 70°.** La guía imprime 70° en la lámina de su plantilla y 90° en otras dos: se toma el menor. A giro máximo, el modelo los pasa en un giro de unos 155°.
+- **El WB-20.5 y el doble no sostienen el círculo de su radio.** Es el de un giro corto, como el de una intersección: en uno más largo, el último semirremolque se cerraría hacia el centro. Los otros tres sí sostienen el suyo.
+- **El ancho del tracto del doble, 2,60 m,** y no 2,50: la guía da los dos, y con el mayor salen los radios de su plantilla.
+- **El frente del semirremolque y la cola del tracto,** que ningún documento acota en los tres tractos con semirremolque, se leen en la planta del manual, a la escala de su largo: 1,11 m delante del pivote y 1,53 m detrás del centro de los ejes motrices. En el WB-20.5, el frente va a 1,10 m, lo que falta para los 16,20 m de un semirremolque de 53 pies.
+- **El antetren del doble** mide 1,19 m detrás del centro de sus ejes, y no los 1,138 de la guía, que llegan al borde de unas ruedas más chicas que las de la biblioteca. Va bajo el segundo semirremolque.
+- **Ejes:** un eje equivalente en el centro de cada grupo, desde donde mide el glosario del suplemento. Se dibujan a 1,20 m los pares de los tractos con semirremolque, como los acota la plantilla del WB-15 en el manual (Figure E5-4), a 1,80 m los tres del semirremolque del WB-20.5, a 1,60 m los del bus, leídos en la planta del manual, y los del doble, a las cotas de su guía. En el WB-17.5, el último queda 0,10 m detrás de los 17,5 m que imprime el suplemento: con ellos, las ruedas del par se tocarían.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, como lo dibujan las plantas, con un neumático de 0,30 m.
+- **Alturas:** ningún documento las da. Los furgones miden 4,12 m, los tractos, 4,10, y el antetren, 1,25, como en Columbia Británica. El bus, 3,72 m, los del Prevost H3-45, un autocar de un piso; los de dos pisos de GO Transit, la red regional, llegan a 3,910 m y son otra clase (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Tiempo de tope a tope:** la guía del doble da 6 s (ver [fuentes-tope-a-tope.md](fuentes-tope-a-tope.md)). Los otros dos documentos no lo dan, y los demás vehículos toman los 6 s de Austroads.
+- **Esquinas:** vivas (chaflán 0), como las dibujan las plantas.
+- **Dibujos:** los tractos son de capó, con litera, como los que corren allá, y todos los semirremolques, furgones. El bus es un autocar de piso alto con los colores de GO Transit, blanco y verde, y la puerta a la derecha.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, la cara exterior de la rueda delantera exterior del bus, del WB-15 y del WB-17.5 en su radio, y el centro del eje delantero del doble en el suyo, con hasta 1 mm por fuera, y comprueba el ángulo del WB-20.5.
+- `crates/steerline_engine/tests/lock_to_lock.rs` comprueba el tiempo de tope a tope del doble.
+- `crates/steerline_engine/tests/mto.rs` comprueba el nombre, la clase, el largo total y el de cada unidad, los anchos, las alturas, los ejes de la vista lateral, los enganches y las ruedas; que solo el WB-20.5 y el doble no sostienen su círculo, y que los radios mínimos del suplemento salen de la tabla de fricción BC MoTI 2019, a 7 m o menos. Y compara los giros con lo que imprimen o dibujan los documentos:
+  - **La plantilla del doble** (guía de 2021, Figure A-2). La rueda delantera exterior gira a 10,68 m y la esquina, a 11,23, los dos radios impresos, a 5 mm o menos. En el giro de 90°, el borde interior del último semirremolque pasa 1,50 m más allá del centro de giro, donde ella imprime 1,51.
+  - **El carril de un enlace en lazo** (guía de 2021, 3.3.1, p. 12). Ella dice que el doble se mantiene en un carril de 4,75 m con más de 80 m de radio. Con las ruedas interiores sobre el borde, a 80 m, las del modelo toman 4,72 m; a 78, ya no caben.
+  - **Los ramales de giro** (suplemento, Exhibit 9O, un carril, «Condition C», la del WB-15 y el WB-17.5). Da el ancho de pavimento que piden las ruedas (p. 9-25). Con las interiores sobre el borde de la calzada, las de los dos caben en los doce anchos, de 15 a 150 m de radio, aun en un círculo completo. El más justo es el del WB-17.5 con 15 m: toman 6,95 de los 7,00 m. La esquina delantera, que ese ancho no cuenta, pasa 0,27 m más afuera.
+  - **Las tres plantillas del manual retirado,** en sus giros de 90°, 135° y 180°. El manual no imprime su borde interior: se leyó a escala, a ±0,1 m.
+
+| Vehículo | 90°, plantilla | 90°, modelo | 135°, plantilla | 135°, modelo | 180°, plantilla | 180°, modelo |
+|---|---|---|---|---|---|---|
+| WB-15 | 7,3 | 7,73 | 6,5 | 6,92 | 6,1 | 6,46 |
+| WB-17.5 | 6,2 | 6,53 | 4,7 | 5,15 | 3,6 | 4,16 |
+| WB-20.5 | 5,3 | 5,66 | 3,6 | 3,88 | 2,2 | 2,46 |
+
+En metros: lo más cerca del centro de giro que pasa el borde interior.
+
+**Los tres barren por dentro de 0,26 a 0,56 m menos que esas plantillas.** Poco de eso viene de la manera de conducir. Las plantillas llevan la rueda exterior por los 14 m desde la entrada, y el modelo, el centro del eje por su círculo: con la rueda sobre los 14 m, el WB-15 y el WB-17.5 pasarían de 0,03 a 0,08 m más adentro, y el WB-20.5, que a giro máximo gira más cerrado que su plantilla, de 0,06 a 0,17 m más afuera. El resto no se explica: el manual dice que sus plantillas se hicieron primero a mano, con pruebas de campo (p. E5-5). Rigen las cotas, los radios y el ángulo impresos, y la prueba deja a la vista cada diferencia (`OUTSIDE_THE_TEMPLATES`) y lo que viene de la manera de conducir (`NEARER_BY_THE_WHEEL`). El manual no trae la plantilla del bus.
+
+### Lo que no se agregó
+
+- **Los demás vehículos que nombra el suplemento,** como el MSU, el HSU y el I-BUS: no da sus medidas, y remite a la guía de la TAC.
+- **Los otros cinco del manual de 1994,** el P, el PT, el SU, el B-18 y el WB-21, retirados. El mismo manual dice (p. E5-1) que sus clases y tipos se basan en los de AASHTO, salvo el WB-17.5, que es del ministerio.
+- **La combinación larga en tren B** (B-Train): la guía no da sus ejes, y dice que al girar rinde más o menos lo mismo que la que se agregó (p. 9).
+- **Una tabla de fricción lateral.** El suplemento no la imprime. La que da sus radios mínimos, a 7 m o menos, es **BC MoTI 2019**, que ya está en la biblioteca (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md)).
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -2568,7 +2632,7 @@ Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuent
 - **El A-triple de Austroads** (AP-G34-23, Figure 2.13): sus seis unidades, en una rama propia (ver arriba).
 - **La cosechadora con remolque de la VGU** (S): su dirección trasera, con un remolque (ver arriba).
 - **La norma taiwanesa de vías urbanas** («市區道路及附屬工程設計規範», del Ministerio del Interior), a la que remite la de carreteras: no se leyó.
-- **La guía canadiense de la TAC,** de pago: traería las medidas del I-BUS y del WB-20, a las que remite el suplemento de Columbia Británica.
+- **La guía canadiense de la TAC,** de pago: traería las medidas del I-BUS y del WB-20, a las que remite el suplemento de Columbia Británica, y las de los vehículos que el de Ontario nombra sin acotarlos (el MSU, el HSU y el I-BUS, entre otros).
 - **El TP 171,** las condiciones técnicas checas de las curvas de giro, de donde la Metodika de 2015 toma sus vehículos: no se leyó, y su revisión está anunciada (ver arriba).
 - **Las normas eslovacas STN 73 6101 y STN 73 6102,** de pago, que los TP complementan: no se leyeron.
 - **La norma croata HRN U.C4.050,** de las intersecciones a nivel, de pago: no se leyó.

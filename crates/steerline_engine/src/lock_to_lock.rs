@@ -20,6 +20,8 @@
 //!   configuración;
 //! - en un vehículo de diseño del HDM de California, los 6 s que imprime su
 //!   lámina;
+//! - en el doble de Ontario, los 6 s de la guía de las combinaciones largas de
+//!   su ministerio;
 //! - si no hay ninguno de esos, el de su clase en las láminas de Auckland Transport
 //!   (2024), solo si el vehículo cabe en esa clase como la definen las
 //!   láminas, por su tipo y por su largo: 4 s en autos y furgones y 6 s en
@@ -32,7 +34,8 @@
 //! hereda el valor del fabricante, el de la DN-GEO-03060,
 //! el de la VGU, el de las Vejregler, el de
 //! la guía islandesa, el
-//! del HDM o el de
+//! del HDM, el de
+//! la guía de Ontario o el de
 //! la norma; el de una clase de las láminas se juzga por el tipo y el largo
 //! de la copia. Los valores van en estas tablas, por id y por clase, y no en
 //! los archivos de los vehículos, así que el formato de los vehículos y de las
@@ -222,13 +225,22 @@ const CALTRANS: LockToLock = LockToLock {
     locator: "Figures 404.5A a 404.5G, pp. 400-19 a 400-25: «Lock to Lock Time», 6 seconds, en las siete; Index 404.5(5), p. 400-26",
 };
 
+/// El doble de Ontario.
+const MTO_LCV: LockToLock = LockToLock {
+    seconds: 6.0,
+    basis: Basis::Class,
+    document: "Ministry of Transportation, Ontario (Canadá) · Long Combination Vehicles, Best Practices for Design (septiembre de 2021)",
+    locator: "Figure A-1 «LCV Design Vehicle Input Parameters», p. A-1: «Lock to lock time», «6.00 sec.»; la Figure A-2, en la misma página, y el Appendix E, Figure 1, p. 2, dan lo mismo",
+};
+
 /// Los vehículos de la biblioteca cuyo tiempo no es el de su clase en las
-/// láminas, por id: la Cat 745, con el de su fabricante; los de
+/// láminas, por id: la Cat 745, con el de su fabricante; el doble de
+/// Ontario, los de
 /// California e Irlanda, los camiones y buses
 /// de la VGU y los vehículos tipo de Dinamarca, con el de su norma; y los demás
 /// de diseño, con el de la norma (su clase, como «automóvil» o
 /// «semirremolque», podría darles el de Auckland Transport).
-static BY_ID: [(&str, LockToLock); 304] = [
+static BY_ID: [(&str, LockToLock); 309] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -533,6 +545,11 @@ static BY_ID: [(&str, LockToLock); 304] = [
     ("ca-ab-hgdg-triple-wb33", STANDARD),
     ("ca-ab-hgdg-doble-wb36", STANDARD),
     ("ca-ab-hgdg-tracto-maderero", STANDARD),
+    ("ca-on-mto-bus", STANDARD),
+    ("ca-on-mto-semirremolque-wb15", STANDARD),
+    ("ca-on-mto-semirremolque-wb175", STANDARD),
+    ("ca-on-mto-semirremolque-wb205", STANDARD),
+    ("ca-on-mto-doble-lcv", MTO_LCV),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

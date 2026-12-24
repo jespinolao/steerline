@@ -541,6 +541,21 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
         ("ca-ab-hgdg-bitren-wb23", 1) => &[-1.26, 0.0, 1.5],
         ("ca-ab-hgdg-tracto-maderero", 0) | ("ca-ab-hgdg-tracto-maderero", 1) => &[-0.62, 0.62],
         ("ca-ab-hgdg-tracto-maderero", 3) => &[-0.7, 0.7],
+        // Vehículos de Ontario (MTO, 2026, Exhibits 2A a 2C, y guía de las
+        // combinaciones largas, 2021, Appendix E), con el último eje donde lo pone
+        // la batalla total que da la norma. El par del WB-17,5 va a 1,20 m, como el
+        // del WB-15, 0,10 m más atrás; los del bus, a los 1,60 m que dibuja la planta
+        // del manual de 1994, a la escala de su largo.
+        ("ca-on-mto-bus", 0) => &[-0.8, 0.8],
+        ("ca-on-mto-semirremolque-wb15", 0)
+        | ("ca-on-mto-semirremolque-wb15", 1)
+        | ("ca-on-mto-semirremolque-wb175", 0)
+        | ("ca-on-mto-semirremolque-wb175", 1)
+        | ("ca-on-mto-semirremolque-wb205", 0) => &[-0.6, 0.6],
+        ("ca-on-mto-semirremolque-wb205", 1) => &[-1.8, 0.0, 1.8],
+        ("ca-on-mto-doble-lcv", 0) => &[-0.6565, 0.6565],
+        ("ca-on-mto-doble-lcv", 1) | ("ca-on-mto-doble-lcv", 3) => &[-1.365, 0.0, 1.365],
+        ("ca-on-mto-doble-lcv", 2) => &[-0.6825, 0.6825],
         // Ejes traseros a 1,324 m (ficha HS700SS2848-0526: el largo menos la
         // batalla y la cota ROH desde el último eje).
         ("ficha-tracto-hino-ss-2848", 0) => &[-0.662, 0.662],
@@ -579,7 +594,8 @@ pub(crate) fn rear_group(id: &str, index: usize) -> &'static [f64] {
 /// remolque del camión, de dos ejes; de las reglas islandesas, el eje
 /// delantero, con su lanza, de los remolques de sus dos camiones; del doble
 /// semirremolque WB18 de Taiwán,
-/// el suyo, de uno; los de los dos dobles largos y del triple de Alberta,
+/// el suyo, de uno; el del doble de Ontario, de dos;
+/// los de los dos dobles largos y del triple de Alberta,
 /// también de uno; los de los otros dobles de AASHTO y de los tres de
 /// Columbia Británica, y los ejes delanteros direccionales del remolque del
 /// camión de las Vejregler danesas, del de Kenia, de los de los países
@@ -622,6 +638,7 @@ pub(crate) fn is_converter_dolly(id: &str, index: usize) -> bool {
             | ("ca-ab-hgdg-doble-wb28", 2)
             | ("ca-ab-hgdg-triple-wb33", 2 | 4)
             | ("ca-ab-hgdg-doble-wb36", 2)
+            | ("ca-on-mto-doble-lcv", 2)
             | ("no-n100-camion-remolque", 1)
             | (
                 "dk-vr-camion-remolque" | "ke-rdm-camion-remolque" | "nl-crow-camion-remolque",
@@ -1825,7 +1842,7 @@ mod tests {
     #[test]
     fn every_library_vehicle_has_drawable_geometry_in_metres() {
         let vehicles = builtin();
-        assert_eq!(vehicles.len(), 390);
+        assert_eq!(vehicles.len(), 395);
         for vehicle in vehicles {
             let view = side_view(&vehicle);
             let id = &vehicle.id;

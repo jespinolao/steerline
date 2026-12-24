@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 390);
+    assert_eq!(ids.len(), 395);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 390);
+    assert_eq!(ids.len(), 395);
 }
 
 #[test]
@@ -471,6 +471,7 @@ fn every_builtin_names_its_silhouette() {
             | "us-ca-hdm-bus-14"
             | "ca-ab-hgdg-bus-urbano"
             | "ca-ab-hgdg-bus-interurbano"
+            | "ca-on-mto-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -646,6 +647,10 @@ fn every_builtin_names_its_silhouette() {
             | "ca-ab-hgdg-triple-wb33"
             | "ca-ab-hgdg-doble-wb36"
             | "ca-ab-hgdg-tracto-maderero"
+            | "ca-on-mto-semirremolque-wb15"
+            | "ca-on-mto-semirremolque-wb175"
+            | "ca-on-mto-semirremolque-wb205"
+            | "ca-on-mto-doble-lcv"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

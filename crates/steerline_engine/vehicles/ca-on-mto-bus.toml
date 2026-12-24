@@ -1,0 +1,64 @@
+# Bus interurbano B-12 12,20 m (MTO): el «Single Unit Inter-City Bus», bus de
+# carretera de tres ejes, vehículo de diseño de las carreteras de Ontario
+# (Canadá). El MTO Design Supplement en vigor (noviembre de 2026, p. 12-170)
+# lo pide en los paraderos de transbordo de los enlaces («bus interfaces»), y
+# sus medidas son las del manual de 1994, retirado, Table E5-1.
+id = "ca-on-mto-bus"
+name = "Bus interurbano B-12 12,20 m (MTO)"
+class = "Single Unit Inter-City Bus"
+# atan(7.30 / (sqrt(15.00² - 7.30²) - 1.30)) = 31.734°
+max_steer = 0.553871
+silueta = "bus"
+
+[[units]]
+length = 12.200
+width = 2.600
+height = { metres = 3.72, basis = "reference", document = "Prevost · H3-45, hoja de especificaciones (2023)", locator = "p. 2, «General»: «Height, overall (in./m.)» 146.25/3.72", derived = "Ni el suplemento en vigor ni el manual de 1994 dan el alto de este vehículo, ni dicen cuántos pisos tiene. Se toma el autocar de un piso más alto de las hojas que se leyeron, el Prevost H3-45, que se vende en Canadá: 146,25 pulgadas, 3,715 m, redondeados hacia arriba al centímetro, los 3,72 m que da la hoja. Los de un piso de GO Transit, la red regional de Metrolinx, son MCI D4500 de 3,549 m, y los de dos, Alexander Dennis Enviro500 de 3,910 m (Metrolinx, «What's in the GO bus fleet», 3 de diciembre de 2025). Los de dos pisos son otra clase, y su alto no se toma. El máximo legal de la provincia es de 4,15 m, con la carga (Highway Traffic Act, R.S.O. 1990, c. H.8, s. 109 (14))" }
+front_overhang = 1.800
+rear_overhang = 3.100
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.800
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.100
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Table E5-1 «Design Vehicle Dimensions», p. E5-4, fila «Single Unit Inter-City Bus» (B-12): batalla 7,3, voladizos 1,8 y 3,1, largo 12,2 y ancho 2,6 m; Figure E5-1 «Design Vehicle Types», p. E5-3, con las mismas cotas"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "El suplemento en vigor pide este vehículo y no da sus medidas: son las del manual que reemplazó. Sus cotas cierran el largo total: 1,80 + 7,30 + 3,10 = 12,20 m. La figura acota la batalla hasta el centro de los dos ejes traseros, que se tratan con uno equivalente en él; los dibuja a 1,60 m uno de otro, leídos a la escala de su largo. Dibuja ese centro 0,6 m más adelante de lo que dicen sus cotas, que mandan"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «B-12 DESIGN VEHICLE»: planta con las ruedas en el costado, sin vías ni neumáticos acotados"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "El manual no acota vías ni neumáticos, pero dibuja la cara exterior de las ruedas en el costado de la carrocería: vía + ancho de neumático = ancho. El neumático se supone de 0,30 m, como en los demás vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · MTO Design Supplement for TAC Geometric Design Guide (noviembre de 2026)"
+locator = "apartado 12.11.3.4.3 «Turning Vehicle Paths», p. 12-170: el B-12, «the design vehicle for all bus interface layouts», con la plantilla de «15 m turning radius» al partir detenido y la de 20 m entre 15 y 25 km/h; Appendix A «Glossary», p. A-15, «Minimum Turning Radius (TR)»: el de la cara exterior de la rueda delantera exterior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El suplemento en vigor manda usar la plantilla de 15 m de radio de este vehículo, el radio mínimo que le da el manual de 1994, y mide el radio mínimo donde lo mide él. El giro se calcula en la fuente siguiente"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Table E5-2 «Minimum Turning Radii of Design Vehicles», p. E5-4, columna «B-12»: 15 m; Table E5-3, p. E5-6: «15m - (a)», a menos de 15 km/h; apartado E.5.4, p. E5-5, y Figure E5-2 «Turning Path of Design Vehicle»: el radio de giro es el de la rueda delantera izquierda, la exterior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio lo recorre la rueda delantera exterior. Se pone en la cara exterior de esa rueda, en el costado de la carrocería, donde la dibuja el manual: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,30 m, w = 2,60 m y R = 15,00 m: atan(7,30 / (√(15,00² − 7,30²) − 1,30)) = 31,734°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). El centro del eje delantero gira entonces a 13,88 m, y la esquina delantera exterior, a 15,95 m. El manual no trae la plantilla de este vehículo"
+
+[[sources]]
+document = "Ministry of Transportation, Ontario (Canadá) · Geometric Design Standards for Ontario Highways (revisión 94-06, 1994; retirado)"
+locator = "Figure E5-1 «Design Vehicle Types», p. E5-3, «B-12 DESIGN VEHICLE»: dibuja la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

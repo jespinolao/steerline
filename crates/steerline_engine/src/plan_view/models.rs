@@ -129,6 +129,18 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
         }
         ("ca-ab-hgdg-bitren-wb23", 1) => return commercial::lead_semitrailer(sketch, 9.40),
         ("ca-ab-hgdg-tracto-maderero", 2) => return diseno::log_load(sketch, 1.50, 8),
+        // Los de Ontario, con la cabina hasta donde termina la litera de su
+        // modelo 3D.
+        ("ca-on-mto-semirremolque-wb15", 0) => {
+            return commercial::tractor_with_covered_tanks(sketch, 4.16)
+        }
+        ("ca-on-mto-semirremolque-wb175", 0) => {
+            return commercial::tractor_with_covered_tanks(sketch, 4.61)
+        }
+        ("ca-on-mto-semirremolque-wb205", 0) => {
+            return commercial::tractor_with_covered_tanks(sketch, 4.81)
+        }
+        ("ca-on-mto-doble-lcv", 0) => return commercial::tractor_with_covered_tanks(sketch, 4.52),
         // Los antetrenes de la SCT, de dos ejes, los del DG-2018, de uno
         // (el del T3S2S1S2 y el del remolque del C2R1), el dolly de dos
         // ejes del tren de carretera tipo I de Austroads, cuya cola pasa más
