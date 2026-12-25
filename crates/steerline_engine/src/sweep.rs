@@ -55,6 +55,8 @@
 //! La lanza telescópica de un camión maderero, que puede asomar entre dos
 //! carrocerías, entra solo en el contorno exacto.
 
+use std::sync::Arc;
+
 use i_overlay::core::fill_rule::FillRule;
 use i_overlay::float::simplify::SimplifyShape;
 
@@ -540,111 +542,27 @@ fn kinks_when_stopped(vehicle: &Vehicle) -> bool {
         && (vehicle.wheelbase() - vehicle.steering_wheelbase()).abs() > 1e-12
 }
 
-/// Contorno exacto de la huella: unión de la envolvente convexa de las dos
-/// posturas de cada pieza convexa de cada unidad (`parts_local`) en cada par
-/// de `Frame` seguidos (con un solo `Frame`, sus piezas) y, en cada
-/// articulación, de las esquinas traseras de una unidad con las delanteras de
-/// la que arrastra en esos dos `Frame`.
-/// Esto último cubre el espacio entre dos carrocerías que una pieza real une
-/// (el fuelle de un bus articulado): ninguna carrocería pasa sobre ese espacio
-/// al comienzo de un recorrido más corto que él, así que sin ello la huella
-/// lo dejaría fuera. Solo puede ensanchar la huella.
-///
-/// Los pasos seguidos en que las unidades avanzan en recta van en una sola
-/// envolvente (`straight_runs`). En una recta inclinada, las de cada paso tienen
-/// los lados casi en línea, y no exactos por el redondeo: unirlas una por una
-/// deja miles de vértices y tarda segundos por kilómetro.
+/// Contorno exacto de la huella: la unión, sobre cada pieza del vehículo
+/// (`Pieces`) y cada uno de sus pasos, de la envolvente convexa de sus dos
+/// posturas.
 fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
-    let local: Vec<Vec<(f64, f64)>> = vehicle.units.iter().map(outline_local).collect();
-    let parts: Vec<Vec<Vec<(f64, f64)>>> = vehicle.units.iter().map(parts_local).collect();
-    let mut hulls: Vec<Vec<[f64; 2]>> = Vec::new();
-    let mut points: Vec<(f64, f64)> = Vec::new();
-    for (i, unit_parts) in parts.iter().enumerate() {
-        let runs = straight_runs(frames, &[(i, reach(&local[i]))]);
-        for outline in unit_parts {
-            for &(from, to) in &runs {
-                points.clear();
-                for f in [&frames[from], &frames[to]] {
-                    let pose = &f.units[i];
-                    let (sin, cos) = pose.heading.sin_cos();
-                    points.extend(outline.iter().map(|&(ahead, left)| {
-                        (
-                            pose.axle.0 + ahead * cos - left * sin,
-                            pose.axle.1 + ahead * sin + left * cos,
-                        )
-                    }));
-                }
-                hulls.push(convex_hull(&mut points));
-            }
-        }
+    let pieces = Pieces::of(vehicle, frames);
+    let mut points = Vec::new();
+    let mut hulls = Vec::new();
+    for piece in &pieces.all {
+        hulls.extend(
+            (0..piece.steps.len()).map(|step| piece.hull(&pieces.poses, step, &mut points)),
+        );
     }
-    for (i, pair) in vehicle.units.windows(2).enumerate() {
-        let (lead, towed) = (&pair[0], &pair[1]);
-        // El remolque de una carga va debajo de ella: no las une nada más que
-        // su lanza, abajo.
-        if lead.is_load() {
-            continue;
-        }
-        // Los vértices de la cola de una y del frente de la otra, chaflanes incluidos.
-        let rear = lead.rear_axle.position - lead.length + lead.corner_chamfer + 1e-9;
-        let front = towed.rear_axle.position - towed.corner_chamfer - 1e-9;
-        let ends: Vec<(usize, (f64, f64))> = local[i]
-            .iter()
-            .filter(|q| q.0 <= rear)
-            .map(|&q| (i, q))
-            .chain(
-                local[i + 1]
-                    .iter()
-                    .filter(|q| q.0 >= front)
-                    .map(|&q| (i + 1, q)),
-            )
-            .collect();
-        let units = [(i, reach(&local[i])), (i + 1, reach(&local[i + 1]))];
-        for (from, to) in straight_runs(frames, &units) {
-            points.clear();
-            for f in [&frames[from], &frames[to]] {
-                points.extend(ends.iter().map(|&(unit, q)| place(&f.units[unit], q)));
-            }
-            hulls.push(convex_hull(&mut points));
-        }
-    }
-    // Cada lanza telescópica, de su enganche al eje que guía: en una curva
-    // asoma entre la unidad que tira y el remolque.
-    let units: Vec<(usize, f64)> = local.iter().map(|o| reach(o)).enumerate().collect();
-    for pole in Pole::all(vehicle) {
-        for (from, to) in straight_runs(frames, &units) {
-            points.clear();
-            for f in [&frames[from], &frames[to]] {
-                let ends = pole.ends(&f.units);
-                points.extend(
-                    ends.into_iter()
-                        .flat_map(|ends| Pole::bar(ends, POLE_HALF, [0.0, 1.0])),
-                );
-            }
-            if !points.is_empty() {
-                hulls.push(convex_hull(&mut points));
-            }
-        }
-    }
-    // Donde el vehículo gira el volante detenido, cada neumático que gira
-    // barre en su lugar lo que no barre la carrocería: entra en la huella.
-    let steered = Steered::of(vehicle);
-    for f in frames {
-        let Some((from, to)) = f.pivot else {
-            continue;
-        };
-        for tyre in &steered.tyres {
-            for pair in steered.turn(tyre, &f.units[0], from, to).windows(2) {
-                points.clear();
-                points.extend(pair[0]);
-                points.extend(pair[1]);
-                hulls.push(convex_hull(&mut points));
-            }
-        }
-    }
-    // Unir todo de una vez es casi cuadrático: cada envolvente se superpone
-    // con cientos de vecinas. Se une por tandas de pasos seguidos y luego de
-    // a pares, como un árbol: cada unión solo ve lo que queda del borde.
+    union_of(&hulls)
+}
+
+/// La unión de unas envolventes convexas, en el orden del recorrido.
+///
+/// Unir todo de una vez es casi cuadrático: cada envolvente se superpone con
+/// cientos de vecinas. Se une por tandas de pasos seguidos y luego de a pares,
+/// como un árbol: cada unión solo ve lo que queda del borde.
+pub(crate) fn union_of(hulls: &[Vec<[f64; 2]>]) -> Vec<Vec<(f64, f64)>> {
     let mut level: Vec<Rings> = hulls.chunks(UNION_BATCH).map(union).collect();
     while level.len() > 1 {
         level = level.chunks(2).map(|pair| union(&pair.concat())).collect();
@@ -655,6 +573,192 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
         .into_iter()
         .map(|ring| ring.into_iter().map(|[x, y]| (x, y)).collect())
         .collect()
+}
+
+/// Las piezas convexas de un vehículo en un recorrido: lo que barren es la
+/// huella que se dibuja (`body`), y contra ellas se miden los choques
+/// (`clearance`), para que lo que se mide sea lo que se ve.
+pub(crate) struct Pieces {
+    pub poses: Poses,
+    pub all: Vec<Piece>,
+}
+
+/// Los pasos de una pieza, en orden de recorrido: de qué `Frame` a cuál.
+pub(crate) type Steps = Arc<[(u32, u32)]>;
+
+/// Una pieza convexa y sus pasos.
+pub(crate) struct Piece {
+    shape: Shape,
+    pub steps: Steps,
+}
+
+/// De dónde salen los vértices de una pieza en una postura.
+enum Shape {
+    /// Fijos en una unidad, o los de una en la que tira y los de otra en la que
+    /// sigue: la unidad de cada uno y su lugar en ella.
+    Fixed(Vec<(usize, (f64, f64))>),
+    /// Las esquinas de una lanza telescópica.
+    Pole(Pole),
+    /// Los de cada paso, ya ubicados.
+    Placed(Vec<Vec<(f64, f64)>>),
+}
+
+impl Pieces {
+    /// - Cada pieza convexa de cada unidad (`parts_local`).
+    /// - En cada articulación, las esquinas traseras de una unidad con las
+    ///   delanteras de la que arrastra. Cubren el espacio entre dos carrocerías
+    ///   que una pieza real une (el fuelle de un bus articulado): ninguna
+    ///   carrocería pasa sobre ese espacio al comienzo de un recorrido más corto
+    ///   que él, así que sin ellas la huella lo dejaría fuera. Solo pueden
+    ///   ensanchar la huella.
+    /// - Cada lanza telescópica, de su enganche al eje que guía: en una curva
+    ///   asoma entre la unidad que tira y el remolque.
+    /// - Donde el vehículo gira el volante detenido, cada neumático que gira, que
+    ///   barre en su lugar lo que no barre la carrocería.
+    ///
+    /// Los pasos seguidos en que las unidades avanzan en recta van en una sola
+    /// envolvente (`straight_runs`). En una recta inclinada, las de cada paso
+    /// tienen los lados casi en línea, y no exactos por el redondeo: unirlas una
+    /// por una deja miles de vértices y tarda segundos por kilómetro.
+    pub(crate) fn of(vehicle: &Vehicle, frames: &[Frame]) -> Self {
+        let local: Vec<Vec<(f64, f64)>> = vehicle.units.iter().map(outline_local).collect();
+        let runs = |units: &[(usize, f64)]| -> Steps {
+            let runs = straight_runs(frames, units).into_iter();
+            runs.map(|(from, to)| (from as u32, to as u32)).collect()
+        };
+        let mut all = Vec::new();
+        for (i, unit) in vehicle.units.iter().enumerate() {
+            let own = runs(&[(i, reach(&local[i]))]);
+            all.extend(parts_local(unit).into_iter().map(|part| Piece {
+                shape: Shape::Fixed(part.into_iter().map(|q| (i, q)).collect()),
+                steps: own.clone(),
+            }));
+        }
+        for (i, pair) in vehicle.units.windows(2).enumerate() {
+            let (lead, towed) = (&pair[0], &pair[1]);
+            // El remolque de una carga va debajo de ella: no las une nada más
+            // que su lanza, abajo.
+            if lead.is_load() {
+                continue;
+            }
+            // Los vértices de la cola de una y del frente de la otra, chaflanes
+            // incluidos.
+            let rear = lead.rear_axle.position - lead.length + lead.corner_chamfer + 1e-9;
+            let front = towed.rear_axle.position - towed.corner_chamfer - 1e-9;
+            let tail = local[i].iter().filter(|q| q.0 <= rear).map(|&q| (i, q));
+            let nose = local[i + 1].iter().filter(|q| q.0 >= front);
+            all.push(Piece {
+                shape: Shape::Fixed(tail.chain(nose.map(|&q| (i + 1, q))).collect()),
+                steps: runs(&[(i, reach(&local[i])), (i + 1, reach(&local[i + 1]))]),
+            });
+        }
+        let units: Vec<(usize, f64)> = local.iter().map(|o| reach(o)).enumerate().collect();
+        all.extend(Pole::all(vehicle).into_iter().map(|pole| Piece {
+            shape: Shape::Pole(pole),
+            steps: runs(&units),
+        }));
+        let steered = &Steered::of(vehicle);
+        let stops = frames.iter().enumerate();
+        let turns = stops.filter_map(|(k, f)| Some((k, &f.units[0], f.pivot?)));
+        all.extend(Piece::turning(turns.flat_map(|(k, pose, (from, to))| {
+            let tyres = steered.tyres.iter();
+            tyres.map(move |tyre| (k, steered.turn(tyre, pose, from, to)))
+        })));
+        Pieces {
+            poses: Poses::new(frames),
+            all,
+        }
+    }
+}
+
+impl Piece {
+    /// Lo que barren en su lugar los neumáticos que giran con el vehículo
+    /// detenido, en orden de recorrido: por giro, en qué `Frame` y las esquinas
+    /// del neumático en cada ángulo por el que pasa (`Steered::turn`). `None` si
+    /// no gira ninguno.
+    pub(crate) fn turning(
+        turns: impl Iterator<Item = (usize, Vec<[(f64, f64); 4]>)>,
+    ) -> Option<Piece> {
+        let (mut placed, mut steps) = (Vec::new(), Vec::new());
+        for (k, corners) in turns {
+            for pair in corners.windows(2) {
+                placed.push([pair[0], pair[1]].concat());
+                steps.push((k as u32, k as u32));
+            }
+        }
+        (!placed.is_empty()).then(|| Piece {
+            shape: Shape::Placed(placed),
+            steps: steps.into(),
+        })
+    }
+
+    /// Suma a `out` sus vértices en el `Frame` `k`, si se mueve con el vehículo.
+    pub(crate) fn at(&self, poses: &Poses, k: usize, out: &mut Vec<(f64, f64)>) {
+        match &self.shape {
+            Shape::Fixed(ends) => out.extend(ends.iter().map(|&(unit, q)| poses.place(k, unit, q))),
+            Shape::Pole(pole) => {
+                let ends = pole.anchors().map(|(unit, q)| poses.place(k, unit, q));
+                out.extend(Pole::bar(ends, POLE_HALF, [0.0, 1.0]));
+            }
+            Shape::Placed(_) => {}
+        }
+    }
+
+    /// Deja en `out` los vértices de sus dos posturas en el paso `step`.
+    pub(crate) fn points(&self, poses: &Poses, step: usize, out: &mut Vec<(f64, f64)>) {
+        out.clear();
+        if let Shape::Placed(placed) = &self.shape {
+            out.extend_from_slice(&placed[step]);
+            return;
+        }
+        let (from, to) = self.steps[step];
+        self.at(poses, from as usize, out);
+        self.at(poses, to as usize, out);
+    }
+
+    /// Lo que barre en el paso `step`: la envolvente convexa de sus dos posturas,
+    /// antihoraria.
+    fn hull(&self, poses: &Poses, step: usize, points: &mut Vec<(f64, f64)>) -> Vec<[f64; 2]> {
+        self.points(poses, step, points);
+        convex_hull(points)
+    }
+}
+
+/// Las posturas de las unidades en cada `Frame`, con el seno y el coseno de su
+/// rumbo: ubicar un punto en una no los calcula de nuevo.
+pub(crate) struct Poses {
+    /// Cuántas unidades lleva cada `Frame`.
+    units: usize,
+    /// El eje (x, y), el seno y el coseno de cada una.
+    all: Vec<[f64; 4]>,
+}
+
+impl Poses {
+    pub(crate) fn new(frames: &[Frame]) -> Self {
+        let units = frames.iter().flat_map(|f| &f.units);
+        Poses {
+            units: frames.first().map_or(0, |f| f.units.len()),
+            all: units
+                .map(|pose| {
+                    let (sin, cos) = pose.heading.sin_cos();
+                    [pose.axle.0, pose.axle.1, sin, cos]
+                })
+                .collect(),
+        }
+    }
+
+    /// El eje (x, y), el seno y el coseno del rumbo de la unidad `unit` en el
+    /// `Frame` `k`.
+    pub(crate) fn of(&self, k: usize, unit: usize) -> [f64; 4] {
+        self.all[k * self.units + unit]
+    }
+
+    /// Un punto de la unidad `unit` (`ahead` por delante de su eje trasero,
+    /// `left` a la izquierda) en el `Frame` `k`, en coordenadas del dibujo.
+    pub(crate) fn place(&self, k: usize, unit: usize, (ahead, left): (f64, f64)) -> (f64, f64) {
+        let [x, y, sin, cos] = self.of(k, unit);
+        (x + ahead * cos - left * sin, y + ahead * sin + left * cos)
+    }
 }
 
 /// La distancia (m) del eje trasero de una unidad al punto más lejano de su
@@ -889,12 +993,6 @@ fn parts_local(unit: &Unit) -> Vec<Vec<(f64, f64)>> {
             vec![(front, -half), (front, half), (rear, half), (rear, -half)]
         })
         .collect()
-}
-
-/// Punto de la unidad (`ahead` por delante del eje trasero, `left` a la
-/// izquierda) en coordenadas del dibujo.
-fn place(pose: &UnitPose, (ahead, left): (f64, f64)) -> (f64, f64) {
-    pose.world_point(ahead, left)
 }
 
 /// Puntos de un polígono cerrado a no más de `step` entre sí, con sus vértices.

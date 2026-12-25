@@ -160,11 +160,20 @@ impl Pole {
     /// centro del eje que guía. `None` si falta el remolque: después de
     /// desenganchar, solo queda la unidad delantera.
     pub(crate) fn ends(&self, units: &[UnitPose]) -> Option<[(f64, f64); 2]> {
-        let (lead, trailer) = (units.get(self.towing)?, units.get(self.trailer())?);
-        Some([
-            lead.world_point(-self.hitch, 0.0),
-            trailer.world_point(self.guided, 0.0),
-        ])
+        let [lead, trailer] = self.anchors();
+        let place = |(unit, (ahead, left)): (usize, (f64, f64))| {
+            Some(units.get(unit)?.world_point(ahead, left))
+        };
+        Some([place(lead)?, place(trailer)?])
+    }
+
+    /// La unidad de cada uno de sus extremos, y su lugar en ella: metros por
+    /// delante del eje trasero y a la izquierda.
+    pub(crate) fn anchors(&self) -> [(usize, (f64, f64)); 2] {
+        [
+            (self.towing, (-self.hitch, 0.0)),
+            (self.trailer(), (self.guided, 0.0)),
+        ]
     }
 
     /// Las cuatro esquinas de un tramo de la lanza de `half` metros de
