@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 437);
+    assert_eq!(ids.len(), 440);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 437);
+    assert_eq!(ids.len(), 440);
 }
 
 #[test]
@@ -491,6 +491,7 @@ fn every_builtin_names_its_silhouette() {
             | "lt-r3601-bus-urbano"
             | "et-era-bus"
             | "ug-urdm-bus"
+            | "sl-slra-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -598,6 +599,7 @@ fn every_builtin_names_its_silhouette() {
             | "lt-r3601-camion-remolque"
             | "et-era-camion"
             | "ug-urdm-camion"
+            | "sl-slra-camion"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -692,6 +694,7 @@ fn every_builtin_names_its_silhouette() {
             | "et-era-semirremolque"
             | "ug-urdm-semirremolque-17"
             | "ug-urdm-semirremolque-21"
+            | "sl-slra-semirremolque"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

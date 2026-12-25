@@ -60,7 +60,7 @@ use steerline_engine::Vehicle;
 const TOLERANCE: f64 = 0.001;
 
 /// (vehicle id, published radius in metres, how a source locator quotes it).
-const PUBLISHED: [(&str, f64, &str); 408] = [
+static PUBLISHED: [(&str, f64, &str); 411] = [
     // The sheet's radii to the outside and to the inside of the tyres differ
     // by 2,745 m, less than its loaded width over them, 2,790 m. The axles
     // turn midway between the two radii, so each tyre passes 0,0225 m beyond
@@ -1483,6 +1483,24 @@ const PUBLISHED: [(&str, f64, &str); 408] = [
         "«Minimum design turning radius (m)», 13,7",
     ),
     ("ug-urdm-automovil", 5.85, "«OUTSIDE FRONT WHEEL», 5,85 m"),
+    // Sierra Leone's Manual for Low Volume Roads (SLRA, 2019), Table A.5.2: the
+    // minimum design turning radius, read at the outer edge of the outer front
+    // wheel, where the Ethiopian manuals that the table comes from draw it.
+    (
+        "sl-slra-bus",
+        12.8,
+        "«Minimum design turning radius (m)», 12,8",
+    ),
+    (
+        "sl-slra-camion",
+        12.8,
+        "«Minimum design turning radius (m)», 12,8",
+    ),
+    (
+        "sl-slra-semirremolque",
+        13.7,
+        "«Minimum design turning radius (m)», 13,7",
+    ),
     ("ficha-automovil-toyota-auris", 5.2, "radio de rueda 5,2 m"),
     ("ficha-automovil-toyota-aygo-x", 4.7, "radio de rueda 4,7 m"),
     (

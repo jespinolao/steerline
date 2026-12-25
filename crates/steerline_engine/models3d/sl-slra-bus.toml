@@ -1,0 +1,296 @@
+# Bus 12,10 m (SLRA): ficha de forma del modelo 3D. Vehículo de diseño de
+# Sierra Leona (SLRA, 2019): un bus urbano de entrada baja, como los Waka
+# Fine de Freetown, a las medidas de su archivo y con sus colores, los de la
+# bandera: verde arriba, blanco en medio y azul abajo. Tiene la forma del
+# bus de Uganda, de sus mismas medidas: la banda de ventanas y la máscara
+# del parabrisas negras, y dos puertas dobles, aquí a la derecha, el lado de
+# la vereda en Sierra Leona, una delante del primer eje y otra entre los
+# ejes. El techo va a 3,73 m, y el climatizador, sobre él, completa los 4,10
+# m que imprime la norma. x en fracciones del largo desde el frente, z en
+# fracciones de la altura total y u en fracciones del semiancho.
+base = "nl-crow-bus-2-ejes"
+vehicles = ["sl-slra-bus"]
+style = "bus urbano de entrada baja"
+doors = 2
+
+[colors]
+paint = [128, 200, 140]
+paint_note = "color de catálogo: verde, blanco y azul de los buses Waka Fine de Freetown (Banco Mundial, artículo del 3 de junio de 2024), en tonos suaves, sin logos"
+livery = [126, 172, 214]
+trim = [74, 78, 84]
+glass = [112, 122, 133]
+chrome = [214, 217, 221]
+headlamp = [240, 243, 243]
+taillamp = [214, 120, 116]
+
+# Techo a 3,73 m, con su borde a 3,50 m; el resto de la altura lo da el
+# climatizador. La cintura, a 1,24 m, sube en las dos tapas hasta el borde
+# alto del parabrisas y el pie de la luneta, para que una fila de la tapa
+# caiga ahí.
+[profile]
+upper = [[0.0, 0.858537], [0.004132, 0.873171], [0.012397, 0.890244], [0.028926, 0.902439], [0.057851, 0.909756], [0.950413, 0.909756], [0.990083, 0.904878], [1.0, 0.892683]]
+lower = [[0.0, 0.078049], [0.033058, 0.070732], [0.966942, 0.070732], [1.0, 0.090244]]
+shoulder = [[0.0, 0.263415], [0.016529, 0.268293], [1.0, 0.268293]]
+belt = [[0.0, 0.64878], [0.009504, 0.302439], [0.991736, 0.302439], [1.0, 0.512195]]
+rail = [[0.0, 0.834146], [0.02314, 0.853659], [0.987603, 0.853659], [1.0, 0.846341]]
+
+[shell]
+roof_radius = 0.16
+
+# Espejos colgados de un brazo desde la esquina delantera del techo.
+[mirror]
+x = 0.001653
+z = 0.526829
+length = 0.009504
+height = 0.121951
+color = "trim"
+width = 0.07
+arm = [[0.01405, 0.93, 0.80488], [0.00702, 0.955, 0.80976], [0.00537, 0.965, 0.77073], [0.0062, 0.968, 0.63415]]
+
+# Techo: el climatizador, con sus rejillas, y dos escotillas.
+[[pods]]
+name = "climatizador"
+x = [0.3, 0.6]
+width = 0.68
+top = 1.0
+round = 0.2
+edge = 0.1
+color = "headlamp"
+vents = [[0.32066, 0.37934], [0.42066, 0.47934], [0.52066, 0.57934]]
+
+[[pods]]
+name = "escotilla delantera"
+x = [0.18, 0.22]
+width = 0.34
+top = 0.92439
+round = 0.05
+edge = 0.02
+color = "headlamp"
+
+[[pods]]
+name = "escotilla trasera"
+x = [0.82, 0.85]
+width = 0.34
+top = 0.92439
+round = 0.05
+edge = 0.02
+color = "headlamp"
+
+# Los tres colores, en franjas que dan la vuelta al bus: el verde es la
+# pintura; el blanco, el tono de los faros, y el azul, el segundo color.
+[[regions]]
+name = "franja blanca"
+color = "headlamp"
+sharp = true
+side = [[-0.743802, 0.209756], [1.743802, 0.209756], [1.743802, 0.502439], [-0.743802, 0.502439]]
+
+[[regions]]
+name = "franja blanca del frente"
+color = "headlamp"
+sharp = true
+cap = true
+front = [[-0.1, 0.209756], [1.1, 0.209756], [1.1, 0.502439], [-0.1, 0.502439]]
+
+[[regions]]
+name = "franja blanca de la cola"
+color = "headlamp"
+sharp = true
+cap = true
+rear = [[-0.1, 0.209756], [1.1, 0.209756], [1.1, 0.502439], [-0.1, 0.502439]]
+
+[[regions]]
+name = "faldón azul"
+color = "livery"
+sharp = true
+side = [[-0.743802, -0.243902], [1.743802, -0.243902], [1.743802, 0.209756], [-0.743802, 0.209756]]
+
+[[regions]]
+name = "faldón azul del frente"
+color = "livery"
+sharp = true
+cap = true
+front = [[-0.1, -0.243902], [1.1, -0.243902], [1.1, 0.209756], [-0.1, 0.209756]]
+
+[[regions]]
+name = "faldón azul de la cola"
+color = "livery"
+sharp = true
+cap = true
+rear = [[-0.1, -0.243902], [1.1, -0.243902], [1.1, 0.209756], [-0.1, 0.209756]]
+
+# Banda negra de ventanas, con sus vidrios entre pilares: seguida a la
+# izquierda, y cortada por las dos puertas a la derecha.
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+sharp = true
+band = "side"
+sides = "left"
+side = [[0.02314, 0.292683], [0.986777, 0.292683], [0.986777, 0.712195], [0.02314, 0.712195]]
+
+[[regions]]
+name = "ventanas"
+color = "glass"
+sharp = true
+band = "side"
+sides = "left"
+mullion = 0.08
+mullions = [0.14876, 0.264463, 0.380165, 0.487603, 0.595041, 0.710744, 0.834711]
+side = [[0.030579, 0.317073], [0.96, 0.317073], [0.96, 0.687805], [0.030579, 0.687805]]
+
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+sharp = true
+band = "side"
+sides = "right"
+side = [[0.134711, 0.292683], [0.542149, 0.292683], [0.542149, 0.712195], [0.134711, 0.712195]]
+
+[[regions]]
+name = "ventanas"
+color = "glass"
+sharp = true
+band = "side"
+sides = "right"
+mullion = 0.08
+mullions = [0.264463, 0.396694]
+side = [[0.142149, 0.317073], [0.534711, 0.317073], [0.534711, 0.687805], [0.142149, 0.687805]]
+
+[[regions]]
+name = "banda de ventanas"
+color = "trim"
+sharp = true
+band = "side"
+sides = "right"
+side = [[0.680992, 0.292683], [0.986777, 0.292683], [0.986777, 0.712195], [0.680992, 0.712195]]
+
+[[regions]]
+name = "ventanas"
+color = "glass"
+sharp = true
+band = "side"
+sides = "right"
+mullion = 0.08
+mullions = [0.826446]
+side = [[0.68843, 0.317073], [0.96, 0.317073], [0.96, 0.687805], [0.68843, 0.687805]]
+
+# Frente: la máscara negra del parabrisas y del letrero, los dos, y bajo
+# ella la franja oscura con los faros en sus extremos.
+[[regions]]
+name = "máscara del frente"
+color = "trim"
+sharp = true
+cap = true
+splits = [0.9, -0.9]
+front = [[-0.1, 0.278049], [0.9, 0.278049], [0.9, 0.814634], [-0.1, 0.814634]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+sharp = true
+cap = true
+splits = [0.86, -0.86]
+front = [[-0.1, 0.312195], [0.86, 0.312195], [0.86, 0.64878], [-0.1, 0.64878]]
+
+[[regions]]
+name = "letrero de destino"
+color = "glass"
+sharp = true
+cap = true
+front = [[-0.1, 0.682927], [0.86, 0.682927], [0.86, 0.780488], [-0.1, 0.780488]]
+
+[[regions]]
+name = "franja de los faros"
+color = "trim"
+x = [0.0, 0.01322]
+sharp = true
+front = [[-0.1, 0.15122], [1.05, 0.15122], [1.05, 0.209756], [-0.1, 0.209756]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.00826]
+sharp = true
+front = [[0.62, 0.163415], [1.05, 0.163415], [1.05, 0.197561], [0.62, 0.197561]]
+
+# Cola: la luneta, la tapa del motor con su rejilla, y los pilotos, que
+# doblan la esquina.
+[[regions]]
+name = "marco de la luneta"
+color = "trim"
+sharp = true
+cap = true
+splits = [0.81, -0.81]
+rear = [[-0.1, 0.502439], [0.81, 0.502439], [0.81, 0.731707], [-0.1, 0.731707]]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+sharp = true
+cap = true
+splits = [0.78, -0.78]
+rear = [[-0.1, 0.512195], [0.78, 0.512195], [0.78, 0.721951], [-0.1, 0.721951]]
+
+[[regions]]
+name = "tapa del motor"
+sharp = true
+cap = true
+splits = [0.72, -0.72]
+rear = [[-0.1, 0.209756], [0.72, 0.209756], [0.72, 0.468293], [-0.1, 0.468293]]
+
+[[regions]]
+name = "rejilla de la cola"
+color = "trim"
+sharp = true
+cap = true
+rear = [[-0.1, 0.268293], [0.72, 0.268293], [0.72, 0.35122], [-0.1, 0.35122]]
+
+[[regions]]
+name = "marco de los pilotos"
+color = "trim"
+sharp = true
+rear = [[0.86, 0.239024], [1.05, 0.239024], [1.05, 0.443902], [0.86, 0.443902]]
+side = [[0.98843, 0.239024], [1.082645, 0.239024], [1.082645, 0.443902], [0.98843, 0.443902]]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+sharp = true
+rear = [[0.88, 0.243902], [1.05, 0.243902], [1.05, 0.439024], [0.88, 0.439024]]
+side = [[0.990083, 0.243902], [1.082645, 0.243902], [1.082645, 0.439024], [0.990083, 0.439024]]
+
+# Puertas a la derecha: dos hojas vidriadas casi hasta el piso, con su marco
+# oscuro.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sharp = true
+sides = "right"
+mullions = [0.070248]
+side = [[0.02314, -0.073171], [0.117355, -0.073171], [0.117355, 0.639024], [0.02314, 0.639024]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sharp = true
+sides = "right"
+mullion = 0.05
+mullions = [0.070248]
+side = [[0.030579, 0.092683], [0.112397, 0.092683], [0.112397, 0.62439], [0.030579, 0.62439]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sharp = true
+sides = "right"
+mullions = [0.61157]
+side = [[0.556198, -0.073171], [0.666942, -0.073171], [0.666942, 0.639024], [0.556198, 0.639024]]
+
+[[regions]]
+name = "vidrios de la puerta central"
+color = "glass"
+sharp = true
+sides = "right"
+mullion = 0.05
+mullions = [0.61157]
+side = [[0.561157, 0.092683], [0.661983, 0.092683], [0.661983, 0.62439], [0.561157, 0.62439]]

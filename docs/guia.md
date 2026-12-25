@@ -1004,6 +1004,14 @@ Y seis vehículos de diseño de Uganda, los del manual de vías urbanas de su Mi
 | `ug-urdm-semirremolque-21` | Tracto con semirremolque DV-5, 21,00 m | Interstate Semitrailer |
 | `ug-urdm-automovil` | Automóvil, 4,80 m | DESIGN VEHICLE |
 
+Y tres vehículos de diseño de Sierra Leona, los del *Manual for Low Volume Roads* de su Sierra Leone Roads Authority (SLRA, parte A, 2019), el manual de los caminos de poco tránsito: un bus, un camión y un tracto con semirremolque. La tabla da sus medidas y el radio mínimo de giro, sin decir dónde lo mide: cada vehículo pone ahí la rueda delantera exterior, como en los manuales de Etiopía, de donde viene la tabla. Los tres son los de ese país, salvo que el tracto con semirremolque mide 15,20 m, como imprime su tabla, con la cola 0,20 m más larga. Esa fila no suma su largo y da una sola batalla: el reparto y el pivote salen de esos manuales. Dos de sus buses no se pueden cruzar en una curva del radio mínimo de su camino, 30 m, ni con el sobreancho que pide el manual. El cuarto vehículo de la tabla, el automóvil, es el P de AASHTO, que la biblioteca ya tiene: el Automóvil P 5,79 m (AASHTO). El manual no da una fricción lateral; con la tabla **RGDM 2011 (Tanzania)** salen sus radios mínimos. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `sl-slra-bus` | Bus, 12,10 m | Single unit bus |
+| `sl-slra-camion` | Camión, 11,00 m | Single unit truck |
+| `sl-slra-semirremolque` | Tracto con semirremolque, 15,20 m | Truck and semi - trailer |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

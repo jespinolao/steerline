@@ -1,0 +1,55 @@
+# Bus 12,10 m (SLRA): el «Single unit bus», bus de dos ejes, vehículo de
+# diseño de los caminos F2 de Sierra Leona, Manual for Low Volume Roads de la
+# SLRA (2019), Table A.5.2.
+id = "sl-slra-bus"
+name = "Bus 12,10 m (SLRA)"
+class = "Single unit bus"
+# atan(7.60 / (sqrt(12.80² - 7.60²) - 1.30)) = 40.181°
+max_steer = 0.701286
+silueta = "bus"
+
+[[units]]
+length = 12.100
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)", locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit bus» (caminos F2), columna «Height (m)»: 4,1" }
+front_overhang = 2.100
+rear_overhang = 2.400
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 9.700
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit bus» (caminos F2): largo 12,1, ancho 2,6, voladizos 2,1 y 2,4 y batalla 7,6 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,10 + 7,60 + 2,40 = 12,10 m"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit bus» (caminos F2): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit bus» (caminos F2): «Minimum design turning radius (m)», 12,8; al pie de la tabla, «Source: Modified from ERA Manual for Low Volume Roads. 2016»: en ese manual, la Table B.6.7 «Design Vehicle Characteristics», p. B-81 de la Part B, da el mismo radio a su DV3"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo mide el radio. Se lee en la rueda delantera exterior, como en los vehículos de diseño de Etiopía, de donde viene la tabla: el Manual for Low Volume Roads de la Ethiopian Roads Authority remite, para los giros, al Geometric Design Manual de esa administración (Part B, 2016, p. B-80), cuya Figure 5-3 (2013, p. 5-7) traza el radio hasta la trayectoria «OUTER FRONT WHEEL». Se pone en el borde exterior de esa rueda, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 7,60 m, w = 2,60 m y R = 12,80 m: atan(7,60 / (√(12,80² − 7,60²) − 1,30)) = 40,181°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, en un giro sostenido, la esquina delantera exterior de la carrocería pasa a 14,15 m del centro, y el costado interior, a 7,70 m (prueba crates/steerline_engine/tests/slra.rs). El Geometric Design Manual etíope dibuja este bus (Figure 5-2, p. 5-6) y le da además 14,1 m por fuera y 7,4 por dentro, que con las ruedas a ras del costado no salen de un mismo ángulo: por dentro, el modelo pasa 0,30 m más afuera, como el de Etiopía (prueba crates/steerline_engine/tests/era.rs)"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit bus» (caminos F2): el manual no dibuja sus vehículos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -1,0 +1,55 @@
+# Camión 11,00 m (SLRA): el «Single unit truck», camión de dos ejes, vehículo
+# de diseño de los caminos F1 de Sierra Leona, Manual for Low Volume Roads de
+# la SLRA (2019), Table A.5.2.
+id = "sl-slra-camion"
+name = "Camión 11,00 m (SLRA)"
+class = "Single unit truck"
+# atan(6.50 / (sqrt(12.80² - 6.50²) - 1.30)) = 33.753°
+max_steer = 0.589103
+silueta = "camion"
+
+[[units]]
+length = 11.000
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)", locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit truck» (caminos F1), columna «Height (m)»: 4,1" }
+front_overhang = 1.500
+rear_overhang = 3.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.000
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit truck» (caminos F1): largo 11,0, ancho 2,6, voladizos 1,5 y 3,0 y batalla 6,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 6,50 + 3,00 = 11,00 m"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit truck» (caminos F1): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit truck» (caminos F1): «Minimum design turning radius (m)», 12,8; al pie de la tabla, «Source: Modified from ERA Manual for Low Volume Roads. 2016»: en ese manual, la Table B.6.7 «Design Vehicle Characteristics», p. B-81 de la Part B, da el mismo radio a su DV2"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo mide el radio. Se lee en la rueda delantera exterior, como en los vehículos de diseño de Etiopía, de donde viene la tabla: el Manual for Low Volume Roads de la Ethiopian Roads Authority remite, para los giros, al Geometric Design Manual de esa administración (Part B, 2016, p. B-80), cuya Figure 5-3 (2013, p. 5-7) traza el radio hasta la trayectoria «OUTER FRONT WHEEL». Se pone en el borde exterior de esa rueda, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,50 m, w = 2,60 m y R = 12,80 m: atan(6,50 / (√(12,80² − 6,50²) − 1,30)) = 33,753°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). A ese ángulo, en un giro sostenido, la esquina delantera exterior de la carrocería pasa a 13,62 m del centro, y el costado interior, a 8,43 m (prueba crates/steerline_engine/tests/slra.rs)"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Single unit truck» (caminos F1): el manual no dibuja sus vehículos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

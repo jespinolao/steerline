@@ -1,0 +1,85 @@
+# Tracto con semirremolque 15,20 m (SLRA): el «Truck and semi - trailer»,
+# tracto de dos ejes y semirremolque de dos, vehículo de diseño de los caminos
+# S2 de Sierra Leona, Manual for Low Volume Roads de la SLRA (2019), Table
+# A.5.2.
+id = "sl-slra-semirremolque"
+name = "Tracto con semirremolque 15,20 m (SLRA)"
+class = "Truck and semi - trailer"
+# atan(4.80 / (sqrt(13.70² - 4.80²) - 1.30)) = 22.599°
+max_steer = 0.394433
+silueta = "semirremolque"
+
+[[units]]
+length = 7.350
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)", locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Truck and semi - trailer» (caminos S2), columna «Height (m)»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en la mayoría de los de la biblioteca" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.630
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.000
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.700
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)", locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Truck and semi - trailer» (caminos S2), columna «Height (m)»: 4,1" }
+front_overhang = 0.870
+rear_overhang = 1.400
+corner_chamfer = 0.0
+towed_from_hitch = 8.430
+
+[units.rear_axle]
+position = 9.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Truck and semi - trailer» (caminos S2): largo 15,2, ancho 2,6, voladizos 1,2 y 1,8 y batalla 13,2 m; al pie, «Source: Modified from ERA Manual for Low Volume Roads. 2016»"
+variant = "Standard"
+fields = ["length", "width", "front_overhang", "rear_overhang"]
+derived = "La fila no cierra: suma 1,2 + 13,2 + 1,8 = 16,2 m, y su largo impreso es 15,2. Cuenta dos veces los 1,2 m que separan los dos ejes del semirremolque, como la del manual etíope del que viene: la batalla llega al último eje, y el voladizo trasero sale del penúltimo (ver la fuente del pivote). Se toman el largo impreso, el voladizo delantero y la batalla, y la cola queda en 15,20 − 1,20 − 13,20 = 0,80 m detrás del último eje, a 0,80 + 1,20 = 2,00 m del penúltimo, más que los 1,8 m impresos, y a 0,80 + 0,60 = 1,40 m del centro del par. Las cotas de la figura etíope suman 15,0 m, 0,20 menos: con ellas la cola terminaría 0,60 m detrás del último eje. Se toma el largo que imprime esta tabla, el mayor (lado seguro); la diferencia está en la cola, que al girar sale así menos de 1 cm más, y el barrido por dentro es el mismo (prueba crates/steerline_engine/tests/slra.rs)"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Manual for Low Volume Roads, Part B: Design of Low Volume Roads (2016)"
+locator = "Table B.6.7 «Design Vehicle Characteristics», p. B-81, fila DV4, «Truck and semi-trailer»: «4.8+8.4 = 13.2», con las demás cifras de la fila de Sierra Leona, una por una: alto 4,1, ancho 2,6, largo 15,2, voladizos 1,2 y 1,8 y radio 13,7 m"
+variant = "Standard"
+fields = ["wheelbase"]
+derived = "La tabla de Sierra Leona da una sola batalla, 13,2 m, sin decir cómo se reparte. Su pie dice de dónde viene, y ese manual la reparte: 4,8 m en el tracto y 8,4 m del eje trasero del tracto al último del semirremolque"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7, el manual al que el anterior remite para los giros de sus vehículos (p. B-80): «1.2», «4.8», «7.2», «1.2», «0.6» y «15.0m», y el arco que traza el frente del semirremolque al girar"
+variant = "Standard"
+fields = ["hitch_from_rear_axle", "towed_from_hitch", "unit2.front_overhang", "unit2.length"]
+derived = "La figura reparte los 8,4 m en 7,2 m al primer eje del semirremolque y 1,2 m entre los dos. El par se trata con un eje equivalente en su centro, a 7,20 + 0,60 = 7,80 m del eje trasero del tracto. El pivote, que ningún manual acota, va en el centro del arco. En esta figura, leído a ±0,05 m, queda a 5,41 m del frente del tracto, y el arco corta los costados a 4,47 m; en la misma figura del manual de Mozambique, más nítida (Manual de Dimensionamento Geométrico de la ANE, 2019, Figura 4-3, p. 43), a 5,38 y 4,50 m. Se toman estos, como en el DV4 de Etiopía: el pivote, 0,62 m delante del eje trasero del tracto, redondeado a 0,63 m, hacia el lado que más barre, y el frente del semirremolque, 0,87 m delante del pivote. Quedan 7,80 + 0,63 = 8,43 m del pivote al eje equivalente, y 0,87 + 8,43 + 1,40 = 10,70 m de semirremolque. La cola del tracto, que tampoco se acota, va 1,35 m detrás del centro de su eje trasero, como en los de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Truck and semi - trailer» (caminos S2): la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Truck and semi - trailer» (caminos S2): «Minimum design turning radius (m)», 13,7; al pie de la tabla, «Source: Modified from ERA Manual for Low Volume Roads. 2016»: en ese manual, la Table B.6.7 «Design Vehicle Characteristics», p. B-81 de la Part B, da el mismo radio a su DV4"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice en qué punto del vehículo mide el radio. Se lee en la rueda delantera exterior, como en los vehículos de diseño de Etiopía, de donde viene la tabla: el Manual for Low Volume Roads de la Ethiopian Roads Authority remite, para los giros, al Geometric Design Manual de esa administración (Part B, 2016, p. B-80), cuya Figure 5-3 (2013, p. 5-7) traza el radio hasta la trayectoria «OUTER FRONT WHEEL». Se pone en el borde exterior de esa rueda, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,80 m, w = 2,60 m y R = 13,70 m: atan(4,80 / (√(13,70² − 4,80²) − 1,30)) = 22,599°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Esa figura gira con 12,5 m: rige el radio de la tabla, el mayor, que da el ángulo menor (lado seguro). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 14,17 m del centro, y el costado interior no se acerca a él más que a 6,94 m en el giro de 180° y a 6,59 en uno sostenido (prueba crates/steerline_engine/tests/slra.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Sierra Leone Roads Authority (Sierra Leona) · Manual for Low Volume Roads, Part A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design Vehicle characteristics», p. 43, fila «Truck and semi - trailer» (caminos S2): el manual no dibuja sus vehículos; la Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7 del manual etíope (2013) dibuja la planta como un rectángulo"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

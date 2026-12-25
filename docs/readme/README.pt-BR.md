@@ -84,6 +84,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 | Indonésia | PDGJ | 16 | PDGJ 2021 |
 | Austrália | Austroads | 12 | Austroads 2026, MRWA 2026 (Austrália Ocidental) |
 | Nova Zelândia | RTS 18 | 4 | — |
+| Serra Leoa | SLRA | 3 | — |
 | Gana | RDG | 7 | RDG 2023 |
 | Nigéria | FMW | 4 | AASHTO |
 | Etiópia | ERA | 4 | ERA 2013 |

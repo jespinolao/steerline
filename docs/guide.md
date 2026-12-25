@@ -1004,6 +1004,14 @@ And six design vehicles of Uganda, those of the urban roads manual of its Minist
 | `ug-urdm-semirremolque-21` | Tractor-semitrailer DV-5, 21.00 m | Interstate Semitrailer |
 | `ug-urdm-automovil` | Passenger car, 4.80 m | DESIGN VEHICLE |
 
+And three design vehicles of Sierra Leone, those of the *Manual for Low Volume Roads* of its Sierra Leone Roads Authority (SLRA, Part A, 2019), the manual for roads with little traffic: a bus, a truck and a tractor-semitrailer. The table gives their dimensions and the minimum turning radius, without saying where it measures it: each vehicle puts its outer front wheel there, as in the manuals of Ethiopia, where the table comes from. The three are that country's, except that the tractor-semitrailer is 15.20 m long, as its own table prints, with a tail 0.20 m longer. That row does not add up to its length and gives a single wheelbase: its split and the position of the kingpin come from those manuals. Two of its buses cannot pass each other on a curve of the minimum radius of their road, 30 m, not even with the widening that the manual asks for. The fourth vehicle of the table, the passenger car, is AASHTO's P, which the library already has: the Passenger car P 5.79 m (AASHTO). The manual gives no side friction; its minimum radii come out of the **RGDM 2011 (Tanzania)** table. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `sl-slra-bus` | Bus, 12.10 m | Single unit bus |
+| `sl-slra-camion` | Truck, 11.00 m | Single unit truck |
+| `sl-slra-semirremolque` | Tractor-semitrailer, 15.20 m | Truck and semi - trailer |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

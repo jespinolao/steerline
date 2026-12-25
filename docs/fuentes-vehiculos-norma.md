@@ -1389,7 +1389,7 @@ Medidas en metros. «Entre ejes» va del eje delantero al eje trasero, o al cent
 - **El interlink (DV8):** la tabla imprime 18,9 m como suma de sus tres batallas, 0,34 m más de lo que suman. Se toma la suma impresa, con la diferencia en la última, que es la que más abre el barrido.
 - **El DV9** repite el rótulo del DV7, pero sus batallas y su radio son los de un tracto con semirremolque largo, el «Semi-trailer with long trailer» de los vehículos comunes de la Comunidad de África Oriental (proyecto de norma DEAS 1206:2024, Table 3, p. 12), cuya armonización el manual dice adoptar (p. 26). Se modela como semirremolque.
 - **Los 0,10 m que les faltan al DV8 y al DV9** para su largo impreso van en la cola.
-- **El pivote del DV5** va 0,63 m delante del eje trasero del tracto, y el frente del semirremolque, 0,87 m delante del pivote, como en el DV4 de Mozambique y en el de Etiopía (abajo): una corrección en uno va a los tres. Es el mismo vehículo: los dos manuales, y el de Etiopía (ERA, *Geometric Design Manual*, 2013, Figure 5-3, p. 5-7), traen la misma figura, con las mismas cotas a lo largo. La de Kenia está redibujada sin escala: con los 15,0 m de largo como escala, el eje trasero del tracto queda a 5,63 m del frente, y no a 6,00; el giro sale 1,19 veces más alto que ancho, y el arco que traza el frente del semirremolque al girar es un semicírculo del ancho de la carrocería, que no deja leer su centro, el pivote. La Figure 5.11 (p. 110), la de una curva cerrada, dibuja el mismo vehículo, también con el pivote delante del eje, pero tampoco guarda las cotas: pone ese eje a 6,3 m. La figura de Mozambique es la más nítida, y sus ejes guardan las cotas a 8 cm o menos: ahí se lee. Con el pivote sobre el eje del tracto, el conjunto barrería menos: se toma lo que más barre (lado seguro).
+- **El pivote del DV5** va 0,63 m delante del eje trasero del tracto, y el frente del semirremolque, 0,87 m delante del pivote, como en el DV4 de Mozambique y en el de Etiopía (abajo): una corrección en uno va a los cuatro, con el de Sierra Leona. Es el mismo vehículo: los dos manuales, y el de Etiopía (ERA, *Geometric Design Manual*, 2013, Figure 5-3, p. 5-7), traen la misma figura, con las mismas cotas a lo largo. La de Kenia está redibujada sin escala: con los 15,0 m de largo como escala, el eje trasero del tracto queda a 5,63 m del frente, y no a 6,00; el giro sale 1,19 veces más alto que ancho, y el arco que traza el frente del semirremolque al girar es un semicírculo del ancho de la carrocería, que no deja leer su centro, el pivote. La Figure 5.11 (p. 110), la de una curva cerrada, dibuja el mismo vehículo, también con el pivote delante del eje, pero tampoco guarda las cotas: pone ese eje a 6,3 m. La figura de Mozambique es la más nítida, y sus ejes guardan las cotas a 8 cm o menos: ahí se lee. Con el pivote sobre el eje del tracto, el conjunto barrería menos: se toma lo que más barre (lado seguro).
 - **Lo demás que el manual no acota:** el frente de los otros semirremolques, 0,91 m delante de su pivote, y la cola de los tractos, 1,35 m detrás de su eje equivalente, como en los de AASHTO. Los otros pivotes van sobre el eje equivalente. Los tándems se dibujan a 1,22 m, y el par del DV5, a los 1,2 m de la Figure 3.7.
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
 - **Alturas:** las de la tabla, de 3,4 a 4,6 m. El 4×4 es la excepción: la tabla imprime 1,3 m, el alto del automóvil P de AASHTO, y toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, que trae de serie (ver [alturas-vehiculos.md](alturas-vehiculos.md)). El eje delantero del remolque del DV7 toma los 1,25 m de los demás de la biblioteca.
@@ -2299,7 +2299,7 @@ El manual no lleva código, y se nombra por las siglas de su editor. Se agregan 
 
 Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote al centro de sus dos ejes. «Enganches» da dónde va el pivote desde el eje trasero del tracto: por delante (−). El voladizo trasero es el de la última unidad.
 
-Las cotas y el radio del 4×4 (DV1) y del camión (DV2) son los mismos que en Kenia (RDM 1.3), cuyo manual dibuja también el giro del camión, del bus y del tracto con semirremolque. Este último (DV4) es el DV5 de Kenia y el DV4 de Etiopía, que toman de aquí el pivote: una corrección en uno va a los tres.
+Las cotas y el radio del 4×4 (DV1) y del camión (DV2) son los mismos que en Kenia (RDM 1.3), cuyo manual dibuja también el giro del camión, del bus y del tracto con semirremolque. Este último (DV4) es el DV5 de Kenia y el DV4 de Etiopía, que toman de aquí el pivote: una corrección en uno va a los cuatro, con el de Sierra Leona.
 
 ### Lo que la biblioteca deriva o supone
 
@@ -3082,7 +3082,7 @@ El 4×4 (DV1) tiene las medidas, el radio y el alto del de Kenia (RDM 1.3), y el
 - **El bus lleva las ruedas a ras del costado,** como el de Kenia, cuya figura imprime los mismos tres radios. La Figure 5-2 las dibuja a caballo del costado, sin acotarlas. Con la cara exterior 0,13 m por fuera, los tres radios salen de un mismo ángulo, 40,592°, a 5 cm. No se sigue ese dibujo, porque pide un ángulo mayor y las ruedas de un bus no asoman de su carrocería. A ras del costado, los tres no salen de un mismo ángulo, y rige el menor, el del radio de giro, 40,181°.
 - **La fila del tracto con semirremolque no cierra:** suma 16,2 m, y su largo impreso es 15,2. Cuenta dos veces los 1,2 m que separan los dos ejes del semirremolque: sus 8,4 m llegan al último eje, y su voladizo trasero, 1,8 m, sale del penúltimo. Se toman las cotas de la figura, que suman los 15,0 m que ella imprime. Con los 15,2 m de la tabla, la cola iría 0,20 m más atrás y al girar saldría menos de 1 cm más, y el barrido por dentro sería el mismo.
 - **El ancho:** la tabla da 2,6 m al tracto con semirremolque, y su figura rotula 2,5. Se toma el mayor.
-- **El pivote del semirremolque,** que el manual no acota, va 0,63 m delante del eje trasero del tracto, en el centro del arco con que la figura dibuja el giro del frente del semirremolque. En la de este manual, ese centro se lee 0,59 m delante del eje, a ±0,05 m. La misma figura, más nítida en el manual de Mozambique (*Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas, 2019, Figura 4-3, p. 43), da 0,62 m, y se toman estos, redondeados hacia el lado que más barre, como en el DV4 de Mozambique y en el DV5 de Kenia: una corrección en uno va a los tres. El frente del semirremolque va donde el arco corta los costados, 0,87 m delante del pivote. La traza interior de la figura pide, con los 2,5 m de ancho que rotula, uno de 0,4 a 0,7 m delante del eje, según la salida.
+- **El pivote del semirremolque,** que el manual no acota, va 0,63 m delante del eje trasero del tracto, en el centro del arco con que la figura dibuja el giro del frente del semirremolque. En la de este manual, ese centro se lee 0,59 m delante del eje, a ±0,05 m. La misma figura, más nítida en el manual de Mozambique (*Manual de Dimensionamento Geométrico* de la Administração Nacional de Estradas, 2019, Figura 4-3, p. 43), da 0,62 m, y se toman estos, redondeados hacia el lado que más barre, como en el DV4 de Mozambique y en el DV5 de Kenia: una corrección en uno va a los cuatro, con el de Sierra Leona. El frente del semirremolque va donde el arco corta los costados, 0,87 m delante del pivote. La traza interior de la figura pide, con los 2,5 m de ancho que rotula, uno de 0,4 a 0,7 m delante del eje, según la salida.
 - **La cola del tracto,** que la figura no acota, va 1,35 m detrás de su eje trasero, como en los de AASHTO.
 - **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
 - **Alturas:** la de la tabla, 4,1 m, en el camión, en el bus y en el tracto con semirremolque, con un solo alto por conjunto. El 4×4 toma 2,33 m, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
@@ -3188,6 +3188,67 @@ Algunas filas repiten vehículos que la biblioteca ya trae de otras normas. El D
 - **Otros vehículos que el manual nombra sin dar sus medidas:** el «12.6m urban bus» de los cruces donde giran más de 12 buses por hora (p. 1-36), el «8.8M SERVICE VEHICLE» del plano VT-01, el «Single unit + trailer» de la Table 1.19, con 14 m de radio, y el camión recolector de la p. 1-79, con 12,5 m de radio, cuya figura imprime sus cifras cortadas.
 - **Su tabla de fricción lateral,** la Table 2.32 (p. 2-90): contradice los radios mínimos que ella misma imprime, y con ella Steerline admitiría más velocidad que esos radios. Las cifras están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md), en «Lo que falta».
 - **El volumen de trazado del mismo manual,** *Volume I: Geometric Design* (enero de 2010), al que este remite, no se halló. Podría decir dónde se miden los radios y cuántos ejes llevan los conjuntos.
+
+## Vehículos de diseño de Sierra Leona (SLRA)
+
+Recopilado el 2026-12-24. Fuente: Sierra Leone Roads Authority (SLRA), la administración de carreteras de Sierra Leona, *Manual for Low Volume Roads*, parte A, *Policy, Geometric Design and Road Safety*, 2019. Es el manual de los caminos de poco tránsito, los de menos de 300 vehículos al día (p. 6), y no rige en las carreteras de mayor volumen:
+- Table A.5.2 «Design Vehicle characteristics», p. 43: el alto, el ancho, el largo, los voladizos, la batalla y el radio mínimo de giro de sus cuatro vehículos, cada uno el de un tipo de camino, del F3 al S2;
+- apartado 6.5.3, p. 57; Table A.6.10, p. 65, y apartado 6.7.4, p. 67: los apartaderos, el sobreancho de las curvas y las curvas de retorno;
+- anexo A.2, pp. 94, 100 y 106: la calzada y el radio mínimo de los caminos F2, F1 y S2 sin pavimentar.
+
+Al pie, la tabla dice de dónde viene: «Modified from ERA Manual for Low Volume Roads. 2016», el manual de los mismos caminos de la Ethiopian Roads Authority. Su Table B.6.7 (parte B, p. B-81) trae las cuatro filas con las mismas cifras.
+
+El manual no lleva código, y se nombra por las siglas de su editor. Se agregan tres de los cuatro, con «(SLRA)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `sl-slra-bus` | Single unit bus | 2,60 | 12,10 | 4,10 | 2,10 | 7,60 | — | 2,40 | 12,8 | 40,181° |
+| `sl-slra-camion` | Single unit truck | 2,60 | 11,00 | 4,10 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,753° |
+| `sl-slra-semirremolque` | Truck and semi - trailer | 2,60 | 15,20 | 4,10 | 1,20 | 4,80 + 8,43 | −0,63 | 1,40 | 13,7 | 22,599° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al eje trasero y, en el semirremolque, de su pivote al centro de sus dos ejes. «Enganches» da dónde va el pivote desde el eje trasero del tracto: por delante (−). El voladizo trasero es el de la última unidad.
+
+El bus y el camión tienen las medidas, el radio y el alto de los de Etiopía (`et-era-bus` y `et-era-camion`), y el tracto con semirremolque, los de `et-era-semirremolque`, con 0,20 m más de cola. El bus es, además, casi el CITY-BUS de AASHTO, que mide 9 cm más de largo, pero solo 3,20 m de alto. Se agregan igual, porque quien proyecta en Sierra Leona los busca entre los de su país.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. El manual no dice en qué punto lo mide. Se lee ahí porque ahí lo traza la norma de la que viene la tabla: el manual etíope de 2016 remite, para los giros, al *Geometric Design Manual* de la misma administración (p. B-80), y la Figure 5-3 de este (2013, p. 5-7) lo lleva hasta la trayectoria «OUTER FRONT WHEEL». Leído en la esquina delantera, los ángulos serían de 0,9 a 7,0° mayores, y en el centro del eje delantero, de 2,1 a 3,8° menores.
+- **La batalla del tracto con semirremolque.** La tabla da una sola, 13,2 m, sin repartirla. El manual del que viene la reparte, «4.8+8.4 = 13.2», y la Figure 5-3 reparte los 8,4 m: 7,2 hasta el primer eje del semirremolque y 1,2 entre los dos.
+- **La fila del tracto con semirremolque no cierra:** suma 16,2 m, y su largo impreso es 15,2. Cuenta dos veces los 1,2 m que separan los dos ejes del semirremolque, como la etíope: su batalla llega al último, y su voladizo trasero, 1,8 m, sale del penúltimo. Se toma el largo impreso, con el que la cola termina 0,80 m detrás del último eje y 2,00 m detrás del penúltimo. Con los 16,2 m, al girar saldría 3 cm más, y el resto del barrido sería el mismo. El de Etiopía mide 15,00 m, los de la figura de su manual; el de Sierra Leona no trae figura, y manda su tabla.
+- **El pivote del semirremolque,** que ninguno de los manuales acota, va donde el de Etiopía: 0,63 m delante del eje trasero del tracto, en el centro del arco con que la Figure 5-3 dibuja el giro del frente del semirremolque, leído a escala. Lo llevan también el DV4 de Mozambique y el DV5 de Kenia: una corrección en uno va a los cuatro. Son también los de Etiopía el frente del semirremolque, 0,87 m delante del pivote, y la cola del tracto, 1,35 m detrás de su eje trasero.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla, 4,1 m, en los tres, con un solo alto para el tracto y su semirremolque (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **Articulación y tiempo de tope a tope:** el manual no los da: no se fija la primera, y el segundo son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0). El manual no dibuja sus vehículos.
+- **Dibujos:** el bus es uno urbano, con la forma del de Uganda, que tiene sus mismas medidas. Lleva los colores de los Waka Fine de Freetown, verde, blanco y azul, en franjas, y las puertas a la derecha, porque en Sierra Leona se circula por ese lado. Su techo va a 3,73 m, y el climatizador completa los 4,1 m de la norma. El camión y el tracto llevan la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/slra.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo total y el de cada carrocería, los voladizos y la batalla impresos, los anchos, las alturas, los ejes de la vista lateral, el pivote y las ruedas. Comprueba también que el tracto con semirremolque mide 1,00 m menos que la suma de su fila (`SHORTER_THAN_ITS_ROW`), y que los tres son los de Etiopía, salvo la cola del semirremolque (`LONGER_THAN_ITS_TWIN`). Lo que separa a aquellos de las figuras de su manual está arriba, en su sección, y vale también para estos.
+
+El manual no imprime trayectorias ni anchos barridos. Lo que da son caminos, y la misma prueba pone en ellos los tres vehículos, en giros sostenidos. En la curva del radio mínimo de su camino sin pavimentar, en terreno montañoso, con el sobreancho de la Table A.6.10 para dos carriles:
+
+| Vehículo | Camino | Calzada | Radio en el eje | Sobreancho | Lo que entra el último eje | Lo que queda entre dos que se cruzan |
+|---|---|---|---|---|---|---|
+| Bus | F2 | 6,0 | 30 | 1,5 | 0,98 | −0,78 |
+| Camión | F1 | 7,0 | 30 | 1,5 | 0,71 | 1,19 |
+| Tracto con semirremolque | S2 | 8,0 | 55 | 1,2 | 0,86 | 2,05 |
+
+En metros. «Lo que entra el último eje» es cuánto más cerca del centro pasa que el delantero. De los dos que se cruzan, uno lleva la esquina delantera en el borde de fuera, y el otro, el costado en el de dentro, que ya cuenta el sobreancho.
+
+- **El sobreancho alcanza para lo que el manual lo pide** (pp. 64 y 65). Las ruedas traseras de los tres quedan dentro del camino, y el que va por dentro, con el costado en el borde, no entra con el frente en el carril contrario: al bus le sobran 0,27 m (`SHORT_OF_THE_CENTRE_LINE`).
+- **Aun así, dos buses no se pueden cruzar en la curva de 30 m de un camino F2:** les faltan 0,78 m (`BETWEEN_TWO`), porque el que va por fuera ocupa parte del carril de dentro. De esos caminos, el manual dice que, al cruzarse, los vehículos más grandes pueden tener que bajar la velocidad, y que, si son muchos, se use el ancho de los F1 (p. 57): con sus 7,0 m, entre los dos buses quedan 0,21 m.
+- **Las curvas de retorno,** de 13 m de radio en el eje, como mínimo, y 8 m de ancho, por lo menos (apartado 6.7.4), los admiten de a uno. Con la esquina delantera en el borde de fuera, en un giro sostenido, al bus le sobran por dentro 2,36 m, al camión, 3,40, y al tracto con semirremolque, 1,64 (`ROOM_IN_THE_HAIRPIN`).
+- **Los apartaderos,** de 6,3 m útiles, dejan 1,1 m entre dos vehículos (apartado 6.5.3): son para dos de 2,6 m de ancho, el de los tres.
+
+La misma prueba comprueba el automóvil que no se agregó, contra el P de AASHTO, y los radios mínimos del manual, contra la fricción lateral de Tanzania (abajo).
+
+### Lo que no se agregó
+
+- **El automóvil,** «Passenger car», el de los caminos F3. Es el P de AASHTO, que la biblioteca ya tiene: ninguna cota de su planta difiere en más de 5 cm, ni su radio de giro. Sirve en su lugar el `aashto-p` (Automóvil P 5,79 m), que a giro máximo barre el mismo anillo que la fila de la tabla, a 3 cm. Mide 1,92 m de alto, y no los 1,3 m que imprime el manual, los de un sedán bajo. El manual etíope da esa misma fila a un utilitario 4×4: el de su país es el `et-era-utilitario`, de 2,33 m de alto.
+- **Los vehículos de las carreteras de mayor volumen.** El manual remite a otras normas de la misma administración (Table A.1.1, p. 5) y cita una, *Road Design Manual, Part 1: Geometric Design*, un borrador de 2012 (p. 88). No se halló.
+- **Una tabla de fricción lateral.** El manual no la da. Sus radios mínimos salen de la RGDM 2011 de Tanzania (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md), en «Lo que falta»).
 
 ## Fricción lateral
 

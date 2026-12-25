@@ -314,6 +314,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .sl-slra = Sierra Leona — SLRA
     .ug-urdm = Uganda — URDM
     .et-era = Etiopía — ERA
     .lt-r3601 = Lituania — R 36-01
