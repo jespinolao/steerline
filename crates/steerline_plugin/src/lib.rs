@@ -19,6 +19,9 @@ mod library_views;
 mod lock_to_lock_choice;
 mod mailbox;
 mod names;
+// Lo usará `STLN CLEARANCE`: este permiso se quita con él.
+#[allow(dead_code)]
+mod obstacles;
 mod preview_3d;
 mod profile;
 mod rear_steering;
