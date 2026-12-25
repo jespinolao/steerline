@@ -7,6 +7,8 @@
 
 mod common;
 
+use std::f64::consts::PI;
+
 use common::design::MM;
 use common::design::{
     assert_couplings, assert_keeps_its_table, assert_side_view_axles, assert_wheels_at_the_sides,
@@ -23,12 +25,12 @@ use steerline_engine::Vehicle;
 /// couplings, from the front.
 /// The tails of the truck and of the semi-trailer are those of the dimensioned
 /// drawings, 3,40 and 2,92 m, which add up to the printed lengths: Table 66 prints
-/// 3,70 and 2,98 m. The standard does not dimension the coupling of the trailer: it
-/// stands where the side views of Table 65 and Figure 5 end the drawbar, under the
-/// box of the truck, 1,70 m behind its last axle, read with the 6,20 m from that
-/// axle to the trailer's front one as scale. The standard gives no heights: they
-/// are those of the makers' sheets that each file quotes, never above the 4,0 m of
-/// the legal maximum.
+/// 3,70 and 2,98 m (`TAILS_SHORTER`). The standard does not dimension the coupling
+/// of the trailer: it stands where the side views of Table 65 and Figure 5 end the
+/// drawbar, under the box of the truck, 1,70 m behind its last axle, read with the
+/// 6,20 m from that axle to the trailer's front one as scale. The standard gives no
+/// heights: they are those of the makers' sheets that each file quotes, never above
+/// the 4,0 m of the legal maximum.
 const DESIGNS: [Design; 5] = [
     Design {
         id: "am-hhshn-automovil",
@@ -184,11 +186,16 @@ const TURNS: [Turn; 5] = [
 /// The vehicles whose inner radius is the distance to the centre.
 const FROM_THE_CENTRE: [&str; 2] = ["am-hhshn-camion", "am-hhshn-semirremolque"];
 
-/// How far from its printed radii a model may trace, in metres: the widest gap is
-/// that of the outer radius of the semi-trailer, 0,12 m inside. Three front wheels
-/// trace 0,01 to 0,07 m inside their printed radius, those of the car and of the
-/// two combinations (`LESS_ON_THE_TRACE`).
-const RADII_APART: f64 = 0.12;
+/// The farthest from its printed radii that a model traces, but for the gaps named
+/// below, in metres: the wheel of the bus, outside. Three front wheels trace 0,01 to
+/// 0,07 m inside their printed radius, those of the car and of the two combinations
+/// (`LESS_ON_THE_TRACE`).
+const RADII_APART: f64 = 0.09;
+
+/// How far inside their printed outer radius the truck and the semi-trailer trace, in
+/// metres. The gaps stay in sight here.
+const TRUCK_OUTER_INSIDE: f64 = 0.11;
+const SEMITRAILER_OUTER_INSIDE: f64 = 0.12;
 
 /// How much less those three would turn with half the width of the trace of their
 /// wheel on that radius, as the figures measure it, in degrees; the other two would
@@ -236,9 +243,14 @@ const TRUCK_NARROWER: f64 = 0.32;
 /// tail, as in the plan of Figure 5 (`the_coupling_of_the_plan_sweeps_less`).
 const TRAIN_WIDER: f64 = 0.42;
 
-/// How much less than its figure any other may sweep, in metres: the bus, whose
-/// figure fits a wheelbase of 7,0 m and not of 6,90, sweeps 0,10 m less.
-const WIDTHS_APART: f64 = 0.10;
+/// How much less than its figure the bus sweeps, in metres: the figure fits a
+/// wheelbase of 7,0 m, and not of 6,90
+/// (`the_figure_of_the_bus_fits_a_longer_wheelbase`).
+const BUS_NARROWER: f64 = 0.10;
+
+/// The farthest from the width of its figure that any other sweeps, in metres: the
+/// semi-trailer, less.
+const WIDTHS_APART: f64 = 0.04;
 
 /// The turns that each figure draws, in degrees.
 const SWEEPS: [f64; 6] = [30.0, 60.0, 90.0, 120.0, 150.0, 180.0];
@@ -442,6 +454,7 @@ fn half_turn(v: &Vehicle) -> Traces {
 /// but for the gaps named above.
 #[test]
 fn each_vehicle_drives_the_turn_of_its_figure() {
+    let (mut radii_apart, mut widths_apart) = (0.0_f64, 0.0_f64);
     for turn in &TURNS {
         let id = turn.id;
         let v = vehicle(id);
@@ -459,8 +472,12 @@ fn each_vehicle_drives_the_turn_of_its_figure() {
         );
         let known = match id {
             "am-hhshn-bus" => [None, Some(BUS_OUTER_OUTSIDE), Some(BUS_INNER_OUTSIDE)],
-            "am-hhshn-camion" => [None, None, Some(TRUCK_INNER_OUTSIDE)],
-            "am-hhshn-semirremolque" => [None, None, Some(-SEMITRAILER_INNER_INSIDE)],
+            "am-hhshn-camion" => [None, Some(-TRUCK_OUTER_INSIDE), Some(TRUCK_INNER_OUTSIDE)],
+            "am-hhshn-semirremolque" => [
+                None,
+                Some(-SEMITRAILER_OUTER_INSIDE),
+                Some(-SEMITRAILER_INNER_INSIDE),
+            ],
             "am-hhshn-camion-remolque" => [None, None, Some(-TRAIN_INNER_INSIDE)],
             _ => [None; 3],
         };
@@ -471,7 +488,7 @@ fn each_vehicle_drives_the_turn_of_its_figure() {
             let gap = model - printed;
             match known {
                 Some(known) => assert!((gap - known).abs() < 1e-9, "{id}: {gap:.2} m"),
-                None => assert!(gap.abs() < RADII_APART + 1e-9, "{id}: {gap:.2} m"),
+                None => radii_apart = radii_apart.max(gap.abs()),
             }
         }
         let (drawn, model) = turn.axle;
@@ -482,16 +499,17 @@ fn each_vehicle_drives_the_turn_of_its_figure() {
         let narrower = drawn - model;
         let known = match id {
             "am-hhshn-camion" => Some(TRUCK_NARROWER),
+            "am-hhshn-bus" => Some(BUS_NARROWER),
             "am-hhshn-camion-remolque" => Some(-TRAIN_WIDER),
             _ => None,
         };
         match known {
             Some(known) => assert!((narrower - known).abs() < 1e-9, "{id}"),
-            None => assert!(
-                narrower.abs() < WIDTHS_APART + 1e-9,
-                "{id}: {narrower:.2} m narrower"
-            ),
+            None => widths_apart = widths_apart.max(narrower.abs()),
         }
+    }
+    for (apart, known) in [(radii_apart, RADII_APART), (widths_apart, WIDTHS_APART)] {
+        assert!((apart - known).abs() < 1e-9, "{apart:.2} m, not {known} m");
     }
 }
 
@@ -566,6 +584,62 @@ fn move_rear_axle(v: &mut Vehicle, back: f64, radius: f64) {
     let half = unit.width / 2.0;
     let l = v.wheelbase();
     v.max_steer = (l / ((radius * radius - l * l).sqrt() - half)).atan();
+}
+
+/// Table 66 prints the tail of the truck and that of the semi-trailer longer than the
+/// dimensioned drawings: (vehicle id, how far behind the last axle the row puts the
+/// tail, how long the vehicle would then be, and not the 12,00 and 16,50 m that the
+/// row prints, and how much less the tail swings out where the drawings put it), in
+/// metres: going into the turn of its figure, and with the wheels at full lock before
+/// it moves. The gaps stay in sight here.
+const TAILS_SHORTER: [(&str, f64, f64, [f64; 2]); 2] = [
+    ("am-hhshn-camion", 3.70, 12.30, [0.08, 0.13]),
+    ("am-hhshn-semirremolque", 2.98, 16.56, [0.02, 0.02]),
+];
+
+/// The tail of each one, with the overhang of the drawings and with that of the table.
+#[test]
+fn two_tails_swing_out_less_than_with_the_overhang_of_their_row() {
+    for (id, row, length, less) in TAILS_SHORTER {
+        let design = DESIGNS.iter().find(|d| d.id == id).unwrap();
+        let longer = row - (design.length - design.axles[design.axles.len() - 1]);
+        assert!((design.length + longer - length).abs() < MM, "{id}");
+        let v = vehicle(id);
+        let radius = v.min_front_axle_radius();
+        // From rest along x, with the wheels turned before it moves.
+        let from_rest = Path {
+            start: Pose {
+                x: 0.0,
+                y: -radius,
+                heading: 0.0,
+            },
+            segments: vec![
+                Segment::Pivot {
+                    from_steer: 0.0,
+                    to_steer: v.max_steer,
+                    turn: v.max_steer,
+                },
+                Segment::Arc { radius, sweep: PI },
+            ],
+        };
+        let turns = [drive(&v, 180.0), simulate(&v, &from_rest, 0.01)];
+        let last = v.units.last().unwrap();
+        let half = last.width / 2.0;
+        for (frames, less) in turns.iter().zip(less) {
+            // How far the tail goes past the line of the side before the turn.
+            let swing = |overhang: f64| {
+                frames
+                    .iter()
+                    .map(|f| f.units.last().unwrap().world_point(-overhang, -half).1)
+                    .map(|y| -radius - half - y)
+                    .fold(0.0, f64::max)
+            };
+            let here = swing(last.rear_overhang);
+            let there = swing(last.rear_overhang + longer);
+            println!("{id}: {here:.3} m, and {there:.3} m with the overhang of its row");
+            assert!((there - here - less).abs() < 0.0075, "{id}: {here:.3} m");
+        }
+    }
 }
 
 /// With the plan that Figure 3 draws, read to scale, the truck sweeps as much as

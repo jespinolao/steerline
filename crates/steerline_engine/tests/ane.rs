@@ -110,6 +110,50 @@ fn each_body_keeps_its_length() {
     }
 }
 
+const SEMITRAILER: &str = "mz-ane-semirremolque";
+
+/// How much shorter than Tabela 4-1 prints the tractor-semitrailer is, in metres, as
+/// on Ethiopia's, the same vehicle (tests/era.rs). Its row prints 15,2 m and adds up
+/// to 16,2: its wheelbase reaches the last axle, and its rear overhang starts at the
+/// one before. The dimensions of Figura 4-3 add up to the 15,0 m that it prints, and
+/// they govern. The gap stays in sight here.
+const SHORTER_THAN_ITS_TABLE: f64 = 0.20;
+
+/// The row and the figure agree but for the 1,2 m of the pair, which the row counts
+/// twice. With the length of the table, only the tail would go farther back: in the
+/// turn of 180°, neither the inner path nor that of the front corner would change,
+/// and the tail would swing out less than 1 cm more.
+#[test]
+fn the_semitrailer_has_the_length_of_its_figure() {
+    let row: f64 = [1.2, 13.2, 1.8].iter().sum();
+    let figure: f64 = [1.2, 4.8, 7.2, 1.2, 0.6].iter().sum();
+    assert!((row - 1.2 - figure).abs() < 1e-9, "{row}, {figure} m");
+    assert!((15.2 - figure - SHORTER_THAN_ITS_TABLE).abs() < 1e-9);
+    assert!((DESIGNS[3].length - figure).abs() < 1e-9);
+    let v = vehicle(SEMITRAILER);
+    let mut longer = v.clone();
+    let trailer = &mut longer.units[1];
+    trailer.length += SHORTER_THAN_ITS_TABLE;
+    trailer.rear_overhang += SHORTER_THAN_ITS_TABLE;
+    let (short, long) = (table_turn_of(&v, 13.7), table_turn_of(&longer, 13.7));
+    assert!((short.inner - long.inner).abs() < 1e-9, "{} m", long.inner);
+    assert!((short.outer - long.outer).abs() < 1e-9, "{} m", long.outer);
+    // How far the tail goes past the line of the side on which the turn starts.
+    let swing = |v: &Vehicle| {
+        let (tail, half) = (v.units[1].rear_overhang, v.units[1].width / 2.0);
+        simulate(v, &turn_of(v, 13.7, 180.0), 0.01)
+            .iter()
+            .map(|f| -f.units[1].world_point(-tail, -half).1)
+            .fold(0.0, f64::max)
+    };
+    let (here, there) = (swing(&v), swing(&longer));
+    println!("the tail swings out {here:.4} m, and {there:.4} m with the table's length");
+    assert!(
+        (0.0..0.01).contains(&(there - here)),
+        "{here:.4}, {there:.4}"
+    );
+}
+
 /// The height that Tabela 4-1 prints for each vehicle («Altura (m)»), in metres, in
 /// the order of `DESIGNS`.
 const PRINTED_HEIGHTS: [f64; 4] = [1.3, 4.3, 4.3, 4.3];
@@ -191,6 +235,23 @@ fn at_full_lock_the_truck_sweeps_more_than_its_figure() {
     let t = table_turn(id, 12.8);
     let gap = (t.outer - t.inner_wheel) - (front - inner);
     assert!((gap - 0.10).abs() < 0.01, "{gap:.3} m");
+}
+
+/// How far outside the path that its figure draws the inner rear wheel of each passes
+/// at full lock, in metres: the figures turn on 12,5 m, and the 12,8 and 13,7 m of
+/// Tabela 4-1 ask for the smaller angle, which governs. The gaps stay in sight here:
+/// the truck sweeps more than its figure all the same, and the tractor-semitrailer,
+/// less (`SEMITRAILER_NARROWER`).
+const INNER_OUTSIDE_THE_FIGURES: [f64; 2] = [0.22, 1.44];
+
+/// The 180° turn of each one on the radius of the table, against its figure.
+#[test]
+fn at_full_lock_each_one_passes_outside_the_path_of_its_figure() {
+    let on_the_table = [12.8, 13.7].into_iter().zip(INNER_OUTSIDE_THE_FIGURES);
+    for ((id, _, _, drawn), (radius, outside)) in FIGURES.into_iter().zip(on_the_table) {
+        let gap = table_turn(id, radius).inner_wheel - drawn;
+        assert!((gap - outside).abs() < 0.01, "{id}: {gap:.3} m");
+    }
 }
 
 /// The turn of the figures, up to `exit` degrees: `v` comes along x, puts its outer
@@ -413,6 +474,11 @@ const OVER_THE_RING: [(&str, [f64; 3]); 4] = [
     ("mz-ane-semirremolque", [1.17, 0.77, 0.27]),
 ];
 
+/// How far outside R1 the inner side of the tractor-semitrailer passes, ring by ring,
+/// in metres: it takes less than the ring of that other vehicle, as Ireland's does on
+/// the same table (tests/dn_geo_03060.rs). The gaps stay in sight here.
+const SEMITRAILER_CLEAR_OF_THE_RING: [f64; 8] = [3.59, 2.59, 1.59, 0.97, 0.88, 0.75, 0.71, 0.64];
+
 /// Round every roundabout of the table, the inner side of each vehicle stays outside
 /// R1, and its front corner passes on R2, but for those that it cannot turn in.
 #[test]
@@ -428,6 +494,10 @@ fn each_vehicle_goes_round_the_roundabouts_inside_their_rings_or_at_full_lock() 
                 "{id}: {outer:.3}, {r2} m"
             );
             assert!(inner > r1, "{id}: {inner:.3} m, inside {r1} m");
+            if id == SEMITRAILER {
+                let (clear, known) = (inner - r1, SEMITRAILER_CLEAR_OF_THE_RING[n]);
+                assert!((clear - known).abs() < 0.01, "{r1} m: {clear:.3} m clear");
+            }
         }
     }
 }

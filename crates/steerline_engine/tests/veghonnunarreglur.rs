@@ -270,9 +270,17 @@ const INNER_PATH_OUTSIDE: [(&str, f64); 6] = [
 /// guide, and has its third axle 3,90 m behind the joint, not 5,00 m.
 const ARTICULATED_BUS_INSIDE: f64 = 0.34;
 
-/// How much less than its plate a model may sweep, in metres: the longest truck
-/// with trailer, whose inner path passes 0,24 m outside, sweeps 0,11 m less.
-const NARROWER: f64 = 0.12;
+/// How much less than their plates the coach and the longer truck with trailer, whose
+/// inner paths pass 0,30 and 0,24 m outside, sweep, in metres. The gaps stay in sight
+/// here.
+const NARROWER: [(&str, f64); 2] = [
+    ("is-vhr-bus-3-ejes", 0.10),
+    ("is-vhr-camion-remolque-25", 0.11),
+];
+
+/// The most that any other sweeps less than its plate, in metres: the shorter truck
+/// with trailer. The plates are read to 5 cm.
+const NARROWER_AT_MOST: f64 = 0.07;
 
 /// How far inside the curve of its plate the outer front corner of the car
 /// passes, in metres: the model puts it on the printed 5,97 m, and on the plate it
@@ -341,20 +349,32 @@ fn each_inner_path_reaches_the_printed_radius_but_for_the_known_gaps() {
     assert!(failures.is_empty(), "{failures:#?}");
 }
 
-/// Each model sweeps the width of its plate, or up to 12 cm less, and never over
-/// 10 cm more, but for the articulated bus: with the axles of its side view it
-/// sweeps 0,42 m more than the bus that its plate draws.
+/// Each model sweeps the width of its plate, or up to 7 cm less, and never over
+/// 10 cm more, but for the two of `NARROWER` and for the articulated bus: with the
+/// axles of its side view it sweeps 0,42 m more than the bus that its plate draws.
 #[test]
 fn each_model_sweeps_the_width_of_its_plate() {
     let mut failures = Vec::new();
+    let mut narrowest = 0.0_f64;
     for p in &PLATES {
         let (inner, corner) = plate_turn(&vehicle(p.id));
         let swept = corner - inner;
         println!("{}: sweeps {swept:.3} m against {} m", p.id, p.swept);
         let more = if p.id == ARTICULATED_BUS { 0.43 } else { 0.10 };
-        if !(-NARROWER..=more).contains(&(swept - p.swept)) {
+        let wider = swept - p.swept;
+        let kept = match NARROWER.iter().find(|n| n.0 == p.id) {
+            Some(&(_, narrower)) => (wider + narrower).abs() < 0.01,
+            None => {
+                narrowest = narrowest.max(-wider);
+                wider <= more
+            }
+        };
+        if !kept {
             failures.push(format!("{}: {swept:.3} m, not {} m", p.id, p.swept));
         }
+    }
+    if (narrowest - NARROWER_AT_MOST).abs() > 0.01 {
+        failures.push(format!("another one, {narrowest:.3} m less than its plate"));
     }
     assert!(failures.is_empty(), "{failures:#?}");
 }

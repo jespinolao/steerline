@@ -202,31 +202,31 @@ const INNER_FIT: f64 = 0.003;
 /// The figures whose inner radius no angle within the published radius of
 /// the outer front wheel reaches in the 180° turn, not even the RED's, which
 /// would put that wheel inside it (each vehicle's file gives the numbers):
-/// how far outside the figure's, in metres, the model's inner path may pass.
+/// how far outside the figure's, in metres, the model's inner path passes.
 /// Opening the rear wheels to reach it would put them 0,52 to 1,51 m beyond
 /// the body side. The radius of the wheel governs, by the maintainer's
 /// decision (2026-12-09), an exception AGENTS.md declares («The DNIT's
 /// figures»), and the difference stays in sight here.
 const INNER_UNREACHED: [(&str, f64); 5] = [
-    ("br-dnit-o", 0.70),
-    ("br-dnit-or", 0.53),
-    ("br-dnit-bt7", 0.58),
-    ("br-dnit-bt9", 1.42),
-    ("br-dnit-btl", 1.52),
+    ("br-dnit-o", 0.69),
+    ("br-dnit-or", 0.52),
+    ("br-dnit-bt7", 0.57),
+    ("br-dnit-bt9", 1.41),
+    ("br-dnit-btl", 1.51),
 ];
 
 /// The O's figure prints a «máx» of 14,40 m that its own plan does not reach
 /// within the published radius of the outer front wheel: at steady lock its
 /// front corner turns at √(R² + 2 L a + a²) = 14,148 m, with a the front
-/// overhang. How far inside it, in metres, its outer path may fall, by the
-/// same decision (AGENTS.md, «The DNIT's figures»).
-const OUTER_UNREACHED: [(&str, f64); 1] = [("br-dnit-o", 0.27)];
+/// overhang. How far inside it, in metres, its outer path falls, by the same
+/// decision (AGENTS.md, «The DNIT's figures»).
+const OUTER_UNREACHED: [(&str, f64); 1] = [("br-dnit-o", 0.26)];
 
 /// Turned at full lock, each model traces its figure's 180° turn: its inner
 /// path on the figure's «mín» or inside it, the CA and the CG within
-/// `INNER_FIT`, those of `INNER_UNREACHED` outside it by no more than their
-/// allowance; and its outer front corner on the figure's «máx» or outside
-/// it, by at most `SLACK` inside, or the O's allowance.
+/// `INNER_FIT`, those of `INNER_UNREACHED` outside it by their gap, to the
+/// centimetre; and its outer front corner on the figure's «máx» or outside
+/// it, by at most `SLACK` inside, or the O's gap, to the centimetre.
 #[test]
 fn each_model_traces_its_figures_turn() {
     let mut failures = Vec::new();
@@ -237,15 +237,10 @@ fn each_model_traces_its_figures_turn() {
             t.inner, t.outer, t.articulation, t.last_articulation
         );
         match INNER_UNREACHED.iter().find(|u| u.0 == id) {
-            Some(&(_, allowance)) => {
-                if t.inner > min + allowance {
+            Some(&(_, outside)) => {
+                if (t.inner - min - outside).abs() > 0.01 {
                     failures.push(format!(
-                        "{id}: inner path {:.4} m more than {allowance} m outside the figure's {min} m",
-                        t.inner
-                    ));
-                } else if t.inner <= min {
-                    failures.push(format!(
-                        "{id}: inner path {:.4} m reaches the figure's {min} m: drop its allowance",
+                        "{id}: inner path {:.4} m, not {outside} m outside the figure's {min} m",
                         t.inner
                     ));
                 }
@@ -265,13 +260,14 @@ fn each_model_traces_its_figures_turn() {
             }
         }
         if let Some(max) = max {
-            let allowance = OUTER_UNREACHED
-                .iter()
-                .find(|u| u.0 == id)
-                .map_or(SLACK, |u| u.1);
-            if t.outer < max - allowance {
+            let inside = max - t.outer;
+            let kept = match OUTER_UNREACHED.iter().find(|u| u.0 == id) {
+                Some(&(_, known)) => (inside - known).abs() <= 0.01,
+                None => inside <= SLACK,
+            };
+            if !kept {
                 failures.push(format!(
-                    "{id}: outer path {:.4} m more than {allowance} m inside the figure's {max} m",
+                    "{id}: outer path {:.4} m, {inside:.4} m inside the figure's {max} m",
                     t.outer
                 ));
             }

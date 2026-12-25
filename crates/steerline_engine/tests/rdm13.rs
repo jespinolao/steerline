@@ -167,23 +167,27 @@ fn each_body_keeps_its_length() {
     }
 }
 
-/// The tractor-semitrailer (DV5), and the same vehicle in the manual of Mozambique,
-/// which prints the same lengths and the same figure. Kenya's Figure 3.7 redraws it
-/// out of scale, and the king pin can only be read on Mozambique's Figura 4-3.
+/// The tractor-semitrailer (DV5), and the same vehicle in the manuals of Mozambique
+/// and of Ethiopia, which draw the same figure with the same lengths. Kenya's Figure
+/// 3.7 redraws it out of scale, and the king pin of the three is read on Mozambique's
+/// Figura 4-3, the sharpest: a correction to one goes to the three.
 const SEMITRAILER: &str = "ke-rdm-semirremolque-15";
-const THE_SAME_IN_MOZAMBIQUE: &str = "mz-ane-semirremolque";
+const THE_SAME_ELSEWHERE: [&str; 2] = ["mz-ane-semirremolque", "et-era-semirremolque"];
 
-/// The two have the same plan and the same steering angle, so what tests/ane.rs
-/// finds of the other one at the six exits of that figure holds for this one too.
+/// The three have the same plan and the same steering angle, so what tests/ane.rs
+/// finds of Mozambique's at the six exits of that figure holds for this one too.
 #[test]
-fn the_semitrailer_has_the_king_pin_of_mozambiques() {
-    let [kenya, mozambique] = [SEMITRAILER, THE_SAME_IN_MOZAMBIQUE].map(|id| {
+fn the_semitrailer_has_the_king_pin_of_mozambiques_and_of_ethiopias() {
+    let plan_and_angle = |id: &str| {
         let mut v = vehicle(id);
         // Each height names its own manual.
         v.units.iter_mut().for_each(|u| u.height = None);
         (v.units, v.max_steer)
-    });
-    assert_eq!(kenya, mozambique);
+    };
+    let kenya = plan_and_angle(SEMITRAILER);
+    for id in THE_SAME_ELSEWHERE {
+        assert_eq!(kenya, plan_and_angle(id), "{id}");
+    }
 }
 
 /// The radii that Figure 3.7 prints for the tractor-semitrailer, in metres: that of
@@ -264,21 +268,34 @@ const BUS_OUTER: f64 = 14.1;
 const BUS_INNER: f64 = 7.4;
 
 /// How far outside the printed inner radius the bus's inner side passes, in
-/// metres: the three radii of the figure are not those of one angle, and the
-/// smallest angle, that of its turning radius, governs. The gap stays in
-/// sight here.
+/// metres: in a steady turn, and in the 180° turn with its outer front wheel on
+/// the 12,8 m from the start, which ends before the bus gets there. The three
+/// radii of the figure are not those of one angle, and the smallest angle, that
+/// of its turning radius, governs. The gaps stay in sight here.
 const BUS_INNER_UNREACHED: f64 = 0.30;
+const BUS_INNER_UNREACHED_IN_180: f64 = 0.35;
 
 /// The bus's front corner passes on the printed outer radius, or up to 5 cm
 /// outside it.
 #[test]
 fn the_bus_turns_on_the_outer_radius_of_its_figure() {
     let v = vehicle("ke-rdm-bus");
-    let (outer, inner) = steady_radii(&v, v.min_front_axle_radius());
-    println!("outer {outer:.3} m against {BUS_OUTER} m, inner {inner:.3} m against {BUS_INNER} m");
-    assert!((0.0..=0.05).contains(&(outer - BUS_OUTER)), "{outer:.3}");
-    assert!(
-        (inner - BUS_INNER - BUS_INNER_UNREACHED).abs() < 0.01,
-        "{inner:.3}"
-    );
+    let steady = steady_radii(&v, v.min_front_axle_radius());
+    let half_circle = table_turn_of(&v, 12.8);
+    for ((outer, inner), unreached) in [
+        (steady, BUS_INNER_UNREACHED),
+        (
+            (half_circle.outer, half_circle.inner),
+            BUS_INNER_UNREACHED_IN_180,
+        ),
+    ] {
+        println!(
+            "outer {outer:.3} m against {BUS_OUTER} m, inner {inner:.3} m against {BUS_INNER} m"
+        );
+        assert!((0.0..=0.05).contains(&(outer - BUS_OUTER)), "{outer:.3}");
+        assert!(
+            (inner - BUS_INNER - unreached).abs() < 0.01,
+            "{inner:.3}, not {unreached} m outside"
+        );
+    }
 }

@@ -120,7 +120,7 @@ const TURNS: [(&str, f64, f64); 6] = [
 const APART: f64 = 0.02;
 
 /// The bus's inner path passes this much farther from the centre than the
-/// figure's, in metres.
+/// figure's, in metres, to the centimetre. The gap stays in sight here.
 const BUS_INNER_FARTHER: f64 = 0.04;
 
 /// With the outer face of the outer front wheel on the smallest radius of the
@@ -139,12 +139,12 @@ fn each_model_turns_on_the_radii_of_its_figure() {
             "{id}: outer {:.4} m against {outer} m, inner {model:.4} m against {inner} m",
             t.outer
         );
-        let expected = if id == "tw-motc-bus" {
-            inner + BUS_INNER_FARTHER
+        let (expected, apart) = if id == "tw-motc-bus" {
+            (inner + BUS_INNER_FARTHER, 0.01)
         } else {
-            inner
+            (inner, APART)
         };
-        if (t.outer - outer).abs() > APART || (model - expected).abs() > APART {
+        if (t.outer - outer).abs() > APART || (model - expected).abs() > apart {
             failures.push(format!(
                 "{id}: {:.3} and {model:.3} m, not {outer} and {expected:.2} m",
                 t.outer

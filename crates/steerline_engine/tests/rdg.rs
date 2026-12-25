@@ -229,10 +229,11 @@ const TRUCK_INNER_UNREACHED: f64 = 0.62;
 /// (`the_figure_of_the_t_17_turns_its_semi_trailer_on_the_last_axle`).
 const SEMI_TRAILER_INNER_UNREACHED: f64 = 0.97;
 
-/// The others pass inside theirs or up to 0,08 m outside, on the L-9, and at
-/// most 0,16 m inside, but for the T-21: 0,61 m, on the safe side. Its figure
-/// prints 2,9 m and draws, to scale, 2,2 m.
+/// The same for the L-9: little more than the rounding of the printed radii.
 const INNER_OUTSIDE: f64 = 0.08;
+
+/// The others pass inside theirs, by 0,16 m at most, but for the T-21: 0,61 m, on
+/// the safe side. Its figure prints 2,9 m and draws, to scale, 2,2 m.
 const INNER_INSIDE: f64 = 0.16;
 const LONG_SEMI_TRAILER_INNER_INSIDE: f64 = 0.61;
 
@@ -279,6 +280,7 @@ fn each_model_turns_on_the_radii_of_its_figure() {
         );
         let outside = turn.inner.1 - turn.inner.0;
         let gap = match id {
+            "gh-rdg-camion-9" => Some(INNER_OUTSIDE),
             "gh-rdg-camion-12" => Some(TRUCK_INNER_UNREACHED),
             "gh-rdg-semirremolque-17" => Some(SEMI_TRAILER_INNER_UNREACHED),
             "gh-rdg-semirremolque-21" => Some(-LONG_SEMI_TRAILER_INNER_INSIDE),
@@ -287,7 +289,7 @@ fn each_model_turns_on_the_radii_of_its_figure() {
         if let Some(gap) = gap {
             assert!((outside - gap).abs() < 1e-9, "{id}: {outside:.2} m");
         } else {
-            let near = (-INNER_INSIDE - 1e-9)..=(INNER_OUTSIDE + 1e-9);
+            let near = (-INNER_INSIDE - 1e-9)..0.0;
             assert!(near.contains(&outside), "{id}: {outside:.2} m");
         }
     }
@@ -390,13 +392,17 @@ const DRAWN: [(&str, [f64; 6]); 4] = [
 /// in metres. In that of 180° the figure prints 5,9 m and draws 6,17 m.
 const SEMI_TRAILER_OUTSIDE_ITS_DRAWING: [f64; 6] = [0.31, 0.32, 0.34, 0.43, 0.54, 0.70];
 
-/// How closely the other three follow theirs, in metres: to 0,21 m the L-9, which
-/// passes outside it in the turns of 30° and 60°; to 0,18 m the bus, inside it in
-/// that of 180°; and to 0,10 m the T-21, outside it in that turn too.
-const DRAWING: [(&str, f64); 3] = [
-    ("gh-rdg-camion-9", 0.215),
-    ("gh-rdg-bus-12", 0.185),
-    ("gh-rdg-semirremolque-21", 0.105),
+/// The same for the other three, less than 0 where the wheel passes inside: the L-9
+/// keeps up to 0,21 m outside, in the turns of 30° and 60°; the bus, up to 0,09 m
+/// outside and 0,18 m inside; and the T-21, up to 0,10 m outside. The gaps stay in
+/// sight here.
+const DRAWING: [(&str, [f64; 6]); 3] = [
+    ("gh-rdg-camion-9", [0.21, 0.21, 0.15, 0.08, 0.05, 0.03]),
+    ("gh-rdg-bus-12", [0.09, 0.06, 0.01, -0.09, -0.14, -0.18]),
+    (
+        "gh-rdg-semirremolque-21",
+        [0.07, 0.07, 0.06, 0.07, 0.08, 0.10],
+    ),
 ];
 
 /// How near the centre of its circle the inner rear wheel of `v` comes in a turn
@@ -428,7 +434,7 @@ fn inner_wheel(v: &Vehicle, degrees: f64) -> f64 {
 }
 
 /// In the six turns of its figure, each model comes as near the centre as the
-/// drawing, but for the T-17, which stays farther out.
+/// drawing, but for the gaps named above, to the centimetre.
 #[test]
 fn the_inner_wheels_follow_the_six_turns_of_the_figures() {
     for (id, drawn) in DRAWN {
@@ -437,12 +443,11 @@ fn the_inner_wheels_follow_the_six_turns_of_the_figures() {
             let outside = inner_wheel(&v, degrees) - drawn;
             let told = format!("{id}, {degrees}°: {outside:+.3} m, {drawn}");
             println!("{told}");
-            if let Some(&(_, most)) = DRAWING.iter().find(|d| d.0 == id) {
-                assert!(outside.abs() < most, "{told}");
-            } else {
-                let gap = SEMI_TRAILER_OUTSIDE_ITS_DRAWING[k];
-                assert!((outside - gap).abs() < 0.01, "{told}");
-            }
+            let gaps = match DRAWING.iter().find(|d| d.0 == id) {
+                Some((_, gaps)) => gaps,
+                None => &SEMI_TRAILER_OUTSIDE_ITS_DRAWING,
+            };
+            assert!((outside - gaps[k]).abs() < 0.01, "{told}");
         }
     }
 }

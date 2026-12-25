@@ -261,6 +261,28 @@ fn each_body_clears_the_circles_of_its_diagram() {
     assert!(failures.is_empty(), "{failures:#?}");
 }
 
+/// Two of those diagrams label the clear space that they leave from the inner circle:
+/// (vehicle id, that circle, the clear space, how far outside it the inner side
+/// passes), in metres. The radius of the wheel, which governs, puts the car 5 cm
+/// farther out, and the fire appliance, 34 cm: its diagram contradicts its own label,
+/// and draws the inner side where the model passes, to 2 cm. The gaps stay in sight
+/// here.
+const BEYOND_THE_LABELLED_CLEARANCE: [(&str, f64, f64, f64); 2] = [
+    ("hk-tpdm-automovil", 3.60, 0.38, 0.05),
+    ("hk-tpdm-bomberos", 6.10, 0.60, 0.34),
+];
+
+#[test]
+fn two_inner_sides_leave_more_than_the_labelled_clearance() {
+    for (id, circle, clearance, beyond) in BEYOND_THE_LABELLED_CLEARANCE {
+        let v = vehicle(id);
+        let (_, inner) = steady_radii(&v, v.min_front_axle_radius());
+        let gap = inner - circle - clearance;
+        println!("{id}: {gap:.3} m beyond the {clearance} m of its diagram");
+        assert!((gap - beyond).abs() < 0.01, "{id}: {gap:.3} m");
+    }
+}
+
 /// Diagram 2.2.3.5 also draws the path of the inner rear wheel of the
 /// semi-trailer, Ø 7,6 m. Its front corner, 600 mm inside the outer circle,
 /// asks for a smaller angle than the circle of the wheel, and the library takes

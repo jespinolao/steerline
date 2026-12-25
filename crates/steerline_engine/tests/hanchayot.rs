@@ -292,17 +292,17 @@ const INSIDE_THE_LEGAL_INNER: [(&str, f64); 2] = [
 const LONG_SEMI_TRAILER_INNER: (f64, f64) = (2.83, 2.85);
 
 /// The four vehicles whose figure draws a wider turn than the radius it labels:
-/// how far outside that radius its line puts the front corner, and how much more
-/// room than the model at full lock its 180° turn takes from side to side, in
-/// metres. That line would give an angle 1,0° to 2,9° smaller, but the printed
-/// radius governs: 12,50 m is the largest that the traffic regulations allow
+/// how far outside that radius its line puts the front corner, in metres; how much
+/// smaller the angle of that line would be, in degrees; and how much more room than
+/// the model at full lock its 180° turn takes from side to side, in metres. The
+/// printed radius governs: 12,50 m is the largest that the traffic regulations allow
 /// (note 1 of Table 2.1), and only on its 9,50 m does the service vehicle give the
 /// inner radius and the width printed. The gaps stay in sight here.
-const DRAWN_WIDER: [(&str, f64, f64); 4] = [
-    ("il-hanchayot-vehiculo-servicio", 0.15, 0.32),
-    ("il-hanchayot-bus", 0.62, 1.30),
-    ("il-hanchayot-bus-articulado", 0.26, 0.56),
-    ("il-hanchayot-bus-articulado-largo", 0.40, 0.84),
+const DRAWN_WIDER: [(&str, f64, f64, f64); 4] = [
+    ("il-hanchayot-vehiculo-servicio", 0.15, 1.35, 0.32),
+    ("il-hanchayot-bus", 0.62, 2.88, 1.30),
+    ("il-hanchayot-bus-articulado", 0.26, 0.99, 0.56),
+    ("il-hanchayot-bus-articulado-largo", 0.40, 1.85, 0.84),
 ];
 
 /// At full lock, with its front corner on the printed radius, each model sweeps
@@ -480,7 +480,7 @@ fn only_four_figures_draw_a_wider_turn_than_they_label() {
         let outside = corner - turn.radius;
         let smaller = (v.max_steer - (v.wheelbase() / line).asin()).to_degrees();
         println!("{id}: corner {outside:.2} m outside, angle {smaller:.2}° smaller");
-        let Some((_, known, room)) = DRAWN_WIDER.iter().find(|k| k.0 == id) else {
+        let Some((_, known, angle, room)) = DRAWN_WIDER.iter().find(|k| k.0 == id) else {
             assert!(outside < 0.0, "{id}: {outside:.2} m outside");
             assert!(smaller < 0.0, "{id}: {smaller:.2}° smaller");
             continue;
@@ -490,8 +490,8 @@ fn only_four_figures_draw_a_wider_turn_than_they_label() {
             "{id}: {outside:.2} m outside"
         );
         assert!(
-            (0.95..2.95).contains(&smaller),
-            "{id}: {smaller:.2}° smaller"
+            (smaller - angle).abs() < 0.0075,
+            "{id}: {smaller:.3}° smaller"
         );
         let more = side_to_side(&v, line) - side_to_side(&v, v.min_front_axle_radius());
         println!("{id}: {more:.4} m more room from side to side");

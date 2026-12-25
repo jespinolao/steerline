@@ -9,13 +9,15 @@
 
 mod common;
 
+use std::f64::consts::FRAC_PI_2;
+
 use common::design::{
     assert_couplings, assert_keeps_its_table, assert_side_view_axles, assert_wheels_at_the_sides,
     Design,
 };
 use common::{outer_wheel_path, steady_radii, vehicle};
 use steerline_engine::kinematics::simulate;
-use steerline_engine::path::{stop_and_steer, Click, Path, Pose, Solved};
+use steerline_engine::path::{stop_and_steer, Click, Path, Pose, Segment, Solved};
 use steerline_engine::sweep::unit_outline;
 use steerline_engine::{RearSteering, Vehicle};
 
@@ -188,7 +190,8 @@ fn every_wheel_stands_at_the_side_of_its_unit() {
 /// *Kørekurver 1:200*, and that of the 25 m bus of 1-12-2019, in *Kørekurver
 /// for 25 m bus, Køremåde B, 1:200*. That bus has no angle in Figur 6.7: its
 /// plate prints 42 gon, the edition of 2019, Figur 6.5, 47 gon and 42
-/// degrees, and the circle of the plate is that of the 42 degrees.
+/// degrees, and the circle of the plate is that of the 42 degrees
+/// (`OUTSIDE_WITH_THE_PRINTED_GON`).
 const PLATES: [(&str, f64, f64, Option<f64>); 10] = [
     ("dk-vr-automovil", 40.0, 5.96, None),
     ("dk-vr-camion-recolector", 39.0, 10.13, Some(5.27)),
@@ -242,26 +245,131 @@ fn each_vehicle_runs_on_the_circle_of_its_plate_or_outside_it() {
     assert!(failures.is_empty(), "{failures:#?}");
 }
 
+/// The plate of the 25 m bus prints 42 gon, which are 37,8°, and draws the circle
+/// of 42°, which the library takes, an exception to the smaller angle: how far
+/// outside the circle drawn the 37,8° would put its front corner, in metres. The
+/// gap stays in sight here.
+const OUTSIDE_WITH_THE_PRINTED_GON: f64 = 0.93;
+
+/// The circle that the plate of the 25 m bus draws is not that of the angle it
+/// prints.
+#[test]
+fn the_plate_of_the_25_m_bus_draws_the_circle_of_42_degrees() {
+    let mut bus = vehicle("dk-vr-bus-biarticulado");
+    let &(_, _, drawn, _) = PLATES.iter().find(|p| p.0 == bus.id).unwrap();
+    assert!((bus.max_steer.to_degrees() - 42.0).abs() < 1e-3);
+    let in_degrees = circles(&bus).0 - drawn;
+    bus.max_steer = (42.0 * 0.9_f64).to_radians();
+    let in_gon = circles(&bus).0 - drawn;
+    println!("{in_degrees:.3} m outside with 42°, {in_gon:.3} m with 42 gon");
+    assert!(
+        (in_gon - OUTSIDE_WITH_THE_PRINTED_GON).abs() < 0.01,
+        "{in_gon:.3} m"
+    );
+}
+
 /// How far outside the inner circle of its plate the inner side of two vehicles
-/// passes, in metres: the plates follow the angle in gon, and the library, the
-/// one in whole degrees, which is smaller and governs. The gaps stay in sight
-/// here.
-const INNER_CIRCLE_OUTSIDE: [(&str, f64); 2] = [("dk-vr-camion", 0.29), ("dk-vr-bus-13", 0.12)];
+/// passes, in metres: with the angle in whole degrees, the library's, which is
+/// smaller and governs, and with the one in gon, which the plates follow. That of
+/// the 12 m truck asks for a little more than its 44 gon: 44,4, by its front corner,
+/// drawn on 12,50 m. The gaps stay in sight here.
+const INNER_CIRCLE_OUTSIDE: [(&str, f64, f64); 2] =
+    [("dk-vr-camion", 0.29, 0.11), ("dk-vr-bus-13", 0.12, 0.02)];
 
 /// The inner side of every other rigid vehicle runs on the circle of its plate, to
 /// the 2 cm of the reading.
 #[test]
 fn only_two_inner_sides_pass_outside_the_circles_of_their_plates() {
-    for (id, _, _, printed) in PLATES {
+    for (id, gon, _, printed) in PLATES {
         let Some(printed) = printed else { continue };
-        let (_, inner) = circles(&vehicle(id));
-        let outside = inner - printed;
-        println!("{id}: inner {inner:.3} m against {printed} m");
+        let mut v = vehicle(id);
+        let in_degrees = circles(&v).1 - printed;
+        v.max_steer = (gon * 0.9_f64).to_radians();
+        let in_gon = circles(&v).1 - printed;
+        let told = format!("{id}: {in_degrees:.3} m outside, {in_gon:.3} m with the gon");
+        println!("{told}");
         match INNER_CIRCLE_OUTSIDE.iter().find(|o| o.0 == id) {
-            Some(&(_, known)) => assert!((outside - known).abs() < 0.01, "{id}: {outside:.3} m"),
-            None => assert!(outside.abs() < 0.02, "{id}: {outside:.3} m"),
+            Some(&(_, degrees, gon)) => {
+                assert!((in_degrees - degrees).abs() < 0.01, "{told}");
+                assert!((in_gon - gon).abs() < 0.01, "{told}");
+            }
+            None => assert!(in_degrees.abs() < 0.02, "{told}"),
         }
     }
+}
+
+/// The special transport takes its axles from its plate, which dimensions them to
+/// the centre of each group. The plan of the manual carries the same 4,8 and 13,4 m
+/// to the last axle of each one, and by it the two centres would stand farther ahead.
+/// How much less the tail of its semi-trailer swings out in a turn of 90° at full
+/// lock than with the axles of that plan, in metres. The gap stays in sight here.
+const TAIL_SWINGS_LESS: f64 = 0.32;
+
+/// A turn of 90° of `v` at full lock between two straight lines: how far the tail of
+/// its last unit swings out past the line of its side, and how wide it sweeps where
+/// the turn ends, on the line across it through its centre, in metres.
+fn right_angle(v: &Vehicle) -> (f64, f64) {
+    let (radius, approach) = (v.min_front_axle_radius(), 30.0);
+    let path = Path {
+        start: Pose {
+            x: -approach,
+            y: 0.0,
+            heading: 0.0,
+        },
+        segments: vec![
+            Segment::Straight { length: approach },
+            Segment::Arc {
+                radius,
+                sweep: FRAC_PI_2,
+            },
+            Segment::Straight { length: 40.0 },
+        ],
+    };
+    let frames = simulate(v, &path, 0.02);
+    let last = v.units.len() - 1;
+    let (tail, half) = (v.units[last].rear_overhang, v.units[last].width / 2.0);
+    let swing = frames
+        .iter()
+        .map(|f| -f.units[last].world_point(-tail, -half).1 - half)
+        .fold(0.0, f64::max);
+    let outlines: Vec<_> = frames
+        .iter()
+        .flat_map(|f| v.units.iter().zip(&f.units))
+        .map(|(unit, pose)| unit_outline(unit, pose))
+        .collect();
+    let (least, most) = sides_at(&outlines, radius);
+    (swing, most - least)
+}
+
+/// With the axles of its plate, the special transport sweeps wider than with those
+/// of the manual's plan, and its tail swings out less.
+#[test]
+fn the_special_transport_swings_its_tail_out_less_than_on_the_plan() {
+    let ours = vehicle("dk-vr-transporte-especial");
+    let mut plan = ours.clone();
+    // The plan puts the last axle of each group where the plate puts its centre, and
+    // the king pin stays where it is.
+    let design = DESIGNS.iter().find(|d| d.id == ours.id).unwrap();
+    let &[_, first, second, _, middle, last] = design.axles else {
+        panic!("{:?}", design.axles);
+    };
+    let (pair, three) = ((second - first) / 2.0, last - middle);
+    let tractor = &mut plan.units[0];
+    tractor.rear_axle.position -= pair;
+    tractor.rear_overhang += pair;
+    tractor.hitch_from_rear_axle = tractor.hitch_from_rear_axle.map(|behind| behind + pair);
+    let trailer = &mut plan.units[1];
+    trailer.rear_axle.position -= three;
+    trailer.rear_overhang += three;
+    trailer.towed_from_hitch = trailer.towed_from_hitch.map(|towed| towed - three);
+    let [(here, wide), (there, narrow)] = [&ours, &plan].map(right_angle);
+    println!("tail {here:.3} m, and {there:.3} m by the plan; {wide:.3} and {narrow:.3} m wide");
+    assert!((here - 0.07).abs() < 0.01, "{here:.3} m");
+    assert!(
+        (there - here - TAIL_SWINGS_LESS).abs() < 0.01,
+        "{here:.3} and {there:.3} m"
+    );
+    assert!(wide > narrow, "{wide:.3} and {narrow:.3} m wide");
 }
 
 /// How far the body of `v` passes outside the line of its entry straight, in
@@ -347,6 +455,21 @@ const SWEPT_ON_THE_EXIT: [(f64, f64, f64); 6] = [
     (30.0, 4.24, 1.28),
 ];
 
+/// The least and the greatest x of the sides of `outlines` on the line of that `y`.
+fn sides_at(outlines: &[Vec<(f64, f64)>], y: f64) -> (f64, f64) {
+    let (mut least, mut most) = (f64::INFINITY, f64::NEG_INFINITY);
+    for outline in outlines {
+        for (i, a) in outline.iter().enumerate() {
+            let b = outline[(i + 1) % outline.len()];
+            if (a.1 - y) * (b.1 - y) < 0.0 {
+                let x = a.0 + (y - a.1) * (b.0 - a.0) / (b.1 - a.1);
+                (least, most) = (least.min(x), most.max(x));
+            }
+        }
+    }
+    (least, most)
+}
+
 /// With its outer front wheel on the line of its plate, the
 /// tractor-semitrailer sweeps what the plate draws, to 5 cm: on the outer
 /// side of the exit, the front of the semi-trailer, which the plan of the
@@ -374,16 +497,7 @@ fn the_semi_trailer_sweeps_what_its_plate_draws() {
         .collect();
     let mut failures = Vec::new();
     for (y, outer, inner) in SWEPT_ON_THE_EXIT {
-        let (mut least, mut most) = (f64::INFINITY, f64::NEG_INFINITY);
-        for outline in &outlines {
-            for (i, a) in outline.iter().enumerate() {
-                let b = outline[(i + 1) % outline.len()];
-                if (a.1 - y) * (b.1 - y) < 0.0 {
-                    let x = a.0 + (y - a.1) * (b.0 - a.0) / (b.1 - a.1);
-                    (least, most) = (least.min(x), most.max(x));
-                }
-            }
-        }
+        let (least, most) = sides_at(&outlines, y);
         println!("{y} m: outer {most:.3} against {outer}, inner {least:.3} against {inner}");
         if (most - outer).abs() > 0.05 || (least - inner).abs() > 0.05 {
             failures.push(format!("{y} m: {most:.3} and {least:.3} m"));

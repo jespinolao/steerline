@@ -44,7 +44,7 @@ Los dos tiempos salen de ahí: 2 × 42,5 / 11,5 = 7,39 s y 2 × 40 / 11,5 = 6,96
 - 7,4 s: el minibús (Lbm), el camión cisterna (Los), el camión pesado y el bus urbano (Lbn), el bus largo (Bf), los dos buses de tres ejes (Bb y Bbsa), el carro de bomberos con escala (Lu) y el quitanieves (Ldrift);
 - 7 s: el bus articulado (Bl), el tracto con semirremolque (Lps), el camión forestal con remolque (Ls), el camión modular con remolque (Lmod), el tren modular de 34,50 m (Lmodf) y el tracto con cama baja (Lspec). Giran con 33°, el ángulo de la conducción normal, no con los 40° de la tabla: el tiempo es el que la norma da para llevar el volante de un tope al otro, y se usa tal cual, sin acortarlo. El camión de cualquiera de los cinco, sin sus remolques, es un vehículo rígido, y toma los 7,4 s.
 
-Los tres vehículos de la VGU que no son camiones ni buses, el automóvil, solo y con la casa rodante, y el tractor agrícola con remolque, toman los 6 s de la norma. Los 7,4 y los 7 s son más lentos que los 6 s de Austroads: con ellos la dirección tarda más y la curva se abre más. **Norma** sigue siendo la opción por defecto, como en los demás vehículos, y **Vehículo** ofrece el de la VGU.
+Los tres vehículos de la VGU que no son camiones ni buses, el automóvil, solo y con la casa rodante, y el tractor agrícola con remolque, toman los 6 s de Austroads. Los 7,4 y los 7 s son más lentos que esos 6 s: con ellos la dirección tarda más y la curva se abre más. **Norma** sigue siendo la opción por defecto, como en los demás vehículos, y **Vehículo** ofrece el de la VGU.
 
 ### De su norma: las Vejregler danesas (2020)
 

@@ -112,11 +112,6 @@ fn the_wheels_stand_at_the_sides() {
 /// path to the nearest of its inner one. The car's comes from its own DWG, of
 /// a car as wide as the table's: in the DWG of the six curves it is 1,80 m
 /// wide and sweeps 3,06 m.
-///
-/// On the car's and the small truck's curves the corner passes a little inside
-/// the radius of the table, some 5,9 and 9,9 m from the centre, so their inner
-/// path passes some 0,15 and 0,10 m nearer to it than the model's: the width is
-/// the same.
 const CURVES: [(&str, f64); 6] = [
     ("no-n100-automovil", 3.16),
     ("no-n100-camion-pequeno", 4.38),
@@ -129,15 +124,23 @@ const CURVES: [(&str, f64); 6] = [
 /// How far apart, in metres, a model's swept width and its curve's may be.
 const APART: f64 = 0.02;
 
-/// The modular train's table and curve disagree: on the curve, its outer
-/// front corner passes 13,0 m from the centre, inside the 13,5 m of the table.
-/// The table is binding («SKAL») and asks for the smaller angle, so the model
-/// sweeps this much less than the curve, in metres, and its inner path passes
-/// 0,9 m farther from the centre.
+/// Three curves run nearer the centre than the turn of the model, which puts the
+/// outer front corner on the radius of the table: it is binding («SKAL») and asks for
+/// the smaller angle. (vehicle id, the circle of that corner on the curve at the end
+/// of the turn, read on the DWG to 2 cm, and how far outside the inner path of the
+/// curve, that circle less its width, the model's passes), in metres. The gaps stay
+/// in sight here.
+const INNER_PATH_OUTSIDE: [(&str, f64, f64); 3] = [
+    ("no-n100-automovil", 5.85, 0.15),
+    ("no-n100-camion-pequeno", 9.86, 0.13),
+    ("no-n100-tren-modular", 13.0, 0.90),
+];
+
+/// The car and the small truck sweep the width of their curves all the same, and the
+/// modular train, this much less, in metres. The gap stays in sight here.
 const MODULAR_TRAIN_NARROWER: f64 = 0.40;
 
-/// At full lock, each model sweeps the turn of its curve, but for the modular
-/// train's gap.
+/// At full lock, each model sweeps the turn of its curve, but for those gaps.
 #[test]
 fn each_model_sweeps_the_turn_of_its_curve() {
     let mut failures = Vec::new();
@@ -148,13 +151,20 @@ fn each_model_sweeps_the_turn_of_its_curve() {
             "{id}: outer {:.3} m, inner {:.3} m, swept width {swept:.3} m against {width} m",
             t.outer, t.inner
         );
-        let expected = if id == "no-n100-tren-modular" {
-            width - MODULAR_TRAIN_NARROWER
+        let (expected, apart) = if id == "no-n100-tren-modular" {
+            (width - MODULAR_TRAIN_NARROWER, 0.01)
         } else {
-            width
+            (width, APART)
         };
-        if (swept - expected).abs() > APART {
+        if (swept - expected).abs() > apart {
             failures.push(format!("{id}: sweeps {swept:.3} m, not {expected:.2} m"));
+        }
+        if let Some(&(_, corner, known)) = INNER_PATH_OUTSIDE.iter().find(|o| o.0 == id) {
+            let outside = t.inner - (corner - width);
+            println!("{id}: inner path {outside:.3} m outside that of its curve");
+            if (outside - known).abs() > 0.01 {
+                failures.push(format!("{id}: inner path {outside:.3} m outside"));
+            }
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");

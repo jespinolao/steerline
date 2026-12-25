@@ -2107,7 +2107,9 @@ const DESIGN_ANGLE: [(&str, f64, &str, bool); 63] = [
     // Denmark's Vejregler (2023), Figur 6.7 «Max. hjuldrejning, køremåde B»,
     // in gon and in whole degrees, the smaller. The motor home has none of its
     // own and takes the smallest of the table; the 25 m bus has its own on the
-    // plate of its curves; and the special transport, in the table's note.
+    // plate of its curves, which prints 42 gon, 37,8°, and draws the circle of
+    // 42° (`OUTSIDE_WITH_THE_PRINTED_GON`, in tests/vejregler.rs); and the
+    // special transport, in the table's note.
     ("dk-vr-tractor-barredor", 48.0, "53,5 gon, 48 grados", true),
     ("dk-vr-automovil", 36.0, "40 gon, 36 grados", true),
     ("dk-vr-bus-12", 45.0, "50 gon, 45 grados", true),

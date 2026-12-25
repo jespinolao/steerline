@@ -191,13 +191,21 @@ const TURNS: [(&str, f64, f64); 4] = [
     ("ca-bc-doble-tpd41", 13.4, 17.1),
 ];
 
+/// How much larger the angle of the first radius is than that of the second, in
+/// degrees, in the order of `TURNS`: the library takes the larger one, and a turn of
+/// 180° is to be driven on the second radius. The gap stays in sight here.
+const LARGER_THAN_FOR_180: [f64; 4] = [7.38, 5.24, 5.24, 6.30];
+
 /// The smaller radius, that of the 90° turn, is the stop of their wheels.
 #[test]
 fn the_centre_of_the_front_axle_turns_on_the_radius_of_the_table() {
-    for (id, centre, _) in TURNS {
-        let model = vehicle(id).min_front_axle_radius();
+    for ((id, centre, for_180), larger) in TURNS.into_iter().zip(LARGER_THAN_FOR_180) {
+        let v = vehicle(id);
+        let model = v.min_front_axle_radius();
         println!("{id}: {model:.3} m against {centre} m");
         assert!((model - centre).abs() < 0.001, "{id}: {model:.3}");
+        let more = (v.max_steer - (v.wheelbase() / for_180).asin()).to_degrees();
+        assert!((more - larger).abs() < 0.0075, "{id}: {more:.3}° more");
     }
 }
 

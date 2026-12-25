@@ -4,7 +4,8 @@
 //! derived from the sheet's outer front wheel radius (tests/published_radius.rs);
 //! here the rest of the footprint at full lock must be at least as wide as
 //! the sheet's: the outer path not inside it and the inner path not outside
-//! it, by more than `SLACK`. The tractor-semitrailer (lámina G) never
+//! it, by more than `SLACK`, but for the inner path of the interurban bus
+//! (`INTERURBANO_INNER_OUTSIDE`). The tractor-semitrailer (lámina G) never
 //! reaches a steady turn on its sheet: it is held to the U-turn the sheet
 //! draws, as the AASHTO semitrailers are (tests/aashto.rs).
 
@@ -39,8 +40,9 @@ const SLACK: f64 = 0.03;
 /// 14,75; línea interior 8,43 drawn at 8,55 to 8,63). Calibrated to the
 /// printed 13,48, the model's innermost line falls at 8,53 m: 0,10 m outside
 /// the printed 8,43 (narrower), inside the drawn 8,55. Stated in the
-/// vehicle's file and in docs/fuentes-vehiculos-norma.md; allowed here only.
-const INTERURBANO_INNER_ALLOWANCE: f64 = 0.11;
+/// vehicle's file and in docs/fuentes-vehiculos-norma.md. The gap, in metres,
+/// stays in sight here.
+const INTERURBANO_INNER_OUTSIDE: f64 = 0.10;
 
 #[test]
 fn at_full_lock_the_footprint_is_at_least_as_wide_as_the_sheet() {
@@ -48,19 +50,20 @@ fn at_full_lock_the_footprint_is_at_least_as_wide_as_the_sheet() {
     for (id, sheet_outer, sheet_inner) in SHEET {
         let v = vehicle(id);
         let (outer, inner) = steady_radii(&v, v.min_front_axle_radius());
-        let inner_slack = if id == "redevu-bus-interurbano" {
-            INTERURBANO_INNER_ALLOWANCE
+        let outside = inner - sheet_inner;
+        let kept = if id == "redevu-bus-interurbano" {
+            (outside - INTERURBANO_INNER_OUTSIDE).abs() < 0.01
         } else {
-            SLACK
+            outside <= SLACK
         };
         if outer < sheet_outer - SLACK {
             failures.push(format!(
                 "{id}: outer path {outer:.3} m inside the sheet's {sheet_outer} m"
             ));
         }
-        if inner > sheet_inner + inner_slack {
+        if !kept {
             failures.push(format!(
-                "{id}: inner path {inner:.3} m outside the sheet's {sheet_inner} m"
+                "{id}: inner path {inner:.3} m, {outside:.3} m outside the sheet's {sheet_inner} m"
             ));
         }
     }

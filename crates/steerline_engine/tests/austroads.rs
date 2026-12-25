@@ -8,8 +8,11 @@
 
 mod common;
 
-use common::design::{assert_couplings, assert_keeps_its_table, assert_side_view_axles, Design};
-use common::vehicle;
+use common::design::{
+    assert_couplings, assert_keeps_its_table, assert_side_view_axles, Design, MM,
+};
+use common::{minimum_turn_of, vehicle};
+use steerline_engine::side_view::straight_length;
 use steerline_engine::Variant;
 
 /// Each vehicle as the guide gives it: `row`, its name in §2.1 (p. 3) and
@@ -165,6 +168,41 @@ fn the_side_views_draw_the_axles_of_the_figures() {
 #[test]
 fn the_couplings_are_where_the_figures_put_them() {
     assert_couplings(&DESIGNS);
+}
+
+/// From its king pin to the centre of its triaxle, the first semi-trailer of the
+/// 26 m B-double by Table C19.1 of the *Guide to Road Design*, Part 3 (AGRD03-26,
+/// June 2026, p. 383), in metres, and the length that the whole would then have.
+const FIRST_TRAILER_BY_THE_TABLE: (f64, f64) = (8.5, 26.45);
+
+/// How much shorter that distance is in Figure 2.10, whose dimensions add up to the
+/// 26,00 m that it prints and which the library takes, and how much farther from the
+/// centre the inner side of the B-double passes for it in the 180° turn, in metres.
+/// The gap stays in sight here.
+const FIRST_TRAILER_SHORTER: (f64, f64) = (0.45, 0.43);
+
+/// The 26 m B-double takes the first semi-trailer of its figure, not the longer one
+/// of the table, with which it would sweep more.
+#[test]
+fn the_26_m_b_double_takes_the_first_semi_trailer_of_its_figure() {
+    let (towed, length) = FIRST_TRAILER_BY_THE_TABLE;
+    let (shorter, farther) = FIRST_TRAILER_SHORTER;
+    let ours = vehicle("au-austroads-bitren-26");
+    let mut by_the_table = ours.clone();
+    let trailer = &mut by_the_table.units[1];
+    let here = trailer.towed_from_hitch.unwrap();
+    assert!((towed - here - shorter).abs() < MM, "{here} m");
+    trailer.towed_from_hitch = Some(towed);
+    trailer.rear_axle.position += towed - here;
+    trailer.length += towed - here;
+    let long = straight_length(&by_the_table);
+    assert!((long - length).abs() < MM, "{long} m");
+    let [here, there] = [&ours, &by_the_table].map(|v| minimum_turn_of(v).inner);
+    println!("inner side {here:.3} m, and {there:.3} m by the table");
+    assert!(
+        (here - there - farther).abs() < 0.01,
+        "{here:.3} and {there:.3} m"
+    );
 }
 
 /// Every articulated vehicle stops each articulation at the guide's 70°
