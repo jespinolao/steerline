@@ -17,10 +17,11 @@ use steerline_engine::line;
 use steerline_engine::model_3d::VehicleModel;
 use steerline_engine::path::{end_pose, length, Click, Solved};
 use steerline_engine::simulation::SimulationOptions;
-use steerline_engine::speed::{speed_profile_capped, SpeedProfile};
+use steerline_engine::speed::speed_profile_capped;
 use steerline_engine::vehicle::{RearSteering, Unit};
 use steerline_engine::Vehicle;
 
+use crate::clearance::{self, Clearance};
 use crate::doc::Doc;
 use crate::draw::{self, XDATA_APP};
 use crate::geometry::{
@@ -30,7 +31,9 @@ use crate::mailbox::Ticket;
 use crate::select_dialog::{Answer, SelectVehicleDialog};
 use crate::stamp;
 use crate::store::{self, Trajectory};
-use crate::template::{entry_length, template_center, template_clicks, template_labels, Template};
+use crate::template::{
+    entry_length, template_center, template_clicks, template_labels, written, Rect, Template,
+};
 
 /// Por qué no se simula una plantilla.
 pub fn template_not_simulated() -> String {
@@ -53,16 +56,24 @@ pub const UNDO_LABEL: &str = "Steerline";
 ///
 /// Si algo falla, el dibujo queda como estaba: se quitan las entidades que
 /// alcanzó a agregar y no se toca el registro ni las entidades anteriores.
+///
+/// Con lo que la revisión de choques no pudo comparar, un error por cada cosa.
 pub fn redraw<D: Doc + ?Sized>(doc: &mut D, t: &Trajectory) -> Result<Trajectory, String> {
-    draw_trajectory(doc, t).map(|(drawn, _, _)| drawn)
+    let (drawn, unchecked) = draw_trajectory(doc, t, false)?;
+    for error in &unchecked {
+        doc.push_error(error);
+    }
+    Ok(drawn)
 }
 
-/// `redraw`, que devuelve también la simulación y el perfil de velocidad
-/// que dibujó.
+/// `redraw`, que devuelve lo que la revisión de choques no pudo comparar en vez de
+/// decirlo. Con `must_compare`, una revisión que no puede comparar nada es un error y
+/// no se dibuja nada; sin él, se dibuja la trayectoria sin marcas.
 fn draw_trajectory<D: Doc + ?Sized>(
     doc: &mut D,
     t: &Trajectory,
-) -> Result<(Trajectory, Option<Simulation>, Option<SpeedProfile>), String> {
+    must_compare: bool,
+) -> Result<(Trajectory, Vec<String>), String> {
     t.vehicle.validate().map_err(|e| {
         tr!(
             "edit",
@@ -86,7 +97,7 @@ fn draw_trajectory<D: Doc + ?Sized>(
     // El estilo del dibujo se lee cada vez: sin él, todo va por capa.
     let style = crate::style::for_drawing(doc);
     let every = style.silhouettes_every;
-    let geometry = Geometry::with_silhouettes_every(t, every);
+    let mut geometry = Geometry::with_silhouettes_every(t, every);
     // OCS cierra un complemento que pasa 30 s sin hablarle, y cada consulta le
     // renueva el plazo: en una línea de kilómetros, la huella que se dibuja y la
     // que se simula tardan varios segundos cada una.
@@ -95,7 +106,7 @@ fn draw_trajectory<D: Doc + ?Sized>(
     // escribe y rehacer la trayectoria la borra) no impide dibujarla: se
     // quita, como un perfil que no se puede calcular.
     let dropped_simulation = t.simulation.is_some() && t.has_reverse();
-    let simulation = match &t.simulation {
+    let mut simulation = match &t.simulation {
         Some(_) if dropped_simulation => None,
         Some(settings) => Some(Simulation::with_silhouettes_every(t, settings, every)?),
         None => None,
@@ -108,6 +119,56 @@ fn draw_trajectory<D: Doc + ?Sized>(
     });
     let dropped_profile = t.profile.is_some() && speeds.is_none();
     draw::ensure_layers(doc);
+
+    let scale = 1.0 / t.meters_per_unit;
+    let sheet = t.stamp.map_or_else(Vec::new, |at| {
+        stamp::stamp_entities(
+            &t.vehicle,
+            stamp::stamp_settings(t).as_ref(),
+            (at.x, at.y),
+            &t.id,
+            scale,
+        )
+    });
+    let labels = t.template.as_ref().map_or_else(Vec::new, |template| {
+        template_labels(
+            &t.vehicle,
+            template,
+            template_center(&t.vehicle, t.start, template),
+            &geometry.sweep,
+            &geometry.frames,
+            &t.id,
+            scale,
+        )
+    });
+    let mut profile = Vec::new();
+    if let (Some(settings), Some(speeds)) = (&t.profile, &speeds) {
+        // El nombre, como el resto del perfil, en el idioma de lo que se dibuja.
+        let name = crate::i18n::drawing(|| crate::names::localized(&t.vehicle));
+        profile =
+            crate::profile::profile_entities(settings, speeds, &geometry.path, &name, &t.id, scale);
+    }
+    let review = t.clearance.as_ref().map(|clearance| {
+        // La distancia no se escribe encima de la ficha ni de lo que ya está escrito.
+        let mut taken: Vec<Rect> = stamp::area(&sheet, scale).into_iter().collect();
+        taken.extend(written(&labels, scale));
+        taken.extend(written(&profile, scale));
+        clearance::review(doc, t, clearance, &geometry, simulation.as_ref(), &taken)
+    });
+    let mut review = review.unwrap_or_default();
+    if must_compare && !review.compared() {
+        return Err(review.errors.join(" "));
+    }
+    for (simulated, plan) in review.silhouettes.drain(..) {
+        let stretches = simulation.iter_mut().flat_map(|s| &mut s.stretches);
+        let plans = match simulated {
+            None => Some(&mut geometry.plans),
+            Some(k) => stretches.map(|s| &mut s.plans).nth(k),
+        };
+        if let Some(plans) = plans {
+            plans.push(plan);
+        }
+    }
 
     let old: Vec<Handle> = t
         .entities
@@ -123,71 +184,55 @@ fn draw_trajectory<D: Doc + ?Sized>(
         .collect();
 
     let front_wheels = draw::front_wheel_traces(&t.vehicle);
-    let entities = draw::styled_entities(
+    let mut entities = draw::styled_entities(
         &geometry.sweep,
         &geometry.plans,
         &geometry.polylines,
         &geometry.arrows,
         &t.id,
-        1.0 / t.meters_per_unit,
+        scale,
         &draw::Look {
             style: &style,
             front_wheels: &front_wheels,
         },
     );
-    let mut entities = entities;
     entities.extend(draw::miss_entities(
         &geometry.misses,
         &t.id,
-        1.0 / t.meters_per_unit,
+        scale,
         &style.path,
     ));
-    if let Some(at) = t.stamp {
-        entities.extend(stamp::stamp_entities(
-            &t.vehicle,
-            stamp::stamp_settings(t).as_ref(),
-            (at.x, at.y),
-            &t.id,
-            1.0 / t.meters_per_unit,
-        ));
-    }
-    if let Some(template) = &t.template {
-        entities.extend(template_labels(
-            &t.vehicle,
-            template,
-            template_center(&t.vehicle, t.start, template),
-            &geometry.sweep,
-            &geometry.frames,
-            &t.id,
-            1.0 / t.meters_per_unit,
-        ));
-    }
+    entities.extend(sheet);
+    entities.extend(labels);
     if let Some(simulation) = &simulation {
         entities.extend(draw::simulation_entities(
             simulation,
             &t.id,
-            1.0 / t.meters_per_unit,
+            scale,
             &style.simulation,
         ));
     }
-    if let (Some(profile), Some(speeds)) = (&t.profile, &speeds) {
-        // El nombre, como el resto del perfil, en el idioma de lo que se dibuja.
-        let name = crate::i18n::drawing(|| crate::names::localized(&t.vehicle));
-        entities.extend(crate::profile::profile_entities(
-            profile,
-            speeds,
-            &geometry.path,
-            &name,
+    entities.extend(profile);
+    let marks = review.marks(&t.id, scale);
+    if !marks.is_empty() {
+        draw::ensure_clash_layer(doc);
+        entities.extend(marks);
+    }
+    if !review.outline.is_empty() {
+        draw::ensure_clearance_layer(doc);
+        entities.extend(draw::clearance_entities(
+            doc.document(),
+            &review.outline,
+            &style.clearance,
             &t.id,
-            1.0 / t.meters_per_unit,
+            scale,
         ));
     }
     // Los modelos 3D van en las posturas de las plantas (las de la
-    // simulación, si la hay), sin las de «Siluetas cada X m», y no pasan de
-    // `draw::MAX_MODEL_MESHES` mallas.
+    // simulación, si la hay), sin las de «Siluetas cada X m» ni las de
+    // Choques, y no pasan de `draw::MAX_MODEL_MESHES` mallas.
     if t.model_3d {
         let model = VehicleModel::new(&t.vehicle).ok_or_else(missing_height)?;
-        let scale = 1.0 / t.meters_per_unit;
         draw::ensure_model_layer(doc);
         let plans: Vec<&geometry::PositionedPlan> = match &simulation {
             Some(simulation) => simulation.stretches.iter().flat_map(|s| &s.plans).collect(),
@@ -260,7 +305,7 @@ fn draw_trajectory<D: Doc + ?Sized>(
             path = t.id.as_str()
         ));
     }
-    Ok((drawn, simulation, speeds))
+    Ok((drawn, review.errors))
 }
 
 /// Quita `handles` del dibujo; devuelve cuántas OCS no quitó.
@@ -321,6 +366,13 @@ pub enum Change {
     Profile {
         before: Trajectory,
         profile: crate::profile::Profile,
+    },
+    /// Compara la trayectoria guardada `before` con lo que dice `clearance` y la rehace
+    /// con sus marcas, en lugar de las que tenía; sin ella, se las quita. Una que no
+    /// tiene nada que comparar no cambia nada. El dibujo la recuerda como la última.
+    Clearance {
+        before: Trajectory,
+        clearance: Option<Clearance>,
     },
     /// Lo que se aceptó en el cuadro «Configuración de Steerline»
     /// (`STLN SETTINGS` y `STLN STYLE`): las unidades de las
@@ -426,11 +478,31 @@ pub fn apply<D: Doc + ?Sized>(doc: &mut D, change: Change) -> Result<Option<Traj
                 profile: Some(profile),
                 ..before.clone()
             };
-            let (drawn, _, _) = in_undo_group(doc, |doc| {
-                let drawn = draw_trajectory(doc, &after)?;
+            let drawn = in_undo_group(doc, |doc| {
+                let drawn = redraw(doc, &after)?;
                 keep_standard(doc, profile.settings.standard)?;
                 Ok::<_, String>(drawn)
             })?;
+            Ok(Some(drawn))
+        }
+        Change::Clearance { before, clearance } => {
+            unchanged(doc, &before)?;
+            let after = Trajectory {
+                version: store::FORMAT_VERSION,
+                clearance: clearance.clone(),
+                ..before
+            };
+            let (drawn, unchecked) = in_undo_group(doc, |doc| {
+                let drawn = draw_trajectory(doc, &after, clearance.is_some())?;
+                if let Some(clearance) = &clearance {
+                    clearance::save(doc, clearance)
+                        .map_err(|error| tr!("edit", "settings-not-saved", error = error))?;
+                }
+                Ok::<_, String>(drawn)
+            })?;
+            for error in &unchecked {
+                doc.push_error(error);
+            }
             Ok(Some(drawn))
         }
         Change::Simulate {
@@ -451,8 +523,8 @@ pub fn apply<D: Doc + ?Sized>(doc: &mut D, change: Change) -> Result<Option<Traj
                 simulation_options: options,
                 ..before.clone()
             };
-            let (drawn, _, _) = in_undo_group(doc, |doc| {
-                let drawn = draw_trajectory(doc, &after)?;
+            let drawn = in_undo_group(doc, |doc| {
+                let drawn = redraw(doc, &after)?;
                 keep_standard(doc, settings.standard)?;
                 Ok::<_, String>(drawn)
             })?;
@@ -508,8 +580,9 @@ pub fn apply<D: Doc + ?Sized>(doc: &mut D, change: Change) -> Result<Option<Traj
 
 /// Guarda `style` en el dibujo y redibuja con él cada trayectoria que sigue
 /// dibujada (alguna de sus entidades está en el dibujo). Devuelve un error
-/// por cada una que no pudo redibujar, que queda como estaba. Si el estilo
-/// no se puede guardar, no redibuja nada.
+/// por cada una que no pudo redibujar, que queda como estaba, y por cada cosa que
+/// sus revisiones de choques no pudieron comparar, una vez aunque falte en varias.
+/// Si el estilo no se puede guardar, no redibuja nada.
 fn restyle<D: Doc + ?Sized>(
     doc: &mut D,
     style: &crate::style::Style,
@@ -522,11 +595,16 @@ fn restyle<D: Doc + ?Sized>(
     let mut failed = Vec::new();
     for id in store::ids(doc) {
         match store::load(doc, &id) {
-            Ok(t) if still_drawn(doc, &t) => {
-                if let Err(error) = draw_trajectory(doc, &t) {
-                    failed.push(error);
+            Ok(t) if still_drawn(doc, &t) => match draw_trajectory(doc, &t, false) {
+                Ok((_, unchecked)) => {
+                    for error in unchecked {
+                        if !failed.contains(&error) {
+                            failed.push(error);
+                        }
+                    }
                 }
-            }
+                Err(error) => failed.push(error),
+            },
             Ok(_) => {}
             Err(error) => failed.push(tr!(
                 "edit",
@@ -750,7 +828,7 @@ pub fn not_steerline() -> String {
     tr!("edit", "not-steerline")
 }
 /// Error al dar un punto cuando se pide elegir una entidad.
-fn pick_an_entity() -> String {
+pub(crate) fn pick_an_entity() -> String {
     tr!("common", "pick-an-entity")
 }
 /// Radio, en metros, de las marcas de los puntos al elegir cuál mover.
@@ -1953,6 +2031,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         }
     }
 
@@ -5092,7 +5171,7 @@ mod tests {
         let [stretch] = simulation.stretches.as_slice() else {
             panic!("{} tramos", simulation.stretches.len());
         };
-        let end = stretch.plans.last().unwrap().s;
+        let end = stretch.frames.last().unwrap().s;
         assert!((end - 30.0).abs() < 1e-6, "simula {end} m");
         assert_eq!(stretch.plans.len(), Geometry::of(&changed).plans.len());
     }

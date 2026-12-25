@@ -159,6 +159,11 @@ pub(crate) fn groups() -> Vec<RibbonGroup> {
                 large("STLN SHEET", tr!("ribbon", "sheet"), icon!("ficha")),
                 large("STLN SIMULATE", tr!("ribbon", "simulate"), icon!("simular")),
                 large("STLN PROFILE", tr!("ribbon", "profile"), icon!("perfil")),
+                large(
+                    "STLN CLEARANCE",
+                    tr!("ribbon", "clearance"),
+                    icon!("holgura"),
+                ),
                 large("STLN 3D", tr!("ribbon", "view-3d"), icon!("modelo-3d")),
             ],
         },
@@ -619,6 +624,25 @@ mod tests {
         )));
     }
 
+    /// «Choques», entre «Perfil» y «Vista 3D».
+    #[test]
+    fn the_trajectory_group_can_check_the_clearance() {
+        let trajectory = &SteerlineRibbon.ribbon_groups()[1];
+        let buttons = trajectory.tools.iter().filter_map(|item| match item {
+            RibbonItem::LargeTool(t) => Some((t.id, t.label)),
+            _ => None,
+        });
+        let buttons: Vec<_> = buttons.collect();
+        assert_eq!(
+            buttons[buttons.len() - 3..],
+            [
+                ("STLN PROFILE", "Perfil"),
+                ("STLN CLEARANCE", "Choques"),
+                ("STLN 3D", "Vista 3D"),
+            ]
+        );
+    }
+
     #[test]
     fn the_trajectory_group_has_the_corner_button() {
         let trajectory = &SteerlineRibbon.ribbon_groups()[1];
@@ -739,6 +763,22 @@ mod tests {
                 [
                     "Conducir", "Drive", "Conduire", "Fahren", "Conduci", "驾驶", "走行", "주행",
                     "Conduzir", "Jedź", "Aja",
+                ],
+            ),
+            (
+                "STLN CLEARANCE",
+                [
+                    "Choques",
+                    "Clearance",
+                    "Collisions",
+                    "Kollisionen",
+                    "Collisioni",
+                    "碰撞检查",
+                    "接触チェック",
+                    "충돌 검사",
+                    "Colisões",
+                    "Przejezdność",
+                    "Liikkumisvara",
                 ],
             ),
             (

@@ -57,6 +57,7 @@ ribbon =
     .sheet = Fiche
     .simulate = Simuler
     .profile = Profil
+    .clearance = Collisions
     .view-3d = Vue 3D
     .delete = Supprimer
     .settings = Paramètres
@@ -93,6 +94,7 @@ help =
     .sheet = Fiche du véhicule à côté de la trajectoire.
     .simulate = Simule une trajectoire à une vitesse et la dessine par-dessus.
     .profile = Vitesse pratiquée le long d'une trajectoire.
+    .clearance = Marque les endroits où la trajectoire touche une bordure ou un obstacle.
     .view-3d = Affiche ou masque les véhicules 3D sur la trajectoire.
     .template = Giration type du véhicule, avec ses rayons cotés.
     .corner = Giration de tout angle avec entrée, sortie et étiquettes.
@@ -957,6 +959,31 @@ profile =
     .table-friction = Frottement : { $value }
     .table-friction-from-table = Frottement : selon la table { $standard }
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Collisions et marge de sécurité
+    .prompt = Remplissez la boîte de dialogue « Collisions et marge de sécurité » :
+    .curbs = Bordures (roues)
+    .obstacles = Murs et obstacles (carrosserie)
+    .pick = Sélectionner dans le dessin
+    .curb-gap = Marge par rapport aux bordures (m) :
+    .obstacle-gap = Marge par rapport aux obstacles (m) :
+    .outline = Dessiner la marge de sécurité
+    .pick-curb = Sélectionnez une bordure :
+    .pick-obstacle = Sélectionnez un obstacle :
+    .nothing-chosen = Sélectionnez des bordures ou des obstacles.
+    .no-lines = Il n'y a pas de lignes sur les calques sélectionnés.
+    .gap-range = La marge doit aller de 0 à 10 m.
+    .unread =
+        { $count ->
+            [one] { $count } objet des calques sélectionnés ne peut pas être comparé.
+           *[other] { $count } objets des calques sélectionnés ne peuvent pas être comparés.
+        }
+    .picked-unread = Cet objet ne peut pas être comparé.
+    .layer-missing = Le calque { $layer } n'a aucune ligne visible.
+    .xref-not-loaded = Référence externe non chargée : { $name }.
+
 ## Dessiner, refaire et choisir des trajectoires. $path est l'id de la
 ## trajectoire.
 
@@ -1147,6 +1174,7 @@ style =
     .rear-wheels = Roues arrière
     .silhouettes = Silhouettes
     .simulation = Simulation
+    .clearance = Marge de sécurité
     .bad-color = la couleur de « { $name } » doit être un indice de 1 à 255 ou ParLayer
     .bad-weight = l'épaisseur de « { $name } » n'est pas l'une des épaisseurs de ligne d'OCS
     .unnamed-linetype = le type de ligne de « { $name } » n'a pas de nom

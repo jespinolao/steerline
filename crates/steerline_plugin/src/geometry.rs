@@ -965,13 +965,36 @@ pub struct PositionedPlan {
     /// unión declarada (`Frame::halves`), con que se dibujó la planta: su
     /// modelo 3D se dobla en la unión como ella. Vacío en los demás.
     pub halves: Vec<UnitPose>,
-    /// Si es solo una silueta de «Siluetas cada X m» de Estilo: no lleva
-    /// modelo 3D.
+    /// Si es solo una silueta de «Siluetas cada X m» de Estilo o de Choques, donde
+    /// el vehículo pasa más cerca: no lleva modelo 3D.
     pub interval: bool,
     /// Si es la planta del conjunto estacionado en el punto de desenganche:
     /// hay a lo más una por trayectoria desenganchada, y siempre lleva modelo
     /// 3D.
     pub parked: bool,
+}
+
+impl PositionedPlan {
+    /// La de `vehicle` en `frame`, una silueta que no es de un clic ni de un
+    /// aviso: sin modelo 3D.
+    pub fn aside(vehicle: &Vehicle, frame: &Frame) -> PositionedPlan {
+        PositionedPlan {
+            s: frame.s,
+            paths: PlanView::new(vehicle).at_frame(frame),
+            units: frame.units.clone(),
+            halves: frame.halves.clone(),
+            interval: true,
+            parked: false,
+        }
+    }
+}
+
+/// Las posturas `frames` de un recorrido de `vehicle` (`Geometry::frames`,
+/// `SimulatedStretch::frames`), partidas donde se desengancha: las del vehículo
+/// entero y las del tractor solo.
+pub fn uncoupled<'a>(vehicle: &Vehicle, frames: &'a [Frame]) -> (&'a [Frame], &'a [Frame]) {
+    let whole = |f: &Frame| f.units.len() >= vehicle.units.len();
+    frames.split_at(frames.partition_point(whole))
 }
 
 #[cfg(test)]
@@ -1205,6 +1228,13 @@ impl<'a> Parts<'a> {
         }
     }
 
+    /// `frames`, sin copiarlas.
+    fn into_frames(self) -> Vec<Frame> {
+        let mut frames = self.before;
+        frames.extend(self.after.into_iter().flat_map(|(_, after)| after));
+        frames
+    }
+
     /// El vehículo que termina el recorrido, el tractor si va desenganchado,
     /// y su última postura.
     fn last(&self) -> Option<(&Vehicle, &Frame)> {
@@ -1303,7 +1333,6 @@ impl Geometry {
         let click_ends: Vec<f64> = node_ends.into_iter().flatten().collect();
         let initial = t.initial_poses();
         let parts = Parts::of(&t.vehicle, &path, initial.as_deref(), cut);
-        let frames = parts.frames().into_owned();
         let sweep = parts.sweep(sweep::sweep, crate::drive::DEFAULT_FRAME_EVERY);
         let limit_ranges: Vec<(f64, f64)> = sweep
             .over_articulation
@@ -1321,7 +1350,7 @@ impl Geometry {
         Geometry {
             polylines: path_polylines(&path),
             arrows: crate::arrows::arrow_poses(&path, &click_ends),
-            frames,
+            frames: parts.into_frames(),
             sweep,
             plans,
             path,
@@ -1333,6 +1362,9 @@ impl Geometry {
 /// Un tramo de la simulación de una trayectoria (`Simulated::stretches`), con lo
 /// que se dibuja de él.
 pub struct SimulatedStretch {
+    /// Las posturas del tramo, como `Geometry::frames`. Todas del tractor solo, si
+    /// se desenganchó en uno anterior.
+    pub frames: Vec<Frame>,
     /// La huella de cálculo del tramo.
     pub sweep: Sweep,
     /// Las plantas que se dibujan en los clics y avisos del tramo.
@@ -1448,7 +1480,7 @@ impl Simulation {
                     .filter(|(i, _, _)| *i == k)
                     .map(|&(_, a, b)| (a, b))
                     .collect();
-                simulated_stretch(&parts, &main, &interval_stations(travel, every), &limited)
+                simulated_stretch(parts, &main, &interval_stations(travel, every), &limited)
             })
             .collect();
         Ok(Simulation {
@@ -1477,7 +1509,7 @@ fn host_stretch(restarts: &[f64], cut: f64) -> usize {
 /// inicio, una más en cada estación de `interval` (ver `with_interval`) y el
 /// volante limitado en `limited`.
 fn simulated_stretch(
-    parts: &Parts,
+    parts: Parts,
     main: &[f64],
     interval: &[f64],
     limited: &[(f64, f64)],
@@ -1513,7 +1545,9 @@ fn simulated_stretch(
             axle[i.min(j - 1)..=j].to_vec()
         })
         .collect();
+    drop(frames);
     SimulatedStretch {
+        frames: parts.into_frames(),
         sweep,
         plans,
         axle,
@@ -2597,6 +2631,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         }
     }
 
@@ -2835,6 +2870,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         };
         let t = straight(&[(20.02, 0.0), (45.0, 0.0)]);
         let g = Geometry::with_silhouettes_every(&t, 10.0);
@@ -2961,6 +2997,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         }
     }
 

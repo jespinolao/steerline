@@ -534,6 +534,14 @@ impl Drive {
             // vehículo completo; Continuar como nueva no tiene `base`: parte
             // con el tractor solo (`branch_from`).
             uncoupled_at: self.base.as_ref().and_then(|b| b.uncoupled_at),
+            // Los choques se buscan de nuevo con el recorrido nuevo. Una copia es otra
+            // trayectoria: sus marcas quedarían encima de las de la original, como el
+            // perfil.
+            clearance: self
+                .base
+                .as_ref()
+                .filter(|_| !copy)
+                .and_then(|b| b.clearance.clone()),
         };
         Some(match &self.base {
             Some(before) if !copy => Change::Redo {
@@ -4744,6 +4752,40 @@ mod tests {
         assert_eq!(doc.undo_groups.len(), groups_before + 1);
         assert_eq!(doc.open_groups, 0);
         assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    /// Continuar lleva la revisión de choques, que se rehace con el recorrido nuevo;
+    /// Copiar y Continuar como nueva no: las marcas de una copia quedarían encima de las
+    /// de la original.
+    #[test]
+    fn continuing_keeps_the_clearance_check_and_a_new_path_does_not_take_it() {
+        use crate::clearance::tests::{marks, side, wall, walls};
+        let mut doc = FakeDoc::with_insunits(6);
+        let out = outbox();
+        wall(&mut doc, "MURO", (0.0, side() + 0.1), (90.0, side() + 0.1));
+        let mut d = driving(&mut doc, &out);
+        assert_eq!(d.vehicle.id, crate::clearance::tests::BUS);
+        d.on_point(pt(20.0, 0.0));
+        let first = enter_and_finish(&mut d, &mut doc, &out);
+        let clearance = Some(walls());
+        let checked = edit::redraw(&mut doc, &Trajectory { clearance, ..first }).unwrap();
+        let near = |doc: &FakeDoc, t: &Trajectory| marks(&doc.doc, t).long(30);
+        let before = near(&doc, &checked);
+        assert!(before > 20.0, "{before}");
+        let mut c = picking(&mut doc, &out, Resume::Extend, &checked);
+        c.on_point(pt(35.0, 0.0));
+        let longer = enter_and_finish(&mut c, &mut doc, &out);
+        assert_eq!(longer.clearance, Some(walls()));
+        let after = near(&doc, &longer);
+        assert!((after - before - 15.0).abs() < 0.05, "{before} y {after}");
+        for how in [Resume::Copy, Resume::Branch] {
+            let mut c = picking(&mut doc, &out, how, &longer);
+            c.on_point(pt(60.0, 0.0));
+            let new = enter_and_finish(&mut c, &mut doc, &out);
+            assert_eq!((new.clearance.is_none(), near(&doc, &new)), (true, 0.0));
+        }
+        let kept = store::load(&doc, &longer.id).unwrap();
+        assert!((near(&doc, &kept) - after).abs() < 1e-9);
     }
 
     #[test]

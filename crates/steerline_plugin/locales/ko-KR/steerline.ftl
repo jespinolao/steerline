@@ -61,6 +61,7 @@ ribbon =
     .sheet = 제원표
     .simulate = 시뮬레이션
     .profile = 속도 프로파일
+    .clearance = 충돌 검사
     .view-3d = 3D 보기
     .delete = 삭제
     .settings = 설정
@@ -97,6 +98,7 @@ help =
     .sheet = 궤적 옆에 차량 제원표를 그립니다.
     .simulate = 속도를 주어 궤적을 시뮬레이션하고 위에 그립니다.
     .profile = 궤적을 따른 운영속도.
+    .clearance = 궤적이 연석이나 장애물에 닿는 곳을 표시합니다.
     .view-3d = 궤적 위의 3D 차량을 표시하거나 숨깁니다.
     .template = 차량의 표준 회전. 각 반경을 표기합니다.
     .corner = 임의 각도의 회전. 진입, 진출과 표기를 포함합니다.
@@ -956,6 +958,27 @@ profile =
     .table-friction = 횡방향미끄럼마찰계수: { $value }
     .table-friction-from-table = 횡방향미끄럼마찰계수: { $standard } 표에서
 
+## STLN CLEARANCE
+
+clearance =
+    .title = 충돌 및 이격거리
+    .prompt = "충돌 및 이격거리" 대화상자를 완료하세요:
+    .curbs = 연석(바퀴)
+    .obstacles = 벽 및 장애물(차체)
+    .pick = 도면에서 선택
+    .curb-gap = 연석과의 이격거리(m):
+    .obstacle-gap = 장애물과의 이격거리(m):
+    .outline = 이격거리 그리기
+    .pick-curb = 연석 선택:
+    .pick-obstacle = 장애물 선택:
+    .nothing-chosen = 연석 또는 장애물을 선택하세요.
+    .no-lines = 선택한 레이어에 선이 없습니다.
+    .gap-range = 이격거리는 0~10 m여야 합니다.
+    .unread = 선택한 레이어의 객체 { $count }개는 비교할 수 없습니다.
+    .picked-unread = 해당 객체는 비교할 수 없습니다.
+    .layer-missing = { $layer } 레이어에 보이는 선이 없습니다.
+    .xref-not-loaded = 외부 참조가 로드되지 않았습니다: { $name }.
+
 ## 궤적 그리기, 다시 만들기, 선택. $path는 궤적의 id.
 
 edit =
@@ -1144,6 +1167,7 @@ style =
     .rear-wheels = 뒷바퀴
     .silhouettes = 윤곽
     .simulation = 시뮬레이션
+    .clearance = 이격거리
     .bad-color = "{ $name }"의 색상은 1~255의 인덱스 또는 레이어별이어야 합니다
     .bad-weight = "{ $name }"의 선가중치가 OCS의 선가중치가 아닙니다
     .unnamed-linetype = "{ $name }"의 선종류에 이름이 없습니다

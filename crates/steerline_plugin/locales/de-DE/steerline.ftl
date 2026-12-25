@@ -58,6 +58,7 @@ ribbon =
     .sheet = Datenblatt
     .simulate = Simulieren
     .profile = Profil
+    .clearance = Kollisionen
     .view-3d = 3D-Ansicht
     .delete = Löschen
     .settings = Einstellungen
@@ -94,6 +95,7 @@ help =
     .sheet = Fahrzeugdatenblatt neben der Schleppkurve.
     .simulate = Simuliert eine Schleppkurve mit einer Geschwindigkeit und zeichnet sie darüber.
     .profile = Gefahrene Geschwindigkeit entlang einer Schleppkurve.
+    .clearance = Markiert, wo die Schleppkurve Bordsteine oder Hindernisse berührt.
     .view-3d = Blendet die 3D-Fahrzeuge auf der Schleppkurve ein oder aus.
     .template = Schleppkurvenschablone des Fahrzeugs mit beschrifteten Radien.
     .corner = Abbiegen mit beliebigem Winkel, mit Ein- und Ausfahrt und Beschriftung.
@@ -958,6 +960,31 @@ profile =
     .table-friction = Seitenreibungsbeiwert: { $value }
     .table-friction-from-table = Seitenreibungsbeiwert: aus der Tabelle { $standard }
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Kollisionen und Sicherheitsabstand
+    .prompt = Füllen Sie das Dialogfeld „Kollisionen und Sicherheitsabstand“ aus:
+    .curbs = Bordsteine (Räder)
+    .obstacles = Mauern und Hindernisse (Karosserie)
+    .pick = In der Zeichnung wählen
+    .curb-gap = Sicherheitsabstand zu Bordsteinen (m):
+    .obstacle-gap = Sicherheitsabstand zu Hindernissen (m):
+    .outline = Sicherheitsabstand zeichnen
+    .pick-curb = Wählen Sie einen Bordstein:
+    .pick-obstacle = Wählen Sie ein Hindernis:
+    .nothing-chosen = Wählen Sie Bordsteine oder Hindernisse.
+    .no-lines = Auf den gewählten Layern gibt es keine Linien.
+    .gap-range = Der Sicherheitsabstand muss zwischen 0 und 10 m liegen.
+    .unread =
+        { $count ->
+            [one] { $count } Objekt auf den gewählten Layern kann nicht verglichen werden.
+           *[other] { $count } Objekte auf den gewählten Layern können nicht verglichen werden.
+        }
+    .picked-unread = Dieses Objekt kann nicht verglichen werden.
+    .layer-missing = Der Layer { $layer } hat keine sichtbaren Linien.
+    .xref-not-loaded = Externe Referenz nicht geladen: { $name }.
+
 ## Schleppkurven zeichnen, neu erstellen und wählen. $path ist die ID der
 ## Schleppkurve.
 
@@ -1148,6 +1175,7 @@ style =
     .rear-wheels = Hinterräder
     .silhouettes = Umrisse
     .simulation = Simulation
+    .clearance = Sicherheitsabstand
     .bad-color = die Farbe von „{ $name }“ muss ein Index von 1 bis 255 oder ByLayer sein
     .bad-weight = die Linienstärke von „{ $name }“ ist keine der Linienstärken von OCS
     .unnamed-linetype = der Linientyp von „{ $name }“ hat keinen Namen

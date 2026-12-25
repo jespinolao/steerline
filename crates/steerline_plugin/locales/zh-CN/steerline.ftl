@@ -59,6 +59,7 @@ ribbon =
     .sheet = 参数表
     .simulate = 模拟
     .profile = 速度曲线
+    .clearance = 碰撞检查
     .view-3d = 三维视图
     .delete = 删除
     .settings = 设置
@@ -95,6 +96,7 @@ help =
     .sheet = 在轨迹旁绘制车辆参数表。
     .simulate = 按某一车速模拟轨迹，并叠加绘制。
     .profile = 沿轨迹的运行速度。
+    .clearance = 标出轨迹触碰路缘石或障碍物的位置。
     .view-3d = 显示或隐藏轨迹上的三维车辆。
     .template = 车辆的标准转弯，标注各半径。
     .corner = 任意角度的转弯，含驶入段、驶出段和标注。
@@ -951,6 +953,27 @@ profile =
     .table-friction = 横向力系数 f：{ $value }
     .table-friction-from-table = 横向力系数 f：取自 { $standard } 表
 
+## STLN CLEARANCE
+
+clearance =
+    .title = 碰撞与安全距离
+    .prompt = 完成“碰撞与安全距离”对话框：
+    .curbs = 路缘石（车轮）
+    .obstacles = 墙体和障碍物（车身）
+    .pick = 在图形中选择
+    .curb-gap = 与路缘石的安全距离（m）：
+    .obstacle-gap = 与障碍物的安全距离（m）：
+    .outline = 绘制安全距离线
+    .pick-curb = 选择路缘石：
+    .pick-obstacle = 选择障碍物：
+    .nothing-chosen = 选择路缘石或障碍物。
+    .no-lines = 所选图层上没有线。
+    .gap-range = 安全距离必须在 0 到 10 m 之间。
+    .unread = 所选图层上有 { $count } 个对象无法比较。
+    .picked-unread = 该对象无法比较。
+    .layer-missing = 图层 { $layer } 上没有可见的线。
+    .xref-not-loaded = 外部参照未加载：{ $name }。
+
 ## 绘制、重做和选择轨迹。$path 是轨迹的 id。
 
 edit =
@@ -1139,6 +1162,7 @@ style =
     .rear-wheels = 后轮
     .silhouettes = 轮廓
     .simulation = 模拟
+    .clearance = 安全距离线
     .bad-color = “{ $name }”的颜色必须是 1 到 255 的索引或随层
     .bad-weight = “{ $name }”的线宽不是 OCS 的线宽之一
     .unnamed-linetype = “{ $name }”的线型没有名称

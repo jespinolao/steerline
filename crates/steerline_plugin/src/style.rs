@@ -1,7 +1,7 @@
 //! El estilo con que se dibujan las trayectorias de un dibujo: color, tipo de
 //! línea y grosor de cada componente (recorrido, carrocería, ruedas
-//! delanteras y traseras, siluetas y simulación), el relleno de la huella y
-//! cada cuántos metros se agrega una silueta.
+//! delanteras y traseras, siluetas, simulación y holgura), el relleno de la
+//! huella y cada cuántos metros se agrega una silueta.
 //!
 //! Se guarda en el dibujo, en el registro `ESTILO` del diccionario
 //! `STEERLINE`, y se lee cada vez que se dibuja una trayectoria. Un dibujo
@@ -13,11 +13,11 @@
 use std::path::{Path, PathBuf};
 
 use codec::entities::EntityCommon;
-use codec::objects::{XRecordEntry, XRecordValue};
+use codec::objects::XRecordEntry;
 use codec::types::{Color, LineWeight};
 use serde::{Deserialize, Serialize};
 
-use crate::store::XRecordStore;
+use crate::store::{entries_text, text_entries, XRecordStore};
 
 /// Versión del formato del estilo guardado.
 pub const STYLE_VERSION: u32 = 1;
@@ -25,10 +25,6 @@ pub const STYLE_VERSION: u32 = 1;
 const DICTIONARY: [&str; 1] = ["STEERLINE"];
 /// Nombre del registro del estilo en `DICTIONARY`.
 pub const RECORD: &str = "ESTILO";
-/// Código de grupo del texto de cada entrada.
-const TEXT_CODE: i32 = 1;
-/// Bytes de JSON por entrada.
-const CHUNK_BYTES: usize = 250;
 /// Nombre del archivo del estilo predeterminado.
 const DEFAULT_FILE: &str = "estilo-predeterminado.json";
 
@@ -110,16 +106,20 @@ pub enum Component {
     Silhouettes,
     /// Lo que dibuja `STLN SIMULATE`.
     Simulation,
+    /// El contorno de la huella a la separación de los obstáculos, si `STLN
+    /// CLEARANCE` lo dibuja.
+    Clearance,
 }
 
 /// Cada componente con su clave (para el cuadro).
-pub const COMPONENTS: [(Component, &str); 6] = [
+pub const COMPONENTS: [(Component, &str); 7] = [
     (Component::Path, "path"),
     (Component::Body, "body"),
     (Component::FrontWheels, "front"),
     (Component::RearWheels, "rear"),
     (Component::Silhouettes, "silhouettes"),
     (Component::Simulation, "simulation"),
+    (Component::Clearance, "clearance"),
 ];
 
 impl Component {
@@ -132,6 +132,7 @@ impl Component {
             Component::RearWheels => tr!("style", "rear-wheels"),
             Component::Silhouettes => tr!("style", "silhouettes"),
             Component::Simulation => tr!("style", "simulation"),
+            Component::Clearance => tr!("style", "clearance"),
         }
     }
 }
@@ -152,6 +153,8 @@ pub struct Style {
     pub silhouettes: Pen,
     #[serde(default)]
     pub simulation: Pen,
+    #[serde(default)]
+    pub clearance: Pen,
     #[serde(default)]
     pub fill: Fill,
     /// Transparencia del relleno, en % (0 a `MAX_TRANSPARENCY`).
@@ -182,6 +185,7 @@ impl Default for Style {
             rear_wheels: Pen::default(),
             silhouettes: Pen::default(),
             simulation: Pen::default(),
+            clearance: Pen::default(),
             fill: Fill::None,
             fill_transparency: 0,
             hatch_spacing: DEFAULT_SPACING,
@@ -199,6 +203,7 @@ impl Style {
             Component::RearWheels => &self.rear_wheels,
             Component::Silhouettes => &self.silhouettes,
             Component::Simulation => &self.simulation,
+            Component::Clearance => &self.clearance,
         }
     }
 
@@ -210,6 +215,7 @@ impl Style {
             Component::RearWheels => &mut self.rear_wheels,
             Component::Silhouettes => &mut self.silhouettes,
             Component::Simulation => &mut self.simulation,
+            Component::Clearance => &mut self.clearance,
         }
     }
 
@@ -338,33 +344,14 @@ pub fn from_json(json: &str) -> Result<Style, String> {
     }
 }
 
-/// El JSON de `style` en entradas de texto de a lo más 250 bytes, cortadas
-/// siempre en el límite de un carácter.
+/// El JSON de `style` en entradas de texto (`store::text_entries`).
 pub fn encode(style: &Style) -> Vec<XRecordEntry> {
-    let json = to_json(style);
-    let mut entries = Vec::new();
-    let mut rest = json.as_str();
-    while !rest.is_empty() {
-        let mut end = CHUNK_BYTES.min(rest.len());
-        while !rest.is_char_boundary(end) {
-            end -= 1;
-        }
-        let (chunk, tail) = rest.split_at(end);
-        entries.push(XRecordEntry::string(TEXT_CODE, chunk));
-        rest = tail;
-    }
-    entries
+    text_entries(&to_json(style))
 }
 
 /// Inversa de `encode`.
 pub fn decode(entries: &[XRecordEntry]) -> Result<Style, String> {
-    let mut json = String::new();
-    for entry in entries {
-        match &entry.value {
-            XRecordValue::String(text) if entry.code == TEXT_CODE => json.push_str(text),
-            _ => return Err(tr!("record", "unknown-format")),
-        }
-    }
+    let json = entries_text(entries).ok_or_else(|| tr!("record", "unknown-format"))?;
     from_json(&json)
 }
 
@@ -485,6 +472,11 @@ pub(crate) mod tests {
                 linetype: None,
                 weight: Some(25),
             },
+            clearance: Pen {
+                color: Some(2),
+                linetype: None,
+                weight: Some(30),
+            },
             fill: Fill::Hatch {
                 pattern: "ANSI31".into(),
             },
@@ -531,10 +523,8 @@ pub(crate) mod tests {
         let entries = encode(&style);
         assert!(entries.len() > 1);
         for e in &entries {
-            let XRecordValue::String(text) = &e.value else {
-                panic!("{e:?}")
-            };
-            assert!(text.len() <= CHUNK_BYTES);
+            let text = entries_text(std::slice::from_ref(e)).unwrap();
+            assert!(text.len() <= 250);
         }
         assert_eq!(decode(&entries), Ok(style));
     }
@@ -553,12 +543,7 @@ pub(crate) mod tests {
         assert!(from_json(r#"{"path":{}}"#).is_err());
         assert!(from_json(r#"{"version":1,"fill_transparency":95}"#).is_err());
         let mut doc = FakeDoc::default();
-        doc.create(
-            &DICTIONARY,
-            RECORD,
-            vec![XRecordEntry::string(TEXT_CODE, "{")],
-        )
-        .unwrap();
+        doc.create(&DICTIONARY, RECORD, text_entries("{")).unwrap();
         assert_eq!(
             for_drawing(&doc),
             Style::default(),

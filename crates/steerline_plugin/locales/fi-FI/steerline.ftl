@@ -67,6 +67,7 @@ ribbon =
     .sheet = Ajoneuvotiedot
     .simulate = Simuloi
     .profile = Profiili
+    .clearance = Liikkumisvara
     .view-3d = 3D-näkymä
     .delete = Poista
     .settings = Asetukset
@@ -103,6 +104,7 @@ help =
     .sheet = Piirtää ajoneuvon tiedot ajouran viereen.
     .simulate = Simuloi ajouran annetulla nopeudella ja piirtää tuloksen sen päälle.
     .profile = Piirtää kuvaajan ajonopeudesta ajouran eri kohdissa.
+    .clearance = Merkitsee kohdat, joissa ajoura koskettaa reunatukia tai esteitä.
     .view-3d = Näyttää tai piilottaa ajouran 3D-ajoneuvot.
     .template = Piirtää ajoneuvon ajouramallin ja merkitsee sen säteet.
     .corner = Piirtää kulmakäännöksen millä tahansa kulmalla: tulo, poistuminen ja merkinnät.
@@ -963,6 +965,27 @@ profile =
     .table-friction = Sivukitka: { $value }
     .table-friction-from-table = Sivukitka: taulukon { $standard } mukaan
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Törmäykset ja liikkumisvara
+    .prompt = Täytä valintaikkuna ”Törmäykset ja liikkumisvara”:
+    .curbs = Reunatuet (pyörät)
+    .obstacles = Seinät ja esteet (kori)
+    .pick = Valitse piirustuksesta
+    .curb-gap = Liikkumisvara reunatukiin (m):
+    .obstacle-gap = Liikkumisvara esteisiin (m):
+    .outline = Piirrä liikkumisvara
+    .pick-curb = Valitse reunatuki:
+    .pick-obstacle = Valitse este:
+    .nothing-chosen = Valitse reunatukia tai esteitä.
+    .no-lines = Valituilla tasoilla ei ole viivoja.
+    .gap-range = Liikkumisvaran on oltava 0–10 m.
+    .unread = { $count } objektia valituilla tasoilla ei voi verrata.
+    .picked-unread = Tätä objektia ei voi verrata.
+    .layer-missing = Tasolla { $layer } ei ole näkyviä viivoja.
+    .xref-not-loaded = Ulkoista viittausta ei ole ladattu: { $name }.
+
 ## Ajourien piirtäminen, uudelleen tekeminen ja valinta. $path on ajouran
 ## tunnus.
 
@@ -1153,6 +1176,7 @@ style =
     .rear-wheels = Takapyörät
     .silhouettes = Ääriviivat
     .simulation = Simulointi
+    .clearance = Liikkumisvara
     .bad-color = osan ”{ $name }” värin on oltava indeksi 1–255 tai ”Layerin mukaan”
     .bad-weight = osan ”{ $name }” viivanpaksuus ei ole mikään OCS:n viivanpaksuuksista
     .unnamed-linetype = osan ”{ $name }” viivatyypillä ei ole nimeä

@@ -694,6 +694,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         }
     }
 

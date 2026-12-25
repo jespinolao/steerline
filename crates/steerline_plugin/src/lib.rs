@@ -4,6 +4,8 @@
 mod i18n;
 mod action_prompt;
 mod arrows;
+mod clearance;
+mod clearance_command;
 mod commands;
 mod commands_dialog;
 mod curves;
@@ -19,8 +21,6 @@ mod library_views;
 mod lock_to_lock_choice;
 mod mailbox;
 mod names;
-// Lo usará `STLN CLEARANCE`: este permiso se quita con él.
-#[allow(dead_code)]
 mod obstacles;
 mod preview_3d;
 mod profile;
@@ -143,6 +143,9 @@ pub struct Steerline {
     simulation_settings: simulate_command::LastSettings,
     /// Los últimos ajustes aceptados en el cuadro «Perfil de velocidad».
     profile_settings: profile::LastSettings,
+    /// Lo que se tocó en el dibujo para una lista del cuadro «Choques y holgura»,
+    /// que espera a la línea que lo vuelve a abrir.
+    clicked: clearance_command::Clicked,
     /// Archivo donde se recuerda el vehículo actual entre sesiones.
     memory: Option<PathBuf>,
     /// Las vistas laterales de la biblioteca, que se preparan al abrirla.
@@ -290,6 +293,7 @@ impl Steerline {
             live: Live::default(),
             simulation_settings: simulate_command::LastSettings::default(),
             profile_settings: profile::LastSettings::default(),
+            clicked: clearance_command::Clicked::default(),
             memory,
             views: LibraryViews::on_demand(),
         }
@@ -300,6 +304,14 @@ impl Steerline {
         self.memory
             .as_deref()
             .map(|m| m.with_file_name(standard::FILE))
+    }
+
+    /// El archivo de las separaciones que pide el usuario, junto al del vehículo
+    /// actual.
+    fn gaps_file(&self) -> Option<PathBuf> {
+        self.memory
+            .as_deref()
+            .map(|m| m.with_file_name(clearance::FILE))
     }
 
     /// La norma de un dibujo que no tiene una: la última que se eligió en
@@ -784,6 +796,46 @@ impl Steerline {
         profile::ProfileCommand::start(doc, self.profile_settings.clone(), ticket, standard)
     }
 
+    /// `STLN CLEARANCE [id]`: la trayectoria que se compara con las soleras y los
+    /// obstáculos (la seleccionada o la que se elija) y su cuadro «Choques y
+    /// holgura»; con `id`, el cuadro de esa trayectoria.
+    fn clearance(&self, host: &mut dyn HostApi, id: Option<&str>) {
+        let tab = host.tab_id();
+        match self.clearance_command(host, tab, id) {
+            Ok(command) => host.start_interactive(Box::new(command)),
+            Err(error) => host.push_error(&error),
+        }
+    }
+
+    /// El comando de `STLN CLEARANCE [id]` en `doc` (pestaña `tab`). El clic que
+    /// quedó guardado se toma antes de abrir el buzón, que da por viejo a su
+    /// comando; el de otra línea se descarta.
+    fn clearance_command<D: Doc + ?Sized>(
+        &self,
+        doc: &mut D,
+        tab: u64,
+        id: Option<&str>,
+    ) -> Result<clearance_command::ClearanceCommand, String> {
+        let click = self
+            .clicked
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .take();
+        let click = click.filter(|click| id.is_some_and(|id| click.is_for(tab, id)));
+        let (clicked, ticket) = (self.clicked.clone(), self.pending.open(tab));
+        let gaps = self
+            .gaps_file()
+            .as_deref()
+            .and_then(clearance::read_default);
+        let gaps = gaps.unwrap_or_default();
+        match id {
+            None => clearance_command::ClearanceCommand::start(doc, gaps, clicked, ticket),
+            Some(id) => {
+                clearance_command::ClearanceCommand::for_path(doc, id, gaps, click, clicked, ticket)
+            }
+        }
+    }
+
     /// `STLN TEMPLATE` o `STLN CORNER` (`corner`): el cuadro y, con el
     /// vehículo actual, un giro estándar o en esquina.
     fn template_command<D: Doc + ?Sized>(
@@ -860,7 +912,8 @@ impl Steerline {
         match self.pending.claim(generation, host.tab_id()) {
             Ok(change) => {
                 // La norma elegida en Configuración queda como la
-                // predeterminada solo si se guardó en el dibujo.
+                // predeterminada solo si se guardó en el dibujo, y las
+                // separaciones de Choques, solo si la revisión se hizo.
                 let chosen = match &change {
                     Change::Settings {
                         standard: Some(chosen),
@@ -868,11 +921,18 @@ impl Steerline {
                     } => Some(*chosen),
                     _ => None,
                 };
+                let gaps = match &change {
+                    Change::Clearance { clearance, .. } => clearance.as_ref().map(|c| c.gaps),
+                    _ => None,
+                };
                 match edit::apply(host, change) {
                     Ok(_) => {
+                        // Lo que no se pueda recordar rige solo en este dibujo.
                         if let (Some(chosen), Some(file)) = (chosen, self.standard_file()) {
-                            // Si no se puede recordar, rige solo en este dibujo.
                             let _ = standard::write_default(&file, chosen);
+                        }
+                        if let (Some(gaps), Some(file)) = (gaps, self.gaps_file()) {
+                            let _ = clearance::write_default(&file, gaps);
                         }
                     }
                     Err(error) => host.push_error(&error),
@@ -979,6 +1039,7 @@ impl BuiltinPlugin for Steerline {
             Some(Ok(Command::Stamp)) => self.stamp(host),
             Some(Ok(Command::Simulate)) => self.simulate(host, commands::argument(input)),
             Some(Ok(Command::Profile)) => self.profile(host),
+            Some(Ok(Command::Clearance)) => self.clearance(host, commands::argument(input)),
             Some(Ok(Command::Template)) => self.template(host, false),
             Some(Ok(Command::Corner)) => self.template(host, true),
             Some(Ok(Command::Style | Command::Settings)) => self.settings(host),
@@ -1071,6 +1132,19 @@ mod tests {
         }
     }
 
+    /// Y al revés: el comando de cada botón está en la lista de comandos.
+    #[test]
+    fn every_button_runs_a_listed_command() {
+        let help = commands::help();
+        let listed: Vec<&str> = help
+            .iter()
+            .map(|(command, _)| command.trim_end_matches(" [id]"))
+            .collect();
+        for id in ribbon::command_ids() {
+            assert!(listed.contains(&id), "{id}");
+        }
+    }
+
     /// OCS ofrece cada línea a cada complemento antes que a sus comandos
     /// propios: lo que no es la palabra `STLN` (STLOUT, `STL …`, las líneas
     /// `STEERLINE …`, `STLNX`) no es de Steerline, que lo deja pasar sin error
@@ -1108,6 +1182,7 @@ mod tests {
             commands::finish_line(3),
             steering::RESUME.to_string(),
             simulate_command::simulate_line("T1"),
+            clearance_command::clearance_line("T1"),
         ] {
             assert!(line.starts_with("STLN "), "{line}");
             assert!(matches!(commands::parse(&line), Some(Ok(_))), "{line}");
@@ -1115,6 +1190,7 @@ mod tests {
         assert_eq!(commands::finish_line(3), "STLN FINISH 3");
         assert_eq!(steering::RESUME, "STLN RESUME");
         assert_eq!(simulate_command::simulate_line("T1"), "STLN SIMULATE T1");
+        assert_eq!(clearance_command::clearance_line("T1"), "STLN CLEARANCE T1");
     }
 
     /// Los instaladores reconocen una instalación anterior solo por
@@ -1986,7 +2062,7 @@ mod tests {
     }
 
     /// Lo que envía OCS al aceptar `def` sin tocar nada.
-    fn as_shown(
+    pub(crate) fn as_shown(
         def: &ocs_plugin_api::dialog::DialogDef,
     ) -> std::collections::HashMap<String, ocs_plugin_api::dialog::DialogValue> {
         use ocs_plugin_api::dialog::{DialogControl, DialogValue};
@@ -2006,6 +2082,22 @@ mod tests {
                     DialogValue::Choice {
                         index: *default_index,
                         text: options[*default_index].clone(),
+                    },
+                ),
+                DialogControl::ListBox {
+                    id,
+                    options,
+                    default_selected,
+                    multi_select: true,
+                    ..
+                } => (
+                    id,
+                    DialogValue::MultiChoice {
+                        indices: default_selected.clone(),
+                        texts: default_selected
+                            .iter()
+                            .map(|&k| options[k].clone())
+                            .collect(),
                     },
                 ),
                 _ => continue,
@@ -2059,6 +2151,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 40.0, y: 0.0 },
@@ -2135,6 +2228,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -2536,6 +2630,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         };
         t.set_steps(vec![(
             steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -2981,10 +3076,315 @@ mod tests {
                 "STLN SHEET",
                 "STLN SIMULATE",
                 "STLN PROFILE",
+                "STLN CLEARANCE",
                 "STLN 3D",
                 "STLN DELETE",
             ]
         );
+    }
+
+    /// «Choques» (`STLN CLEARANCE`) por `dispatch`, como lo corre OCS, y la vida de
+    /// sus marcas con los demás comandos.
+    mod choques {
+        use super::*;
+        use crate::clearance::tests::{marks, wall, Marks};
+        use crate::clearance::{Clearance, Gaps};
+        use crate::draw::LAYER_CLASH;
+        use codec::Handle;
+        use doc::fake::FakeDoc;
+        use ocs_plugin_api::dialog::{DialogResponse, DialogValue};
+        use steerline_engine::free::Steering;
+        use steerline_engine::path::Click;
+
+        /// Lo que el usuario le hace a un comando.
+        enum Do {
+            /// Tocar una entidad de la trayectoria.
+            Pick,
+            At(f64, f64),
+            Enter,
+            /// Aceptar el cuadro como se ve.
+            Accept,
+            /// Aceptar el de «Choques y holgura» con esa capa de obstáculos, a esa
+            /// separación.
+            Check(&'static str, &'static str),
+        }
+
+        /// Un plano con un muro largo a 1,20 m del eje X, que cualquier camión pisa, y
+        /// una trayectoria sobre el eje.
+        struct Plan {
+            plugin: Steerline,
+            host: FakeHost,
+            /// El id de la trayectoria.
+            id: String,
+        }
+
+        impl Plan {
+            /// El de `vehicle`, que hace clic a los 30 y a los 60 m.
+            fn new(plugin: Steerline, vehicle: &str) -> Plan {
+                let mut host = empty_host();
+                wall(&mut host.fake, "MURO", (5.0, 1.2), (100.0, 1.2));
+                let steps = [30.0, 60.0].map(|x| {
+                    let click = Click { x, y: 0.0 };
+                    (click, Steering::Geometric { radius: None })
+                });
+                let id = cambiar_vehiculo::drawn(&mut host.fake, vehicle, steps.to_vec()).id;
+                host.fake.undoable = true;
+                Plan { plugin, host, id }
+            }
+
+            fn path(&self) -> store::Trajectory {
+                store::load(&self.host.fake, &self.id).unwrap()
+            }
+
+            /// Escribe `line`, con el id de la trayectoria en vez de `T1`, y le hace
+            /// `steps`. Las líneas que envía un comando corren enseguida, como en OCS.
+            fn run(&mut self, line: &str, steps: &[Do]) {
+                let line = line.replace("T1", &self.id);
+                let host = &mut self.host;
+                assert!(self.plugin.dispatch(host, &line), "{line}");
+                for step in steps {
+                    let mut command = host.started.pop().unwrap_or_else(|| panic!("{line}"));
+                    let next = match step {
+                        Do::Pick => {
+                            let t = store::load(&host.fake, &self.id).unwrap();
+                            command.on_object_pick(Handle::new(t.entities[0]), [0.0; 3])
+                        }
+                        Do::At(x, y) => command.on_point([*x, *y, 0.0]),
+                        Do::Enter => command.on_enter(),
+                        Do::Accept | Do::Check(..) => {
+                            let mut values = as_shown(&command.modal_dialog().expect(&line));
+                            if let Do::Check(layer, gap) = step {
+                                let texts = vec![layer.to_string()];
+                                let indices = vec![0];
+                                let layers = DialogValue::MultiChoice { indices, texts };
+                                assert!(values.insert("obstacles".into(), layers).is_some());
+                                let gap = DialogValue::Text(gap.to_string());
+                                assert!(values.insert("obstacle-gap".into(), gap).is_some());
+                            }
+                            command.on_dialog_response(DialogResponse::Submitted(values))
+                        }
+                    };
+                    match next {
+                        CommandStep::Dispatch(lines) => {
+                            for line in lines.lines() {
+                                self.plugin.dispatch(host, line);
+                            }
+                        }
+                        _ => host.started.push(command),
+                    }
+                }
+                assert!(host.started.is_empty(), "{line} no terminó");
+            }
+
+            /// Cuántas entidades hay en `STEERLINE-CHOQUES`.
+            fn clashes(&self) -> usize {
+                let all = self.host.fake.doc.entities();
+                all.filter(|e| e.common().layer == LAYER_CLASH).count()
+            }
+
+            /// Las marcas de la trayectoria, tras `line`. Son las que daría dibujarla de
+            /// nuevo, y no queda en el dibujo ninguna de antes.
+            fn marks(&self, line: &str) -> Marks {
+                let doc = &self.host.fake;
+                assert!(doc.errors.is_empty(), "{line}: {:?}", doc.errors);
+                let t = self.path();
+                let found = marks(&doc.doc, &t);
+                let own = t.entities.iter();
+                let own = own.filter_map(|&h| doc.doc.get_entity(Handle::new(h)));
+                let own = own.filter(|e| e.common().layer == LAYER_CLASH).count();
+                assert_eq!(self.clashes(), own, "{line}");
+                let mut again = FakeDoc {
+                    doc: doc.doc.clone(),
+                    ..FakeDoc::default()
+                };
+                let redrawn = edit::redraw(&mut again, &t).unwrap();
+                assert_eq!(found, marks(&again.doc, &redrawn), "{line}");
+                found
+            }
+
+            /// Comprueba que la trayectoria pisa el muro desde los 5 m hasta donde llega
+            /// su frente, que recorrió `x` m, y que conserva la revisión.
+            fn hits_the_wall_until(&self, line: &str, x: f64) {
+                let red = self.marks(line).long(1);
+                let t = self.path();
+                let want = x + t.vehicle.units[0].front_overhang - 5.0;
+                assert!((red - want).abs() < 0.1, "{line}: {red} m, y no {want}");
+                assert_eq!(t.clearance, Some(muro(0.45)), "{line}");
+            }
+        }
+
+        fn muro(gap: f64) -> Clearance {
+            Clearance {
+                obstacles: vec!["MURO".into()],
+                gaps: Gaps {
+                    obstacles: gap,
+                    ..Gaps::default()
+                },
+                ..Clearance::default()
+            }
+        }
+
+        /// Las marcas acompañan a la trayectoria: cada comando que la redibuja las busca
+        /// de nuevo, con el recorrido y el vehículo que quedan.
+        #[test]
+        fn the_marks_follow_the_path_through_every_command() {
+            let mut plan = Plan::new(Steerline::default(), "aashto-wb-19");
+            plan.run("STLN CLEARANCE", &[Do::Pick, Do::Check("MURO", "0,45")]);
+            plan.hits_the_wall_until("CLEARANCE", 60.0);
+            plan.host.fake.undo();
+            assert_eq!((plan.clashes(), plan.path().clearance), (0, None));
+            plan.host.fake.redo();
+            plan.hits_the_wall_until("REDO", 60.0);
+
+            let commands: [(&str, &[Do], f64); 12] = [
+                ("STLN UNCOUPLE", &[Do::Pick, Do::At(30.0, 0.0)], 60.0),
+                ("STLN COUPLE", &[Do::Pick], 60.0),
+                (
+                    "STLN EDIT",
+                    &[Do::Pick, Do::At(60.0, 0.0), Do::At(50.0, 0.0)],
+                    50.0,
+                ),
+                (
+                    "STLN CONTINUE",
+                    &[Do::Pick, Do::At(70.0, 0.0), Do::Enter],
+                    70.0,
+                ),
+                ("STLN VEHICLE yutong-e12", &[Do::Pick], 70.0),
+                ("STLN SIMULATE", &[Do::Pick, Do::Accept], 70.0),
+                (
+                    "STLN PROFILE",
+                    &[Do::Accept, Do::Pick, Do::At(0.0, -40.0)],
+                    70.0,
+                ),
+                ("STLN SHEET", &[Do::Pick, Do::At(0.0, -20.0)], 70.0),
+                ("STLN 3D", &[Do::Pick], 70.0),
+                ("STLN 3D", &[Do::Pick], 70.0),
+                ("STLN CLEARANCE T1", &[Do::Accept], 70.0),
+                ("STLN REMOVE", &[Do::Pick], 50.0),
+            ];
+            for (line, steps, x) in commands {
+                let before = plan.path();
+                plan.run(line, steps);
+                let after = plan.path();
+                assert_ne!(after.entities, before.entities, "{line} la redibuja");
+                plan.hits_the_wall_until(line, x);
+            }
+            plan.run("STLN DELETE", &[Do::Pick]);
+            let left = plan.host.fake.doc.entities();
+            assert_eq!(left.count(), 1, "el muro");
+        }
+
+        /// Un clic perdido, al comienzo, en medio, al final o dos seguidos, sigue en su
+        /// lugar con cada comando: el recorrido lo salta y termina en el último que alcanza,
+        /// de donde sigue Continuar. EDIT lo cuenta entre los demás y lo puede reponer, y
+        /// REMOVE quita el último, alcanzado o no.
+        #[test]
+        fn a_missed_click_stays_in_its_place_through_every_command() {
+            let there = |k: usize| (12.0 * (k + 1) as f64, 0.0);
+            // Detrás del vehículo, a donde no se llega avanzando.
+            let behind = |k: usize| (-30.0 - k as f64, 6.0);
+            for lost in [&[0][..], &[1], &[3], &[1, 2]] {
+                let mut plan = Plan::new(Steerline::default(), "aashto-wb-19");
+                let given: Vec<Click> = (0..4)
+                    .map(|k| {
+                        if lost.contains(&k) {
+                            behind(k)
+                        } else {
+                            there(k)
+                        }
+                    })
+                    .map(|(x, y)| Click { x, y })
+                    .collect();
+                let steps = given
+                    .iter()
+                    .map(|&c| (c, Steering::Waypoint { radius: None }));
+                plan.id =
+                    cambiar_vehiculo::drawn(&mut plan.host.fake, "aashto-wb-19", steps.collect())
+                        .id;
+                let reached = |k: &usize| !lost.contains(k);
+                let first = there((0..4).find(reached).unwrap()).0;
+                let last = there((0..4).rfind(reached).unwrap()).0;
+                // Los clics perdidos y dónde termina el recorrido.
+                let seen = |plan: &Plan| {
+                    let geometry = geometry::Geometry::of(&plan.path());
+                    let missed: Vec<Click> = geometry.misses.iter().map(|m| m.click).collect();
+                    (missed, geometry.frames.last().unwrap().s.round())
+                };
+                let missed: Vec<Click> = lost.iter().map(|&k| given[k]).collect();
+                assert_eq!(seen(&plan), (missed.clone(), last));
+                let commands: [(&str, &[Do], f64); 9] = [
+                    ("STLN UNCOUPLE", &[Do::Pick, Do::At(first, 0.0)], last),
+                    ("STLN COUPLE", &[Do::Pick], last),
+                    ("STLN VEHICLE yutong-e12", &[Do::Pick], last),
+                    ("STLN SIMULATE", &[Do::Pick, Do::Accept], last),
+                    (
+                        "STLN PROFILE",
+                        &[Do::Accept, Do::Pick, Do::At(0.0, -40.0)],
+                        last,
+                    ),
+                    ("STLN SHEET", &[Do::Pick, Do::At(0.0, -20.0)], last),
+                    ("STLN 3D", &[Do::Pick], last),
+                    ("STLN CLEARANCE T1", &[Do::Check("MURO", "0,3")], last),
+                    (
+                        "STLN CONTINUE",
+                        &[Do::Pick, Do::At(last + 15.0, 0.0), Do::Enter],
+                        last + 15.0,
+                    ),
+                ];
+                for (line, steps, end) in commands {
+                    plan.run(line, steps);
+                    let errors = &plan.host.fake.errors;
+                    assert!(errors.is_empty(), "{lost:?}, {line}: {errors:?}");
+                    assert_eq!(plan.path().clicks[..4], given, "{lost:?}, {line}");
+                    assert_eq!(seen(&plan), (missed.clone(), end), "{lost:?}, {line}");
+                    // La ficha y los modelos 3D no se quedan: con ellos, cada redibujo que
+                    // sigue tarda varias veces más.
+                    if ["STLN SHEET", "STLN 3D"].contains(&line) {
+                        plan.host.fake.undo();
+                    }
+                }
+                plan.run("STLN REMOVE", &[Do::Pick]);
+                assert_eq!(plan.path().clicks, given);
+                plan.run("STLN REMOVE", &[Do::Pick]);
+                assert_eq!(plan.path().clicks, given[..3]);
+                plan.host.fake.undo();
+                for (k, &back) in lost.iter().enumerate() {
+                    let (from, to) = (behind(back), there(back));
+                    let steps = [Do::Pick, Do::At(from.0, from.1), Do::At(to.0, to.1)];
+                    plan.run("STLN EDIT", &steps);
+                    assert_eq!(seen(&plan).0, missed[k + 1..], "{lost:?}");
+                }
+                let whole: Vec<Click> = (0..4).map(there).map(|(x, y)| Click { x, y }).collect();
+                assert_eq!(plan.path().clicks, whole);
+                assert_eq!(seen(&plan).1, 48.0);
+            }
+        }
+
+        /// Las separaciones aceptadas quedan para el próximo dibujo del usuario, pero no
+        /// las de una revisión que no se pudo hacer.
+        #[test]
+        fn the_clearances_are_remembered_for_the_next_drawing() {
+            let folder = std::env::temp_dir().join(format!(
+                "steerline-separaciones-{}-{:?}",
+                std::process::id(),
+                std::thread::current().id()
+            ));
+            let memory = folder.join("vehiculo.txt");
+            let file = memory.with_file_name("separaciones.json");
+            let read = || clearance::read_default(&file).map(|gaps| gaps.obstacles);
+            let mut plan = Plan::new(Steerline::remembering(Some(memory)), "yutong-e12");
+            assert_eq!(read(), None);
+            plan.run("STLN CLEARANCE", &[Do::Pick, Do::Check("MURO", "0,45")]);
+            assert_eq!(read(), Some(0.45));
+            plan.run("STLN CLEARANCE T1", &[Do::Check("CIERRO", "0,9")]);
+            assert_eq!(
+                plan.host.fake.errors,
+                ["La capa CIERRO no tiene líneas a la vista. No hay líneas en las capas elegidas."]
+            );
+            assert_eq!(read(), Some(0.45));
+            assert_eq!(plan.path().clearance, Some(muro(0.45)));
+            std::fs::remove_dir_all(folder).unwrap();
+        }
     }
 
     /// «Cambiar vehículo» (`STLN VEHICLE`, sin id): la biblioteca, y la
@@ -3035,6 +3435,7 @@ mod tests {
                 trails: Vec::new(),
                 model_3d: false,
                 uncoupled_at: None,
+                clearance: None,
             };
             t.set_steps(steps);
             edit::apply(doc, Change::New(t)).unwrap().unwrap()
@@ -3423,6 +3824,7 @@ mod tests {
                 trails: Vec::new(),
                 model_3d: false,
                 uncoupled_at: None,
+                clearance: None,
             };
             t.set_steps(vec![(
                 steerline_engine::path::Click { x: 30.0, y: 50.0 },
@@ -3482,6 +3884,13 @@ mod tests {
                 (
                     "Perfil",
                     plugin.profile_command(&mut doc, 0).unwrap().modal_dialog(),
+                ),
+                (
+                    "Choques",
+                    plugin
+                        .clearance_command(&mut doc, 0, Some(&path.id))
+                        .unwrap()
+                        .modal_dialog(),
                 ),
                 (
                     "Plantilla",

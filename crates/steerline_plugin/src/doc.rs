@@ -107,7 +107,7 @@ impl DrawingId {
 pub mod fake {
     use super::*;
     use codec::objects::{Dictionary, ObjectType, XRecord, XRecordEntry};
-    use codec::tables::{AppId, Layer};
+    use codec::tables::{AppId, Layer, LineType, LineTypeElement};
     use codec::{Dwg, Dxf, Format};
 
     pub struct FakeDoc {
@@ -136,6 +136,11 @@ pub mod fake {
         pub undoable: bool,
         /// El dibujo al abrirse cada grupo de deshacer, con `undoable`.
         pub before_groups: Vec<Document>,
+        /// El dibujo antes de cada `undo` que no se ha rehecho.
+        pub undone: Vec<Document>,
+        /// Cuántas veces se le preguntaron las unidades: cada consulta le renueva
+        /// a un complemento el plazo que le da OCS.
+        pub asked: std::cell::Cell<usize>,
     }
 
     impl Default for FakeDoc {
@@ -153,6 +158,8 @@ pub mod fake {
                 selected: Vec::new(),
                 undoable: false,
                 before_groups: Vec::new(),
+                undone: Vec::new(),
+                asked: std::cell::Cell::new(0),
             }
         }
     }
@@ -275,7 +282,16 @@ pub mod fake {
         /// abrirse el último grupo de deshacer.
         pub fn undo(&mut self) {
             if let Some(doc) = self.before_groups.pop() {
-                self.doc = doc;
+                self.undone.push(std::mem::replace(&mut self.doc, doc));
+            }
+        }
+
+        /// Un `REDO` de OCS: repone lo que quitó el último `undo`. Un cambio nuevo
+        /// lo impide.
+        pub fn redo(&mut self) {
+            if let Some(doc) = self.undone.pop() {
+                self.before_groups
+                    .push(std::mem::replace(&mut self.doc, doc));
             }
         }
     }
@@ -355,16 +371,33 @@ pub mod fake {
             &self.doc
         }
         fn insunits(&self) -> i16 {
+            self.asked.set(self.asked.get() + 1);
             self.doc.header.insertion_units
         }
         fn path(&self) -> Option<std::path::PathBuf> {
             self.path.clone()
         }
+        /// Como OCS: una capa con un tipo de línea que el dibujo no tiene lo toma
+        /// de su catálogo, y si ahí tampoco está, no se crea.
         fn add_layer(&mut self, config: LayerConfig) {
             let mut layer = Layer::new(&config.name);
             layer.handle = self.doc.allocate_handle();
             if let Some(color) = config.color {
                 layer.color = color;
+            }
+            if let Some(name) = config.linetype {
+                if !self.doc.line_types.contains(&name) {
+                    if name != "DASHED" {
+                        return;
+                    }
+                    let mut dashed = LineType::new(&name);
+                    dashed.handle = self.doc.allocate_handle();
+                    dashed.add_element(LineTypeElement::dash(12.7));
+                    dashed.add_element(LineTypeElement::space(6.35));
+                    dashed.pattern_length = 19.05;
+                    self.doc.line_types.add(dashed).unwrap();
+                }
+                layer.line_type = name;
             }
             self.doc.layers.add(layer).unwrap();
         }
@@ -416,6 +449,7 @@ pub mod fake {
             self.undo_groups.push(label.to_string());
             if self.undoable && self.open_groups == 0 {
                 self.before_groups.push(self.doc.clone());
+                self.undone.clear();
             }
             self.open_groups += 1;
         }

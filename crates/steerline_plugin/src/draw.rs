@@ -33,10 +33,16 @@ pub const LAYER_SIMULATION: &str = "STEERLINE-SIMULACION";
 pub const LAYER_SPEED: &str = "STEERLINE-VELOCIDAD";
 /// Las mallas 3D del vehículo (`STLN 3D`).
 pub const LAYER_MODEL: &str = "STEERLINE-VEHICULO-3D";
+/// Lo que toca una trayectoria, donde pasa cerca y su distancia menor (`STLN
+/// CLEARANCE`).
+pub const LAYER_CLASH: &str = "STEERLINE-CHOQUES";
+/// El contorno de su huella a la separación que se pide a los obstáculos.
+pub const LAYER_CLEARANCE: &str = "STEERLINE-HOLGURA";
 /// Aplicación de la XDATA de todas las entidades de Steerline.
 pub const XDATA_APP: &str = "STEERLINE";
 
-/// Capas de Steerline y su color ACI.
+/// Las capas de Steerline que lleva cualquier trayectoria y su color ACI. Las
+/// demás se crean solo cuando hacen falta (`ensure_layer`).
 const LAYERS: [(&str, i16); 8] = [
     (LAYER_PATH, 7),
     (LAYER_BODY, 1),
@@ -56,6 +62,11 @@ const SIMPLIFY_TOLERANCE: f64 = 0.001;
 const SIMPLIFY_WINDOW: usize = 1000;
 /// Holgura de `s` al ubicar un contorno en un tramo, en metros.
 const S_EPS: f64 = 1e-6;
+/// El tipo de línea de la capa de la holgura. Si el dibujo no lo tiene, OCS lo
+/// toma de su catálogo.
+const DASHED: &str = "DASHED";
+/// El largo de sus trazos, en metros.
+const DASH: f64 = 1.0;
 
 /// Entidades de la huella de `sweep` y del recorrido `path_polylines` (una
 /// polilínea `x`, `y`, `bulge` por tramo en un mismo sentido de marcha), con coordenadas multiplicadas por `scale` (unidades
@@ -433,7 +444,7 @@ pub(crate) fn tag(common: &mut EntityCommon, layer: &str, color: Color, trajecto
 /// pierde el primer vértice. Cada vértice saltado queda a menos de 1 mm de la
 /// cuerda de su tramo, medido contra la cuerda y no contra el vértice previo,
 /// así que el error no se acumula.
-fn simplify(points: &[(f64, f64)], closed: bool) -> Vec<(f64, f64)> {
+pub(crate) fn simplify(points: &[(f64, f64)], closed: bool) -> Vec<(f64, f64)> {
     if points.len() < 3 {
         return points.to_vec();
     }
@@ -502,13 +513,106 @@ pub fn ensure_layers<D: Doc + ?Sized>(doc: &mut D) {
     }
 }
 
-pub fn ensure_model_layer<D: Doc + ?Sized>(doc: &mut D) {
-    if !doc.document().layers.contains(LAYER_MODEL) {
-        doc.add_layer(LayerConfig {
-            name: LAYER_MODEL.into(),
-            ..LayerConfig::default()
-        });
+/// Crea la capa `config` si el dibujo no la tiene.
+fn ensure_layer<D: Doc + ?Sized>(doc: &mut D, config: LayerConfig) {
+    if !doc.document().layers.contains(&config.name) {
+        doc.add_layer(config);
     }
+}
+
+pub fn ensure_model_layer<D: Doc + ?Sized>(doc: &mut D) {
+    let config = LayerConfig {
+        name: LAYER_MODEL.into(),
+        ..LayerConfig::default()
+    };
+    ensure_layer(doc, config);
+}
+
+pub fn ensure_clash_layer<D: Doc + ?Sized>(doc: &mut D) {
+    let config = LayerConfig {
+        name: LAYER_CLASH.into(),
+        color: Some(Color::Index(1)),
+        ..LayerConfig::default()
+    };
+    ensure_layer(doc, config);
+}
+
+/// La de la holgura, de trazos. OCS no crea una capa con un tipo de línea que no
+/// encuentra: entonces va continua.
+pub fn ensure_clearance_layer<D: Doc + ?Sized>(doc: &mut D) {
+    for linetype in [Some(DASHED.to_string()), None] {
+        let config = LayerConfig {
+            name: LAYER_CLEARANCE.into(),
+            color: Some(Color::Index(112)),
+            linetype,
+            ..LayerConfig::default()
+        };
+        ensure_layer(doc, config);
+    }
+}
+
+/// La escala con que los trazos del tipo de línea `name` miden `DASH` en el espacio
+/// modelo de `doc`, a `scale` unidades por metro; 1 si es continuo. Sin ella, los de
+/// `DASHED` medirían 12,7 unidades, que en un plano en metros es más que un camión.
+/// Descuenta lo que OCS les aplica al mostrarlos: LTSCALE y, si MSLTSCALE no es 0,
+/// la escala de anotación.
+fn dash_scale(doc: &codec::Document, name: &str, scale: f64) -> f64 {
+    let header = &doc.header;
+    let follows = doc
+        .drawing_variable("MSLTSCALE")
+        .is_none_or(|value| value.trim() != "0");
+    let annotation = match header.annotation_scale_value {
+        value if follows && value > 0.0 => value,
+        _ => 1.0,
+    };
+    let linetype = doc.line_types.get(name);
+    let dashes = linetype.iter().flat_map(|linetype| &linetype.elements);
+    let longest = dashes.map(|dash| dash.length).fold(0.0, f64::max);
+    let shown = longest * header.linetype_scale / annotation;
+    if shown > 0.0 && shown.is_finite() {
+        DASH * scale / shown
+    } else {
+        1.0
+    }
+}
+
+/// El contorno `rings` de la holgura de una trayectoria (`clearance::Review`), en
+/// `STEERLINE-HOLGURA` y con la pluma `pen`: sus anillos, cerrados, sin los vértices
+/// que se pueden saltar (`simplify`).
+pub fn clearance_entities(
+    doc: &codec::Document,
+    rings: &[Vec<(f64, f64)>],
+    pen: &Pen,
+    trajectory_id: &str,
+    scale: f64,
+) -> Vec<EntityType> {
+    let layer = doc.layers.get(LAYER_CLEARANCE);
+    let layer = layer.map(|layer| layer.line_type.as_str());
+    let linetype = pen.linetype.as_deref().or(layer);
+    let dashes = dash_scale(doc, linetype.unwrap_or_default(), scale);
+    rings
+        .iter()
+        .map(|ring| {
+            let mut line = LwPolyline::new();
+            tag(
+                &mut line.common,
+                LAYER_CLEARANCE,
+                Color::ByLayer,
+                trajectory_id,
+            );
+            pen.apply(&mut line.common);
+            line.common.linetype_scale = dashes;
+            let points = simplify(ring, true).into_iter();
+            line.vertices = points
+                .map(|(x, y)| LwVertex::new(Vector2::new(x * scale, y * scale)))
+                .collect();
+            line.is_closed = true;
+            // Los trazos siguen de un lado al otro: si empezaran en cada vértice, en una
+            // curva, donde los lados son más cortos que ellos, no se verían.
+            line.plinegen = true;
+            EntityType::LwPolyline(line)
+        })
+        .collect()
 }
 
 /// Cuántas mallas 3D lleva como máximo una trayectoria: con 6 a 34 mallas
@@ -516,11 +620,11 @@ pub fn ensure_model_layer<D: Doc + ?Sized>(doc: &mut D) {
 pub const MAX_MODEL_MESHES: usize = 200;
 
 /// Las plantas de `plans` que llevan modelo 3D, y cuántas podrían llevarlo:
-/// las que no son solo de «Siluetas cada X m» (`PositionedPlan::interval`).
-/// Si con `per_pose` mallas cada una pasan de `MAX_MODEL_MESHES`, se toman
-/// las que caben (al menos la primera, la estacionada en el punto de
-/// desenganche, `PositionedPlan::parked`, y la última) repartidas por igual
-/// a lo largo de la lista, en su orden.
+/// las que no son solo de «Siluetas cada X m» o de Choques
+/// (`PositionedPlan::interval`). Si con `per_pose` mallas cada una pasan de
+/// `MAX_MODEL_MESHES`, se toman las que caben (al menos la primera, la
+/// estacionada en el punto de desenganche, `PositionedPlan::parked`, y la
+/// última) repartidas por igual a lo largo de la lista, en su orden.
 pub fn model_poses<'a>(
     plans: impl IntoIterator<Item = &'a PositionedPlan>,
     per_pose: usize,

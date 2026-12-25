@@ -63,6 +63,7 @@ ribbon =
     .sheet = Ficha
     .simulate = Simular
     .profile = Perfil
+    .clearance = Colisões
     .view-3d = Vista 3D
     .delete = Excluir
     .settings = Configurações
@@ -99,6 +100,7 @@ help =
     .sheet = Ficha do veículo junto à trajetória.
     .simulate = Simula uma trajetória com velocidade e a desenha por cima.
     .profile = Velocidade de operação ao longo de uma trajetória.
+    .clearance = Marca onde a trajetória toca meios-fios ou obstáculos.
     .view-3d = Mostra ou oculta os veículos 3D sobre a trajetória.
     .template = Giro padrão do veículo, com seus raios rotulados.
     .corner = Giro de qualquer ângulo com entrada, saída e rótulos.
@@ -959,6 +961,31 @@ profile =
     .table-friction = Atrito: { $value }
     .table-friction-from-table = Atrito: conforme a tabela { $standard }
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Colisões e folga
+    .prompt = Preencha a caixa de diálogo “Colisões e folga”:
+    .curbs = Meios-fios (rodas)
+    .obstacles = Muros e obstáculos (carroceria)
+    .pick = Selecionar no desenho
+    .curb-gap = Folga até os meios-fios (m):
+    .obstacle-gap = Folga até os obstáculos (m):
+    .outline = Desenhar a folga
+    .pick-curb = Selecione um meio-fio:
+    .pick-obstacle = Selecione um obstáculo:
+    .nothing-chosen = Selecione meios-fios ou obstáculos.
+    .no-lines = Não há linhas nas camadas selecionadas.
+    .gap-range = A folga deve ir de 0 a 10 m.
+    .unread =
+        { $count ->
+            [one] { $count } objeto das camadas selecionadas não pode ser comparado.
+           *[other] { $count } objetos das camadas selecionadas não podem ser comparados.
+        }
+    .picked-unread = Esse objeto não pode ser comparado.
+    .layer-missing = A camada { $layer } não tem linhas visíveis.
+    .xref-not-loaded = Referência externa não carregada: { $name }.
+
 ## Desenhar, refazer e selecionar trajetórias. $path é o id da trajetória.
 
 edit =
@@ -1148,6 +1175,7 @@ style =
     .rear-wheels = Rodas traseiras
     .silhouettes = Silhuetas
     .simulation = Simulação
+    .clearance = Folga
     .bad-color = a cor de “{ $name }” deve ser um índice de 1 a 255 ou PorCamada
     .bad-weight = a espessura de linha de “{ $name }” não é uma das espessuras de linha do OCS
     .unnamed-linetype = o tipo de linha de “{ $name }” não tem nome

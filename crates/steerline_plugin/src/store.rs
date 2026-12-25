@@ -1,5 +1,6 @@
 //! La trayectoria dentro del dibujo: un XRECORD por trayectoria con el JSON de
 //! sus datos, troceado en entradas de texto.
+use crate::clearance::Clearance;
 use crate::draw::XDATA_APP;
 use crate::profile::Profile;
 use crate::template::Template;
@@ -47,10 +48,11 @@ use steerline_engine::Vehicle;
 /// la lanza telescópica de los remolques madereros (`RearSteering::Reach`) y los
 /// ejes que giran con la articulación (`RearSteering::ByArticulation`), que el
 /// formato 21 no conoce; el 23, los clics que siguen una línea del dibujo
-/// (`Steering::Line`) y las tablas de fricción que siguen a la del Paraguay en
-/// `Standard::ALL`, que el formato 22 no conoce. Un Steerline anterior rechaza
-/// un formato más nuevo en vez de dejar caer esos campos o de tomar el registro
-/// por dañado.
+/// (`Steering::Line`), las tablas de fricción que siguen a la del Paraguay en
+/// `Standard::ALL` y la revisión de choques y holgura
+/// (`Trajectory::clearance`), que el formato 22 no conoce. Un Steerline anterior
+/// rechaza un formato más nuevo en vez de dejar caer esos campos o de tomar el
+/// registro por dañado.
 pub const FORMAT_VERSION: u32 = 23;
 
 /// Las posturas `[x, y, rumbo]` de `units` como las simula el motor, o `None`
@@ -154,6 +156,11 @@ pub struct Trajectory {
     /// formato 19 lo dejaría caer y dibujaría enganchada la trayectoria.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uncoupled_at: Option<usize>,
+    /// Qué líneas del dibujo no puede tocar (`STLN CLEARANCE`): con ella, se
+    /// dibujan también sus choques y su holgura, que se calculan cada vez. Los
+    /// registros sin el campo no se revisan. Existe desde el formato 23.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub clearance: Option<Clearance>,
 }
 
 /// La dirección δ con que parte un vehículo `vehicle` que está en `start`
@@ -307,13 +314,17 @@ impl XRecordStore for dyn HostApi + '_ {
     }
 }
 
-/// El JSON de `t` en entradas de texto de a lo más 250 bytes, cortadas
-/// siempre en el límite de un carácter.
+/// El JSON de `t` en entradas de texto (`text_entries`).
 pub fn encode(t: &Trajectory) -> Vec<XRecordEntry> {
     // Estructuras de datos propias, sin claves no textuales ni NaN: no falla.
-    let json = serde_json::to_string(t).expect("la trayectoria siempre se serializa");
+    text_entries(&serde_json::to_string(t).expect("la trayectoria siempre se serializa"))
+}
+
+/// `text` en entradas de a lo más 250 bytes, cortadas siempre en el límite de un
+/// carácter.
+pub fn text_entries(text: &str) -> Vec<XRecordEntry> {
     let mut entries = Vec::new();
-    let mut rest = json.as_str();
+    let mut rest = text;
     while !rest.is_empty() {
         let mut end = CHUNK_BYTES.min(rest.len());
         while !rest.is_char_boundary(end) {
@@ -326,16 +337,19 @@ pub fn encode(t: &Trajectory) -> Vec<XRecordEntry> {
     entries
 }
 
+/// Inversa de `text_entries`; `None` si `entries` no son solo texto.
+pub fn entries_text(entries: &[XRecordEntry]) -> Option<String> {
+    let text = |entry: &XRecordEntry| match &entry.value {
+        XRecordValue::String(text) if entry.code == TEXT_CODE => Some(text.clone()),
+        _ => None,
+    };
+    entries.iter().map(text).collect()
+}
+
 /// Inversa de `encode`. Una versión posterior a la que conoce este Steerline
 /// se rechaza antes de interpretar el resto de los datos.
 pub fn decode(entries: &[XRecordEntry]) -> Result<Trajectory, String> {
-    let mut json = String::new();
-    for entry in entries {
-        match &entry.value {
-            XRecordValue::String(text) if entry.code == TEXT_CODE => json.push_str(text),
-            _ => return Err(tr!("store", "unknown-format")),
-        }
-    }
+    let json = entries_text(entries).ok_or_else(|| tr!("store", "unknown-format"))?;
     let value: serde_json::Value = serde_json::from_str(&json).map_err(|e| damaged(&e))?;
     let version = value.get("version").and_then(serde_json::Value::as_u64);
     match version {
@@ -524,6 +538,10 @@ fn checked(t: Trajectory) -> Result<Trajectory, String> {
             .as_ref()
             .and_then(crate::profile::problem)
             .map(|why| tr!("store", "bad-profile", why = why))
+    });
+    let problem = problem.or_else(|| {
+        let usable = t.clearance.as_ref().is_none_or(Clearance::is_valid);
+        (!usable).then(|| tr!("record", "missing-data"))
     });
     match problem {
         Some(problem) => Err(tr!(
@@ -836,6 +854,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         }
     }
 

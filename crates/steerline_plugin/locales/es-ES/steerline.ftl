@@ -51,6 +51,7 @@ ribbon =
     .sheet = Ficha
     .simulate = Simular
     .profile = Perfil
+    .clearance = Choques
     .view-3d = Vista 3D
     .delete = Borrar
     .settings = Configuración
@@ -87,6 +88,7 @@ help =
     .sheet = Ficha del vehículo junto a la trayectoria.
     .simulate = Simula una trayectoria con velocidad y la dibuja encima.
     .profile = Velocidad de operación a lo largo de una trayectoria.
+    .clearance = Marca dónde la trayectoria toca soleras u obstáculos.
     .view-3d = Muestra u oculta los vehículos 3D sobre la trayectoria.
     .template = Giro estándar del vehículo, con sus radios rotulados.
     .corner = Giro de cualquier ángulo con entrada, salida y rótulos.
@@ -471,6 +473,31 @@ profile =
     .table-friction = Fricción: { $value }
     .table-friction-from-table = Fricción: según la tabla { $standard }
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Choques y holgura
+    .prompt = Complete el cuadro «Choques y holgura»:
+    .curbs = Soleras o bordillos (ruedas)
+    .obstacles = Muros y obstáculos (carrocería)
+    .pick = Elegir en el dibujo
+    .curb-gap = Separación a soleras (m):
+    .obstacle-gap = Separación a obstáculos (m):
+    .outline = Dibujar la holgura
+    .pick-curb = Elija una solera:
+    .pick-obstacle = Elija un obstáculo:
+    .nothing-chosen = Elija soleras u obstáculos.
+    .no-lines = No hay líneas en las capas elegidas.
+    .gap-range = La separación debe ir de 0 a 10 m.
+    .unread =
+        { $count ->
+            [one] { $count } objeto de las capas elegidas no se puede comparar.
+           *[other] { $count } objetos de las capas elegidas no se pueden comparar.
+        }
+    .picked-unread = Ese objeto no se puede comparar.
+    .layer-missing = La capa { $layer } no tiene líneas a la vista.
+    .xref-not-loaded = Referencia externa sin cargar: { $name }.
+
 ## Dibujar, rehacer y elegir trayectorias. $path es el id de la trayectoria.
 
 edit =
@@ -660,6 +687,7 @@ style =
     .rear-wheels = Ruedas traseras
     .silhouettes = Siluetas
     .simulation = Simulación
+    .clearance = Holgura
     .bad-color = el color de «{ $name }» debe ser un índice de 1 a 255 o PorCapa
     .bad-weight = el grosor de «{ $name }» no es uno de los grosores de línea de OCS
     .unnamed-linetype = el tipo de línea de «{ $name }» no tiene nombre

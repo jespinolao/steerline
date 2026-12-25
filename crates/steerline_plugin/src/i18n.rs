@@ -243,8 +243,9 @@ pub fn in_every_language<T>(f: impl Fn() -> T) -> Vec<T> {
 
 /// Lo que da `f` en el idioma de lo que se dibuja (`Language::drawing`): en
 /// el de Steerline o, si no se escribe con letras latinas, en inglés. Cada
-/// texto que va al dibujo se arma aquí: la ficha, el perfil de velocidad y
-/// los rótulos de las plantillas, con el nombre del vehículo y sus números.
+/// texto que va al dibujo se arma aquí: la ficha, el perfil de velocidad, los
+/// rótulos de las plantillas y la distancia menor de los choques, con el nombre
+/// del vehículo y sus números.
 pub fn drawing<T>(f: impl FnOnce() -> T) -> T {
     speaking_in(language().drawing(), f)
 }
@@ -1083,6 +1084,36 @@ mod tests {
                     language.tag()
                 );
             }
+        }
+    }
+
+    /// Un texto con cantidad concuerda con cualquier número: en los idiomas con
+    /// singular y plural, solo 1 va en singular; en los demás, la frase sirve igual
+    /// para todos.
+    #[test]
+    fn a_count_agrees_with_its_number_in_every_language() {
+        for language in Language::ALL {
+            let said = |count: usize| {
+                let text = speaking(language, || tr!("clearance", "unread", count = count));
+                assert_eq!(
+                    text.matches(char::is_numeric).count(),
+                    count.to_string().len()
+                );
+                text.replace(&count.to_string(), "#")
+            };
+            let many = said(2);
+            for count in [3, 5, 11, 21, 22, 101] {
+                assert_eq!(said(count), many, "{language:?}: {count}");
+            }
+            let one_form = matches!(
+                language,
+                Language::Chinese
+                    | Language::Japanese
+                    | Language::Korean
+                    | Language::Polish
+                    | Language::Finnish
+            );
+            assert_eq!(said(1) == many, one_form, "{language:?}");
         }
     }
 

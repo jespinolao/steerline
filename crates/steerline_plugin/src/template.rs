@@ -541,25 +541,9 @@ fn labels(
         out.push(EntityType::Text(text));
     }
     if t.corner {
-        // Lo que ya está escrito, para no pisarlo (en metros).
-        let taken: Vec<Rect> = out
-            .iter()
-            .filter_map(|e| match e {
-                EntityType::Text(x) => {
-                    let at = x.alignment_point.unwrap_or(x.insertion_point);
-                    let height = x.height / scale;
-                    Some(text_rect(
-                        (at.x / scale, at.y / scale),
-                        (x.rotation, x.horizontal_alignment, x.vertical_alignment),
-                        height,
-                        CHAR_WIDTH * height * x.value.chars().count() as f64,
-                    ))
-                }
-                _ => None,
-            })
-            .collect();
         let ctx = CornerLabels {
-            taken,
+            // Lo que ya está escrito, para no pisarlo.
+            taken: written(&out, scale),
             vehicle,
             t,
             centre,
@@ -576,11 +560,32 @@ fn labels(
 }
 
 /// La caja de un texto: sus cuatro esquinas.
-type Rect = [(f64, f64); 4];
+pub(crate) type Rect = [(f64, f64); 4];
+
+/// Las cajas, en metros, de los textos de `entities`, que se dibujan con `scale`
+/// unidades del dibujo por metro.
+pub(crate) fn written(entities: &[EntityType], scale: f64) -> Vec<Rect> {
+    let texts = entities.iter().filter_map(|entity| match entity {
+        EntityType::Text(text) => Some(text),
+        _ => None,
+    });
+    texts
+        .map(|x| {
+            let at = x.alignment_point.unwrap_or(x.insertion_point);
+            let height = x.height / scale;
+            text_rect(
+                (at.x / scale, at.y / scale),
+                (x.rotation, x.horizontal_alignment, x.vertical_alignment),
+                height,
+                CHAR_WIDTH * height * x.value.chars().count() as f64,
+            )
+        })
+        .collect()
+}
 
 /// La caja de un texto de `width` metros de largo y `height` de alto, anclado
 /// en `anchor` con la alineación y el giro dados.
-fn text_rect(
+pub(crate) fn text_rect(
     anchor: (f64, f64),
     (rotation, horizontal, vertical): (f64, TextHorizontalAlignment, TextVerticalAlignment),
     height: f64,
@@ -607,7 +612,7 @@ fn text_rect(
 }
 
 /// ¿Se montan dos cajas (o quedan a menos de `CLEARANCE`)? Eje separador.
-fn rects_overlap(a: &Rect, b: &Rect) -> bool {
+pub(crate) fn rects_overlap(a: &Rect, b: &Rect) -> bool {
     for r in [a, b] {
         for k in 0..2 {
             let (ex, ey) = (r[k + 1].0 - r[k].0, r[k + 1].1 - r[k].1);
@@ -664,7 +669,7 @@ fn near_footprint(rings: &[Vec<(f64, f64)>], p: (f64, f64), margin: f64) -> bool
 
 /// ¿Toca la huella la caja de un texto de `width` metros de largo y
 /// `height` de alto, anclado en `anchor`?
-fn text_touches(
+pub(crate) fn text_touches(
     rings: &[Vec<(f64, f64)>],
     anchor: (f64, f64),
     (rotation, horizontal, vertical): (f64, TextHorizontalAlignment, TextVerticalAlignment),
@@ -712,7 +717,7 @@ struct CornerLabels<'a> {
 
 /// Ancho que se supone a un texto, por carácter, en alturas de texto (el
 /// mismo que usan las pruebas).
-const CHAR_WIDTH: f64 = 0.6;
+pub(crate) const CHAR_WIDTH: f64 = 0.6;
 /// Del borde de la huella al rótulo de un recto, en metros.
 const LEG_GAP: f64 = 0.3;
 /// Cuánto se corre un rótulo de recto, por intento, a lo largo del recto (m).

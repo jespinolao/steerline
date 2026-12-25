@@ -165,7 +165,7 @@ mod tests {
             .map(|(command, text)| (command.to_string(), text))
             .collect();
         assert_eq!(listed, list);
-        assert_eq!(listed.len(), 28);
+        assert_eq!(listed.len(), 29);
         assert_eq!(
             listed[..2],
             [

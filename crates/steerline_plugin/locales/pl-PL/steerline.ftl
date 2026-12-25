@@ -66,6 +66,7 @@ ribbon =
     .sheet = Dane pojazdu
     .simulate = Symuluj
     .profile = Profil
+    .clearance = Przejezdność
     .view-3d = Widok 3D
     .delete = Usuń
     .settings = Ustawienia
@@ -102,6 +103,7 @@ help =
     .sheet = Wstawia tabelę z danymi pojazdu obok trajektorii.
     .simulate = Symuluje jazdę po trajektorii z podaną prędkością i rysuje na niej wynik.
     .profile = Rysuje wykres prędkości przejazdu wzdłuż trajektorii.
+    .clearance = Zaznacza miejsca, w których pojazd dotyka krawężników lub przeszkód.
     .view-3d = Pokazuje lub ukrywa pojazdy 3D na trajektorii.
     .template = Rysuje standardowy skręt pojazdu z opisanymi promieniami.
     .corner = Rysuje skręt o dowolnym kącie z wjazdem, wyjazdem i opisami.
@@ -962,6 +964,27 @@ profile =
     .table-friction = Tarcie: { $value }
     .table-friction-from-table = Tarcie: według tabeli { $standard }
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Przejezdność i odstęp bezpieczeństwa
+    .prompt = Uzupełnij dane w oknie „Przejezdność i odstęp bezpieczeństwa”:
+    .curbs = Krawężniki (koła)
+    .obstacles = Ściany i przeszkody (nadwozie)
+    .pick = Wskaż na rysunku
+    .curb-gap = Odstęp bezpieczeństwa od krawężników (m):
+    .obstacle-gap = Odstęp bezpieczeństwa od przeszkód (m):
+    .outline = Rysuj odstęp bezpieczeństwa
+    .pick-curb = Wybierz krawężnik:
+    .pick-obstacle = Wybierz przeszkodę:
+    .nothing-chosen = Wybierz krawężniki lub przeszkody.
+    .no-lines = Na wybranych warstwach nie ma linii.
+    .gap-range = Odstęp bezpieczeństwa musi mieścić się w zakresie od 0 do 10 m.
+    .unread = Liczba obiektów na wybranych warstwach, których nie można porównać: { $count }.
+    .picked-unread = Tego obiektu nie można porównać.
+    .layer-missing = Na warstwie { $layer } nie ma widocznych linii.
+    .xref-not-loaded = Nie załadowano odnośnika zewnętrznego: { $name }.
+
 ## Rysowanie, ponowne wyznaczanie i wybór trajektorii. $path to identyfikator
 ## trajektorii.
 
@@ -1152,6 +1175,7 @@ style =
     .rear-wheels = Koła tylne
     .silhouettes = Obrysy
     .simulation = Symulacja
+    .clearance = Odstęp bezpieczeństwa
     .bad-color = kolor elementu „{ $name }” musi być indeksem od 1 do 255 lub „Według warstwy”
     .bad-weight = szerokość linii elementu „{ $name }” nie jest jedną z szerokości linii OCS
     .unnamed-linetype = rodzaj linii elementu „{ $name }” nie ma nazwy

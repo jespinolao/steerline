@@ -467,6 +467,7 @@ pub fn trajectory<D: Doc + ?Sized>(
         initial_units: Vec::new(),
         model_3d: false,
         uncoupled_at: None,
+        clearance: None,
     })
 }
 

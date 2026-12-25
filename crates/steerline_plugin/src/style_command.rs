@@ -469,6 +469,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         }
     }
 
@@ -583,6 +584,7 @@ mod tests {
             ("rear_color", "4"),
             ("silhouettes_color", "250"),
             ("simulation_color", "6"),
+            ("clearance_color", "2"),
         ] {
             values.insert(k.into(), DialogValue::Text(v.into()));
         }
@@ -879,6 +881,59 @@ mod tests {
         // Lo demás sigue por capa.
         for e in on(&all, LAYER_PATH) {
             assert_eq!(e.common().color, Color::ByLayer);
+        }
+    }
+
+    /// «Holgura», la última fila de los componentes, cambia el contorno que dibuja
+    /// Choques. Sus trazos siguen midiendo un metro, y las marcas conservan su color y
+    /// su ancho.
+    #[test]
+    fn the_clearance_outline_takes_its_own_pen_and_the_marks_do_not() {
+        use crate::clearance::tests::{marks, wall, walls};
+        use crate::clearance::Clearance;
+        use crate::draw::{LAYER_CLASH, LAYER_CLEARANCE};
+        let mut doc = with_dashes();
+        let trazos = doc.doc.line_types.get_mut("TRAZOS").unwrap();
+        trazos.add_element(codec::tables::LineTypeElement::dash(0.5));
+        trazos.add_element(codec::tables::LineTypeElement::space(0.25));
+        wall(&mut doc, "MURO", (10.0, 1.0), (20.0, 1.0));
+        let mut t = trajectory(&[(30.0, 0.0)]);
+        t.clearance = Some(Clearance {
+            outline: true,
+            ..walls()
+        });
+        let before = drawn(&mut doc, t);
+        let mailbox = Mailbox::default();
+        let mut c = SettingsCommand::start(&doc, mailbox.later(0), None, Standard::Mop);
+        let def = c.modal_dialog().unwrap();
+        let rows = texts(&def);
+        let last = rows.iter().position(|t| t == "Simulación:").unwrap();
+        assert_eq!(rows[last + 1], "Holgura:");
+        let mut values = shown(&def);
+        let color = DialogValue::Text("5".into());
+        assert!(values.insert("clearance_color".into(), color).is_some());
+        for (id, text) in [
+            ("clearance_linetype", "TRAZOS"),
+            ("clearance_weight", "0,30 mm"),
+        ] {
+            let (id, value) = pick(&def, id, text);
+            values.insert(id, value);
+        }
+        apply_dialog(&mut c, &mailbox, &mut doc, values);
+        let t = store::load(&doc, &before.id).unwrap();
+        let all = of(&doc.doc, &t);
+        let outline = on(&all, LAYER_CLEARANCE);
+        assert_eq!(outline.len(), 1);
+        let common = outline[0].common();
+        assert_eq!(common.color, Color::Index(5));
+        assert_eq!(common.linetype, "TRAZOS");
+        assert_eq!(common.line_weight, LineWeight::Value(30));
+        assert!((common.linetype_scale - 2.0).abs() < 1e-9, "trazos de 1 m");
+        let found = marks(&doc.doc, &t);
+        assert_eq!((found.bands[0].0, found.bands[0].1), (1, 0.15));
+        for mark in on(&all, LAYER_CLASH) {
+            assert_eq!(mark.common().linetype, "");
+            assert_eq!(mark.common().line_weight, LineWeight::ByLayer);
         }
     }
 

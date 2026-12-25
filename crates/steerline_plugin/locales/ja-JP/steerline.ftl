@@ -59,6 +59,7 @@ ribbon =
     .sheet = 諸元表
     .simulate = シミュレーション
     .profile = 速度プロファイル
+    .clearance = 接触チェック
     .view-3d = 3D ビュー
     .delete = 削除
     .settings = 設定
@@ -95,6 +96,7 @@ help =
     .sheet = 軌跡の横に車両の諸元表を描きます。
     .simulate = 速度を与えて軌跡をシミュレーションし、上に描きます。
     .profile = 軌跡に沿った走行速度。
+    .clearance = 軌跡が縁石や障害物に接触する箇所に印を付けます。
     .view-3d = 軌跡上の 3D 車両を表示または非表示にします。
     .template = 車両の標準的な旋回。各半径を注記します。
     .corner = 任意の角度の旋回。進入、退出、注記付き。
@@ -954,6 +956,27 @@ profile =
     .table-friction = 横すべり摩擦係数: { $value }
     .table-friction-from-table = 横すべり摩擦係数: { $standard } の表による
 
+## STLN CLEARANCE
+
+clearance =
+    .title = 接触と余裕幅
+    .prompt = 「接触と余裕幅」ダイアログに入力してください:
+    .curbs = 縁石 (車輪)
+    .obstacles = 壁と障害物 (車体)
+    .pick = 図面で選択
+    .curb-gap = 縁石との余裕幅 (m):
+    .obstacle-gap = 障害物との余裕幅 (m):
+    .outline = 余裕幅を描画
+    .pick-curb = 縁石を選択:
+    .pick-obstacle = 障害物を選択:
+    .nothing-chosen = 縁石または障害物を選択してください。
+    .no-lines = 選択したレイヤーに線がありません。
+    .gap-range = 余裕幅は 0 ～ 10 m でなければなりません。
+    .unread = 選択したレイヤーの図形 { $count } 個は比較できません。
+    .picked-unread = その図形は比較できません。
+    .layer-missing = レイヤー { $layer } に表示されている線がありません。
+    .xref-not-loaded = 外部参照が読み込まれていません: { $name }。
+
 ## 軌跡の描画、作り直し、選択。$path は軌跡の id。
 
 edit =
@@ -1142,6 +1165,7 @@ style =
     .rear-wheels = 後輪
     .silhouettes = 輪郭
     .simulation = シミュレーション
+    .clearance = 余裕幅
     .bad-color = 「{ $name }」の色は 1 ～ 255 のインデックスかレイヤー依存でなければなりません
     .bad-weight = 「{ $name }」の線の太さが OCS の線の太さではありません
     .unnamed-linetype = 「{ $name }」の線種に名前がありません

@@ -3,6 +3,7 @@
 use crate::draw::{tag, LAYER_STAMP};
 use crate::drive::speed_text;
 use crate::store::Trajectory;
+use crate::template::{written, Rect};
 use crate::units::decimal;
 use codec::entities::{Circle, LwPolyline, LwVertex, Text, TextHorizontalAlignment};
 use codec::types::{Color, Vector2, Vector3};
@@ -133,6 +134,31 @@ pub fn stamp_entities(
     scale: f64,
 ) -> Vec<EntityType> {
     crate::i18n::drawing(|| drawn(vehicle, free, at, trajectory_id, scale))
+}
+
+/// Lo que ocupa la ficha `entities` (de `stamp_entities`, con `scale` unidades del
+/// dibujo por metro), en metros. `None` sin ficha.
+pub(crate) fn area(entities: &[EntityType], scale: f64) -> Option<Rect> {
+    let mut points: Vec<(f64, f64)> = written(entities, scale).into_iter().flatten().collect();
+    for entity in entities {
+        match entity {
+            EntityType::LwPolyline(line) => {
+                let all = line.vertices.iter().map(|v| v.location);
+                points.extend(all.map(|p| (p.x / scale, p.y / scale)));
+            }
+            EntityType::Circle(circle) => {
+                let (x, y) = (circle.center.x / scale, circle.center.y / scale);
+                let radius = circle.radius / scale;
+                points.extend([(x - radius, y - radius), (x + radius, y + radius)]);
+            }
+            _ => {}
+        }
+    }
+    let &(x, y) = points.first()?;
+    let [x0, y0, x1, y1] = points.iter().fold([x, y, x, y], |b, p| {
+        [b[0].min(p.0), b[1].min(p.1), b[2].max(p.0), b[3].max(p.1)]
+    });
+    Some([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
 }
 
 /// Las cotas del enganche al eje de cada unidad arrastrada, `[desde, hasta]` en
@@ -1003,6 +1029,7 @@ mod tests {
             trails: Vec::new(),
             model_3d: false,
             uncoupled_at: None,
+            clearance: None,
         };
         let lines = |t: &Trajectory| {
             values(&stamp_entities(
@@ -1286,8 +1313,9 @@ mod tests {
     /// fuera de la escritura latina, ni letras con diacríticos ajenas a los
     /// alfabetos de la interfaz, en ningún idioma: los textos de la ficha (su
     /// nombre, su primera fuente, la tabla de fricción de cada norma y las
-    /// cotas), los nombres cortos de las normas y la línea de fricción del
-    /// perfil. Un idioma que no se escribe con letras latinas dibuja en
+    /// cotas), los nombres cortos de las normas, la línea de fricción del
+    /// perfil y la distancia menor de los choques, que con lo que se mete lleva un
+    /// signo menos. Un idioma que no se escribe con letras latinas dibuja en
     /// inglés (`i18n::drawing`). En los que sí, la interfaz tampoco las lleva
     /// en la categoría de cada vehículo ni en el nombre de cada norma.
     #[test]
@@ -1331,6 +1359,10 @@ mod tests {
                         }),
                     ));
                     drawn.push((id, short));
+                }
+                for metres in [0.334, -0.078] {
+                    let text = crate::clearance::distance_text(metres);
+                    drawn.push((metres.to_string(), text));
                 }
                 drawn
                     .into_iter()

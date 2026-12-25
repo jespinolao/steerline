@@ -53,6 +53,7 @@ ribbon =
     .sheet = Sheet
     .simulate = Simulate
     .profile = Profile
+    .clearance = Clearance
     .view-3d = 3D view
     .delete = Delete
     .settings = Settings
@@ -89,6 +90,7 @@ help =
     .sheet = Vehicle sheet next to the path.
     .simulate = Simulates a path at a speed and draws it on top.
     .profile = Operating speed along a path.
+    .clearance = Marks where a path touches curbs or obstacles.
     .view-3d = Shows or hides the 3D vehicles on the path.
     .template = Standard turn of the vehicle, with its radii labeled.
     .corner = Turn of any angle with entry, exit and labels.
@@ -948,6 +950,31 @@ profile =
     .table-friction = Friction: { $value }
     .table-friction-from-table = Friction: from the { $standard } table
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Collisions and clearance
+    .prompt = Complete the "Collisions and clearance" dialog:
+    .curbs = Curbs (wheels)
+    .obstacles = Walls and obstacles (body)
+    .pick = Select in the drawing
+    .curb-gap = Clearance to curbs (m):
+    .obstacle-gap = Clearance to obstacles (m):
+    .outline = Draw the clearance
+    .pick-curb = Select a curb:
+    .pick-obstacle = Select an obstacle:
+    .nothing-chosen = Select curbs or obstacles.
+    .no-lines = There are no lines on the selected layers.
+    .gap-range = The clearance must be from 0 to 10 m.
+    .unread =
+        { $count ->
+            [one] { $count } object on the selected layers cannot be compared.
+           *[other] { $count } objects on the selected layers cannot be compared.
+        }
+    .picked-unread = That object cannot be compared.
+    .layer-missing = Layer { $layer } has no visible lines.
+    .xref-not-loaded = External reference not loaded: { $name }.
+
 ## Drawing, redoing and selecting paths. $path is the id of the path.
 
 edit =
@@ -1137,6 +1164,7 @@ style =
     .rear-wheels = Rear wheels
     .silhouettes = Outlines
     .simulation = Simulation
+    .clearance = Clearance
     .bad-color = the color of "{ $name }" must be an index from 1 to 255 or ByLayer
     .bad-weight = the lineweight of "{ $name }" is not one of the OCS lineweights
     .unnamed-linetype = the linetype of "{ $name }" has no name

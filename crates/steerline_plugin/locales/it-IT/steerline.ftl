@@ -63,6 +63,7 @@ ribbon =
     .sheet = Scheda tecnica
     .simulate = Simula
     .profile = Profilo
+    .clearance = Collisioni
     .view-3d = Vista 3D
     .delete = Elimina
     .settings = Impostazioni
@@ -99,6 +100,7 @@ help =
     .sheet = Scheda tecnica del veicolo accanto alla traiettoria.
     .simulate = Simula una traiettoria a una data velocità e la disegna sopra.
     .profile = Velocità operativa lungo una traiettoria.
+    .clearance = Evidenzia dove la traiettoria tocca cordoli od ostacoli.
     .view-3d = Mostra o nasconde i veicoli 3D sulla traiettoria.
     .template = Svolta tipo del veicolo, con i raggi quotati.
     .corner = Svolta di qualsiasi angolo con entrata, uscita ed etichette.
@@ -961,6 +963,31 @@ profile =
     .table-friction = Aderenza trasversale: { $value }
     .table-friction-from-table = Aderenza trasversale: secondo la tabella { $standard }
 
+## STLN CLEARANCE
+
+clearance =
+    .title = Collisioni e franco
+    .prompt = Compilare la finestra «Collisioni e franco»:
+    .curbs = Cordoli (ruote)
+    .obstacles = Muri e ostacoli (carrozzeria)
+    .pick = Seleziona nel disegno
+    .curb-gap = Franco dai cordoli (m):
+    .obstacle-gap = Franco dagli ostacoli (m):
+    .outline = Disegna il franco
+    .pick-curb = Selezionare un cordolo:
+    .pick-obstacle = Selezionare un ostacolo:
+    .nothing-chosen = Selezionare cordoli od ostacoli.
+    .no-lines = Sui layer selezionati non ci sono linee.
+    .gap-range = Il franco deve andare da 0 a 10 m.
+    .unread =
+        { $count ->
+            [one] { $count } oggetto sui layer selezionati non può essere confrontato.
+           *[other] { $count } oggetti sui layer selezionati non possono essere confrontati.
+        }
+    .picked-unread = Questo oggetto non può essere confrontato.
+    .layer-missing = Il layer { $layer } non ha linee visibili.
+    .xref-not-loaded = Riferimento esterno non caricato: { $name }.
+
 ## Disegnare, rifare e scegliere traiettorie. $path è l'id della traiettoria.
 
 edit =
@@ -1150,6 +1177,7 @@ style =
     .rear-wheels = Ruote posteriori
     .silhouettes = Sagome
     .simulation = Simulazione
+    .clearance = Franco
     .bad-color = il colore di «{ $name }» deve essere un indice da 1 a 255 o DaLayer
     .bad-weight = lo spessore di «{ $name }» non è uno degli spessori di linea di OCS
     .unnamed-linetype = il tipo di linea di «{ $name }» non ha nome

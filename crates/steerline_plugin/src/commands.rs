@@ -60,6 +60,10 @@ pub enum Command {
     /// `STLN PROFILE`: el cuadro «Perfil de velocidad», la trayectoria y
     /// el punto de su gráfico.
     Profile,
+    /// `STLN CLEARANCE [id]`: la trayectoria que se compara con soleras y obstáculos (la
+    /// seleccionada o la que se elija) y su cuadro «Choques y holgura». Al elegirla, el
+    /// comando envía `STLN CLEARANCE <id>`, que abre el cuadro de esa trayectoria.
+    Clearance,
     /// `STLN 3D`: alternar las mallas a lo largo de una trayectoria.
     Model3d,
     /// `STLN TEMPLATE`: dibujar un giro estándar del vehículo actual.
@@ -142,6 +146,7 @@ const ACTIONS: &[Action] = &[
     action("SHEET", &["FICHA"], Command::Stamp),
     action("SIMULATE", &["SIMULAR"], Command::Simulate),
     action("PROFILE", &["PERFIL"], Command::Profile),
+    action("CLEARANCE", &["CHOQUES", "HOLGURA"], Command::Clearance),
     action("3D", &[], Command::Model3d),
     action("TEMPLATE", &["PLANTILLA"], Command::Template),
     action("CORNER", &["ESQUINA"], Command::Corner),
@@ -249,6 +254,7 @@ pub fn parse(input: &str) -> Option<Result<Command, String>> {
         Command::Drive => argument.is_some_and(|a| start_point(a).is_some()),
         Command::ChangeVehicle
         | Command::Simulate
+        | Command::Clearance
         | Command::Library
         | Command::CustomVehicle
         | Command::Pick
@@ -296,6 +302,7 @@ pub fn help() -> Vec<(&'static str, String)> {
         ("STLN SHEET", tr!("help", "sheet")),
         ("STLN SIMULATE", tr!("help", "simulate")),
         ("STLN PROFILE", tr!("help", "profile")),
+        ("STLN CLEARANCE", tr!("help", "clearance")),
         ("STLN 3D", tr!("help", "view-3d")),
         ("STLN TEMPLATE", tr!("help", "template")),
         ("STLN CORNER", tr!("help", "corner")),
@@ -529,6 +536,10 @@ mod tests {
                 "Velocidad de operación a lo largo de una trayectoria.",
             ),
             (
+                "STLN CLEARANCE",
+                "Marca dónde la trayectoria toca soleras u obstáculos.",
+            ),
+            (
                 "STLN 3D",
                 "Muestra u oculta los vehículos 3D sobre la trayectoria.",
             ),
@@ -637,6 +648,25 @@ mod tests {
         }
         assert!(matches!(parse("STLN FOLLOW 3"), Some(Err(_))));
         assert_eq!(listed_action("seguir"), Some("FOLLOW"));
+    }
+
+    /// `STLN CLEARANCE`, el botón «Choques», con o sin el id de la trayectoria, y sus
+    /// nombres en español.
+    #[test]
+    fn clearance_is_a_command_in_english_and_in_spanish() {
+        for typed in [
+            "STLN CLEARANCE",
+            "stln clearance T1",
+            "STLN CHOQUES",
+            "STLN HOLGURA",
+        ] {
+            assert_eq!(parse(typed), Some(Ok(Command::Clearance)), "{typed}");
+        }
+        assert_eq!(argument("STLN CLEARANCE T1"), Some("T1"));
+        assert!(matches!(parse("STLN CLEARANCE T1 x"), Some(Err(_))));
+        assert_eq!(listed_action("choques"), Some("CLEARANCE"));
+        assert!(!takes_vehicle_id("CLEARANCE"));
+        assert!(listed("STLN CLEARANCE"));
     }
 
     /// `STLN COMMANDS`, el botón «Comandos» junto a la tuerca, abre la lista
