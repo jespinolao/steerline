@@ -4,7 +4,7 @@ La biblioteca permite elegir **Lateral** o **Planta**. La planta de los 446 veh�
 
 La carrocería, las ruedas y el enganche se dibujan en la posición de cada unidad. Las posturas de la conducción y de **Simular** vienen del motor de giro. En el DWG, sus polilíneas quedan junto a la trayectoria, con la etiqueta de Steerline. **Ficha** dibuja la planta encima de la vista lateral, a la misma escala.
 
-Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de cada cúspide de la marcha atrás, las que lleva una línea seguida, las que **Estilo** agrega cada cierta distancia, las de **Simular** y las de la vista previa. El estilo de las siluetas (color, tipo de línea y grosor) se aplica a todas sus líneas, y las posturas que pasan el límite de articulación o en que el vehículo se pliega siguen en rojo. La huella y las trazas de las ruedas salen siempre de la geometría de cálculo, no del dibujo.
+Todas las siluetas que dibuja Steerline son esta planta: la de cada clic, la de cada cúspide de la marcha atrás, las que lleva una línea seguida, las que **Estilo** agrega cada cierta distancia, las de **Simular**, las que **Choques** agrega donde el vehículo pasa más cerca de una solera o de un obstáculo, y las de la vista previa. El estilo de las siluetas (color, tipo de línea y grosor) se aplica a todas sus líneas, y las posturas que pasan el límite de articulación o en que el vehículo se pliega siguen en rojo. La huella y las trazas de las ruedas salen siempre de la geometría de cálculo, no del dibujo.
 
 ## Geometría del dibujo
 
