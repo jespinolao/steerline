@@ -441,10 +441,10 @@ impl<'a> Search<'a> {
     /// punto de al lado queda hacia `way`: de los dos de la marcha, el que menos se aparta.
     pub(super) fn follow(&mut self, x: Point, way: Point) -> Point {
         let along = |a: &Point| a.0 * way.0 + a.1 * way.1;
-        // Casi siempre basta con una pieza. Donde se cruzan dos pasadas, o el remolque va en
-        // ángulo con el tractor, se miran todas.
+        // Casi siempre basta con una pieza. Si se aparta más de 15°, porque ahí se cruzan dos
+        // pasadas, o el remolque va en ángulo con el tractor, se miran todas.
         let sides = self.across(x).into_iter().flatten();
-        if let Some(side) = sides.into_iter().find(|side| along(side) > 0.87) {
+        if let Some(side) = sides.into_iter().find(|side| along(side) > 0.966) {
             return side;
         }
         let mut covers = Covers {

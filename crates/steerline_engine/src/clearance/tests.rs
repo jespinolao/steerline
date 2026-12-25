@@ -762,6 +762,39 @@ fn a_steered_tyre_points_along_its_circle() {
     assert!(towed >= 8, "{towed}");
 }
 
+/// Donde se montan dos pasadas que se cruzan a 20°, el costado que se sigue es el de la que
+/// menos se aparta, y no el de la primera que se encuentra.
+#[test]
+fn the_side_followed_is_the_one_that_turns_least() {
+    let v = vehicle("aashto-bus-12");
+    let crossing = 20f64.to_radians();
+    for at in [ORIGIN, FAR] {
+        // Las dos van en recta, y la mitad de su recorrido cae en `at`.
+        let pass = |turn: f64| {
+            let heading = at.heading + turn;
+            let start = Pose {
+                x: at.x - 20.0 * heading.cos(),
+                y: at.y - 20.0 * heading.sin(),
+                heading,
+            };
+            let path = Path {
+                start,
+                segments: vec![Segment::Straight { length: 40.0 }],
+            };
+            Footprint::new(&v, &simulate(&v, &path, 0.05))
+        };
+        let both = Footprint::joined([pass(0.0), pass(crossing)]);
+        let mut search = Search::new(drawn(&both));
+        for turn in [0.0, crossing] {
+            let heading = at.heading + turn;
+            let way = (-heading.sin(), heading.cos());
+            let side = search.follow((at.x, at.y), way);
+            let same = side.0 * way.0 + side.1 * way.1;
+            assert!(same > 0.9999, "{side:?} / {way:?}");
+        }
+    }
+}
+
 /// Una línea que entra por un costado sale por él en cualquier lugar, corrida de a poco
 /// por donde empieza y donde termina una curva: ahí las piezas de un paso asoman un pelo
 /// de las del siguiente, y la que más se acerca a la línea puede tenerla por delante. En
