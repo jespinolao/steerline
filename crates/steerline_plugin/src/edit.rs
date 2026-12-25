@@ -310,10 +310,8 @@ fn draw_trajectory<D: Doc + ?Sized>(
 
 /// Quita `handles` del dibujo; devuelve cuántas OCS no quitó.
 fn remove_all<D: Doc + ?Sized>(doc: &mut D, handles: &[Handle]) -> usize {
-    handles
-        .iter()
-        .filter(|&&handle| !doc.remove_entity(handle))
-        .count()
+    let removed = doc.remove_entities(handles.to_vec()).into_iter();
+    handles.len() - removed.filter(|&removed| removed).count()
 }
 
 /// Lo que se agrega a un error cuando OCS no quitó `left` entidades que
@@ -3141,6 +3139,21 @@ mod tests {
         let err = finish(step, &mailbox, &mut doc).unwrap_err();
         assert!(err.contains(&first.id), "{err}");
         only(&doc, &changed);
+    }
+
+    /// OCS recorre el dibujo entero cada vez que quita algo: en un plano grande, quitar
+    /// una por una las entidades de una trayectoria larga lo deja congelado.
+    #[test]
+    fn the_old_drawing_of_a_path_is_removed_in_one_go() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(&mut doc, trajectory("", &[(20.0, 0.0), (40.0, 4.0)]));
+        assert!(first.entities.len() > 10, "{}", first.entities.len());
+        doc.removals = 0;
+        let second = redraw(&mut doc, &first).unwrap();
+        only(&doc, &second);
+        assert_eq!(doc.removals, 1);
+        apply(&mut doc, Change::Delete(second)).unwrap();
+        assert_eq!(doc.removals, 2);
     }
 
     #[test]

@@ -17,7 +17,9 @@ pub trait Doc: XRecordStore {
     fn path(&self) -> Option<PathBuf>;
     fn add_layer(&mut self, config: LayerConfig);
     fn add_entities(&mut self, entities: Vec<EntityType>) -> Vec<Handle>;
-    fn remove_entity(&mut self, handle: Handle) -> bool;
+    /// Quita las entidades `handles` de una sola vez, y dice si quitó cada una. De a una,
+    /// OCS recorre el dibujo entero con cada una.
+    fn remove_entities(&mut self, handles: Vec<Handle>) -> Vec<bool>;
     /// Pone `record` en la entidad y registra su aplicación en la tabla APPID.
     fn write_record(&mut self, handle: Handle, record: ExtendedDataRecord) -> bool;
     fn begin_undo_group(&mut self, label: &str);
@@ -53,8 +55,8 @@ impl Doc for dyn HostApi + '_ {
     fn add_entities(&mut self, entities: Vec<EntityType>) -> Vec<Handle> {
         HostApi::add_entities(self, entities)
     }
-    fn remove_entity(&mut self, handle: Handle) -> bool {
-        HostApi::remove_entity(self, handle)
+    fn remove_entities(&mut self, handles: Vec<Handle>) -> Vec<bool> {
+        HostApi::remove_entities(self, handles)
     }
     fn write_record(&mut self, handle: Handle, record: ExtendedDataRecord) -> bool {
         HostApi::write_record(self, handle, record)
@@ -122,8 +124,11 @@ pub mod fake {
         /// Si es `Some(n)`, cada `add_entities` acepta solo las `n` primeras
         /// entidades; las demás vuelven con handle nulo.
         pub accept_only: Option<usize>,
-        /// Si es `true`, `remove_entity` rechaza quitar cualquier entidad.
+        /// Si es `true`, `remove_entities` rechaza quitar cualquier entidad.
         pub refuse_removals: bool,
+        /// Cuántas veces se le pidió quitar entidades: con cada una, OCS recorre el
+        /// dibujo entero.
+        pub removals: usize,
         /// El archivo del dibujo; `None` mientras no se ha guardado.
         pub path: Option<std::path::PathBuf>,
         /// Si se marcó el dibujo como modificado (`Doc::mark_modified`). Como
@@ -153,6 +158,7 @@ pub mod fake {
                 refuse_records: false,
                 accept_only: None,
                 refuse_removals: false,
+                removals: 0,
                 path: None,
                 modified: false,
                 selected: Vec::new(),
@@ -418,8 +424,10 @@ pub mod fake {
                 })
                 .collect()
         }
-        fn remove_entity(&mut self, handle: Handle) -> bool {
-            !self.refuse_removals && self.doc.remove_entity(handle).is_some()
+        fn remove_entities(&mut self, handles: Vec<Handle>) -> Vec<bool> {
+            self.removals += 1;
+            let remove = |h| !self.refuse_removals && self.doc.remove_entity(h).is_some();
+            handles.into_iter().map(remove).collect()
         }
         fn write_record(&mut self, handle: Handle, record: ExtendedDataRecord) -> bool {
             let app = record.application_name.clone();
