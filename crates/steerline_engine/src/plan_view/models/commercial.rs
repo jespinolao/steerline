@@ -1604,6 +1604,7 @@ pub(super) fn tracked_excavator(sketch: &mut Sketch<'_>) {
 /// carenado cubre el techo, no llevan nada a la vista. Los urbanos de Alberta,
 /// con la forma del Xcelsior de gas natural de New Flyer, las tapas de sus
 /// tanques, en cada unidad del articulado.
+/// El bus de Liberia, sus dos escotillas.
 fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
     Some(match id {
         "ficha-bus-isuzu-erga-lv290n5" | "ficha-bus-isuzu-erga-lv290q5" => {
@@ -1638,6 +1639,7 @@ fn roof_layout(id: &str) -> Option<&'static [(f64, f64, f64, bool)]> {
             (4.12, 7.77, 0.70, false),
             (7.85, 10.75, 0.80, true),
         ],
+        "lr-mpw-bus" => &[(3.55, 4.25, 0.34, false), (7.55, 8.25, 0.34, false)],
         "us-ca-hdm-bus-14" => &[
             (2.75, 3.75, 0.36, false),
             (6.35, 7.35, 0.36, false),

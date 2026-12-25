@@ -69,6 +69,7 @@ fn is_design(v: &Vehicle) -> bool {
         "(ERA)",
         "(URDM)",
         "(SLRA)",
+        "(MPW)",
         "(CROW)",
     ]
     .iter()

@@ -85,6 +85,7 @@ Steerline ist ein natives Plugin für [Open CAD Studio](https://www.opencadstudi
 | Australien | Austroads | 12 | Austroads 2026, MRWA 2026 (Westaustralien) |
 | Neuseeland | RTS 18 | 4 | — |
 | Sierra Leone | SLRA | 3 | — |
+| Liberia | MPW | 2 | — |
 | Ghana | RDG | 7 | RDG 2023 |
 | Nigeria | FMW | 4 | AASHTO |
 | Äthiopien | ERA | 4 | ERA 2013 |

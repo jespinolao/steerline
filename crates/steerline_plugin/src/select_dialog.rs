@@ -62,6 +62,7 @@ pub enum Category {
     Ethiopia,
     Uganda,
     SierraLeone,
+    Liberia,
     Car,
     Suv,
     Pickup,
@@ -82,7 +83,7 @@ pub enum Category {
     Custom,
 }
 
-const CATEGORIES: [Category; 67] = [
+const CATEGORIES: [Category; 68] = [
     Category::All,
     Category::Redevu,
     Category::RedUrban,
@@ -132,6 +133,7 @@ const CATEGORIES: [Category; 67] = [
     Category::Ethiopia,
     Category::Uganda,
     Category::SierraLeone,
+    Category::Liberia,
     Category::Car,
     Category::Suv,
     Category::Pickup,
@@ -205,6 +207,7 @@ impl Category {
             Category::Ethiopia => tr!("category", "et-era"),
             Category::Uganda => tr!("category", "ug-urdm"),
             Category::SierraLeone => tr!("category", "sl-slra"),
+            Category::Liberia => tr!("category", "lr-mpw"),
             Category::Car => tr!("category", "car"),
             Category::Suv => tr!("category", "suv"),
             Category::Pickup => tr!("category", "pickup"),
@@ -385,6 +388,8 @@ pub fn vehicle_category(v: &Vehicle) -> Category {
         Category::Uganda
     } else if v.id.starts_with("sl-slra-") {
         Category::SierraLeone
+    } else if v.id.starts_with("lr-mpw-") {
+        Category::Liberia
     } else {
         Category::Custom
     }
@@ -477,6 +482,7 @@ fn base_name(vehicle: &Vehicle) -> &str {
         Category::Ethiopia => " (ERA)",
         Category::Uganda => " (URDM)",
         Category::SierraLeone => " (SLRA)",
+        Category::Liberia => " (MPW)",
         _ => return name,
     };
     name.strip_suffix(suffix).unwrap_or(name)
@@ -1205,7 +1211,8 @@ mod tests {
             label("no-n100-tren-modular"),
             "Tren modular B doble 25,25 m"
         );
-        assert_eq!(label("tw-motc-bus"), "Bus 12,20 m");
+        assert_eq!(label("tw-motc-bus"), "Bus 12,20 m (MOTC)");
+        assert_eq!(label("lr-mpw-bus"), "Bus 12,20 m (MPW)");
         assert_eq!(
             label("dk-vr-bus-13"),
             "Bus de tres ejes 13,70 m (Vejregler)"
@@ -1525,6 +1532,7 @@ mod tests {
             "et-era-mio",
             "ug-urdm-mio",
             "sl-slra-mio",
+            "lr-mpw-mio",
             "nl-crow-mio",
             "ficha-suv-mio",
             "yutong-mio",

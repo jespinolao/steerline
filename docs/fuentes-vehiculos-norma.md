@@ -3250,6 +3250,51 @@ La misma prueba comprueba el automóvil que no se agregó, contra el P de AASHTO
 - **Los vehículos de las carreteras de mayor volumen.** El manual remite a otras normas de la misma administración (Table A.1.1, p. 5) y cita una, *Road Design Manual, Part 1: Geometric Design*, un borrador de 2012 (p. 88). No se halló.
 - **Una tabla de fricción lateral.** El manual no la da. Sus radios mínimos salen de la RGDM 2011 de Tanzania (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md), en «Lo que falta»).
 
+## Vehículos de diseño de Liberia (MPW)
+
+Recopilado el 2026-12-24. Fuente: Ministry of Public Works (MPW), el ministerio de obras públicas de Liberia, *Manual for Low Volume Roads*, parte A, *Policy, Geometric Design and Road Safety*, 2019. Es el manual de los caminos con menos de 300 vehículos al día (p. ii):
+- Table A.5.2 «Design vehicle characteristics», p. 42: el alto, el ancho, el largo, los voladizos, la distancia entre ejes y el radio mínimo de giro de cuatro vehículos, uno por cada categoría de camino, de la Type 1 a la Type 4;
+- Table A.6.10, p. 64, apartado 6.7.4, p. 66, y apartado 6.5.3, p. 56: los sobreanchos en curva, las curvas cerradas y los apartaderos con que se comparan.
+
+El manual no lleva código, y se nombra por las siglas de su ministerio. Tres de sus cuatro vehículos son de AASHTO, con las cifras redondeadas al decímetro, y dos de ellos no se agregan, porque la biblioteca ya los trae (abajo). Se agregan el bus y el camión, con «(MPW)» en su nombre:
+
+| Id | Vehículo | Ancho | Largo | Alto | Vol. del. | Entre ejes | Enganches | Vol. tras. | Radio | Ángulo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `lr-mpw-bus` | Single unit bus | 2,40 | 12,20 | 3,57 | 2,10 | 6,10 | — | 4,00 | 11,9 | 34,076° |
+| `lr-mpw-camion` | Single unit truck (11 m long) | 2,50 | 11,00 | 3,80 | 1,50 | 6,50 | — | 3,00 | 12,8 | 33,618° |
+
+Medidas en metros. «Entre ejes» va del eje delantero al trasero, y el radio es el de la cara exterior de la rueda delantera exterior.
+
+El bus tiene la planta del bus escolar grande de AASHTO, el S-BUS-12, que la biblioteca trae como `aashto-s-bus-12`, con 3,20 m de alto. En Liberia, la fila es la de cualquier bus rígido, y los que circulan allá son más altos: por eso se agrega, con el alto y la forma de ellos. El camión tiene los voladizos, la distancia entre ejes y el radio de los de Etiopía (`et-era-camion`), Kenia, Zambia y Mozambique. Es 0,10 m más angosto que ellos, y de 0,30 a 0,50 m más bajo.
+
+### Lo que la biblioteca deriva o supone
+
+- **El radio, en la rueda delantera exterior,** en su borde exterior, puesto en el costado de la carrocería. El manual no dice dónde lo mide. Se lee ahí por dos razones: tres de las cuatro filas son vehículos de AASHTO, con el radio mínimo de diseño que AASHTO mide en esa rueda, y ahí lo miden también los manuales de Etiopía y de Malaui, que dan una tabla parecida. Leído en la esquina delantera, los ángulos serían 5,3 y 3,0° mayores, los del bus y del camión, y en el centro del eje delantero, 3,2 y 3,1° menores.
+- **Vías y neumáticos:** el borde exterior de cada rueda, en el costado, con un neumático de 0,30 m.
+- **Alturas:** la de la tabla, 3,8 m, en el camión. El bus toma 3,57 m, los de los Tata que la autoridad nacional de transporte compró en 2025, y no los 3,2 m que imprime la tabla (ver [alturas-vehiculos.md](alturas-vehiculos.md)).
+- **El ancho del bus** es el de la tabla, 2,4 m. Esos Tata miden 2,57 m de ancho y 11,13 de largo. Para comprobar el paso de uno de ellos, conviene crear un vehículo propio con las medidas de su ficha.
+- **Tiempo de tope a tope:** el manual no lo da. Son los 6 s de Austroads, como en los demás vehículos de diseño cuya norma no lo da.
+- **Esquinas:** vivas (chaflán 0). El manual no dibuja sus vehículos.
+- **Dibujos:** el bus lleva la forma de esos Tata, de motor delantero y piso alto. Es blanco, con las ventanas y las puertas oscuras y las franjas rojas de la red, sin su logotipo. Las dos puertas de pasajeros van a la derecha, porque en Liberia se circula por ese lado. El camión, de cabina avanzada y con furgón, lleva la forma común de los camiones de diseño de la biblioteca.
+
+### Cómo se comprueban
+
+- `crates/steerline_engine/tests/published_radius.rs` pone, a giro máximo, el borde exterior de la rueda delantera exterior de cada uno en su radio, con hasta 1 mm por fuera.
+- `crates/steerline_engine/tests/mpw.rs` comprueba el nombre, la clase, que es su fila de la tabla, el largo, los voladizos, la distancia entre ejes, los anchos, las alturas, los ejes de la vista lateral y las ruedas. Comprueba también que las tres filas de AASHTO son las de `aashto-p`, `aashto-s-bus-12` y `aashto-wb-12`, a 5 cm o menos en cada cota y en el radio.
+
+El manual no trae plantillas de giro ni otro radio de sus vehículos. La misma prueba los compara con lo demás que imprime, y el bus, con el vehículo que redondea:
+
+- **El bus y la lámina del S-BUS-12** (*Manual de Carreteras del Paraguay*, 2019, Figura 3.1_118, p. 411). Con las cifras redondeadas, su ángulo es 0,35° menor. En el giro de 180°, su costado interior pasa a 7,85 m del centro, 0,14 m por fuera de los 7,71 que imprime la lámina, y su esquina delantera, a 13,10 m, 0,24 por fuera de los 12,86 (`OUTSIDE_THE_PLATE`). Barre 5,25 m, más que los 5,15 que quedan entre esas dos cifras.
+- **El sobreancho de un camino de un carril (Table A.6.10).** Sirve para que las ruedas traseras no salgan del camino (p. 63). En una curva de 30 m de radio, el eje trasero del camión se corre hacia dentro 0,71 m, y el del bus, 0,63; en una de 61 m, 0,35 y 0,31. Es menos que el 1,0 y los 0,6 m que da la tabla. Bajo 30 m, la tabla da 1,5 m, que alcanzan al bus desde 13,2 m de radio, y al camión, desde 14,9. Para las curvas más cerradas remite al apartado 6.7.4.
+- **Las curvas cerradas.** Ese apartado pide al menos 13 m de radio en el eje del camino y 8 m de ancho. Los dos vehículos pasan sin salirse de él: a giro máximo, el centro del eje delantero del bus gira a 10,89 m, y el del camión, a 11,74.
+- **Los apartaderos,** donde se cruzan dos vehículos en un camino de un carril. El manual les pide 6,3 m de ancho, con al menos 1,1 m entre los dos (6.5.3). Dos camiones dejan 1,3 m, y dos buses, 1,5.
+
+### Lo que no se agregó
+
+- **El automóvil (Type 1) y el tracto con semirremolque (Type 4).** Son el P y el WB-12 de AASHTO, redondeados: para ellos están `aashto-p` y `aashto-wb-12`. La tabla da al segundo una sola distancia entre ejes, 11,6 m, sin decir dónde va el pivote: es la suma de los 3,81 y los 7,77 m del WB-12. El `aashto-p` mide 1,92 m de alto, y no los 1,3 impresos, los de un sedán bajo.
+- **Una tabla de fricción lateral.** El manual no imprime el coeficiente, pero los radios mínimos de sus caminos pavimentados son los que da la tabla de AASHTO (ver [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md), en «Lo que falta»).
+- **Los vehículos de las normas de trazado del mismo ministerio** (*Geometric and Pavement Design Standards*, 2017), las de los caminos de más tránsito, de donde el manual toma su tabla: no se hallaron.
+
 ## Fricción lateral
 
 Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuentes-friccion-lateral.md](fuentes-friccion-lateral.md).
@@ -3272,4 +3317,5 @@ Las tablas de fricción lateral de las normas, con sus fuentes, están en [fuent
 - **Las normas eslovacas STN 73 6101 y STN 73 6102,** de pago, que los TP complementan: no se leyeron.
 - **La norma croata HRN U.C4.050,** de las intersecciones a nivel, de pago: no se leyó.
 - **El reglamento técnico de carreteras de Lituania, KTR 1.01:2008,** y el cambio de 2012 de su R 36-01: no se pudieron leer (ver arriba).
+- **Las normas de trazado de Liberia** (*Geometric and Pavement Design Standards*, Ministry of Public Works, 2017), de donde su manual toma los vehículos: no se hallaron (ver arriba).
 - **El triple WB-30T de AASHTO:** el manual paraguayo da sus medidas en la tabla, sin la figura de su giro.

@@ -116,6 +116,7 @@ cargo test --workspace
     - Ireland's 12 m bus (3,069 m printed) takes that of the BYD ADL Enviro200EV, which runs in the country, and its articulated bus (2,751 m printed, lower than any bus of its class), that of Mercedes-Benz's eCitaro G;
     - Lithuania's city bus and articulated bus (3,05 m printed), lower than those that the country buys or runs today, take those of Mercedes-Benz's eCitaro and Solaris's Urbino 18 hydrogen, with their equipment on the roof, and its coach («< 3,40» m printed), that of the Scania Irizar i8;
     - Czechia's coach (3,70 m printed) takes that of the Setra S 519 HD, of the same length and offered in the country;
+    - Liberia's bus (3,2 m printed, that of AASHTO's large school bus) takes that of the Tata buses that the country's National Transit Authority bought in 2025, from their supply contract, 3,57 m;
   - the printed height is that of the lowest version of the vehicle: Slovakia's N1 van (2,140 m printed, a low roof) takes that of the high-roof Ford Transit, and its bus and its articulated bus (2,950 and 2,900 m printed, without air conditioning), those of common line buses of their length, Mercedes-Benz's eCitaro and Solaris's Urbino 18 hydrogen;
   - the printed height is that of the cab, or of a chassis with its cab, and the box is higher:
     - Lithuania's van (2,20 m printed) takes that of the high-roof Ford Transit, and its two refuse collectors (3,30 m printed), with `basis = "design"`, that of their own drawings, up to the legal maximum, 4,00 m;

@@ -1012,6 +1012,13 @@ Y tres vehículos de diseño de Sierra Leona, los del *Manual for Low Volume Roa
 | `sl-slra-camion` | Camión, 11,00 m | Single unit truck |
 | `sl-slra-semirremolque` | Tracto con semirremolque, 15,20 m | Truck and semi - trailer |
 
+Y dos vehículos de diseño de Liberia, un bus y un camión, de los cuatro del *Manual for Low Volume Roads* de su Ministry of Public Works (MPW, parte A, 2019), el manual de los caminos con menos de 300 vehículos al día. Su tabla da las medidas y el radio mínimo de giro, sin decir dónde mide el radio. Cada vehículo pone ahí la rueda delantera exterior, como los de AASHTO: tres de los cuatro son de esa norma, con las cifras redondeadas al decímetro. Dos de ellos, el P y el WB-12, no se repiten: use `aashto-p` y `aashto-wb-12`. El tercero es el bus, que tiene la planta del bus escolar S-BUS-12 y la forma, los colores y el alto de los Tata de la red nacional de Liberia: 3,57 m, y no los 3,2 que imprime la tabla. El manual no imprime una fricción lateral, pero los radios mínimos de sus caminos pavimentados son los que da la tabla **AASHTO (EE. UU.)**. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `lr-mpw-bus` | Bus, 12,20 m | Single unit bus |
+| `lr-mpw-camion` | Camión, 11,00 m | Single unit truck (11 m long) |
+
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
 Entre los buses están diez buses urbanos homologados en la UE, con las fichas de sus fabricantes: las internacionales de Irizar, Daimler Buses y Volvo Buses, y las francesas de IVECO France y Bluebus. El anillo legal de la UE (12,50 m de radio exterior y 5,30 m de radio interior) limita el lado seguro de sus lecturas: los dos de Irizar, cuyo único diámetro de giro no dice qué traza, giran con el punto más exterior del frente sobre los 12,50 m. El Volvo no lo necesita: gira con el punto más exterior de su frente redondeado sobre el radio de su esquina, que publica su hoja y que resulta ser también de 12,50 m. Sus fuentes, lo que se midió en los dibujos de los fabricantes y lo que se supuso están en [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

@@ -1012,6 +1012,13 @@ And three design vehicles of Sierra Leone, those of the *Manual for Low Volume R
 | `sl-slra-camion` | Truck, 11.00 m | Single unit truck |
 | `sl-slra-semirremolque` | Tractor-semitrailer, 15.20 m | Truck and semi - trailer |
 
+And two design vehicles of Liberia, a bus and a truck, of the four in the *Manual for Low Volume Roads* of its Ministry of Public Works (MPW, part A, 2019), the manual for roads with fewer than 300 vehicles a day. Its table gives the dimensions and the minimum turning radius, without saying where it measures the radius. Each vehicle puts its outer front wheel there, like AASHTO's: three of the four are from that standard, with their figures rounded to the decimeter. Two of them, the P and the WB-12, are not repeated: use `aashto-p` and `aashto-wb-12`. The third is the bus, which has the plan of the S-BUS-12 school bus and the shape, the colors and the height of the Tata buses of Liberia's national network: 3.57 m, and not the 3.2 m that the table prints. The manual prints no side friction, but the minimum radii of its paved roads are those that the **AASHTO (USA)** table gives. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `lr-mpw-bus` | Bus, 12.20 m | Single unit bus |
+| `lr-mpw-camion` | Truck, 11.00 m | Single unit truck (11 m long) |
+
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 
 Among the buses are ten city buses type-approved in the EU, with the sheets of their manufacturers: the international ones of Irizar, Daimler Buses and Volvo Buses, and the French ones of IVECO France and Bluebus. The EU legal ring (12.50 m outer radius and 5.30 m inner radius) caps the safe side of their readings: the two Irizar buses, whose only turning diameter does not say what traces it, turn with the outermost point of the front on the 12.50 m. The Volvo does not need it: it turns with the outermost point of its rounded front on the radius of its corner, which its sheet publishes and which turns out to be 12.50 m as well. Their sources, what was measured on the manufacturers' drawings and what was assumed are in [`docs/fuentes-buses-ue.md`](fuentes-buses-ue.md):

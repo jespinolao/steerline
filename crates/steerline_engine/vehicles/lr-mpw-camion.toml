@@ -1,0 +1,55 @@
+# Camión 11,00 m (MPW): el «Single unit truck (11 m long)», camión de dos
+# ejes, vehículo de diseño de Liberia, Manual for Low Volume Roads, parte A
+# (2019), Table A.5.2, el de los caminos Type 3.
+id = "lr-mpw-camion"
+name = "Camión 11,00 m (MPW)"
+class = "Single unit truck (11 m long)"
+# atan(6.50 / (sqrt(12.80² - 6.50²) - 1.25)) = 33.618°
+max_steer = 0.586737
+silueta = "camion"
+
+[[units]]
+length = 11.000
+width = 2.500
+height = { metres = 3.8, basis = "design", document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)", locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit truck (11 m long)» (Type 3): «Height (m)», 3,8" }
+front_overhang = 1.500
+rear_overhang = 3.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 1.500
+track = 2.200
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.000
+track = 2.200
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit truck (11 m long)» (Type 3): largo 11,0, ancho 2,5, voladizos 1,5 y 3,0 y distancia entre ejes 6,5 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 1,50 + 6,50 + 3,00 = 11,00 m"
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit truck (11 m long)» (Type 3): la tabla da el ancho, 2,5 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,50 − 0,30 = 2,200 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit truck (11 m long)» (Type 3): «Minimum design turning radius (m)», 12,8, sin decir en qué punto del vehículo se mide"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice dónde mide el radio. Se lee en la cara exterior de la rueda delantera exterior, puesta en el costado de la carrocería. Ahí lo miden los manuales de Etiopía y de Malaui, que dan una tabla parecida, y ahí mide AASHTO su radio mínimo de diseño: tres de las cuatro filas de la tabla son vehículos suyos, con ese radio redondeado (el P, 7,26 m; el S-BUS-12, 11,92 m, y el WB-12, 12,16 m: sus archivos en la biblioteca citan la fuente). δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,50 m, w = 2,50 m y R = 12,80 m: atan(6,50 / (√(12,80² − 6,50²) − 1,25)) = 33,618°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). Ese mismo radio da el manual de Etiopía a un camión de las mismas cotas de largo, el DV2 (Ethiopian Roads Authority, Geometric Design Manual, 2013, Table 5-2, p. 5-5). El costado interior pasa entonces a 8,53 m del centro, y la esquina delantera exterior, a 13,62 m (prueba crates/steerline_engine/tests/mpw.rs)"
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit truck (11 m long)» (Type 3): la tabla no describe la forma de la carrocería, y el manual no dibuja sus vehículos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

@@ -293,6 +293,7 @@ pub(super) fn body(sketch: &mut Sketch<'_>, vehicle: &Vehicle, index: usize) {
             | "ke-rdm-camion-remolque"
             | "nl-crow-camion"
             | "nl-crow-camion-remolque"
+            | "lr-mpw-camion"
             | "sl-slra-camion"
             | "et-era-camion"
             | "lt-r3601-camion-3-ejes"

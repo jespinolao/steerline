@@ -1,0 +1,56 @@
+# Bus 12,20 m (MPW): el «Single unit bus», bus de dos ejes, vehículo de diseño
+# de Liberia, Manual for Low Volume Roads, parte A (2019), Table A.5.2, el de
+# los caminos Type 2. Su planta es la del S-BUS-12 de AASHTO, redondeada, y su
+# alto, el de los buses de la autoridad nacional de transporte.
+id = "lr-mpw-bus"
+name = "Bus 12,20 m (MPW)"
+class = "Single unit bus"
+# atan(6.10 / (sqrt(11.90² - 6.10²) - 1.20)) = 34.076°
+max_steer = 0.594746
+silueta = "bus"
+
+[[units]]
+length = 12.200
+width = 2.400
+height = { metres = 3.57, basis = "reference", document = "National Transit Authority (Liberia) · Buses and Trucks Supply Agreement, contrato con ABK Incorporated (19 de marzo de 2025)", locator = "p. 2, artículo 1, 35 buses «TATA», «Mass Transit Bus», «Dimension, Capacities & Suspensions»: «Height 3570 mm», con «Length 11130 mm», «Width 2570 mm» y «Wheel Base 5545 mm»", derived = "El manual imprime 3,2 m en su tabla (p. 42), el alto del bus escolar S-BUS-12 de AASHTO, cuyas medidas redondea esta fila. La fila es la de todo bus rígido, y los que circulan en Liberia son más altos. Se toma el de los Tata de 62 pasajeros que la autoridad nacional de transporte compró en 2025 para sus líneas de Monrovia y las que van al interior: 3,570 m, según las especificaciones de su contrato de compra. Son la mayor parte de su flota (National Transit Authority, Annual Report FY 2025, pp. 15 a 18), y no se halló en un documento oficial el alto de otro bus grande de Liberia: un autocar puede ser más alto, y va en un vehículo propio, con el alto de su ficha" }
+front_overhang = 2.100
+rear_overhang = 4.000
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 2.100
+track = 2.100
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 8.200
+track = 2.100
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit bus» (Type 2): largo 12,2, ancho 2,4, voladizos 2,1 y 4,0 y distancia entre ejes 6,1 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 2,10 + 6,10 + 4,00 = 12,20 m. Son las del bus escolar grande de AASHTO, el S-BUS-12 (12,19 × 2,44 m, voladizos de 2,13 y 3,96 m y 6,10 m entre ejes), redondeadas al decímetro"
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit bus» (Type 2): la tabla da el ancho, 2,4 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,40 − 0,30 = 2,100 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit bus» (Type 2): «Minimum design turning radius (m)», 11,9, sin decir en qué punto del vehículo se mide; la lámina del S-BUS-12 de AASHTO, que esta fila redondea, en el Manual de Carreteras del Paraguay (MOPC, revisión 2019), Figura 3.1_118, p. 411: radio mínimo de giro 11,92 m, 12,86 m max. y 7,71 m min.; ángulo máximo 34,4°"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El manual no dice dónde mide el radio. Se lee en la cara exterior de la rueda delantera exterior, puesta en el costado de la carrocería. Ahí lo miden los manuales de Etiopía y de Malaui, que dan una tabla parecida, y ahí mide AASHTO su radio mínimo de diseño: tres de las cuatro filas de la tabla son vehículos suyos, con ese radio redondeado (el P, 7,26 m; el S-BUS-12, 11,92 m, y el WB-12, 12,16 m: sus archivos en la biblioteca citan la fuente). δ = atan(L / (√(R² − L²) − w / 2)), con L = 6,10 m, w = 2,40 m y R = 11,90 m: atan(6,10 / (√(11,90² − 6,10²) − 1,20)) = 34,076°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La lámina del S-BUS-12 da 34,4°: rige el ángulo menor (lado seguro). En un giro de 180°, el costado interior pasa a 7,85 m del centro, 0,14 m por fuera de los 7,71 m que imprime esa lámina, y la esquina delantera exterior, a 13,10 m, por fuera de sus 12,86 m. El manual de Liberia no imprime ninguno de los dos (prueba crates/steerline_engine/tests/mpw.rs)"
+
+[[sources]]
+document = "Ministry of Public Works (Liberia) · Manual for Low Volume Roads, parte A: Policy, Geometric Design and Road Safety (2019)"
+locator = "Table A.5.2 «Design vehicle characteristics», p. 42, «Single unit bus» (Type 2): la tabla no describe la forma de la carrocería, y el manual no dibuja sus vehículos"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

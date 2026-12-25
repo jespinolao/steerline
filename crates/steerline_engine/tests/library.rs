@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 440);
+    assert_eq!(ids.len(), 442);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 440);
+    assert_eq!(ids.len(), 442);
 }
 
 #[test]
@@ -492,6 +492,7 @@ fn every_builtin_names_its_silhouette() {
             | "et-era-bus"
             | "ug-urdm-bus"
             | "sl-slra-bus"
+            | "lr-mpw-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -600,6 +601,7 @@ fn every_builtin_names_its_silhouette() {
             | "et-era-camion"
             | "ug-urdm-camion"
             | "sl-slra-camion"
+            | "lr-mpw-camion"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
