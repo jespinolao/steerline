@@ -6,6 +6,7 @@ mod action_prompt;
 mod arrows;
 mod commands;
 mod commands_dialog;
+mod curves;
 mod custom;
 mod doc;
 mod draw;
