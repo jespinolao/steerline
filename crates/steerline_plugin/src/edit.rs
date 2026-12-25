@@ -136,6 +136,12 @@ fn draw_trajectory<D: Doc + ?Sized>(
         },
     );
     let mut entities = entities;
+    entities.extend(draw::miss_entities(
+        &geometry.misses,
+        &t.id,
+        1.0 / t.meters_per_unit,
+        &style.path,
+    ));
     if let Some(at) = t.stamp {
         entities.extend(stamp::stamp_entities(
             &t.vehicle,
@@ -785,7 +791,8 @@ enum EditStage {
 /// `STLN EDIT`: elegir una trayectoria, uno de sus puntos (el
 /// inicial o un clic) y su nueva posición. Los clics se guardan y los
 /// tramos se derivan de ellos: los clics siguientes conservan su posición y
-/// se resuelven de nuevo desde el punto movido. El punto inicial conserva
+/// se resuelven de nuevo desde el punto movido. Los que ya no se alcanzan se
+/// saltan y quedan marcados (`Geometry::misses`). El punto inicial conserva
 /// su dirección.
 pub struct EditNodes {
     catalog: Catalog,
@@ -956,8 +963,6 @@ impl EditNodes {
             self.note = Some(tr!("edit", "no-segment-left"));
             return CommandStep::NeedPoint;
         }
-        let dropped: Vec<usize> = settled.dropped.iter().map(|&(i, _)| i).collect();
-        after.set_steps_dropping(settled.steps.clone(), &dropped);
         if let Some((i, travel)) = geometry::first_too_long_from(
             &after.vehicle,
             after.start,
@@ -987,19 +992,20 @@ impl EditNodes {
                 // (`geometry::walk`): da el recorrido, sin los clics que ya no
                 // se alcanzan, y cómo parte y se resuelve el que se mueve.
                 let after = self.with_moved(t, cursor);
+                let (steps, nodes) = (after.steps(), after.node_ends());
                 let walked = geometry::walk(
                     &after.vehicle,
                     after.start,
                     after.start_steer(),
-                    &after.steps(),
+                    &steps,
                     &after.trails,
                 );
                 let path = geometry::walked_path(after.start, &walked);
                 // El punto de desenganche, en el final de su clic si se sigue
                 // conduciendo, como al dibujarla: desde ahí, el tractor solo.
-                let cut = after.uncoupled_at.and_then(|k| {
-                    geometry::cut_from(&geometry::walked_ends(&walked, &after.node_ends()), k)
-                });
+                let cut = after
+                    .uncoupled_at
+                    .and_then(|k| geometry::cut_from(&geometry::walked_ends(&walked, &nodes), k));
                 let mut wires = geometry::bounded_wires_from(
                     &after.vehicle,
                     crate::drive::DEFAULT_FRAME_EVERY,
@@ -1010,13 +1016,21 @@ impl EditNodes {
                     after.initial_poses().as_deref(),
                     cut,
                 );
-                if let Some(index) = step_of(&after, self.node) {
+                // Los otros clics que el movimiento deja sin alcanzar.
+                let own = step_of(&after, self.node);
+                let lost = geometry::misses(&after.vehicle, &steps, &walked, &nodes);
+                wires.extend(lost.iter().filter(|m| Some(m.step) != own).map(|m| {
+                    let [from, to] =
+                        [m.from, (m.click.x, m.click.y)].map(|(x, y)| [x * scale, y * scale, 0.0]);
+                    PreviewWire::line(from, to, Some(WARNING_COLOR))
+                }));
+                if let Some(index) = own {
                     let (at, steer, solved) = {
                         let w = &walked[index];
                         (w.at, w.steer, &w.solved)
                     };
                     // El clic que se mueve, con su modo: libre o arco.
-                    let step = (cursor, after.steps()[index].1);
+                    let step = (cursor, steps[index].1);
                     // La línea roja hacia un punto que no se alcanza sale del
                     // punto guía: en marcha atrás, el eje trasero.
                     let mark_from = match solved {
@@ -1127,7 +1141,8 @@ enum Waiting {
 /// `STLN VEHICLE [id]`: rehacer una trayectoria con otro vehículo (en
 /// el registro queda una copia completa de sus medidas), por los mismos
 /// clics, que se resuelven de nuevo con el largo y el radio mínimo del
-/// vehículo nuevo. Sin `id` (el botón «Cambiar vehículo»), el vehículo se
+/// vehículo nuevo; los que no alcanza se saltan y quedan marcados
+/// (`Geometry::misses`). Sin `id` (el botón «Cambiar vehículo»), el vehículo se
 /// elige primero en la biblioteca, el cuadro con que empieza el comando.
 /// Después se rehace la trayectoria que estaba seleccionada al empezar o, si
 /// no había una sola, la que se elija.
@@ -1249,10 +1264,9 @@ fn initial_units_with(vehicle: &Vehicle, t: &Trajectory) -> Vec<[f64; 3]> {
 /// plantilla que el usuario no fijó siguen al vehículo nuevo; con `keep_turn`,
 /// el de entrada conserva los metros que tenía con el vehículo anterior, para
 /// que el giro no se mueva. El punto de desenganche
-/// (`Trajectory::uncoupled_at`) sigue a su clic, y retrocede si desaparecen
-/// clics antes (`Trajectory::set_steps_dropping`); se quita si ese clic
-/// desaparece o si `vehicle` no tiene remolque que dejar. Una línea que se sigue
-/// la tiene que poder seguir `vehicle` entera. `Err` es por qué no se puede.
+/// (`Trajectory::uncoupled_at`) se quita si `vehicle` no tiene remolque que
+/// dejar. Una línea que se sigue la tiene que poder seguir `vehicle` entera.
+/// `Err` es por qué no se puede.
 fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_turn: bool) -> Result<Change, String> {
     if let Some(template) = t.template {
         let template = if keep_turn {
@@ -1299,8 +1313,6 @@ fn redo_with(vehicle: &Vehicle, t: Trajectory, keep_turn: bool) -> Result<Change
             path = t.id.as_str()
         ));
     }
-    let dropped: Vec<usize> = settled.dropped.iter().map(|&(i, _)| i).collect();
-    after.set_steps_dropping(settled.steps, &dropped);
     if vehicle.units.len() < 2 {
         after.uncoupled_at = None;
     }
@@ -1395,11 +1407,11 @@ pub fn no_trailer() -> String {
 }
 
 /// `STLN UNCOUPLE`: elegir una trayectoria de un vehículo articulado y el
-/// punto donde se desengancha (el más cercano de los suyos, como en `EDIT`).
-/// El conjunto llega hasta ese punto, deja ahí sus remolques y sigue solo el
-/// tractor. Nada se rehace: el vehículo y los clics quedan como estaban y solo
-/// cambia `Trajectory::uncoupled_at`, en un solo paso de deshacer. Desenganchar
-/// en el mismo punto no cambia nada; en otro, mueve el punto.
+/// punto donde se desengancha (el más cercano de los suyos, como en `EDIT`), que
+/// tiene que alcanzar. El conjunto llega hasta ese punto, deja ahí sus remolques y
+/// sigue solo el tractor. Nada se rehace: el vehículo y los clics quedan como
+/// estaban y solo cambia `Trajectory::uncoupled_at`, en un solo paso de deshacer.
+/// Desenganchar en el mismo punto no cambia nada; en otro, mueve el punto.
 pub struct Uncouple {
     catalog: Catalog,
     /// La trayectoria elegida, tal como está guardada.
@@ -1443,13 +1455,15 @@ impl InteractiveCommand for Uncouple {
             // Ya se desengancha ahí: no hay nada que escribir.
             return CommandStep::Done;
         }
-        self.ticket.post(Change::Redo {
-            before: t.clone(),
-            after: Trajectory {
-                uncoupled_at: Some(k),
-                ..t
-            },
-        })
+        let after = Trajectory {
+            uncoupled_at: Some(k),
+            ..t.clone()
+        };
+        if geometry::cut_at(&after).is_none() {
+            self.note = Some(tr!("edit", "point-no-longer-reached"));
+            return CommandStep::NeedPoint;
+        }
+        self.ticket.post(Change::Redo { before: t, after })
     }
 
     fn on_enter(&mut self) -> CommandStep {
@@ -1756,9 +1770,10 @@ impl InteractiveCommand for Delete {
     }
 }
 
-/// `STLN REMOVE`: quitar el último tramo de la trayectoria elegida y
-/// rehacerla con los tramos que quedan. Una trayectoria de un solo tramo no
-/// se acorta: se borra con `STLN DELETE`.
+/// `STLN REMOVE`: quitar el último tramo de la trayectoria elegida (su último
+/// clic, también si ya no se alcanza) y rehacerla con los que quedan. Una
+/// trayectoria que quedaría sin ningún tramo no se acorta: se borra con
+/// `STLN DELETE`.
 pub struct RemoveLast {
     catalog: Catalog,
     note: Option<String>,
@@ -1805,7 +1820,9 @@ impl InteractiveCommand for RemoveLast {
                 return CommandStep::NeedPoint;
             }
         };
-        if before.node_ends().len() < 2 {
+        let ends = geometry::click_ends(&before);
+        let kept = &ends[..ends.len().saturating_sub(1)];
+        if kept.iter().all(Option::is_none) {
             self.note = Some(tr!("edit", "single-segment", path = before.id.as_str()));
             return CommandStep::NeedPoint;
         }
@@ -2542,25 +2559,298 @@ mod tests {
         only(&doc, &only_one);
     }
 
+    /// Las rectas rojas del recorrido de `t`, hasta los clics que el vehículo no
+    /// alcanza: de dónde a dónde, en unidades del dibujo.
+    fn misses(doc: &codec::Document, t: &Trajectory) -> Vec<[(f64, f64); 2]> {
+        t.entities
+            .iter()
+            .filter_map(|&h| match doc.get_entity(Handle::new(h)) {
+                Some(EntityType::Line(l)) => {
+                    assert_eq!(l.common.layer, LAYER_PATH);
+                    assert_eq!(l.common.color, codec::types::Color::Index(1));
+                    Some([(l.start.x, l.start.y), (l.end.x, l.end.y)])
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    fn near(a: (f64, f64), b: (f64, f64)) -> bool {
+        (a.0 - b.0).hypot(a.1 - b.1) < 1e-6
+    }
+
+    /// Un clic que un movimiento deja sin alcanzar no desaparece callado: queda en
+    /// su lugar, marcado en rojo desde donde el vehículo sigue de largo, y se puede
+    /// mover a donde lo alcance.
     #[test]
-    fn a_click_left_unreachable_by_a_move_is_dropped() {
+    fn a_click_left_unreachable_by_a_move_stays_marked_in_red() {
+        let mut doc = FakeDoc::with_insunits(6);
+        doc.undoable = true;
+        let first = drawn(
+            &mut doc,
+            trajectory("", &[(20.0, 0.0), (40.0, 0.0), (60.0, 0.0), (70.0, 90.0)]),
+        );
+        assert!(misses(&doc.doc, &first).is_empty());
+        let path = path_vertices(&doc, &first);
+        let mailbox = Mailbox::default();
+        // Con el punto 2 en (40, 30), el vehículo llega a él mirando a más de
+        // 90° del punto 3, y de ahí va directo al 4.
+        let (_, step) = edit(&mut doc, &mailbox, &first, (40.0, 0.0), (40.0, 30.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        let mut clicks = first.clicks.clone();
+        clicks[1] = Click { x: 40.0, y: 30.0 };
+        assert_eq!(moved.clicks, clicks);
+        let marks = misses(&doc.doc, &moved);
+        assert_eq!(marks.len(), 1, "{marks:?}");
+        assert!(near(marks[0][0], (40.0, 30.0)) && near(marks[0][1], (60.0, 0.0)));
+        let end = path_vertices(&doc, &moved).pop().unwrap();
+        assert!(near((end.0, end.1), (70.0, 90.0)), "{end:?}");
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &moved);
+        // Una silueta al partir y una en cada clic que alcanza: 1, 2 y 4.
+        assert_eq!(Geometry::of(&moved).plans.len(), 4);
+        // Se guarda, y otro redibujo lo vuelve a marcar.
+        for saved in [doc.saved(), doc.saved_dxf()] {
+            let mut again = FakeDoc {
+                doc: saved,
+                ..FakeDoc::default()
+            };
+            let loaded = store::load(&again, &moved.id).unwrap();
+            assert_eq!((&loaded, misses(&again.doc, &loaded).len()), (&moved, 1));
+            let redrawn = redraw(&mut again, &loaded).unwrap();
+            assert_eq!(misses(&again.doc, &redrawn), marks);
+        }
+
+        // El clic perdido se mueve como cualquiera.
+        let (e, step) = edit(&mut doc, &mailbox, &moved, (60.0, 0.0), (43.0, 60.0));
+        assert!(e.prompt().contains("punto 3"), "{}", e.prompt());
+        let fixed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(fixed.clicks[2], Click { x: 43.0, y: 60.0 });
+        assert!(misses(&doc.doc, &fixed).is_empty());
+        only(&doc, &fixed);
+        // Y con el primero de vuelta en su lugar, el tercero también se alcanza.
+        doc.undo();
+        let (_, step) = edit(&mut doc, &mailbox, &moved, (40.0, 30.0), (40.0, 0.0));
+        let back = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(back.clicks, first.clicks);
+        assert!(misses(&doc.doc, &back).is_empty());
+        assert_eq!(path_vertices(&doc, &back), path);
+    }
+
+    /// Un vehículo que no alcanza un clic lo deja marcado, y otro que sí lo alcanza
+    /// vuelve a pasar por él: el recorrido queda como era.
+    #[test]
+    fn changing_the_vehicle_marks_what_it_misses_and_changing_back_recovers_it() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let mut t = trajectory("", &[(20.0, 0.0), (27.0, 5.5), (28.0, 40.0)]);
+        // El arco hasta el segundo clic, de 7,2 m de radio, lo hace el automóvil y
+        // no el tracto.
+        t.vehicle = vehicle_named("nl-crow-automovil");
+        t.steering = vec![Steering::Geometric { radius: None }; 3];
+        let first = drawn(&mut doc, t);
+        assert!(misses(&doc.doc, &first).is_empty());
+        let path = path_vertices(&doc, &first);
+        let mailbox = Mailbox::default();
+        let redone = |doc: &mut FakeDoc, t: &Trajectory, id: &str| {
+            let mut c = ChangeVehicle::start(doc, vehicle_named(id), mailbox.open(0)).unwrap();
+            let step = c.on_object_pick(Handle::new(t.entities[0]), pt(0.0, 0.0));
+            finish(step, &mailbox, doc).unwrap().unwrap()
+        };
+        let truck = redone(&mut doc, &first, "aashto-wb-19");
+        assert_eq!(
+            (&truck.clicks, &truck.steering),
+            (&first.clicks, &first.steering)
+        );
+        let marks = misses(&doc.doc, &truck);
+        assert_eq!(marks.len(), 1, "{marks:?}");
+        assert!(near(marks[0][0], (20.0, 0.0)) && near(marks[0][1], (27.0, 5.5)));
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+        only(&doc, &truck);
+        let back = redone(&mut doc, &truck, "nl-crow-automovil");
+        assert!(misses(&doc.doc, &back).is_empty());
+        assert_eq!(path_vertices(&doc, &back), path);
+        assert_eq!(store::load(&doc, &first.id).unwrap().clicks, first.clicks);
+    }
+
+    /// La recta roja de un clic de marcha atrás sale del eje trasero, el que lo
+    /// tenía que alcanzar, y va en las unidades del dibujo.
+    #[test]
+    fn a_missed_reverse_click_is_marked_from_the_rear_axle() {
+        use steerline_engine::free::Reverse;
+        for (insunits, unit) in [(6, 1.0), (4, 0.001)] {
+            let mut doc = FakeDoc::with_insunits(insunits);
+            let back = Steering::Reverse(Reverse::Follow { radius: None });
+            let mut t = trajectory("", &[(25.0, 0.0), (40.0, 0.0), (5.0, -3.0)]);
+            t.steering = vec![Steering::Follow { radius: None }, back, back];
+            t.meters_per_unit = unit;
+            let drawn = drawn(&mut doc, t);
+            let marks = misses(&doc.doc, &drawn);
+            let [ends] = marks[..] else {
+                panic!("{marks:?}");
+            };
+            let [from, click] = ends.map(|p| (p.0 * unit, p.1 * unit));
+            let rear = (25.0 - drawn.vehicle.wheelbase(), 0.0);
+            assert!(near(from, rear), "{from:?}, {rear:?}");
+            assert!(near(click, (40.0, 0.0)), "{click:?}");
+        }
+    }
+
+    /// Un clic al que el vehículo solo se acerca, porque el recto que llegaba a él ahora
+    /// pide un giro más cerrado que el mínimo, tampoco se alcanza: se marca desde donde
+    /// termina su tramo, con el eje delantero o, en marcha atrás, con el trasero.
+    #[test]
+    fn a_click_the_vehicle_only_comes_close_to_is_marked_too() {
+        use steerline_engine::free::Reverse;
+        let mut doc = FakeDoc::with_insunits(6);
+        let forward = wb19(&[(20.0, 0.0), (40.0, 0.0), (60.0, 0.0), (90.0, 0.0)]);
+        let mut back = wb19(&[(40.0, 0.0), (15.0, 0.0), (0.0, 0.0)]);
+        let straight = Steering::Reverse(Reverse::Straight);
+        back.steering = vec![Steering::Arc, straight, straight];
+        for (t, moved, to, lost) in [
+            (forward, (20.0, 0.0), (20.0, 6.0), (60.0, 0.0)),
+            (back, (15.0, 0.0), (15.0, 9.0), (0.0, 0.0)),
+        ] {
+            let first = drawn(&mut doc, t);
+            assert!(misses(&doc.doc, &first).is_empty());
+            let mailbox = Mailbox::default();
+            let (e, step) = edit(&mut doc, &mailbox, &first, moved, to);
+            assert!(matches!(step, CommandStep::Dispatch(_)), "{}", e.prompt());
+            let after = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+            let marks = misses(&doc.doc, &after);
+            let [[from, click]] = marks[..] else {
+                panic!("{lost:?}: {marks:?}");
+            };
+            assert!(near(click, lost), "{click:?}");
+            assert!((from.0 - click.0).hypot(from.1 - click.1) > 1.0, "{from:?}");
+            // El recorrido dibujado pasa por ahí.
+            let of = after.entities.iter();
+            let path = of.filter_map(|&h| match doc.doc.get_entity(Handle::new(h)) {
+                Some(EntityType::LwPolyline(p)) if p.common.layer == LAYER_PATH => Some(p),
+                _ => None,
+            });
+            let mut vertices = path.flat_map(|p| &p.vertices);
+            assert!(vertices.any(|v| near((v.location.x, v.location.y), from)));
+            // De vuelta en su lugar, todos se alcanzan.
+            let (_, step) = edit(&mut doc, &mailbox, &after, to, moved);
+            let back = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+            assert!(misses(&doc.doc, &back).is_empty());
+        }
+        // Una línea que se acaba en un retorno termina donde quedó el vehículo.
+        let turn = [(0.0, 0.0), (60.0, 0.0), (60.0, 6.0), (54.0, 6.0)];
+        let t = following(&mut doc, "aashto-wb-28d", &turn, false);
+        let line = drawn(&mut doc, t);
+        let end = path_vertices(&doc, &line).pop().unwrap();
+        assert!((end.0 - 54.0).hypot(end.1 - 6.0) > 1.0, "{end:?}");
+        assert!(misses(&doc.doc, &line).is_empty());
+    }
+
+    /// La vista previa de `EDIT` marca los clics que el movimiento deja sin
+    /// alcanzar, antes de aceptarlo.
+    #[test]
+    fn the_edit_preview_marks_the_clicks_that_the_move_leaves_out() {
         let mut doc = FakeDoc::with_insunits(6);
         let first = drawn(
             &mut doc,
             trajectory("", &[(20.0, 0.0), (40.0, 0.0), (60.0, 0.0)]),
         );
         let mailbox = Mailbox::default();
-        // Con el punto 2 en (40, 30), el vehículo llega a él mirando a más de
-        // 90° del punto 3.
-        let (_, step) = edit(&mut doc, &mailbox, &first, (40.0, 0.0), (40.0, 30.0));
-        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-        assert_eq!(
-            moved.clicks,
-            vec![first.clicks[0], Click { x: 40.0, y: 30.0 }]
+        let mut e = EditNodes::start(&mut doc, mailbox.open(0)).unwrap();
+        e.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
+        e.on_point(pt(40.0, 0.0));
+        let red = |wires: Vec<PreviewWire>| {
+            let lines = wires.into_iter().filter_map(|w| match w {
+                PreviewWire::Polyline { points, color } if color == Some(WARNING_COLOR) => {
+                    Some((points[0], points[points.len() - 1]))
+                }
+                _ => None,
+            });
+            lines.collect::<Vec<_>>()
+        };
+        assert!(red(e.on_cursor_move(pt(41.0, 1.0))).is_empty());
+        let marks = red(e.on_cursor_move(pt(40.0, 30.0)));
+        let at = |p: [f64; 3]| (p[0], p[1]);
+        assert_eq!(marks.len(), 1, "{marks:?}");
+        assert!(near(at(marks[0].0), (40.0, 30.0)) && near(at(marks[0].1), (60.0, 0.0)));
+    }
+
+    /// Una trayectoria con un clic perdido se simula, se continúa y se acorta como
+    /// las demás. `REMOVE` quita el último clic, alcanzado o no, y no deja una
+    /// trayectoria sin ningún tramo; `UNCOUPLE` no toma un clic que no se alcanza.
+    #[test]
+    fn a_path_with_a_missed_click_works_like_any_other() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let lost = drawn(
+            &mut doc,
+            wb19(&[(20.0, 0.0), (10.0, 0.0), (60.0, 2.0), (50.0, 2.0)]),
         );
-        assert_eq!(store::load(&doc, &first.id).unwrap(), moved);
-        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
-        only(&doc, &moved);
+        assert_eq!(misses(&doc.doc, &lost).len(), 2);
+        let simulated = apply(
+            &mut doc,
+            Change::Simulate {
+                before: lost.clone(),
+                settings: FreeSteer::default(),
+                options: SimulationOptions::default(),
+            },
+        )
+        .unwrap()
+        .unwrap();
+        assert!(simulated.simulation.is_some());
+        assert_eq!(misses(&doc.doc, &simulated).len(), 2);
+
+        let mailbox = Mailbox::default();
+        let mut c = Uncouple::start(&mut doc, mailbox.open(0)).unwrap();
+        c.on_object_pick(Handle::new(simulated.entities[0]), pt(0.0, 0.0));
+        assert!(matches!(c.on_point(pt(10.0, 0.0)), CommandStep::NeedPoint));
+        assert_eq!(
+            c.prompt(),
+            "Ese punto ya no se alcanza. Elija el punto donde desenganchar:"
+        );
+        let step = c.on_point(pt(60.0, 2.0));
+        let uncoupled = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!(uncoupled.uncoupled_at, Some(3));
+
+        let removed = |doc: &mut FakeDoc, t: &Trajectory| {
+            let mut r = RemoveLast::start(doc, mailbox.open(0)).unwrap();
+            let step = r.on_object_pick(Handle::new(t.entities[0]), pt(0.0, 0.0));
+            match step {
+                CommandStep::NeedPoint => Err(r.prompt()),
+                step => Ok(finish(step, &mailbox, doc).unwrap().unwrap()),
+            }
+        };
+        let three = removed(&mut doc, &uncoupled).unwrap();
+        assert_eq!((three.clicks.len(), misses(&doc.doc, &three).len()), (3, 1));
+        let two = removed(&mut doc, &three).unwrap();
+        assert_eq!((two.clicks.len(), misses(&doc.doc, &two).len()), (2, 1));
+        let one = removed(&mut doc, &two).unwrap();
+        assert_eq!((one.clicks.len(), misses(&doc.doc, &one).len()), (1, 0));
+        // Con el primer clic perdido, quitar el segundo no dejaría nada.
+        let start = drawn(&mut doc, wb19(&[(-10.0, 0.0), (20.0, 0.0)]));
+        let why = removed(&mut doc, &start).unwrap_err();
+        assert!(why.contains("un solo tramo"), "{why}");
+    }
+
+    /// Una trayectoria desenganchada en un clic que el vehículo nuevo no alcanza va
+    /// enganchada entera, el lado seguro, con ese clic marcado; al volver a
+    /// alcanzarlo, se desengancha ahí otra vez.
+    #[test]
+    fn a_missed_uncoupling_click_keeps_the_trailer_until_it_is_reached_again() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let first = drawn(
+            &mut doc,
+            Trajectory {
+                uncoupled_at: Some(2),
+                ..wb19(&[(20.0, 0.0), (40.0, 0.0), (80.0, 60.0)])
+            },
+        );
+        let units = |t: &Trajectory| Geometry::of(t).frames.last().unwrap().units.len();
+        assert_eq!(units(&first), 1);
+        let mailbox = Mailbox::default();
+        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (45.0, 0.0));
+        let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!((misses(&doc.doc, &moved).len(), units(&moved)), (1, 2));
+        let (_, step) = edit(&mut doc, &mailbox, &moved, (45.0, 0.0), (20.0, 0.0));
+        let back = finish(step, &mailbox, &mut doc).unwrap().unwrap();
+        assert_eq!((back.uncoupled_at, units(&back)), (Some(2), 1));
     }
 
     #[test]
@@ -3825,12 +4115,16 @@ mod tests {
         let red = red_wires_dragging_the_first_click(free, to);
         assert_eq!(red, vec![refused.clone()], "{} red wires", red.len());
         // Arco: el mismo punto pide un arco más cerrado que el mínimo; el arco
-        // limitado, en rojo, como hasta ahora.
+        // limitado, en rojo, como hasta ahora, y la recta hasta el segundo clic,
+        // que queda detrás del vehículo.
         let arc = trajectory("", &[(30.0, 8.0), (70.0, 8.0)]);
         let red = red_wires_dragging_the_first_click(arc, to);
-        assert_eq!(red.len(), 1, "{} red wires", red.len());
-        assert!(red[0].len() > 2, "{} points", red[0].len());
-        assert_ne!(red[0], refused);
+        let [lost, arc] = red.as_slice() else {
+            panic!("{} red wires", red.len());
+        };
+        assert_eq!((lost.len(), lost[1]), (2, [70.0, 8.0, 0.0]));
+        assert!(arc.len() > 2, "{} points", arc.len());
+        assert_eq!(arc[arc.len() - 1], lost[0]);
     }
 
     // --- Simular ---
@@ -4728,9 +5022,8 @@ mod tests {
         t
     }
 
-    /// `trail` drawn and redone with another vehicle (it settles its steps,
-    /// dropping the ones that can't be driven).
-    fn redone_with_other_vehicle(t: Trajectory) -> (Trajectory, Vec<String>) {
+    /// `trail` drawn and redone with another vehicle, and its drawing.
+    fn redone_with_other_vehicle(t: Trajectory) -> (Trajectory, FakeDoc) {
         let mut doc = FakeDoc::with_insunits(6);
         let first = drawn(&mut doc, t);
         let other = steerline_engine::library::builtin()
@@ -4742,12 +5035,12 @@ mod tests {
         let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
         let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
         only(&doc, &changed);
-        (changed, doc.errors.clone())
+        (changed, doc)
     }
 
     #[test]
-    fn a_dropped_node_shortens_its_click_when_the_vehicle_changes() {
-        // Clics: [0 1*] [2 3*] [4*]; el paso 3 queda detrás del 2 y se quita.
+    fn a_missed_node_shortens_its_click_when_the_vehicle_changes() {
+        // Clics: [0 1*] [2 3*] [4*]; el paso 3 queda detrás del 2.
         let t = trail(
             &[
                 (10.0, 0.0),
@@ -4758,33 +5051,58 @@ mod tests {
             ],
             &[false, true, false, true, true],
         );
-        let (changed, errors) = redone_with_other_vehicle(t.clone());
-        assert_eq!(changed.clicks.len(), 4);
-        assert_eq!(changed.clicks[2], t.clicks[2]);
-        assert_eq!(changed.nodes, vec![false, true, true, true]);
-        assert_eq!(changed.node_ends().len(), 3, "el clic 2 sigue, acortado");
-        assert!(errors.is_empty(), "{errors:?}");
+        let (changed, doc) = redone_with_other_vehicle(t.clone());
+        assert_eq!((&changed.clicks, &changed.nodes), (&t.clicks, &t.nodes));
+        // El clic 2 termina en su último paso que se conduce, con su silueta, y de
+        // ahí sale su marca.
+        let marks = misses(&doc.doc, &changed);
+        assert_eq!(marks.len(), 1, "{marks:?}");
+        assert!(near(marks[0][0], (30.0, 0.0)) && near(marks[0][1], (29.0, 0.0)));
+        let at: Vec<f64> = Geometry::of(&changed).plans.iter().map(|p| p.s).collect();
+        assert_eq!(at.len(), 4, "{at:?}");
+        assert!((at[2] - 30.0).abs() <= geometry::STEP, "{at:?}");
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
     }
 
     #[test]
-    fn a_dropped_last_node_leaves_the_last_surviving_step_as_the_node() {
+    fn a_missed_last_node_ends_the_path_at_the_last_step_driven() {
         // El último paso queda detrás del anterior.
         let t = trail(
             &[(10.0, 0.0), (20.0, 0.0), (30.0, 0.0), (29.0, 0.0)],
             &[false, true, false, true],
         );
-        let (changed, errors) = redone_with_other_vehicle(t);
-        assert_eq!(changed.clicks.len(), 3);
-        assert_eq!(changed.nodes, vec![false, true, true]);
-        assert!(errors.is_empty(), "{errors:?}");
+        let (changed, doc) = redone_with_other_vehicle(t);
+        assert_eq!(misses(&doc.doc, &changed).len(), 1);
+        let geometry = Geometry::of(&changed);
+        assert!((geometry.plans.last().unwrap().s - 30.0).abs() < 1e-6);
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
+    }
+
+    /// Simular llega hasta donde llega lo dibujado también si el último clic se acortó: si
+    /// no, el final del recorrido quedaría sin simular, y sin comparar con los obstáculos.
+    #[test]
+    fn a_simulation_reaches_the_end_of_a_shortened_last_click() {
+        let t = trail(
+            &[(10.0, 0.0), (20.0, 0.0), (30.0, 0.0), (29.0, 0.0)],
+            &[false, true, false, true],
+        );
+        let (changed, _) = redone_with_other_vehicle(t);
+        let simulation = Simulation::of(&changed, &FreeSteer::default()).unwrap();
+        assert!(simulation.simulated.missed.is_empty());
+        let [stretch] = simulation.stretches.as_slice() else {
+            panic!("{} tramos", simulation.stretches.len());
+        };
+        let end = stretch.plans.last().unwrap().s;
+        assert!((end - 30.0).abs() < 1e-6, "simula {end} m");
+        assert_eq!(stretch.plans.len(), Geometry::of(&changed).plans.len());
     }
 
     /// Un paso `Follow` se resuelve como el Libre geométrico: con un vehículo
     /// de radio mínimo mayor, un punto del rastro puede quedar dentro de su
-    /// círculo de giro. `VEHICLE` lo quita y el clic del usuario se acorta,
-    /// con su nodo.
+    /// círculo de giro. `VEHICLE` lo salta y sigue al siguiente, sin marca: no es
+    /// un clic del usuario.
     #[test]
-    fn a_bigger_vehicle_drops_a_trail_point_inside_its_turning_circle() {
+    fn a_bigger_vehicle_skips_a_trail_point_inside_its_turning_circle() {
         let mut doc = FakeDoc::with_insunits(6);
         // Desde (20; 0) hacia +X, un arco de 9,3 m de radio y 60° hasta el
         // paso 2: lo alcanza el E12 (9,16 m), no el O 500 U (9,83 m).
@@ -4809,34 +5127,41 @@ mod tests {
         let step = c.on_object_pick(Handle::new(first.entities[0]), pt(0.0, 0.0));
         let changed = finish(step, &mailbox, &mut doc).unwrap().unwrap();
         assert_eq!(
-            changed.clicks,
-            vec![first.clicks[0], first.clicks[1], first.clicks[3]]
+            (&changed.clicks, &changed.nodes),
+            (&first.clicks, &first.nodes)
         );
-        assert_eq!(changed.nodes, vec![false, true, true]);
-        assert_eq!(
-            changed.node_ends().len(),
-            2,
-            "los dos clics del usuario siguen"
+        let walked = geometry::settle_from(
+            &changed.vehicle,
+            changed.start,
+            0.0,
+            &changed.steps(),
+            &changed.trails,
         );
+        assert_eq!(walked.dropped.iter().map(|d| d.0).collect::<Vec<_>>(), [2]);
+        assert!(misses(&doc.doc, &changed).is_empty());
+        let end = path_vertices(&doc, &changed).pop().unwrap();
+        assert!(near((end.0, end.1), (60.0, -4.65)), "{end:?}");
         assert!(doc.errors.is_empty(), "{:?}", doc.errors);
         only(&doc, &changed);
     }
 
     #[test]
-    fn a_dropped_click_with_a_single_step_disappears() {
+    fn a_missed_click_with_a_single_step_is_marked_too() {
         // El clic 2 es un solo paso, detrás del vehículo, con un rastro antes.
         let t = trail(
             &[(10.0, 0.0), (20.0, 0.0), (15.0, 0.0)],
             &[false, true, true],
         );
-        let (changed, errors) = redone_with_other_vehicle(t);
-        assert_eq!(changed.clicks.len(), 2);
-        assert_eq!(changed.nodes, vec![false, true]);
-        assert!(errors.is_empty(), "{errors:?}");
+        let (changed, doc) = redone_with_other_vehicle(t.clone());
+        assert_eq!((&changed.clicks, &changed.nodes), (&t.clicks, &t.nodes));
+        let marks = misses(&doc.doc, &changed);
+        assert_eq!(marks.len(), 1, "{marks:?}");
+        assert!(near(marks[0][0], (20.0, 0.0)) && near(marks[0][1], (15.0, 0.0)));
+        assert!(doc.errors.is_empty(), "{:?}", doc.errors);
     }
 
     #[test]
-    fn moving_a_user_click_can_drop_a_later_node_and_shorten_its_click() {
+    fn moving_a_user_click_can_miss_a_later_node_and_shorten_its_click() {
         let mut doc = FakeDoc::with_insunits(6);
         let first = drawn(
             &mut doc,
@@ -4852,19 +5177,21 @@ mod tests {
             ),
         );
         let mailbox = Mailbox::default();
-        // El clic 1 en (20; 2) deja al vehículo en (30; 0) con rumbo −45°: el
-        // paso 3, (32; 0), queda dentro del círculo de giro y se quita.
-        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (20.0, 2.0));
+        // El clic 1 en (20; 1) deja al vehículo en (30; 0) con rumbo −23°: el
+        // paso 3, (32; 0), a 2 m, queda dentro del círculo de giro.
+        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (20.0, 1.0));
         let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-        assert_eq!(moved.clicks.len(), 4);
-        assert_eq!(moved.clicks[1], Click { x: 20.0, y: 2.0 });
-        assert_eq!(moved.nodes, vec![false, true, true, true]);
+        assert_eq!((moved.clicks.len(), &moved.nodes), (5, &first.nodes));
+        assert_eq!(moved.clicks[1], Click { x: 20.0, y: 1.0 });
+        let marks = misses(&doc.doc, &moved);
+        assert_eq!(marks.len(), 1, "{marks:?}");
+        assert!(near(marks[0][0], (30.0, 0.0)) && near(marks[0][1], (32.0, 0.0)));
         assert!(doc.errors.is_empty(), "{:?}", doc.errors);
         only(&doc, &moved);
     }
 
     #[test]
-    fn moving_a_user_click_can_drop_the_last_node_of_a_trajectory() {
+    fn moving_a_user_click_can_miss_the_last_node_of_a_trajectory() {
         let mut doc = FakeDoc::with_insunits(6);
         let first = drawn(
             &mut doc,
@@ -4874,10 +5201,10 @@ mod tests {
             ),
         );
         let mailbox = Mailbox::default();
-        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (20.0, 2.0));
+        let (_, step) = edit(&mut doc, &mailbox, &first, (20.0, 0.0), (20.0, 1.0));
         let moved = finish(step, &mailbox, &mut doc).unwrap().unwrap();
-        assert_eq!(moved.nodes, vec![false, true, true]);
-        assert_eq!(moved.clicks.len(), 3);
+        assert_eq!((moved.clicks.len(), &moved.nodes), (4, &first.nodes));
+        assert_eq!(misses(&doc.doc, &moved).len(), 1);
         only(&doc, &moved);
     }
 

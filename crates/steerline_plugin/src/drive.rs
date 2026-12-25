@@ -840,22 +840,21 @@ impl Drive {
         let mut steer = t.start_steer();
         let mut segments = Vec::new();
         let mut travel = 0.0;
-        let mut click_ends = Vec::new();
         let mut last_waypoint = None;
-        let nodes = t.node_ends();
+        let walked = geometry::walk(&t.vehicle, t.start, steer, &steps, &t.trails);
+        // Los clics que se alcanzan: los demás se saltan, como al dibujarla.
+        let ends = geometry::walked_ends(&walked, &t.node_ends());
+        let click_ends = ends.iter().copied().flatten().collect();
         // El punto de desenganche (`Trajectory::uncoupled_at`), que Continuar
         // y Copiar conservan: el comienzo, o el final de su clic si se
-        // conduce. Continuar como nueva parte con el tractor solo, sin punto
+        // alcanza. Continuar como nueva parte con el tractor solo, sin punto
         // (`branch_from`).
-        let uncoupled = t
+        let cut_click = t
             .uncoupled_at
-            .filter(|_| self.how != Resume::Branch && t.vehicle.units.len() >= 2);
-        let cut_step = uncoupled
-            .and_then(|k| k.checked_sub(1))
-            .and_then(|k| nodes.get(k).copied());
-        let mut cut_click = (uncoupled == Some(0)).then_some(0);
-        let walked = geometry::walk(&t.vehicle, t.start, steer, &steps, &t.trails);
-        for (i, (w, &step)) in walked.into_iter().zip(&steps).enumerate() {
+            .filter(|_| self.how != Resume::Branch && t.vehicle.units.len() >= 2)
+            .filter(|&k| geometry::cut_from(&ends, k).is_some())
+            .map(|k| ends[..k].iter().flatten().count());
+        for (w, &step) in walked.into_iter().zip(&steps) {
             if let Solved::Segments(more) | Solved::Clamped { segments: more, .. } = w.solved {
                 let start = Pending {
                     step,
@@ -867,12 +866,6 @@ impl Drive {
                 last_waypoint = matches!(step.1, Steering::Waypoint { .. }).then_some(start);
                 steer = steer_after(&t.vehicle, w.at, w.steer, &more);
                 travel += more.iter().map(length).sum::<f64>();
-                if nodes.binary_search(&i).is_ok() {
-                    click_ends.push(travel);
-                    if cut_step == Some(i) {
-                        cut_click = Some(click_ends.len());
-                    }
-                }
                 segments.extend(more);
             }
         }
@@ -4984,6 +4977,45 @@ mod tests {
         assert_eq!(new.uncoupled_at, None);
         assert_eq!(new.initial_units, geometry::end_units(&t));
         assert_eq!(new.initial_units.len(), t.vehicle.units.len());
+    }
+
+    /// Una trayectoria con un clic que ya no se alcanza se continúa desde donde
+    /// termina, y ese clic sigue en su lugar, marcado: no se pierde al continuarla
+    /// ni al copiarla.
+    #[test]
+    fn continuing_or_copying_a_path_keeps_the_click_it_misses() {
+        let mut doc = FakeDoc::with_insunits(6);
+        let out = outbox();
+        let mut t = drawn_turning(&mut doc, &out);
+        t.set_steps(vec![
+            (Click { x: 30.0, y: 0.0 }, Steering::Arc),
+            (Click { x: 10.0, y: 0.0 }, Steering::Arc),
+            (Click { x: 55.0, y: 20.0 }, Steering::Arc),
+        ]);
+        t.initial_units.clear();
+        t.uncoupled_at = Some(3);
+        let t = crate::edit::redraw(&mut doc, &t).unwrap();
+        let mut d = picking(&mut doc, &out, Resume::Extend, &t);
+        let end = d.at().unwrap();
+        assert!((end.x - 55.0).hypot(end.y - 20.0) < 1e-6, "{end:?}");
+        assert_eq!(
+            d.click_ends.len(),
+            2,
+            "el que no se alcanza no lleva silueta"
+        );
+        assert_eq!(d.cut(&d.click_ends), d.click_ends.last().copied());
+        d.on_point(pt(62.0, 50.0));
+        let longer = enter_and_finish(&mut d, &mut doc, &out);
+        assert_eq!(longer.clicks[..3], t.clicks);
+        assert_eq!((longer.clicks.len(), longer.uncoupled_at), (4, Some(3)));
+        let missed = |t: &Trajectory| {
+            let geometry = crate::geometry::Geometry::of(t);
+            geometry.misses.iter().map(|m| m.click).collect::<Vec<_>>()
+        };
+        assert_eq!(missed(&longer), [Click { x: 10.0, y: 0.0 }]);
+        let mut c = picking(&mut doc, &out, Resume::Copy, &longer);
+        let copy = enter_and_finish(&mut c, &mut doc, &out);
+        assert_eq!((&copy.clicks, missed(&copy).len()), (&longer.clicks, 1));
     }
 
     /// Continuar conserva el punto y el vehículo completo; Copiar conserva el

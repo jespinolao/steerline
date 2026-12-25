@@ -75,6 +75,9 @@ pub struct Trajectory {
     pub vehicle: Vehicle,
     pub meters_per_unit: f64,
     pub start: Pose,
+    /// Los clics, también los que el vehículo ya no alcanza, porque cambió o
+    /// porque se movió otro: el recorrido los salta, quedan marcados
+    /// (`geometry::misses`) y, si otro cambio los vuelve a alcanzar, pasa por ellos.
     pub clicks: Vec<Click>,
     /// Cómo se condujo cada clic; vacío (formato 1) es todo en arco.
     #[serde(default)]
@@ -145,8 +148,9 @@ pub struct Trajectory {
     /// El punto donde se desengancha el remolque (`STLN UNCOUPLE`): un índice
     /// de nodo, donde 0 es el comienzo de la trayectoria y k el final del
     /// clic k del usuario. Hasta ahí el vehículo va completo; desde ahí, solo
-    /// el tractor sigue, y las unidades sueltas quedan estacionadas. Vacío es
-    /// enganchado hasta el final. Existe desde el formato 20: un Steerline del
+    /// el tractor sigue, y las unidades sueltas quedan estacionadas. Vacío, o si
+    /// ese clic no se alcanza, va enganchado hasta el final. Existe desde el
+    /// formato 20: un Steerline del
     /// formato 19 lo dejaría caer y dibujaría enganchada la trayectoria.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uncoupled_at: Option<usize>,
@@ -193,9 +197,8 @@ impl Trajectory {
 
     /// Reemplaza los clics y su modo de conducción. Con otros pasos, los nodos
     /// y los rastros ya no valen: todos los pasos pasan a ser clics del
-    /// usuario, sin rastro. Para quitar pasos conservando los nodos y los
-    /// rastros, `set_steps_dropping`. El punto de desenganche se queda si sigue
-    /// habiendo ese clic: todos los pasos nuevos son clics del usuario.
+    /// usuario, sin rastro. El punto de desenganche se queda si sigue habiendo ese
+    /// clic.
     pub fn set_steps(&mut self, steps: Vec<(Click, Steering)>) {
         self.nodes.clear();
         self.trails.clear();
@@ -207,56 +210,6 @@ impl Trajectory {
     #[cfg(test)]
     pub fn trail(&self, i: usize) -> &[Click] {
         crate::geometry::trail_of(&self.trails, i)
-    }
-
-    /// Reemplaza los pasos por `steps`, que son los de la trayectoria menos los
-    /// de índice `dropped` (los que ya no se alcanzan), y rehace los nodos: si
-    /// el paso que cerraba un clic del usuario se quitó, el último paso de ese
-    /// clic que queda lo cierra (el clic se acorta); si no queda ninguno, el
-    /// clic desaparece. El último paso siempre es un nodo. Los pasos que quedan
-    /// conservan su rastro. El punto de desenganche sigue en su clic: si ese
-    /// clic desaparece, se pierde, y si desaparecen clics antes, retrocede.
-    pub fn set_steps_dropping(&mut self, steps: Vec<(Click, Steering)>, dropped: &[usize]) {
-        let kept = |i: &usize| !dropped.contains(i);
-        // Qué clics del usuario desaparecen: todos sus pasos están en `dropped`.
-        let mut gone = Vec::new();
-        let mut first = 0;
-        for end in self.node_ends() {
-            gone.push((first..=end).all(|i| dropped.contains(&i)));
-            first = end + 1;
-        }
-        let uncoupled_at = self.uncoupled_at.and_then(|k| {
-            if k == 0 {
-                Some(0)
-            } else if k > gone.len() || gone[k - 1] {
-                None
-            } else {
-                Some(k - gone[..k - 1].iter().filter(|&&g| g).count())
-            }
-        });
-        let trails: Vec<Vec<Click>> = std::mem::take(&mut self.trails)
-            .into_iter()
-            .enumerate()
-            .filter(|(i, _)| kept(i))
-            .map(|(_, trail)| trail)
-            .collect();
-        let nodes = if self.nodes.is_empty() {
-            Vec::new()
-        } else {
-            let mut nodes = Vec::new();
-            let mut from = 0;
-            for end in self.node_ends() {
-                let survivors = (from..=end).filter(kept).count();
-                nodes.extend((0..survivors).map(|j| j + 1 == survivors));
-                from = end + 1;
-            }
-            nodes.extend((from..self.clicks.len()).filter(kept).map(|_| false));
-            nodes
-        };
-        self.set_steps(steps);
-        self.nodes = nodes;
-        self.trails = trails;
-        self.uncoupled_at = uncoupled_at;
     }
 
     /// El número (desde 1) del clic del usuario al que pertenece el paso `step`.
@@ -1312,27 +1265,8 @@ mod tests {
 
     #[test]
     fn changing_the_steps_keeps_the_uncoupling_point_on_its_click() {
-        let without = |t: &Trajectory, gone: &[usize]| -> Vec<(Click, Steering)> {
-            t.steps()
-                .into_iter()
-                .enumerate()
-                .filter(|(i, _)| !gone.contains(i))
-                .map(|(_, s)| s)
-                .collect()
-        };
         let mut t = trajectory("T-cut", 4);
         t.uncoupled_at = Some(3);
-        for (gone, want) in [(1, Some(2)), (2, None), (3, Some(3))] {
-            let mut u = t.clone();
-            u.set_steps_dropping(without(&t, &[gone]), &[gone]);
-            assert_eq!(u.uncoupled_at, want, "{gone}");
-        }
-        let mut start = Trajectory {
-            uncoupled_at: Some(0),
-            ..t.clone()
-        };
-        start.set_steps_dropping(without(&t, &[0]), &[0]);
-        assert_eq!(start.uncoupled_at, Some(0));
         let mut u = t.clone();
         u.truncate_steps(3);
         assert_eq!(u.uncoupled_at, Some(3));
@@ -1347,15 +1281,8 @@ mod tests {
         let mut n = trajectory("T-cut-nodes", 4);
         n.nodes = vec![false, true, false, true];
         n.uncoupled_at = Some(2);
-        for (gone, want) in [
-            (vec![2], Some(2)),
-            (vec![2, 3], None),
-            (vec![0, 1], Some(1)),
-        ] {
-            let mut u = n.clone();
-            u.set_steps_dropping(without(&n, &gone), &gone);
-            assert_eq!(u.uncoupled_at, want, "{gone:?}");
-        }
+        n.truncate_steps(2);
+        assert_eq!(n.uncoupled_at, None);
     }
 
     /// Las tablas del Perú y de Brasil llegaron con el formato 21: un registro
@@ -2373,15 +2300,11 @@ mod tests {
     }
 
     #[test]
-    fn dropping_or_removing_steps_keeps_the_trails_of_the_others() {
+    fn removing_steps_keeps_the_trails_of_the_others() {
         let mut t = trajectory("T-drop-trails", 3);
         t.steering = vec![Steering::Pursuit { radius: None }; 3];
         let point = |x: f64| vec![Click { x, y: 0.0 }];
         t.trails = vec![point(1.0), point(2.0), point(3.0)];
-        let mut dropped = t.clone();
-        let kept = vec![dropped.steps()[0], dropped.steps()[2]];
-        dropped.set_steps_dropping(kept, &[1]);
-        assert_eq!(dropped.trails, vec![point(1.0), point(3.0)]);
         let mut shorter = t.clone();
         shorter.truncate_steps(2);
         assert_eq!(shorter.trails, vec![point(1.0), point(2.0)]);
@@ -2407,12 +2330,10 @@ mod tests {
     }
 
     #[test]
-    fn set_steps_clears_the_nodes_and_dropping_keeps_them() {
+    fn set_steps_clears_the_nodes_and_removing_steps_keeps_them() {
         let mut t = trajectory("T-nodes", 4);
         t.nodes = vec![false, true, false, true];
         let steps = t.steps();
-        t.set_steps_dropping(steps[..3].to_vec(), &[2]);
-        assert_eq!(t.nodes, vec![false, true, true]);
         t.truncate_steps(2);
         assert_eq!((t.clicks.len(), t.nodes.clone()), (2, vec![false, true]));
         t.set_steps(steps);
@@ -2711,56 +2632,6 @@ mod tests {
         );
         t.nodes = vec![false, false, true];
         assert!(decode(&encode(&t)).is_ok());
-    }
-
-    #[test]
-    fn a_dropped_step_shortens_its_click_or_removes_it_and_the_last_step_stays_a_node() {
-        let steps = |t: &Trajectory| t.steps();
-        // Clics (rastro; nodo): [0 1 2*] [3 4*] [5 6 7*]
-        let base = || {
-            let mut t = trajectory("T-drop", 8);
-            t.steering = vec![Steering::Follow { radius: None }; 8];
-            t.nodes = vec![false, false, true, false, true, false, false, true];
-            t
-        };
-        let drop = |dropped: &[usize]| {
-            let mut t = base();
-            let kept: Vec<_> = steps(&t)
-                .into_iter()
-                .enumerate()
-                .filter(|(i, _)| !dropped.contains(i))
-                .map(|(_, s)| s)
-                .collect();
-            t.set_steps_dropping(kept, dropped);
-            assert_eq!(t.nodes.len(), t.clicks.len());
-            assert_eq!(t.nodes.last(), Some(&true));
-            t
-        };
-        // Un nodo en el medio: el último paso que queda de su clic lo cierra.
-        assert_eq!(
-            drop(&[2]).nodes,
-            vec![false, true, false, true, false, false, true]
-        );
-        assert_eq!(drop(&[2]).node_ends().len(), 3);
-        // El último nodo.
-        assert_eq!(
-            drop(&[7]).nodes,
-            vec![false, false, true, false, true, false, true]
-        );
-        // Todos los pasos de un clic (el 3 y el 4): el clic desaparece.
-        let gone = drop(&[3, 4]);
-        assert_eq!(gone.nodes, vec![false, false, true, false, false, true]);
-        assert_eq!(gone.node_ends().len(), 2);
-        // Un paso del rastro que no es nodo no mueve el nodo.
-        assert_eq!(
-            drop(&[0]).nodes,
-            vec![false, true, false, true, false, false, true]
-        );
-        // Todos los pasos del último clic: desaparece.
-        assert_eq!(
-            drop(&[5, 6, 7]).nodes,
-            vec![false, false, true, false, true]
-        );
     }
 
     /// Trayectorias de formato 12 tal como las escribió `main` (833a4ae) al

@@ -5,11 +5,11 @@ use std::collections::HashMap;
 
 use crate::arrows::chevron;
 use crate::doc::Doc;
-use crate::geometry::{PositionedPlan, Simulation};
+use crate::geometry::{Miss, PositionedPlan, Simulation};
 use crate::style::{Fill, Pen, Style};
 use codec::entities::{
     BoundaryEdge, BoundaryPath, BoundaryPathFlags, EntityCommon, Hatch, HatchPattern,
-    HatchPatternLine, HatchPatternType, HatchStyleType, LwPolyline, LwVertex, PolyfaceFace,
+    HatchPatternLine, HatchPatternType, HatchStyleType, Line, LwPolyline, LwVertex, PolyfaceFace,
     PolyfaceMesh, PolyfaceVertex, PolylineEdge,
 };
 use codec::types::{Color, Transparency, Vector2, Vector3};
@@ -48,7 +48,7 @@ const LAYERS: [(&str, i16); 8] = [
     (LAYER_SPEED, 2),
 ];
 /// Color ACI de los contornos del vehículo que pasan un límite, y de lo que
-/// la simulación no alcanza.
+/// el vehículo o su simulación no alcanzan.
 const WARNING_COLOR: u8 = 1;
 /// Desvío máximo, en metros, con que se descarta un vértice casi alineado.
 const SIMPLIFY_TOLERANCE: f64 = 0.001;
@@ -389,6 +389,31 @@ pub fn simulation_entities(
         out.push(line(&[(at.x, at.y), (click.x, click.y)]));
     }
     out
+}
+
+/// Por cada clic que el vehículo no alcanza (`Geometry::misses`), una recta en rojo
+/// (color 1) desde donde sigue de largo hasta él, como en la simulación, en
+/// `STEERLINE-RECORRIDO` y con el tipo de línea y el grosor del recorrido, `pen`.
+/// Es una LINE y no una polilínea porque no es parte del recorrido, que se puede
+/// seguir (`STLN FOLLOW`).
+pub fn miss_entities(
+    misses: &[Miss],
+    trajectory_id: &str,
+    scale: f64,
+    pen: &Pen,
+) -> Vec<EntityType> {
+    let point = |x: f64, y: f64| Vector3::new(x * scale, y * scale, 0.0);
+    misses
+        .iter()
+        .map(|miss| {
+            let (from, to) = (miss.from, miss.click);
+            let mut line = Line::from_points(point(from.0, from.1), point(to.x, to.y));
+            tag(&mut line.common, LAYER_PATH, Color::ByLayer, trajectory_id);
+            pen.apply(&mut line.common);
+            line.common.color = Color::Index(WARNING_COLOR);
+            EntityType::Line(line)
+        })
+        .collect()
 }
 
 /// Pone `common` en `layer` y `color`, con la XDATA `STEERLINE` de la

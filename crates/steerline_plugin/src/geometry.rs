@@ -17,7 +17,7 @@ use steerline_engine::pursuit::{self, Settings};
 use steerline_engine::reverse;
 use steerline_engine::simulation::{
     simulate_with, stopped_turn_speeds, DrawnStep, Simulated, INVALID_SETTINGS, INVALID_STEPS,
-    NO_CURVE, REVERSE,
+    MISS_TOLERANCE, NO_CURVE, REVERSE,
 };
 use steerline_engine::speed::SpeedSettings;
 use steerline_engine::sweep::{self, Sweep};
@@ -297,15 +297,58 @@ pub fn walked_path(start: Pose, walked: &[Walked]) -> Path {
     Path { start, segments }
 }
 
-/// Por cada paso de `walked` (de `walk`) de índice `nodes` (los clics del
-/// usuario, `Trajectory::node_ends`), el recorrido (m) desde el inicio hasta
-/// donde termina; `None` si ese paso no se conduce. Es lo que da
-/// `solve_path_nodes` con los mismos pasos, sin resolverlos otra vez.
+/// Por cada clic del usuario (`nodes`, los pasos de `walked` en que terminan,
+/// `Trajectory::node_ends`), el recorrido (m) desde el inicio hasta donde
+/// termina (`ends_at`). Es lo que da `solve_path_nodes` con los mismos pasos,
+/// sin resolverlos otra vez.
 pub fn walked_ends(walked: &[Walked], nodes: &[usize]) -> Vec<Option<f64>> {
     let ends = running_ends(walked.iter().map(|w| solved_segments(&w.solved)));
+    ends_at(&ends, nodes)
+}
+
+/// Un clic del usuario que el vehículo no alcanza.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Miss {
+    /// Su paso.
+    pub step: usize,
+    /// Dónde está el punto que lo tenía que alcanzar (el centro del eje delantero
+    /// o, en marcha atrás, el del trasero) cuando sigue hacia el clic siguiente.
+    pub from: (f64, f64),
+    pub click: Click,
+}
+
+/// Los clics del usuario (`nodes`, como en `walked_ends`) que `vehicle` no alcanza
+/// al recorrer `steps` como en `walked`, en su orden: los que se salta y aquellos a los
+/// que solo se acerca, porque piden un giro más cerrado que el mínimo. Una línea que se
+/// acaba antes de que el vehículo pueda volver a ella (`Steering::Line`) termina donde
+/// él quedó: no es un clic perdido.
+pub fn misses(vehicle: &Vehicle, steps: &[Step], walked: &[Walked], nodes: &[usize]) -> Vec<Miss> {
     nodes
         .iter()
-        .map(|&i| ends.get(i).copied().flatten())
+        .filter_map(|&step| {
+            let (w, &(click, steering)) = (walked.get(step)?, steps.get(step)?);
+            let driven = match &w.solved {
+                Solved::Rejected(_) => &[][..],
+                // Como al simular, llegar a menos de eso es llegar.
+                Solved::Clamped { segments, miss }
+                    if *miss > MISS_TOLERANCE && steering != Steering::Line =>
+                {
+                    segments
+                }
+                _ => return None,
+            };
+            let at = end_pose(w.at, driven);
+            let guide = if steering.is_reverse() {
+                vehicle.reverse_guide(at, steer_after(vehicle, w.at, w.steer, driven))
+            } else {
+                at
+            };
+            Some(Miss {
+                step,
+                from: (guide.x, guide.y),
+                click,
+            })
+        })
         .collect()
 }
 
@@ -504,7 +547,12 @@ fn solve_path_ends(
     steps: &[Step],
     trails: &[Vec<Click>],
 ) -> (Path, Vec<Option<f64>>) {
-    let walked = walk(vehicle, start, start_steer, steps, trails);
+    path_and_ends(start, walk(vehicle, start, start_steer, steps, trails))
+}
+
+/// El recorrido desde `start` de los pasos de `walked` y, por cada uno, hasta dónde
+/// llega (`running_ends`).
+fn path_and_ends(start: Pose, walked: Vec<Walked>) -> (Path, Vec<Option<f64>>) {
     let ends = running_ends(walked.iter().map(|w| solved_segments(&w.solved)));
     let segments = walked
         .into_iter()
@@ -514,10 +562,10 @@ fn solve_path_ends(
     (Path { start, segments }, ends)
 }
 
-/// `solve_path` y, por cada clic del usuario (el paso de `steps` de cada índice
-/// de `nodes`, que son los de `Trajectory::node_ends`), el recorrido (m) desde
-/// el inicio hasta donde termina; `None` si ese paso no se conduce. Parte con
-/// la dirección `start_steer`, con los rastros `trails` de los pasos.
+/// `solve_path` y, por cada clic del usuario (`nodes`, los pasos de `steps` en que
+/// terminan, `Trajectory::node_ends`), el recorrido (m) desde el inicio hasta
+/// donde termina (`ends_at`). Parte con la dirección `start_steer`, con los
+/// rastros `trails` de los pasos.
 pub fn solve_path_nodes(
     vehicle: &Vehicle,
     start: Pose,
@@ -530,12 +578,35 @@ pub fn solve_path_nodes(
     (path, ends_at(&ends, nodes))
 }
 
-/// De los finales `ends` de cada paso, los de los pasos `nodes`.
+/// De los finales `ends` de cada paso, el de cada clic del usuario, que termina en
+/// el paso `nodes`. Si a ese no se llega, el del último paso de su rastro que se
+/// conduce: el clic se acorta (`Steering::Follow`, de versiones anteriores).
+/// `None` si no se conduce ninguno.
 fn ends_at(ends: &[Option<f64>], nodes: &[usize]) -> Vec<Option<f64>> {
+    let mut first = 0;
     nodes
         .iter()
-        .map(|&i| ends.get(i).copied().flatten())
+        .map(|&i| {
+            let own = ends.get(first..=i).unwrap_or_default();
+            first = i + 1;
+            own.iter().rev().find_map(|end| *end)
+        })
         .collect()
+}
+
+/// El recorrido (m) de `t` desde el inicio hasta el final de cada clic del
+/// usuario; `None` el que no se alcanza (`ends_at`).
+pub fn click_ends(t: &Trajectory) -> Vec<Option<f64>> {
+    let (steps, nodes) = (t.steps(), t.node_ends());
+    solve_path_nodes(
+        &t.vehicle,
+        t.start,
+        t.start_steer(),
+        &steps,
+        &t.trails,
+        &nodes,
+    )
+    .1
 }
 
 /// El recorrido (m) desde el inicio hasta el nodo `k` (0 es el comienzo y k,
@@ -562,15 +633,7 @@ fn cut_of(t: &Trajectory, node_ends: &[Option<f64>]) -> Option<f64> {
 /// el vehículo es rígido o si el clic del punto no se conduce.
 pub fn cut_at(t: &Trajectory) -> Option<f64> {
     t.uncoupled_at?;
-    let (_, ends) = solve_path_nodes(
-        &t.vehicle,
-        t.start,
-        t.start_steer(),
-        &t.steps(),
-        &t.trails,
-        &t.node_ends(),
-    );
-    cut_of(t, &ends)
+    cut_of(t, &click_ends(t))
 }
 
 /// El recorrido dibujado de `steps` desde `start`, como `solve_path`, y cada
@@ -615,9 +678,10 @@ fn simulated_steps(t: &Trajectory) -> (Path, Vec<DrawnStep>, Vec<Option<f64>>) {
         .zip(poses_at(&drawn, &stations))
         .peekable();
     let nodes = t.node_ends();
+    // Un clic que se acortó termina donde lo dibujado, no en su último punto.
+    let ends = ends_at(&step_ends, &nodes);
     let mut out = Vec::with_capacity(nodes.len() + stations.len());
-    for i in nodes {
-        let s_end = step_ends[i];
+    for (i, s_end) in nodes.into_iter().zip(ends) {
         while let Some((s, at)) = on_lines.next_if(|&(s, _)| s_end.is_some_and(|end| s < end)) {
             out.push(DrawnStep {
                 click: Click { x: at.x, y: at.y },
@@ -686,7 +750,7 @@ pub fn stopped_turn_caps(t: &Trajectory, settings: &SpeedSettings) -> Vec<(f64, 
 /// Los clics de una trayectoria resueltos de nuevo, como al conducir.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Settled {
-    /// Los clics que se siguen alcanzando avanzando, en su orden, con su modo.
+    /// Los clics que se alcanzan, en su orden, con su modo.
     pub steps: Vec<Step>,
     /// Los rastros de `steps`, como `Trajectory::trails`: vacío si no se dieron.
     pub trails: Vec<Vec<Click>>,
@@ -885,6 +949,8 @@ pub struct Geometry {
     pub arrows: Vec<Pose>,
     /// El recorrido del centro del eje delantero.
     pub path: Path,
+    /// Los clics que el vehículo ya no alcanza.
+    pub misses: Vec<Miss>,
 }
 
 /// Todas las líneas de la planta en una postura del recorrido.
@@ -1228,9 +1294,11 @@ impl Geometry {
     /// remolques estacionados ahí una vez y el tractor solo después (`Parts`).
     pub fn with_silhouettes_every(t: &Trajectory, every: f64) -> Geometry {
         // Una silueta y una flecha por clic del usuario, no por punto del rastro.
-        let (path, step_ends) =
-            solve_path_ends(&t.vehicle, t.start, t.start_steer(), &t.steps(), &t.trails);
-        let node_ends = ends_at(&step_ends, &t.node_ends());
+        let (steps, nodes) = (t.steps(), t.node_ends());
+        let walked = walk(&t.vehicle, t.start, t.start_steer(), &steps, &t.trails);
+        let misses = misses(&t.vehicle, &steps, &walked, &nodes);
+        let (path, step_ends) = path_and_ends(t.start, walked);
+        let node_ends = ends_at(&step_ends, &nodes);
         let cut = cut_of(t, &node_ends);
         let click_ends: Vec<f64> = node_ends.into_iter().flatten().collect();
         let initial = t.initial_poses();
@@ -1257,6 +1325,7 @@ impl Geometry {
             sweep,
             plans,
             path,
+            misses,
         }
     }
 }
@@ -2351,6 +2420,29 @@ mod tests {
         assert!(s.iter().any(|&x| (x - a).abs() < 1e-9), "{s:?}");
         assert!(s.iter().any(|&x| (x - b).abs() < 1e-9), "{s:?}");
         assert!((s.last().unwrap() - click_end).abs() < 1e-9);
+    }
+
+    /// Un clic termina donde termina el último de sus pasos que se conduce: el suyo
+    /// o, si a ese no se llega, el de un punto de su rastro. Uno del que no se
+    /// conduce ningún paso no termina en ninguna parte, tampoco en el anterior.
+    #[test]
+    fn a_click_ends_at_its_last_step_that_is_driven() {
+        let ends = [
+            Some(5.0),
+            Some(9.0),
+            Some(12.0),
+            None,
+            None,
+            None,
+            Some(20.0),
+        ];
+        assert_eq!(
+            ends_at(&ends, &[1, 3, 5, 6]),
+            [Some(9.0), Some(12.0), None, Some(20.0)]
+        );
+        assert!(ends_at(&ends, &[]).is_empty());
+        // Más nodos que pasos, como en un registro que no cuadra.
+        assert_eq!(ends_at(&ends[..2], &[1, 4]), [Some(9.0), None]);
     }
 
     fn free_step(x: f64, y: f64) -> Step {

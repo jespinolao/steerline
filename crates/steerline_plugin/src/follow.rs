@@ -1661,4 +1661,26 @@ mod tests {
         assert_eq!(again.lines.len(), 2, "{:?}", again.lines);
         assert_eq!(store::load(&doc, &t.id).unwrap(), t);
     }
+
+    /// La marca de un clic que el vehículo no alcanza está en la capa del
+    /// recorrido, pero no es parte de él: no se puede seguir.
+    #[test]
+    fn the_mark_of_a_missed_click_cannot_be_followed() {
+        let mut doc = metric();
+        let axis = add(&mut doc, line((0.0, 0.0), (80.0, 0.0)));
+        let mut t = trajectory(&doc, axis, [0.0; 3], vehicle(BUS)).unwrap();
+        t.clicks.push(Click { x: 40.0, y: 0.0 });
+        t.steering.push(Steering::Waypoint { radius: None });
+        t.trails.push(Vec::new());
+        let t = apply(&mut doc, Change::New(t)).unwrap().unwrap();
+        let marks: Vec<&EntityType> = t
+            .entities
+            .iter()
+            .filter_map(|&h| doc.doc.get_entity(Handle::new(h)))
+            .filter(|e| matches!(e, EntityType::Line(_)))
+            .collect();
+        assert_eq!(marks.len(), 1);
+        assert_eq!(marks[0].common().layer, crate::draw::LAYER_PATH);
+        assert!(!is_line(marks[0]));
+    }
 }
