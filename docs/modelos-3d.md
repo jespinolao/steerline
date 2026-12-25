@@ -27,8 +27,11 @@ retirarlas, el estilo no cambia.
   él). OCS no dibuja una arista visible entre dos caras casi coplanares (menos
   de 1 grado, `VSEDGESMOOTH`), así que las costuras van en un surco de unos
   milímetros y, donde pasan entre caras anchas, casi coplanares aun así, usan
-  vértices separados a cada lado. Una malla sin ninguna arista visible se
-  dibujaría con todos sus triángulos; por eso cada malla tiene alguna.
+  vértices separados a cada lado. Igual se dibuja una línea de la carrocería en
+  el tramo corto, de hasta 16 cm, en que se perdería. La cintura y el borde del
+  techo no se dibujan sobre un vidrio, ni un pliegue de apenas 50 grados que
+  termina en el aire: serían rayas sueltas. Una malla sin ninguna arista visible
+  se dibujaría con todos sus triángulos; por eso cada malla tiene alguna.
 - **Alámbrico.** En un estilo alámbrico se ven las mismas líneas de la forma y
   ninguna arista interior.
 - **Colores.** Un vehículo con ficha de forma va en tonos claros y poco
@@ -119,10 +122,16 @@ superficie mira al frente o atrás; en un costado son solo una línea.
   verían las dos, a manchas. Deje una unos milímetros más adentro, o hágala
   terminar donde empieza la otra (el piso de una cabina, donde termina el
   capó).
+- **Una pieza heredada conserva su fracción del largo, no su lugar junto a la
+  rueda.** Si los ejes del vehículo están en otro sitio que los de su `base`,
+  una puerta puede caer sobre un paso de rueda: córrala hasta que lo libre, con
+  las ventanas de al lado.
 - **Estaciones.** Cada vértice de un contorno `sharp`, cada punta de un
   contorno lateral y cada pieza corta y redondeada (una manilla) suman
   estaciones; cada una cuesta unos 35 a 45 vértices. El modelo de una unidad
-  no debe pasar de 8 000 vértices ni de 9 000 aristas visibles.
+  no debe pasar de 8 000 vértices ni de 9 000 aristas visibles. Un borde a plomo
+  a menos de 12 mm de una estación de un paso de rueda no tiene la suya y sale
+  torcido: córralo unos milímetros.
 
 ### Qué se puede describir solo con una ficha
 

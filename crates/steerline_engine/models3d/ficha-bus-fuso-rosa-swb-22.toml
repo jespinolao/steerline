@@ -303,13 +303,14 @@ color = "trim"
 sides = "left"
 side = [[0.168, 0.428], [0.182, 0.428], [0.182, 0.446], [0.168, 0.446]]
 
-# Líneas: contorno del techo (como en el Rosa largo), faldón entre las
-# ruedas y parachoques trasero; los bordes de través de estos dos quedan
-# dentro de los pasos de rueda.
+# Líneas: contorno del techo (como en el Rosa largo; más arriba, visto de
+# lado, el borde redondeado lo taparía a tramos), faldón entre las ruedas y
+# parachoques trasero; los bordes de través de estos dos quedan dentro de los
+# pasos de rueda.
 [[regions]]
 name = "contorno del techo"
 sharp = true
-side = [[-0.1, 0.93], [1.1, 0.93], [1.1, 1.2], [-0.1, 1.2]]
+side = [[-0.1, 0.91], [1.1, 0.91], [1.1, 1.2], [-0.1, 1.2]]
 
 [[regions]]
 name = "faldón"

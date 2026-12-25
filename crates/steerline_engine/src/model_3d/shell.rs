@@ -1355,6 +1355,100 @@ mod tests {
         assert!(bars > 700, "{bars}");
     }
 
+    /// Las barras de una pieza de costado de un furgón o un bus se dibujan de
+    /// lado a lado de su contorno, también si la pieza no lleva color (la toma
+    /// de aire de los Eletra).
+    #[test]
+    fn every_slat_of_a_side_grille_is_drawn_whole() {
+        let mut slats = 0;
+        for v in builtin() {
+            let Some(spec) = spec::for_vehicle(v.catalogue_id()) else {
+                continue;
+            };
+            if spec.heavy.is_some() || spec.pickup.is_some() {
+                continue;
+            }
+            let (l, h) = (
+                v.units[0].length,
+                v.units[0].height.as_ref().unwrap().metres,
+            );
+            let grilles: Vec<_> = spec
+                .regions
+                .iter()
+                .filter(|r| r.stripes > 1 && r.sharp && r.front.is_none() && r.rear.is_none())
+                .collect();
+            if grilles.is_empty() {
+                continue;
+            }
+            let meshes = VehicleModel::aligned(&v).unwrap();
+            let nose = nose(&meshes);
+            for r in grilles {
+                let side = r.side.as_ref().unwrap();
+                let zs = side.iter().map(|q| q[1]);
+                let (low, high) = (
+                    zs.clone().fold(f64::MAX, f64::min),
+                    zs.fold(f64::MIN, f64::max),
+                );
+                for k in 1..r.stripes {
+                    let z = (low + (high - low) * k as f64 / r.stripes as f64) * h;
+                    // Donde el contorno pasa por esa altura.
+                    let mut xs: Vec<f64> = (0..side.len())
+                        .filter_map(|i| {
+                            let (a, b) = (side[i], side[(i + 1) % side.len()]);
+                            let (za, zb) = (a[1] * h, b[1] * h);
+                            ((za > z) != (zb > z))
+                                .then(|| (a[0] + (b[0] - a[0]) * (z - za) / (zb - za)) * l)
+                        })
+                        .collect();
+                    xs.sort_by(f64::total_cmp);
+                    let (from, to) = (xs[0].max(0.0), xs[xs.len() - 1].min(l));
+                    for left in [true, false] {
+                        let on_side = match r.sides {
+                            Sides::Both => true,
+                            Sides::Left => left,
+                            Sides::Right => !left,
+                        };
+                        if !on_side {
+                            continue;
+                        }
+                        slats += 1;
+                        let mut drawn: Vec<(f64, f64)> = Vec::new();
+                        for m in &meshes {
+                            for f in &m.faces {
+                                let ids = f.indices();
+                                for e in (0..ids.len()).filter(|&e| f.edge_visible(e)) {
+                                    let (a, b) =
+                                        (m.vertices[ids[e]], m.vertices[ids[(e + 1) % ids.len()]]);
+                                    let level = |p: Point3| {
+                                        (p[2] - z).abs() < 0.01
+                                            && (p[1] > 0.0) == left
+                                            && p[1].abs() > 0.5
+                                    };
+                                    if level(a) && level(b) {
+                                        let (p, q) = (nose - a[0], nose - b[0]);
+                                        drawn.push((p.min(q), p.max(q)));
+                                    }
+                                }
+                            }
+                        }
+                        let steps = 40;
+                        let seen = (0..steps)
+                            .map(|i| from + (to - from) * (i as f64 + 0.5) / steps as f64)
+                            .filter(|x| drawn.iter().any(|d| d.0 - 1e-3 <= *x && *x <= d.1 + 1e-3))
+                            .count();
+                        assert!(
+                            seen * 10 >= steps * 9,
+                            "{}, «{}»: la barra {k} a {z:.3} m se dibuja en {seen} de {steps} puntos",
+                            v.id,
+                            r.name
+                        );
+                    }
+                }
+            }
+        }
+        assert!(slats > 10, "{slats}");
+    }
+
     /// Las bodegas de un autocar (`between_axles`) van entre la primera rueda
     /// y la siguiente en cada ficha que las hereda, y a los dos costados: sus
     /// juntas, barras oscuras angostas, no caen sobre un paso de rueda.

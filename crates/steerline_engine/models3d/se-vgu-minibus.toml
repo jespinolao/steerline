@@ -1,12 +1,13 @@
 # Minibús 7,00 m (VGU): ficha de forma del modelo 3D. Vehículo de diseño de
-# la norma sueca: la forma del minibús Mitsubishi Fuso Rosa de la
-# biblioteca, a las medidas de su archivo. Cambian los colores.
-base = "ficha-bus-fuso-rosa-lwb-standard"
+# la norma sueca: la forma del bus ligero de Hong Kong de la biblioteca, que
+# es la del minibús Mitsubishi Fuso Rosa con la puerta detrás de la rueda
+# delantera, a las medidas de su archivo. Cambian los colores.
+base = "hk-tpdm-bus-ligero"
 vehicles = ["se-vgu-minibus"]
 style = "minibús"
 doors = 1
-# En Suecia se circula por la derecha: se devuelve a la derecha la puerta de
-# pasajeros, que el Rosa de Australia lleva a la izquierda.
+# En Suecia se circula por la derecha: se pasa a la derecha la puerta de
+# pasajeros, que el de Hong Kong lleva a la izquierda.
 flipped = true
 
 [colors]

@@ -84,7 +84,7 @@ pub(super) fn build(b: &mut Builder, c: &Ctx, heavy: &Heavy, index: usize, palet
 }
 
 /// El casco de la ficha en metros, o `None` si su contorno no está en la
-/// planta de la unidad.
+/// planta de la unidad o su tramo cae fuera de él.
 fn hull(c: &Ctx, s: &Shell, palette: &Palette) -> Option<Hull> {
     let (l, h, half) = (c.l, c.h, c.half());
     let half_outline = match s.outline {
@@ -92,7 +92,7 @@ fn hull(c: &Ctx, s: &Shell, palette: &Palette) -> Option<Hull> {
             let outline = c.bodies.get(k)?;
             let base = Half::from_flank(&flank(outline))?;
             match s.x {
-                Some([from, to]) => base.clip_rounded(from * l, to * l, s.corners),
+                Some([from, to]) => base.clip_rounded(from * l, to * l, s.corners)?,
                 None => base,
             }
         }

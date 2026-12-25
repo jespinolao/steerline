@@ -1,13 +1,354 @@
 # Bus ligero 6,99 m (TPDM): ficha de forma del modelo 3D. Vehículo de diseño
 # de Hong Kong (TPDM, 2026), el minibús del transporte público: la forma del
 # minibús Mitsubishi Fuso Rosa de la biblioteca, a las medidas de su
-# archivo. Cambian los colores.
+# archivo. Su eje delantero va más atrás que el del Rosa, y la puerta de este
+# caería sobre la rueda: aquí va detrás de ella. Cambian la puerta, las
+# ventanas junto a ella, las líneas bajas y los colores. Las piezas van como en
+# la ficha del Rosa, con la puerta a la derecha, y `flipped` las refleja.
 base = "ficha-bus-fuso-rosa-lwb-standard"
 vehicles = ["hk-tpdm-bus-ligero"]
 style = "minibús"
 doors = 1
+flipped = true
 
 [colors]
 paint = [240, 234, 208]
 paint_note = "color de catálogo: crema (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en verde suave, sin logos"
 livery = [146, 188, 160]
+
+# Franja de la cintura: a la izquierda desde el frente; a la derecha desde la
+# ventana baja, salvo en la puerta, que va del color de la carrocería. Da la
+# vuelta por la cola.
+[[regions]]
+name = "franja izquierda"
+color = "livery"
+sides = "left"
+sharp = true
+side = [[0.046, 0.462], [1.1, 0.462], [1.1, 0.497], [0.046, 0.497]]
+
+[[regions]]
+name = "franja derecha"
+color = "livery"
+sides = "right"
+sharp = true
+side = [[0.1785, 0.462], [1.1, 0.462], [1.1, 0.497], [0.1785, 0.497]]
+
+[[regions]]
+name = "puerta"
+color = "paint"
+sides = "right"
+sharp = true
+side = [[0.2965, 0.145], [0.4015, 0.145], [0.4015, 0.845], [0.2965, 0.845]]
+
+# Frente: contorno negro del parabrisas (pilares A, marco y franja bajo el
+# vidrio), parabrisas envolvente, banda negra entre los faros, parrilla y
+# parachoques con su parte baja oscura.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+sharp = true
+side = [[-0.1, 0.555], [0.052, 0.555], [0.079, 0.845], [0.082, 0.912], [-0.1, 0.912]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+x = [0.0, 0.066]
+rail_clear = 0.035
+sharp = true
+front = [
+    [-0.1, 0.59], [0.70, 0.59], [0.78, 0.594], [0.84, 0.606], [0.88, 0.625], [1.1, 0.68],
+    [1.1, 0.755], [0.96, 0.815], [0.925, 0.853], [0.88, 0.877], [0.82, 0.891], [0.74, 0.898],
+    [-0.1, 0.90],
+]
+
+[[regions]]
+name = "banda negra"
+color = "trim"
+x = [0.0, 0.03]
+sharp = true
+round = 0.02
+front = [[-0.1, 0.276], [0.74, 0.276], [0.88, 0.345], [-0.1, 0.345]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.025]
+sharp = true
+round = 0.02
+frame = 0.012
+front = [[0.80, 0.346], [0.90, 0.348], [1.05, 0.35], [1.05, 0.22], [0.86, 0.215], [0.68, 0.215], [0.64, 0.226]]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.03]
+sharp = true
+stripes = 3
+front = [[-0.1, 0.205], [0.58, 0.205], [0.62, 0.276], [-0.1, 0.276]]
+
+[[regions]]
+name = "parachoques"
+x = [0.0, 0.15]
+sharp = true
+front = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.205], [-0.1, 0.205]]
+
+[[regions]]
+name = "bajo del parachoques"
+color = "trim"
+x = [0.0, 0.035]
+sharp = true
+round = 0.03
+splits = [0.5, -0.5]
+front = [[-0.1, 0.10], [1.1, 0.10], [1.1, 0.178], [-0.1, 0.178]]
+
+# Costados: vidrio delantero (a la derecha, con su ventana baja oscura en
+# un marco negro), la primera ventana de pasajeros sobre la rueda, puerta
+# plegable de dos hojas a la derecha, detrás de la rueda, y banda de ventanas
+# con pilares negros y correderas. Los pilares son los mismos a los dos lados:
+# frente a la puerta, a la izquierda, va una ventana de su ancho. Un borde a
+# plomo a menos de 12 mm de una estación del paso de rueda sale torcido, salvo
+# que caiga justo sobre ella: estos se libran a las medidas de los tres
+# vehículos que usan estas piezas (con los minibuses de Suecia y de Indonesia).
+[[regions]]
+name = "marco del vidrio delantero derecho"
+color = "trim"
+sides = "right"
+sharp = true
+round = 0.03
+side = [
+    [0.052, 0.522], [0.079, 0.845], [0.1861, 0.845], [0.1861, 0.4626], [0.1841, 0.4348],
+    [0.1785, 0.4113], [0.1701, 0.3955], [0.1602, 0.39], [0.052, 0.39], [0.04, 0.40],
+    [0.04, 0.50],
+]
+
+[[regions]]
+name = "vidrio lateral delantero"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.03
+frame = 0.02
+mullion = 0.02
+mullions = [0.128]
+side = [[0.046, 0.531], [0.1785, 0.531], [0.1785, 0.835], [0.0755, 0.835]]
+
+[[regions]]
+name = "ventana baja"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+side = [
+    [0.046, 0.50], [0.1785, 0.50], [0.1785, 0.4635], [0.1763, 0.4392], [0.1715, 0.4186],
+    [0.1645, 0.4048], [0.1559, 0.40], [0.046, 0.40],
+]
+
+[[regions]]
+name = "hoja delantera de la puerta"
+sides = "right"
+sharp = true
+round = 0.02
+side = [[0.2965, 0.145], [0.349, 0.145], [0.349, 0.845], [0.2965, 0.845]]
+
+[[regions]]
+name = "hoja trasera de la puerta"
+sides = "right"
+sharp = true
+round = 0.02
+side = [[0.349, 0.145], [0.4015, 0.145], [0.4015, 0.845], [0.349, 0.845]]
+
+[[regions]]
+name = "vidrio de la hoja delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.03
+frame = 0.015
+side = [[0.303, 0.398], [0.342, 0.398], [0.342, 0.791], [0.303, 0.791]]
+
+[[regions]]
+name = "vidrio de la hoja trasera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.03
+frame = 0.015
+side = [[0.356, 0.398], [0.396, 0.398], [0.396, 0.791], [0.356, 0.791]]
+
+[[regions]]
+name = "banda de ventanas derecha, delante de la puerta"
+color = "trim"
+band = "side"
+sides = "right"
+sharp = true
+round = 0.03
+side = [[0.1925, 0.514], [0.2915, 0.514], [0.2915, 0.838], [0.1925, 0.838]]
+
+[[regions]]
+name = "banda de ventanas derecha"
+color = "trim"
+band = "side"
+sides = "right"
+sharp = true
+round = 0.03
+side = [[0.4065, 0.514], [0.962, 0.514], [0.962, 0.838], [0.4065, 0.838]]
+
+[[regions]]
+name = "banda de ventanas izquierda"
+color = "trim"
+band = "side"
+sides = "left"
+sharp = true
+round = 0.03
+side = [[0.1925, 0.514], [0.962, 0.514], [0.962, 0.838], [0.1925, 0.838]]
+
+[[regions]]
+name = "ventana de pasajeros delantera"
+color = "glass"
+sharp = true
+round = 0.02
+side = [[0.2015, 0.531], [0.2825, 0.531], [0.2825, 0.821], [0.2015, 0.821]]
+
+[[regions]]
+name = "ventana de pasajeros frente a la puerta"
+color = "glass"
+sides = "left"
+sharp = true
+round = 0.02
+side = [[0.2915, 0.531], [0.4065, 0.531], [0.4065, 0.821], [0.2915, 0.821]]
+
+[[regions]]
+name = "ventana de pasajeros 1"
+color = "glass"
+sharp = true
+round = 0.02
+side = [[0.4155, 0.531], [0.501, 0.531], [0.501, 0.821], [0.4155, 0.821]]
+
+[[regions]]
+name = "ventana de pasajeros 2"
+color = "glass"
+sharp = true
+round = 0.02
+mullion = 0.025
+mullions = [0.6085]
+side = [[0.514, 0.531], [0.7015, 0.531], [0.7015, 0.821], [0.514, 0.821]]
+
+[[regions]]
+name = "ventana de pasajeros 3"
+color = "glass"
+sharp = true
+round = 0.02
+mullion = 0.025
+mullions = [0.8075]
+side = [[0.7135, 0.531], [0.902, 0.531], [0.902, 0.821], [0.7135, 0.821]]
+
+[[regions]]
+name = "ventana de pasajeros 4"
+color = "glass"
+sharp = true
+round = 0.02
+side = [[0.913, 0.531], [0.953, 0.531], [0.953, 0.821], [0.913, 0.821]]
+
+# Líneas: contorno del techo, canaleta sobre las ventanas, faldón entre las
+# ruedas (a la derecha, a cada lado de la puerta) y parachoques trasero, bajo
+# lo alto de los pasos de rueda; sus bordes de través quedan dentro de ellos.
+[[regions]]
+name = "contorno del techo"
+sharp = true
+side = [[-0.1, 0.925], [1.1, 0.925], [1.1, 1.2], [-0.1, 1.2]]
+
+[[regions]]
+name = "canaleta"
+sharp = true
+round = 0.01
+side = [[0.0995, 0.857], [0.943, 0.857], [0.943, 0.869], [0.0995, 0.869]]
+
+[[regions]]
+name = "faldón izquierdo"
+sides = "left"
+sharp = true
+side = [[0.1785, -0.1], [0.73, -0.1], [0.73, 0.235], [0.1785, 0.235]]
+
+[[regions]]
+name = "faldón derecho, delante de la puerta"
+sides = "right"
+sharp = true
+side = [[0.1785, -0.1], [0.2965, -0.1], [0.2965, 0.235], [0.1785, 0.235]]
+
+[[regions]]
+name = "faldón derecho"
+sides = "right"
+sharp = true
+side = [[0.4015, -0.1], [0.73, -0.1], [0.73, 0.235], [0.4015, 0.235]]
+
+[[regions]]
+name = "parachoques trasero"
+sharp = true
+side = [[0.73, -0.1], [1.1, -0.1], [1.1, 0.235], [0.73, 0.235]]
+
+# Cola: puerta de emergencia a la derecha con su vidrio, luneta a la
+# izquierda, pilotos redondos y catadióptricos. Los cortes (splits) de los
+# dos vidrios caen fuera de ellos, al otro lado del eje: no dibujan líneas y
+# dan a la tapa columnas justo dentro de cada borde vertical y a través de
+# los pilotos, para que esquinas y círculos queden parejos.
+[[regions]]
+name = "puerta de emergencia"
+cap = true
+sides = "right"
+sharp = true
+rear = [[-0.1, 0.235], [0.66, 0.235], [0.66, 0.835], [-0.1, 0.835]]
+
+[[regions]]
+name = "vidrio de la puerta de emergencia"
+color = "glass"
+cap = true
+sides = "right"
+sharp = true
+frame = 0.015
+splits = [0.0222, 0.5849, 0.6965, 0.716, 0.7355, 0.755, 0.7755, 0.794, 0.8135]
+rear = [[0.14, 0.578], [0.62, 0.578], [0.62, 0.804], [0.14, 0.804]]
+
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sides = "left"
+sharp = true
+frame = 0.021
+splits = [
+    -0.1287, -0.1434, -0.5849, -0.6243, -0.6389, -0.6571, -0.6965, -0.716, -0.7355,
+    -0.755, -0.7745, -0.794, -0.8135,
+]
+rear = [[0.02, 0.59], [0.7494, 0.59], [0.7494, 0.83], [0.02, 0.83]]
+
+[[regions]]
+name = "catadióptricos"
+color = "taillamp"
+cap = true
+sharp = true
+rear = [[0.58, 0.192], [0.796, 0.192], [0.796, 0.217], [0.58, 0.217]]
+
+[[regions]]
+name = "intermitentes traseros"
+color = "headlamp"
+cap = true
+frame = 0.008
+rear = [
+    [0.8200, 0.4150], [0.8151, 0.4243], [0.8010, 0.4323], [0.7799, 0.4376],
+    [0.7550, 0.4394], [0.7301, 0.4376], [0.7090, 0.4323], [0.6949, 0.4243],
+    [0.6900, 0.4150], [0.6949, 0.4057], [0.7090, 0.3977], [0.7301, 0.3924],
+    [0.7550, 0.3906], [0.7799, 0.3924], [0.8010, 0.3977], [0.8151, 0.4057],
+]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+cap = true
+frame = 0.008
+rear = [
+    [0.8200, 0.3380], [0.8151, 0.3473], [0.8010, 0.3553], [0.7799, 0.3606],
+    [0.7550, 0.3624], [0.7301, 0.3606], [0.7090, 0.3553], [0.6949, 0.3473],
+    [0.6900, 0.3380], [0.6949, 0.3287], [0.7090, 0.3207], [0.7301, 0.3154],
+    [0.7550, 0.3136], [0.7799, 0.3154], [0.8010, 0.3207], [0.8151, 0.3287],
+]

@@ -118,7 +118,7 @@ round = 0.03
 name = "vidrio de la puerta"
 color = "glass"
 view = "side"
-rect = [0.14880, 0.22901, 0.364, 0.652]
+rect = [0.14880, 0.22901, 0.384, 0.652]
 round = 0.03
 frame = 0.02
 
@@ -126,7 +126,7 @@ frame = 0.02
 name = "ventana trasera"
 color = "glass"
 view = "side"
-rect = [0.23767, 0.32683, 0.364, 0.652]
+rect = [0.23767, 0.32683, 0.384, 0.652]
 round = 0.03
 frame = 0.02
 

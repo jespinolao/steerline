@@ -14,16 +14,17 @@
 //! de cada región, y el corte sigue los puntos del contorno que caen dentro
 //! de la celda, no una cuerda entre sus bordes: las líneas son curvas parejas
 //! con celdas grandes. Los cortes de una arista compartida salen iguales desde
-//! las dos celdas (se buscan siempre en el mismo sentido), así que la malla no
-//! tiene uniones en T. Las aristas visibles son el contorno del casco, los
-//! cambios de color, las costuras (hundidas 3 mm) y las líneas pedidas.
+//! las dos celdas (se buscan siempre en el mismo sentido), y la esquina de una
+//! región que cae en el borde de la celda de al lado es también un punto de ella
+//! (`stitch`): la malla no tiene uniones en T. Las aristas visibles son el
+//! contorno del casco, los cambios de color, las costuras (hundidas 6 mm) y las
+//! líneas pedidas.
 
-use std::collections::{HashMap, HashSet};
 use std::f64::consts::{FRAC_PI_2, PI};
 
 use super::{
     curves::monotone,
-    geom::{add, cross, dot, key, mix, newell, sub, weld},
+    geom::{add, cross, dot, key, mix, newell, sub, weld, HashMap, HashSet},
     Builder, Edge, Face, Point3, CREASE_DEGREES,
 };
 
@@ -453,13 +454,18 @@ impl Half {
     /// Recorta el contorno al tramo `[from, to]` en x: la cara delantera
     /// pasa a `from` y la trasera a `to`. Un extremo cortado en el costado
     /// recto toma una esquina redonda de radio `corners[0]` delante o
-    /// `corners[1]` detrás (m).
-    pub fn clip_rounded(&self, from: f64, to: f64, corners: [f64; 2]) -> Self {
+    /// `corners[1]` detrás (m). `None` si el tramo cae fuera del contorno, como
+    /// puede en un vehículo guardado, que conserva el id de la biblioteca con
+    /// otras medidas que las de su ficha.
+    pub fn clip_rounded(&self, from: f64, to: f64, corners: [f64; 2]) -> Option<Self> {
+        if from >= self.x1 || to <= self.x0 {
+            return None;
+        }
         let mut out = self.clone();
         // Un corte a menos de 1 mm de un extremo (una fracción redondeada en
         // la ficha) no lo mueve: el punto de la planta queda.
         if from > self.x0 + 0.001 {
-            out.cut_front(from);
+            out.cut_front(from)?;
             let r = corners[0].min(out.w * 0.9).min((out.xs1 - out.xs0) * 0.45);
             if out.front.is_none() && r > 1e-6 && out.xs1 > out.xs0 {
                 out.y0 = out.w - r;
@@ -474,7 +480,7 @@ impl Half {
             }
         }
         if to < self.x1 - 0.001 {
-            out.cut_rear(to);
+            out.cut_rear(to)?;
             let r = corners[1].min(out.w * 0.9).min((out.xs1 - out.xs0) * 0.45);
             if out.rear.is_none() && r > 1e-6 && out.xs1 > out.xs0 {
                 out.y1 = out.w - r;
@@ -488,7 +494,7 @@ impl Half {
                 });
             }
         }
-        out
+        Some(out)
     }
 
     /// Semiancho del contorno en `x` y el parámetro de esquina, si cae en
@@ -507,7 +513,9 @@ impl Half {
         (lo + hi) * 0.5
     }
 
-    fn cut_front(&mut self, from: f64) {
+    /// La cara delantera pasa a `from`. `None` si queda detrás de un contorno
+    /// sin esquina trasera.
+    fn cut_front(&mut self, from: f64) -> Option<()> {
         if let Some(corner) = self.front.clone() {
             if from < self.xs0 {
                 let p = Self::find(&corner, from);
@@ -515,7 +523,7 @@ impl Half {
                 self.x0 = from;
                 self.y0 = q[1];
                 self.front = Some(sub_corner(&corner, p, 1.0));
-                return;
+                return Some(());
             }
         }
         if from <= self.xs1 {
@@ -523,10 +531,10 @@ impl Half {
             self.y0 = self.w;
             self.front = None;
             self.xs0 = from;
-            return;
+            return Some(());
         }
         // En la esquina trasera.
-        let corner = self.rear.clone().expect("contorno con esquina trasera");
+        let corner = self.rear.clone()?;
         let p = Self::find(&corner, from);
         let q = corner.point(p);
         self.x0 = from;
@@ -536,9 +544,12 @@ impl Half {
         self.xs0 = from;
         self.xs1 = from;
         self.rear = Some(sub_corner(&corner, p, 1.0));
+        Some(())
     }
 
-    fn cut_rear(&mut self, to: f64) {
+    /// La cara trasera pasa a `to`. `None` si queda delante de un contorno sin
+    /// esquina delantera.
+    fn cut_rear(&mut self, to: f64) -> Option<()> {
         if let Some(corner) = self.rear.clone() {
             if to > self.xs1 {
                 let p = Self::find(&corner, to);
@@ -546,7 +557,7 @@ impl Half {
                 self.x1 = to;
                 self.y1 = q[1];
                 self.rear = Some(sub_corner(&corner, 0.0, p));
-                return;
+                return Some(());
             }
         }
         if to >= self.xs0 {
@@ -554,9 +565,10 @@ impl Half {
             self.y1 = self.w;
             self.rear = None;
             self.xs1 = to;
-            return;
+            return Some(());
         }
-        let corner = self.front.clone().expect("contorno con esquina delantera");
+        // En la esquina delantera.
+        let corner = self.front.clone()?;
         let p = Self::find(&corner, to);
         let q = corner.point(p);
         self.x1 = to;
@@ -566,6 +578,7 @@ impl Half {
         self.xs0 = to;
         self.xs1 = to;
         self.front = Some(sub_corner(&corner, 0.0, p));
+        Some(())
     }
 }
 
@@ -2263,8 +2276,8 @@ const NEAR: f64 = 1e-3;
 fn stitch(pieces: &mut [Piece]) {
     const GRID: f64 = 0.05;
     let cube = |p: Point3| p.map(|x| (x / GRID).floor() as i64);
-    let mut points: HashMap<[i64; 3], Vec<Point3>> = HashMap::new();
-    let mut seen: HashSet<[u64; 3]> = HashSet::new();
+    let mut points: HashMap<[i64; 3], Vec<Point3>> = HashMap::default();
+    let mut seen: HashSet<[u64; 3]> = HashSet::default();
     let drawn = |p: &&mut Piece| p.paint.is_some();
     for &v in pieces.iter_mut().filter(drawn).flat_map(|p| &p.v) {
         if seen.insert(key(v)) {
@@ -2316,7 +2329,7 @@ fn sink_pieces(pieces: &mut [Piece], caps: &mut [(Vec<Point3>, bool)]) -> Vec<Op
     stitch(pieces);
     let points = pieces.iter_mut().flat_map(|p| &mut p.v);
     weld(points.chain(caps.iter_mut().flat_map(|c| &mut c.0)), NEAR);
-    let mut depth: HashMap<[u64; 3], (Point3, f64)> = HashMap::new();
+    let mut depth: HashMap<[u64; 3], (Point3, f64)> = HashMap::default();
     let sunk = |p: &&Piece| p.sink != 0.0 && p.paint.is_some();
     for p in pieces.iter().filter(sunk) {
         let n = newell(&p.v);
@@ -2330,21 +2343,29 @@ fn sink_pieces(pieces: &mut [Piece], caps: &mut [(Vec<Point3>, bool)]) -> Vec<Op
             }
         }
     }
-    // Dos puntos a menos de 8 mm bajan en la misma dirección: cada uno en la
-    // suya, la tira angosta que hay entre ellos (la de un parabrisas que dobla
-    // apenas la esquina) se quebraría y se vería.
+    // Dos puntos a menos de 8 mm bajan en una misma dirección, la suma de las
+    // suyas, cada una una vez: cada uno en la suya, la tira angosta que hay entre
+    // ellos (la de un parabrisas que dobla apenas la esquina) se quebraría y se
+    // vería, y en la de uno de los dos, un borde recto quedaría en zigzag.
+    let mut once = HashSet::default();
     let points: Vec<Point3> = pieces
         .iter()
         .filter(sunk)
         .flat_map(|p| p.v.clone())
+        .filter(|p| once.insert(key(*p)))
         .collect();
     let mut mates = points.clone();
     weld(mates.iter_mut(), 8e-3);
+    let mut along: HashMap<[u64; 3], Point3> = HashMap::default();
     for (p, mate) in points.iter().zip(&mates) {
-        let along = depth[&key(*mate)].0;
-        depth.entry(key(*p)).and_modify(|e| e.0 = along);
+        let sum = along.entry(key(*mate)).or_insert([0.0; 3]);
+        *sum = add(*sum, depth[&key(*p)].0);
     }
-    let mut grooves: HashSet<[u64; 3]> = HashSet::new();
+    for (p, mate) in points.iter().zip(&mates) {
+        let sum = along[&key(*mate)];
+        depth.entry(key(*p)).and_modify(|e| e.0 = sum);
+    }
+    let mut grooves: HashSet<[u64; 3]> = HashSet::default();
     for p in pieces.iter() {
         let n = p.v.len();
         for k in 0..n {
@@ -2354,7 +2375,7 @@ fn sink_pieces(pieces: &mut [Piece], caps: &mut [(Vec<Point3>, bool)]) -> Vec<Op
             }
         }
     }
-    let mut sides: HashMap<[u64; 3], Vec<Point3>> = HashMap::new();
+    let mut sides: HashMap<[u64; 3], Vec<Point3>> = HashMap::default();
     for p in pieces.iter().filter(|p| p.paint.is_some()) {
         let n = newell(&p.v);
         for v in &p.v {
@@ -2792,7 +2813,7 @@ fn delaunay(flat: &[P2], faces: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
         .max(1e-9);
     let tolerance = 1e-12 * scale.powi(4);
     for _ in 0..4 * n * n {
-        let mut owner: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
+        let mut owner: HashMap<(usize, usize), Vec<usize>> = HashMap::default();
         for (i, t) in tris.iter().enumerate() {
             for k in 0..3 {
                 let (a, c) = (t[k], t[(k + 1) % 3]);
@@ -3112,12 +3133,11 @@ mod tests {
         /// Arista del borde de un trozo (no una diagonal de su
         /// triangulación).
         border: bool,
+        /// Cuánto se quiebran en ella (grados) sus dos caras, ya hundidas (0 si
+        /// el color termina ahí).
+        bend: f64,
     }
 
-    /// Las aristas que el casco dibuja en su lado izquierdo, como las ve OCS
-    /// (no dibuja la arista entre dos caras a menos de 1 grado), con lo que
-    /// se apartan de lo que hay en su celda: sus cuatro bordes y los
-    /// contornos de las regiones que la recortan.
     /// Los trozos del casco en ambos lados, como los recorta `build`, con su
     /// celda y si van en el lado izquierdo.
     #[allow(clippy::type_complexity)]
@@ -3144,17 +3164,21 @@ mod tests {
         pieces.iter().zip(before).map(plan).collect()
     }
 
+    /// Las aristas que el casco dibuja en su lado izquierdo, como las ve OCS
+    /// (no dibuja la arista entre dos caras a menos de 1 grado), con lo que
+    /// se apartan de lo que hay en su celda: sus cuatro bordes y los
+    /// contornos de las regiones que la recortan.
     fn drawn_edges(hull: &Hull) -> Vec<Drawn> {
         let (cells, mut all, owner) = pieces_of(hull);
         let flat = sunk(&mut all);
-        let mut borders: HashSet<([u64; 3], [u64; 3])> = HashSet::new();
+        let mut borders: HashSet<([u64; 3], [u64; 3])> = HashSet::default();
         for p in &flat {
             for k in 0..p.v.len() {
                 let (a, c) = (key(p.v[k]), key(p.v[(k + 1) % p.v.len()]));
                 borders.insert((a.min(c), a.max(c)));
             }
         }
-        let mut back: HashMap<[u64; 3], Point3> = HashMap::new();
+        let mut back: HashMap<[u64; 3], Point3> = HashMap::default();
         for (p, q) in flat.iter().zip(&all) {
             for (a, b) in p.v.iter().zip(&q.v) {
                 back.insert(key(*b), *a);
@@ -3183,12 +3207,23 @@ mod tests {
                 .iter()
                 .map(|f| face_normal(f, &mesh.vertices))
                 .collect();
-            let mut uses: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
+            let mut uses: HashMap<(usize, usize), Vec<usize>> = HashMap::default();
             for (f, face) in mesh.faces.iter().enumerate() {
                 let ids = face.indices();
                 for k in 0..ids.len() {
                     let (a, c) = (ids[k], ids[(k + 1) % ids.len()]);
                     uses.entry((a.min(c), a.max(c))).or_default().push(f);
+                }
+            }
+            // Por la posición de sus puntas: `finish` separa los dos lados de un
+            // pliegue.
+            let mut sides: HashMap<([u64; 3], [u64; 3]), Vec<Point3>> = HashMap::default();
+            for (face, n) in mesh.faces.iter().zip(&normals) {
+                let ids = face.indices();
+                for k in 0..ids.len() {
+                    let ends = [ids[k], ids[(k + 1) % ids.len()]];
+                    let [a, c] = ends.map(|v| key(mesh.vertices[v]));
+                    sides.entry((a.min(c), a.max(c))).or_default().push(*n);
                 }
             }
             for (f, face) in mesh.faces.iter().enumerate() {
@@ -3232,11 +3267,17 @@ mod tests {
                         })
                         .fold(f64::INFINITY, f64::min);
                     let (kp, kq) = (key(p), key(q));
+                    let [sa, sc] = [a, c].map(|v| key(mesh.vertices[v]));
+                    let bend = match sides[&(sa.min(sc), sa.max(sc))][..] {
+                        [n0, n1] => dot(n0, n1).clamp(-1.0, 1.0).acos().to_degrees(),
+                        _ => 0.0,
+                    };
                     out.push(Drawn {
                         from: p,
                         to: q,
                         off: grid.min(contour),
                         border: borders.contains(&(kp.min(kq), kp.max(kq))),
+                        bend,
                     });
                 }
             }
@@ -3274,7 +3315,7 @@ mod tests {
             .collect();
         let mut pieces = Vec::new();
         cut(&fields, cell, BASE, &mut pieces);
-        let mut out: HashMap<[u8; 3], f64> = HashMap::new();
+        let mut out: HashMap<[u8; 3], f64> = HashMap::default();
         for p in &pieces {
             *out.entry(p.paint.unwrap()).or_default() += area(&p.v);
         }
@@ -3565,6 +3606,48 @@ mod tests {
         assert_eq!(before[1], None);
     }
 
+    /// Un tramo que cae entero delante o detrás del contorno, como puede en un
+    /// vehículo guardado de otras medidas que las de su ficha, no da un casco: su
+    /// cara delantera quedaría detrás de la trasera.
+    #[test]
+    fn a_stretch_off_the_outline_gives_no_hull() {
+        for corner in [0.0, 0.3] {
+            let half = Half::rect([1.0, 3.0], 1.2, [corner; 2]);
+            let clipped = |from, to| half.clip_rounded(from, to, [0.0; 2]);
+            assert_eq!(clipped(2.0, 4.0).map(|h| [h.x0, h.x1]), Some([2.0, 3.0]));
+            assert_eq!(clipped(0.0, 2.0).map(|h| [h.x0, h.x1]), Some([1.0, 2.0]));
+            assert!(clipped(0.0, 1.0).is_none() && clipped(3.0, 4.0).is_none());
+            assert!(clipped(-1.0, 0.0).is_none() && clipped(5.0, 6.0).is_none());
+        }
+    }
+
+    /// El borde recto de un vidrio, a 2 mm de una línea de la malla en que el
+    /// vidrio dobla, baja derecho, empiece donde empiece cada trozo: el pie de la
+    /// pantalla de un scooter quedaba en zigzag.
+    #[test]
+    fn a_straight_border_of_sunk_glass_stays_straight() {
+        let glass = |corners: [(f64, f64); 4]| {
+            let at = |(x, z)| [x, if z == 0.0 { 0.999 } else { 1.0 }, z];
+            Piece {
+                v: corners.map(at).to_vec(),
+                e: vec![PLAIN; 4],
+                paint: Some(BLUE),
+                sink: 0.004,
+                group: WALL,
+            }
+        };
+        let mut pieces = vec![
+            glass([(0.0, 0.0), (0.0, 0.002), (0.1, 0.002), (0.1, 0.0)]),
+            glass([(0.2, 0.002), (0.2, 0.0), (0.1, 0.0), (0.1, 0.002)]),
+            glass([(0.0, 0.002), (0.0, 0.1), (0.1, 0.1), (0.1, 0.002)]),
+            glass([(0.1, 0.002), (0.1, 0.1), (0.2, 0.1), (0.2, 0.002)]),
+        ];
+        sink_pieces(&mut pieces, &mut []);
+        let foot = [(0, 0), (0, 3), (1, 1)].map(|(p, k): (usize, usize)| pieces[p].v[k][2]);
+        assert!(foot[0] != 0.0);
+        assert!(foot.iter().all(|z| (z - foot[0]).abs() < 1e-12), "{foot:?}");
+    }
+
     /// Un trozo pintado en el plano `y` = 1, por sus puntos `(x, z)`.
     fn upright(points: &[(f64, f64)], class: u8) -> Piece {
         Piece {
@@ -3842,19 +3925,38 @@ mod tests {
         out
     }
 
+    /// Un pliegue del remate del cabezal de la cosechadora: de lo alto de una
+    /// punta a la esquina alta del surco de al lado, que baja 12 cm. Es una línea
+    /// de la forma, porque sus dos caras doblan más de `CREASE_DEGREES` (unos 70
+    /// grados), pero no corre por la malla ni por un contorno.
+    fn snout_fold(hull: &Hull, d: &Drawn) -> bool {
+        let top = |p: Point3| (p[2] - hull.z[1]).abs() < 1e-9;
+        let groove = |p: Point3| {
+            hull.fields.iter().filter(|f| f.sink > 0.1).any(|f| {
+                let (at, high) = (view_of(f.view, p), f.bbox()[3]);
+                let mut corners = f.poly.iter().filter(|q| q[1] == high);
+                corners.any(|q| (q[0] - at[0]).hypot(q[1] - at[1]) < 1e-9)
+            })
+        };
+        let joins = |p: Point3, q: Point3| top(p) && groove(q);
+        !d.border && d.bend > CREASE_DEGREES && (joins(d.from, d.to) || joins(d.to, d.from))
+    }
+
     /// Lo que dibujan los cascos de la biblioteca corre por los bordes de
     /// sus celdas o por el contorno de una región: el contorno de una región
     /// a menos de 2 mm de él (`NEAR` junta sus puntos con los de la malla, a
     /// lo más un milímetro en cada eje); una diagonal de la triangulación que se
     /// ve, a menos de 2 cm. Esas diagonales quedan donde un punto hundido de
     /// un burlete o de una costura pasa por encima de otro que no se hunde,
-    /// a menos de un milímetro: ninguna triangulación evita el pliegue. Las
-    /// caras de cada trozo son las de siempre o lo cubren entero, con menos
-    /// aristas plegadas a la vista. Y cada costura (una puerta, una tapa) se
-    /// dibuja entera (`half_drawn`).
+    /// a menos de un milímetro: ninguna triangulación evita el pliegue. La única
+    /// excepción son los seis pliegues del remate del cabezal de la cosechadora
+    /// (`snout_fold`). Las caras de cada trozo son las de siempre o lo cubren
+    /// entero, con menos aristas plegadas a la vista. Y cada costura (una puerta,
+    /// una tapa) se dibuja entera (`half_drawn`).
     #[test]
     fn hulls_draw_only_their_mesh_lines_and_region_outlines() {
         let mut faults = Vec::new();
+        let mut folds = 0;
         for v in builtin() {
             let hulls = hulls_of(|| {
                 VehicleModel::new(&v).unwrap();
@@ -3897,8 +3999,11 @@ mod tests {
                 if !half.is_empty() {
                     faults.push(format!("{} casco {k}, a medias: {half:.3?}", v.id));
                 }
+                let header = v.id == "nl-crow-cosechadora" && k == 0;
                 for d in &drawn {
-                    if d.off > if d.border { 2.0 * NEAR } else { 0.02 } {
+                    if header && snout_fold(hull, d) {
+                        folds += 1;
+                    } else if d.off > if d.border { 2.0 * NEAR } else { 0.02 } {
                         faults.push(format!(
                             "{} casco {k}: {:?} a {:?}, a {:.4} m de una línea{}",
                             v.id,
@@ -3912,6 +4017,8 @@ mod tests {
             }
         }
         assert!(faults.is_empty(), "{}", faults.join("\n"));
+        // Cada pliegue sale por sus dos caras.
+        assert_eq!(folds, 2 * 6, "los pliegues del remate del cabezal");
     }
 
     /// El medio contorno de un nivel, de la cara delantera a la trasera, se

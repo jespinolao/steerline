@@ -1,13 +1,49 @@
-//! Geometría que comparten varios generadores 3D: la interpolación, las
-//! operaciones de vectores, la clave de un punto, la normal de Newell, el
-//! centro de unos puntos, el paso exacto de una vuelta, las tapas y los
-//! sólidos por secciones, de revolución y de perfil, y los vértices de la
+//! Geometría que comparten varios generadores 3D: los mapas por posición, la
+//! interpolación, las operaciones de vectores, la clave de un punto, la normal
+//! de Newell, el centro de unos puntos, el paso exacto de una vuelta, las tapas
+//! y los sólidos por secciones, de revolución y de perfil, y los vértices de la
 //! planta.
 
-use std::collections::HashMap;
 use std::f64::consts::TAU;
 
 use super::{facing, Builder, Ctx, Face, Point3};
+
+/// El hash de una clave de enteros: los bits de un punto, su cubo, los índices
+/// de una arista. El de la biblioteca estándar, a prueba de claves
+/// malintencionadas, cuesta aquí varias veces más.
+#[derive(Clone, Copy, Default)]
+pub(super) struct Quick(u64);
+
+impl std::hash::Hasher for Quick {
+    fn finish(&self) -> u64 {
+        (self.0 ^ (self.0 >> 32)).wrapping_mul(0x9e37_79b9_7f4a_7c15)
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        for part in bytes.chunks(8) {
+            let mut word = [0; 8];
+            word[..part.len()].copy_from_slice(part);
+            self.write_u64(u64::from_le_bytes(word));
+        }
+    }
+
+    fn write_u64(&mut self, word: u64) {
+        self.0 = (self.0.rotate_left(5) ^ word).wrapping_mul(0x517c_c1b7_2722_0a95);
+    }
+
+    fn write_u32(&mut self, word: u32) {
+        self.write_u64(u64::from(word));
+    }
+
+    fn write_usize(&mut self, word: usize) {
+        self.write_u64(word as u64);
+    }
+}
+
+/// Un mapa y un conjunto con ese hash.
+pub(super) type HashMap<K, V> =
+    std::collections::HashMap<K, V, std::hash::BuildHasherDefault<Quick>>;
+pub(super) type HashSet<K> = std::collections::HashSet<K, std::hash::BuildHasherDefault<Quick>>;
 
 /// Interpolación lineal de `a` a `b`.
 pub(super) fn lerp(a: f64, b: f64, t: f64) -> f64 {
@@ -76,7 +112,7 @@ pub(super) fn key(p: Point3) -> [u64; 3] {
 /// pelo uno de otro, y las aristas de las dos no casarían.
 pub(super) fn weld<'a>(points: impl Iterator<Item = &'a mut Point3>, reach: f64) {
     let grid = 50.0 * reach;
-    let mut seen: HashMap<[i64; 3], Vec<Point3>> = HashMap::new();
+    let mut seen: HashMap<[i64; 3], Vec<Point3>> = HashMap::default();
     for v in points {
         let near = |q: &Point3| (0..3).all(|i| (q[i] - v[i]).abs() <= reach);
         // Junto al borde de su cubo, también los vecinos.

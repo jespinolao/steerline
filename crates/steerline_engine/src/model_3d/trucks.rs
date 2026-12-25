@@ -44,9 +44,10 @@ pub(super) fn rigid(b: &mut Builder, c: &Ctx, body: Body) {
             fenders(b, half, &rear_wheels, floor - 0.02);
         }
         Body::Truck => {
-            // La caja va sobre las ruedas, también con un neumático alto.
+            // La caja va sobre las ruedas, también con un neumático alto,
+            // mientras quede alto para ella.
             let tyres = rear_wheels.iter().map(|w| 2.0 * w.radius + 0.10);
-            let floor = tyres.fold(0.31 * h, f64::max);
+            let floor = tyres.fold(0.31 * h, f64::max).min(0.6 * h);
             cargo_box(b, &rest, floor, h);
             chassis(b, c, [cab.to - 0.10, l - 0.25], floor, &rear_wheels, cab.to);
         }

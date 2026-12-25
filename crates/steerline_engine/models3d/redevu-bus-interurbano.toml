@@ -51,8 +51,10 @@ crown = 2.0
 arch = 1.12
 arch_lip = 0.03
 
+# Con un borde del techo menos redondo, sus caras se quiebran más de 50 grados
+# sobre la esquina alta del parabrisas y se ve ahí una raya suelta.
 [shell]
-roof_radius = 0.30
+roof_radius = 0.40
 belt_line = false
 rail_line = false
 roof_line = false

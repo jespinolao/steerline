@@ -1,12 +1,151 @@
 # Bus urbano CITY-BUS 12,19 m (AASHTO): ficha de forma del modelo 3D.
 # Vehículo de diseño de AASHTO, de dos ejes y 3,20 m de alto: la forma del
 # bus urbano de piso bajo Yutong E12 de la biblioteca, a las medidas de su
-# archivo. Cambia el color.
+# archivo. Cambian el color y las puertas: lleva dos, porque la tercera del
+# E12, detrás de su eje trasero, caería aquí sobre la rueda, y la delantera
+# termina antes del paso de la suya.
 base = "yutong-e12"
 vehicles = ["aashto-city-bus"]
 style = "bus urbano de piso bajo"
-doors = 3
+doors = 2
 
 [colors]
 paint = [134, 170, 198]
 paint_note = "color de catálogo: azul suave con faldón blanco (vehículo de diseño, sin catálogo), en tonos suaves"
+
+# Librea: faldón blanco alrededor de todo el bus, azul arriba.
+[[regions]]
+name = "faldón blanco"
+color = "livery"
+sharp = true
+side = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.25], [-0.1, 0.25]]
+
+# Banda de ventanas de vidrio oscuro con sus pilares negros, los mismos a los
+# dos lados.
+[[regions]]
+name = "ventanas"
+color = "glass"
+band = "side"
+sharp = true
+frame = 0.02
+mullion = 0.062
+mullions = [0.122, 0.2717, 0.3577, 0.4505, 0.5685, 0.6613, 0.802, 0.9186]
+side = [[0.013, 0.39], [0.987, 0.39], [0.987, 0.857], [0.013, 0.857]]
+
+# Frente: contorno negro del parabrisas y del letrero, que pasa a la
+# esquina (pilar A), parabrisas, letrero y faros.
+[[regions]]
+name = "contorno del parabrisas"
+color = "trim"
+x = [0.0, 0.0125]
+sharp = true
+front = [[-0.1, 0.372], [1.1, 0.372], [1.1, 0.862], [-0.1, 0.862]]
+
+[[regions]]
+name = "parabrisas"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+front = [[-0.1, 0.388], [0.80, 0.388], [0.83, 0.42], [0.83, 0.775], [-0.1, 0.775]]
+
+[[regions]]
+name = "letrero"
+color = "glass"
+cap = true
+sharp = true
+round = 0.02
+front = [[-0.1, 0.792], [0.66, 0.792], [0.66, 0.85], [-0.1, 0.85]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.012]
+frame = 0.012
+splits = [0.70, -0.70, 0.78, -0.78]
+front = [
+    [0.60, 0.205], [0.75, 0.21], [0.90, 0.222], [1.05, 0.228], [1.05, 0.258],
+    [0.90, 0.254], [0.75, 0.245], [0.62, 0.24],
+]
+
+# Las dos puertas, a la derecha, delante de cada rueda: dos hojas con marco y
+# panel bajo oscuros y vidrio arriba, desde el piso hasta bajo la banda de
+# ventanas.
+[[regions]]
+name = "puerta delantera"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.0675]
+side = [[0.013, 0.088], [0.122, 0.088], [0.122, 0.745], [0.013, 0.745]]
+
+[[regions]]
+name = "vidrios de la puerta delantera"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.0675]
+side = [[0.0155, 0.42], [0.1195, 0.42], [0.1195, 0.728], [0.0155, 0.728]]
+
+[[regions]]
+name = "puerta central"
+color = "trim"
+sides = "right"
+sharp = true
+mullions = [0.5095]
+side = [[0.4505, 0.088], [0.5685, 0.088], [0.5685, 0.745], [0.4505, 0.745]]
+
+[[regions]]
+name = "vidrios de la puerta central"
+color = "glass"
+sides = "right"
+sharp = true
+round = 0.02
+mullion = 0.04
+mullions = [0.5095]
+side = [[0.453, 0.42], [0.566, 0.42], [0.566, 0.728], [0.453, 0.728]]
+
+# Cola: luneta, tapa del motor con sus rejillas y pilotos redondos.
+[[regions]]
+name = "luneta"
+color = "glass"
+cap = true
+sharp = true
+round = 0.06
+frame = 0.025
+rear = [[-0.1, 0.60], [0.70, 0.60], [0.74, 0.64], [0.74, 0.86], [-0.1, 0.86]]
+
+[[regions]]
+name = "tapa del motor"
+cap = true
+sharp = true
+round = 0.05
+rear = [[-0.1, 0.27], [0.66, 0.27], [0.68, 0.30], [0.68, 0.56], [-0.1, 0.56]]
+
+[[regions]]
+name = "rejilla trasera"
+color = "trim"
+cap = true
+sharp = true
+stripes = 2
+rear = [[-0.1, 0.50], [0.45, 0.50], [0.45, 0.54], [-0.1, 0.54]]
+
+[[regions]]
+name = "luz de retroceso"
+color = "headlamp"
+x = [0.99, 1.0]
+rear = [[0.80, 0.41], [0.833, 0.417], [0.845, 0.43], [0.833, 0.443], [0.80, 0.45], [0.767, 0.443], [0.755, 0.43], [0.767, 0.417]]
+
+[[regions]]
+name = "luz de freno"
+color = "taillamp"
+x = [0.99, 1.0]
+rear = [[0.80, 0.36], [0.833, 0.367], [0.845, 0.38], [0.833, 0.393], [0.80, 0.40], [0.767, 0.393], [0.755, 0.38], [0.767, 0.367]]
+
+[[regions]]
+name = "intermitente trasero"
+color = "headlamp"
+x = [0.99, 1.0]
+rear = [[0.80, 0.31], [0.833, 0.317], [0.845, 0.33], [0.833, 0.343], [0.80, 0.35], [0.767, 0.343], [0.755, 0.33], [0.767, 0.317]]

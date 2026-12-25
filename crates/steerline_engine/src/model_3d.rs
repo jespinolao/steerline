@@ -15,14 +15,14 @@
 //! se ven las aristas de contorno, pliegues y bordes de color: las interiores
 //! de una superficie suave quedan ocultas en la vista alámbrica.
 
-use std::{collections::HashMap, f64::consts::TAU};
+use std::f64::consts::TAU;
 
 use crate::{
     kinematics::{aligned_units, Pole, UnitPose},
     plan_view::{PlanPath, PlanView, Role, DRAWBAR_SPREAD, POLE_HALF},
     Silhouette, Unit, Vehicle,
 };
-use geom::{cross, dot, mix, sub};
+use geom::{cross, dot, mix, sub, HashMap, HashSet};
 
 mod barredora;
 mod bellows;
@@ -134,13 +134,29 @@ impl Face {
         }
     }
 
+    /// La arista de la cara entre los vértices `a` y `b`.
+    fn edge_between(&self, a: usize, b: usize) -> Option<usize> {
+        let ids = self.indices();
+        (0..ids.len()).find(|&k| {
+            let edge = [ids[k], ids[(k + 1) % ids.len()]];
+            edge == [a, b] || edge == [b, a]
+        })
+    }
+
     /// Si la arista entre los vértices `a` y `b` es una costura de la cara.
     fn seam_between(&self, a: usize, b: usize) -> bool {
+        self.edge_between(a, b)
+            .is_some_and(|k| self.seam & (1 << k) != 0)
+    }
+
+    /// Los vecinos del vértice `v` en la cara: el anterior y el siguiente.
+    fn around(&self, v: usize) -> [usize; 2] {
         let ids = self.indices();
-        (0..ids.len()).any(|k| {
-            let edge = [ids[k], ids[(k + 1) % ids.len()]];
-            self.seam & (1 << k) != 0 && (edge == [a, b] || edge == [b, a])
-        })
+        let k = ids.iter().position(|&i| i == v).unwrap_or(0);
+        [
+            ids[(k + ids.len() - 1) % ids.len()],
+            ids[(k + 1) % ids.len()],
+        ]
     }
 
     fn reverse(&mut self) {
@@ -273,7 +289,7 @@ fn split_faces_at(mesh: &mut Mesh, at: f64) {
             0
         }
     };
-    let mut cuts: HashMap<(usize, usize), usize> = HashMap::new();
+    let mut cuts: HashMap<(usize, usize), usize> = HashMap::default();
     for face in std::mem::take(&mut mesh.faces) {
         let ids: Vec<usize> = face.indices().to_vec();
         let sides: Vec<i8> = ids.iter().map(|&i| side(&mesh.vertices[i])).collect();
@@ -407,17 +423,173 @@ fn newell(ids: &[usize], vertices: &[Point3]) -> Point3 {
 /// no comparten el vértice (arista viva en el sombreado).
 const CREASE_DEGREES: f64 = 50.0;
 
+/// Un pliegue de menos de esto, apenas sobre `CREASE_DEGREES`, no se dibuja si
+/// se desvanece (`faded_creases`).
+const FAINT_DEGREES: f64 = 50.2;
+
 /// OCS no dibuja la arista entre dos caras que se quiebran menos que esto.
 const FLAT_DEGREES: f64 = 1.0;
 
+/// Lo más largo (m) que se une de una línea perdida (`join_lines`): a la del capó
+/// de un furgón le faltan 15 cm para llegar al faro.
+const LINE_GAP: f64 = 0.16;
+
+/// Las caras, sin `f`, que tienen los vértices `a` y `b`; `incident` da las de
+/// cada vértice.
+fn across(
+    incident: &[Vec<usize>],
+    f: usize,
+    [a, b]: [usize; 2],
+) -> impl Iterator<Item = usize> + '_ {
+    let beside = incident[a].iter().copied();
+    beside.filter(move |g| *g != f && incident[b].contains(g))
+}
+
+/// Pasa a costura los tramos cortos, de hasta `LINE_GAP`, en que se pierde una
+/// línea que sigue a la vista: ahí las dos caras se quiebran menos que
+/// `FLAT_DEGREES`, y se vería cortada. Las puntas del tramo dan a la línea, que
+/// sigue más o menos derecha, o al borde de su color, y al menos una, a la
+/// línea: si solo tocan otras, de través, la suya no se ve en ninguna parte. La
+/// arista en que la línea vuelve a verse pasa también a costura: una sola no
+/// separa sus dos lados en la punta (`finish`).
+fn join_lines(mesh: &mut Mesh, normals: &[Point3], incident: &[Vec<usize>]) {
+    let cos_flat = FLAT_DEGREES.to_radians().cos();
+    // Adónde va cada línea que sale de un vértice, y si ahí se pierde.
+    let mut lines: Vec<Vec<(usize, bool)>> = vec![Vec::new(); incident.len()];
+    for (f, face) in mesh.faces.iter().enumerate() {
+        let ids = face.indices();
+        for k in (0..ids.len()).filter(|k| face.line & (1 << k) != 0) {
+            let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
+            if lines[a].iter().all(|l| l.0 != b) {
+                let level = |g| dot(normals[f], normals[g]) >= cos_flat;
+                let lost = face.seam & (1 << k) == 0 && across(incident, f, [a, b]).any(level);
+                lines[a].push((b, lost));
+                lines[b].push((a, lost));
+            }
+        }
+    }
+    let step = |a: usize, b: usize| sub(mesh.vertices[b], mesh.vertices[a]);
+    let on_border = |v: usize| {
+        incident[v].iter().any(|&f| {
+            let mut ends = mesh.faces[f].around(v).into_iter();
+            ends.any(|w| across(incident, f, [v, w]).next().is_none())
+        })
+    };
+    let mut met = vec![false; incident.len()];
+    let mut seams: Vec<(usize, usize)> = Vec::new();
+    for start in 0..incident.len() {
+        if met[start] || lines[start].iter().all(|l| !l.1) {
+            continue;
+        }
+        // El tramo entero, desde uno de sus vértices.
+        met[start] = true;
+        let (mut run, mut next) = (vec![start], 0);
+        let (mut edges, mut length) = (Vec::new(), 0.0);
+        while let Some(&v) = run.get(next) {
+            next += 1;
+            for &(w, _) in lines[v].iter().filter(|l| l.1) {
+                // Se llega a cada arista desde sus dos puntas.
+                if v < w {
+                    edges.push((v, w));
+                    length += dot(step(v, w), step(v, w)).sqrt();
+                }
+                if !met[w] {
+                    met[w] = true;
+                    run.push(w);
+                }
+            }
+        }
+        let (mut whole, mut beyond) = (length <= LINE_GAP, Vec::new());
+        for &v in &run {
+            let mut lost = lines[v].iter().filter(|l| l.1);
+            let (Some(&(u, _)), None) = (lost.next(), lost.next()) else {
+                continue;
+            };
+            let ahead = |l: &&(usize, bool)| {
+                !l.1 && dot(geom::unit(step(u, v)), geom::unit(step(v, l.0))) > 0.5
+            };
+            match lines[v].iter().find(ahead) {
+                Some(&(w, _)) => beyond.push((v, w)),
+                None => whole &= on_border(v),
+            }
+        }
+        if whole && !beyond.is_empty() {
+            seams.extend(edges.into_iter().chain(beyond));
+        }
+    }
+    for (a, b) in seams {
+        for &f in &incident[a] {
+            let face = &mut mesh.faces[f];
+            if let Some(k) = face.edge_between(a, b) {
+                face.line |= 1 << k;
+                face.seam |= 1 << k;
+            }
+        }
+    }
+}
+
+/// Las aristas de los pliegues apenas marcados, de menos de `FAINT_DEGREES`,
+/// que terminan en el aire: rayas sueltas, como la del montante junto a la
+/// puerta de un bus, que solo dobla sobre el dintel. Una punta queda en el aire
+/// si no llega a ella nada más que se vea: el borde de su color, una línea ni un
+/// pliegue franco.
+fn faded_creases(
+    mesh: &Mesh,
+    normals: &[Point3],
+    incident: &[Vec<usize>],
+) -> HashSet<(usize, usize)> {
+    let [crease, faint] = [CREASE_DEGREES, FAINT_DEGREES].map(|a| a.to_radians().cos());
+    let bend = |f: usize, g: usize| dot(normals[f], normals[g]);
+    // Adónde va cada uno de esos pliegues que sale de un vértice.
+    let mut folds: HashMap<usize, Vec<usize>> = HashMap::default();
+    for (f, face) in mesh.faces.iter().enumerate() {
+        let ids = face.indices();
+        for k in 0..ids.len() {
+            let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
+            let slight = |g| (faint..crease).contains(&bend(f, g));
+            // La otra cara recorre la arista al revés.
+            if a < b && across(incident, f, [a, b]).any(slight) {
+                folds.entry(a).or_default().push(b);
+                folds.entry(b).or_default().push(a);
+            }
+        }
+    }
+    let held = |v: usize| {
+        incident[v].iter().any(|&f| {
+            let face = &mesh.faces[f];
+            face.around(v).into_iter().any(|w| {
+                let line = |k: usize| face.line & (1 << k) != 0;
+                let mut beside = across(incident, f, [v, w]).peekable();
+                face.edge_between(v, w).is_some_and(line)
+                    || beside.peek().is_none()
+                    || beside.any(|g| bend(f, g) < faint)
+            })
+        })
+    };
+    // Desde cada punta en el aire, hasta donde el pliegue se junta con algo.
+    let mut out = HashSet::default();
+    let mut ends: Vec<usize> = folds.keys().copied().collect();
+    while let Some(v) = ends.pop() {
+        let [w] = folds[&v][..] else { continue };
+        if !held(v) {
+            out.insert((v.min(w), v.max(w)));
+            folds.insert(v, Vec::new());
+            folds.entry(w).and_modify(|l| l.retain(|&u| u != v));
+            ends.push(w);
+        }
+    }
+    out
+}
+
 /// Deja la malla lista para OCS: separa los vértices donde dos caras se
 /// encuentran en un pliegue de más de `CREASE_DEGREES` (el sombreado
-/// promedia las normales solo en los vértices compartidos) y marca visibles
-/// solo las aristas que usa una sola cara: contornos, pliegues y bordes de
-/// color. Las interiores de una superficie suave quedan ocultas. Una costura
-/// que pasa entre dos caras a menos de `FLAT_DEGREES` (su surco es de pocos
-/// milímetros y las caras de un costado, anchas) también separa sus vértices:
-/// OCS la dibujaría cortada.
+/// promedia las normales solo en los vértices compartidos), salvo los que se
+/// desvanecen (`faded_creases`), y marca visibles solo las aristas que usa una
+/// sola cara: contornos, pliegues y bordes de color. Las interiores de una
+/// superficie suave quedan ocultas. Una costura que pasa entre dos caras a menos
+/// de `FLAT_DEGREES` (su surco es de pocos milímetros y las caras de un costado,
+/// anchas) también separa sus vértices: OCS la dibujaría cortada. Y lo mismo los
+/// tramos cortos en que se pierde una línea (`join_lines`).
 fn finish(mesh: &mut Mesh) {
     let normals: Vec<Point3> = mesh
         .faces
@@ -430,6 +602,8 @@ fn finish(mesh: &mut Mesh) {
             incident[v].push(f);
         }
     }
+    join_lines(mesh, &normals, &incident);
+    let faded = faded_creases(mesh, &normals, &incident);
     let cos_crease = CREASE_DEGREES.to_radians().cos();
     let cos_flat = FLAT_DEGREES.to_radians().cos();
     // Los vértices de las costuras que OCS no dibujaría.
@@ -438,24 +612,14 @@ fn finish(mesh: &mut Mesh) {
         let ids = face.indices();
         for k in (0..ids.len()).filter(|k| face.seam & (1 << k) != 0) {
             let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
-            let level = |&g: &usize| {
-                g != f && incident[b].contains(&g) && dot(normals[f], normals[g]) >= cos_flat
-            };
-            if incident[a].iter().any(level) {
+            let level = |g| dot(normals[f], normals[g]) >= cos_flat;
+            if across(&incident, f, [a, b]).any(level) {
                 flat[a] = true;
                 flat[b] = true;
             }
         }
     }
-    // Vecinos del vértice `v` en la cara `f` (anterior y siguiente).
-    let around = |face: &Face, v: usize| -> [usize; 2] {
-        let ids = face.indices();
-        let k = ids.iter().position(|&i| i == v).unwrap_or(0);
-        [
-            ids[(k + ids.len() - 1) % ids.len()],
-            ids[(k + 1) % ids.len()],
-        ]
-    };
+    let key = |a: usize, b: usize| (a.min(b), a.max(b));
     // Solo los vértices originales: sus copias ya quedan separadas.
     for (v, faces) in incident.into_iter().enumerate() {
         if faces.len() < 2 {
@@ -472,20 +636,22 @@ fn finish(mesh: &mut Mesh) {
         }
         for a in 0..faces.len() {
             for b in a + 1..faces.len() {
-                let (fa, fb) = (faces[a], faces[b]);
-                let (na, nb) = (around(&mesh.faces[fa], v), around(&mesh.faces[fb], v));
-                let (pa, pb) = (normals[fa], normals[fb]);
-                let (fa, fb) = (&mesh.faces[fa], &mesh.faces[fb]);
+                let (pa, pb) = (normals[faces[a]], normals[faces[b]]);
+                let (fa, fb) = (&mesh.faces[faces[a]], &mesh.faces[faces[b]]);
+                let nb = fb.around(v);
                 let cut = |w| flat[v] && (fa.seam_between(v, w) || fb.seam_between(v, w));
-                let adjacent = na.iter().any(|w| nb.contains(w) && !cut(*w));
+                let shared = |w: &usize| nb.contains(w) && !cut(*w);
+                let Some(w) = fa.around(v).into_iter().find(shared) else {
+                    continue;
+                };
                 let degenerate = dot(pa, pa) == 0.0 || dot(pb, pb) == 0.0;
-                if adjacent && (degenerate || dot(pa, pb) >= cos_crease) {
+                if degenerate || dot(pa, pb) >= cos_crease || faded.contains(&key(v, w)) {
                     let (ra, rb) = (root(&mut parent, a), root(&mut parent, b));
                     parent[ra.max(rb)] = ra.min(rb);
                 }
             }
         }
-        let mut copies: HashMap<usize, usize> = HashMap::new();
+        let mut copies: HashMap<usize, usize> = HashMap::default();
         for (i, &f) in faces.iter().enumerate() {
             let r = root(&mut parent, i);
             if r == root(&mut parent, 0) {
@@ -501,8 +667,7 @@ fn finish(mesh: &mut Mesh) {
     }
     // Aristas por sus dos vértices: una que usa una sola cara (o más de
     // dos) es contorno o pliegue y se ve, salvo que su cara la oculte.
-    let key = |a: usize, b: usize| (a.min(b), a.max(b));
-    let mut uses: HashMap<(usize, usize), u32> = HashMap::new();
+    let mut uses: HashMap<(usize, usize), u32> = HashMap::default();
     for face in &mesh.faces {
         let ids = face.indices();
         for k in 0..ids.len() {
@@ -540,7 +705,7 @@ impl Builder {
             vertices: Vec::new(),
             faces: Vec::new(),
         });
-        self.lookup.push(HashMap::new());
+        self.lookup.push(HashMap::default());
         self.attach.push(current);
         self.meshes.len() - 1
     }
@@ -2929,6 +3094,17 @@ mod tests {
         tractor.rear_axle.position = 0.9;
         short.validate().expect("a valid custom vehicle");
         all.push(short);
+        // A user's truck barely taller than its tyres: its cargo box still
+        // stays under its height.
+        let mut low = library
+            .iter()
+            .find(|v| v.id == "redevu-camion-2-ejes")
+            .unwrap()
+            .clone();
+        low.id = format!("propio-{}", all.len());
+        low.units[0].height = Some(crate::BodyHeight::declared(1.05));
+        low.validate().expect("a valid low truck");
+        all.push(low);
         // A user's truck whose front is 1 m wider than its body behind (a body
         // plan, `Unit::body`): its generic model keeps to that plan.
         let mut wide_front = library
@@ -3712,6 +3888,143 @@ mod tests {
         }
     }
 
+    /// Cuánto (m) de la recta en la que cae `on` dibuja OCS: las aristas visibles,
+    /// menos la que comparten dos caras a menos de `FLAT_DEGREES`.
+    fn drawn(mesh: &Mesh, on: impl Fn(&Point3) -> bool) -> f64 {
+        let cos_flat = FLAT_DEGREES.to_radians().cos();
+        let mut sides: HashMap<(usize, usize), Vec<(usize, bool)>> = HashMap::default();
+        for (f, face) in mesh.faces.iter().enumerate() {
+            let ids = face.indices();
+            for k in 0..ids.len() {
+                let (a, b) = (ids[k], ids[(k + 1) % ids.len()]);
+                let side = (f, face.edge_visible(k));
+                sides.entry((a.min(b), a.max(b))).or_default().push(side);
+            }
+        }
+        // Donde la malla está separada, la misma arista viene dos veces.
+        let mut spans: HashMap<_, f64> = HashMap::default();
+        for ((a, b), side) in sides {
+            let [p, q] = [a, b].map(|v| mesh.vertices[v]);
+            let normal = |f: usize| face_normal(&mesh.faces[f], &mesh.vertices);
+            let smooth = match side[..] {
+                [(f, _), (g, _)] => dot(normal(f), normal(g)) >= cos_flat,
+                _ => false,
+            };
+            if side.iter().any(|s| s.1) && !smooth && on(&p) && on(&q) {
+                let (i, j) = (geom::key(p), geom::key(q));
+                let length = dot(sub(q, p), sub(q, p)).sqrt();
+                spans.insert((i.min(j), i.max(j)), length);
+            }
+        }
+        spans.into_values().sum()
+    }
+
+    /// Una línea entre dos chapas que doblan 3 grados se ve entera aunque en un
+    /// tramo corto no doblen nada, siga después, a la vista o como costura, o
+    /// termine ahí la chapa. Se pierde un tramo más largo que `LINE_GAP`, uno en
+    /// que la línea termina en medio de la chapa y uno que solo toca otras líneas
+    /// de través, como la del chaflán de una cama baja.
+    #[test]
+    fn a_line_that_goes_on_is_not_cut_short() {
+        // Cuánto se dibuja (mm). Cada tramo: hasta dónde llega, cuánto doblan ahí
+        // las chapas y la clase de su línea; `posts`, la de los lados.
+        let line = |start: f64, runs: &[(f64, f64, Edge)], posts: Edge| -> f64 {
+            let mut b = Builder::default();
+            let mut from = (0.0, start);
+            for &(x, y, class) in runs {
+                let foot = [[from.0, 0.0, 1.0], [x, 0.0, 1.0]];
+                let low = [[from.0, 0.0, 0.0], [x, 0.0, 0.0], foot[1], foot[0]];
+                let high = [foot[0], foot[1], [x, y, 2.0], [from.0, from.1, 2.0]];
+                for (points, k) in [(low, 2), (high, 0)] {
+                    let mut edges = [posts; 4];
+                    edges[k] = class;
+                    b.polygon_with_edges([9, 9, 9], &points, &edges, 0);
+                }
+                from = (x, y);
+            }
+            let mut mesh = b.meshes.pop().unwrap();
+            finish(&mut mesh);
+            (drawn(&mesh, |p| p[1] == 0.0 && p[2] == 1.0) * 1e3).round()
+        };
+        use Edge::{Line, Plain, Seam};
+        let bend = 0.1;
+        let (seen, short, long) = ((0.5, 0.0, Line), (0.6, 0.0, Line), (0.7, 0.0, Line));
+        assert_eq!(line(bend, &[seen, short, (1.1, bend, Line)], Plain), 1100.0);
+        assert_eq!(line(0.0, &[(0.5, 0.0, Seam), short], Plain), 600.0);
+        assert_eq!(line(bend, &[seen, short], Plain), 600.0);
+        assert_eq!(line(bend, &[seen, long, (1.2, bend, Line)], Plain), 1000.0);
+        assert_eq!(line(bend, &[seen, short, (0.7, 0.0, Plain)], Plain), 500.0);
+        assert_eq!(line(0.0, &[(0.1, 0.0, Line)], Line), 0.0);
+    }
+
+    /// El canto de un montante de 6 cm entre dos vidrios hundidos dobla 50,03
+    /// grados, apenas un pliegue: se dibuja de punta a punta. El de junto a una
+    /// puerta, que tiene vidrio a un lado solo sobre el dintel, no se dibuja en
+    /// ninguno de sus tramos: sería media raya, que termina en el aire. Sí se
+    /// dibuja si termina en la línea del dintel o si bajo él sigue un pliegue
+    /// franco.
+    #[test]
+    fn a_faint_crease_that_fades_is_not_drawn() {
+        // Cuánto se dibuja del canto (m), de 3 m de alto. `door`: lo que se hunde
+        // el borde del vidrio de la puerta, por metro de alto; `lintel`, la clase
+        // de la arista del dintel, a 1 m.
+        let crease = |door: [f64; 4], lintel: Edge| -> f64 {
+            let mut b = Builder::default();
+            for k in 0..3 {
+                let (low, high) = (k as f64, k as f64 + 1.0);
+                let ridge = [[0.03, 0.0, low], [0.03, 0.0, high]];
+                let left = [[0.0, 0.014, low], ridge[0], ridge[1], [0.0, 0.014, high]];
+                let right = [
+                    ridge[0],
+                    [0.06, door[k], low],
+                    [0.06, door[k + 1], high],
+                    ridge[1],
+                ];
+                let mut edges = [Edge::Plain; 4];
+                match k {
+                    0 => edges[2] = lintel,
+                    1 => edges[0] = lintel,
+                    _ => {}
+                }
+                for side in [left, right] {
+                    b.polygon_with_edges([9, 9, 9], &side, &edges, 0);
+                }
+            }
+            let mut mesh = b.meshes.pop().unwrap();
+            finish(&mut mesh);
+            drawn(&mesh, |p| p[0] == 0.03)
+        };
+        let glass = 0.014;
+        assert_eq!(crease([glass; 4], Edge::Plain), 3.0);
+        assert_eq!(crease([0.0, glass, glass, glass], Edge::Plain), 0.0);
+        assert_eq!(crease([0.0, glass, glass, glass], Edge::Line), 2.0);
+        assert_eq!(crease([0.05, 0.05, glass, glass], Edge::Plain), 3.0);
+    }
+
+    /// Un vehículo guardado conserva el id de la biblioteca con las medidas que
+    /// tenía: su ficha de forma puede pedir un casco que cae fuera de su planta,
+    /// detrás de un contorno o delante de él. El modelo se arma sin ese casco.
+    #[test]
+    fn a_saved_vehicle_of_other_sizes_still_gets_its_model() {
+        for (id, scale) in [("se-vgu-bomberos-escala", 1.4), ("dg2018-t3s2s2", 0.7)] {
+            let mut v = builtin().into_iter().find(|v| v.id == id).unwrap();
+            for u in &mut v.units {
+                let mut along = vec![&mut u.length, &mut u.front_overhang];
+                along.extend([&mut u.rear_overhang, &mut u.rear_axle.position]);
+                along.extend(u.steer_axle.as_mut().map(|a| &mut a.position));
+                along.extend(&mut u.hitch_from_rear_axle);
+                along.extend(&mut u.towed_from_hitch);
+                along.extend(u.body.iter_mut().flat_map(|p| [&mut p.from, &mut p.to]));
+                for metres in along {
+                    *metres *= scale;
+                }
+            }
+            v.validate().expect("un vehículo válido");
+            let model = VehicleModel::new(&v).unwrap();
+            assert!(model.units.iter().all(|meshes| !meshes.is_empty()), "{id}");
+        }
+    }
+
     /// Un polígono con un punto hundido 3 mm a media altura de un lado (el de
     /// la celda vecina, en el surco de una costura) no deja una cara de canto
     /// entre los tres puntos de ese lado, cuyo contorno se vería.
@@ -3744,7 +4057,7 @@ mod tests {
         let mut seams = 0;
         for v in builtin() {
             for mesh in VehicleModel::aligned(&v).unwrap() {
-                let mut sides: HashMap<(usize, usize), Vec<(usize, bool)>> = HashMap::new();
+                let mut sides: HashMap<(usize, usize), Vec<(usize, bool)>> = HashMap::default();
                 for (f, face) in mesh.faces.iter().enumerate() {
                     let ids = face.indices();
                     for k in 0..ids.len() {
@@ -3831,7 +4144,7 @@ mod tests {
             };
             // Todas las caras y, por la posición de sus extremos, las aristas
             // de los vidrios (las de una sola cara son su borde).
-            let mut edges = HashMap::new();
+            let mut edges = HashMap::default();
             let mut around: Vec<([Point3; 3], bool)> = Vec::new();
             for mesh in VehicleModel::aligned(&v).unwrap() {
                 for face in &mesh.faces {

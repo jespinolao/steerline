@@ -141,7 +141,8 @@ mullions = [0.815]
 side = [[0.7774, 0.213], [0.8547, 0.213], [0.8547, 0.507], [0.7774, 0.507]]
 
 # Esquina trasera derecha: la tapa de servicio abajo y, arriba, la toma de
-# aire del motor, de lamas verticales.
+# aire del motor, de lamas verticales (sin color, porque va sobre la banda
+# negra: se ve por sus líneas).
 [[regions]]
 name = "tapa de servicio"
 color = "livery"
@@ -152,7 +153,6 @@ side = [[0.8952, 0.155], [0.9468, 0.155], [0.9468, 0.432], [0.8952, 0.432]]
 
 [[regions]]
 name = "toma de aire del motor"
-color = "trim"
 sides = "right"
 sharp = true
 mullions = [0.9573, 0.9614, 0.9655]

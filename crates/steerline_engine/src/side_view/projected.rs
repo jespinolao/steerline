@@ -129,6 +129,12 @@ fn project_with(
         for (t0, t1) in occluders.visible(edge) {
             let at = |t: f64| (p.u + (q.u - p.u) * t, p.v + (q.v - p.v) * t);
             let (a, b) = (at(t0), at(t1));
+            if edge.outer {
+                let on = |t: f64| (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t);
+                let open = occluders.open_sides(a, b).into_iter();
+                straight.extend(open.map(|(s0, s1)| (on(s0), on(s1))));
+                continue;
+            }
             match rings.of_edge[k] {
                 Some(ring) => rings.seen(ring, a, b),
                 None => straight.push((a, b)),
@@ -404,6 +410,9 @@ struct Edge {
     p: Point3,
     q: Point3,
     faces: [u32; 2],
+    /// Un doblez que solo muestran los triángulos de caras que no son planas:
+    /// se dibuja donde a un lado no hay vehículo, como contorno.
+    outer: bool,
 }
 
 /// Los triángulos de `mesh` que tapan (los que no quedan de canto).
@@ -461,14 +470,19 @@ fn normal(ids: &[usize], pts: &[Point3]) -> [f64; 3] {
     }
 }
 
-/// Por arista (sus dos vértices): cuántas caras la usan y las dos primeras,
-/// con el número de la arista en cada una.
-type EdgeUses = HashMap<(usize, usize), (u32, [(u32, u8); 2])>;
+/// Por arista (sus dos vértices): cuántos triángulos la usan y los dos
+/// primeros, con su cara, el número de la arista en ella (`DIAGONAL` si es una
+/// diagonal de la cara) y su tercer vértice.
+type EdgeUses = HashMap<(usize, usize), (u32, [(u32, u8, usize); 2])>;
+
+/// Una arista interior de una cara de cuatro vértices.
+const DIAGONAL: u8 = u8::MAX;
 
 /// Las aristas de `mesh` que pueden verse de lado: las visibles del 3D
 /// (salvo entre dos caras casi coplanares, que OCS no dibuja) y el contorno
 /// aparente, donde la superficie se dobla sobre sí misma vista de lado o una
-/// cara queda de canto.
+/// cara queda de canto. Una cara de cuatro vértices que no es plana puede
+/// doblarse por su diagonal.
 fn mesh_edges(mesh: &Mesh, pts: &[Point3], first_face: u32, out: &mut Vec<Edge>) {
     let normals: Vec<[f64; 3]> = mesh
         .faces
@@ -478,28 +492,41 @@ fn mesh_edges(mesh: &Mesh, pts: &[Point3], first_face: u32, out: &mut Vec<Edge>)
     let mut uses: EdgeUses = HashMap::with_capacity(mesh.faces.len() * 2);
     for (f, face) in mesh.faces.iter().enumerate() {
         let ids = face.indices();
-        for k in 0..ids.len() {
-            let (i, j) = (ids[k], ids[(k + 1) % ids.len()]);
-            let entry = uses.entry((i.min(j), i.max(j))).or_insert((0, [(0, 0); 2]));
-            if entry.0 < 2 {
-                entry.1[entry.0 as usize] = (f as u32, k as u8);
+        let n = ids.len();
+        for t in 1..n - 1 {
+            let first = if t == 1 { 0 } else { DIAGONAL };
+            let last = if t == n - 2 { n as u8 - 1 } else { DIAGONAL };
+            let sides = [
+                (ids[0], ids[t], first, ids[t + 1]),
+                (ids[t], ids[t + 1], t as u8, ids[0]),
+                (ids[t + 1], ids[0], last, ids[t]),
+            ];
+            for (i, j, k, third) in sides {
+                let entry = uses
+                    .entry((i.min(j), i.max(j)))
+                    .or_insert((0, [(0, 0, 0); 2]));
+                if entry.0 < 2 {
+                    entry.1[entry.0 as usize] = (f as u32, k, third);
+                }
+                entry.0 += 1;
             }
-            entry.0 += 1;
         }
     }
     let cos_flat = COPLANAR_DEGREES.to_radians().cos();
     let edge_on = |f: usize| normals[f] != [0.0; 3] && normals[f][2].abs() < 1e-9;
-    // De qué lado de la arista (i, j) queda la cara `f` en la vista.
+    // De qué lado de la arista (i, j) queda en la vista el vértice `k`, y de
+    // cuál la cara `f`.
+    let beside = |k: usize, i: usize, j: usize| -> f64 {
+        let (a, b, c) = (pts[i], pts[j], pts[k]);
+        (b.u - a.u) * (c.v - a.v) - (b.v - a.v) * (c.u - a.u)
+    };
     let side = |f: usize, i: usize, j: usize| -> f64 {
-        let (a, b) = (pts[i], pts[j]);
-        mesh.faces[f]
+        let others = mesh.faces[f]
             .indices()
             .iter()
-            .filter(|&&k| k != i && k != j)
-            .map(|&k| {
-                let c = pts[k];
-                (b.u - a.u) * (c.v - a.v) - (b.v - a.v) * (c.u - a.u)
-            })
+            .filter(|&&k| k != i && k != j);
+        others
+            .map(|&k| beside(k, i, j))
             .max_by(|x, y| x.abs().total_cmp(&y.abs()))
             .unwrap_or(0.0)
     };
@@ -512,7 +539,7 @@ fn mesh_edges(mesh: &Mesh, pts: &[Point3], first_face: u32, out: &mut Vec<Edge>)
         }
         let shown = faces[..(count as usize).min(2)]
             .iter()
-            .any(|&(f, k)| mesh.faces[f as usize].edge_visible(usize::from(k)));
+            .any(|&(f, k, _)| k != DIAGONAL && mesh.faces[f as usize].edge_visible(usize::from(k)));
         let pair = count == 2;
         let (f1, f2) = (faces[0].0 as usize, faces[1].0 as usize);
         let flat = pair && {
@@ -520,8 +547,14 @@ fn mesh_edges(mesh: &Mesh, pts: &[Point3], first_face: u32, out: &mut Vec<Edge>)
             let dot = n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2];
             n1 != [0.0; 3] && n2 != [0.0; 3] && dot.abs() >= cos_flat
         };
-        let contour = pair && (edge_on(f1) || edge_on(f2) || side(f1, i, j) * side(f2, i, j) > 0.0);
-        if (shown && !flat) || contour {
+        let contour = pair
+            && f1 != f2
+            && (edge_on(f1) || edge_on(f2) || side(f1, i, j) * side(f2, i, j) > 0.0);
+        let drawn = (shown && !flat) || contour;
+        // Los dos triángulos junto a la arista, del mismo lado: la superficie
+        // se dobla en ella, aunque sus caras no sean planas.
+        let folds = pair && beside(faces[0].2, i, j) * beside(faces[1].2, i, j) > 0.0;
+        if drawn || folds {
             let own = |n: usize| {
                 if n < count as usize {
                     first_face + faces[n].0
@@ -533,6 +566,7 @@ fn mesh_edges(mesh: &Mesh, pts: &[Point3], first_face: u32, out: &mut Vec<Edge>)
                 p: a,
                 q: b,
                 faces: [own(0), own(1)],
+                outer: !drawn,
             });
         }
     }
@@ -1696,6 +1730,7 @@ mod tests {
     use super::*;
     use crate::{
         library::builtin,
+        model_3d::Face,
         side_view::{layout, side_view, SideView},
     };
 
@@ -1833,6 +1868,7 @@ mod tests {
             p: Point3 { u: a.0, v: a.1, d },
             q: Point3 { u: b.0, v: b.1, d },
             faces: [face, u32::MAX],
+            outer: false,
         };
         // Un guardabarros recto sobre la rueda, simétrico respecto de su eje.
         let (a, b) = ((-0.2, 1.1), (0.2, 1.1));
@@ -2078,6 +2114,58 @@ mod tests {
                 .map(|p| p[2])
                 .fold(f64::NEG_INFINITY, f64::max);
             assert!((top - published).abs() < 1e-8, "{}: 3D {top}", v.id);
+        }
+    }
+
+    /// La diagonal por la que dobla una cara que no es plana se dibuja donde es
+    /// contorno, sin vehículo al otro lado, y no delante de una pared.
+    #[test]
+    fn a_folded_face_shows_its_diagonal_only_on_the_outline() {
+        let v = vehicle("aashto-su-9");
+        let placed = layout(&v);
+        let drawn = |wall: bool| -> f64 {
+            // La diagonal 0–2, vertical, con los otros dos puntos a un mismo lado.
+            let (foot, top) = ([0.0, 1.0, 1.0], [0.0, 1.0, 2.0]);
+            let mut vertices = vec![foot, [0.5, 1.2, 1.0], top, [0.5, 0.8, 2.0]];
+            let mut faces = vec![Face::quad([0, 1, 2, 3])];
+            if wall {
+                let corner = |x: f64, z: f64| [x, 0.0, z];
+                vertices.extend([corner(-1.0, 0.5), corner(1.0, 0.5)]);
+                vertices.extend([corner(1.0, 2.5), corner(-1.0, 2.5)]);
+                faces.push(Face::quad([4, 5, 6, 7]));
+            }
+            let mut model = VehicleModel::new(&v).unwrap();
+            model.units = vec![vec![Mesh {
+                rgb: [9, 9, 9],
+                vertices,
+                faces,
+            }]];
+            let u = view_meshes(&placed, &model)[0].1[0].u;
+            let on = |p: &Point| (p.0 - u).abs() < 1e-6;
+            let strokes = segments(&project_with(&v, &placed, &model, false).strokes);
+            let along = strokes.iter().filter(|(a, b, _)| on(a) && on(b));
+            along.map(|(a, b, _)| (a.1 - b.1).abs()).sum()
+        };
+        assert!((drawn(false) - 1.0).abs() < 1e-6);
+        assert_eq!(drawn(true), 0.0);
+    }
+
+    /// La caja del T3-S3 del DG-2018 se ve cerrada por delante y por detrás:
+    /// sus dos cantos, de 2,72 m, se dibujan enteros. Tapa su costura la chapa
+    /// nervada, y el contorno pasa por la diagonal de caras que no son planas.
+    #[test]
+    fn a_corrugated_box_is_closed_at_both_ends() {
+        let v = vehicle("dg2018-t3s3");
+        let trailer = &layout(&v)[1];
+        let strokes = segments(&side_view(&v).strokes);
+        for end in [trailer.front, trailer.front + trailer.unit.length] {
+            let edge = strokes
+                .iter()
+                .filter(|(a, b, _)| [a, b].iter().all(|p| (p.0 - end).abs() < 0.01 && p.1 > 1.2));
+            let mut spans: Vec<(f64, f64)> =
+                edge.map(|(a, b, _)| (a.1.min(b.1), a.1.max(b.1))).collect();
+            let drawn: f64 = union(&mut spans).iter().map(|(a, b)| b - a).sum();
+            assert!(drawn > 2.7, "x = {end:.2} m: {drawn:.2} m");
         }
     }
 

@@ -1,13 +1,297 @@
 # Minibús 5,38 m (PDGJ): ficha de forma del modelo 3D. Vehículo de diseño de
 # Indonesia (PDGJ, 2021): el furgón de pasajeros de techo alto, con la forma
-# del minibús Mitsubishi Fuso Rosa de la biblioteca, que lleva la puerta a
-# la izquierda, a las medidas de su archivo. Cambian los colores.
+# del minibús Mitsubishi Fuso Rosa corto de la biblioteca, a las medidas de su
+# archivo. Su eje delantero va más atrás que el del Rosa, y la puerta de este
+# caería sobre la rueda: aquí va detrás de ella. Cambian la puerta, las
+# ventanas junto a ella, las líneas bajas y los colores. Las piezas van como en
+# la ficha del Rosa, con la puerta a la derecha, y `flipped` las refleja.
 base = "ficha-bus-fuso-rosa-swb-22"
 vehicles = ["id-pdgj-minibus-5"]
 style = "minibús"
 doors = 2
+flipped = true
 
 [colors]
 paint = [236, 236, 232]
 paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en azul suave, sin logos"
 livery = [160, 184, 210]
+
+# Franja de cintura por los costados y la cola; adelante la tapan la banda
+# oscura bajo el parabrisas y, a la derecha, el marco de la ventana baja.
+[[regions]]
+name = "franja de cintura"
+color = "livery"
+sharp = true
+side = [[-0.1, 0.462], [1.1, 0.462], [1.1, 0.497], [-0.1, 0.497]]
+
+# Frente: banda oscura bajo el parabrisas que dobla por las esquinas.
+[[regions]]
+name = "banda bajo el parabrisas"
+color = "trim"
+sharp = true
+x = [0.0, 0.033]
+front = [[-0.1, 0.462], [1.1, 0.462], [1.1, 0.54], [-0.1, 0.54]]
+
+# Banda oscura de las ventanas, de la cintura al borde del techo, desde el
+# pilar A hasta la esquina trasera.
+[[regions]]
+name = "banda de las ventanas"
+color = "trim"
+band = "side"
+sharp = true
+side = [[-0.1, -0.1], [0.9766677, -0.1], [0.9766677, 1.1], [-0.1, 1.1]]
+
+# Lado derecho: ventana baja sobre la rueda, en su marco oscuro.
+[[regions]]
+name = "marco de la ventana baja"
+color = "trim"
+sides = "right"
+side = [
+    [0.027, 0.395], [0.13, 0.395], [0.152, 0.418], [0.168, 0.458], [0.177, 0.50],
+    [0.1795, 0.53], [0.027, 0.53], [0.027, 0.462],
+]
+
+[[regions]]
+name = "ventana baja"
+color = "glass"
+sides = "right"
+side = [
+    [0.048, 0.413], [0.111, 0.413], [0.124, 0.423], [0.141, 0.455], [0.1455, 0.479],
+    [0.1405, 0.486], [0.048, 0.486], [0.0455, 0.4495],
+]
+
+# Frente (el de 2020, como el del Rosa largo): banda negra entre los faros,
+# faros LED en las esquinas, parrilla de panal, línea del parachoques y su
+# parte baja oscura.
+[[regions]]
+name = "banda negra"
+color = "trim"
+x = [0.0, 0.0332]
+sharp = true
+round = 0.02
+front = [[-0.1, 0.276], [0.74, 0.276], [0.88, 0.345], [-0.1, 0.345]]
+
+[[regions]]
+name = "faros"
+color = "headlamp"
+x = [0.0, 0.0276]
+sharp = true
+round = 0.02
+frame = 0.012
+front = [[0.80, 0.346], [0.90, 0.348], [1.05, 0.35], [1.05, 0.22], [0.86, 0.215], [0.68, 0.215], [0.64, 0.226]]
+
+[[regions]]
+name = "parrilla"
+color = "trim"
+x = [0.0, 0.0332]
+sharp = true
+stripes = 3
+front = [[-0.1, 0.205], [0.58, 0.205], [0.62, 0.276], [-0.1, 0.276]]
+
+[[regions]]
+name = "parachoques"
+x = [0.0, 0.15]
+sharp = true
+front = [[-0.1, -0.1], [1.1, -0.1], [1.1, 0.205], [-0.1, 0.205]]
+
+[[regions]]
+name = "bajo del parachoques"
+color = "trim"
+x = [0.0, 0.0387]
+sharp = true
+round = 0.03
+splits = [0.5, -0.5]
+front = [[-0.1, 0.10], [1.1, 0.10], [1.1, 0.178], [-0.1, 0.178]]
+
+# Parabrisas envolvente: sus esquinas doblan hasta el pilar A.
+[[regions]]
+name = "parabrisas"
+color = "glass"
+band = "top"
+sharp = true
+rail_clear = 0.03
+frame = 0.03
+front = [[-0.1, 0.548], [1.1, 0.548], [1.1, 0.832], [-0.1, 0.832]]
+
+# Vidrios laterales, hundidos en la banda oscura, con los mismos pilares a los
+# dos lados: ventana delantera, ventana angosta sobre el final de la rueda, el
+# vidrio de la puerta de pasajeros a la derecha (a la izquierda, una ventana de
+# su ancho) y las ventanas de pasajeros. Sus bordes verticales quedan a más de
+# 12 mm de las estaciones de los pasos de rueda: más cerca saldrían torcidos.
+[[regions]]
+name = "ventana delantera"
+color = "glass"
+band = "side"
+sharp = true
+rail_clear = 0.03
+side = [[0.02, 0.536], [0.1875, 0.536], [0.1875, 0.82], [0.02, 0.82]]
+
+[[regions]]
+name = "ventana angosta"
+color = "glass"
+band = "side"
+sharp = true
+side = [[0.2105, 0.536], [0.2925, 0.536], [0.2925, 0.82], [0.2105, 0.82]]
+
+[[regions]]
+name = "vidrio de la puerta de pasajeros y ventana de enfrente"
+color = "glass"
+band = "side"
+sharp = true
+side = [[0.3075, 0.536], [0.4405, 0.536], [0.4405, 0.82], [0.3075, 0.82]]
+
+# Ventanas de pasajeros, a ambos lados; la última dobla hacia la esquina
+# trasera.
+[[regions]]
+name = "ventana de pasajeros 1"
+color = "glass"
+band = "side"
+sharp = true
+side = [[0.4555, 0.536], [0.5555, 0.536], [0.5555, 0.82], [0.4555, 0.82]]
+
+[[regions]]
+name = "ventana de pasajeros 2"
+color = "glass"
+band = "side"
+sharp = true
+side = [[0.5641, 0.536], [0.7727, 0.536], [0.7727, 0.82], [0.5641, 0.82]]
+
+[[regions]]
+name = "ventana de pasajeros 3"
+color = "glass"
+band = "side"
+sharp = true
+side = [[0.7813, 0.536], [0.9463, 0.536], [0.9463, 0.82], [0.7813, 0.82]]
+
+[[regions]]
+name = "ventana de la esquina trasera"
+color = "glass"
+band = "side"
+sharp = true
+side = [[0.9549, 0.536], [0.9708343, 0.536], [0.9708343, 0.82], [0.9549, 0.82]]
+
+# Puerta de pasajeros (derecha): una hoja corrediza detrás de la rueda
+# delantera.
+[[regions]]
+name = "puerta de pasajeros"
+band = "lower"
+sides = "right"
+sharp = true
+side = [[0.3, -0.1], [0.448, -0.1], [0.448, 1.1], [0.3, 1.1]]
+
+[[regions]]
+name = "puerta de pasajeros, arriba"
+band = "side"
+sides = "right"
+sharp = true
+side = [[0.3, -0.1], [0.448, -0.1], [0.448, 1.1], [0.3, 1.1]]
+
+[[regions]]
+name = "manilla de la puerta de pasajeros"
+color = "trim"
+sides = "right"
+side = [[0.317, 0.384], [0.331, 0.384], [0.331, 0.402], [0.317, 0.402]]
+
+# Puerta del conductor (izquierda): sobre la rueda delantera, su borde bajo
+# justo sobre el paso de rueda.
+[[regions]]
+name = "puerta del conductor"
+band = "lower"
+sides = "left"
+sharp = true
+side = [[0.033, 0.365], [0.1989, 0.365], [0.1989, 1.1], [0.033, 1.1]]
+
+[[regions]]
+name = "puerta del conductor, arriba"
+band = "side"
+sides = "left"
+sharp = true
+side = [[-0.1, -0.1], [0.1989, -0.1], [0.1989, 1.1], [-0.1, 1.1]]
+
+[[regions]]
+name = "manilla de la puerta del conductor"
+color = "trim"
+sides = "left"
+side = [[0.168, 0.428], [0.182, 0.428], [0.182, 0.446], [0.168, 0.446]]
+
+# Líneas: contorno del techo, faldón entre las ruedas y parachoques trasero;
+# los bordes de través de estos dos quedan dentro de los pasos de rueda.
+[[regions]]
+name = "contorno del techo"
+sharp = true
+side = [[-0.1, 0.9025], [1.1, 0.9025], [1.1, 1.2], [-0.1, 1.2]]
+
+[[regions]]
+name = "faldón"
+sharp = true
+side = [[0.1989, -0.1], [0.7727, -0.1], [0.7727, 0.28], [0.1989, 0.28]]
+
+[[regions]]
+name = "parachoques trasero"
+sharp = true
+side = [[0.7727, -0.1], [1.1, -0.1], [1.1, 0.275], [0.7727, 0.275]]
+
+# Cola inclinada: luneta a la izquierda, puerta de emergencia con su vidrio
+# a la derecha, manilla, pilotos redondos. El contorno lateral de la luneta
+# pone estaciones donde la cola llega a los bordes de los vidrios y de la
+# puerta (sus alturas son las del perfil en esas estaciones). Los cortes
+# (splits) de los vidrios caen al otro lado del eje: no dibujan líneas y dan
+# a la tapa columnas a través de los pilotos.
+[[regions]]
+name = "luneta"
+color = "glass"
+sides = "left"
+sharp = true
+frame = 0.015
+splits = [-0.6965, -0.716, -0.7355, -0.755, -0.7745, -0.794, -0.8135]
+rear = [[-0.1, 0.560043], [0.8701, 0.560043], [0.8701, 0.795196], [-0.1, 0.795196]]
+side = [
+    [0.9825, -0.1], [0.98485, -0.1], [0.99693, -0.1], [1.1, -0.1], [1.1, 1.1],
+    [0.9825, 1.1],
+]
+
+[[regions]]
+name = "puerta de emergencia"
+sides = "right"
+sharp = true
+rear = [[-0.1, 0.30], [0.68, 0.30], [0.68, 0.840804], [-0.1, 0.840804]]
+
+[[regions]]
+name = "vidrio de la puerta de emergencia"
+color = "glass"
+sides = "right"
+sharp = true
+frame = 0.015
+splits = [0.6965, 0.716, 0.7355, 0.755, 0.7755, 0.794, 0.8135]
+rear = [[0.14, 0.560043], [0.6, 0.560043], [0.6, 0.795196], [0.14, 0.795196]]
+
+[[regions]]
+name = "manilla de la puerta de emergencia"
+color = "trim"
+sides = "right"
+sharp = true
+rear = [[0.17, 0.43], [0.34, 0.43], [0.34, 0.448], [0.17, 0.448]]
+
+[[regions]]
+name = "intermitentes traseros"
+color = "headlamp"
+cap = true
+frame = 0.008
+rear = [
+    [0.8200, 0.4150], [0.8151, 0.4243], [0.8010, 0.4323], [0.7799, 0.4376],
+    [0.7550, 0.4394], [0.7301, 0.4376], [0.7090, 0.4323], [0.6949, 0.4243],
+    [0.6900, 0.4150], [0.6949, 0.4057], [0.7090, 0.3977], [0.7301, 0.3924],
+    [0.7550, 0.3906], [0.7799, 0.3924], [0.8010, 0.3977], [0.8151, 0.4057],
+]
+
+[[regions]]
+name = "pilotos"
+color = "taillamp"
+cap = true
+frame = 0.008
+rear = [
+    [0.8200, 0.3380], [0.8151, 0.3473], [0.8010, 0.3553], [0.7799, 0.3606],
+    [0.7550, 0.3624], [0.7301, 0.3606], [0.7090, 0.3553], [0.6949, 0.3473],
+    [0.6900, 0.3380], [0.6949, 0.3287], [0.7090, 0.3207], [0.7301, 0.3154],
+    [0.7550, 0.3136], [0.7799, 0.3154], [0.8010, 0.3207], [0.8151, 0.3287],
+]

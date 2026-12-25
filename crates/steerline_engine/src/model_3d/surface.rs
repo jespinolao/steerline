@@ -6,11 +6,9 @@
 //! hundimiento de costuras y vidrios, y las curvas de la ficha en metros con
 //! los pasos de rueda.
 
-use std::collections::{HashMap, HashSet};
-
 use super::{
     curves::monotone,
-    geom::{dot, key, lerp, newell, sub, weld},
+    geom::{dot, key, lerp, newell, sub, weld, HashMap, HashSet},
     spec::{Curve, Role, Spec},
     Edge, Point3, Wheel,
 };
@@ -89,8 +87,9 @@ pub(super) const GROOVE: u8 = 2;
 /// Barra de una parrilla: un surco más hondo, que se lee como barra.
 pub(super) const BAR: u8 = 3;
 
-/// Polígono convexo con la clase de cada arista (de un vértice al
-/// siguiente).
+/// Polígono con la clase de cada arista (de un vértice al siguiente). El de una
+/// celda es convexo; deja de serlo donde una franja lo parte (`clip`) o donde
+/// `relief` hunde sus vértices.
 #[derive(Clone, Debug)]
 pub(super) struct Poly {
     pub v: Vec<V>,
@@ -105,12 +104,18 @@ pub(super) struct Piece {
 }
 
 impl Piece {
-    /// La clase de cada arista del trozo en la malla.
+    /// La clase de cada arista del trozo en la malla. La cintura y el borde del
+    /// techo no se dibujan sobre un vidrio: en la esquina de un parabrisas
+    /// quedarían rayas sueltas, donde la superficie dobla apenas.
     pub fn edges(&self) -> Vec<Edge> {
+        let line = match self.role {
+            Role::Glass => Edge::Plain,
+            _ => Edge::Line,
+        };
         let edge = |&class: &u8| match class {
             PLAIN => Edge::Plain,
             GROOVE | BAR => Edge::Seam,
-            _ => Edge::Line,
+            _ => line,
         };
         self.poly.e.iter().map(edge).collect()
     }
@@ -174,11 +179,16 @@ pub(super) fn clip(
     let mut out = if starts[0].len() < 2 {
         sides.map(|p| vec![p])
     } else {
-        // El lado que pasa por el centro es uno solo.
-        let k = n as f64;
+        // El lado que pasa entre los cortes es uno solo. El centro del polígono
+        // no sirve: una franja angosta puede pasar lejos de él.
+        let cuts = starts.iter().zip(&sides);
+        let cuts: Vec<V> = cuts
+            .flat_map(|(at, side)| at.iter().map(|&i| side.v[i]))
+            .collect();
+        let k = cuts.len() as f64;
         let centre = V {
-            p: std::array::from_fn(|c| poly.v.iter().map(|v| v.p[c]).sum::<f64>() / k),
-            s: poly.v.iter().map(|v| v.s).sum::<f64>() / k,
+            p: std::array::from_fn(|c| cuts.iter().map(|v| v.p[c]).sum::<f64>() / k),
+            s: cuts.iter().map(|v| v.s).sum::<f64>() / k,
         };
         let whole = usize::from(!inside(field(&centre)));
         let mut out = [0, 1].map(|side| runs(&sides[side], &starts[side]));
@@ -201,12 +211,17 @@ pub(super) fn clip(
     out
 }
 
-/// La clase de la arista `a`–`b` de `poly` (común si no es una de las suyas).
+/// La clase de la arista de `poly` por la que va `a`–`b`, entera o en parte
+/// (común si no va por ninguna): un corte que vuelve por el borde deja la línea
+/// que ya había ahí.
 fn class_of(poly: &Poly, a: &V, b: &V) -> u8 {
     let n = poly.v.len();
-    let is = |v: &V, w: &V| key(v.p) == key(w.p);
+    let holds = |k: usize, v: Point3| {
+        let (p, q) = (poly.v[k].p, poly.v[(k + 1) % n].p);
+        off_line(v, p, q) < 1e-7 && (-1e-6..=1.0 + 1e-6).contains(&along(v, p, q))
+    };
     (0..n)
-        .find(|&k| is(&poly.v[k], a) && is(&poly.v[(k + 1) % n], b))
+        .find(|&k| holds(k, a.p) && holds(k, b.p))
         .map_or(PLAIN, |k| poly.e[k])
 }
 
@@ -291,7 +306,7 @@ pub(super) enum Effect {
 /// Normales (sin normalizar) de la superficie en los vértices de los trozos
 /// que cumplen `pick`, por posición.
 fn normals_at(pieces: &[Piece], pick: impl Fn(&Piece) -> bool) -> HashMap<[u64; 3], Point3> {
-    let mut normals = HashMap::new();
+    let mut normals = HashMap::default();
     for piece in pieces.iter().filter(|p| pick(p)) {
         let pts: Vec<Point3> = piece.poly.v.iter().map(|v| v.p).collect();
         let mut n = [0.0; 3];
@@ -345,7 +360,7 @@ const BAR_DEPTH: f64 = 0.008;
 /// hunde: el modelo llega a cada uno de ellos.
 fn groove_seams(pieces: &mut [Piece], plan: &[(f64, f64)]) {
     for (class, depth) in [(GROOVE, GROOVE_DEPTH), (BAR, BAR_DEPTH)] {
-        let mut on_seam = HashSet::new();
+        let mut on_seam = HashSet::default();
         for piece in pieces.iter() {
             let n = piece.poly.v.len();
             for k in 0..n {
@@ -415,7 +430,7 @@ pub(super) fn relief(pieces: &mut Vec<Piece>, plan: &[(f64, f64)], still: &[Role
     pieces.retain(|p| area(&p.poly) > 1e-12);
     // Los que bajan: tomarlos doblaría la pieza vecina entera. Una barra, solo
     // donde mira al frente o atrás (`groove_seams`).
-    let mut sunk = HashSet::new();
+    let mut sunk = HashSet::default();
     for Piece { poly, role, .. } in pieces.iter() {
         let n = newell(&poly.v.iter().map(|v| v.p).collect::<Vec<Point3>>());
         let facing = n[0].abs() >= 0.7 * dot(n, n).sqrt();
@@ -427,36 +442,28 @@ pub(super) fn relief(pieces: &mut Vec<Piece>, plan: &[(f64, f64)], still: &[Role
             }
         }
     }
-    // De dos aristas que se traslapan toma vértices la más larga: hacen falta
-    // unas pocas pasadas para que los tengan las dos.
-    let mut found = borders(pieces);
-    for _ in 0..4 {
-        // Los vértices que caen dentro de una arista.
-        let mut taken: Vec<(usize, usize, Vec<V>)> = Vec::new();
-        for border in &found {
-            let Piece { poly, role, .. } = &pieces[border.piece];
-            let k = border.edge;
-            let ends = [poly.v[k].p, poly.v[(k + 1) % poly.v.len()].p];
-            let inner = |v: &V| ends.iter().all(|&e| off_line(v.p, e, e) > ON_LINE);
-            let still = |v: &V| *role == Role::Glass || !sunk.contains(&key(v.p));
-            let beyond = border.beyond.iter().map(|&(i, k)| pieces[i].poly.v[k]);
-            let between: Vec<V> = beyond.filter(|v| inner(v) && still(v)).collect();
-            if !between.is_empty() {
-                taken.push((border.piece, k, between));
-            }
+    // Cada arista toma los vértices de sus vecinas que caen dentro de ella.
+    let mut taken: Vec<(usize, usize, Vec<V>)> = Vec::new();
+    for border in borders(pieces) {
+        let Piece { poly, role, .. } = &pieces[border.piece];
+        let k = border.edge;
+        let ends = [poly.v[k].p, poly.v[(k + 1) % poly.v.len()].p];
+        let inner = |v: &V| ends.iter().all(|&e| off_line(v.p, e, e) > ON_LINE);
+        let still = |v: &V| *role == Role::Glass || !sunk.contains(&key(v.p));
+        let beyond = border.beyond.iter().map(|&(i, k)| pieces[i].poly.v[k]);
+        let between: Vec<V> = beyond.filter(|v| inner(v) && still(v)).collect();
+        if !between.is_empty() {
+            taken.push((border.piece, k, between));
         }
-        if taken.is_empty() {
-            break;
-        }
-        for (i, k, between) in taken.into_iter().rev() {
-            let poly = &mut pieces[i].poly;
-            let class = poly.e[k];
-            poly.e.splice(k..k, between.iter().map(|_| class));
-            poly.v.splice(k + 1..k + 1, between);
-        }
-        found = borders(pieces);
+    }
+    for (i, k, between) in taken.into_iter().rev() {
+        let poly = &mut pieces[i].poly;
+        let class = poly.e[k];
+        poly.e.splice(k..k, between.iter().map(|_| class));
+        poly.v.splice(k + 1..k + 1, between);
     }
     // Con ellos, el vidrio nunca pasa de su vecina: es ella la que cierra.
+    let mut found = borders(pieces);
     found.retain(|b| pieces[b.piece].role != Role::Glass);
     inset_glass(pieces, still);
     groove_seams(pieces, plan);
@@ -490,7 +497,7 @@ struct Border {
 fn borders(pieces: &[Piece]) -> Vec<Border> {
     let next = |i: usize, k: usize| (k + 1) % pieces[i].poly.v.len();
     let at = |i: usize, k: usize| pieces[i].poly.v[k].p;
-    let mut uses: HashMap<_, Vec<(usize, usize)>> = HashMap::new();
+    let mut uses: HashMap<_, Vec<(usize, usize)>> = HashMap::default();
     for (i, piece) in pieces.iter().enumerate() {
         for k in 0..piece.poly.v.len() {
             let (a, b) = (key(at(i, k)), key(at(i, next(i, k))));
@@ -545,12 +552,11 @@ fn borders(pieces: &[Piece]) -> Vec<Border> {
             let (s, t) = (along(p, a, b), along(q, a, b));
             let beside = off_line(p, a, b) < ON_LINE && off_line(q, a, b) < ON_LINE;
             if i != piece && beside && s < t && s < 1.0 - spare && t > spare {
-                // La vecina que la recorre entera la cierra ella, si no es
-                // vidrio: la más larga o, a igual largo, una de las dos.
+                // Una vecina más larga que la recorre entera la cierra ella, si
+                // no es vidrio.
                 let whole = s <= spare && t >= 1.0 - spare;
                 let longer = s < -spare || t > 1.0 + spare;
-                let first = (rank(i), i, k) < (rank(piece), piece, edge);
-                if whole && pieces[i].role != Role::Glass && (longer || first) {
+                if whole && longer && pieces[i].role != Role::Glass {
                     continue 'edges;
                 }
                 let there = [(s, (i, next(i, k))), (t, (i, k))];
@@ -744,25 +750,68 @@ mod tests {
     }
 
     /// Una franja sesgada que cruza una celda de esquina a esquina deja dos
-    /// trozos a sus lados, y entre los tres la cubren justa.
+    /// trozos a sus lados, y entre los tres la cubren justa: también si los
+    /// puntos de la celda se juntan en una esquina, y su centro cae fuera de la
+    /// franja.
     #[test]
     fn a_slanted_part_leaves_a_piece_at_each_side() {
-        let cell = piece(
-            Role::Paint,
-            &[[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
-        );
-        let field = |v: &V| (v.p[0] - v.p[2]).abs() - 0.2;
-        let f: Vec<f64> = cell.poly.v.iter().map(field).collect();
-        let [within, without] = clip(&cell.poly, &f, &field, LINE, &|_| true);
-        assert_eq!((within.len(), without.len()), (1, 2));
-        assert_eq!(within[0].v.len(), 6);
-        let lines = |p: &Poly| p.e.iter().filter(|&&e| e == LINE).count();
-        assert_eq!(lines(&within[0]), 2);
-        for corner in &without {
-            assert_eq!((corner.v.len(), lines(corner)), (3, 1));
+        let square = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+        let crowded = [
+            [0.0, 0.0],
+            [0.9, 0.0],
+            [1.0, 0.0],
+            [1.0, 0.1],
+            [1.0, 1.0],
+            [0.0, 1.0],
+        ];
+        for (corners, beside) in [(&square[..], [3, 3]), (&crowded, [5, 3])] {
+            let cell = piece(Role::Paint, corners);
+            let field = |v: &V| (v.p[0] - v.p[2]).abs() - 0.2;
+            let f: Vec<f64> = cell.poly.v.iter().map(field).collect();
+            let [within, without] = clip(&cell.poly, &f, &field, LINE, &|_| true);
+            assert_eq!((within.len(), without.len()), (1, 2));
+            assert_eq!(within[0].v.len(), 6);
+            let lines = |p: &Poly| p.e.iter().filter(|&&e| e == LINE).count();
+            assert_eq!(lines(&within[0]), 2);
+            for (corner, points) in without.iter().zip(beside) {
+                assert_eq!((corner.v.len(), lines(corner)), (points, 1));
+            }
+            let whole: f64 = within.iter().chain(&without).map(area).sum();
+            assert!((whole - 1.0).abs() < 1e-6, "{whole}");
         }
-        let whole: f64 = within.iter().chain(&without).map(area).sum();
-        assert!((whole - 1.0).abs() < 1e-6, "{whole}");
+    }
+
+    /// Un corte que nace en una esquina y vuelve por un trozo del borde deja
+    /// entera la línea que ya había en él.
+    #[test]
+    fn a_cut_along_part_of_a_line_leaves_it_whole() {
+        let square = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+        let mut cell = piece(Role::Paint, &square);
+        cell.poly.e[0] = LINE;
+        // Una cuña de menos de un milímetro sobre el lado de abajo.
+        let field = |v: &V| v.p[2] - 1e-3 * (v.p[0] - 0.3);
+        let f: Vec<f64> = cell.poly.v.iter().map(field).collect();
+        let [within, without] = clip(&cell.poly, &f, &field, PLAIN, &|_| true);
+        assert_eq!((within.len(), without.len()), (0, 1));
+        let Poly { v, e } = &without[0];
+        let sides = (0..v.len()).filter(|&k| e[k] == LINE);
+        let line: f64 = sides
+            .map(|k| off_line(v[(k + 1) % v.len()].p, v[k].p, v[k].p))
+            .sum();
+        assert!((line - 1.0).abs() < 1e-9, "{line}");
+    }
+
+    /// La cintura y el borde del techo se ven en la chapa y no sobre un vidrio,
+    /// donde una costura sí se ve.
+    #[test]
+    fn a_body_line_is_not_drawn_on_glass() {
+        let drawn = |role: Role| {
+            let mut part = piece(role, &[[0.0, 0.0], [1.0, 0.0], [1.0, 1.0]]);
+            part.poly.e = vec![LINE, GROOVE, PLAIN];
+            part.edges()
+        };
+        assert_eq!(drawn(Role::Paint), [Edge::Line, Edge::Seam, Edge::Plain]);
+        assert_eq!(drawn(Role::Glass), [Edge::Plain, Edge::Seam, Edge::Plain]);
     }
 
     /// El vidrio hundido no se separa de lo que lo rodea: toma el vértice que
@@ -835,6 +884,19 @@ mod tests {
         assert_eq!(row(&pieces[1]), [0.4, 1.0, 1.6]);
     }
 
+    /// Una cadena que cruza la recta del borde deja una cara a cada lado: en
+    /// una sola, sus lados se cruzarían.
+    #[test]
+    fn a_chain_across_its_edge_closes_in_two_faces() {
+        let at = |x: f64, y: f64| V {
+            p: [x, y, 0.0],
+            s: 0.0,
+        };
+        let chain = [at(0.0, 0.0), at(0.3, 0.008), at(0.6, -0.008), at(1.0, 0.0)];
+        let corners: Vec<usize> = close(&chain).iter().map(|f| f.v.len()).collect();
+        assert_eq!(corners, [3, 3]);
+    }
+
     /// Lo que deja `relief` en una carrocería: el color y los puntos de cada
     /// trozo, y desde cuál son caras de cierre.
     struct Relief {
@@ -870,7 +932,7 @@ mod tests {
     fn open_edges(relief: &Relief) -> Vec<String> {
         const REACH: f64 = 0.04;
         let name = |a: Point3, b: Point3| (key(a).min(key(b)), key(a).max(key(b)));
-        let mut uses: HashMap<_, usize> = HashMap::new();
+        let mut uses: HashMap<_, usize> = HashMap::default();
         let mut edges: Vec<(Point3, Point3, usize)> = Vec::new();
         for (i, (_, v)) in relief.pieces.iter().enumerate() {
             for (a, b) in sides(v).filter(|(a, b)| key(*a) != key(*b)) {
@@ -932,7 +994,7 @@ mod tests {
     fn doubled_faces(relief: &Relief) -> Vec<String> {
         let spot = |p: &Point3| p.map(|c| (c / 2e-5).round() as i64);
         let corners = |v: &[Point3]| v.iter().map(spot).collect::<HashSet<_>>();
-        let mut at: HashMap<[i64; 3], Vec<usize>> = HashMap::new();
+        let mut at: HashMap<[i64; 3], Vec<usize>> = HashMap::default();
         for (i, (_, v)) in relief.pieces.iter().enumerate() {
             for k in corners(v) {
                 at.entry(k).or_default().push(i);
@@ -940,7 +1002,7 @@ mod tests {
         }
         let mut out = Vec::new();
         for (i, (role, v)) in relief.pieces.iter().enumerate().skip(relief.closings) {
-            let mut shared: HashMap<usize, usize> = HashMap::new();
+            let mut shared: HashMap<usize, usize> = HashMap::default();
             for j in corners(v).iter().flat_map(|k| &at[k]) {
                 *shared.entry(*j).or_default() += 1;
             }
