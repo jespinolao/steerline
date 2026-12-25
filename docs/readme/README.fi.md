@@ -88,6 +88,7 @@ Steerline on [Open CAD Studion](https://www.opencadstudio.com) (OCS) natiivi lii
 | Liberia | MPW | 2 | — |
 | Ghana | RDG | 7 | RDG 2023 |
 | Nigeria | FMW | 4 | AASHTO |
+| Etelä-Sudan | MRB | 4 | MRB 2013 (päällystämättömät tiet) |
 | Etiopia | ERA | 4 | ERA 2013 |
 | Uganda | URDM | 6 | — |
 | Kenia | RDM 1.3 | 9 | RDM 1.3 |

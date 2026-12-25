@@ -1,0 +1,62 @@
+# Utilitario 4×4 DV1 5,80 m (MRB): el «4x4 Utility», automóvil o camioneta
+# 4×4, vehículo de diseño de Sudán del Sur, Low Volume Roads Design Manual
+# (2013), Table 6.2, DV1.
+id = "ss-mrb-utilitario"
+name = "Utilitario 4×4 DV1 5,80 m (MRB)"
+class = "4x4 Utility"
+# atan(3.40 / (sqrt(7.30² - 3.40²) - 1.05)) = 32.149°
+max_steer = 0.561098
+silueta = "auto"
+
+[[units]]
+length = 5.800
+width = 2.100
+height = { metres = 2.33, basis = "reference", document = "Toyota · Land Cruiser 70 Series, Hard Top, Technical Characteristics (hoja en inglés, 2025)", locator = "p. 1, «Dimensions (Lxwxh) in mm», columnas «2.8L GD Hard Top 6-AT 4x4», 5235 x 1800 x 2330, y «2.8L GD Hard Top 5-MT 4x4», 5130 x 1800 x 2330; «Roof rack», de serie", derived = "El manual imprime 1,3 m, el alto del automóvil P de AASHTO, que no es el de un utilitario 4×4. Se toma, como en el 4×4 de Kenia, el del Toyota Land Cruiser 78, con la parrilla de techo que trae de serie: 2,330 m. Ese modelo se usa en Sudán del Sur: la misión de la Organización Internacional para las Migraciones en ese país pidió seis por su código, «Toyota Land Cruiser HZJ78 13 Seats», para entregar en Yuba (licitación JUB-LOG-27052016, 27 de mayo de 2016, «Schedule of Requirements», p. 23). El que pidió es el de motor más antiguo, de 4,2 litros, que mide 2080 mm en la misma hoja: se toma el mayor (lado seguro)" }
+front_overhang = 0.900
+rear_overhang = 1.500
+corner_chamfer = 0.0
+
+[units.steer_axle]
+position = 0.900
+track = 1.800
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 4.300
+track = 1.800
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV1, «4x4 Utility»: largo 5,8, ancho 2,1, voladizos 0,9 y 1,5 y batalla 3,4 m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "Sus cotas cierran el largo total: 0,90 + 3,40 + 1,50 = 5,80 m"
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV1, «4x4 Utility»: la tabla da el ancho, 2,1 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,10 − 0,30 = 1,800 m en los dos ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV1, «4x4 Utility»: «Minimum Turning Radius (m)», 7,3; el manual no dice dónde lo mide, y no dibuja sus vehículos: remite a los diagramas de su Geometric Design Manual de 2006, que no se leyó"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio se lee en la rueda delantera exterior, como en los vehículos de Etiopía, de cuyo manual viene la tabla (la fuente siguiente), y se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 3,40 m, w = 2,10 m y R = 7,30 m: atan(3,40 / (√(7,30² − 3,40²) − 1,05)) = 32,149°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs)"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV1, con las mismas cifras; Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7: traza el radio de giro hasta la trayectoria «OUTER FRONT WHEEL», la de la rueda delantera exterior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Dónde se mide el radio. El apartado de los vehículos del manual de Sudán del Sur y su tabla son los del manual de Etiopía para los mismos caminos, cifra por cifra (Ethiopian Roads Authority, Design Manual for Low Volume Roads, Part D, 2011, pp. D-47 y D-48), en el que se basa (Preparation of a Design Manual for Low Volume Roads in South Sudan, First Review Report, agosto de 2012, acta de la segunda reunión del grupo técnico, p. 2). El manual geométrico de esa misma administración, el de esta fuente, da la misma tabla y dibuja el giro del DV4"
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV1, «4x4 Utility»: da el largo y el ancho, sin dibujar la planta"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

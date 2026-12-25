@@ -642,6 +642,21 @@ Radios mínimos «Des min» de la Table 7.6 (p. 200), en m, por peralte máximo;
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | f | 0,23 | 0,215 | 0,205 | 0,185 | 0,17 | 0,155 | 0,14 | 0,13 | 0,12 | 0,11 | 0,10 |
 
+## MRB 2013 sin pavimentar (Sudán del Sur)
+
+**Basada en** el *South Sudan Low Volume Roads Design Manual*, volumen 1, *Road Design*, del Ministry of Roads and Bridges (MRB) de Sudán del Sur, junio de 2013, el manual de los caminos con menos de 300 vehículos al día: la Table 6.13 «Recommended minimum horizontal radii of curvature: unpaved roads (m)», p. 73, fila «Side Friction Factor», por velocidad de proyecto, de 20 a 80 km/h. Recopilada el 2026-12-24.
+
+- **Su nombre.** «MRB 2013», las siglas del ministerio, porque el manual no lleva código, y su año. Dice además para qué caminos es, en el idioma de la interfaz, porque es la única tabla de Steerline que es solo de los caminos sin pavimentar.
+- **La tabla.** Es la única que el manual da por velocidad. Son los valores de la Table 8-2 del manual geométrico de Etiopía (ERA, 2013, p. 8-11). Ese manual advierte que suponen un ripio de buena calidad, firme, seco y sin piedras sueltas: en uno suelto la fricción es muy baja, y la casilla **Fricción lateral** acepta ese valor.
+- **En los caminos pavimentados** el manual solo da un intervalo en cada extremo, de 0,18 a 0,30 a 20 km/h y de 0,14 a 0,18 a 80 km/h (p. 72), y no dice qué valor tomar. Sus radios mínimos (Table 6.12, p. 72), con peraltes de 4 a 10 %, son uno por uno los de la Table 8-1 del manual de Etiopía. En un camino pavimentado conviene por eso la tabla **ERA 2013 (Etiopía)**: desde 25 km/h salen con ella de 4,8 m menores a 1,4 m mayores. Con la de los caminos sin pavimentar saldrían todos mayores, hasta 60 m: es el lado seguro. A 20 km/h, sus 0,19 quedan a 0,01 del menor valor del intervalo, y a 80, sus 0,10, por debajo.
+- **Los radios de la Table 6.13.** Da uno por velocidad, con un 4 % de peralte. Con la fórmula de Steerline y esta f salen de 5,6 m menores (a 50 km/h, 109 m, y no 115) a 5,0 m mayores (a 80 km/h, 360, y no 355). El manual no imprime la fórmula (pruebas `mrb_2013_against_the_radii_of_its_table_6_13` y `the_paved_roads_of_south_sudan_take_era_2013`, en `crates/steerline_engine/tests/side_friction.rs`).
+- **Bajo 20 km/h** Steerline aplica la primera fila, 0,19, por su regla general. En una curva de 15 m sin peralte da 19,0 km/h (véase abajo).
+- **Sobre 80 km/h** Steerline aplica la última fila, 0,10, y la nota del cuadro nombra los 80 km/h.
+
+| km/h | 20 | 25 | 30 | 40 | 50 | 60 | 70 | 80 |
+|---|---|---|---|---|---|---|---|---|
+| f | 0,19 | 0,17 | 0,165 | 0,15 | 0,14 | 0,12 | 0,11 | 0,10 |
+
 ## Japón, Corea, China y Ghana, a velocidad de maniobra
 
 Las tablas de Japón, de Corea y de China son las más bajas de Steerline a velocidad de maniobra, y con ellas la de Ghana, que repite la japonesa. Son valores para las curvas de una vía, no para maniobrar en un cruce. En una curva de 15 m de radio sin peralte, la velocidad límite de **Simular** y del **Perfil de velocidad** es de 16,9 km/h con la tabla japonesa y con la de Ghana, y de 17,5 km/h con la coreana y con la china. Con las demás va de 18,0 km/h, con la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011, a 24,7 km/h, con la SCT (prueba `japan_ghana_korea_and_china_give_the_lowest_speed_at_manoeuvring_radii`, en `crates/steerline_engine/tests/side_friction.rs`).

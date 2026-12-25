@@ -88,6 +88,7 @@ Steerline は [Open CAD Studio](https://www.opencadstudio.com) (OCS) のネイ�
 | リベリア | MPW | 2 | — |
 | ガーナ | RDG | 7 | RDG 2023 |
 | ナイジェリア | FMW | 4 | AASHTO |
+| 南スーダン | MRB | 4 | MRB 2013 (未舗装道路) |
 | エチオピア | ERA | 4 | ERA 2013 |
 | ウガンダ | URDM | 6 | — |
 | ケニア | RDM 1.3 | 9 | RDM 1.3 |

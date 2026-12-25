@@ -88,6 +88,7 @@ Steerline 是 [Open CAD Studio](https://www.opencadstudio.com)（OCS）的原生
 | 利比里亚 | MPW | 2 | — |
 | 加纳 | RDG | 7 | RDG 2023 |
 | 尼日利亚 | FMW | 4 | AASHTO |
+| 南苏丹 | MRB | 4 | MRB 2013（未铺装道路） |
 | 埃塞俄比亚 | ERA | 4 | ERA 2013 |
 | 乌干达 | URDM | 6 | — |
 | 肯尼亚 | RDM 1.3 | 9 | RDM 1.3 |

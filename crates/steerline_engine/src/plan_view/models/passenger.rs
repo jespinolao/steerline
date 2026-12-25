@@ -306,6 +306,8 @@ fn profile(id: &str) -> &'static Profile {
         // Los dos de Uganda, con la forma de ese SUV y la de la serie 70.
         | "ug-urdm-automovil"
         | "ug-urdm-utilitario"
+        // El 4×4 de Sudán del Sur, con la forma de la serie 70.
+        | "ss-mrb-utilitario"
         | "cn-jtg-d20-turismo" => &LAND_CRUISER,
         "ficha-suv-toyota-rav4-hybrid" => &RAV4,
         "redevu-auto-579"

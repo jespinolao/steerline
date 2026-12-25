@@ -1,0 +1,13 @@
+# Bus DV3 12,10 m (MRB): ficha de forma del modelo 3D. Vehículo de diseño de
+# Sudán del Sur (MRB, 2013), de dos ejes y 4,10 m de alto: un autocar
+# interurbano, con la forma del de piso alto del BUS-12 de AASHTO, con la
+# puerta a la derecha, a las medidas de su archivo. Cambian los colores.
+base = "aashto-bus-12"
+vehicles = ["ss-mrb-bus"]
+style = "bus interurbano de piso alto"
+doors = 1
+
+[colors]
+paint = [240, 240, 236]
+paint_note = "color de catálogo: blanco de flota (vehículo de diseño, sin catálogo), en un tono suave; franja de flota en amarillo ocre suave, sin logos"
+livery = [228, 198, 126]

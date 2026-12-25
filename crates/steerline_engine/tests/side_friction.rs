@@ -1175,6 +1175,100 @@ fn mopc_2019_keeps_below_its_intersections() {
     }
 }
 
+/// Sudán del Sur: el manual del MRB de 2013, fila de f de la Table 6.13, p. 73, la
+/// de los radios mínimos de los caminos sin pavimentar. En los pavimentados el
+/// manual da solo un intervalo a 20 y a 80 km/h (p. 72): los 0,19 de la tabla
+/// quedan a 0,01 del menor valor del primero, y los 0,10, bajo el segundo.
+#[test]
+fn mrb_2013_is_the_row_of_the_unpaved_roads() {
+    let rows = [
+        (20.0, 0.19),
+        (25.0, 0.17),
+        (30.0, 0.165),
+        (40.0, 0.15),
+        (50.0, 0.14),
+        (60.0, 0.12),
+        (70.0, 0.11),
+        (80.0, 0.10),
+    ];
+    assert_eq!(Standard::SsMrb2013.table(), &rows);
+    // (km/h, los dos extremos del intervalo de los caminos pavimentados, cuánto
+    // queda la tabla sobre el menor).
+    for (v, low, high, over) in [(20.0, 0.18, 0.30, 0.01), (80.0, 0.14, 0.18, -0.04)] {
+        let f = table_friction(Standard::SsMrb2013, v).0;
+        assert!((f - low - over).abs() < 1e-9 && f < high, "{v}: {f}");
+    }
+}
+
+/// Sudán del Sur: la Table 6.13 da el radio mínimo de cada velocidad con un 4 % de
+/// peralte. Con la fórmula y la f de Steerline salen de 5,6 m menores, a 50 km/h, a
+/// 5,0 m mayores, a 80.
+#[test]
+fn mrb_2013_against_the_radii_of_its_table_6_13() {
+    let printed = [
+        (20.0, 15.0),
+        (25.0, 25.0),
+        (30.0, 35.0),
+        (40.0, 65.0),
+        (50.0, 115.0),
+        (60.0, 175.0),
+        (70.0, 255.0),
+        (80.0, 355.0),
+    ];
+    let gaps = printed.map(|(v, r)| {
+        let f = table_friction(Standard::SsMrb2013, v).0;
+        min_radius(v, 0.04, f) - r
+    });
+    let shorter = gaps.into_iter().fold(0.0, f64::min);
+    let longer = gaps.into_iter().fold(0.0, f64::max);
+    assert!((shorter + 5.6).abs() < 0.05, "{shorter}");
+    assert!((longer - 5.0).abs() < 0.05, "{longer}");
+}
+
+/// Sudán del Sur: los radios mínimos de los caminos pavimentados (Table 6.12,
+/// p. 72) son los de la Table 8-1 del manual de Etiopía. Desde 25 km/h salen de la
+/// tabla de ese país, la que conviene en ellos, de 4,8 m menores a 1,4 m mayores.
+/// Con la de los caminos sin pavimentar saldrían todos mayores, hasta 60 m.
+#[test]
+fn the_paved_roads_of_south_sudan_take_era_2013() {
+    // (km/h, radios impresos en m con un 4, 6, 8 y 10 % de peralte).
+    let printed = [
+        (25.0, [19.0, 18.0, 17.0, 16.0]),
+        (30.0, [30.0, 27.0, 25.0, 25.0]),
+        (40.0, [55.0, 50.0, 50.0, 45.0]),
+        (50.0, [95.0, 85.0, 80.0, 75.0]),
+        (60.0, [145.0, 135.0, 120.0, 110.0]),
+        (70.0, [215.0, 195.0, 175.0, 160.0]),
+        (80.0, [300.0, 270.0, 240.0, 220.0]),
+    ];
+    let slopes = [0.04, 0.06, 0.08, 0.10];
+    // Cuánto se apartan los radios de `standard` de los impresos: la mayor
+    // diferencia hacia abajo y hacia arriba.
+    let apart = |standard: Standard| {
+        let mut gaps = Vec::new();
+        for (v, radii) in printed {
+            let f = table_friction(standard, v).0;
+            gaps.extend(
+                radii
+                    .into_iter()
+                    .zip(slopes)
+                    .map(|(r, e)| min_radius(v, e, f) - r),
+            );
+        }
+        let shorter = gaps.iter().copied().fold(f64::INFINITY, f64::min);
+        (
+            shorter,
+            gaps.iter().copied().fold(f64::NEG_INFINITY, f64::max),
+        )
+    };
+    let (shorter, longer) = apart(Standard::EtEra2013);
+    assert!((shorter + 4.8).abs() < 0.05, "{shorter}");
+    assert!((longer - 1.4).abs() < 0.05, "{longer}");
+    let (shorter, longer) = apart(Standard::SsMrb2013);
+    assert!(shorter > 0.0, "{shorter}");
+    assert!((longer - 60.0).abs() < 0.05, "{longer}");
+}
+
 /// Etiopía: el manual de la ERA de 2013, fila de f de la Table 8-1, p. 8-11, la de
 /// los radios mínimos, y la de la Table B-1 de su apéndice B, p. B-2, las dos de
 /// las carreteras pavimentadas. A 25, 30, 40 y 60 km/h la del apéndice da 0,005
@@ -2277,7 +2371,8 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
             Standard::TzRgdm2011,
             Standard::ZmRda2019,
             Standard::MwLvrm2020,
-            Standard::EtEra2013
+            Standard::EtEra2013,
+            Standard::SsMrb2013
         ]
     );
     assert_eq!(Standard::ItExtraurban.id(), "dm-2001-extraurbane");
@@ -2312,6 +2407,7 @@ fn the_standards_saved_before_italy_japan_and_korea_read_as_they_did() {
     assert_eq!(Standard::ZmRda2019.id(), "rda-2019");
     assert_eq!(Standard::MwLvrm2020.id(), "lvrm-2020");
     assert_eq!(Standard::EtEra2013.id(), "era-2013");
+    assert_eq!(Standard::SsMrb2013.id(), "mrb-2013");
 }
 
 /// Lo guardado antes de que hubiera normas no dice ninguna: es MOP.

@@ -179,6 +179,7 @@ pub fn option_name(standard: Standard) -> String {
         Standard::ZmRda2019 => tr!("standard", "zm-rda-2019"),
         Standard::MwLvrm2020 => tr!("standard", "mw-lvrm-2020"),
         Standard::EtEra2013 => tr!("standard", "et-era-2013"),
+        Standard::SsMrb2013 => tr!("standard", "ss-mrb-2013"),
     }
 }
 
@@ -222,6 +223,7 @@ pub fn short_name(standard: Standard) -> String {
         Standard::ZmRda2019 => tr!("standard", "zm-rda-2019-short"),
         Standard::MwLvrm2020 => tr!("standard", "mw-lvrm-2020-short"),
         Standard::EtEra2013 => tr!("standard", "et-era-2013-short"),
+        Standard::SsMrb2013 => tr!("standard", "ss-mrb-2013-short"),
     }
 }
 
@@ -377,7 +379,8 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
     }
 
-    /// Los nombres de las normas no se traducen; el país, sí.
+    /// Los nombres de las normas no se traducen; el país, sí, y para qué caminos es
+    /// la tabla de Sudán del Sur, la única que es solo de los caminos sin pavimentar.
     #[test]
     fn each_standard_is_named_in_every_language() {
         use crate::i18n::Language;
@@ -386,7 +389,7 @@ mod tests {
                 Standard::ALL.map(|s| (option_name(s), short_name(s)))
             })
         };
-        let named = |options: [&str; 36]| {
+        let named = |options: [&str; 37]| {
             let short = [
                 "MOP",
                 "AASHTO",
@@ -424,8 +427,17 @@ mod tests {
                 "RDA 2019",
                 "LVRM 2020",
                 "ERA 2013",
+                "MRB 2013 sin pavimentar",
             ];
-            std::array::from_fn::<_, 36, _>(|i| (options[i].to_string(), short[i].to_string()))
+            std::array::from_fn::<_, 37, _>(|i| {
+                // El nombre corto de la de Sudán del Sur es el largo sin el país.
+                let short = if short[i].starts_with("MRB 2013") {
+                    options[i].split(" (").next().unwrap()
+                } else {
+                    short[i]
+                };
+                (options[i].to_string(), short.to_string())
+            })
         };
         assert_eq!(
             names(Language::Spanish),
@@ -466,6 +478,7 @@ mod tests {
                 "RDA 2019 (Zambia)",
                 "LVRM 2020 (Malaui)",
                 "ERA 2013 (Etiopía)",
+                "MRB 2013 sin pavimentar (Sudán del Sur)",
             ])
         );
         assert_eq!(
@@ -507,6 +520,7 @@ mod tests {
                 "RDA 2019 (Zambia)",
                 "LVRM 2020 (Malawi)",
                 "ERA 2013 (Ethiopia)",
+                "MRB 2013 unpaved (South Sudan)",
             ])
         );
         assert_eq!(
@@ -548,6 +562,7 @@ mod tests {
                 "RDA 2019 (Zambie)",
                 "LVRM 2020 (Malawi)",
                 "ERA 2013 (Éthiopie)",
+                "MRB 2013 routes non revêtues (Soudan du Sud)",
             ])
         );
         assert_eq!(
@@ -589,6 +604,7 @@ mod tests {
                 "RDA 2019 (Sambia)",
                 "LVRM 2020 (Malawi)",
                 "ERA 2013 (Äthiopien)",
+                "MRB 2013 unbefestigt (Südsudan)",
             ])
         );
         assert_eq!(
@@ -630,6 +646,7 @@ mod tests {
                 "RDA 2019 (Zambia)",
                 "LVRM 2020 (Malawi)",
                 "ERA 2013 (Etiopia)",
+                "MRB 2013 strade non pavimentate (Sud Sudan)",
             ])
         );
         assert_eq!(
@@ -671,6 +688,7 @@ mod tests {
                 "RDA 2019 (赞比亚)",
                 "LVRM 2020 (马拉维)",
                 "ERA 2013 (埃塞俄比亚)",
+                "MRB 2013 未铺装 (南苏丹)",
             ])
         );
         assert_eq!(
@@ -712,6 +730,7 @@ mod tests {
                 "RDA 2019 (ザンビア)",
                 "LVRM 2020 (マラウイ)",
                 "ERA 2013 (エチオピア)",
+                "MRB 2013 未舗装 (南スーダン)",
             ])
         );
         assert_eq!(
@@ -753,6 +772,7 @@ mod tests {
                 "RDA 2019 (잠비아)",
                 "LVRM 2020 (말라위)",
                 "ERA 2013 (에티오피아)",
+                "MRB 2013 비포장 (남수단)",
             ])
         );
         assert_eq!(
@@ -794,6 +814,7 @@ mod tests {
                 "RDA 2019 (Zâmbia)",
                 "LVRM 2020 (Malaui)",
                 "ERA 2013 (Etiópia)",
+                "MRB 2013 estradas não pavimentadas (Sudão do Sul)",
             ])
         );
         assert_eq!(
@@ -835,6 +856,7 @@ mod tests {
                 "RDA 2019 (Zambia)",
                 "LVRM 2020 (Malawi)",
                 "ERA 2013 (Etiopia)",
+                "MRB 2013 drogi gruntowe (Sudan Południowy)",
             ])
         );
         assert_eq!(
@@ -876,6 +898,7 @@ mod tests {
                 "RDA 2019 (Sambia)",
                 "LVRM 2020 (Malawi)",
                 "ERA 2013 (Etiopia)",
+                "MRB 2013 päällystämättömät tiet (Etelä-Sudan)",
             ])
         );
     }

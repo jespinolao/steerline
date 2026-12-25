@@ -88,6 +88,7 @@ O Steerline é um plugin nativo do [Open CAD Studio](https://www.opencadstudio.c
 | Libéria | MPW | 2 | — |
 | Gana | RDG | 7 | RDG 2023 |
 | Nigéria | FMW | 4 | AASHTO |
+| Sudão do Sul | MRB | 4 | MRB 2013 (estradas não pavimentadas) |
 | Etiópia | ERA | 4 | ERA 2013 |
 | Uganda | URDM | 6 | — |
 | Quênia | RDM 1.3 | 9 | RDM 1.3 |

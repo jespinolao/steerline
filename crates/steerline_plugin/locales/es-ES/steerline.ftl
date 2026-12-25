@@ -208,6 +208,7 @@ standard =
     .zm-rda-2019 = RDA 2019 (Zambia)
     .mw-lvrm-2020 = LVRM 2020 (Malaui)
     .et-era-2013 = ERA 2013 (Etiopía)
+    .ss-mrb-2013 = MRB 2013 sin pavimentar (Sudán del Sur)
     .mop-short = MOP
     .aashto-short = AASHTO
     .es-3-1-ic-short = 3.1-IC
@@ -244,6 +245,7 @@ standard =
     .zm-rda-2019-short = RDA 2019
     .mw-lvrm-2020-short = LVRM 2020
     .et-era-2013-short = ERA 2013
+    .ss-mrb-2013-short = MRB 2013 sin pavimentar
     .newer = La tabla de fricción lateral del dibujo se guardó con una versión más nueva de Steerline.
 
 ## STLN LIBRARY: el cuadro de la biblioteca de vehículos
@@ -314,6 +316,7 @@ category =
     .hk-tpdm = Hong Kong — TPDM
     .ke-rdm = Kenia — RDM 1.3
     .nl-crow = Países Bajos — CROW
+    .ss-mrb = Sudán del Sur — MRB
     .lr-mpw = Liberia — MPW
     .sl-slra = Sierra Leona — SLRA
     .ug-urdm = Uganda — URDM

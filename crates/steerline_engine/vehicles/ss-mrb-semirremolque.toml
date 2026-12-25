@@ -1,0 +1,91 @@
+# Tracto con semirremolque DV4 15,20 m (MRB): el «Truck and Semi-trailer»,
+# tracto de dos ejes y semirremolque de dos, vehículo de diseño de Sudán del
+# Sur, Low Volume Roads Design Manual (2013), Table 6.2, DV4.
+id = "ss-mrb-semirremolque"
+name = "Tracto con semirremolque DV4 15,20 m (MRB)"
+class = "Truck and Semi-trailer"
+# atan(4.80 / (sqrt(13.70² - 4.80²) - 1.30)) = 22.599°
+max_steer = 0.394433
+silueta = "semirremolque"
+
+[[units]]
+length = 7.350
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)", locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV4, columna «Height (m)»: 4,1", derived = "La tabla da un solo alto para el conjunto; se aplica también a la unidad que tira (lado seguro), como en la mayoría de los de la biblioteca" }
+front_overhang = 1.200
+rear_overhang = 1.350
+corner_chamfer = 0.0
+hitch_from_rear_axle = -0.630
+
+[units.steer_axle]
+position = 1.200
+track = 2.300
+tyre_width = 0.30
+
+[units.rear_axle]
+position = 6.000
+track = 2.300
+tyre_width = 0.30
+
+[[units]]
+length = 10.700
+width = 2.600
+height = { metres = 4.1, basis = "design", document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)", locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV4, columna «Height (m)»: 4,1" }
+front_overhang = 0.870
+rear_overhang = 1.400
+corner_chamfer = 0.0
+towed_from_hitch = 8.430
+
+[units.rear_axle]
+position = 9.300
+track = 2.300
+tyre_width = 0.30
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV4, «Truck and Semi-trailer»: largo 15,2, ancho 2,6, voladizos 1,2 y 1,8 y batallas «4.8 + 8.4 = 13.2» m"
+variant = "Standard"
+fields = ["length", "width", "wheelbase", "front_overhang", "rear_overhang"]
+derived = "La fila no cierra: suma 1,2 + 13,2 + 1,8 = 16,2 m, y su largo impreso es 15,2. Se toman su largo, su ancho, su voladizo delantero y sus batallas, que llegan al último eje (la fuente siguiente), y detrás de él queda lo que falta: 15,20 − 1,20 − 13,20 = 0,80 m, y no 1,8. Con los 1,8 m ahí, el conjunto mediría 16,2 m: por dentro barrería lo mismo, y al entrar en un giro la cola saldría 3 cm más (prueba crates/steerline_engine/tests/mrb.rs). La cola del tracto, que el manual no acota, va 1,35 m detrás del centro de su eje trasero, como en los de AASHTO de la biblioteca"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, con las mismas cifras; Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7, el mismo vehículo, acotado: «1.2», «4.8», «7.2», «1.2», «0.6» y «15.0m»; su pie: «15m overall»"
+variant = "Standard"
+fields = ["rear_overhang", "towed_from_hitch"]
+derived = "Hasta dónde llegan las batallas. El apartado de los vehículos del manual de Sudán del Sur y su tabla son los del manual de Etiopía para los mismos caminos, cifra por cifra (Ethiopian Roads Authority, Design Manual for Low Volume Roads, Part D, 2011, pp. D-47 y D-48), en el que se basa (Preparation of a Design Manual for Low Volume Roads in South Sudan, First Review Report, agosto de 2012, acta de la segunda reunión del grupo técnico, p. 2). En la figura, el semirremolque lleva dos ejes separados 1,2 m: los 8,4 m de la fila llegan al último (7,2 + 1,2), y sus 1,8 m de voladizo salen del penúltimo (1,2 + 0,6), así que la fila cuenta dos veces esa separación. La figura suma 15,0 m; aquí se conserva el largo que imprime el manual de Sudán del Sur, 15,2 (lado seguro), y la cola queda 0,20 m más larga que en ella. El par se trata con un eje equivalente en su centro, a 7,20 + 0,60 = 7,80 m del eje trasero del tracto y a 0,60 + 0,80 = 1,40 m de la cola. Leída la fila sin la figura, con el pivote sobre el eje del tracto y los 8,4 m hasta el centro del par, en el giro de 180° el conjunto barrería lo mismo, a 1 cm (prueba crates/steerline_engine/tests/mrb.rs)"
+
+[[sources]]
+document = "Administração Nacional de Estradas (Mozambique) · Manual de Dimensionamento Geométrico (2019)"
+locator = "Figura 4-3 «Dimensões e raio de viragem para uma combinação Semi-Reboque», p. 43: la misma figura del manual de Etiopía, más nítida, con el arco que traza el frente del semirremolque al girar"
+variant = "Standard"
+fields = ["hitch_from_rear_axle", "towed_from_hitch", "unit2.front_overhang", "unit2.length"]
+derived = "El pivote, que ni la tabla ni la figura acotan, se toma como en los de Etiopía y de Mozambique, que son el mismo vehículo: en el centro del arco. Leído a ±0,02 m, con los 15,0 m de largo como escala, queda a 5,38 m del frente del tracto, y el arco corta los costados a 4,50 m; en la figura de Etiopía, a ±0,05 m, a 5,41 y 4,47. El pivote va entonces 0,62 m delante del eje trasero del tracto, redondeado a 0,63 m, hacia el lado que más barre, y el frente del semirremolque, 0,87 m delante del pivote: 7,80 + 0,63 = 8,43 m del pivote al eje equivalente, y 0,87 + 8,43 + 1,40 = 10,70 m de largo"
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV4, «Truck and Semi-trailer»: la tabla da el ancho, 2,6 m, pero no vías ni neumáticos"
+variant = "Standard"
+fields = ["track", "tyre_width"]
+derived = "Supuesto del complemento, del lado seguro: el manual no da vías ni neumáticos, así que el borde exterior de cada rueda se pone en el costado de la carrocería (vía + ancho de neumático = ancho), con un neumático de 0,30 m, como en la mayoría de los vehículos de diseño de la biblioteca: vía = 2,60 − 0,30 = 2,300 m en todos los ejes. Así las trazas de las ruedas quedan iguales o por fuera de las reales"
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV4, «Truck and Semi-trailer»: «Minimum Turning Radius (m)», 13,7; el manual no dice dónde lo mide, y no dibuja sus vehículos: remite a los diagramas de su Geometric Design Manual de 2006, que no se leyó"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "El radio se lee en la rueda delantera exterior, como en los vehículos de Etiopía, de cuyo manual viene la tabla (la fuente siguiente), y se pone en su borde exterior, en el costado de la carrocería: δ = atan(L / (√(R² − L²) − w / 2)), con L = 4,80 m, w = 2,60 m y R = 13,70 m: atan(4,80 / (√(13,70² − 4,80²) − 1,30)) = 22,599°, redondeado hacia abajo (prueba crates/steerline_engine/tests/published_radius.rs). La figura de Etiopía traza el giro con 12,5 m en esa rueda, y pediría un ángulo mayor: se toma el radio de la tabla (lado seguro). A ese ángulo, la esquina delantera exterior de la carrocería pasa a 14,17 m, y en el giro de 180°, con esa rueda en su radio desde el inicio, el conjunto barre 7,24 m (prueba crates/steerline_engine/tests/mrb.rs). El manual no da un ángulo máximo de articulación, y no se fija"
+
+[[sources]]
+document = "Ethiopian Roads Authority (Etiopía) · Geometric Design Manual (2013)"
+locator = "Table 5-2 «Design Vehicle Characteristics», p. 5-5, fila DV4, con las mismas cifras; Figure 5-3 «Dimensions and Turning Radius for a Semi-Trailer Combination», p. 5-7: traza el radio de giro hasta la trayectoria «OUTER FRONT WHEEL», la de la rueda delantera exterior"
+variant = "Standard"
+fields = ["max_steer"]
+derived = "Dónde se mide el radio. El apartado de los vehículos del manual de Sudán del Sur y su tabla son los del manual de Etiopía para los mismos caminos, cifra por cifra (Ethiopian Roads Authority, Design Manual for Low Volume Roads, Part D, 2011, pp. D-47 y D-48), en el que se basa (Preparation of a Design Manual for Low Volume Roads in South Sudan, First Review Report, agosto de 2012, acta de la segunda reunión del grupo técnico, p. 2). El manual geométrico de esa misma administración, el de esta fuente, da la misma tabla y dibuja el giro del DV4"
+
+[[sources]]
+document = "Ministry of Roads and Bridges (Sudán del Sur) · South Sudan Low Volume Roads Design Manual, volumen 1: Road Design (MRB, junio de 2013)"
+locator = "Table 6.2 «Design vehicle characteristics», p. 55, fila DV4, «Truck and Semi-trailer»: da el largo y el ancho, sin dibujar la planta"
+variant = "Standard"
+fields = ["corner_chamfer"]
+derived = "Supuesto del complemento: esquinas vivas (chaflán 0), la forma más ancha de la carrocería"

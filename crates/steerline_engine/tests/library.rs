@@ -238,10 +238,10 @@ fn every_builtin_height_passes_the_contributor_check() {
 #[test]
 fn builtin_ids_are_unique_and_none_is_dropped() {
     let mut ids: Vec<String> = builtin().into_iter().map(|v| v.id).collect();
-    assert_eq!(ids.len(), 442);
+    assert_eq!(ids.len(), 446);
     ids.sort();
     ids.dedup();
-    assert_eq!(ids.len(), 442);
+    assert_eq!(ids.len(), 446);
 }
 
 #[test]
@@ -410,6 +410,7 @@ fn every_builtin_names_its_silhouette() {
             | "et-era-utilitario"
             | "ug-urdm-utilitario"
             | "ug-urdm-automovil"
+            | "ss-mrb-utilitario"
             | "aashto-p" => Auto,
             "yutong-e9"
             | "yutong-e12"
@@ -493,6 +494,7 @@ fn every_builtin_names_its_silhouette() {
             | "ug-urdm-bus"
             | "sl-slra-bus"
             | "lr-mpw-bus"
+            | "ss-mrb-bus"
             | "aashto-s-bus-12" => Bus,
             "redevu-camion-2-ejes"
             | "aashto-su-12"
@@ -602,6 +604,7 @@ fn every_builtin_names_its_silhouette() {
             | "ug-urdm-camion"
             | "sl-slra-camion"
             | "lr-mpw-camion"
+            | "ss-mrb-camion"
             | "aashto-s-bus-11" => Camion,
             "aashto-wb-12"
             | "aashto-wb-19"
@@ -697,6 +700,7 @@ fn every_builtin_names_its_silhouette() {
             | "ug-urdm-semirremolque-17"
             | "ug-urdm-semirremolque-21"
             | "sl-slra-semirremolque"
+            | "ss-mrb-semirremolque"
             | "aashto-wb-33d" => Semirremolque,
             "redevu-bus-articulado-clase-c"
             | "dg2018-ba-1"

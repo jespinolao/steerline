@@ -1338,6 +1338,10 @@ mod tests {
             (Standard::ZmRda2019, "Fricción: según la tabla RDA 2019"),
             (Standard::MwLvrm2020, "Fricción: según la tabla LVRM 2020"),
             (Standard::EtEra2013, "Fricción: según la tabla ERA 2013"),
+            (
+                Standard::SsMrb2013,
+                "Fricción: según la tabla MRB 2013 sin pavimentar",
+            ),
         ] {
             let settings = SpeedSettings {
                 standard,

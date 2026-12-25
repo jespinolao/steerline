@@ -229,6 +229,7 @@ The **Standard** section of the **Steerline settings** dialog has the **Side fri
 - **RDA 2019 (Zambia)**: based on Table A1-2 of the *Low Volume Roads Manual* of the Road Development Agency (volume 2, November 2019), the row for paved roads; from 30 to 120 km/h. On a street, the manual gives less at 30 and 40 km/h, 0.19 and 0.18, and on unpaved roads, less at every speed: write that value in the **Side friction** field.
 - **LVRM 2020 (Malawi)**: based on Table A1-2 of the *Low Volume Roads Manual*, volume 2 (2020), the manual for roads and streets with little traffic, the row for paved roads; from 30 to 120 km/h. On unpaved roads the manual gives less, and so it does on urban streets at 30 and 40 km/h, 0.19 and 0.18: write that value in the **Side friction** field.
 - **ERA 2013 (Ethiopia)**: based on the *Geometric Design Manual – 2013* of the Ethiopian Roads Authority, the smaller of its two tables for paved roads, Table 8-1 and Table B-1; from 20 to 120 km/h. On unpaved roads the manual gives less: write that value in the **Side friction** field.
+- **MRB 2013 unpaved (South Sudan)**: based on Table 6.13 of the *South Sudan Low Volume Roads Design Manual* (volume 1, 2013) of the Ministry of Roads and Bridges, the row for unpaved roads; from 20 to 80 km/h. For paved roads the manual gives only ranges, and its minimum radii are those of Ethiopia's manual: use **ERA 2013 (Ethiopia)**.
 
 The tables of Japan, Korea and China are comfort values, for the curves of a road, and Ghana's repeats the Japanese one: at maneuvering speed they are the lowest. In a 15 m curve without superelevation, those of Japan and Ghana give 16.9 km/h, those of Korea and China, 17.5 km/h, and the others, from 18.0 km/h (the DG-2018, the LO 30/2013, the BC MoTI 2019 and the RGDM 2011) to 24.7 km/h (the SCT).
 
@@ -1018,6 +1019,15 @@ And two design vehicles of Liberia, a bus and a truck, of the four in the *Manua
 |---|---|---|
 | `lr-mpw-bus` | Bus, 12.20 m | Single unit bus |
 | `lr-mpw-camion` | Truck, 11.00 m | Single unit truck (11 m long) |
+
+And four design vehicles of South Sudan, those of the *South Sudan Low Volume Roads Design Manual* (volume 1, 2013) of its Ministry of Roads and Bridges (MRB), the manual for roads with fewer than 300 vehicles a day: a 4×4, a truck, a bus and a tractor-semitrailer. They are Ethiopia's, whose manual their table comes from, with the same angles and a semi-trailer whose tail is 0.20 m longer. The table does not say where the turning radius is measured: it is read at the outer front wheel, as on Ethiopia's. The row of the tractor-semitrailer adds up to 1.0 m more than its length: it takes the printed length, 15.20 m, and its tail is 1.0 m shorter behind the last axle. The bus is 12.10 m long, like its row, and not the 12.8 m that the text on passing places gives it, which is its turning radius. The 4×4 is 2.33 m high, like the Toyota Land Cruiser 78 with its roof rack, and not the 1.3 m that the table prints. The manual does not draw the turns of these vehicles: besides its table, they are compared with the widening of its curves and with the tightest curve of each class of road. Their sources and what was derived or assumed are in the same document:
+
+| Id | Vehicle | Class |
+|---|---|---|
+| `ss-mrb-utilitario` | 4×4 utility vehicle DV1, 5.80 m | 4x4 Utility |
+| `ss-mrb-camion` | Truck DV2, 11.00 m | Single unit truck |
+| `ss-mrb-bus` | Bus DV3, 12.10 m | Single Unit bus |
+| `ss-mrb-semirremolque` | Tractor-semitrailer DV4, 15.20 m | Truck and Semi-trailer |
 
 The library also includes [21 commercial profiles with technical sheets](fuentes-vehiculos-comerciales.md), grouped by type: cars, sedan, SUV, pickups, vans, trucks, tractor units and buses. Each sheet identifies the market of the variant, the tire size and the published turning figure.
 

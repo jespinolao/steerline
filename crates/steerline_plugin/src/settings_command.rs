@@ -508,7 +508,8 @@ mod tests {
                 "RGDM 2011 (Tanzania)",
                 "RDA 2019 (Zambia)",
                 "LVRM 2020 (Malaui)",
-                "ERA 2013 (Etiopía)"
+                "ERA 2013 (Etiopía)",
+                "MRB 2013 sin pavimentar (Sudán del Sur)"
             ]
         );
         assert_eq!(index, 0);

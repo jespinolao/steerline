@@ -88,6 +88,7 @@ Steerline은 [Open CAD Studio](https://www.opencadstudio.com)(OCS)용 네이티�
 | 라이베리아 | MPW | 2 | — |
 | 가나 | RDG | 7 | RDG 2023 |
 | 나이지리아 | FMW | 4 | AASHTO |
+| 남수단 | MRB | 4 | MRB 2013 (비포장도로) |
 | 에티오피아 | ERA | 4 | ERA 2013 |
 | 우간다 | URDM | 6 | — |
 | 케냐 | RDM 1.3 | 9 | RDM 1.3 |

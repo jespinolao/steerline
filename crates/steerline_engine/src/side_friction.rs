@@ -161,6 +161,10 @@ pub enum Standard {
     /// pavimentadas.
     #[serde(rename = "era-2013")]
     EtEra2013,
+    /// Basada en el manual de los caminos de poco tránsito de Sudán del Sur (MRB,
+    /// 2013): la fila de los caminos sin pavimentar.
+    #[serde(rename = "mrb-2013")]
+    SsMrb2013,
 }
 
 /// Basada en el Manual de Carreteras, Vol. 3, ed. 2020, del MOP (Chile):
@@ -887,9 +891,27 @@ const ET_ERA2013: &[(f64, f64)] = &[
     (120.0, 0.1),
 ];
 
+/// La del Ministry of Roads and Bridges (MRB) de Sudán del Sur, *South Sudan Low
+/// Volume Roads Design Manual*, volumen 1 (junio de 2013): Table 6.13 «Recommended
+/// minimum horizontal radii of curvature: unpaved roads (m)», p. 73, fila «Side
+/// Friction Factor», por velocidad de proyecto. Es la de los caminos sin
+/// pavimentar, la única que el manual da por velocidad: en los pavimentados da solo
+/// un intervalo en cada extremo, de 0,18 a 0,30 a 20 km/h y de 0,14 a 0,18 a 80
+/// km/h (p. 72). No cubre bajo 20 km/h ni sobre 80 km/h.
+const SS_MRB2013: &[(f64, f64)] = &[
+    (20.0, 0.19),
+    (25.0, 0.17),
+    (30.0, 0.165),
+    (40.0, 0.15),
+    (50.0, 0.14),
+    (60.0, 0.12),
+    (70.0, 0.11),
+    (80.0, 0.1),
+];
+
 impl Standard {
     /// Las normas, en el orden en que se ofrecen.
-    pub const ALL: [Standard; 36] = [
+    pub const ALL: [Standard; 37] = [
         Standard::Mop,
         Standard::Aashto,
         Standard::Es31Ic,
@@ -926,6 +948,7 @@ impl Standard {
         Standard::ZmRda2019,
         Standard::MwLvrm2020,
         Standard::EtEra2013,
+        Standard::SsMrb2013,
     ];
 
     /// Su tabla: pares (km/h, f), de menor a mayor velocidad.
@@ -967,6 +990,7 @@ impl Standard {
             Standard::ZmRda2019 => ZM_RDA2019,
             Standard::MwLvrm2020 => MW_LVRM2020,
             Standard::EtEra2013 => ET_ERA2013,
+            Standard::SsMrb2013 => SS_MRB2013,
         }
     }
 
@@ -1009,6 +1033,7 @@ impl Standard {
             Standard::ZmRda2019 => "rda-2019",
             Standard::MwLvrm2020 => "lvrm-2020",
             Standard::EtEra2013 => "era-2013",
+            Standard::SsMrb2013 => "mrb-2013",
         }
     }
 

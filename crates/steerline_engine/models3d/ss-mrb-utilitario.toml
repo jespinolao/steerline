@@ -1,0 +1,13 @@
+# Utilitario 4×4 DV1 5,80 m (MRB): ficha de forma del modelo 3D. Vehículo de
+# diseño de Sudán del Sur (MRB, 2013): un 4×4 de trabajo con la forma de la
+# serie 70 de Toyota, el mismo de los manuales de Mozambique y de Etiopía, a
+# las medidas de su archivo, con el techo a 2,08 m y sobre él una parrilla
+# metálica hasta los 2,33 m. Solo cambia el color.
+base = "mz-ane-utilitario"
+vehicles = ["ss-mrb-utilitario"]
+style = "suv"
+doors = 4
+
+[colors]
+paint = [240, 240, 235]
+paint_note = "color de catálogo: blanco, el corriente de los 4×4 de trabajo de la serie 70 de Toyota, en un tono suave"

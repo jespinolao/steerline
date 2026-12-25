@@ -238,7 +238,7 @@ const MTO_LCV: LockToLock = LockToLock {
 /// norma lo da, con el de ella; y los demás de diseño, con los 6 s de
 /// Austroads (su clase, como «automóvil» o «semirremolque», podría darles el
 /// de Auckland Transport).
-static BY_ID: [(&str, LockToLock); 356] = [
+static BY_ID: [(&str, LockToLock); 360] = [
     ("ficha-dumper-cat-745", CAT_745),
     ("aashto-p", STANDARD),
     ("aashto-su-9", STANDARD),
@@ -595,6 +595,10 @@ static BY_ID: [(&str, LockToLock); 356] = [
     ("sl-slra-semirremolque", STANDARD),
     ("lr-mpw-bus", STANDARD),
     ("lr-mpw-camion", STANDARD),
+    ("ss-mrb-utilitario", STANDARD),
+    ("ss-mrb-camion", STANDARD),
+    ("ss-mrb-bus", STANDARD),
+    ("ss-mrb-semirremolque", STANDARD),
 ];
 
 /// Un tipo de vehículo de las láminas de Auckland Transport: las clases de

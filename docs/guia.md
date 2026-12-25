@@ -229,6 +229,7 @@ La sección **Norma** del cuadro **Configuración de Steerline** tiene la lista 
 - **RDA 2019 (Zambia)**: basada en la Table A1-2 del *Low Volume Roads Manual* de la Road Development Agency (volumen 2, noviembre de 2019), fila de los caminos pavimentados; de 30 a 120 km/h. En una calle, el manual da menos a 30 y a 40 km/h, 0,19 y 0,18, y en los caminos no pavimentados, menos a toda velocidad: escriba ese valor en la casilla **Fricción lateral**.
 - **LVRM 2020 (Malaui)**: basada en la Table A1-2 del *Low Volume Roads Manual*, volumen 2 (2020), el manual de los caminos y las calles de poco tránsito, fila de los caminos pavimentados; de 30 a 120 km/h. En los no pavimentados, el manual da menos, y en las calles urbanas, también a 30 y 40 km/h, 0,19 y 0,18: escriba ese valor en la casilla **Fricción lateral**.
 - **ERA 2013 (Etiopía)**: basada en el *Geometric Design Manual – 2013* de la Ethiopian Roads Authority, la menor de sus dos tablas de las carreteras pavimentadas, la Table 8-1 y la Table B-1; de 20 a 120 km/h. En las no pavimentadas, el manual da menos: escriba ese valor en la casilla **Fricción lateral**.
+- **MRB 2013 sin pavimentar (Sudán del Sur)**: basada en la Table 6.13 del *South Sudan Low Volume Roads Design Manual* (volumen 1, 2013), del Ministry of Roads and Bridges, la fila de los caminos sin pavimentar; de 20 a 80 km/h. En los pavimentados, el manual solo da intervalos, y sus radios mínimos son los del manual de Etiopía: use **ERA 2013 (Etiopía)**.
 
 Las tablas de Japón, de Corea y de China son de comodidad, para las curvas de una vía, y la de Ghana repite la japonesa: a velocidad de maniobra son las más bajas. En una curva de 15 m de radio sin peralte dan 16,9 km/h, las de Japón y de Ghana, y 17,5 km/h, las de Corea y de China, y las demás, de 18,0 km/h (la DG-2018, la LO 30/2013, la BC MoTI 2019 y la RGDM 2011) a 24,7 km/h (la SCT).
 
@@ -1018,6 +1019,15 @@ Y dos vehículos de diseño de Liberia, un bus y un camión, de los cuatro del *
 |---|---|---|
 | `lr-mpw-bus` | Bus, 12,20 m | Single unit bus |
 | `lr-mpw-camion` | Camión, 11,00 m | Single unit truck (11 m long) |
+
+Y cuatro vehículos de diseño de Sudán del Sur, los del *South Sudan Low Volume Roads Design Manual* (volumen 1, 2013) de su Ministry of Roads and Bridges (MRB), el manual de los caminos con menos de 300 vehículos al día: un 4×4, un camión, un bus y un tracto con semirremolque. Son los de Etiopía, de cuyo manual viene su tabla, con los mismos ángulos y 0,20 m más de cola en el semirremolque. La tabla no dice dónde se mide el radio de giro: se lee en la rueda delantera exterior, como en los de Etiopía. La fila del tracto con semirremolque suma 1,0 m más que su largo: se toma el largo impreso, 15,20 m, y su cola queda 1,0 m más corta detrás del último eje. El bus mide los 12,10 m de su fila, y no los 12,8 que le da el texto de los apartaderos, que son su radio de giro. El 4×4 mide 2,33 m de alto, los del Toyota Land Cruiser 78 con su parrilla de techo, y no los 1,3 m que imprime la tabla. El manual no dibuja los giros de estos vehículos: además de su tabla, se los compara con el sobreancho de sus curvas y con la curva más cerrada de cada clase de camino. Sus fuentes y lo que se derivó o supuso están en el mismo documento:
+
+| Id | Vehículo | Clase |
+|---|---|---|
+| `ss-mrb-utilitario` | Utilitario 4×4 DV1, 5,80 m | 4x4 Utility |
+| `ss-mrb-camion` | Camión DV2, 11,00 m | Single unit truck |
+| `ss-mrb-bus` | Bus DV3, 12,10 m | Single Unit bus |
+| `ss-mrb-semirremolque` | Tracto con semirremolque DV4, 15,20 m | Truck and Semi-trailer |
 
 La biblioteca incluye también [21 perfiles comerciales con fichas técnicas](fuentes-vehiculos-comerciales.md), agrupados por tipo: automóviles, sedán, SUV, pickups, furgones, camiones, tractocamiones y buses. Cada ficha identifica el mercado de la variante, la medida del neumático y el giro publicado.
 
