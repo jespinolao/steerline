@@ -83,6 +83,11 @@ pub struct Frame {
     pub units: Vec<UnitPose>,
     /// Ángulo de dirección de la bicicleta en la primera unidad; > 0 a la izquierda.
     pub steer: f64,
+    /// El mismo ángulo justo al llegar a esta postura; en la de partida, el que
+    /// traía o, con dirección solo trasera, el de su primer tramo. Avanzando,
+    /// `steer` es el de la mitad del paso con que se llegó, y donde el volante gira,
+    /// las ruedas van medio paso más allá.
+    pub arrives: f64,
     /// `articulation[i]`: rumbo de la unidad i menos el de la unidad i + 1, en (−π, π].
     pub articulation: Vec<f64>,
     /// Si se llegó a esta postura en marcha atrás. Una cúspide es la última
@@ -394,10 +399,18 @@ fn run_guides(
             .windows(2)
             .map(|w| wrap(w[0].heading - w[1].heading))
             .collect();
+        // Avanzando, y al partir, el rumbo del recorrido es el de las ruedas
+        // delanteras; en marcha atrás la dirección ya es la de la postura.
+        let arrives = if rear_only || (k > 0 && g.reverse.is_some()) {
+            steer
+        } else {
+            wrap(g.pose.heading - units[0].heading)
+        };
         frames.push(Frame {
             s: g.s,
             units: units.clone(),
             steer,
+            arrives,
             articulation,
             reverse: g.reverse.is_some(),
             halves: halves.as_ref().map_or_else(Vec::new, Halves::poses),
@@ -409,6 +422,9 @@ fn run_guides(
         frames[0].steer = initial_reverse
             .filter(|_| ratio != 0.0)
             .unwrap_or(frames[1].steer);
+        if rear_only {
+            frames[0].arrives = frames[0].steer;
+        }
     }
     frames
 }
@@ -481,6 +497,7 @@ fn run_frame_steer(frame: FrameSteer, start: Pose, guides: &[Sampled], mut psi: 
         s,
         units: vec![frame.body(at, psi)],
         steer: frame.equivalent(psi),
+        arrives: frame.equivalent(psi),
         articulation: Vec::new(),
         reverse: false,
         halves: frame.frames(at, psi).to_vec(),

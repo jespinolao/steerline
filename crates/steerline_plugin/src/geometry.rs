@@ -2628,6 +2628,7 @@ mod tests {
                 s,
                 units: Vec::new(),
                 steer: 0.0,
+                arrives: 0.0,
                 articulation: Vec::new(),
                 reverse: false,
                 halves: Vec::new(),

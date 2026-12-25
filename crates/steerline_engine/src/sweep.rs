@@ -101,15 +101,58 @@ const STRAIGHT: f64 = 1e-5;
 /// lugar (`Frame::pivot`): 2°.
 const TYRE_TURN_STEP: f64 = std::f64::consts::PI / 90.0;
 
+/// Un neumático en planta: un rectángulo de su diámetro
+/// (`plan_view::tyre_diameters`) por su ancho.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Tyre {
+    /// Su centro, en m por delante del eje trasero de su unidad y a la
+    /// izquierda.
+    pub ahead: f64,
+    pub left: f64,
+    /// Su largo (el diámetro) y su ancho, en m.
+    pub length: f64,
+    pub width: f64,
+}
+
+impl Tyre {
+    /// Sus esquinas en los ejes de su unidad, girado `angle` alrededor de su
+    /// centro y agrandado `grow` veces desde él.
+    pub(crate) fn corners(&self, angle: f64, grow: f64) -> [(f64, f64); 4] {
+        let (half_length, half_width) = (grow * self.length / 2.0, grow * self.width / 2.0);
+        let (s, c) = angle.sin_cos();
+        [
+            (half_length, half_width),
+            (half_length, -half_width),
+            (-half_length, -half_width),
+            (-half_length, half_width),
+        ]
+        .map(|(u, v)| (self.ahead + u * c - v * s, self.left + u * s + v * c))
+    }
+
+    /// Sus esquinas, con la unidad en `pose`, en los ángulos por los que pasa al
+    /// girar en su lugar de `from` a `to`: a no más de `TYRE_TURN_STEP` uno del
+    /// otro, del primero al último. Cada rectángulo va agrandado desde su centro
+    /// en 1 / cos(paso / 2): así la cuerda entre dos posiciones seguidas de una
+    /// esquina pasa por fuera de su arco, y la envolvente convexa de dos
+    /// rectángulos seguidos cubre todo lo que el neumático barre entre ellos
+    /// (del lado seguro).
+    pub(crate) fn turning(&self, pose: &UnitPose, from: f64, to: f64) -> Vec<[(f64, f64); 4]> {
+        let n = ((to - from).abs() / TYRE_TURN_STEP).ceil().max(1.0) as usize;
+        let step = (to - from) / n as f64;
+        let grow = 1.0 / (step / 2.0).cos();
+        (0..=n)
+            .map(|i| {
+                self.corners(from + step * i as f64, grow)
+                    .map(|(ahead, left)| pose.world_point(ahead, left))
+            })
+            .collect()
+    }
+}
+
 /// Un neumático de la primera unidad que gira con el volante.
 #[derive(Debug, Clone, Copy)]
 struct SteeredTyre {
-    /// Su centro, en m por delante del eje trasero y a la izquierda.
-    ahead: f64,
-    left: f64,
-    /// En planta: su largo (el diámetro) y su ancho, en m.
-    length: f64,
-    width: f64,
+    tyre: Tyre,
     /// Su distancia (m) por delante de la recta del centro de giro.
     lever: f64,
 }
@@ -120,8 +163,7 @@ struct SteeredTyre {
 /// también los del eje trasero (`rear_group`); con dirección solo trasera,
 /// los del eje trasero. Por deslizamiento ninguno, porque sus ruedas no
 /// giran, ni con articulación del bastidor, que no gira detenida. Cada uno
-/// es un rectángulo de su diámetro (`plan_view::tyre_diameters`) por su
-/// ancho, que gira alrededor de su centro.
+/// gira alrededor de su centro.
 struct Steered {
     tyres: Vec<SteeredTyre>,
     /// La distancia de la recta del centro de giro al eje cuyo centro da el
@@ -163,10 +205,12 @@ impl Steered {
             };
             for side in sides {
                 tyres.push(SteeredTyre {
-                    ahead,
-                    left: side * axle.track / 2.0,
-                    length,
-                    width: axle.tyre_width,
+                    tyre: Tyre {
+                        ahead,
+                        left: side * axle.track / 2.0,
+                        length,
+                        width: axle.tyre_width,
+                    },
                     lever: ahead - line,
                 });
             }
@@ -187,21 +231,9 @@ impl Steered {
         Steered { tyres, base }
     }
 
-    /// El ángulo de `tyre` con la dirección de la bicicleta `steer`: su plano
-    /// es perpendicular a la recta que lo une con el centro de giro
-    /// (Ackermann), a R = base / tan δ de la recta de los ejes.
-    fn angle(&self, tyre: &SteeredTyre, steer: f64) -> f64 {
-        let t = steer.tan();
-        (tyre.lever * t).atan2(self.base - tyre.left * t)
-    }
-
     /// Las esquinas de `tyre`, con la unidad en `pose`, en los ángulos por los
-    /// que pasa al girar en su lugar de la dirección `from` a la `to`: a no
-    /// más de `TYRE_TURN_STEP` uno del otro, del primero al último. Cada
-    /// rectángulo va agrandado desde su centro en 1 / cos(paso / 2): así la
-    /// cuerda entre dos posiciones seguidas de una esquina pasa por fuera de
-    /// su arco, y la envolvente convexa de dos rectángulos seguidos cubre todo
-    /// lo que el neumático barre entre ellos (del lado seguro).
+    /// que pasa al girar en su lugar de la dirección `from` a la `to`
+    /// (`Tyre::turning`).
     fn turn(
         &self,
         tyre: &SteeredTyre,
@@ -209,26 +241,19 @@ impl Steered {
         from: f64,
         to: f64,
     ) -> Vec<[(f64, f64); 4]> {
-        let (a, b) = (self.angle(tyre, from), self.angle(tyre, to));
-        let n = ((b - a).abs() / TYRE_TURN_STEP).ceil().max(1.0) as usize;
-        let step = (b - a) / n as f64;
-        let grow = 1.0 / (step / 2.0).cos();
-        let (half_length, half_width) = (grow * tyre.length / 2.0, grow * tyre.width / 2.0);
-        (0..=n)
-            .map(|i| {
-                let (s, c) = (a + step * i as f64).sin_cos();
-                [
-                    (half_length, half_width),
-                    (half_length, -half_width),
-                    (-half_length, -half_width),
-                    (-half_length, half_width),
-                ]
-                .map(|(u, v)| {
-                    pose.world_point(tyre.ahead + u * c - v * s, tyre.left + u * s + v * c)
-                })
-            })
-            .collect()
+        let angle = |steer| ackermann(tyre.lever, self.base, tyre.tyre.left, steer);
+        tyre.tyre.turning(pose, angle(from), angle(to))
     }
+}
+
+/// El ángulo de un neumático con la dirección de la bicicleta `steer`: su plano
+/// es perpendicular a la recta que lo une con el centro de giro (Ackermann), a
+/// R = `base` / tan δ de la recta de los ejes. `lever` es su distancia por
+/// delante de la recta del centro de giro y `left`, a la izquierda del eje de la
+/// carrocería.
+pub(crate) fn ackermann(lever: f64, base: f64, left: f64, steer: f64) -> f64 {
+    let t = steer.tan();
+    (lever * t).atan2(base - left * t)
 }
 
 /// Una polilínea abierta, en metros.
@@ -307,7 +332,7 @@ pub fn sweep(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
 /// entre los dos en la unión. Un chaflán es de las esquinas de la máquina, no
 /// de la unión: cada bastidor se alarga ahí lo que mide, y las esquinas que
 /// corta quedan dentro del otro. `None` en los demás vehículos.
-fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> {
+pub(crate) fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> {
     let (front_arm, rear_arm) = vehicle.declared_joint()?;
     if !frames.iter().all(|f| f.halves.len() == 2) {
         return None;
@@ -364,6 +389,7 @@ fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> 
         .map(|f| Frame {
             units: f.halves.clone(),
             steer: 0.0,
+            arrives: 0.0,
             articulation: vec![wrap(f.halves[0].heading - f.halves[1].heading)],
             halves: Vec::new(),
             ..f.clone()
@@ -554,18 +580,23 @@ fn body(vehicle: &Vehicle, frames: &[Frame]) -> Vec<Vec<(f64, f64)>> {
             (0..piece.steps.len()).map(|step| piece.hull(&pieces.poses, step, &mut points)),
         );
     }
-    union_of(&hulls)
+    union_of(&hulls, &mut || {})
 }
 
 /// La unión de unas envolventes convexas, en el orden del recorrido.
 ///
 /// Unir todo de una vez es casi cuadrático: cada envolvente se superpone con
 /// cientos de vecinas. Se une por tandas de pasos seguidos y luego de a pares,
-/// como un árbol: cada unión solo ve lo que queda del borde.
-pub(crate) fn union_of(hulls: &[Vec<[f64; 2]>]) -> Vec<Vec<(f64, f64)>> {
-    let mut level: Vec<Rings> = hulls.chunks(UNION_BATCH).map(union).collect();
+/// como un árbol: cada unión solo ve lo que queda del borde. Llama a `rest` antes
+/// de cada una: con cientos de miles tarda segundos.
+pub(crate) fn union_of(hulls: &[Vec<[f64; 2]>], rest: &mut dyn FnMut()) -> Vec<Vec<(f64, f64)>> {
+    let mut join = |rings: &[Vec<[f64; 2]>]| {
+        rest();
+        union(rings)
+    };
+    let mut level: Vec<Rings> = hulls.chunks(UNION_BATCH).map(&mut join).collect();
     while level.len() > 1 {
-        level = level.chunks(2).map(|pair| union(&pair.concat())).collect();
+        level = level.chunks(2).map(|pair| join(&pair.concat())).collect();
     }
     level
         .pop()
@@ -581,6 +612,8 @@ pub(crate) fn union_of(hulls: &[Vec<[f64; 2]>]) -> Vec<Vec<(f64, f64)>> {
 pub(crate) struct Pieces {
     pub poses: Poses,
     pub all: Vec<Piece>,
+    /// Por unidad, los pasos con que se barren sus piezas (`straight_runs`).
+    pub steps: Vec<Steps>,
 }
 
 /// Los pasos de una pieza, en orden de recorrido: de qué `Frame` a cuál.
@@ -627,12 +660,14 @@ impl Pieces {
             runs.map(|(from, to)| (from as u32, to as u32)).collect()
         };
         let mut all = Vec::new();
+        let mut steps = Vec::with_capacity(local.len());
         for (i, unit) in vehicle.units.iter().enumerate() {
             let own = runs(&[(i, reach(&local[i]))]);
             all.extend(parts_local(unit).into_iter().map(|part| Piece {
                 shape: Shape::Fixed(part.into_iter().map(|q| (i, q)).collect()),
                 steps: own.clone(),
             }));
+            steps.push(own);
         }
         for (i, pair) in vehicle.units.windows(2).enumerate() {
             let (lead, towed) = (&pair[0], &pair[1]);
@@ -667,6 +702,7 @@ impl Pieces {
         Pieces {
             poses: Poses::new(frames),
             all,
+            steps,
         }
     }
 }
@@ -692,28 +728,40 @@ impl Piece {
         })
     }
 
-    /// Suma a `out` sus vértices en el `Frame` `k`, si se mueve con el vehículo.
-    pub(crate) fn at(&self, poses: &Poses, k: usize, out: &mut Vec<(f64, f64)>) {
+    /// La unidad que la lleva; de las que unen dos, la que tira.
+    pub(crate) fn unit(&self) -> usize {
+        match &self.shape {
+            Shape::Fixed(ends) => ends.first().map_or(0, |end| end.0),
+            Shape::Pole(pole) => pole.anchors()[0].0,
+            Shape::Placed(_) => 0,
+        }
+    }
+
+    /// Si se mueve con el vehículo; no, lo que barre un neumático detenido.
+    pub(crate) fn rolls(&self) -> bool {
+        !matches!(self.shape, Shape::Placed(_))
+    }
+
+    /// Suma a `out` sus vértices en el `Frame` `k`, uno de los del paso `step`.
+    pub(crate) fn at(&self, poses: &Poses, step: usize, k: usize, out: &mut Vec<(f64, f64)>) {
         match &self.shape {
             Shape::Fixed(ends) => out.extend(ends.iter().map(|&(unit, q)| poses.place(k, unit, q))),
             Shape::Pole(pole) => {
                 let ends = pole.anchors().map(|(unit, q)| poses.place(k, unit, q));
                 out.extend(Pole::bar(ends, POLE_HALF, [0.0, 1.0]));
             }
-            Shape::Placed(_) => {}
+            Shape::Placed(placed) => out.extend_from_slice(&placed[step]),
         }
     }
 
     /// Deja en `out` los vértices de sus dos posturas en el paso `step`.
     pub(crate) fn points(&self, poses: &Poses, step: usize, out: &mut Vec<(f64, f64)>) {
         out.clear();
-        if let Shape::Placed(placed) = &self.shape {
-            out.extend_from_slice(&placed[step]);
-            return;
-        }
         let (from, to) = self.steps[step];
-        self.at(poses, from as usize, out);
-        self.at(poses, to as usize, out);
+        self.at(poses, step, from as usize, out);
+        if self.rolls() {
+            self.at(poses, step, to as usize, out);
+        }
     }
 
     /// Lo que barre en el paso `step`: la envolvente convexa de sus dos posturas,
@@ -872,16 +920,23 @@ fn union(rings: &[Vec<[f64; 2]>]) -> Rings {
 
 /// Envolvente convexa de `points`, antihoraria, por cadena monótona
 /// (ordena `points`).
-fn convex_hull(points: &mut [(f64, f64)]) -> Vec<[f64; 2]> {
+pub(crate) fn convex_hull(points: &mut [(f64, f64)]) -> Vec<[f64; 2]> {
+    let mut hull = Vec::with_capacity(points.len() + 1);
+    convex_hull_into(points, &mut hull);
+    hull
+}
+
+/// `convex_hull`, en `hull`.
+pub(crate) fn convex_hull_into(points: &mut [(f64, f64)], hull: &mut Vec<[f64; 2]>) {
     points.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
     let turns_left = |h: &[[f64; 2]], p: (f64, f64)| {
         let (o, a) = (h[h.len() - 2], h[h.len() - 1]);
         (a[0] - o[0]) * (p.1 - o[1]) - (a[1] - o[1]) * (p.0 - o[0]) > 0.0
     };
-    let mut hull: Vec<[f64; 2]> = Vec::with_capacity(points.len() + 1);
+    hull.clear();
     // Cadena inferior, de izquierda a derecha.
     for &p in points.iter() {
-        while hull.len() >= 2 && !turns_left(&hull, p) {
+        while hull.len() >= 2 && !turns_left(hull, p) {
             hull.pop();
         }
         hull.push([p.0, p.1]);
@@ -889,13 +944,12 @@ fn convex_hull(points: &mut [(f64, f64)]) -> Vec<[f64; 2]> {
     // Cadena superior, de derecha a izquierda, sin tocar la inferior.
     let floor = hull.len() + 1;
     for &p in points.iter().rev().skip(1) {
-        while hull.len() >= floor && !turns_left(&hull, p) {
+        while hull.len() >= floor && !turns_left(hull, p) {
             hull.pop();
         }
         hull.push([p.0, p.1]);
     }
     hull.pop();
-    hull
 }
 
 /// Contorno de una unidad en su postura: polígono cerrado (el último vértice
@@ -980,7 +1034,7 @@ fn stepped_outline(unit: &Unit) -> Vec<(f64, f64)> {
 /// unidad: su contorno (con su chaflán) o, con una planta de rectángulos,
 /// cada rectángulo de `Unit::body`. Lo que barre la unidad es la unión de lo
 /// que barren sus piezas.
-fn parts_local(unit: &Unit) -> Vec<Vec<(f64, f64)>> {
+pub(crate) fn parts_local(unit: &Unit) -> Vec<Vec<(f64, f64)>> {
     if unit.body.is_empty() {
         return vec![outline_local(unit)];
     }
@@ -1231,7 +1285,7 @@ fn envelopes(vehicle: &Vehicle, frames: &[Frame], reverse: bool) -> Envelopes {
         if let Some((from, to)) = frame.pivot {
             let mut hint = hints[0];
             for tyre in &steered.tyres {
-                let expected = station(0, tyre.ahead);
+                let expected = station(0, tyre.tyre.ahead);
                 let mut turned: Vec<[Sample; 4]> = Vec::new();
                 for corners in steered.turn(tyre, &frame.units[0], from, to) {
                     let mut rect = [None; 4];
@@ -1856,6 +1910,7 @@ mod tests {
                         heading,
                     }],
                     steer: 0.0,
+                    arrives: 0.0,
                     articulation: Vec::new(),
                     reverse: false,
                     halves: Vec::new(),

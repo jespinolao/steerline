@@ -1,6 +1,7 @@
 //! Motor de Steerline: modelo de vehículo y cálculo de trayectorias.
 //! Unidades: metros y radianes.
 
+pub mod clearance;
 pub mod frame_steer;
 pub mod free;
 pub mod kinematics;

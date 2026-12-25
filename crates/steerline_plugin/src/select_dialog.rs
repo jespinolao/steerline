@@ -1681,6 +1681,7 @@ mod tests {
                         heading: 0.0,
                     }],
                     steer,
+                    arrives: steer,
                     articulation: vec![],
                     reverse: false,
                     halves: Vec::new(),

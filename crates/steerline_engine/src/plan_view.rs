@@ -11,8 +11,8 @@ use crate::{
 mod models;
 
 pub(crate) use models::{
-    boat_windshield, car_cabin, pickup_cabin, reach_stacker_container, reach_stacker_flank,
-    tyre_diameters, van_cab,
+    boat_windshield, car_cabin, on_tracks, pickup_cabin, reach_stacker_container,
+    reach_stacker_flank, tyre_diameters, van_cab,
 };
 
 type Point = (f64, f64);
@@ -21,6 +21,18 @@ type Point = (f64, f64);
 /// ancho del remolque: la V que va del frente al enganche, en planta y en
 /// su modelo 3D (`pesado::Part::Lanza`).
 pub(crate) const DRAWBAR_SPREAD: f64 = 0.23;
+
+/// La lanza de un remolque de `width` metros de ancho en la postura `pose`, con el
+/// frente `front` metros por delante de su eje: del frente de su caja al enganche
+/// `pivot` y de vuelta. `None` si no sale de la caja.
+pub(crate) fn drawbar(pivot: Point, pose: UnitPose, front: f64, width: f64) -> Option<[Point; 3]> {
+    let (x, y) = pose.world_point(front, 0.0);
+    let (s, c) = pose.heading.sin_cos();
+    let ahead = (pivot.0 - x) * c + (pivot.1 - y) * s;
+    let side = width * DRAWBAR_SPREAD;
+    let corner = |left: f64| pose.world_point(front, left);
+    (ahead > 1e-6).then(|| [corner(side), pivot, corner(-side)])
+}
 
 /// Semiancho (m) de una lanza telescópica (`RearSteering::Reach`), en planta y
 /// en el modelo 3D.
@@ -290,22 +302,13 @@ impl PlanView {
                 } else {
                     // El punto está en el eje del enganche. Los brazos de un
                     // remolque se dibujan solo donde salen de su carrocería.
-                    let next_pose = units[index + 1];
                     let pivot = pose.world_point(-hitch, 0.0);
-                    let front = next_pose.world_point(next.rear, 0.0);
-                    let (c, s) = (next_pose.heading.cos(), next_pose.heading.sin());
-                    if (pivot.0 - front.0) * c + (pivot.1 - front.1) * s > 1e-6 {
-                        let side = next.width * DRAWBAR_SPREAD;
-                        out.push(PlanPath {
-                            points: vec![
-                                next_pose.world_point(next.rear, side),
-                                pivot,
-                                next_pose.world_point(next.rear, -side),
-                            ],
-                            closed: false,
-                            role: Role::Detail,
-                        });
-                    }
+                    let arms = drawbar(pivot, units[index + 1], next.rear, next.width);
+                    out.extend(arms.map(|arms| PlanPath {
+                        points: arms.to_vec(),
+                        closed: false,
+                        role: Role::Detail,
+                    }));
                     let radius = (unit.width * 0.06).min(unit.length * 0.07);
                     out.push(PlanPath {
                         points: (0..16)

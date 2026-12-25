@@ -341,6 +341,54 @@ fn at_a_click_the_front_axle_path_kinks_and_the_body_does_not() {
     assert!((frames[k + 1].steer - d2).abs() < 1e-6, "sigue con δ2");
 }
 
+/// Cada postura dice con qué dirección llega (`Frame::arrives`): donde gira
+/// detenido, la de antes de girar, y en la siguiente ya la nueva; al partir de
+/// donde quedó otro recorrido, la que traía, también en marcha atrás.
+#[test]
+fn each_pose_tells_the_steering_it_arrives_with() {
+    let near = |a: f64, b: f64| assert!((a - b).abs() < 1e-6, "{a} / {b}");
+    let (bus, forklift) = (common::vehicle(BUS), common::vehicle(FORKLIFT));
+    let (d1, d2) = (0.3, -0.4);
+    let (turns, ends) = libre(&bus, &[(d1, 0.5), (d2, 0.6)]);
+    // Con dirección solo trasera, el eje delantero va por un arco de L / tan δ.
+    let arc = |delta: f64| Segment::Arc {
+        radius: forklift.wheelbase() / delta.tan().abs(),
+        sweep: delta.signum(),
+    };
+    let arcs = Path {
+        start: ORIGIN,
+        segments: vec![arc(d1), arc(d2)],
+    };
+    let end = length(&arcs.segments[0]);
+    for (v, path, end) in [(&bus, &turns, ends[0]), (&forklift, &arcs, end)] {
+        let frames = simulate(v, path, STEP);
+        let k = frame_at(&frames, end);
+        assert!(frames[k].pivot.is_some());
+        near(frames[k].arrives, d1);
+        for f in &frames[k + 1..] {
+            near(f.arrives, d2);
+        }
+    }
+    let (path, _) = libre(&bus, &[(0.3, 0.5)]);
+    let end = simulate(&bus, &path, STEP).pop().expect("posturas");
+    let at = end_pose(path.start, &path.segments);
+    let steer = steer_after(&bus, ORIGIN, 0.0, &path.segments);
+    let behind = bus.reverse_guide(at, steer);
+    let (s, c) = behind.heading.sin_cos();
+    let back = click(behind.x + 8.0 * c, behind.y + 8.0 * s);
+    let how = Reverse::Follow { radius: None };
+    let back = segments(steerline_engine::reverse::solve(&bus, at, steer, back, how));
+    let path = Path {
+        start: at,
+        segments: back,
+    };
+    let frames = simulate_from(&bus, &path, STEP, &end.units);
+    near(frames[0].arrives, 0.3);
+    assert!(frames[0].pivot.is_some() && frames[1].reverse);
+    near(frames[1].arrives, frames[1].steer);
+    near(frames[1].arrives, 0.0);
+}
+
 /// Una S cerrada, a la derecha y a la izquierda casi al tope, con el
 /// automóvil: la regla de la S (1/R1 + 1/R2 ≤ 2δ / (5 km/h · 6 s)) ya no
 /// rige entre clics Libre. El volante salta de un lado al otro en el clic.

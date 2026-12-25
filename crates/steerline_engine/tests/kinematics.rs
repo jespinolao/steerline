@@ -545,6 +545,15 @@ fn assert_follows_planned_transition(vehicle: &Vehicle) {
             f.steer,
             want
         );
+        // Y `Frame::arrives`, el de la postura misma.
+        let want = planned_steer(&planned, f.s);
+        assert!(
+            (f.arrives - want).abs() < 1e-4,
+            "s = {}: arrives {} vs planned {}",
+            f.s,
+            f.arrives,
+            want
+        );
     }
 }
 

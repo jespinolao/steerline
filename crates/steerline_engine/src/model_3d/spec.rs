@@ -1091,6 +1091,30 @@ pub fn for_vehicle(id: &str) -> Option<&'static Spec> {
         .or_else(|| all().iter().find(claims))
 }
 
+/// Si el modelo 3D del vehículo `id` lleva ruedas gemelas que su planta dibuja
+/// como una sola (`pesado::Wheels::inner_duals`). Lee nada más su ficha, que lleva
+/// su nombre, y las que le sirven de base: leerlas todas, como `for_vehicle`,
+/// cuesta un cuarto de segundo.
+pub(crate) fn inner_duals(id: &str) -> bool {
+    let mut name = id.to_string();
+    for _ in FILES {
+        let file = FILES.iter().find(|(file, _)| *file == name);
+        let Some(Ok(sheet)) = file.map(|(_, text)| text.parse::<toml::Table>()) else {
+            return false;
+        };
+        let wheels = sheet.get("heavy").and_then(|heavy| heavy.get("wheels"));
+        let duals = wheels.and_then(|wheels| wheels.get("inner_duals"));
+        if let Some(duals) = duals.and_then(toml::Value::as_bool) {
+            return duals;
+        }
+        match sheet.get("base").and_then(toml::Value::as_str) {
+            Some(base) => name = base.to_string(),
+            None => return false,
+        }
+    }
+    false
+}
+
 /// La ficha de la unidad `index` del vehículo `id`: la suya para la primera
 /// y, para las siguientes de un articulado, la de su tabla `units`.
 pub fn for_unit(id: &str, index: usize) -> Option<&'static Spec> {
@@ -1105,6 +1129,21 @@ pub fn for_unit(id: &str, index: usize) -> Option<&'static Spec> {
 mod tests {
     use super::*;
     use crate::library::builtin;
+
+    /// Leer solo la ficha del vehículo y sus bases dice lo mismo que leerlas
+    /// todas.
+    #[test]
+    fn the_dual_tyres_are_read_from_the_sheet_alone() {
+        let mut with = 0;
+        for v in builtin() {
+            let heavy = for_vehicle(&v.id).and_then(|spec| spec.heavy.as_ref());
+            let duals = heavy.is_some_and(|heavy| heavy.wheels.inner_duals);
+            assert_eq!(inner_duals(&v.id), duals, "{}", v.id);
+            with += usize::from(duals);
+        }
+        assert!(with > 100, "{with}");
+        assert!(!inner_duals("un-vehiculo-propio"));
+    }
 
     #[test]
     fn every_spec_file_is_valid_and_names_known_vehicles_once() {

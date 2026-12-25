@@ -502,6 +502,12 @@ pub(crate) fn tyre_diameters(vehicle: &Vehicle, index: usize) -> (f64, f64) {
     (d, d)
 }
 
+/// Si el vehículo va sobre orugas: cada una se calcula como una rueda en la rueda
+/// guía y otra en la motriz, pero apoya entera, de una a la otra.
+pub(crate) fn on_tracks(vehicle: &Vehicle) -> bool {
+    vehicle.catalogue_id() == "ficha-excavadora-cat-320"
+}
+
 /// Los tractores de la VGU, de las WR-D, de las Vejregler y de los Países
 /// Bajos: sus ruedas, más grandes que el tope gráfico de `Sketch::tyres` para
 /// su largo, van en su tamaño real.
