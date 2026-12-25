@@ -2895,7 +2895,7 @@ mod tests {
     /// La vuelta en U de la motoniveladora en su giro mínimo deja el
     /// bastidor en su tope de 20° y no marca nada. Simularla a 10 km/h con
     /// 12 s de tope a tope, o a 5 km/h con 30 s, la lleva por un recorrido más
-    /// cerrado mientras gira el volante: el bastidor pasa de 27,6° y de 32,7°,
+    /// cerrado mientras gira el volante: el bastidor pasa de 27,7° y de 32,7°,
     /// y esas posturas se marcan, y se dibujan, como las de un remolque que
     /// pasa su articulación máxima.
     #[test]
@@ -2919,7 +2919,7 @@ mod tests {
         );
         assert!(drawn_most <= limit + 1e-9);
         assert!(drawn.sweep.over_articulation.is_empty());
-        for (speed_kmh, lock_to_lock_s, most) in [(10.0, 12.0, 27.6), (5.0, 30.0, 32.7)] {
+        for (speed_kmh, lock_to_lock_s, most) in [(10.0, 12.0, 27.7), (5.0, 30.0, 32.7)] {
             let settings = FreeSteer {
                 speed_kmh,
                 lock_to_lock_s,
@@ -2959,7 +2959,7 @@ mod tests {
 
     /// Un clic Libre de los de antes, con su curva suave, de la
     /// motoniveladora hacia (0, 9) con los ajustes de siempre: sus
-    /// transiciones del volante doblan el bastidor hasta 69,8°, y esas
+    /// transiciones del volante doblan el bastidor hasta 70,0°, y esas
     /// posturas se marcan.
     #[test]
     fn an_old_libre_click_that_overbends_the_grader_is_flagged() {
@@ -2971,7 +2971,7 @@ mod tests {
         let drawn = Geometry::of(&t);
         let worst = drawn.frames.iter().map(bend).fold(0.0, f64::max);
         assert!(
-            (worst.to_degrees() - 69.8).abs() < 0.05,
+            (worst.to_degrees() - 70.0).abs() < 0.05,
             "{}°",
             worst.to_degrees()
         );

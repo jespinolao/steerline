@@ -4,7 +4,7 @@
 //! centro del eje delantero; en marcha atrás, el centro del tándem.
 mod common;
 
-use std::f64::consts::{PI, TAU};
+use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
 use common::vehicle;
 use steerline_engine::free::Reverse;
@@ -521,5 +521,158 @@ fn the_cab_rides_whole_on_the_front_frame_when_the_grader_bends() {
         for &p in bent.iter().flat_map(|p| &p.points) {
             assert!(covered(&body, p), "{sign}: {p:?} fuera de la huella");
         }
+    }
+}
+
+/// Al salir de un giro a tope por un recto, el eje delantero avanza sin girar:
+/// con las ruedas en su tope, el bastidor trasero se alinea como la tractriz de
+/// la unión, tan(ψ / 2) = tan(ψ₀ / 2) · exp(−s / c), hasta que la articulación
+/// llega a cero; desde ahí el bastidor va recto y son las ruedas las que se
+/// enderezan, con la batalla entera, tan(ψ / 2) = tan(δ / 2) · exp(−s / L). Hay
+/// una postura donde pasa de una a la otra, con el bastidor recto y las ruedas
+/// en su tope.
+#[test]
+fn leaving_a_full_lock_turn_the_frame_straightens_like_a_tractrix() {
+    let grader = vehicle(GRADER);
+    let frame = grader.frame_steer().unwrap();
+    let radius = grader.min_front_axle_radius();
+    for (sign, turns) in [(1.0, 3.0), (-1.0, 3.013)] {
+        let path = Path {
+            start: ORIGIN,
+            segments: vec![
+                Segment::Arc {
+                    radius,
+                    sweep: sign * turns * TAU,
+                },
+                Segment::Straight { length: 12.0 },
+            ],
+        };
+        let frames = simulate(&grader, &path, 0.05);
+        let turned = turns * TAU * radius;
+        let decay =
+            |from: f64, s: f64, arm: f64| 2.0 * ((from / 2.0).tan() * (-s / arm).exp()).atan();
+        let (lock, stop) = (frame.full_lock(), frame.max_steer);
+        let straight = frame.rear_arm * ((lock / 2.0).tan() / (stop / 2.0).tan()).ln();
+        for f in frames.iter().filter(|f| f.s >= turned - 1e-9) {
+            let s = f.s - turned;
+            let (alpha, delta) = if s < straight {
+                (decay(lock, s, frame.rear_arm) - stop, stop)
+            } else {
+                (0.0, decay(stop, s - straight, frame.wheelbase()))
+            };
+            let (got, wheel) = (sign * bend(f), sign * wheels(f));
+            assert!((got - alpha).abs() < 5e-4, "a {s} m: {got} / {alpha}");
+            assert!((wheel - delta).abs() < 5e-4, "a {s} m: {wheel} / {delta}");
+        }
+        let at = frames
+            .iter()
+            .find(|f| (f.s - turned - straight).abs() < 1e-3)
+            .expect("una postura donde el bastidor queda recto");
+        assert!(bend(at).abs() < 1e-9 && (sign * wheels(at) - stop).abs() < 1e-9);
+    }
+}
+
+/// Cuánto queda `p` fuera de la región par-impar de `rings`, en metros.
+fn outside(rings: &[Vec<(f64, f64)>], p: (f64, f64)) -> f64 {
+    let mut inside = false;
+    let mut nearest = f64::INFINITY;
+    for ring in rings {
+        for (k, &a) in ring.iter().enumerate() {
+            let b = ring[(k + 1) % ring.len()];
+            if (a.0 > p.0) != (b.0 > p.0) && a.1 + (p.0 - a.0) * (b.1 - a.1) / (b.0 - a.0) > p.1 {
+                inside = !inside;
+            }
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let t = (((p.0 - a.0) * dx + (p.1 - a.1) * dy) / (dx * dx + dy * dy)).clamp(0.0, 1.0);
+            nearest = nearest.min((a.0 + t * dx - p.0).hypot(a.1 + t * dy - p.1));
+        }
+    }
+    if inside {
+        0.0
+    } else {
+        nearest
+    }
+}
+
+/// La huella de paso 5 cm cubre la de paso 5 mm, a lo más a 0,3 mm, también
+/// donde cambia de golpe cuánto gira un bastidor: en el comienzo de cada curva,
+/// donde las ruedas llegan a su tope y el bastidor empieza a doblarse, y donde
+/// vuelve a quedar recto, avanzando y en marcha atrás.
+#[test]
+fn the_sweep_misses_nothing_where_the_frame_starts_or_stops_bending() {
+    let grader = vehicle(GRADER);
+    let frame = grader.frame_steer().unwrap();
+    let radius = grader.min_front_axle_radius();
+    let straight = |length| Segment::Straight { length };
+    let arc = |radius, sweep| Segment::Arc { radius, sweep };
+    // `ahead` y después tramos de marcha atrás del centro del tándem, con las
+    // curvaturas dadas.
+    let back = |ahead: &[Segment], curvatures: &[f64]| {
+        let mut segments = ahead.to_vec();
+        let mut from_steer = steer_after(&grader, ORIGIN, 0.0, ahead);
+        for &curvature in curvatures {
+            let segment = Segment::Reverse {
+                length: 5.017,
+                curvature,
+                wheelbase: grader.wheelbase(),
+                from_steer,
+                rear_ratio: 0.0,
+                frame: Some(frame),
+            };
+            from_steer = steerline_engine::path::reverse_steer(&segment).unwrap();
+            segments.push(segment);
+        }
+        segments
+    };
+    let tight = 1.0 / grader.min_rear_axle_radius();
+    let cases = [
+        (
+            "90°",
+            vec![straight(6.013), arc(radius, FRAC_PI_2), straight(10.0)],
+        ),
+        (
+            "S",
+            vec![
+                straight(6.021),
+                arc(radius, FRAC_PI_2),
+                arc(radius, -FRAC_PI_2),
+                straight(10.0),
+            ],
+        ),
+        (
+            "de un radio al otro",
+            vec![straight(4.0), arc(8.0, 1.0), arc(15.0, 0.5), arc(7.0, 0.7)],
+        ),
+        (
+            "atrás, recto y curva",
+            back(&[], &[0.0, tight, 0.0, -tight]),
+        ),
+        (
+            "atrás después de un giro a tope",
+            back(&[arc(radius, 2.0)], &[0.0, tight, -tight]),
+        ),
+    ];
+    for (name, segments) in cases {
+        let path = Path {
+            start: ORIGIN,
+            segments,
+        };
+        let swept = |step| {
+            let frames = simulate(&grader, &path, step);
+            steerline_engine::sweep::sweep(&grader, &frames, 5.0).body
+        };
+        let (coarse, fine) = (swept(0.05), swept(0.005));
+        let worst = fine
+            .iter()
+            .flatten()
+            .map(|&p| (outside(&coarse, p), p))
+            .max_by(|a, b| a.0.total_cmp(&b.0))
+            .unwrap();
+        assert!(
+            worst.0 < 3e-4,
+            "{name}: faltan {} mm en {:?}",
+            worst.0 * 1e3,
+            worst.1
+        );
     }
 }

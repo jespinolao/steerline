@@ -27,7 +27,7 @@ use self::reach::Reach;
 use crate::frame_steer::FrameSteer;
 use crate::path::{
     end_pose, is_reverse, poses_at, reverse_steer, sample_runs, sample_runs_turning, Path, Pose,
-    Sampled, Segment,
+    Sampled, Segment, SAME_PLACE,
 };
 use crate::vehicle::{RearSteering, Vehicle, MAX_ARTICULATION_STEER};
 
@@ -35,6 +35,11 @@ use crate::vehicle::{RearSteering, Vehicle, MAX_ARTICULATION_STEER};
 const MAX_STEP: f64 = 0.05;
 /// Paso mínimo, para que un paso pedido diminuto no reserve memoria sin fin.
 const MIN_STEP: f64 = 1e-3;
+/// Lo más que gira (rad) entre dos `Frame` un bastidor de una máquina que se
+/// dibuja con los dos (`Frame::halves`). El que va detrás de la unión, a poco
+/// más de un metro de ella, se endereza o se dobla hasta 2° en 5 cm: con pasos
+/// así de abiertos quedaba a 3 mm de su lugar.
+const SWING: f64 = 0.005;
 
 /// Postura de una unidad: centro de su eje trasero y rumbo de la carrocería
 /// (del eje trasero hacia su punto guía), en radianes y sin reducir a ±π.
@@ -204,6 +209,12 @@ enum Rolling {
 /// El paso es `min(step, 0.05 m, distancia entre ejes / 100)`, nunca menor que
 /// 1 mm; `step` solo puede afinarlo. Hay un `Frame` por posición muestreada,
 /// desde el inicio hasta el final exacto, con todas las unidades del vehículo.
+/// Una máquina que se dibuja con sus dos bastidores (`Frame::halves`) lleva
+/// más: uno en cada punto donde uno de ellos cambia de golpe lo que gira (el
+/// comienzo de cada tramo del recorrido y, con dirección delantera, donde el
+/// bastidor empieza a doblarse o queda recto), porque entre dos pasos la huella
+/// cortaría las esquinas que doblan ahí, y los que hagan falta para que ninguno
+/// gire más de `SWING` de uno al siguiente.
 /// El vehículo parte alineado detrás del inicio, con su rumbo.
 /// Un vehículo que no pasa `Vehicle::validate` no da ningún `Frame` (y en
 /// depuración, además, falla una aserción): nunca se simula un vehículo a medias.
@@ -239,7 +250,6 @@ fn run(vehicle: &Vehicle, path: &Path, step: f64, start: Option<&[UnitPose]>) ->
     }
     let ratio = vehicle.reverse_rear_ratio();
     let frame = vehicle.frame_steer();
-    let rear_only = vehicle.is_rear_only();
     // Un tramo de retroceso guarda la dirección con la que se resolvió.
     // La trayectoria de otro modo o vehículo requiere volver a resolver sus clics.
     if path.segments.iter().any(|segment| {
@@ -251,22 +261,93 @@ fn run(vehicle: &Vehicle, path: &Path, step: f64, start: Option<&[UnitPose]>) ->
         return Vec::new();
     }
     let wheelbase = vehicle.wheelbase();
-    let links = chain(vehicle, wheelbase);
     let h = step_size(vehicle.steering_wheelbase().max(wheelbase * 0.25), step);
 
-    let guides = sample_runs_turning(path, h, |i| turn_in_place(vehicle, &path.segments, i));
+    let turn = |i| turn_in_place(vehicle, &path.segments, i);
     if let Some(frame) = frame {
-        return run_frame_steer(frame, path, &guides, start);
+        // Las posturas dadas traen el giro en su cuerpo equivalente; si no, el
+        // bastidor y las ruedas parten rectos.
+        let psi = start.map_or(0.0, |units| {
+            frame.total(wrap(path.start.heading - units[0].heading))
+        });
+        return closer(|also| {
+            let guides = sample_runs_turning(path, h, Some(also), turn);
+            run_frame_steer(frame, path.start, &guides, psi)
+        });
     }
+    let mut frames = if vehicle.declared_joint().is_some() {
+        closer(|also| {
+            let guides = sample_runs_turning(path, h, Some(also), turn);
+            run_guides(vehicle, path.start, &guides, start)
+        })
+    } else {
+        let guides = sample_runs_turning(path, h, None, turn);
+        run_guides(vehicle, path.start, &guides, start)
+    };
+    // Con dirección solo trasera, la dirección de partida no se rehace de las
+    // posturas dadas (continuar como nueva, o el registro de una trayectoria
+    // que siguió a otra): la carrocería va tangente al recorrido con
+    // cualquier ángulo de las ruedas traseras. Del lado seguro, su primer
+    // giro en el lugar barre todo el recorrido del volante, de tope a tope.
+    if vehicle.is_rear_only() && start.is_some() {
+        if let Some(first) = frames.first_mut() {
+            let lock = vehicle.front_steer_limit();
+            first.pivot = Some((-lock, lock));
+        }
+    }
+    frames
+}
+
+/// Las posturas de una máquina que se dibuja con sus dos bastidores: las que da
+/// `drive` y, si alguno gira más de `SWING` entre dos de ellas, las que da con
+/// más muestras ahí, a esas distancias (m desde el inicio). Donde cambia de
+/// sentido, el que pasa a ir adelante se pone de una vez en su recorrido, y el de
+/// atrás también si parte en marcha atrás: la primera de más va pegada a esa
+/// postura, para que la huella llegue hasta ahí.
+fn closer(drive: impl Fn(&[f64]) -> Vec<Frame>) -> Vec<Frame> {
+    /// A cuántos metros de ella.
+    const BESIDE: f64 = 1e-4;
+    let frames = drive(&[]);
+    let mut also = Vec::new();
+    for (k, pair) in frames.windows(2).enumerate() {
+        let (a, b) = (&pair[0], &pair[1]);
+        let halves = a.halves.iter().zip(&b.halves);
+        let swing = halves
+            .map(|(a, b)| (b.heading - a.heading).abs())
+            .fold(0.0, f64::max);
+        let (parts, long) = ((swing / SWING).ceil(), b.s - a.s);
+        let placed = a.reverse != b.reverse || k == 0 && b.reverse;
+        let first = usize::from(!placed);
+        let more = (first..parts as usize).map(|k| long * k as f64 / parts);
+        also.extend(more.map(|at| a.s + at.max(BESIDE).min(long)));
+    }
+    if also.is_empty() {
+        return frames;
+    }
+    drive(&also)
+}
+
+/// `run` por las muestras `guides` de un recorrido que parte en `from`, sin
+/// dirección delantera con articulación del bastidor (`run_frame_steer`).
+fn run_guides(
+    vehicle: &Vehicle,
+    from: Pose,
+    guides: &[Sampled],
+    start: Option<&[UnitPose]>,
+) -> Vec<Frame> {
+    let ratio = vehicle.reverse_rear_ratio();
+    let rear_only = vehicle.is_rear_only();
+    let wheelbase = vehicle.wheelbase();
+    let links = chain(vehicle, wheelbase);
     let initial_reverse = guides.first().and_then(|g| g.reverse);
     let initial_steer = initial_reverse.filter(|_| ratio > 0.0);
     let mut units = match start {
         Some(units) => units.to_vec(),
         None => initial_pose(
             &links,
-            path.start.x,
-            path.start.y,
-            path.start.heading - initial_steer.unwrap_or(0.0),
+            from.x,
+            from.y,
+            from.heading - initial_steer.unwrap_or(0.0),
         ),
     };
     let mut frames = Vec::with_capacity(guides.len());
@@ -276,13 +357,8 @@ fn run(vehicle: &Vehicle, path: &Path, step: f64, start: Option<&[UnitPose]>) ->
     let rear_turn = |delta: f64| -(ratio * delta.tan()).atan();
     let mut halves = vehicle.declared_joint().map(|arms| {
         let body = units[0].heading;
-        let delta = wrap(path.start.heading - body);
-        Halves::new(
-            arms,
-            (path.start.x, path.start.y),
-            body,
-            (delta, rear_turn(delta)),
-        )
+        let delta = wrap(from.heading - body);
+        Halves::new(arms, (from.x, from.y), body, (delta, rear_turn(delta)))
     });
     for (k, g) in guides.iter().enumerate() {
         if k > 0 {
@@ -333,17 +409,6 @@ fn run(vehicle: &Vehicle, path: &Path, step: f64, start: Option<&[UnitPose]>) ->
         frames[0].steer = initial_reverse
             .filter(|_| ratio != 0.0)
             .unwrap_or(frames[1].steer);
-    }
-    // Con dirección solo trasera, la dirección de partida no se rehace de las
-    // posturas dadas (continuar como nueva, o el registro de una trayectoria
-    // que siguió a otra): la carrocería va tangente al recorrido con
-    // cualquier ángulo de las ruedas traseras. Del lado seguro, su primer
-    // giro en el lugar barre todo el recorrido del volante, de tope a tope.
-    if rear_only && start.is_some() {
-        if let Some(first) = frames.first_mut() {
-            let lock = vehicle.front_steer_limit();
-            first.pivot = Some((-lock, lock));
-        }
     }
     frames
 }
@@ -403,45 +468,52 @@ fn turn_in_place(vehicle: &Vehicle, segments: &[Segment], i: usize) -> Option<(f
 }
 
 /// `run` de una máquina de dirección delantera con articulación del bastidor
-/// (`FrameSteer`) por las muestras `guides` de `path`. El giro total ψ lleva
-/// todo el vehículo: hacia adelante se integra (`FrameSteer::forward`) y en
+/// (`FrameSteer`) por las muestras `guides` de un recorrido que parte en
+/// `start` con el giro total `psi`. El giro total ψ lleva
+/// todo el vehículo: hacia adelante se integra (`FrameSteer::step`) y en
 /// marcha atrás lo da su tramo (`FrameSteer::reverse`, en el ángulo
 /// equivalente de la muestra). Cada `Frame` lleva los dos bastidores y el
 /// cuerpo rígido equivalente, que comparte el eje delantero y gira el ángulo
 /// equivalente (`FrameSteer::body`): con él sigue otra trayectoria
 /// (`simulate_from`) y se resuelve la siguiente.
-fn run_frame_steer(
-    frame: FrameSteer,
-    path: &Path,
-    guides: &[Sampled],
-    start: Option<&[UnitPose]>,
-) -> Vec<Frame> {
-    // Las posturas dadas traen el giro en su cuerpo equivalente; si no, el
-    // bastidor y las ruedas parten rectos.
-    let mut psi = start.map_or(0.0, |units| {
-        frame.total(wrap(path.start.heading - units[0].heading))
-    });
+fn run_frame_steer(frame: FrameSteer, start: Pose, guides: &[Sampled], mut psi: f64) -> Vec<Frame> {
+    let posed = |s: f64, at: Pose, psi: f64| Frame {
+        s,
+        units: vec![frame.body(at, psi)],
+        steer: frame.equivalent(psi),
+        articulation: Vec::new(),
+        reverse: false,
+        halves: frame.frames(at, psi).to_vec(),
+        pivot: None,
+    };
     let mut frames = Vec::with_capacity(guides.len());
-    let mut before = path.start;
+    let mut before = (0.0, start);
     for (k, g) in guides.iter().enumerate() {
         let at = if k == 0 {
-            path.start
+            start
         } else {
             psi = match g.reverse {
                 Some(steer) => frame.total(steer),
-                None => frame.forward(before, psi, g.pose),
+                None => {
+                    let (from, front) = before;
+                    let (turned, switch) = frame.step(front, psi, g.pose);
+                    // Donde empieza a doblarse o queda recto, otra postura.
+                    if let Some(switch) = switch {
+                        let s = from + switch.part * (g.s - from);
+                        if s - from > SAME_PLACE && g.s - s > SAME_PLACE {
+                            frames.push(posed(s, switch.front, switch.psi));
+                        }
+                    }
+                    turned
+                }
             };
             g.pose
         };
-        before = at;
+        before = (g.s, at);
         frames.push(Frame {
-            s: g.s,
-            units: vec![frame.body(at, psi)],
-            steer: frame.equivalent(psi),
-            articulation: Vec::new(),
             reverse: g.reverse.is_some(),
-            halves: frame.frames(at, psi).to_vec(),
             pivot: g.pivot,
+            ..posed(g.s, at, psi)
         });
     }
     frames
@@ -693,22 +765,20 @@ pub fn steer_after(vehicle: &Vehicle, at: Pose, steer: f64, segments: &[Segment]
 
 /// `steer_after` de una máquina de dirección delantera con articulación: el
 /// ángulo equivalente del giro total con que termina `segments`, recorridos
-/// desde `start` con el ángulo equivalente `steer`, con el mismo paso y la
-/// misma integración que `simulate`.
+/// desde `start` con el ángulo equivalente `steer`, con las mismas posturas que
+/// `simulate`.
 fn frame_steer_after(frame: FrameSteer, start: Pose, steer: f64, segments: &[Segment]) -> f64 {
     let h = MAX_STEP.min(frame.wheelbase() / 100.0).max(MIN_STEP);
     let path = Path {
         start,
         segments: segments.to_vec(),
     };
-    let mut psi = frame.total(steer);
-    for w in sample_runs(&path, h).windows(2) {
-        psi = match w[1].reverse {
-            Some(steer) => frame.total(steer),
-            None => frame.forward(w[0].pose, psi, w[1].pose),
-        };
-    }
-    frame.equivalent(psi)
+    let psi = frame.total(steer);
+    let frames = closer(|also| {
+        let guides = sample_runs_turning(&path, h, Some(also), |_| None);
+        run_frame_steer(frame, start, &guides, psi)
+    });
+    frames.last().map_or(steer, |f| f.steer)
 }
 
 /// Ángulo de dirección δ de la primera unidad al final de `segments`, partiendo

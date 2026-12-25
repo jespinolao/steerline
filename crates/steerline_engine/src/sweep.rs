@@ -302,7 +302,9 @@ pub fn sweep(vehicle: &Vehicle, frames: &[Frame], frame_every: f64) -> Sweep {
 /// fuelle de un articulado. Con dirección delantera y articulación, la unión
 /// tiene su tope, como el enganche de un remolque: las posturas que lo pasan
 /// van en `Sweep::over_articulation`. Una planta de rectángulos se reparte
-/// entre los dos en la unión. `None` en los demás vehículos.
+/// entre los dos en la unión. Un chaflán es de las esquinas de la máquina, no
+/// de la unión: cada bastidor se alarga ahí lo que mide, y las esquinas que
+/// corta quedan dentro del otro. `None` en los demás vehículos.
 fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> {
     let (front_arm, rear_arm) = vehicle.declared_joint()?;
     if !frames.iter().all(|f| f.halves.len() == 2) {
@@ -324,8 +326,9 @@ fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> 
         ..unit.clone()
     };
     let joint = unit.front_overhang + front_arm;
+    let chamfer = unit.corner_chamfer.min(unit.width / 2.0);
     let front = half(
-        joint,
+        joint + chamfer,
         Axle {
             position: unit.front_overhang,
             ..front_axle
@@ -336,9 +339,9 @@ fn halves(vehicle: &Vehicle, frames: &[Frame]) -> Option<(Vehicle, Vec<Frame>)> 
     );
     let rear_length = rear_arm + unit.rear_overhang;
     let rear = half(
-        rear_length,
+        chamfer + rear_length,
         Axle {
-            position: rear_arm,
+            position: chamfer + rear_arm,
             ..unit.rear_axle.clone()
         },
         None,

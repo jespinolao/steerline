@@ -1247,16 +1247,19 @@ pub(crate) struct Sampled {
 /// en una postura, la de llegada, y queda en ella (`Sampled::pivot`); dos
 /// giros seguidos son uno.
 pub(crate) fn sample_runs(path: &Path, step: f64) -> Vec<Sampled> {
-    sample_runs_turning(path, step, |_| None)
+    sample_runs_turning(path, step, None, |_| None)
 }
 
 /// `sample_runs`, que se corta además antes de cada tramo `i` para el que
 /// `turn(i)` da un giro de las ruedas en el lugar, (de, a): queda en la
 /// postura del corte, como el de un `Segment::Pivot`, y se junta con el que
-/// ya hubiera ahí.
+/// ya hubiera ahí. Con `also`, para una máquina que se dibuja con sus dos
+/// bastidores, hay además una postura en cada quiebre (`kinks_of`) y a cada una
+/// de esas distancias (m desde el inicio, en orden creciente).
 pub(crate) fn sample_runs_turning(
     path: &Path,
     step: f64,
+    also: Option<&[f64]>,
     turn: impl Fn(usize) -> Option<(f64, f64)>,
 ) -> Vec<Sampled> {
     let segments = &path.segments;
@@ -1306,7 +1309,14 @@ pub(crate) fn sample_runs_turning(
             segments: run.to_vec(),
         };
         let skip = usize::from(!out.is_empty());
-        for (s, pose, steer) in sample_indexed(&part, step).into_iter().skip(skip) {
+        let extra = also.map_or_else(Vec::new, |at| {
+            let to = from + run.iter().map(length).sum::<f64>();
+            let mut extra = kinks_of(run);
+            let here = at[at.partition_point(|&s| s <= from)..].iter();
+            extra.extend(here.take_while(|&&s| s < to).map(|s| s - from));
+            extra
+        });
+        for (s, pose, steer) in sample_indexed(&part, step, extra).into_iter().skip(skip) {
             out.push(Sampled {
                 s: from + s,
                 pose,
@@ -1329,8 +1339,40 @@ pub(crate) fn sample_runs_turning(
     out
 }
 
-/// Muestrea el recorrido, las posturas y la dirección delantera en retroceso.
-fn sample_indexed(path: &Path, step: f64) -> Vec<(f64, Pose, Option<f64>)> {
+/// Dos posturas a menos de esto (m) una de otra son la misma.
+pub(crate) const SAME_PLACE: f64 = 1e-6;
+
+/// Las distancias (m desde el comienzo de `segments`, crecientes) donde cambia
+/// de golpe cuánto gira un bastidor que va tangente al recorrido, y sus
+/// esquinas doblan en un punto: el comienzo de cada tramo y, dentro de uno de
+/// marcha atrás con articulación del bastidor, donde este queda recto
+/// (`FrameSteer::straightens`). Entre dos posturas, la huella cortaría esos
+/// puntos. Una carrocería que se arrastra no los tiene: gira según la
+/// dirección, que es continua.
+fn kinks_of(segments: &[Segment]) -> Vec<f64> {
+    let mut out = Vec::new();
+    let mut from = 0.0;
+    for seg in segments {
+        out.push(from);
+        if let Segment::Reverse {
+            length,
+            curvature,
+            from_steer,
+            frame: Some(frame),
+            ..
+        } = *seg
+        {
+            let at = frame.straightens(from_steer, curvature, length);
+            out.extend(at.map(|at| from + at));
+        }
+        from += length(seg);
+    }
+    out
+}
+
+/// Muestrea el recorrido, las posturas y la dirección delantera en retroceso:
+/// cada `step` metros y, además, a las distancias `extra`.
+fn sample_indexed(path: &Path, step: f64, extra: Vec<f64>) -> Vec<(f64, Pose, Option<f64>)> {
     let total: f64 = path.segments.iter().map(length).sum();
     let end = end_pose(path.start, &path.segments);
     let last = path.segments.last().and_then(reverse_steer);
@@ -1345,12 +1387,20 @@ fn sample_indexed(path: &Path, step: f64) -> Vec<(f64, Pose, Option<f64>)> {
         ];
     }
     let n = (total / step - 1e-9).ceil().max(1.0) as usize;
-    let mut out = Vec::with_capacity(n + 1);
+    let mut stations: Vec<f64> = (0..n).map(|i| i as f64 * step).collect();
+    if !extra.is_empty() {
+        // Las que no caen en una de las de cada paso, ni en el final.
+        let apart = |s: f64| (s / step - (s / step).round()).abs() * step > SAME_PLACE;
+        let more = extra.into_iter();
+        stations.extend(more.filter(|&s| apart(s) && s > 0.0 && total - s > SAME_PLACE));
+        stations.sort_by(f64::total_cmp);
+        stations.dedup_by(|b, a| *b - *a < SAME_PLACE);
+    }
+    let mut out = Vec::with_capacity(stations.len() + 1);
     let mut seg_start = path.start;
     let mut seg_from = 0.0;
     let mut idx = 0;
-    for i in 0..n {
-        let dist = i as f64 * step;
+    for dist in stations {
         while idx < path.segments.len() && dist > seg_from + length(&path.segments[idx]) {
             seg_start = finish(seg_start, &path.segments[idx]);
             seg_from += length(&path.segments[idx]);

@@ -51,6 +51,38 @@ pub struct FrameSteer {
     pub max_articulation: f64,
 }
 
+/// Dónde, dentro de un paso hacia adelante, el bastidor empieza a doblarse o
+/// queda recto: con el bastidor recto y las ruedas en su tope.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Switch {
+    /// En qué parte del paso, de 0 a 1.
+    pub part: f64,
+    /// La postura del centro del eje delantero, con el rumbo de su marcha.
+    pub front: Pose,
+    /// El giro total: el tope de las ruedas, hacia el lado que giran.
+    pub psi: f64,
+}
+
+/// La postura a `part` (de 0 a 1) del paso de `from` a `to`, sobre el arco que
+/// une las dos.
+fn between(from: Pose, to: Pose, part: f64) -> Pose {
+    let half = wrap(to.heading - from.heading) / 2.0;
+    let (x, y) = (to.x - from.x, to.y - from.y);
+    // La cuerda hasta ahí: gira menos que la entera, y mide en proporción a
+    // los senos de los dos medios giros.
+    let long = if half.abs() < 1e-9 {
+        part
+    } else {
+        (part * half).sin() / half.sin()
+    };
+    let (s, c) = ((part - 1.0) * half).sin_cos();
+    Pose {
+        x: from.x + long * (x * c - y * s),
+        y: from.y + long * (x * s + y * c),
+        heading: from.heading + 2.0 * part * half,
+    }
+}
+
 impl FrameSteer {
     /// Del eje delantero al centro del tándem con el bastidor recto.
     pub fn wheelbase(&self) -> f64 {
@@ -223,50 +255,77 @@ impl FrameSteer {
     /// Con el bastidor recto, la máquina es un cuerpo de la batalla entera tras
     /// el eje delantero (la tractriz de `kinematics::follow`). Con las ruedas a
     /// tope, el bastidor delantero va a `max_steer` del rumbo del eje
-    /// delantero, y el trasero sigue a la unión como un remolque. Si la
-    /// articulación vuelve a cero, el bastidor queda recto.
+    /// delantero, y el trasero sigue a la unión como un remolque. Donde las
+    /// ruedas llegan a su tope, o la articulación vuelve a cero, pasa de una
+    /// cosa a la otra (`step`).
     pub fn forward(&self, from: Pose, psi: f64, to: Pose) -> f64 {
-        let [_, rear] = self.frames(from, psi);
-        let rigid = || {
-            let mut body = rear;
-            follow(&mut body, (from.x, from.y), (to.x, to.y), self.wheelbase());
-            wrap(to.heading - body.heading)
-        };
-        let bent = |side: f64| {
-            let lead = to.heading - side * self.max_steer;
-            let (s, c) = lead.sin_cos();
-            let joint = (to.x - self.front_arm * c, to.y - self.front_arm * s);
-            let mut body = rear;
-            follow(
-                &mut body,
-                rear.world_point(self.rear_arm, 0.0),
-                joint,
-                self.rear_arm,
-            );
-            wrap(to.heading - body.heading)
-        };
+        self.step(from, psi, to).0
+    }
+
+    /// `forward` y, si dentro del paso el bastidor empieza a doblarse o queda
+    /// recto, dónde: el paso se parte ahí, porque cada parte se mueve de otra
+    /// manera.
+    pub(crate) fn step(&self, from: Pose, psi: f64, to: Pose) -> (f64, Option<Switch>) {
         let (alpha, _) = self.split(psi);
-        if alpha == 0.0 {
-            let straight = rigid();
-            if straight.abs() <= self.max_steer {
-                return straight;
+        // Si empieza a doblarse, y hacia qué lado.
+        let (bends, side) = if alpha == 0.0 {
+            let turned = self.rigid(from, psi, to);
+            if turned.abs() <= self.max_steer {
+                return (turned, None);
             }
-            // Las ruedas llegaron a su tope en este paso: el resto, doblando.
-            let side = straight.signum();
-            let turned = bent(side);
-            return if side * turned > self.max_steer {
-                turned
+            (true, turned.signum())
+        } else {
+            let turned = self.bent(from, psi, to, alpha.signum());
+            if alpha.signum() * turned > self.max_steer {
+                return (turned, None);
+            }
+            (false, alpha.signum())
+        };
+        let (mut lo, mut hi) = (0.0, 1.0);
+        for _ in 0..BISECTIONS {
+            let mid = 0.5 * (lo + hi);
+            let at = between(from, to, mid);
+            let turned = if bends {
+                self.rigid(from, psi, at)
             } else {
-                side * self.max_steer
+                self.bent(from, psi, at, side)
             };
+            if (side * turned > self.max_steer) == bends {
+                hi = mid;
+            } else {
+                lo = mid;
+            }
         }
-        let side = alpha.signum();
-        let turned = bent(side);
-        if side * turned > self.max_steer {
-            return turned;
-        }
-        // La articulación volvió a cero en este paso: el bastidor, recto.
-        rigid()
+        let switch = Switch {
+            part: hi,
+            front: between(from, to, hi),
+            psi: side * self.max_steer,
+        };
+        let turned = if bends {
+            side * (side * self.bent(switch.front, switch.psi, to, side)).max(self.max_steer)
+        } else {
+            let turned = self.rigid(switch.front, switch.psi, to);
+            turned.clamp(-self.max_steer, self.max_steer)
+        };
+        (turned, Some(switch))
+    }
+
+    /// El giro total en `to` con el bastidor recto en todo el paso.
+    fn rigid(&self, from: Pose, psi: f64, to: Pose) -> f64 {
+        let [_, mut body] = self.frames(from, psi);
+        follow(&mut body, (from.x, from.y), (to.x, to.y), self.wheelbase());
+        wrap(to.heading - body.heading)
+    }
+
+    /// El giro total en `to` con las ruedas en su tope de ese lado (`side`, 1 o
+    /// −1) en todo el paso.
+    fn bent(&self, from: Pose, psi: f64, to: Pose, side: f64) -> f64 {
+        let [_, mut body] = self.frames(from, psi);
+        let before = body.world_point(self.rear_arm, 0.0);
+        let (s, c) = (to.heading - side * self.max_steer).sin_cos();
+        let after = (to.x - self.front_arm * c, to.y - self.front_arm * s);
+        follow(&mut body, before, after, self.rear_arm);
+        wrap(to.heading - body.heading)
     }
 
     /// Marcha atrás: el centro del tándem retrocede `distance` m por un arco de
@@ -285,56 +344,7 @@ impl FrameSteer {
     pub fn reverse(&self, front: Pose, steer: f64, curvature: f64, distance: f64) -> (Pose, f64) {
         let psi0 = self.total(steer);
         let [_, rear] = self.frames(front, psi0);
-        let straight = -(self.wheelbase() * curvature).atan();
-        let (mut alpha, _) = self.split(psi0);
-        let mut side = alpha.signum();
-        let mut at = 0.0;
-        if alpha == 0.0 {
-            side = straight.signum();
-            if straight.abs() <= self.max_steer {
-                at = distance;
-            }
-        }
-        while at < distance {
-            let delta = side * self.max_steer;
-            let rate = |alpha: f64| {
-                -((alpha + delta).sin()
-                    + curvature
-                        * (self.rear_arm * (alpha + delta).cos() + self.front_arm * delta.cos()))
-                    / (self.front_arm * delta.cos())
-            };
-            let n = ((distance - at) / REVERSE_STEP).ceil().max(1.0);
-            let h = (distance - at) / n;
-            let mut crossed = false;
-            for _ in 0..n as usize {
-                let k1 = rate(alpha);
-                let k2 = rate(alpha + 0.5 * h * k1);
-                let k3 = rate(alpha + 0.5 * h * k2);
-                let k4 = rate(alpha + h * k3);
-                let next = alpha + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
-                if side * next <= 0.0 {
-                    // El bastidor vuelve a quedar recto dentro del paso.
-                    at += h * alpha / (alpha - next);
-                    alpha = 0.0;
-                    crossed = true;
-                    break;
-                }
-                alpha = next;
-                at += h;
-            }
-            if crossed && straight.abs() > self.max_steer && straight.signum() != side {
-                // Recto, y enseguida doblando hacia el otro lado.
-                side = straight.signum();
-            } else {
-                // Sin volver a cero, o recto hasta el final.
-                at = distance;
-            }
-        }
-        let psi = if alpha == 0.0 {
-            straight.clamp(-self.max_steer, self.max_steer)
-        } else {
-            alpha + side * self.max_steer
-        };
+        let (psi, _) = self.reverse_total(psi0, curvature, distance);
         let (alpha, _) = self.split(psi);
         let theta = rear.heading + curvature * distance;
         let guide = Pose {
@@ -364,6 +374,70 @@ impl FrameSteer {
             },
             self.equivalent(psi),
         )
+    }
+
+    /// A cuántos metros de empezar un tramo de `reverse` de `distance` m queda
+    /// recto un bastidor que llega doblado; `None` si no queda.
+    pub(crate) fn straightens(&self, steer: f64, curvature: f64, distance: f64) -> Option<f64> {
+        self.reverse_total(self.total(steer), curvature, distance).1
+    }
+
+    /// El giro total tras el tramo de `reverse` que empieza con `psi0`, y a
+    /// cuántos metros queda recto el bastidor en él, si llega doblado y queda.
+    fn reverse_total(&self, psi0: f64, curvature: f64, distance: f64) -> (f64, Option<f64>) {
+        let straight = -(self.wheelbase() * curvature).atan();
+        let mut straightens = None;
+        let (mut alpha, _) = self.split(psi0);
+        let mut side = alpha.signum();
+        let mut at = 0.0;
+        if alpha == 0.0 {
+            side = straight.signum();
+            if straight.abs() <= self.max_steer {
+                at = distance;
+            }
+        }
+        while at < distance {
+            let delta = side * self.max_steer;
+            let rate = |alpha: f64| {
+                -((alpha + delta).sin()
+                    + curvature
+                        * (self.rear_arm * (alpha + delta).cos() + self.front_arm * delta.cos()))
+                    / (self.front_arm * delta.cos())
+            };
+            let n = ((distance - at) / REVERSE_STEP).ceil().max(1.0);
+            let h = (distance - at) / n;
+            let mut crossed = false;
+            for _ in 0..n as usize {
+                let k1 = rate(alpha);
+                let k2 = rate(alpha + 0.5 * h * k1);
+                let k3 = rate(alpha + 0.5 * h * k2);
+                let k4 = rate(alpha + h * k3);
+                let next = alpha + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+                if side * next <= 0.0 {
+                    // El bastidor vuelve a quedar recto dentro del paso.
+                    at += h * alpha / (alpha - next);
+                    straightens = Some(at);
+                    alpha = 0.0;
+                    crossed = true;
+                    break;
+                }
+                alpha = next;
+                at += h;
+            }
+            if crossed && straight.abs() > self.max_steer && straight.signum() != side {
+                // Recto, y enseguida doblando hacia el otro lado.
+                side = straight.signum();
+            } else {
+                // Sin volver a cero, o recto hasta el final.
+                at = distance;
+            }
+        }
+        let psi = if alpha == 0.0 {
+            straight.clamp(-self.max_steer, self.max_steer)
+        } else {
+            alpha + side * self.max_steer
+        };
+        (psi, straightens)
     }
 
     /// El tope de la articulación de una máquina con estas medidas y estas

@@ -445,3 +445,166 @@ fn both_frames_stay_joined_forward_and_in_reverse() {
         assert_eq!(sw.wheels.len(), 4);
     }
 }
+
+/// El chaflán que declara un usuario es de las esquinas de su máquina. La unión la
+/// corta de lado a lado y no lo lleva: al doblarse asoman ahí las esquinas de los
+/// dos bastidores, y la huella las cubre.
+#[test]
+fn a_chamfer_does_not_cut_the_corners_at_the_joint() {
+    for m in [CAT_745, ST14, CAT_950GC] {
+        let mut model = m.model(true);
+        model.units[0].corner_chamfer = 0.3;
+        let path = Path {
+            start: ORIGIN,
+            segments: vec![Segment::Arc {
+                radius: m.min_front_radius(),
+                sweep: 1.5,
+            }],
+        };
+        let frames = simulate(&model, &path, 0.05);
+        let body = sweep(&model, &frames, 5.0).body;
+        let mut worst = 0.0_f64;
+        for frame in &frames {
+            for (half, joint) in frame.halves.iter().zip([-m.a, m.b]) {
+                for side in [-m.width / 2.0, m.width / 2.0] {
+                    worst = worst.max(outside(&body, half.world_point(joint, side)));
+                }
+            }
+        }
+        assert!(worst < 1e-6, "{}: {} mm", m.name, worst * 1e3);
+        // Las de la máquina siguen cortadas: la de la cola, hacia adentro del giro.
+        let tail = frames[0].halves[1].world_point(-m.roh, m.width / 2.0);
+        let out = outside(&body, tail);
+        assert!((out - 0.3 / 2f64.sqrt()).abs() < 1e-6, "{}: {out}", m.name);
+    }
+}
+
+/// El bastidor que va adelante sigue la tangente de su recorrido, así que en
+/// el comienzo de cada curva empieza a girar de golpe y su esquina dobla en un
+/// punto. La huella cubre ese punto, a lo más a 0,05 mm, aunque no caiga en un
+/// paso de 5 cm: el del bastidor delantero avanzando y el del trasero en marcha
+/// atrás.
+#[test]
+fn the_sweep_reaches_the_corners_where_each_curve_begins() {
+    use steerline_engine::path::{end_pose, reverse_steer};
+    const FAR: Pose = Pose {
+        x: 345_678.123,
+        y: 6_298_765.432,
+        heading: 0.61,
+    };
+    let mut worst = (0.0, String::new());
+    for m in [CAT_745, ST14, CAT_950GC] {
+        let model = m.model(true);
+        let radius = m.min_front_radius();
+        let straight = |length| Segment::Straight { length };
+        let arc = |sweep| Segment::Arc { radius, sweep };
+        // Un tramo de marcha atrás del eje trasero, con la dirección que trae.
+        let back = |length, curvature, before: Option<&Segment>| Segment::Reverse {
+            length,
+            curvature,
+            wheelbase: m.wheelbase(),
+            from_steer: before.and_then(reverse_steer).unwrap_or(0.0),
+            rear_ratio: model.rear_steer_ratio(),
+            frame: None,
+        };
+        let tight = 0.9 / model.min_rear_axle_radius();
+        for off in [0.01, 0.025, 0.04] {
+            let forward = vec![straight(4.0 + off), arc(1.2), arc(-0.9), straight(3.0)];
+            let first = back(3.0 + off, 0.0, None);
+            let left = back(4.0, tight, Some(&first));
+            let right = back(4.0, -tight, Some(&left));
+            for (segments, start) in [
+                (forward.clone(), ORIGIN),
+                (forward, FAR),
+                (vec![first, left, right], ORIGIN),
+                (vec![first, left, right], FAR),
+            ] {
+                let path = Path {
+                    start,
+                    segments: segments.clone(),
+                };
+                let body = sweep(&model, &simulate(&model, &path, 0.05), 5.0).body;
+                for k in 1..segments.len() {
+                    let at = end_pose(start, &segments[..k]);
+                    // El bastidor que va adelante, en su marcha, y lo que
+                    // asoma por delante de su eje.
+                    let (lead, ahead) = match reverse_steer(&segments[k - 1]) {
+                        Some(steer) => (model.reverse_guide(at, steer), m.roh),
+                        None => (at, m.foh),
+                    };
+                    let (s, c) = lead.heading.sin_cos();
+                    for side in [-m.width / 2.0, m.width / 2.0] {
+                        let corner = (lead.x + ahead * c - side * s, lead.y + ahead * s + side * c);
+                        let out = outside(&body, corner);
+                        if out > worst.0 {
+                            worst = (
+                                out,
+                                format!("{} +{off}, antes de {:?}", m.name, segments[k]),
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert!(worst.0 < 5e-5, "{} mm: {}", worst.0 * 1e3, worst.1);
+}
+
+/// Retroceder después de un giro cerrado, con la curva del mismo lado, dobla el
+/// bastidor delantero de un tope al otro: en el Cat 745, a 1,45 m de la unión,
+/// gira 2° cada 4 cm. Y donde cambia de sentido, el bastidor que pasa a ir
+/// adelante se pone en su recorrido de una vez: en la ST14, 0,3 m y 3,5°; también
+/// si ahí empieza otro recorrido, que sigue a este en marcha atrás. La huella de
+/// paso 5 cm cubre también ahí la de paso 5 mm, a 0,1 mm.
+#[test]
+fn the_sweep_misses_nothing_while_a_frame_swings_fast() {
+    use steerline_engine::kinematics::{simulate_from, steer_after};
+    use steerline_engine::path::end_pose;
+    for m in [CAT_745, ST14, CAT_950GC] {
+        let model = m.model(true);
+        let back = |from_steer: f64, side: f64, length: f64| Segment::Reverse {
+            length,
+            curvature: side * 0.9 / model.min_rear_axle_radius(),
+            wheelbase: m.wheelbase(),
+            from_steer,
+            rear_ratio: model.rear_steer_ratio(),
+            frame: None,
+        };
+        let turn = |sweep| Segment::Arc {
+            radius: 1.3 * m.min_front_radius(),
+            sweep,
+        };
+        let turned = steer_after(&model, ORIGIN, 0.0, &[turn(-1.85)]);
+        let before = Path {
+            start: ORIGIN,
+            segments: vec![turn(-1.85)],
+        };
+        let end = simulate(&model, &before, 0.05).pop().unwrap().units;
+        let stopped = end_pose(ORIGIN, &before.segments);
+        let backs = |length| back(turned, -1.0, length);
+        for (what, start, units, segments) in [
+            ("atrás", ORIGIN, None, vec![turn(-1.85), backs(9.0)]),
+            (
+                "adelante",
+                ORIGIN,
+                None,
+                vec![back(0.0, 1.0, 9.5), turn(0.4)],
+            ),
+            ("sigue atrás", stopped, Some(&end), vec![backs(1.0)]),
+        ] {
+            let path = Path { start, segments };
+            let frames = |step| match units {
+                Some(units) => simulate_from(&model, &path, step, units),
+                None => simulate(&model, &path, step),
+            };
+            let swept = |step| sweep(&model, &frames(step), 5.0).body;
+            let (coarse, fine) = (swept(0.05), swept(0.005));
+            let out = fine
+                .iter()
+                .flatten()
+                .map(|&p| outside(&coarse, p))
+                .fold(0.0, f64::max);
+            assert!(out < 1e-4, "{} {what}: faltan {} mm", m.name, out * 1e3);
+        }
+    }
+}
