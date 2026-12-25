@@ -4,9 +4,10 @@
 
 use super::{
     cabina::Palette,
+    camion::wheels_of,
     casco::{rounded_box, tube, PART},
     geom::loft_outward,
-    pesado::Part,
+    pesado::{Axles, Part},
     Builder, Ctx, Point3,
 };
 use crate::plan_view::{boat_windshield, drawbar_coupler, DRAWBAR_COUPLER, DRAWBAR_SPREAD};
@@ -155,9 +156,15 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             ..
         } => {
             let rgb = palette.of(*color);
-            let (x0, x1, outer) = (x[0] * l, x[1] * l, u * half);
+            let outer = u * half;
             let low = z.iter().fold(f64::INFINITY, |a, &v| a.min(v)) * h;
             for sign in [1.0, -1.0] {
+                let wheels = wheels_of(c, Axles::Todos, sign);
+                let wheels: Vec<_> = wheels.iter().map(|w| (w.x, w.radius)).collect();
+                let [x0, x1] = between_wheels(&wheels, [x[0] * l, x[1] * l]);
+                if x1 - x0 < 0.3 {
+                    continue;
+                }
                 let y = [sign * (outer - 0.05), sign * outer];
                 let y = [y[0].min(y[1]), y[0].max(y[1])];
                 for &zk in z {
@@ -172,6 +179,25 @@ pub(super) fn part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
         }
         _ => {}
     }
+}
+
+/// El tramo más largo de `[x0, x1]` a 15 cm o más de `wheels` (el centro y el
+/// radio de cada rueda, de adelante atrás): la ficha que hereda una defensa
+/// lateral puede llevar los ejes en otro lugar, y la defensa los cruzaría.
+fn between_wheels(wheels: &[(f64, f64)], [x0, x1]: [f64; 2]) -> [f64; 2] {
+    const GAP: f64 = 0.15;
+    let (mut longest, mut from) = ([x0, x0], x0);
+    let mut keep = |a: f64, b: f64| {
+        if b - a > longest[1] - longest[0] {
+            longest = [a, b];
+        }
+    };
+    for (x, radius) in wheels {
+        keep(from, (x - radius - GAP).min(x1));
+        from = from.max(x + radius + GAP);
+    }
+    keep(from, x1);
+    longest
 }
 
 /// Los perfiles de una lanza (`Part::Lanza`), en metros: su ancho (`web`),
@@ -374,25 +400,31 @@ fn windshield(
         ]
     };
     // Sólido a lo largo de la curva, entre las alturas `lo` y `hi`, de `out`
-    // por fuera del vidrio a `inner` por dentro.
-    let mut strip = |rgb: [u8; 3], [lo, hi]: [f64; 2], out: f64, inner: f64| {
+    // por fuera del vidrio a `inner` por dentro, `short` más corto en cada
+    // extremo.
+    let mut strip = |rgb: [u8; 3], [lo, hi]: [f64; 2], out: f64, inner: f64, short: f64| {
         let rings: Vec<Vec<Point3>> = (0..n)
             .map(|i| {
+                let side = match i {
+                    0 => short,
+                    _ if i == n - 1 => -short,
+                    _ => 0.0,
+                };
                 vec![
-                    point(i, lo, out, 0.0),
-                    point(i, hi, out, 0.0),
-                    point(i, hi, -inner, 0.0),
-                    point(i, lo, -inner, 0.0),
+                    point(i, lo, out, side),
+                    point(i, hi, out, side),
+                    point(i, hi, -inner, side),
+                    point(i, lo, -inner, side),
                 ]
             })
             .collect();
         loft_outward(b, rgb, &rings, &[], PART);
     };
-    // El vidrio, de 12 mm, entra en los perfiles.
-    strip(glass, [z0, z1 - 0.015], 0.0, 0.012);
+    // El vidrio, de 12 mm, entra en los perfiles, también en sus extremos.
+    strip(glass, [z0, z1 - 0.015], 0.0, 0.012, 0.005);
     let (foot, rail) = (z0 + WINDSHIELD_FOOT, z1 - WINDSHIELD_RAIL);
-    strip(frame, [z0, foot], 0.018, 0.030);
-    strip(frame, [rail, z1], 0.018, 0.030);
+    strip(frame, [z0, foot], 0.018, 0.030, 0.0);
+    strip(frame, [rail, z1], 0.018, 0.030, 0.0);
     // Parantes entre los perfiles; los de los extremos cubren el canto del
     // vidrio.
     for (i, side) in [
@@ -410,5 +442,30 @@ fn windshield(
         ];
         let (a, c) = (point(i, foot, 0.0, 0.0), point(i, rail, 0.0, 0.0));
         b.prism(frame, &ring, [c[0] - a[0], c[1] - a[1], c[2] - a[2]]);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Una defensa lateral que alcanza las ruedas queda en el tramo más largo
+    /// entre ellas; una que no las alcanza, entera; y sin sitio, sin largo.
+    #[test]
+    fn a_side_guard_fits_between_the_wheels() {
+        let wheels = [(2.0, 0.5), (6.0, 0.5), (7.3, 0.5)];
+        for (guard, expected) in [
+            ([1.0, 9.0], [2.65, 5.35]),
+            ([3.0, 5.0], [3.0, 5.0]),
+            ([5.0, 12.0], [7.95, 12.0]),
+            ([5.6, 7.7], [5.6, 5.6]),
+        ] {
+            let found = between_wheels(&wheels, guard);
+            let near = found
+                .iter()
+                .zip(expected)
+                .all(|(a, b)| (a - b).abs() < 1e-9);
+            assert!(near, "{guard:?}: {found:?}");
+        }
     }
 }

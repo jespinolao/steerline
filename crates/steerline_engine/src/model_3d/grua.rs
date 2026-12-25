@@ -614,7 +614,7 @@ fn build_tadano_gr_500exl(b: &mut Builder, c: &Ctx, colors: GruaColors) {
         trim,
         [head_x0 + 0.02, head_x1 - 0.02],
         [boom_cy - w5 - 0.06, boom_cy + w5 + 0.06],
-        [h - 0.08, h],
+        [h - 0.09, h - 0.01],
     );
 
     // =========================================================================

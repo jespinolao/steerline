@@ -4,6 +4,7 @@
 //! sólidos por secciones, de revolución y de perfil, y los vértices de la
 //! planta.
 
+use std::collections::HashMap;
 use std::f64::consts::TAU;
 
 use super::{facing, Builder, Ctx, Face, Point3};
@@ -68,6 +69,28 @@ pub(super) fn cross(a: Point3, b: Point3) -> Point3 {
 /// `0.0`).
 pub(super) fn key(p: Point3) -> [u64; 3] {
     p.map(|c| (c + 0.0).to_bits())
+}
+
+/// Junta los puntos que casi coinciden: los que quedan a `reach` (m) o menos
+/// de otro pasan a ser él. El mismo cruce, calculado desde dos celdas, cae a un
+/// pelo uno de otro, y las aristas de las dos no casarían.
+pub(super) fn weld<'a>(points: impl Iterator<Item = &'a mut Point3>, reach: f64) {
+    let grid = 50.0 * reach;
+    let mut seen: HashMap<[i64; 3], Vec<Point3>> = HashMap::new();
+    for v in points {
+        let near = |q: &Point3| (0..3).all(|i| (q[i] - v[i]).abs() <= reach);
+        // Junto al borde de su cubo, también los vecinos.
+        let cube = |d: f64| v.map(|x| ((x + d) / grid).floor() as i64);
+        let (low, high) = (cube(-reach), cube(reach));
+        let found = (0..8).find_map(|k| {
+            let at = std::array::from_fn(|i| if k >> i & 1 == 0 { low[i] } else { high[i] });
+            seen.get(&at)?.iter().find(|q| near(q)).copied()
+        });
+        match found {
+            Some(q) => *v = q,
+            None => seen.entry(cube(0.0)).or_default().push(*v),
+        }
+    }
 }
 
 /// Normal de Newell (sin normalizar) de un polígono.

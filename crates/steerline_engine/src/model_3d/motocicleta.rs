@@ -1053,7 +1053,7 @@ fn build_yamaha_mt03(b: &mut Builder, c: &Ctx, col: MotoColors) {
                 [0.842, 0.884],
                 [0.582, 0.962],
             ]),
-            sy * 0.120,
+            sy * 0.122,
             lean(0.219),
             1,
         );
@@ -1066,7 +1066,7 @@ fn build_yamaha_mt03(b: &mut Builder, c: &Ctx, col: MotoColors) {
                 [0.852, 0.858],
                 [0.815, 0.866],
             ]),
-            sy * 0.120,
+            sy * 0.122,
             lean(0.218),
             1,
         );
@@ -1239,7 +1239,7 @@ fn build_yamaha_mt03(b: &mut Builder, c: &Ctx, col: MotoColors) {
     mt03_pipe(
         b,
         col.steel,
-        &[p(1.100, -0.128, 0.420), p(1.100, 0.128, 0.420)],
+        &[p(1.100, -0.131, 0.420), p(1.100, 0.131, 0.420)],
         &[0.016, 0.016],
         10,
         false,

@@ -92,6 +92,28 @@ pub(super) fn inner_duals(b: &mut Builder, c: &Ctx, paints: WheelPaints) {
     }
 }
 
+/// Hasta dónde llega hacia fuera (m desde el eje) lo que cuelga junto a las
+/// ruedas de `group`: el semiancho de la unidad o, bajo una carrocería que
+/// sigue a ese ancho más allá de ellas, un centímetro menos. En el mismo
+/// plano del costado, los dos se verían a la vez, a manchas.
+fn hung(c: &Ctx, group: &[Wheel]) -> f64 {
+    let half = c.half();
+    let wide = |x: f64| {
+        let over = c.bodies.iter().filter(|b| (b.from..=b.to).contains(&x));
+        over.map(|b| b.span_at(x).1).fold(0.0, f64::max) > half - 0.005
+    };
+    let beyond = |w: &Wheel| [w.x - w.radius - 0.1, w.x + w.radius + 0.1];
+    let ends = [
+        group.first().map(|w| beyond(w)[0]),
+        group.last().map(|w| beyond(w)[1]),
+    ];
+    if ends.into_iter().flatten().all(wide) {
+        half - 0.01
+    } else {
+        half
+    }
+}
+
 /// Los lados (signo de y) de una pieza.
 fn sides(side: Side) -> &'static [f64] {
     match side {
@@ -364,7 +386,13 @@ fn build_part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
             ..
         } => {
             let rgb = palette.of(*color);
-            let (x0, x1, outer) = (x[0] * l, x[1] * l, u * half);
+            // Tras la rueda, si caían sobre ella: la ficha que hereda una
+            // cabina puede llevar el eje más atrás.
+            let over = wheels_of(c, Axles::Todos, 1.0)
+                .into_iter()
+                .find(|w| x[0] * l < w.x + w.radius && x[1] * l > w.x);
+            let back = over.map_or(0.0, |w| w.x + w.radius + 0.10 - x[0] * l);
+            let (x0, x1, outer) = (x[0] * l + back, x[1] * l + back, u * half);
             let low = z.iter().fold(f64::INFINITY, |a, &v| a.min(v)) * h - 0.035;
             let high = z.iter().fold(f64::NEG_INFINITY, |a, &v| a.max(v)) * h;
             let top = top.map_or(high + 0.05, |t| t * h).max(high);
@@ -413,9 +441,10 @@ fn build_part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
                 if group.is_empty() {
                     continue;
                 }
+                let side = hung(c, &group);
                 let outer_of = |w: &Wheel| {
                     let edge = if sign > 0.0 { w.right } else { -w.left };
-                    edge.min(half)
+                    edge.min(side)
                 };
                 let span = |w: &Wheel| {
                     let o = outer_of(w);
@@ -465,7 +494,8 @@ fn build_part(b: &mut Builder, c: &Ctx, part: &Part, palette: &Palette) {
                 if x0 < last.x + last.radius + 0.02 {
                     continue;
                 }
-                let (lo, hi) = (last.left.max(-half), last.right.min(half));
+                let side = hung(c, &group);
+                let (lo, hi) = (last.left.max(-side), last.right.min(side));
                 let top = 2.0 * last.radius + 0.06;
                 b.cuboid(rgb, [x0, x0 + 0.015], [lo, hi], [bottom * h, top]);
                 // Colgador desde el borde interior hacia el bastidor.

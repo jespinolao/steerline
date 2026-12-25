@@ -357,25 +357,27 @@ fn fan(polygon: &[(usize, [bool; 3])]) -> Vec<Face> {
 /// polígono más que medio pliegue (`CREASE_DEGREES`): contra la de la celda
 /// vecina llegaría a uno, y `finish` dejaría a la vista un trazo suelto.
 /// Entonces, del primero que no deja ninguna así o, si no lo hay, ninguna más
-/// quebrada que un pliegue.
+/// quebrada que un pliegue. Tampoco una sin área, la de tres puntos en línea:
+/// sobre una esquina viva, `finish` no separaría sus dos lados.
 fn fan_start(ids: &[usize], vertices: &[Point3]) -> usize {
     let n = ids.len();
     if n < 5 {
         return 0;
     }
     let whole = newell(ids, vertices);
-    let clean = |start: usize, cos: f64| {
+    let clean = |start: usize, cos: f64, solid: bool| {
         let at = |k: usize| ids[(start + k) % n];
         (1..n - 1).step_by(2).all(|k| {
             let corners = [at(0), at(k), at(k + 1), at(k + 2)];
             let normal = newell(&corners[..(n - k + 1).min(4)], vertices);
-            dot(normal, normal) == 0.0 || dot(normal, whole) >= cos
+            (dot(normal, normal) == 0.0 && !solid) || dot(normal, whole) >= cos
         })
     };
-    [CREASE_DEGREES / 2.0, CREASE_DEGREES]
-        .map(|angle| angle.to_radians().cos())
+    let bends = [CREASE_DEGREES / 2.0, CREASE_DEGREES].map(|angle| angle.to_radians().cos());
+    [true, false]
         .into_iter()
-        .find_map(|cos| (0..n).find(|&start| clean(start, cos)))
+        .flat_map(|solid| bends.map(|cos| (cos, solid)))
+        .find_map(|(cos, solid)| (0..n).find(|&start| clean(start, cos, solid)))
         .unwrap_or(0)
 }
 
@@ -3283,8 +3285,8 @@ mod tests {
             let model = VehicleModel::new(&v).unwrap();
             let meshes = VehicleModel::aligned(&v).unwrap();
             let vertices: usize = meshes.iter().map(|m| m.vertices.len()).sum();
-            // Hasta 8 000 por unidad (13 000 en un bus; el rígido largo de
-            // Austroads, de 14,5 m, unos 12 500): un automóvil con ficha de
+            // Hasta 8 000 por unidad (13 500 en un bus; el más cargado, el de
+            // Armenia, unos 13 100): un automóvil con ficha de
             // forma lleva sus vidrios hundidos, costuras y pliegues (vértices
             // separados). Una unidad pesada con ficha, hasta 16 000 (`budget`).
             let (budget, _) = budget(&v);
@@ -3734,7 +3736,8 @@ mod tests {
     }
 
     /// Toda costura de un modelo se dibuja: ninguna queda en la arista que
-    /// comparten dos caras a menos de `FLAT_DEGREES`, que OCS omite.
+    /// comparten dos caras a menos de `FLAT_DEGREES`, que OCS omite (salvo un
+    /// resto de menos de un milímetro, que no se ve).
     #[test]
     fn every_seam_of_every_model_is_drawn() {
         let cos_flat = FLAT_DEGREES.to_radians().cos();
@@ -3755,6 +3758,10 @@ mod tests {
                         continue;
                     }
                     seams += 1;
+                    let along = sub(mesh.vertices[b], mesh.vertices[a]);
+                    if dot(along, along) < 1e-6 {
+                        continue;
+                    }
                     let &[(f, _), (g, _)] = side.as_slice() else {
                         continue;
                     };
@@ -3772,32 +3779,44 @@ mod tests {
         assert!(seams > 10_000, "{seams}");
     }
 
-    /// Todo vidrio de una carrocería con ficha toca lo que lo rodea. Va hundido
-    /// en ella, y donde su vecina no lo sigue queda una rendija por la que se
-    /// ve el fondo: así quedaba el borde de una pieza a medias, justo sobre
-    /// una estación de la malla.
+    /// Todo vidrio de un modelo con ficha toca lo que lo rodea. Va hundido en
+    /// la carrocería, la cabina o la casa rodante, y donde su vecina no lo
+    /// sigue queda una rendija por la que se ve el fondo: así quedaba el borde
+    /// de una pieza a medias, justo sobre una línea de la malla.
     #[test]
-    fn the_glass_of_every_light_model_touches_the_parts_around_it() {
+    fn the_glass_of_every_model_touches_the_parts_around_it() {
         const REACH: f64 = 0.04;
+        /// Lo más que un vidrio queda de lo que lo rodea: el de una máquina va
+        /// puesto a 6 mm sobre su pared.
+        const LAID: f64 = 0.0065;
         let to_edge = |p: Point3, a: Point3, b: Point3| {
             let (d, w) = (geom::sub(b, a), geom::sub(p, a));
             let t = (dot(w, d) / dot(d, d).max(1e-18)).clamp(0.0, 1.0);
             let off = geom::sub(w, geom::mul(d, t));
             dot(off, off).sqrt()
         };
+        // La distancia a un triángulo: a su plano si el punto cae sobre él y,
+        // si no, a su borde.
+        let to_face = |p: Point3, t: &[Point3; 3]| {
+            let n = cross(geom::sub(t[1], t[0]), geom::sub(t[2], t[0]));
+            let over = (0..3).all(|k| {
+                let (a, b) = (t[k], t[(k + 1) % 3]);
+                dot(cross(geom::sub(b, a), geom::sub(p, a)), n) >= 0.0
+            });
+            if over {
+                dot(geom::sub(p, t[0]), n).abs() / dot(n, n).sqrt().max(1e-18)
+            } else {
+                (0..3)
+                    .map(|k| to_edge(p, t[k], t[(k + 1) % 3]))
+                    .fold(f64::INFINITY, f64::min)
+            }
+        };
         let mut glazed = 0;
         let mut slits = Vec::new();
         for v in builtin() {
-            // Del automóvil con remolque, solo el automóvil.
-            let reach = match Body::of(&v, 0) {
-                Body::Car | Body::Suv | Body::Pickup => v.units[0].length,
-                Body::Van | Body::Bus => f64::INFINITY,
-                _ => continue,
-            };
             let Some(spec) = spec::for_vehicle(v.catalogue_id()) else {
                 continue;
             };
-            let glass = spec.colors.glass;
             // Las balizas y claraboyas del techo van sobre él, no en un vano.
             let on_roof = |p: Point3| {
                 let (x, y) = (
@@ -3810,39 +3829,43 @@ mod tests {
                         && y < pod.width + 0.01
                 })
             };
-            // Las aristas de una sola cara, por la posición de sus extremos.
+            // Todas las caras y, por la posición de sus extremos, las aristas
+            // de los vidrios (las de una sola cara son su borde).
             let mut edges = HashMap::new();
+            let mut around: Vec<([Point3; 3], bool)> = Vec::new();
             for mesh in VehicleModel::aligned(&v).unwrap() {
                 for face in &mesh.faces {
                     let p: Vec<Point3> = face.indices().iter().map(|&i| mesh.vertices[i]).collect();
+                    let glass = mesh.rgb == spec.colors.glass;
+                    around.extend((2..p.len()).map(|k| ([p[0], p[k - 1], p[k]], glass)));
+                    if !glass {
+                        continue;
+                    }
                     for k in 0..p.len() {
                         let (a, b) = (p[k], p[(k + 1) % p.len()]);
                         let (i, j) = (geom::key(a), geom::key(b));
-                        let edge = edges.entry((i.min(j), i.max(j)));
-                        edge.or_insert((a, b, mesh.rgb == glass, 0)).3 += 1;
+                        edges.entry((i.min(j), i.max(j))).or_insert((a, b, 0)).2 += 1;
                     }
                 }
             }
-            glazed += edges.values().filter(|e| e.2).count();
-            let edges: Vec<_> = edges.into_values().filter(|e| e.3 % 2 == 1).collect();
-            for (n, &(a, b, glazing, _)) in edges.iter().enumerate() {
+            glazed += edges.len();
+            for (a, b, _) in edges.into_values().filter(|e| e.2 % 2 == 1) {
                 let length = to_edge(b, a, a);
-                if !glazing || length < 0.01 || -a[0] > reach || on_roof(a) {
+                if length < 0.01 || on_roof(a) {
                     continue;
                 }
-                let beside: Vec<_> = edges
+                let beside: Vec<_> = around
                     .iter()
-                    .enumerate()
-                    .filter(|&(m, e)| {
-                        m != n
+                    .filter(|(t, glass)| {
+                        // Sin la cara del vidrio que lleva la arista.
+                        !(*glass && t.contains(&a) && t.contains(&b))
                             && (0..3).all(|c| {
-                                e.0[c].min(e.1[c]) < a[c].max(b[c]) + REACH
-                                    && e.0[c].max(e.1[c]) > a[c].min(b[c]) - REACH
+                                t.iter().any(|q| q[c] < a[c].max(b[c]) + REACH)
+                                    && t.iter().any(|q| q[c] > a[c].min(b[c]) - REACH)
                             })
                     })
-                    .map(|(_, e)| (e.0, e.1))
                     .collect();
-                // La distancia de unos puntos de la arista a la más cercana.
+                // La distancia de unos puntos de la arista a lo más cercano.
                 let steps = (length / 0.02).ceil() as usize;
                 let gap = (0..steps)
                     .map(|k| {
@@ -3850,12 +3873,12 @@ mod tests {
                         let p: Point3 = std::array::from_fn(|c| geom::lerp(a[c], b[c], t));
                         beside
                             .iter()
-                            .map(|&(a, b)| to_edge(p, a, b))
+                            .map(|(t, _)| to_face(p, t))
                             .fold(f64::INFINITY, f64::min)
                     })
                     .filter(|d| *d < REACH)
                     .fold(0.0, f64::max);
-                if gap > 0.006 {
+                if gap > LAID {
                     slits.push(format!(
                         "{}: {:.1} mm, de {a:.3?} a {b:.3?}",
                         v.id,
@@ -3960,9 +3983,9 @@ mod tests {
         ] {
             mesh(rgb);
         }
-        // Los vidrios quedan hundidos: solo tocan la pintura en la cintura
-        // (el pie de los vidrios laterales, donde la pintura baja con ellos);
-        // en lo demás los separa su marco.
+        // Los vidrios quedan hundidos: solo tocan la pintura en la cintura (al
+        // pie de los vidrios laterales, las caras que cierran el escalón); en
+        // lo demás los separa su marco.
         let at = |m: &Mesh| -> std::collections::HashSet<[u64; 3]> {
             m.vertices.iter().map(|p| p.map(f64::to_bits)).collect()
         };

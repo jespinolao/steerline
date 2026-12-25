@@ -42,7 +42,7 @@ You are helping me write a shape sheet for Steerline, a swept-path plugin for Op
 - **Start from the sheet I give you.**
   - When my vehicle shares its body or part of its shape with that vehicle, write `base = "<that sheet's file name, without .toml>"` and give only what differs.
   - Inheritance merges tables field by field, and replaces any other value as a whole. Giving `[[regions]]` therefore replaces all of the base's regions: repeat the ones you keep.
-  - An inherited part keeps its fraction of the length, not its place beside a wheel. Check the fenders, the doors and the engine cover against my axles, on both sides, and move the ones that fall off them.
+  - An inherited part keeps its fraction of the length, not its place beside a wheel. Check the fenders, the doors and the engine cover against my axles, on both sides, and move the ones that fall off them. On a truck, Steerline itself keeps the side guards between the wheels and the steps behind the front one.
   - `vehicles` and `base` are never inherited.
   - `flipped = true` mirrors the sheet, with what it inherits: whatever has `sides = "left"` goes to the right, and the other way round, and the `splits` go to the other side of the axis. Use it for a bus whose base has the passenger door on the other side: on the left where people drive on the left, on the right where they drive on the right. The two Fuso Rosas, of the Australian market, have theirs on the left.
   - When the shapes differ throughout, copy the sheet and change what differs.
@@ -65,6 +65,7 @@ You are helping me write a shape sheet for Steerline, a swept-path plugin for Op
   - A part only on the front, such as a grille, uses `x = [0.0, 0.0]`; a part only on the rear uses `x = [1.0, 1.0]`.
   - Lines that reach the lip of a wheel arch meet it at a clear angle.
   - On a bus, `between_axles = true` gives `side` and `mullions` in fractions of the clear length between the first wheel arch and the next. A coach's luggage bays use it, so they fit between the wheels of every sheet that inherits them.
+- **Two parts in one plane.** Never leave two parts of different colours in the same plane where both can be seen: they would show through each other, in patches. Set one of them back a few millimetres, or end it where the other begins.
 - **Colours.** `paint` is the model's catalogue colour, made lighter and less saturated, and `paint_note` names it in Spanish: «color de catálogo del modelo: …». Trim is dark grey, not black, and glass is light blue-grey. Steerline draws the shape's lines in black over soft shading, so strong colours hide the details.
 - **Edges.** Only the lines of the shape show: outlines, creases, window seals, lamps, door and bumper shut lines, wheel arches and rims. The inner edges of a surface stay hidden.
 - **Size of the mesh.** A unit has at most 8 000 vertices and 9 000 visible edges; a bus unit, 13 500 and 9 000; a unit of a heavy vehicle (a sheet with `[heavy]`), 16 000 and 18 000.

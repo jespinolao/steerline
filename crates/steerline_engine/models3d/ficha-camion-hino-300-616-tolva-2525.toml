@@ -170,7 +170,7 @@ radius = 0.06
 kind = "guardabarros"
 axles = "traseros"
 flat = true
-clear = 0.06
+clear = 0.055
 
 [[heavy.parts]]
 kind = "faldones"

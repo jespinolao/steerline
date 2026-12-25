@@ -809,7 +809,7 @@ fn build_case(b: &mut Builder, c: &Ctx, col: BackhoeColors) -> (Hub, WheelPaints
             b,
             col.trim,
             span(s, 0.36, 0.40),
-            &[[2.40, 0.80], [2.52, 0.80], [2.52, 0.96], [2.40, 0.96]],
+            &[[2.40, 0.80], [2.52, 0.80], [2.52, 0.94], [2.40, 0.94]],
         );
         cylinder(
             b,

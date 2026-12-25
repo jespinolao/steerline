@@ -10,7 +10,7 @@ use std::collections::{HashMap, HashSet};
 
 use super::{
     curves::monotone,
-    geom::{dot, key, lerp, sub},
+    geom::{dot, key, lerp, newell, sub, weld},
     spec::{Curve, Role, Spec},
     Edge, Point3, Wheel,
 };
@@ -369,6 +369,19 @@ fn groove_seams(pieces: &mut [Piece], plan: &[(f64, f64)]) {
                 normals.retain(|k, _| !over.contains(k));
             }
         }
+        // Donde la superficie mira algo hacia dentro (una cola que se mete por
+        // abajo), el surco no saca su vértice por los extremos de la planta.
+        let ends = plan.iter().map(|q| q.0);
+        let (from, to) = (
+            ends.clone().fold(f64::INFINITY, f64::min),
+            ends.fold(f64::NEG_INFINITY, f64::max),
+        );
+        for (k, n) in normals.iter_mut().filter(|_| !plan.is_empty()) {
+            let x = f64::from_bits(k[0]);
+            if (n[0] < 0.0 && x + depth > to) || (n[0] > 0.0 && x - depth < from) {
+                n[0] = 0.0;
+            }
+        }
         sink(pieces, &normals, depth, &[]);
     }
 }
@@ -390,51 +403,77 @@ fn inset_glass(pieces: &mut [Piece], still: &[Role]) {
 /// separen de lo que los rodea. Quedaría una rendija por la que se ve el fondo
 /// junto a los colores `still`, que no bajan con el vidrio, y donde el vértice
 /// de una pieza cae dentro de una arista de su vecina, que no lo tiene: el
-/// vidrio toma ese vértice, y lo demás lo cierra una cara.
+/// vidrio toma ese vértice, y lo demás lo cierra una cara. Los que no bajan
+/// con un vidrio ni con una barra los toman todos: sin ellos las aristas de las
+/// dos piezas no casan y OCS dibuja ahí una línea que no es nada.
 ///
 /// Los puntos del contorno en planta, `plan`, conservan un vértice encima.
 pub(super) fn relief(pieces: &mut Vec<Piece>, plan: &[(f64, f64)], still: &[Role]) {
+    let points = pieces.iter_mut().flat_map(|p| &mut p.poly.v);
+    weld(points.map(|v| &mut v.p), WELD);
     // Una celda sin alto no pone caras, y sus aristas pasarían por vecinas.
     pieces.retain(|p| area(&p.poly) > 1e-12);
-    // Los vértices que caen dentro de una arista de un vidrio.
-    let mut taken: Vec<(usize, usize, Vec<V>)> = Vec::new();
-    for border in borders(pieces) {
-        let Piece { poly, role, .. } = &pieces[border.piece];
-        if *role == Role::Glass {
+    // Los que bajan: tomarlos doblaría la pieza vecina entera. Una barra, solo
+    // donde mira al frente o atrás (`groove_seams`).
+    let mut sunk = HashSet::new();
+    for Piece { poly, role, .. } in pieces.iter() {
+        let n = newell(&poly.v.iter().map(|v| v.p).collect::<Vec<Point3>>());
+        let facing = n[0].abs() >= 0.7 * dot(n, n).sqrt();
+        for (k, v) in poly.v.iter().enumerate() {
+            let before = poly.e[(k + poly.e.len() - 1) % poly.e.len()];
+            let bar = facing && (poly.e[k] == BAR || before == BAR);
+            if *role == Role::Glass || bar {
+                sunk.insert(key(v.p));
+            }
+        }
+    }
+    // De dos aristas que se traslapan toma vértices la más larga: hacen falta
+    // unas pocas pasadas para que los tengan las dos.
+    let mut found = borders(pieces);
+    for _ in 0..4 {
+        // Los vértices que caen dentro de una arista.
+        let mut taken: Vec<(usize, usize, Vec<V>)> = Vec::new();
+        for border in &found {
+            let Piece { poly, role, .. } = &pieces[border.piece];
             let k = border.edge;
             let ends = [poly.v[k].p, poly.v[(k + 1) % poly.v.len()].p];
             let inner = |v: &V| ends.iter().all(|&e| off_line(v.p, e, e) > ON_LINE);
+            let still = |v: &V| *role == Role::Glass || !sunk.contains(&key(v.p));
             let beyond = border.beyond.iter().map(|&(i, k)| pieces[i].poly.v[k]);
-            taken.push((border.piece, k, beyond.filter(inner).collect()));
+            let between: Vec<V> = beyond.filter(|v| inner(v) && still(v)).collect();
+            if !between.is_empty() {
+                taken.push((border.piece, k, between));
+            }
         }
-    }
-    for (i, k, between) in taken.into_iter().rev() {
-        let poly = &mut pieces[i].poly;
-        let class = poly.e[k];
-        poly.e.splice(k..k, between.iter().map(|_| class));
-        poly.v.splice(k + 1..k + 1, between);
+        if taken.is_empty() {
+            break;
+        }
+        for (i, k, between) in taken.into_iter().rev() {
+            let poly = &mut pieces[i].poly;
+            let class = poly.e[k];
+            poly.e.splice(k..k, between.iter().map(|_| class));
+            poly.v.splice(k + 1..k + 1, between);
+        }
+        found = borders(pieces);
     }
     // Con ellos, el vidrio nunca pasa de su vecina: es ella la que cierra.
-    let mut borders = borders(pieces);
-    borders.retain(|b| pieces[b.piece].role != Role::Glass);
+    found.retain(|b| pieces[b.piece].role != Role::Glass);
     inset_glass(pieces, still);
     groove_seams(pieces, plan);
-    for border in borders {
+    #[cfg(test)]
+    let closings = pieces.len();
+    for border in found {
         let Piece { poly, role, group } = &pieces[border.piece];
         let mut chain = vec![poly.v[border.edge]];
         chain.extend(border.beyond.iter().map(|&(i, k)| pieces[i].poly.v[k]));
         chain.push(poly.v[(border.edge + 1) % poly.v.len()]);
         chain.dedup_by_key(|v| key(v.p));
         let (role, group) = (*role, *group);
-        // Donde no hay vidrio, solo lo que se hundió con él.
-        let glazed = border
-            .beyond
-            .iter()
-            .any(|&(i, _)| pieces[i].role == Role::Glass);
-        let slit = if glazed { SLIT } else { SLIT + BAR_DEPTH };
-        let faces = close(&chain, slit).into_iter();
+        let faces = close(&chain).into_iter();
         pieces.extend(faces.map(|poly| Piece { poly, role, group }));
     }
+    #[cfg(test)]
+    tests::note(pieces, closings);
 }
 
 /// Una arista de un trozo y lo que hay al otro lado.
@@ -458,20 +497,21 @@ fn borders(pieces: &[Piece]) -> Vec<Border> {
             uses.entry((a.min(b), a.max(b))).or_default().push((i, k));
         }
     }
+    // El color de la cara que cierra un borde: antes el de la carrocería y
+    // nunca el del vidrio.
+    let rank = |i: usize| match pieces[i].role {
+        Role::Paint | Role::Livery => 0,
+        Role::Glass => 2,
+        _ => 1,
+    };
     let mut out = Vec::new();
     let mut alone = Vec::new();
     for users in uses.into_values() {
         match users[..] {
             [edge] => alone.push(edge),
             [p, q] => {
-                // Su color, para la cara que la cierre: antes el de la
-                // carrocería y nunca el del vidrio.
-                let rank = |p: (usize, usize)| match pieces[p.0].role {
-                    Role::Paint | Role::Livery => 0,
-                    Role::Glass => 2,
-                    _ => 1,
-                };
-                let ((piece, edge), (i, k)) = if rank(q) < rank(p) { (q, p) } else { (p, q) };
+                let swap = rank(q.0) < rank(p.0);
+                let ((piece, edge), (i, k)) = if swap { (q, p) } else { (p, q) };
                 let beyond = vec![(i, next(i, k)), (i, k)];
                 out.push(Border {
                     piece,
@@ -490,7 +530,7 @@ fn borders(pieces: &[Piece]) -> Vec<Border> {
         .iter()
         .map(|&(i, k)| (at(i, k)[0] - at(i, next(i, k))[0]).abs())
         .fold(0.0, f64::max);
-    for &(piece, edge) in &alone {
+    'edges: for &(piece, edge) in &alone {
         let (a, b) = (at(piece, edge), at(piece, next(piece, edge)));
         let length = off_line(b, a, a);
         if length < 2.0 * ON_LINE {
@@ -505,6 +545,14 @@ fn borders(pieces: &[Piece]) -> Vec<Border> {
             let (s, t) = (along(p, a, b), along(q, a, b));
             let beside = off_line(p, a, b) < ON_LINE && off_line(q, a, b) < ON_LINE;
             if i != piece && beside && s < t && s < 1.0 - spare && t > spare {
+                // La vecina que la recorre entera la cierra ella, si no es
+                // vidrio: la más larga o, a igual largo, una de las dos.
+                let whole = s <= spare && t >= 1.0 - spare;
+                let longer = s < -spare || t > 1.0 + spare;
+                let first = (rank(i), i, k) < (rank(piece), piece, edge);
+                if whole && pieces[i].role != Role::Glass && (longer || first) {
+                    continue 'edges;
+                }
                 let there = [(s, (i, next(i, k))), (t, (i, k))];
                 let within = |e: &(f64, _)| (-spare..=1.0 + spare).contains(&e.0);
                 ends.extend(there.into_iter().filter(within));
@@ -525,11 +573,14 @@ fn borders(pieces: &[Piece]) -> Vec<Border> {
     out
 }
 
+/// Dos vértices son uno solo hasta esta distancia (m).
+const WELD: f64 = 1e-5;
+
 /// Un vértice está sobre una recta hasta esta distancia (m).
 const ON_LINE: f64 = 3e-4;
 
 /// Rendija más angosta que se cierra (m): la que deja el surco de una costura
-/// no se ve.
+/// no se ve; la de una barra o la de un vidrio, sí.
 const SLIT: f64 = 0.005;
 
 /// Fracción de la recta `a`–`b` a la que queda `p`.
@@ -547,10 +598,26 @@ fn off_line(p: Point3, a: Point3, b: Point3) -> f64 {
 
 /// Las caras que cierran lo que el hundimiento separó de la arista recta entre
 /// los extremos de `chain`: una por cada tramo que se aparta de ella más de
-/// `slit`, sin los puntos que quedan en línea.
-fn close(chain: &[V], slit: f64) -> Vec<Poly> {
+/// `SLIT`, sin los puntos que quedan en línea. Donde `chain` cruza la recta,
+/// un punto en el cruce separa dos caras: en una sola, sus lados se cruzarían.
+fn close(chain: &[V]) -> Vec<Poly> {
+    let (a, b) = (chain[0].p, chain[chain.len() - 1].p);
+    let away = |v: &V| -> Point3 {
+        let t = along(v.p, a, b);
+        std::array::from_fn(|c| v.p[c] - lerp(a[c], b[c], t))
+    };
+    let far = |p: &Point3, q: &Point3| dot(*p, *p).total_cmp(&dot(*q, *q));
+    let deepest = chain.iter().map(away).max_by(far).unwrap_or([0.0; 3]);
+    let mut points = vec![chain[0]];
+    for w in chain.windows(2) {
+        let [s, t] = [&w[0], &w[1]].map(|v| dot(away(v), deepest));
+        if s * t < 0.0 {
+            points.push(lerp_v(&w[0], &w[1], s / (s - t)));
+        }
+        points.push(w[1]);
+    }
+    let chain = &points[..];
     let last = chain.len() - 1;
-    let (a, b) = (chain[0].p, chain[last].p);
     let off: Vec<f64> = chain.iter().map(|q| off_line(q.p, a, b)).collect();
     let mut out = Vec::new();
     let mut from = 0;
@@ -558,15 +625,21 @@ fn close(chain: &[V], slit: f64) -> Vec<Poly> {
         if to < last && off[to] > 0.001 {
             continue;
         }
-        if off[from..to].iter().any(|&d| d > slit) {
-            let mut v = vec![chain[to], chain[from]];
+        if off[from..to].iter().any(|&d| d > SLIT) {
+            // Una arista de menos de un milímetro cuenta como un punto: sus dos
+            // puntas pueden cruzarse al hundirse.
+            let (a, b) = (chain[to], chain[from]);
+            let mut v = vec![a, b];
+            v.truncate(if off_line(b.p, a.p, a.p) > 1e-3 { 2 } else { 1 });
             for k in from + 1..to {
                 if off_line(chain[k].p, v[v.len() - 1].p, chain[k + 1].p) > ON_LINE {
                     v.push(chain[k]);
                 }
             }
-            let e = vec![PLAIN; v.len()];
-            out.push(Poly { v, e });
+            if v.len() > 2 {
+                let e = vec![PLAIN; v.len()];
+                out.push(Poly { v, e });
+            }
         }
         from = to;
     }
@@ -648,7 +721,11 @@ pub(super) trait ShapeCurves {
 
 #[cfg(test)]
 mod tests {
+    use std::cell::RefCell;
+
+    use super::super::{geom::unit, VehicleModel};
     use super::*;
+    use crate::library::builtin;
 
     /// Un trozo en el plano `y` = 0, de esquinas `[x, z]`.
     fn piece(role: Role, corners: &[[f64; 2]]) -> Piece {
@@ -724,5 +801,221 @@ mod tests {
         assert_eq!(step.len(), 4);
         assert_eq!(step.iter().filter(|v| sunk(v)).count(), 2);
         assert!(step.iter().all(|v| v.p[2] == 2.0));
+    }
+
+    /// Dos chapas del mismo color casan punto con punto, también si sus
+    /// aristas se traslapan: cada una toma el vértice de la otra, y ninguna
+    /// queda con una arista suelta, que se dibujaría.
+    #[test]
+    fn plates_that_overlap_share_every_point() {
+        let mut pieces = vec![
+            piece(
+                Role::Paint,
+                &[[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+            ),
+            piece(
+                Role::Paint,
+                &[[0.4, 1.0], [1.6, 1.0], [1.6, 2.0], [0.4, 2.0]],
+            ),
+        ];
+        relief(&mut pieces, &[], &[]);
+        assert_eq!(pieces.len(), 2);
+        let row = |p: &Piece| {
+            let mut x: Vec<f64> = p
+                .poly
+                .v
+                .iter()
+                .filter(|v| v.p[2] == 1.0)
+                .map(|v| v.p[0])
+                .collect();
+            x.sort_by(f64::total_cmp);
+            x
+        };
+        assert_eq!(row(&pieces[0]), [0.0, 0.4, 1.0]);
+        assert_eq!(row(&pieces[1]), [0.4, 1.0, 1.6]);
+    }
+
+    /// Lo que deja `relief` en una carrocería: el color y los puntos de cada
+    /// trozo, y desde cuál son caras de cierre.
+    struct Relief {
+        pieces: Vec<(Role, Vec<Point3>)>,
+        closings: usize,
+    }
+
+    thread_local! {
+        static RELIEFS: RefCell<Option<Vec<Relief>>> = const { RefCell::new(None) };
+    }
+
+    /// Lo llama `relief` al terminar.
+    pub(super) fn note(pieces: &[Piece], closings: usize) {
+        RELIEFS.with(|list| {
+            if let Some(list) = list.borrow_mut().as_mut() {
+                let points = |p: &Piece| (p.role, p.poly.v.iter().map(|v| v.p).collect());
+                list.push(Relief {
+                    pieces: pieces.iter().map(points).collect(),
+                    closings,
+                });
+            }
+        });
+    }
+
+    fn sides(v: &[Point3]) -> impl Iterator<Item = (Point3, Point3)> + '_ {
+        (0..v.len()).map(|k| (v[k], v[(k + 1) % v.len()]))
+    }
+
+    /// Las aristas de un solo trozo, de 1 cm o más, con la más cercana de otro
+    /// más de 6 mm por encima o por debajo de él (a menos de 4 cm: más allá no
+    /// hay vecina). El corte entre la cabina y la caja de una pickup va a lo
+    /// largo de la chapa, y no cuenta.
+    fn open_edges(relief: &Relief) -> Vec<String> {
+        const REACH: f64 = 0.04;
+        let name = |a: Point3, b: Point3| (key(a).min(key(b)), key(a).max(key(b)));
+        let mut uses: HashMap<_, usize> = HashMap::new();
+        let mut edges: Vec<(Point3, Point3, usize)> = Vec::new();
+        for (i, (_, v)) in relief.pieces.iter().enumerate() {
+            for (a, b) in sides(v).filter(|(a, b)| key(*a) != key(*b)) {
+                *uses.entry(name(a, b)).or_default() += 1;
+                edges.push((a, b, i));
+            }
+        }
+        let low = |e: &(Point3, Point3, usize)| e.0[0].min(e.1[0]);
+        edges.sort_by(|p, q| low(p).total_cmp(&low(q)));
+        let span = |e: &(Point3, Point3, usize)| (e.0[0] - e.1[0]).abs();
+        let longest = edges.iter().map(span).fold(0.0, f64::max);
+        let mut out = Vec::new();
+        for &(a, b, i) in &edges {
+            let length = off_line(b, a, a);
+            if uses[&name(a, b)] != 1 || length < 0.01 {
+                continue;
+            }
+            let beside = |e: &&(Point3, Point3, usize)| {
+                e.2 != i
+                    && (1..3).all(|c| {
+                        e.0[c].min(e.1[c]) < a[c].max(b[c]) + REACH
+                            && e.0[c].max(e.1[c]) > a[c].min(b[c]) - REACH
+                    })
+            };
+            let from = edges.partition_point(|e| low(e) < a[0].min(b[0]) - REACH - longest);
+            let near: Vec<_> = edges[from..]
+                .iter()
+                .take_while(|e| low(e) <= a[0].max(b[0]) + REACH)
+                .filter(beside)
+                .collect();
+            let normal = unit(newell(&relief.pieces[i].1));
+            let steps = (length / 0.01).ceil() as usize;
+            let gap = (0..steps)
+                .filter_map(|k| {
+                    let t = (k as f64 + 0.5) / steps as f64;
+                    let p: Point3 = std::array::from_fn(|c| lerp(a[c], b[c], t));
+                    let to = |e: &&(Point3, Point3, usize)| -> Point3 {
+                        let t = along(p, e.0, e.1).clamp(0.0, 1.0);
+                        std::array::from_fn(|c| lerp(e.0[c], e.1[c], t) - p[c])
+                    };
+                    let short = |a: &Point3, b: &Point3| dot(*a, *a).total_cmp(&dot(*b, *b));
+                    let step = near.iter().map(to).min_by(short)?;
+                    (dot(step, step) < REACH * REACH).then(|| dot(step, normal).abs())
+                })
+                .fold(0.0, f64::max);
+            if gap > 0.006 {
+                let role = relief.pieces[i].0;
+                out.push(format!(
+                    "{:.1} mm, {role:?} de {a:.3?} a {b:.3?}",
+                    gap * 1e3
+                ));
+            }
+        }
+        out
+    }
+
+    /// Las caras de cierre que se enciman con otro trozo: comparten con él tres
+    /// puntos o más, casi en un mismo plano.
+    fn doubled_faces(relief: &Relief) -> Vec<String> {
+        let spot = |p: &Point3| p.map(|c| (c / 2e-5).round() as i64);
+        let corners = |v: &[Point3]| v.iter().map(spot).collect::<HashSet<_>>();
+        let mut at: HashMap<[i64; 3], Vec<usize>> = HashMap::new();
+        for (i, (_, v)) in relief.pieces.iter().enumerate() {
+            for k in corners(v) {
+                at.entry(k).or_default().push(i);
+            }
+        }
+        let mut out = Vec::new();
+        for (i, (role, v)) in relief.pieces.iter().enumerate().skip(relief.closings) {
+            let mut shared: HashMap<usize, usize> = HashMap::new();
+            for j in corners(v).iter().flat_map(|k| &at[k]) {
+                *shared.entry(*j).or_default() += 1;
+            }
+            for (j, n) in shared {
+                if n < 3 || j == i || (j >= relief.closings && j < i) {
+                    continue;
+                }
+                let (m, q) = (newell(v), newell(&relief.pieces[j].1));
+                if dot(m, q).abs() > 0.94 * (dot(m, m) * dot(q, q)).sqrt() {
+                    out.push(format!("{role:?} sobre {:?}: {v:.3?}", relief.pieces[j].0));
+                }
+            }
+        }
+        out
+    }
+
+    /// Las caras de cierre cuyos lados se cruzan, vistas en su plano.
+    fn crossed_faces(relief: &Relief) -> Vec<String> {
+        let mut out = Vec::new();
+        for (role, v) in &relief.pieces[relief.closings..] {
+            let n = newell(v);
+            let axis = (0..3).max_by(|&a, &b| n[a].abs().total_cmp(&n[b].abs()));
+            let [x, y] = match axis {
+                Some(0) => [1, 2],
+                Some(1) => [2, 0],
+                _ => [0, 1],
+            };
+            let turn = |a: Point3, b: Point3, c: Point3| {
+                (b[x] - a[x]) * (c[y] - a[y]) - (b[y] - a[y]) * (c[x] - a[x])
+            };
+            let parted = |(a, b): (Point3, Point3), (c, d): (Point3, Point3)| {
+                let (s, t) = (turn(a, b, c), turn(a, b, d));
+                s.min(t) < -1e-12 && s.max(t) > 1e-12
+            };
+            let edges: Vec<_> = sides(v).collect();
+            let crossed = edges.iter().enumerate().any(|(i, &e)| {
+                let others = edges[i + 1..].iter();
+                others.into_iter().any(|&f| parted(e, f) && parted(f, e))
+            });
+            if crossed {
+                out.push(format!("{role:?}: {v:.3?}"));
+            }
+        }
+        out
+    }
+
+    /// Ninguna carrocería de la biblioteca queda abierta: ni junto a un vidrio
+    /// hundido, ni donde una barra o un marco bajan y su vecina no. Y las caras
+    /// que lo cierran no se enciman con otras ni se cruzan consigo mismas.
+    #[test]
+    fn every_light_body_is_closed_by_sound_faces() {
+        let (mut bodies, mut faces) = (0, 0);
+        let mut faults = Vec::new();
+        for v in builtin() {
+            RELIEFS.with(|list| *list.borrow_mut() = Some(Vec::new()));
+            VehicleModel::new(&v).unwrap();
+            for relief in RELIEFS.with(|list| list.take()).unwrap_or_default() {
+                bodies += 1;
+                faces += relief.pieces.len() - relief.closings;
+                for (fault, list) in [
+                    ("abierta", open_edges(&relief)),
+                    ("encimada", doubled_faces(&relief)),
+                    ("cruzada", crossed_faces(&relief)),
+                ] {
+                    let line = |f: String| format!("{} {fault}: {f}", v.id);
+                    faults.extend(list.into_iter().map(line));
+                }
+            }
+        }
+        assert!(bodies > 200 && faces > 5_000, "{bodies} {faces}");
+        assert!(
+            faults.is_empty(),
+            "{}:\n{}",
+            faults.len(),
+            faults.join("\n")
+        );
     }
 }

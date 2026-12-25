@@ -711,9 +711,10 @@ mod tests {
     }
 
     /// Whether the segment `a`–`b` passes through the open interior of the
-    /// rectangle `(x0, y0, x1, y1)`.
+    /// rectangle `(x0, y0, x1, y1)`, more than half a centimetre in: the mouth of
+    /// the fifth wheel stands 3 mm over its plate, inside the floor of the box.
     fn crosses(a: (f64, f64), b: (f64, f64), r: (f64, f64, f64, f64)) -> bool {
-        const E: f64 = 1e-9;
+        const E: f64 = 5e-3;
         let (x0, y0, x1, y1) = (r.0 + E, r.1 + E, r.2 - E, r.3 - E);
         let (dx, dy) = (b.0 - a.0, b.1 - a.1);
         let (mut lo, mut hi) = (0.0f64, 1.0f64);

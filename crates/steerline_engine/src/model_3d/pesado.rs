@@ -387,9 +387,9 @@ pub enum Part {
         arm: f64,
     },
     /// Peldaños: placas de `depth` (m) de fondo con su cara exterior en `u`,
-    /// en `x`, a las alturas `z`, entre dos costados y una placa de fondo que
-    /// suben hasta `top` (z, donde se sujetan a la cabina o al bastidor; por
-    /// omisión, sobre el peldaño más alto).
+    /// en `x` (o tras la rueda que alcancen), a las alturas `z`, entre dos
+    /// costados y una placa de fondo que suben hasta `top` (z, donde se sujetan
+    /// a la cabina o al bastidor; por omisión, sobre el peldaño más alto).
     Peldanos {
         #[serde(default)]
         unit: usize,
@@ -526,7 +526,8 @@ pub enum Part {
         top: f64,
     },
     /// Defensa lateral: barras horizontales en `x`, a las alturas `z`, con su
-    /// cara exterior en `u` y sus soportes.
+    /// cara exterior en `u` y sus soportes. Si `x` alcanza una rueda, va en el
+    /// tramo más largo entre ellas.
     Baranda {
         #[serde(default)]
         unit: usize,

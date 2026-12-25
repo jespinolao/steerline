@@ -228,11 +228,10 @@ mullion = 0.04
 mullions = [0.847]
 side = [[0.7995, 0.29], [0.8945, 0.29], [0.8945, 0.775], [0.7995, 0.775]]
 
-# En las esquinas traseras, la toma de aire en la banda negra y, abajo, la
-# rejilla de la tapa, de lamas horizontales.
+# En las esquinas traseras, la toma de aire en la banda negra (sin color: se
+# ve por sus líneas) y, abajo, la rejilla de la tapa, de lamas horizontales.
 [[regions]]
 name = "toma de aire"
-color = "trim"
 sharp = true
 stripes = 4
 side = [[0.921, 0.65], [0.958, 0.65], [0.958, 0.74], [0.921, 0.74]]

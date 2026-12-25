@@ -112,7 +112,7 @@ fn build_cat_777_05(b: &mut Builder, c: &Ctx, colors: MineroColors) {
     b.cuboid(trim, [0.55, 8.40], [-0.78, -0.55], [0.75, 1.65]);
 
     // Travesaños del chasis
-    b.cuboid(trim, [0.75, 1.05], [-0.55, 0.55], [0.80, 1.25]); // Delantero
+    b.cuboid(trim, [0.75, 1.05], [-0.55, 0.55], [0.80, 1.24]); // Delantero
     b.cuboid(trim, [2.25, 2.50], [-0.55, 0.55], [0.90, 1.45]); // Eje delantero
     b.cuboid(trim, [4.15, 4.45], [-0.55, 0.55], [0.85, 1.55]); // Soporte cilindros
     b.cuboid(trim, [6.80, 7.15], [-0.55, 0.55], [0.95, 1.55]); // Eje trasero
@@ -158,7 +158,7 @@ fn build_cat_777_05(b: &mut Builder, c: &Ctx, colors: MineroColors) {
     b.cuboid([224, 130, 36], [0.44, 0.46], [-2.43, -2.37], [0.75, 0.98]);
 
     // Marco del radiador frontal
-    b.cuboid(paint, [0.85, 1.35], [-1.45, 1.45], [1.25, 2.55]);
+    b.cuboid(paint, [0.85, 1.35], [-1.45, 1.45], [1.25, 2.48]);
     // Parrilla empotrada oscura
     b.cuboid(trim, [0.83, 0.86], [-1.20, 1.20], [1.35, 2.45]);
     // Aletas horizontales de la parrilla
@@ -190,7 +190,7 @@ fn build_cat_777_05(b: &mut Builder, c: &Ctx, colors: MineroColors) {
         // Huella del peldaño
         b.cuboid(
             trim,
-            [x_st - 0.12, x_st + 0.12],
+            [x_st - 0.09, x_st + 0.12],
             [y_st - 0.26, y_st + 0.26],
             [z_st - 0.03, z_st],
         );
@@ -202,8 +202,8 @@ fn build_cat_777_05(b: &mut Builder, c: &Ctx, colors: MineroColors) {
         );
     }
     // Zancas laterales de la escalera
-    b.cuboid(trim, [0.55, 1.25], [-2.45, -2.35], [0.85, 2.50]);
-    b.cuboid(trim, [0.55, 1.25], [-0.60, -0.50], [0.85, 2.50]);
+    b.cuboid(trim, [0.54, 1.25], [-2.46, -2.35], [0.85, 2.48]);
+    b.cuboid(trim, [0.54, 1.25], [-0.60, -0.50], [0.85, 2.48]);
 
     // Pasamanos de la escalera diagonal
     build_stair_rail(b, [0.65, -2.40, 1.85], [1.20, -0.75, 3.55], trim);
@@ -946,23 +946,24 @@ fn build_cat_798_ac(b: &mut Builder, c: &Ctx, colors: MineroColors) {
     // 3. MÓDULO DELANTERO: RADIADOR Y ESCALERA DIAGONAL TRANSVERSAL
     // =========================================================================
     // Carrocería frontal del radiador y vano motor
-    b.cuboid(paint, [1.65, 3.80], [-2.35, 1.85], [1.95, 4.10]);
+    b.cuboid(paint, [1.65, 3.80], [-2.35, 1.85], [1.95, 3.98]);
     // Parrilla delantera en malla oscura
     b.cuboid(trim, [1.60, 1.66], [-2.10, 1.60], [2.15, 3.95]);
     // Insignia Caterpillar / relieve central
     b.cuboid(chrome, [1.58, 1.63], [-0.55, 0.55], [3.00, 3.20]);
 
     // Escalera diagonal transversal cruzando el frente del radiador
-    // Sube desde el parachoques derecho (y = -3.20, z = 1.95) hacia la pasarela (y = -1.00, z = 4.10)
+    // Sube desde el parachoques derecho (y = -3.20, z = 1.95), con su primer
+    // peldaño sobre él, hacia la pasarela (y = -1.00, z = 4.10)
     let steps_diag = 7;
     for i in 0..steps_diag {
         let t = i as f64 / (steps_diag - 1) as f64;
         let x_s = 1.35 + t * (2.10 - 1.35);
         let y_s = -3.20 + t * (-1.00 - -3.20);
-        let z_s = 1.95 + t * (3.95 - 1.95);
+        let z_s = 1.99 + t * (3.95 - 1.99);
         b.cuboid(
             trim,
-            [x_s - 0.16, x_s + 0.16],
+            [x_s - 0.11, x_s + 0.16],
             [y_s - 0.30, y_s + 0.30],
             [z_s - 0.04, z_s],
         );

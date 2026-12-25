@@ -1,12 +1,12 @@
 # Bus de turismo 9,09 m (TPDM): ficha de forma del modelo 3D. Vehículo de
 # diseño de Hong Kong (TPDM, 2026), de un piso y 3,50 m de alto: la forma
-# del autocar de piso alto del BUS-12 de AASHTO, a las medidas de su
+# del otro bus de turismo del manual, el de 9,15 m, ya reflejada, con la
+# puerta a la izquierda detrás de la rueda delantera, a las medidas de su
 # archivo. Cambian los colores.
-base = "aashto-bus-12"
+base = "hk-tpdm-bus-turismo-austin"
 vehicles = ["hk-tpdm-bus-turismo-bedford"]
 style = "bus interurbano de piso alto"
 doors = 1
-flipped = true
 
 [colors]
 paint = [236, 236, 232]

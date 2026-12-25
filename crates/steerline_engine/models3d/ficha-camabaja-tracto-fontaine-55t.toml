@@ -198,7 +198,7 @@ name = "tapabarros del tándem"
 color = "chassis"
 outline = 0
 x = [0.68, 1]
-z = [0.28965, 0.29751]
+z = [0.28965, 0.29882]
 edges = false
 
 [[heavy.parts]]

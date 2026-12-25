@@ -81,13 +81,12 @@ struct Field {
     /// Montante o corte: eje (0 en x, 1 en y), posición (m) y ancho (m; con
     /// 0, el semiespacio hasta la posición, cuyo borde es la línea).
     cut: Option<(usize, f64, f64)>,
-    /// La pieza de la ficha que pinta (su índice): los trozos que pinta
+    /// La pieza de la ficha (su índice): los trozos de dentro de su contorno
     /// quedan marcados con él.
     region: Option<usize>,
-    /// Solo recorta los trozos marcados por esta pieza (las barras, los
-    /// montantes y los cortes de una pieza con color: sin volver a evaluar
-    /// el contorno de la pieza, que a lo largo de su propio borde daría
-    /// cortes al azar).
+    /// Solo recorta los trozos marcados por esta pieza (sus barras, sus
+    /// montantes y sus cortes, sin volver a evaluar el contorno de la pieza,
+    /// que a lo largo de su propio borde daría cortes al azar).
     only: Option<usize>,
 }
 
@@ -166,8 +165,8 @@ impl Field {
         }
     }
 
-    /// Una barra, un montante o un corte de la pieza `index` con color: solo
-    /// su semiespacio o su franja, sobre los trozos que pintó la pieza.
+    /// Una barra, un montante o un corte de la pieza `index`: solo su
+    /// semiespacio o su franja, sobre los trozos marcados por la pieza.
     fn on_region(index: usize, l: f64) -> Self {
         let mut f = Self::lip(([0.0, 0.0], [1.0, 1.0]), l);
         f.ellipse = None;
@@ -260,30 +259,19 @@ impl Field {
 fn fields_of(spec: &Spec, l: f64, half: f64, h: f64) -> Vec<Field> {
     let mut fields: Vec<Field> = Vec::new();
     for (index, r) in spec.regions.iter().enumerate() {
-        let painted = r.color.is_some();
-        // Barras, montantes y cortes: de una pieza con color, sobre sus
-        // trozos; de una costura, con su contorno.
-        let part = |base: &Field| {
-            if painted {
-                Field::on_region(index, l)
-            } else {
-                base.clone()
-            }
-        };
-        let base = if painted {
+        let mut main = if r.color.is_some() {
             if r.frame > 0.0 {
                 let mut frame = Field::new(r, l, half, h);
                 frame.effect = Effect::Paint(Role::Trim);
                 frame.grow = r.frame;
                 fields.push(frame);
             }
-            let mut main = Field::new(r, l, half, h);
-            main.region = Some(index);
-            main
+            Field::new(r, l, half, h)
         } else {
             Field::seam(r, l, half, h)
         };
-        fields.push(base.clone());
+        main.region = Some(index);
+        fields.push(main);
         if r.stripes > 1 {
             let zs: Vec<f64> = [&r.front, &r.rear, &r.side]
                 .into_iter()
@@ -296,7 +284,7 @@ fn fields_of(spec: &Spec, l: f64, half: f64, h: f64) -> Vec<Field> {
                     (a.min(z), b.max(z))
                 });
             for k in 1..r.stripes {
-                let mut bar = part(&base);
+                let mut bar = Field::on_region(index, l);
                 bar.effect = Effect::Seam;
                 bar.below = Some(lerp(low, high, k as f64 / r.stripes as f64) * h);
                 bar.bar = true;
@@ -309,7 +297,7 @@ fn fields_of(spec: &Spec, l: f64, half: f64, h: f64) -> Vec<Field> {
             .map(|&m| (0, m * l))
             .chain(r.splits.iter().map(|&s| (1, s * half)));
         for (axis, at) in cuts {
-            let mut cut = part(&base);
+            let mut cut = Field::on_region(index, l);
             cut.effect = if r.mullion > 0.0 {
                 Effect::Paint(Role::Trim)
             } else {
@@ -776,9 +764,9 @@ fn edge_splits(fields: &[Field], a: &V, b: &V, group: u32) -> Vec<(f64, V)> {
 /// La celda partida en peldaños entre sus dos aristas verticales, por los
 /// puntos de corte de cada una (`edge_splits`): cuadriláteros cuando ambas
 /// tienen un punto a la misma altura relativa, triángulos si no. Cada trozo
-/// queda cruzado a lo más una vez por el borde de una pieza chica (el corte
-/// de un polígono es una sola cuerda). Los trozos giran como la celda y las
-/// aristas que caen sobre las de la celda guardan su clase.
+/// queda cruzado a lo más una vez por el borde de una pieza chica, y el corte
+/// lo sigue. Los trozos giran como la celda y las aristas que caen sobre las
+/// de la celda guardan su clase.
 fn ladder(cell: &Cell, fields: &[Field]) -> Vec<Poly> {
     let poly = &cell.poly;
     let n = poly.v.len();
@@ -860,7 +848,7 @@ fn cut(fields: &[Field], rail: &RailLine, cell: &Cell, out: &mut Vec<Piece>) {
             let (painted, marked) = match field.effect {
                 Effect::Paint(new) if field.only.is_some() => (new, tag),
                 Effect::Paint(new) => (new, field.region),
-                Effect::Seam => (role, tag),
+                Effect::Seam => (role, field.region.or(tag)),
             };
             if fs.iter().all(|&v| inside(v)) {
                 next.push((poly, painted, marked));

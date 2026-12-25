@@ -838,7 +838,7 @@ fn build_cat_950gc(b: &mut Builder, c: &Ctx, col: EarthColors) {
             b.cuboid(col.paint, xs, span(1.02, 1.08), [0.50, 1.62]);
         }
         for z in [0.60, 0.86, 1.12, 1.38] {
-            b.cuboid(col.trim, [4.96, 5.29], span(0.98, 1.10), [z, z + 0.035]);
+            b.cuboid(col.trim, [4.97, 5.28], span(0.98, 1.10), [z, z + 0.035]);
         }
     }
 
@@ -1245,10 +1245,10 @@ fn build_cat_745(b: &mut Builder, c: &Ctx, col: EarthColors) {
             b.convex_face(
                 col.glass,
                 [
-                    [x0, yg, 2.66],
-                    [x1, yg, 2.66],
-                    [x1, yg, 3.58],
-                    [x0, yg, 3.58],
+                    [x0, yg, 2.64],
+                    [x1, yg, 2.64],
+                    [x1, yg, 3.62],
+                    [x0, yg, 3.62],
                 ],
                 inside_cab,
             );
@@ -1272,10 +1272,10 @@ fn build_cat_745(b: &mut Builder, c: &Ctx, col: EarthColors) {
     b.convex_face(
         col.glass,
         [
-            [cx0 + 0.012, -cw + 0.10, 3.00],
-            [cx0 + 0.012, cw - 0.10, 3.00],
-            [cx0 + 0.012, cw - 0.10, 3.58],
-            [cx0 + 0.012, -cw + 0.10, 3.58],
+            [cx0 + 0.012, -cw + 0.10, 2.64],
+            [cx0 + 0.012, cw - 0.10, 2.64],
+            [cx0 + 0.012, cw - 0.10, 3.54],
+            [cx0 + 0.012, -cw + 0.10, 3.54],
         ],
         inside_cab,
     );
@@ -1283,10 +1283,10 @@ fn build_cat_745(b: &mut Builder, c: &Ctx, col: EarthColors) {
     b.convex_face(
         col.glass,
         [
-            [cx1 - 0.012, -cw + 0.18, 3.08],
-            [cx1 - 0.012, cw - 0.18, 3.08],
-            [cx1 - 0.012, cw - 0.18, 3.50],
-            [cx1 - 0.012, -cw + 0.18, 3.50],
+            [cx1 - 0.012, -cw + 0.10, 2.64],
+            [cx1 - 0.012, cw - 0.10, 2.64],
+            [cx1 - 0.012, cw - 0.10, 3.62],
+            [cx1 - 0.012, -cw + 0.10, 3.62],
         ],
         inside_cab,
     );
@@ -1860,7 +1860,7 @@ fn build_cat_140(b: &mut Builder, c: &Ctx, col: EarthColors) {
             .iter()
             .map(|&z| [x_blade + sag(z) - 0.012, z]),
     );
-    extrude_profile_y(b, col.steel, &cutting, -hw, hw);
+    extrude_profile_y(b, col.steel, &cutting, -hw + 0.003, hw - 0.003);
     b.cuboid(
         col.paint,
         [x_blade + 0.07, x_blade + 0.19],
@@ -2092,7 +2092,8 @@ fn build_cat_140(b: &mut Builder, c: &Ctx, col: EarthColors) {
         b.cuboid(col.trim, back, [-0.54, 0.54], [z, z + 0.04]);
     }
     for s in [-1.0_f64, 1.0] {
-        b.cuboid(col.taillamp, back, span(s, 0.48, 0.62), [2.02, 2.16]);
+        let lamp = [back[0], back[1] + 0.005];
+        b.cuboid(col.taillamp, lamp, span(s, 0.48, 0.62), [2.02, 2.16]);
     }
     b.cylinder_z(col.trim, (7.24, -0.15), [2.55, 2.62], 0.10, 14);
     slanted_stack(b, col.trim, (7.24, -0.15), 0.07, (2.56, z_stack, 0.06), 16);
@@ -2515,7 +2516,7 @@ fn build_epiroc_st14(b: &mut Builder, c: &Ctx, col: EarthColors) {
         );
     }
     hydraulic_link(b, steel, [4.70, -0.60, 1.88], [4.70, 0.60, 1.88], 0.07, 12);
-    hydraulic_link(b, livery, [3.40, -0.56, 1.92], [3.40, 0.56, 1.92], 0.10, 14);
+    hydraulic_link(b, livery, [3.40, -0.57, 1.92], [3.40, 0.57, 1.92], 0.10, 14);
     hydraulic_link(b, trim, [5.00, 0.0, 2.08], [4.20, 0.0, 2.10], 0.12, 14);
     hydraulic_link(b, chrome, [4.20, 0.0, 2.10], [3.45, 0.0, 2.10], 0.07, 12);
     hydraulic_link(b, paint, [3.45, 0.0, 2.04], [2.38, 0.0, 1.93], 0.07, 12);
@@ -2547,12 +2548,7 @@ fn build_epiroc_st14(b: &mut Builder, c: &Ctx, col: EarthColors) {
     //    inferior del motor con la salida de 13° y protección trasera gris.
     //    Desde aquí, todo va con él: el capó, la cabina y el estanque.
     b.on(Half::Rear);
-    b.cuboid(
-        livery,
-        [x_joint + 0.12, 6.45],
-        [-0.455, 0.355],
-        [0.55, 1.40],
-    );
+    b.cuboid(livery, [x_joint + 0.12, 6.45], [-0.45, 0.355], [0.55, 1.40]);
     b.cuboid(livery, [6.45, 8.45], [-0.60, 0.60], [0.55, 1.25]);
     extrude_xz_convex(
         b,
@@ -3281,7 +3277,7 @@ fn build_cat_320(b: &mut Builder, c: &Ctx, col: EarthColors) {
 
     // 3. Cabina a la izquierda: estructura negra con el frente inclinado.
     let cab_front = |z: f64| 5.42 + 0.13 * (z - 1.25);
-    let mut cab: Vec<[f64; 2]> = vec![[cab_front(1.24), 1.24]];
+    let mut cab: Vec<[f64; 2]> = vec![[cab_front(1.25), 1.25]];
     {
         // Esquina delantera del techo: radio 0,15 m entre el frente y el techo.
         let (rho, roof) = (0.15, 2.96);
@@ -3299,7 +3295,7 @@ fn build_cat_320(b: &mut Builder, c: &Ctx, col: EarthColors) {
             let a = std::f64::consts::FRAC_PI_2 * (1.0 - k as f64 / 4.0);
             cab.push([7.06 + 0.12 * a.cos(), 2.84 + 0.12 * a.sin()]);
         }
-        cab.push([7.18, 1.24]);
+        cab.push([7.18, 1.25]);
     }
     let (cab_in, cab_out) = (0.43, upper);
     extrude_profile_y(b, trim, &cab, cab_in, cab_out);
@@ -3374,9 +3370,9 @@ fn build_cat_320(b: &mut Builder, c: &Ctx, col: EarthColors) {
     b.cuboid(headlamp, [5.84, 5.86], [1.15, 1.27], [2.962, 2.993]);
 
     // 4. Costado derecho: caja delantera, escalones y estanque, con su pasamanos.
-    b.cuboid(paint, [x_deck, 6.55], [-upper, -0.43], [1.24, 1.62]);
-    b.cuboid(livery, [6.55, 7.20], [-upper, -0.95], [1.24, 1.66]);
-    b.cuboid(paint, [6.55, 7.20], [-0.95, -0.43], [1.24, 1.95]);
+    b.cuboid(paint, [x_deck, 6.55], [-upper, -0.43], [1.25, 1.62]);
+    b.cuboid(livery, [6.55, 7.20], [-upper, -0.95], [1.25, 1.66]);
+    b.cuboid(paint, [6.55, 7.20], [-0.95, -0.43], [1.25, 1.95]);
     b.cuboid(
         headlamp,
         [x_deck - 0.02, x_deck],

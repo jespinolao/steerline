@@ -448,6 +448,17 @@ fn bed_section(
     out
 }
 
+/// Apoya las filas del costado bajo el hombro, cada una a su altura, en el
+/// costado de la sección `before`.
+fn lay_side(section: &mut [(f64, f64); POINTS], before: &[(f64, f64); POINTS]) {
+    for (t, z) in &mut section[..SHOULDER] {
+        let above = (1..SHOULDER).find(|&k| before[k].1 >= *z);
+        let k = above.unwrap_or(SHOULDER);
+        let ((t0, z0), (t1, z1)) = (before[k - 1], before[k]);
+        *t = lerp(t0, t1, ((*z - z0) / (z1 - z0).max(1e-9)).clamp(0.0, 1.0));
+    }
+}
+
 /// Mitades izquierda y derecha de una sección `(t, z)` en `x`.
 fn ring(shape: &Shape, main: &Outline, x: f64, section: &[(f64, f64)]) -> (Vec<V>, Vec<V>) {
     let (right, left) = shape.span(main, x);
@@ -563,12 +574,24 @@ pub(super) fn bed(shape: &Shape, main: &Outline, fields: &[Field], cells: &mut V
     }
     xs.retain(|&x| (x0..=x1).contains(&x));
     insert(&mut xs, []);
+    let mut sections: Vec<[(f64, f64); POINTS]> = xs
+        .iter()
+        .map(|&x| bed_section(shape, p, main, housing.as_ref(), x, closed(x)))
+        .collect();
+    // Donde el zócalo sube sobre el parachoques, el costado sigue como venía:
+    // sus filas suben con él, y si cada una llevara consigo su ancho, ese
+    // escalón lo torcería en una franja angosta y se vería su arista.
+    let rises = |k: &usize| xs[*k] > step - 0.05 && sections[*k][0].1 > sections[k - 1][0].1 + 0.02;
+    if let Some(k) = (1..xs.len()).find(rises) {
+        let before = sections[k - 1];
+        for section in &mut sections[k..] {
+            lay_side(section, &before);
+        }
+    }
     let rings: Vec<(Vec<V>, Vec<V>)> = xs
         .iter()
-        .map(|&x| {
-            let section = bed_section(shape, p, main, housing.as_ref(), x, closed(x));
-            ring(shape, main, x, &section)
-        })
+        .zip(&sections)
+        .map(|(&x, section)| ring(shape, main, x, section))
         .collect();
     let crease = shape.spec.section.shoulder_crease;
     let group = |i: usize| if i < SHOULDER && crease { LOWER } else { BODY };
@@ -1030,4 +1053,30 @@ fn receiver(b: &mut Builder, shape: &Shape, p: &Pickup, hitch: &Hitch, rgb: [u8;
         ],
         [depth - 0.05, 0.0, zc],
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Sobre el escalón del zócalo las filas suben, pero quedan en el costado
+    /// de antes de él; el hombro y lo de arriba no cambian.
+    #[test]
+    fn the_side_over_a_step_keeps_its_shape() {
+        let mut before = [(1.0, 1.2); POINTS];
+        before[..SHOULDER].copy_from_slice(&[(0.90, 0.4), (0.94, 0.6), (0.96, 0.8), (0.98, 1.0)]);
+        let mut section = [(1.0, 1.21); POINTS];
+        section[..SHOULDER].copy_from_slice(&[(0.90, 0.7), (0.94, 0.8), (0.96, 0.9), (0.98, 1.1)]);
+        lay_side(&mut section, &before);
+        let expected = [
+            (0.95, 0.7),
+            (0.96, 0.8),
+            (0.97, 0.9),
+            (0.99, 1.1),
+            (1.0, 1.21),
+        ];
+        for (p, q) in section.iter().zip(expected) {
+            assert!((p.0 - q.0).abs() < 1e-9 && p.1 == q.1, "{p:?} {q:?}");
+        }
+    }
 }

@@ -59,7 +59,7 @@ round = 0.05
 [[heavy.shells]]
 name = "capó y tapabarros"
 x = [0.00503, 0.26038]
-half = 0.96
+half = 0.975
 corners = [0.55, 0.0]
 z = [0.10976, 0.49268]
 shoulder = 0.26829

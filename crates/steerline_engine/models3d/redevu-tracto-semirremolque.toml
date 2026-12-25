@@ -102,7 +102,7 @@ round = 0.04
 name = "piso de la cabina"
 color = "chassis"
 outline = 0
-x = [0.25548, 0.42]
+x = [0.26839, 0.42]
 z = [0.25304, 0.26034]
 edges = false
 
@@ -330,7 +330,7 @@ top = 0.30414
 [[heavy.parts]]
 unit = 1
 kind = "defensa"
-x = [0.99397, 0.99957]
+x = [0.9944, 1.0]
 u = 0.88
 z = [0.10949, 0.14112]
 top = 0.30414

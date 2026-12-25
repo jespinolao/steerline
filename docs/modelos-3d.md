@@ -115,6 +115,10 @@ superficie mira al frente o atrás; en un costado son solo una línea.
 - **Una pieza solo del frente** (una parrilla) va con `x = [0.0, 0.0]`: queda
   en la cara plana del frente y no dobla la esquina (vista de lado, mellaría
   el contorno). Lo mismo atrás con `x = [1.0, 1.0]`.
+- **Dos piezas de distinto color no van en un mismo plano a la vista:** se
+  verían las dos, a manchas. Deje una unos milímetros más adentro, o hágala
+  terminar donde empieza la otra (el piso de una cabina, donde termina el
+  capó).
 - **Estaciones.** Cada vértice de un contorno `sharp`, cada punta de un
   contorno lateral y cada pieza corta y redondeada (una manilla) suman
   estaciones; cada una cuesta unos 35 a 45 vértices. El modelo de una unidad
